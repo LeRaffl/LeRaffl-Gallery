@@ -407,6 +407,18 @@ models-bearing months; and the twelve-month brand ranking sums months of which
 the pre-2026-11 ones only know their top ten, so a brand that sat outside a
 month's top ten there is under-counted until those months leave the window.
 
+**Considered and rejected: October from the stored months (checked 2026-11-28).**
+October per make = year to date minus the stored Jan–Sep months works only for
+makes that sit in the stored top ten of *every* month; that is 5–7 makes per
+class (BEV: VW, Skoda, Kia, BYD, Hyundai = 457 of 1,091; Tesla, MG, Toyota,
+Renault, BMW, … are not), so no October top ten is determinable and no make
+outside the list can be shown to be smaller than place ten. The stored months
+are also pre-restatement: Jan–Sep per class are now 5 / 1 / 20 / 1 / 2 units
+lower (BEV / PHEV / HEV / PETROL / DIESEL) than stored, which lands in the
+subtracted makes in unknown shares. October therefore stays a gap. Part-data of
+November is excluded (month table November = 0 and the make lists add up to the
+table through October).
+
 The workflow commits `market/ireland_snapshots.json`, `market/ireland_months.json`
 and `market/ireland_top.json`. The top refresh runs behind `market_top.guarded`
 (a warning annotation, never a failed fetch). `--probe` (workflow input `probe`)
