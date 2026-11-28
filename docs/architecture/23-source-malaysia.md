@@ -13,13 +13,13 @@ variants:
 variant_notes:
   Whole: New passenger-car registrations, from 2018-01.
 hev_split: false
-hev_note: Combined hybrids are reported in the HEV column; PHEV is populated only from ~2024 where the
-  source splits it.
+hev_note: Combined hybrids are reported in the HEV column; the source has no PHEV, HEV, MHEV or EREV
+  split, so PHEV stays empty.
 backfill: none
 scope_note: Passenger cars only; history from 2018-01.
 caveats:
 - Historical hybrids are a single combined bucket placed in the HEV column.
-- Plug-in hybrid fields exist from ~2024 and map to PHEV when present.
+- The source has no plug-in hybrid value (checked 2024 to 2026-10), so PHEV stays empty (#451).
 fetcher: scripts/fetch_malaysia.py
 workflow: .github/workflows/fetch-malaysia.yml
 fragility_doc: docs/architecture/23-source-malaysia.md
@@ -44,12 +44,12 @@ Format:    Parquet (pyarrow), one file per year.
            URL: https://storage.data.gov.my/transportation/cars_<YYYY>.parquet
 Variants:  Whole only (all passenger cars).
 HEV split: NONE. Source labels all hybrids as hybrid_petrol / hybrid_diesel
-           (combined bucket; no PHEV/HEV split in historical data).
+           (combined bucket; no PHEV/HEV/MHEV/EREV split in any year).
            → Türkiye/Georgia/Colombia convention: combined hybrids go in
            the HEV column, labelled "Hybrid" in the TTM split chart.
            PHEV is left empty. Counted within ICE in the BEV/ICE trajectory.
-           Note: plug_in_hybrid_petrol / plug_in_hybrid_diesel fields exist
-           from ~2024 and are mapped to PHEV when present.
+           Note: the fetcher maps plug_in_hybrid_petrol / plug_in_hybrid_diesel
+           to PHEV in case JPJ ever adds them; no file carries them yet (#451).
 History:   2018-01 onward (data.gov.my table start).
 Schedule:  Daily 07:00 UTC, 15th–31st each month.
 Scripts:   scripts/fetch_malaysia.py
@@ -76,8 +76,8 @@ string, lowercase), make, model, state, etc.
 | Source `fuel` value | Gallery column | Notes |
 |---|---|---|
 | `electric` | `BEV` | |
-| `plug_in_hybrid_petrol` | `PHEV` | Present from ~2024 |
-| `plug_in_hybrid_diesel` | `PHEV` | Present from ~2024 |
+| `plug_in_hybrid_petrol` | `PHEV` | Not in any file yet; mapped in case it appears (#451) |
+| `plug_in_hybrid_diesel` | `PHEV` | Not in any file yet; mapped in case it appears (#451) |
 | `hybrid_petrol` | `HEV` | Combined hybrid bucket — see §3 |
 | `hybrid_diesel` | `HEV` | Combined hybrid bucket — see §3 |
 | `petrol` | `PETROL` | |
@@ -89,8 +89,8 @@ string, lowercase), make, model, state, etc.
 
 ## 3. Combined hybrid convention
 
-The `fuel` column does not carry a PHEV/HEV distinction in historical data
-(pre-2024): all hybrids are simply `hybrid_petrol` or `hybrid_diesel`. The
+The `fuel` column does not carry a PHEV/HEV distinction: all hybrids are
+simply `hybrid_petrol` or `hybrid_diesel`, in every year. The
 gallery follows the **single-Hybrid-bucket convention** also used for Türkiye,
 Georgia, and Colombia:
 
@@ -103,10 +103,24 @@ Georgia, and Colombia:
 - In the BEV / ICE / PHEV trajectory chart, hybrids count as **ICE**
   (same as full HEV in all other countries).
 
-From ~2024, `plug_in_hybrid_*` values appear in the data. When present,
-these are mapped to `PHEV`, which means the Hybrid label logic in
-`compute_ttm_long` will revert to the standard HEV label (since PHEV is
-now populated). This is the correct long-term behaviour as the data improves.
+Earlier versions of this page said `plug_in_hybrid_*` values appear from
+~2024. They do not. Counting `fuel` in the public parquet files on
+28 Nov 2026 gave:
+
+| File | `hybrid_petrol` | `hybrid_diesel` | `electric` | `plug_in_hybrid_*` |
+|---|---|---|---|---|
+| `cars_2024.parquet` | 24,523 | 3 | 21,788 | none |
+| `cars_2025.parquet` | 31,176 | 14 | 44,813 | none |
+| `cars_2026.parquet` (to 2026-10-31) | 45,195 | 9 | 58,129 | none |
+
+The public catalogue defines a hybrid as one class: a vehicle that can run on
+electricity or fuel is `hybrid_petrol` or `hybrid_diesel`. So the empty PHEV
+column is the right signal for "not reported", not a fetcher bug (#451).
+The fetcher still maps `plug_in_hybrid_*` to `PHEV`; if JPJ ever adds those
+values, PHEV fills from that month and the Hybrid label in
+`compute_ttm_long` reverts to the standard HEV label. A model dictionary
+could tag known plug-ins inside the hybrid bucket for the brands table, but it
+would not give a clean PHEV series.
 
 ## 4. Aggregation
 
@@ -121,7 +135,7 @@ The parquet rows also carry `maker` and `model`, so each run keeps a
 trailing-twelve-month top-brands / top-models summary per electrified class
 current (source page: "Who sells the electrified cars"). The class is the same
 `FUEL_MAP` bucket the CSV uses, so the page's hybrid numbers carry the same
-caveat as the chart: before ~2024 plug-ins sit in the combined HEV bucket.
+caveat as the chart: plug-ins sit in the combined HEV bucket.
 
 - **Window:** twelve months ending at the last complete month (never the
   running one). The current + previous yearly parquets always cover it.
@@ -149,8 +163,8 @@ earlier data is available from this source. The backfill covers
 
 ## 7. Known limitations
 
-- **No PHEV/HEV split before ~2024.** Historical hybrid counts are a combined
-  bucket. The gallery footnote explains this to readers.
+- **No PHEV/HEV split.** Hybrid counts are a combined bucket in every year;
+  the source has no plug-in, mild-hybrid or range-extender value (#451). The gallery footnote explains this to readers.
 - **Recon (used) imports included.** JPJ registers every car at its first
   Malaysian registration, so grey-market reconditioned imports (mostly from
   Japan) are in the counts; the data has no new/used field. The footnote says
