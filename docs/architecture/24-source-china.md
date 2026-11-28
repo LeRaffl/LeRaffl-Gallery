@@ -16,7 +16,7 @@ variant_notes:
   Whole: Retail (零售) — passenger cars reaching end customers in mainland China.
   Wholesale: Wholesale (批发) — manufacturer shipments to dealers, includes exports.
 hev_split: false
-fcev: n/a — NEV = BEV + PHEV + EREV; OTHERS is always 0
+fcev: n/a — NEV = BEV + PHEV + EREV; OTHERS is empty (CPCA does not report Other)
 backfill: none
 scope_note: Passenger cars only. Whole = retail (零售); Wholesale = manufacturer shipments incl. exports.
 column_map:
@@ -26,7 +26,9 @@ column_map:
   ICE: combustion (not split into Petrol/Diesel)
 caveats:
 - The source reports combustion as one aggregate figure, so the ICE column is what it publishes — there
-  is no petrol/diesel split and those columns stay empty.
+  is no petrol/diesel split and those columns stay empty. OTHERS is empty for the same reason, not 0,
+  because CPCA has no Other category. A 2026-08 cleanup had zeroed a spread, unsourced Other series and left
+  a typo `.0` at 2022-01; those cells are empty as of #429.
 - 'CPCA''s combustion bucket (常规燃油) includes full hybrids, so China has no HEV column at all. A like-for-like
   BEV-share comparison with a country that splits HEV out is fine, but an ICE-share comparison is not:
   China''s ICE includes hybrids that other countries report separately.'
@@ -78,7 +80,7 @@ Fallback:  If OCR can't read the slide, the split is approximated by applying
            (see §6). It is tagged in the row's `source` and is preserved-over,
            never overwritten, once a real value is in the CSV.
 EREV:      Own column. From 2025-01 the narrow PHEV column EXCLUDES EREV
-           (see the source-label suffix). OTHERS is always 0.
+           (see the source-label suffix). OTHERS is empty: CPCA does not report a separate Other count; ICE is the combustion residual (常规燃油, including hybrids).
 Schedule:  Daily cron 11:00 UTC, 1st→EOM; self-throttles via latest period
            already in each CSV (no-op until CPCA publishes).
 Scripts:   scripts/fetch_china.py
