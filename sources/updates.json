@@ -4,6 +4,35 @@
  "entries": [
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T18:52:22+01:00",
+   "type": "data",
+   "kind": "data",
+   "country": "Ireland",
+   "flag": "🇮🇪",
+   "slug": "ireland",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses · 16 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "stats.simi.ie",
+   "commit": "64ca59a42f72",
+   "pr": 502
+  },
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T17:52:22Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Ireland's July–October 2026 figures are monthly counts again (after SIMI dropped its month filter they had briefly shown the year to date), and the Ireland top-makes list will resume with November 2026.",
+   "title": "fix(ireland): read monthly values again after SIMI dropped month filters; snapshot makes",
+   "pr": 502
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T16:31:55Z",
    "type": "site",
    "kind": "site",
@@ -28,25 +57,6 @@
    "headline": "The USA series no longer shows Other as zero; ANL does not report a separate Other count, and the few FCEVs stay in the ICE residual.",
    "title": "fix(usa): leave OTHERS empty; ANL does not report Other",
    "pr": 501
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T15:36:03Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Ireland",
-   "flag": "🇮🇪",
-   "slug": "ireland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses · 12 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "stats.simi.ie",
-   "commit": "af18bb144f2d"
   },
   {
    "date": "2026-11-27",
@@ -1110,22 +1120,6 @@
    "source": "",
    "commit": "8be7054c39d5",
    "pr": 396
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T15:45:20Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Colombia",
-   "flag": "🇨🇴",
-   "slug": "colombia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANDI/FENALCO (datos RUNT)",
-   "commit": "71cbbbbb5696"
   }
  ]
 }

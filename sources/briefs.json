@@ -298,10 +298,10 @@
  },
  "Ireland": {
   "data_file": "data/Ireland.csv",
-  "delta": 8.2,
+  "delta": 8.9,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 27.2,
+  "share": 27.9,
   "slug": "ireland",
   "source": "SIMI — Society of the Irish Motor Industry",
   "source_url": "https://stats.simi.ie/filter/passenger",
