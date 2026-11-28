@@ -178,6 +178,8 @@ stubs:
     variants: [Whole]
     variant_notes:
       Whole: "New passenger-car registrations as reported by ACEA."
+    caveats:
+      - "January 2018 to December 2021 has BEV, PHEV and TOTAL only. Petrol, diesel and other were not in the source for those 48 months, so those cells are empty, not zero. HEV in those months is a fixed fraction of PHEV, not a count. Monthly petrol and diesel start in January 2022."
     cadence: "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week"
     fetcher: "scripts/fetch_acea.py"
     workflow: ".github/workflows/fetch-acea.yml"
