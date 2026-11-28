@@ -341,21 +341,53 @@ def release_lines(body: str) -> list[str]:
     return out
 
 
+def _headline_key(text: str) -> str:
+    return " ".join((text or "").casefold().split())
+
+
+def site_prs(entry: dict) -> list:
+    """PR numbers cited on a site entry, including older feeds that only have `pr`."""
+    nums = entry.get("prs")
+    if isinstance(nums, list) and nums:
+        return list(nums)
+    if entry.get("pr"):
+        return [entry["pr"]]
+    return []
+
+
 def site_entries(prs: list[dict]) -> list[dict]:
-    out = []
+    """One site entry per distinct Release: sentence; several PRs are cited together."""
+    items: dict[str, dict] = {}
+    order: list[str] = []
     for pr in prs:
         merged = pr.get("mergedAt") or ""
+        number = pr.get("number")
+        title = pr.get("title") or ""
         for text in release_lines(pr.get("body") or ""):
-            out.append({
-                "date": merged[:10],
-                "time": merged,
-                "type": "site",
-                "kind": "site",
-                "headline": text,
-                "title": pr.get("title", ""),
-                "pr": pr.get("number"),
-            })
-    return out
+            key = _headline_key(text)
+            item = items.get(key)
+            if item is None:
+                item = {
+                    "date": merged[:10],
+                    "time": merged,
+                    "type": "site",
+                    "kind": "site",
+                    "headline": text,
+                    "title": title,
+                    "pr": number,
+                    "prs": [],
+                }
+                items[key] = item
+                order.append(key)
+            if number and number not in item["prs"]:
+                item["prs"].append(number)
+                item["prs"].sort()
+                item["pr"] = item["prs"][0]
+            # The newest merge date keeps the row near the top of Latest updates.
+            if merged > (item.get("time") or ""):
+                item["time"] = merged
+                item["date"] = merged[:10]
+    return [items[key] for key in order]
 
 
 # --------------------------------------------------------------------------
@@ -388,7 +420,7 @@ def gh_prs(days: int, repo: str = REPO) -> list[dict] | None:
 
 def entry_key(e: dict) -> tuple:
     if e.get("type") == "site":
-        return ("site", e.get("pr"), e.get("headline"))
+        return ("site", _headline_key(e.get("headline") or ""))
     return ("data", e.get("date"), e.get("country"))
 
 
@@ -406,7 +438,10 @@ def merge(fresh: list[dict], previous: list[dict], window_start: str,
     # A re-classification merged as a pull request ("HEV for Finland") shows
     # up as thousands of revised rows; its Release: line already says it
     # better, so the bare data entry is dropped.
-    explained = {e.get("pr") for e in out.values() if e.get("type") == "site"}
+    explained = set()
+    for e in out.values():
+        if e.get("type") == "site":
+            explained.update(site_prs(e))
     entries = [e for e in out.values()
                if not (e.get("type") == "data" and e.get("kind") in ("revised", "fields")
                        and e.get("pr") in explained)]

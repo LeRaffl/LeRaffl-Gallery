@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """Build the monthly Gallery release note. Does not publish a release.
 
-The note keeps Release: lines from pull requests merged in the stand month,
-plus a short data-through summary. The full title list is a collapsed appendix.
+The note keeps the Release: lines of pull requests merged in the stand month,
+grouped by the PR's Release-section: line, plus a short data-status summary and
+a link to every merged pull request. See AGENTS.md, Conventions.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import calendar
 import subprocess
 import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Fixed order of the note. A PR picks one with a `Release-section:` line.
+SECTIONS = ["Highlights", "Added", "Changed", "Data"]
+OTHER = "Other"
+MAX_NAMED = 8
 
 
 def stand_month(today: date, explicit: str = "") -> str:
@@ -39,6 +46,51 @@ def release_lines(bodies: list[str]) -> list[str]:
                 if text:
                     out.append(text)
     return out
+
+
+# Older PRs may still say "Data fetching"; that is Data.
+SECTION_ALIASES = {"data fetching": "Data", "data-fetching": "Data"}
+
+
+def section_of(body: str) -> str:
+    """The first valid `Release-section:` value of a PR body, else ''."""
+    by_key = {name.casefold(): name for name in SECTIONS}
+    by_key.update(SECTION_ALIASES)
+    for line in (body or "").splitlines():
+        if line.startswith("Release-section:"):
+            value = " ".join(line.split(":", 1)[1].split()).casefold()
+            if value in by_key:
+                return by_key[value]
+    return ""
+
+
+def _key(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def release_items(prs: list[dict]) -> list[dict]:
+    """One item per distinct Release: sentence: text, section, PR numbers.
+
+    The same sentence in several PRs is listed once and cites all of them.
+    """
+    items: list[dict] = []
+    seen: dict[str, dict] = {}
+    for pr in prs:
+        body = pr.get("body") or ""
+        section = section_of(body)
+        for text in release_lines([body]):
+            item = seen.get(_key(text))
+            if item is None:
+                item = {"text": text, "section": section, "prs": []}
+                seen[_key(text)] = item
+                items.append(item)
+            elif not item["section"]:
+                item["section"] = section
+            number = pr.get("number")
+            if number and number not in item["prs"]:
+                item["prs"].append(number)
+                item["prs"].sort()
+    return items
 
 
 def latest_periods(data_dir: Path) -> dict[str, str]:
@@ -66,7 +118,10 @@ def data_half(latest: dict[str, str]) -> str:
         ((name, period) for name, period in latest.items() if period != lead),
         key=lambda item: item[1],
     )
-    lines = [f"{len(at_lead)} series through {lead}."]
+    named = ", ".join(at_lead[:MAX_NAMED])
+    if len(at_lead) > MAX_NAMED:
+        named += f", and {len(at_lead) - MAX_NAMED} more"
+    lines = [f"{len(at_lead)} series through {lead}: {named}."]
     if behind:
         shown = ", ".join(f"{name} {period}" for name, period in behind[:8])
         more = len(behind) - 8
@@ -77,21 +132,42 @@ def data_half(latest: dict[str, str]) -> str:
     return " ".join(lines)
 
 
-def render_note(month: str, lines: list[str], data: str, titles: list[str]) -> str:
+def _bullet(item: dict) -> str:
+    refs = ", ".join(f"#{n}" for n in sorted(item["prs"]))
+    return f"- {item['text']} ({refs})" if refs else f"- {item['text']}"
+
+
+def prs_link(repo: str, month: str) -> str:
+    year, mon = (int(p) for p in month.split("-"))
+    last = calendar.monthrange(year, mon)[1]
+    return (
+        f"https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged"
+        f"+merged%3A{month}-01..{month}-{last:02d}"
+    )
+
+
+def render_note(month: str, items: list[dict], data: str, link: str = "") -> str:
     parts = [f"## v{month}", ""]
-    if lines:
-        parts.extend(f"- {line}" for line in lines)
-    else:
+    if not items:
         parts.append("No reading changes were marked this month.")
-    parts.extend(["", data, ""])
-    if titles:
-        folded = "\n".join(f"- {title}" for title in titles)
-        parts.append("<details>")
-        parts.append(f"<summary>Merged pull requests ({len(titles)})</summary>")
         parts.append("")
-        parts.append(folded)
-        parts.append("</details>")
+    elif not any(i["section"] for i in items):
+        # No PR names a section: one flat list, as before categories existed.
+        parts.extend(_bullet(i) for i in items)
         parts.append("")
+    else:
+        for name in [*SECTIONS, OTHER]:
+            group = [
+                i for i in items
+                if (i["section"] or OTHER) == name
+            ]
+            if group:
+                parts.append(f"### {name}")
+                parts.extend(_bullet(i) for i in group)
+                parts.append("")
+    parts.extend(["### Data status", "", data, ""])
+    if link:
+        parts.extend([f"[All merged pull requests of the month]({link})", ""])
     return "\n".join(parts)
 
 
@@ -126,10 +202,14 @@ def _gh_prs(repo: str, month: str) -> list[dict]:
     return json.loads(raw)
 
 
-def build(month: str, data_dir: Path, prs: list[dict]) -> str:
-    lines = release_lines([pr.get("body") or "" for pr in prs])
-    titles = [f"#{pr['number']} {pr['title']}" for pr in prs if pr.get("title")]
-    return render_note(month, lines, data_half(latest_periods(data_dir)), titles)
+def build(month: str, data_dir: Path, prs: list[dict], repo: str = "LeRaffl/LeRaffl-Gallery") -> str:
+    ordered = sorted(prs, key=lambda pr: pr.get("number") or 0, reverse=True)
+    return render_note(
+        month,
+        release_items(ordered),
+        data_half(latest_periods(data_dir)),
+        prs_link(repo, month),
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -143,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     month = stand_month(date.today(), args.month)
     prs = _gh_prs(args.repo, month)
-    note = build(month, Path(args.data_dir), prs)
+    note = build(month, Path(args.data_dir), prs, args.repo)
     if args.write:
         Path(args.write).write_text(note, encoding="utf-8")
     else:

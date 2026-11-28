@@ -138,6 +138,46 @@ feed3 = bu.build(60, prev, LOG, [], META, today=date(2026, 11, 22))
 keys3 = {(e["type"], e.get("country") or e.get("pr")) for e in feed3["entries"]}
 check("a fresh gh answer replaces in-window site entries", ("site", 414) not in keys3)
 
+# The same Release: sentence in several PRs is one row, citing all of them.
+DUP = [
+    {"number": 10, "title": "later brief", "mergedAt": "2026-11-20T12:00:00Z",
+     "body": "Release: Added an A4 brief per country.\n"},
+    {"number": 8, "title": "first brief", "mergedAt": "2026-11-18T12:00:00Z",
+     "body": "Release: Added an A4  brief per country.\n"},
+    {"number": 9, "title": "ireland", "mergedAt": "2026-11-19T12:00:00Z",
+     "body": "Release: Ireland source can be read again.\n"},
+]
+dup = bu.site_entries(DUP)
+briefs = [e for e in dup if "A4" in e["headline"]]
+ireland = [e for e in dup if "Ireland" in e["headline"]]
+check("identical Release sentences are one site entry", len(briefs) == 1 and len(dup) == 2)
+check("the site entry cites every PR and keeps the first as pr",
+      briefs[0]["prs"] == [8, 10] and briefs[0]["pr"] == 8
+      and briefs[0]["headline"] == "Added an A4 brief per country.")
+check("the site entry uses the newest merge date",
+      briefs[0]["date"] == "2026-11-20" and ireland[0]["pr"] == 9)
+
+# A revision explained by any of the cited PRs is still folded, not only by `pr`.
+LOG_FI = "\n".join([
+    "\x1eCOMMIT dddd4444 2026-11-16T12:00:00Z p4|feat(fi): HEV for Finland (#461)",
+    "diff --git a/data/Finland.csv b/data/Finland.csv",
+    "--- a/data/Finland.csv",
+    "+++ b/data/Finland.csv",
+    "@@ -2 +2 @@",
+    "-2014-01,monthly,Whole,S,1.0,2.0,3.0,",
+    "+2014-01,monthly,Whole,S,1.0,1.5,3.0,",
+])
+shared = [
+    {"number": 460, "title": "nl", "mergedAt": "2026-11-16T11:00:00Z",
+     "body": "Release: Denmark, Finland, the Netherlands and Czechia now show hybrids separately.\n"},
+    {"number": 461, "title": "fi", "mergedAt": "2026-11-16T12:05:00Z",
+     "body": "Release: Denmark, Finland, the Netherlands and Czechia now show hybrids separately.\n"},
+]
+feed_fi = bu.build(60, [], LOG_FI, shared, META, today=date(2026, 11, 22))
+keys_fi = {(e["type"], e.get("country") or e.get("pr")) for e in feed_fi["entries"]}
+check("a shared Release sentence still folds the revision it explains",
+      ("data", "Finland") not in keys_fi and ("site", 460) in keys_fi)
+
 check("quarterly and yearly periods read naturally",
       bu.pretty_period("2026-08", "quarterly") == "Q3 2026"
       and bu.pretty_period("2022-07", "yearly") == "2022"
@@ -157,6 +197,7 @@ check("section reads sources/updates.json via location.href first",
 check("section hides itself without a feed", "box.hidden=true" in HTML)
 check("data rows link to Raw Data and the source page",
       "#rawdata?c='+encodeURIComponent(e.country)" in HTML and "sources/'+encodeURIComponent(e.slug)" in HTML)
+check("site rows can cite several PRs", "e.prs" in HTML)
 
 print(f"{'FAILED' if fails else 'passed'}: {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

@@ -192,21 +192,47 @@ fetcher and fans render-country out via a `workflow_call` matrix instead.
 - **The monthly release note is written in PR descriptions.**
   `release-stand.yml` rebuilds the month's draft release on every push to
   `master` and publishes it on the last evening of the month; Zenodo archives
-  what is published. Its visible part is every line that starts with
-  `Release:` in a PR merged that month (`scripts/build_release_note.py`). A PR
-  without one only shows up in a collapsed list of titles. So every PR that a
-  person or an agent opens and that touches data, fetcher or workflow behaviour,
-  or anything a reader sees (a new view, a changed method or definition,
-  corrected past data, a new country or variant, a fetcher that is repaired,
-  made more robust or now warns, the licence) ends its description with exactly
-  one line, at the start of the line, outside any list or quote: `Release:
-  <one full sentence in plain words, capitalised, for a reader who has not seen
-  the PR>`. Only changes with no effect on data, fetcher behaviour or what is
-  shown get no line: pure CI infrastructure, refactors without effect, docs-only
-  changes, and the bots' routine data updates (`chore: update <Country> data
-  from <source>`, which are commits, not PRs). Never write `Release: none`; if in
-  doubt, write the line. If the PR changes after the line was written, rewrite
-  the line; it is read again at every build, also after the merge.
+  what is published (`scripts/build_release_note.py`, [08 § 8.13](docs/architecture/08-deploy-ops.md)).
+  Its visible part is every line that starts with `Release:` in a PR merged
+  that month, grouped by that PR's `Release-section:` line, each sentence
+  citing its PR. So every PR that a person or an agent opens and that touches
+  data, fetcher or workflow behaviour, or anything a reader sees (a new view, a
+  changed method or definition, corrected past data, a new country or variant,
+  a fetcher that is repaired, made more robust or now warns, the licence) ends
+  its description with these two lines, at the start of the line, outside any
+  list or quote:
+  `Release: <one short changelog sentence>` and
+  `Release-section: <Added | Changed | Data>`
+  (`Highlights` also exists, for the rare headline). Only changes with no
+  effect on data, fetcher behaviour or what is shown get no line: pure CI
+  infrastructure, refactors without effect, docs-only changes, and the bots'
+  routine data updates (`chore: update <Country> data from <source>`, which are
+  commits, not PRs). Never write `Release: none`; if in doubt, write the line.
+  If the PR changes after the line was written, rewrite the line; it is read
+  again at every build, also after the merge.
+  **Style: a changelog, not an explanation.** One sentence, English, verb-led or
+  "X now …" / "X can be read again", for a reader who has not seen the PR. Say
+  what changed, never why or how: no justification, no method detail in
+  parentheses, no table or file names, no PR numbers. Vary the wording; do not
+  start every Added line with "Added". Examples: `Added an A4 brief per
+  country.` · `Ireland source can be read again.` · `Switched the source for
+  <country> from ACEA to <source>.` · `Japan and South Korea now log monthly
+  hydrogen cars.` · `The Fleet tab is now calibrated per country.` · `Removed
+  the Buy Me a Coffee icon from chart captions.`
+  **Sections.** **Added** = a genuinely new feature a reader can use, not a
+  small addition to a feature that is itself new this month. **Changed** = an
+  existing view, method or licence behaves differently. **Data** = figures
+  corrected, extended or reclassified, a source that can be read again, or a
+  more robust fetcher (older PRs may still say `Release-section: Data
+  fetching`, which is treated as Data).
+  **One story, one line.** If several PRs in the same month make one feature
+  or fix, they all reuse that exact `Release:` sentence and the same
+  `Release-section:`. The script lists the sentence once and cites every PR,
+  e.g. `(#450, #452, #489)`. Leave `Release:` empty on follow-ups whose change
+  the sentence does not mention (fixes to something new this month, or a small
+  addition to it). A PR with several `Release:` lines shares its one section;
+  use that only when the PR truly belongs to two stories. A missing or unknown
+  section lands in "Other".
 - **Never commit secrets/tokens.** Fetchers use repo secrets and relays
   (`docs/architecture/07-secrets-trust.md`, `08-deploy-ops.md` §8.4); the Worker
   holds a fine-grained PAT set via `wrangler secret`.
