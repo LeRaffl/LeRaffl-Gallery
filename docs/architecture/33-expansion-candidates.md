@@ -652,6 +652,59 @@ then build `scripts/fetch_serbia.py` + a §-source doc on the Albania/Israel mod
 
 ---
 
+## Leads re-checked 2026-11 — Eurostat `road_eqr_carpda` and 🇧🇾 Belarus (#491)
+
+Two leads from comparing our list with another site's (#491). Nothing was
+copied from that site (no licence); everything below was checked at the
+source on 28 Nov 2026.
+
+**Eurostat `road_eqr_carpda`** (*New passenger cars by type of motor
+energy*). Probed: the public dissemination API answers without a key
+(`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqr_carpda?format=JSON&unit=NR&...`).
+Annual, 2013–2025, last updated 6 Oct 2026, so about a year's lag. Energy
+codes: `TOTAL`, `PET`, `PET_X_HYB`, `ELC_PET_HYB`, `ELC_PET_PI`, `DIE`,
+`DIE_X_HYB`, `ELC_DIE_HYB`, `ELC_DIE_PI`, `ELC`, `HYD_FCELL`, `GAS`, `LPG`,
+`REN_OTH`, `OTH`, `ALT`. So it does carry a BEV / PHEV / HEV split. 2025
+`ELC` / `TOTAL`, as reported:
+
+| Geo | 2025 BEV | 2025 total | BEV share |
+|---|---|---|---|
+| Albania | 5,517 | 80,567 | 6.8% |
+| Bosnia and Herzegovina | 71 | 9,964 | 0.7% |
+| Montenegro | 129 | 7,285 | 1.8% |
+| North Macedonia | — | 42,159 | no `ELC` value |
+| Serbia | 873 | 52,826 | 1.7% |
+| Kosovo | 539 | 39,378 | 1.4% |
+| Moldova | 1,990 | 55,095 | 3.6% |
+
+Caveat: "new" follows each country's own definition. Several of these totals
+are clearly first registrations including used imports (Albania 80,567 for 2025, close to the
+80,739 first registrations incl. used imports in `data/Albania.csv`;
+Kosovo is about 86% used imports, per #491; Serbia 52,826 against 16,473 new
+cars in H1 2025 from the importers' association, see Serbia above).
+So it can serve as an annual cross-check for ACEA countries and a scope-labelled
+annual series for the Western Balkans, not a monthly primary and not a
+new-car-only series there. Verdict: **lead** for annual cross-checks; not
+built.
+
+**🇧🇾 Belarus** (desk research only, not probed from a runner). Monthly
+figures exist, but only in press releases and association statements, and
+the definitions do not agree:
+
+- BAA (importers' association) via BelTA, 4 Nov 2026: almost 10,000 new
+  passenger cars sold in October 2026, about 3,400 of them electric. These
+  are sales, not registrations.
+- BETA (EV association), via sb.by, 19 Oct 2026 and proinfo.news, 17 Nov 2026:
+  traffic-police (GAI) registrations of green-plate cars. 2,665 BEV in October
+  2026, 1,295 to 4,911 per month in Jan–Sep 2026. Green plates include PHEV
+  and REEV but not parallel hybrids (e.g. Belgee X80). The two articles give
+  different September BEV figures (4,227 and 3,198).
+- "New" includes private imports under 24 months old at registration, per #491.
+
+Blockers: no table, file or API, only article prose with changing URLs; sales
+and registrations mixed; no consistent PHEV split. Verdict: **lead**,
+deferred until a published monthly table (BAA or GAI) turns up.
+
 ## Alternative axis — variant leads for countries already on the gallery
 
 Unverified leads (training-knowledge level, no fetch performed — confirm the
