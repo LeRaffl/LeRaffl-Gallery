@@ -119,6 +119,8 @@ jobs:
             data/Ireland_HDV.csv
             data/Ireland_Buses.csv
             market/ireland_top.json
+            market/ireland_months.json
+            market/ireland_snapshots.json
           message: 'chore: update Ireland data from stats.simi.ie'
           default_author: github_actions
           # Rebase over anything (manifest/source-page CI, another fetcher, a

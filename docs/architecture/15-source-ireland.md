@@ -30,7 +30,7 @@ workflow: .github/workflows/fetch-ireland.yml
 fragility_doc: docs/architecture/15-source-ireland.md
 data_file: data/Ireland.csv
 market_breakdown: market/ireland_top.json
-market_designation_note: "Makes and models as SIMI's dashboard shows them, one engine-type filter per class; any make or model the dashboard does not list counts in the class total but is not ranked."
+market_designation_note: "Makes as SIMI's dashboard shows them, one engine-type filter per class. The dashboard only ranks a whole year to date, so a month's makes are the difference of two year-to-date snapshots (exact, or the month is left out); models exist only for the months up to 2026-09."
 ---
 
 # 15 · Source: Ireland (stats.simi.ie / SIMI motorstats)
@@ -349,27 +349,68 @@ The flow was reverse-engineered with a headless Playwright trace:
    `/filter/passenger` (method, body shape, 303 status).
 3. Replicate with `requests` (cookies + `X-XSRF-TOKEN` + Inertia headers).
 
-## 10b. Top makes / models (`market/ireland_top.json`)
+## 10b. Top makes (`market/ireland_top.json`) from year-to-date snapshots
 
-The passenger dashboard also serves `carsByMake` and `carsByModel` partials
-for the stored filter, and its `engineTypes` partial lists the engine-type
-filter values (`{"value": "03", "name": "Electric"}`, …). `refresh_top()`
-maps those names through `LABEL_TO_COL` (same classes as the CSV: BEV, PHEV,
-HEV, PETROL, DIESEL — petrol and diesel since 2026-10), then per month of the trailing twelve stores the month plus one class's
-engine types and reloads both rankings. Class totals come from the unfiltered
-`carsByEngineType`; whatever the dashboard does not list is counted but not
-ranked (`market_top.REST`), and a list that exceeds its class total stops the
-refresh. ~80 filter round-trips per refresh; runs after a Whole update or when
-the top file lags, behind `market_top.guarded`. `--probe` (workflow input
-`probe`) logs the dashboard props and filter options without writing.
+The dashboard ranks makes (`carsByMake`) only for the stored filter, which is a
+whole year to date since SIMI dropped the month filter (§3) — there is no
+single-month make or model ranking any more. Two files carry what the
+fetcher derives instead:
 
-**Currently disabled by the source.** The rankings are per month and need a month
-filter, which SIMI no longer applies (§3). `refresh_top()` first checks that a
-month filter really isolates the month (`month_filter_honoured`: its engine-type
-total must equal the monthly-table total); while it does not, the refresh stops
-with a warning annotation and `market/ireland_top.json` stays as it was
-(through 2026-09). A monthly make/model source would need the monthly table with
-a `makes` filter — not built here.
+| file | content |
+|---|---|
+| `market/ireland_snapshots.json` | **Snapshots**: the complete year-to-date make list per class (BEV, PHEV, HEV, PETROL, DIESEL, FLEXFUEL, OTHERS) of **all four variants**, plus the monthly class series of the same fetch. One snapshot per month it runs through (`"2026-10"` = Jan–Oct 2026), newest 15 kept. Also `underivable`: months whose makes could not be derived, with the reason. |
+| `market/ireland_months.json` | The month store (as for every `*_months.json` fetcher): make counts per month and class. Created at the first derived month, seeded from the existing top file. |
+| `market/ireland_top.json` | The published top list (schema 3), rebuilt from the store by `market_top.build_top_monthly`. |
+
+**Capture (every fetch, no extra request).** The per-engine-type request that
+reads the month table also asks for `carsByMake` (`totalRegistrationsTable,carsByMake`,
+`carsByMake` optional). A snapshot is stored only if, per engine type, the make
+units add up exactly to that engine type's year-to-date count from the month
+table, and per class to the monthly series — an incomplete list is no snapshot
+(the month counts of the fetch are unaffected). The newest snapshot of a
+`through` month replaces the older one (it carries SIMI's latest restatements);
+once the next month is published nobody writes to it any more.
+
+**Cut-off and month reference.** `through` is the last month with data in the
+month table of the very same fetch, and the fetch is only accepted when that
+table, the engine-type breakdown and the make lists all give the same
+year-to-date. Hence a snapshot never contains part-data of a later month: the
+dashboard's daily data may run to late November (`environments[].data_up_to`,
+26/11/2026), but the year-to-date on the page — and every snapshot — ends with
+the monthly table (`environmentDate` `31/10/2026`, stored with each snapshot).
+The first snapshot (all four variants, through **2026-10**, taken 2026-11-28)
+is committed with the repair; its October month table matches the CSVs
+(passenger cars 2,480).
+
+**Derivation (`derive_month_makes`).** Make counts of month M = snapshot(M) −
+snapshot(M−1) of the same year (January: the snapshot itself). Accepted only if
+in each of the five ranked classes the makes add up **exactly** to that class's
+month total in the month table, no make shrinks, and the two snapshots are
+consecutive. SIMI restates earlier months from time to time; the difference
+then contains the restatement, the residual is non-zero, and the month is
+written to `underivable` (no guessing, nothing changes, one warning). Such a
+month stays a gap in the list (`window.missing`); the next month is derived on
+its own. A month with no snapshot before it is not derivable either — this is
+the case for **2026-10** (the first snapshot is the October one), so the list
+resumes with **2026-11**, derived on the first run after SIMI publishes it.
+`top_attempt_needed` skips every request for a month that can never be derived.
+
+**Build.** An accepted month is added to the store; `ireland_top.json` is rebuilt
+from it. The store is seeded once from the existing top file — whose single
+months only carry their top ten makes plus the rest — and `months_from_top`
+refuses to start unless every historical month rebuilds to exactly what the file
+shows, so the historical entries are kept as they are. Consequences: months
+derived from snapshots carry all their makes (top ten + the class total, as
+before) but **no models** (the dashboard has none per month), so the
+twelve-month model ranking is left empty until its whole window consists of
+models-bearing months; and the twelve-month brand ranking sums months of which
+the pre-2026-11 ones only know their top ten, so a brand that sat outside a
+month's top ten there is under-counted until those months leave the window.
+
+The workflow commits `market/ireland_snapshots.json`, `market/ireland_months.json`
+and `market/ireland_top.json`. The top refresh runs behind `market_top.guarded`
+(a warning annotation, never a failed fetch). `--probe` (workflow input `probe`)
+logs the dashboard props and filter options without writing.
 
 ## 11. What is **not** in this pipeline
 

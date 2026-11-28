@@ -7,11 +7,15 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from datetime import date
 from unittest.mock import Mock, patch
 
 import requests
 
 import fetch_ireland as fi
+import market_top
+
+fi.THROTTLE = 0
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/ireland/maintenance.json").read_text())
 
@@ -72,9 +76,22 @@ def ytd_dataset(series, year=2026):
         {"label": k, "units": [{"count": sum(v), "change": None}]} for k, v in series.items()]}
 
 
-def year_gets(variant="Whole", series=None, options=None, base=None, per_type=None):
+def makes_dataset(brands, year=2026):
+    return {"years": [year], "datasets": [
+        {"label": b, "logo": "/x.png", "units": [{"count": n, "change": None}], "shares": [0.0]}
+        for b, n in brands.items()]}
+
+
+def default_makes(count):
+    """A complete two-brand make list for an engine type with `count` YTD."""
+    return {b: n for b, n in (("ALPHA", count - count // 3), ("BETA", count // 3)) if n}
+
+
+def year_gets(variant="Whole", series=None, options=None, base=None, per_type=None,
+              makes=None):
     """The scripted GET responses fetch_year consumes: one base reload plus
-    one table per engine type."""
+    one table (and make list) per engine type. `makes` maps an engine type to
+    its make list; "omit" leaves carsByMake out of the answer."""
     series = series or SERIES
     options = options or OPTIONS
     n = max(len(v) for v in series.values())
@@ -85,7 +102,12 @@ def year_gets(variant="Whole", series=None, options=None, base=None, per_type=No
     gets = [page(variant, props)]
     for o in options:
         t = (per_type or {}).get(o["name"]) or table(series.get(o["name"], [0] * n))
-        gets.append(page(variant, {"totalRegistrationsTable": t}))
+        ytd = sum(d["count"] for d in t["datasets"][0]["data"])
+        mk = (makes or {}).get(o["name"], default_makes(ytd))
+        got = {"totalRegistrationsTable": t}
+        if mk != "omit":
+            got["carsByMake"] = makes_dataset(mk)
+        gets.append(page(variant, got))
     return gets
 
 
@@ -184,7 +206,7 @@ class SourceContractTests(unittest.TestCase):
                 self.assertEqual(first["X-Inertia-Partial-Data"],
                                  "totalRegistrationsTable,carsByEngineType,engineTypes")
                 self.assertEqual(c.s.get.call_args_list[1].kwargs["headers"]["X-Inertia-Partial-Data"],
-                                 "totalRegistrationsTable")
+                                 "totalRegistrationsTable,carsByMake")
 
     def test_months_are_per_engine_type_sums_and_cached_per_year(self):
         c = year_client()
@@ -251,38 +273,6 @@ class SourceContractTests(unittest.TestCase):
         old = page(props={"carsByEngineType": ytd_dataset(SERIES)})
         with self.assertRaisesRegex(fi.SimiSourceError, "missing requested"):
             client(old).fetch_month("Whole", 2026, 7)
-
-    def test_legacy_month_filter_is_detected_as_ignored(self):
-        c = year_client()
-        c.fetch_month("Whole", 2026, 1)                 # fill the cache
-        ignored = page(props={"carsByEngineType": ytd_dataset(SERIES)})
-        c.s.get.side_effect = [ignored]
-        c.s.patch.side_effect = [response(303, Location=fi.BASE + "/")]
-        self.assertFalse(fi.month_filter_honoured(c, 2026, 1))
-        honoured = page(props={"carsByEngineType": ytd_dataset(
-            {k: v[:1] for k, v in SERIES.items()})})
-        c.s.get.side_effect = [honoured]
-        c.s.patch.side_effect = [response(303, Location=fi.BASE + "/")]
-        self.assertTrue(fi.month_filter_honoured(c, 2026, 1))
-
-    def test_top_refresh_leaves_the_file_alone_when_months_are_ignored(self):
-        c = Mock()
-        with (tempfile.TemporaryDirectory() as td, patch.object(fi, "month_filter_honoured", return_value=False),
-              patch.object(fi.market_top, "write_top") as write):
-            csv_path = Path(td) / "Ireland.csv"
-            csv_path.write_text("period,variant\n2026-09,Whole\n")
-            with patch.dict(fi.VARIANT_CONFIG, {"Whole": {**fi.VARIANT_CONFIG["Whole"], "csv": str(csv_path)}}):
-                with self.assertRaisesRegex(RuntimeError, "no longer applies month filters"):
-                    fi.refresh_top(c)
-            write.assert_not_called()
-
-    def test_rankings_share_checked_transport_and_preserve_extra_filters(self):
-        c = client(page(props={"carsByMake": {"datasets": []}, "carsByModel": {"datasets": []}}))
-        extra = {"engine_types": [{"name": "Electric", "value": "03"}]}
-        got = c.partial("Whole", 2026, 7, "carsByMake,carsByModel", extra)
-        self.assertEqual(set(got), {"carsByMake", "carsByModel"})
-        self.assertEqual(json.loads(c.s.patch.call_args.kwargs["data"])["engine_types"], extra["engine_types"])
-        self.assertEqual(c.s.get.call_args.kwargs["headers"]["X-Inertia-Partial-Data"], "carsByMake,carsByModel")
 
     def test_error_mid_window_preserves_exact_historical_file_bytes(self):
         # Quoted multiline notes, scientific notation, unknown optional column,
@@ -447,6 +437,228 @@ class GuardTests(unittest.TestCase):
             finally:
                 os.chdir(cwd)
             self.assertEqual({p: p.read_bytes() for p in files}, files)
+
+
+# ---------------------------------------------------------------------------
+# Brand snapshots -> top makes
+# ---------------------------------------------------------------------------
+
+def snap(year, through, makes, monthly):
+    """A brand snapshot as fetch_year builds it: `makes` {class: {brand: n}},
+    `monthly` {class: [n per month so far]}; other columns are empty."""
+    full_m = {c: (list(monthly.get(c, [])) + [0] * 12)[:12] for c in fi.FUEL_COLS}
+    return {"year": year, "through": f"{year}-{through:02d}", "environment_date": "31/10/2026",
+            "monthly": full_m, "makes": {c: dict(makes.get(c, {})) for c in fi.FUEL_COLS}}
+
+
+# September: BEV 150 (A 100, B 50) after Jan-Sep; October adds A 30, B 20, C 5.
+PREV = snap(2026, 9, {"BEV": {"A": 100, "B": 50}, "PETROL": {"A": 30}},
+            {"BEV": [0] * 8 + [150], "PETROL": [0] * 8 + [30]})
+CUR = snap(2026, 10, {"BEV": {"A": 130, "B": 70, "C": 5}, "PETROL": {"A": 40}},
+           {"BEV": [0] * 8 + [150, 55], "PETROL": [0] * 8 + [30, 10]})
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_snapshot_comes_with_the_month_fetch_without_extra_requests(self):
+        c = year_client()
+        c.fetch_month("Whole", 2026, 1)
+        self.assertEqual(c.s.get.call_count, 1 + len(OPTIONS))
+        got, why = c.snapshot("Whole", 2026)
+        self.assertIsNone(why)
+        self.assertEqual(got["through"], "2026-03")
+        self.assertEqual(got["monthly"]["BEV"][:4], [10, 20, 30, 0])
+        self.assertEqual(sum(got["makes"]["BEV"].values()), 60)
+        # HEV = Petrol Electric (18) + Diesel Electric (3), brands added up
+        self.assertEqual(sum(got["makes"]["HEV"].values()), 18 + 3)
+        self.assertEqual(c.snapshot("Whole", 2026)[0], got)         # cached, no request
+        self.assertEqual(c.s.get.call_count, 1 + len(OPTIONS))
+
+    def test_incomplete_or_missing_make_lists_give_no_snapshot_but_keep_the_months(self):
+        cases = {"truncated": {"Electric": {"A": 40}}, "omitted": {"Electric": "omit"}}
+        for name, makes in cases.items():
+            with self.subTest(name):
+                c = year_client(makes=makes)
+                self.assertEqual(c.fetch_month("Whole", 2026, 2)["BEV"], 20.0)
+                got, why = c.snapshot("Whole", 2026)
+                self.assertIsNone(got)
+                self.assertTrue(why)
+
+    def test_a_make_row_of_an_unexpected_shape_gives_no_snapshot(self):
+        bad = {"years": [2026], "datasets": [{"label": "A", "units": []}]}
+        gets = year_gets()
+        gets[1] = page("Whole", {"totalRegistrationsTable": table(SERIES["Electric"]),
+                                 "carsByMake": bad})
+        c = client(*gets, patches=[response(303, Location=fi.BASE + "/")] * len(gets))
+        c.fetch_month("Whole", 2026, 1)
+        self.assertIsNone(c.snapshot("Whole", 2026)[0])
+
+    def test_exact_difference_of_two_snapshots_is_one_month(self):
+        units, total = fi.derive_month_makes(PREV, CUR, "2026-10")
+        self.assertEqual(units, {("BEV", "A", ""): 30, ("BEV", "B", ""): 20, ("BEV", "C", ""): 5,
+                                 ("PETROL", "A", ""): 10})
+        self.assertEqual(total, 65)
+
+    def test_january_is_the_snapshot_itself(self):
+        jan = snap(2027, 1, {"BEV": {"A": 7}}, {"BEV": [7]})
+        self.assertEqual(fi.derive_month_makes(None, jan, "2027-01"),
+                         ({("BEV", "A", ""): 7}, 7))
+
+    def test_a_class_that_does_not_add_up_exactly_is_refused(self):
+        # SIMI restated September between the snapshots: BEV months before
+        # October grew by 2, so the brands add up to 57 but October is 55.
+        cur = snap(2026, 10, {"BEV": {"A": 130, "B": 72, "C": 5}, "PETROL": {"A": 40}},
+                   {"BEV": [0] * 8 + [152, 55], "PETROL": [0] * 8 + [30, 10]})
+        with self.assertRaisesRegex(fi.TopDeriveError, r"BEV: .*57.*55.*residual \+2.*\+2"):
+            fi.derive_month_makes(PREV, cur, "2026-10")
+
+    def test_a_make_that_shrinks_is_refused(self):
+        cur = snap(2026, 10, {"BEV": {"A": 95, "B": 70, "C": 15}, "PETROL": {"A": 40}},
+                   {"BEV": [0] * 8 + [150, 55], "PETROL": [0] * 8 + [30, 10]})
+        with self.assertRaisesRegex(fi.TopDeriveError, "BEV A.*fell"):
+            fi.derive_month_makes(PREV, cur, "2026-10")
+
+    def test_missing_or_wrong_previous_snapshot_is_refused(self):
+        with self.assertRaisesRegex(fi.TopDeriveError, "no snapshot through 2026-09"):
+            fi.derive_month_makes(None, CUR, "2026-10")
+        with self.assertRaisesRegex(fi.TopDeriveError, "no snapshot through 2026-09"):
+            fi.derive_month_makes(snap(2026, 8, {}, {}), CUR, "2026-10")
+        with self.assertRaisesRegex(fi.TopDeriveError, "runs through 2026-10, not 2026-11"):
+            fi.derive_month_makes(CUR, CUR, "2026-11")
+
+    def test_snapshot_file_is_written_stably_and_the_newest_snapshot_of_a_month_wins(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(market_top, "MARKET_DIR", Path(td)):
+            c = Mock()
+            c._snaps = {("Whole", 2026): (CUR, None), ("Vans", 2026): (None, "no makes"),
+                        ("Whole", 2024): (PREV, None)}          # an old backfill year: skipped
+            fi.record_snapshots(c, date(2026, 11, 28))
+            first = fi.snapshots_path().read_bytes()
+            doc = json.loads(first)
+            self.assertEqual(list(doc["snapshots"]), ["2026-10"])
+            self.assertEqual(doc["snapshots"]["2026-10"]["Whole"]["taken"], "2026-11-28")
+            self.assertEqual(doc["snapshots"]["2026-10"]["Whole"]["makes"]["BEV"]["A"], 130)
+            fi.record_snapshots(c, date(2026, 12, 2))           # same data: same bytes
+            self.assertEqual(fi.snapshots_path().read_bytes(), first)
+            # a restated October replaces October (a new `taken`), September stays
+            c._snaps = {("Whole", 2026): (PREV, None)}
+            fi.record_snapshots(c, date(2026, 12, 3))
+            c._snaps = {("Whole", 2026): ({**CUR, "makes": {**CUR["makes"], "BEV": {"A": 131}}}, None)}
+            fi.record_snapshots(c, date(2026, 12, 4))
+            doc = json.loads(fi.snapshots_path().read_text())
+            self.assertEqual(sorted(doc["snapshots"]), ["2026-09", "2026-10"])
+            self.assertEqual(doc["snapshots"]["2026-10"]["Whole"]["taken"], "2026-12-04")
+            self.assertEqual(doc["snapshots"]["2026-09"]["Whole"]["taken"], "2026-12-03")
+
+    def test_the_committed_top_list_rebuilds_from_its_own_rows(self):
+        real = json.loads((market_top.MARKET_DIR / "ireland_top.json").read_text())
+        for kind in ("make", "model"):
+            got = fi.months_from_top(real, kind)
+            self.assertEqual(sorted(got), sorted(m["period"] for m in real["months"]))
+        broken = copy.deepcopy(real)
+        broken["months"][0]["classes"]["BEV"]["brands"][0]["units"] += 1
+        with self.assertRaisesRegex(RuntimeError, "cannot reproduce"):
+            fi.months_from_top(broken, "make")
+
+
+class TopRefreshTests(unittest.TestCase):
+    """refresh_top end to end in a temp market/ directory and CSV."""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.addCleanup(self.td.cleanup)
+        root = Path(self.td.name)
+        patcher = patch.object(market_top, "MARKET_DIR", root / "market")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        (root / "market").mkdir()
+        self.csv = root / "Ireland.csv"
+        self.csv.write_text("period,variant\n2026-08,Whole\n2026-09,Whole\n2026-10,Whole\n")
+        cfg = patch.dict(fi.VARIANT_CONFIG, {"Whole": {**fi.VARIANT_CONFIG["Whole"], "csv": str(self.csv)}})
+        cfg.start()
+        self.addCleanup(cfg.stop)
+        # an existing top list: Aug + Sep, top-N makes + rest, with models
+        def month(a, b, rest, model):
+            makes = {("BEV", "A", ""): a, ("BEV", "B", ""): b, ("BEV", "", ""): rest}
+            models = {("BEV", "A", "ONE"): model, ("BEV", "", ""): a + b + rest - model}
+            return makes, models
+        makes, models = {}, {}
+        for p, args in (("2026-08", (40, 30, 10, 25)), ("2026-09", (50, 20, 5, 35))):
+            mk, md = month(*args)
+            makes[p], models[p] = (mk, 200), (md, 200)
+        top = market_top.build_top_monthly("Ireland", fi.SOURCE, "2026-09", makes, fi.TOP_UNIT)
+        market_top.splice_models(top, market_top.build_top_monthly(
+            "Ireland", fi.SOURCE, "2026-09", models, fi.TOP_UNIT))
+        market_top.write_top(top, fi.top_path())
+        self.old = json.loads(fi.top_path().read_text())
+        self.client = Mock()
+        self.client.fetch_month.return_value = {"BEV": 55.0, "PETROL": 10.0}
+
+    def put_snapshots(self, *snaps):
+        doc = {"snapshots": {s["through"]: {"Whole": {k: v for k, v in s.items()
+                                                      if k not in ("year", "through")}}
+                             for s in snaps}, "underivable": {}}
+        fi.save_snapshots(doc)
+
+    def test_derived_month_is_added_and_history_is_kept_exactly(self):
+        self.put_snapshots(PREV)
+        self.client.snapshot.return_value = (CUR, None)
+        fi.refresh_top(self.client)
+        new = json.loads(fi.top_path().read_text())
+        self.assertEqual(new["as_of"], "2026-10")
+        self.assertEqual(new["months"][1:], self.old["months"])          # byte-for-byte as data
+        first = new["months"][0]
+        self.assertEqual((first["period"], first["total_registrations"]), ("2026-10", 65))
+        bev = first["classes"]["BEV"]
+        self.assertEqual([(b["brand"], b["units"]) for b in bev["brands"]],
+                         [("A", 30), ("B", 20), ("C", 5)])
+        self.assertEqual(bev["units"], 55)                              # = the class month total
+        self.assertEqual(bev["models"], [])                             # no month-level models
+        self.assertTrue(all(v["models"] for v in self.old["months"][0]["classes"].values()))
+        self.assertEqual(new["classes"]["BEV"]["models"], [])           # partial window: left out
+        self.assertEqual(new["window"]["months"], 3)
+        store = json.loads(fi.months_path().read_text())
+        self.assertEqual(sorted(store["months"]), ["2026-08", "2026-09", "2026-10"])
+
+    def test_not_derivable_month_leaves_the_list_alone_and_is_not_retried(self):
+        bad = snap(2026, 10, {"BEV": {"A": 130, "B": 72, "C": 5}, "PETROL": {"A": 40}},
+                   {"BEV": [0] * 8 + [152, 55], "PETROL": [0] * 8 + [30, 10]})
+        self.put_snapshots(PREV)
+        self.client.snapshot.return_value = (bad, None)
+        before = fi.top_path().read_bytes()
+        with self.assertRaisesRegex(RuntimeError, "not derivable"):
+            fi.refresh_top(self.client)
+        self.assertEqual(fi.top_path().read_bytes(), before)
+        self.assertFalse(fi.months_path().exists())
+        self.assertIn("2026-10", fi.load_snapshots()["underivable"])
+        self.assertFalse(fi.top_attempt_needed("2026-10"))              # no requests for it
+        fi.refresh_top(self.client)                                     # quiet no-op
+        self.assertEqual(fi.top_path().read_bytes(), before)
+
+    def test_first_snapshot_has_nothing_to_subtract_from(self):
+        self.client.snapshot.return_value = (CUR, None)
+        before = fi.top_path().read_bytes()
+        self.assertFalse(fi.top_attempt_needed("2026-10"))              # no S(2026-09): no fetch
+        fi.refresh_top(self.client)                                     # recorded, not an error
+        self.assertEqual(fi.top_path().read_bytes(), before)
+        self.assertIn("no snapshot through 2026-09", fi.load_snapshots()["underivable"]["2026-10"])
+
+    def test_attempt_needed_follows_the_snapshots(self):
+        self.put_snapshots(PREV)
+        self.assertTrue(fi.top_attempt_needed("2026-10"))
+        self.assertFalse(fi.top_attempt_needed("2026-09"))              # list already current
+        self.assertTrue(fi.top_attempt_needed("2027-01"))               # January needs no previous
+
+    def test_no_snapshot_for_the_year_is_an_error_and_writes_nothing(self):
+        self.client.snapshot.return_value = (None, "makes add up to 3")
+        before = fi.top_path().read_bytes()
+        with self.assertRaisesRegex(RuntimeError, "no brand snapshot"):
+            fi.refresh_top(self.client)
+        self.assertEqual(fi.top_path().read_bytes(), before)
+
+    def test_snapshot_must_be_for_the_csv_month(self):
+        self.put_snapshots(PREV)
+        self.client.snapshot.return_value = (snap(2026, 9, {}, {}), None)
+        with self.assertRaises(RuntimeError):
+            fi.refresh_top(self.client)
 
 
 if __name__ == "__main__":

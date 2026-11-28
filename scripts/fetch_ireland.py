@@ -73,6 +73,15 @@ month is a published number. Before anything is written the fetcher requires
     across months, month below YTD, plausible against the same month a year
     earlier, no >50% revision of an existing row unless --force).
 
+Top makes (market/ireland_top.json)
+-----------------------------------
+The same requests also carry `carsByMake` per engine type (no extra request).
+It is only available as a year-to-date list, so every fetch stores the complete
+list per class as a snapshot in market/ireland_snapshots.json, and the make
+counts of a month are the difference of two consecutive snapshots, accepted
+only when they add up exactly to the class's month total. See the section
+"Top makes ... from year-to-date snapshots" below and the architecture page.
+
 Engine-type label -> canonical column. Ireland reports HEV and ethanol/flexifuel
 natively, like Sweden:
     BEV      <- Electric
@@ -100,6 +109,7 @@ import math
 import os
 import re
 import sys
+import time
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -112,6 +122,7 @@ import market_top  # noqa: E402
 
 BASE = "https://stats.simi.ie"
 SOURCE = "stats.simi.ie"
+THROTTLE = 0.2          # seconds before every dashboard request (be polite)
 
 # Variant -> SIMI dashboard route / Inertia component / filter path / CSV.
 # Each SIMI vehicle-category dashboard uses the same session-filter flow; only
@@ -206,7 +217,7 @@ def probe_bundle(client: "SimiClient") -> None:
     y, m = previous_month()
     for props, extra in (("carsByMake,carsByModel,engineTypes,carsByEngineType", None),):
         try:
-            got = client.partial("Whole", y, m, props, extra)
+            got = client.year_partial("Whole", y, props)
             for k, v in got.items():
                 print(f"[probe] partial {k}: {json.dumps(v, ensure_ascii=False)[:1500]}")
         except Exception as e:  # noqa: BLE001
@@ -221,7 +232,7 @@ def probe_bundle(client: "SimiClient") -> None:
     # One engine-type filter guess, to see how the value must look.
     for guess in ([{"name": "Electric", "value": "Electric"}], [{"name": "Electric", "value": "E"}]):
         try:
-            got = client.partial("Whole", y, m, "carsByMake", {"engine_types": guess})
+            got = client.year_partial("Whole", y, "carsByMake", guess)
             print(f"[probe] carsByMake with engine_types={guess}: "
                   f"{json.dumps(got.get('carsByMake'), ensure_ascii=False)[:600]}")
         except Exception as e:  # noqa: BLE001
@@ -265,6 +276,7 @@ class SimiClient:
         self.s.headers.update({"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"})
         self.version = None
         self._years: dict = {}
+        self._snaps: dict = {}      # (variant, year) -> (snapshot | None, why not)
 
     def bootstrap(self) -> None:
         r = self.s.get(f"{BASE}/", allow_redirects=False, timeout=30)
@@ -290,10 +302,13 @@ class SimiClient:
     def _xsrf(self) -> str:
         return requests.utils.unquote(self.s.cookies.get("XSRF-TOKEN"))
 
-    def _request(self, variant: str, body: dict, props: str, context: str) -> dict:
+    def _request(self, variant: str, body: dict, props: str, context: str,
+                 optional: tuple = ()) -> dict:
         """Store `body` as the session filter and return the Inertia partial
         reload of the comma-separated `props` (same two calls as the page's
-        own filter form)."""
+        own filter form). Props in `optional` may be absent from the answer."""
+        if THROTTLE:
+            time.sleep(THROTTLE)
         cfg = VARIANT_CONFIG[variant]
         page_url = f"{BASE}/{cfg['route']}" if cfg["route"] else f"{BASE}/"
         p = self.s.patch(
@@ -328,7 +343,7 @@ class SimiClient:
         if not isinstance(page, dict) or page.get("component") != cfg["component"]:
             raise SimiSourceError(f"{context}: unexpected Inertia component/page")
         result = page.get("props")
-        if not isinstance(result, dict) or any(k not in result for k in props.split(",")):
+        if not isinstance(result, dict) or any(k not in result for k in props.split(",") if k not in optional):
             raise SimiSourceError(f"{context}: missing requested Inertia props; "
                                   "not an empty registration month.")
         if result.get("errors"):
@@ -336,7 +351,7 @@ class SimiClient:
         return result
 
     def year_partial(self, variant: str, year: int, props: str,
-                     engine_types: list | None = None) -> dict:
+                     engine_types: list | None = None, optional: tuple = ()) -> dict:
         """Filter exactly like the public form (year, registration type and
         optionally engine types — no month keys, SIMI ignores them) and
         return the partial reload of `props`."""
@@ -347,28 +362,7 @@ class SimiClient:
                              for o in (engine_types or [])],
         }
         return self._request(variant, body, props,
-                             f"[{variant} {year}] SIMI {props}")
-
-    def partial(self, variant: str, year: int, month: int, props: str,
-                extra: dict | None = None) -> dict:
-        """LEGACY month-filter request (make/model rankings only). SIMI no
-        longer applies `month_from`/`month_to`: the result covers the whole
-        year to date, so never read a month from it — see
-        `month_filter_honoured`."""
-        body = {
-            "years": [{"name": year, "value": year}],
-            "month_from": {"name": MONTH_NAMES[month - 1], "value": month},
-            "day_from": None,
-            "month_to": {"name": MONTH_NAMES[month - 1], "value": month},
-            "day_to": None,
-            "registration_type": {"name": "Total New Registrations", "value": "new-total"},
-            "sales_types": [], "makes": [], "models": [], "body_types": [],
-            "transmissions": [], "engine_types": [], "engine_capacities": [],
-            "colours": [], "segments": [], "counties": [],
-            **(extra or {}),
-        }
-        return self._request(variant, body, props,
-                             f"[{variant} {year}-{month:02d}] SIMI {props}")
+                             f"[{variant} {year}] SIMI {props}", optional)
 
     # -- monthly counts per engine type (the supported route) ---------------
 
@@ -395,13 +389,35 @@ class SimiClient:
             raise SimiSourceError(f"{ctx}: unmapped engine-type label {unknown[0]!r} "
                                   "— add it to LABEL_TO_COL.")
         per_type = {}
+        makes_by_col: dict[str, dict[str, int]] = {}
+        why = None            # first reason the brand snapshot cannot be taken
         for opt in options:
-            t = self.year_partial(variant, year, "totalRegistrationsTable", [opt])
+            t = self.year_partial(variant, year, "totalRegistrationsTable,carsByMake",
+                                  [opt], optional=("carsByMake",))
             per_type[opt["name"]] = parse_month_table(
                 t["totalRegistrationsTable"], year, f"{ctx} {opt['name']!r} months")
+            if why is None:
+                try:
+                    got = parse_makes(t.get("carsByMake"), sum(per_type[opt["name"]]),
+                                      f"{ctx} {opt['name']!r} makes")
+                except SimiSourceError as e:
+                    why = str(e)
+                else:
+                    col = makes_by_col.setdefault(LABEL_TO_COL[opt["name"]], {})
+                    for brand, n in got.items():
+                        col[brand] = col.get(brand, 0) + n
         months = combine_months(totals, per_type, ytd, ctx)
         self._years[key] = months
+        self._snaps[key] = build_snapshot(year, months, makes_by_col, why,
+                                          (getattr(self, "page", None) or {})
+                                          .get("props", {}).get("environmentDate"))
         return months
+
+    def snapshot(self, variant: str, year: int) -> tuple[dict | None, str | None]:
+        """(brand snapshot of the year table, why it is missing). The snapshot
+        is only ever built from the same validated fetch as the month counts."""
+        self.fetch_year(variant, year)
+        return self._snaps.get((variant, year), (None, "not fetched"))
 
     def fetch_month(self, variant: str, year: int, month: int) -> dict[str, float]:
         """One month's per-column counts ({} if the dashboard has none yet)."""
@@ -475,6 +491,60 @@ def ytd_by_column(ce, year: int, ctx: str) -> dict[str, int]:
         else:
             raise SimiSourceError(f"{ctx}: expected one year-to-date count for {label!r}")
     return out
+
+
+def parse_makes(raw, expect: int, ctx: str) -> dict[str, int]:
+    """carsByMake (one year, one engine type) -> {brand: units}. The list must
+    be complete: its units have to add up to `expect`, the year-to-date count
+    of the same engine type from the month table, or it is no snapshot."""
+    if raw is None:
+        raise SimiSourceError(f"{ctx}: the dashboard did not serve carsByMake")
+    if not isinstance(raw, dict) or not isinstance(raw.get("datasets"), list):
+        raise SimiSourceError(f"{ctx}: invalid carsByMake")
+    out: dict[str, int] = {}
+    for ds in raw["datasets"]:
+        units = ds.get("units") if isinstance(ds, dict) else None
+        if (not isinstance(ds.get("label") if isinstance(ds, dict) else None, str)
+                or not isinstance(units, list) or len(units) != 1
+                or not isinstance(units[0], dict)):
+            raise SimiSourceError(f"{ctx}: unexpected make row {ds!r:.80}")
+        n = _count(units[0].get("count"), ctx, ds["label"])
+        brand = market_top.clean(ds["label"])
+        if not brand:
+            raise SimiSourceError(f"{ctx}: make row without a name")
+        if n:
+            out[brand] = out.get(brand, 0) + n
+    if sum(out.values()) != expect:
+        raise SimiSourceError(f"{ctx}: makes add up to {sum(out.values())} but the "
+                              f"engine type has {expect} year-to-date; the list is not complete.")
+    return out
+
+
+def build_snapshot(year: int, months: dict, makes_by_col: dict, why: str | None,
+                   environment_date) -> tuple[dict | None, str | None]:
+    """One year table -> the brand snapshot (or None and the reason).
+
+    A snapshot is "year to date through month `through`", where `through` is
+    the last month the same fetch's month table has data for. Because the
+    fetch is only accepted when the month table, the engine-type breakdown and
+    (here) the make lists all add up to the same year-to-date, the brands
+    can never contain a month the table does not have (no November part-data
+    in an October snapshot)."""
+    if why:
+        return None, why
+    if not months:
+        return None, "the year has no registrations yet"
+    through = max(months)
+    monthly = {c: [int(months.get(i, {}).get(c, 0)) for i in range(1, 13)] for c in FUEL_COLS}
+    for c in FUEL_COLS:
+        if sum(makes_by_col.get(c, {}).values()) != sum(monthly[c]):
+            return None, f"{c}: makes add up to {sum(makes_by_col.get(c, {}).values())}, months to {sum(monthly[c])}"
+    return {
+        "year": year, "through": f"{year}-{through:02d}",
+        "environment_date": environment_date if isinstance(environment_date, str) else None,
+        "monthly": monthly,
+        "makes": {c: dict(sorted(makes_by_col.get(c, {}).items())) for c in FUEL_COLS},
+    }, None
 
 
 def combine_months(totals: list[int], per_type: dict[str, list[int]],
@@ -656,99 +726,256 @@ def csv_has_period(csv_path: str, period: str, variant: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Top makes / models (market/ireland_top.json)
+# Top makes (market/ireland_top.json) from year-to-date snapshots
 # ---------------------------------------------------------------------------
 #
-# NOTE (2026-11): SIMI stopped applying month filters; the rankings below are
-# only refreshed while a month filter demonstrably isolates a month
-# (month_filter_honoured), otherwise the existing top list is left untouched.
+# SIMI stopped applying month filters (2026-11), so the dashboard can only rank
+# makes (carsByMake) for a whole year to date, never for a single month. Every
+# fetch therefore stores the complete year-to-date make list of each class —
+# one carsByMake answer per engine type, requested together with the month
+# table, so it costs no extra request — as a SNAPSHOT in
+# market/ireland_snapshots.json, keyed by the month it runs through:
 #
-# The passenger dashboard ranks makes (carsByMake) and models (carsByModel) for
-# whatever filter is stored — including an engine-type filter whose options
-# the page itself serves as the `engineTypes` partial ({"value": "03",
-# "name": "Electric"}, …). Per month and electrified class (BEV / PHEV / HEV,
-# labels mapped with LABEL_TO_COL exactly like the CSV) that is one filtered
-# reload; the class total comes from the unfiltered carsByEngineType, and any
-# make the dashboard does not list counts as the unranked rest.
+#   snapshot "2026-10" = Jan..Oct 2026 per class and make, plus the monthly
+#                        class series of the very same fetch.
+#
+# `through` is the last month of that fetch's month table, and the fetch is
+# only accepted when the makes, the month table and the engine-type breakdown
+# add up to the same year to date — so a snapshot never contains part-data of
+# the month after `through`. Make counts of month M are the difference of the
+# snapshots M and M-1 (January: the snapshot itself). They are accepted only
+# when, in every ranked class, the makes add up EXACTLY to that class's month
+# total of the month table; SIMI restates earlier months now and then, and
+# then the difference contains the restatement — the month is recorded as
+# "underivable" and the existing top list is left alone (no guessing).
+# Accepted months are appended to market/ireland_months.json (the month store
+# every `*_months.json` fetcher uses) and market/ireland_top.json is rebuilt
+# from it. The store is seeded once from the existing top list, whose older
+# months only carry their top ten makes + the rest, and which is reproduced
+# exactly before anything is added. The dashboard has no month-level models,
+# so months derived this way have none and the twelve-month model ranking is
+# left out until every month of its window has them.
 
 TOP_SLUG = "ireland"
-TOP_UNIT = "registrations (SIMI make / model as shown on stats.simi.ie)"
+TOP_UNIT = "registrations (SIMI make as shown on stats.simi.ie)"
 TOP_CLASSES = ("BEV", "PHEV", "HEV", "PETROL", "DIESEL")
+SNAPSHOT_KEEP = 15            # newest snapshot months kept in the file
 
 
-def top_units_from(datasets: list, cls: str, kind: str) -> dict:
-    """carsByMake / carsByModel datasets → {(class, brand, model): n}."""
-    out: dict = {}
-    for ds in datasets or []:
-        n = int((ds.get("units") or [{}])[0].get("count") or 0)
-        if not n:
+def snapshots_path() -> Path:
+    return market_top.MARKET_DIR / f"{TOP_SLUG}_snapshots.json"
+
+
+def months_path() -> Path:
+    return market_top.MARKET_DIR / f"{TOP_SLUG}_months.json"
+
+
+def top_path() -> Path:
+    return market_top.MARKET_DIR / f"{TOP_SLUG}_top.json"
+
+
+class TopDeriveError(RuntimeError):
+    """A month's make counts cannot be derived exactly from the snapshots."""
+
+
+def load_snapshots() -> dict:
+    try:
+        doc = json.loads(snapshots_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        doc = {}
+    doc.setdefault("snapshots", {})
+    doc.setdefault("underivable", {})
+    return doc
+
+
+def save_snapshots(doc: dict) -> bool:
+    """Write the file (newest SNAPSHOT_KEEP months, one month per line, byte
+    stable). True if it changed."""
+    keep = sorted(doc["snapshots"])[-SNAPSHOT_KEEP:]
+    def line(v) -> str:
+        return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    text = ('{"country":"Ireland","source":%s,\n'
+            '"note":"generated by scripts/fetch_ireland.py - year-to-date make counts per '
+            'class, complete lists, one snapshot per month they run through; never hand-edit",\n'
+            '"snapshots":{\n%s\n},\n"underivable":%s}\n') % (
+        line(SOURCE), ",\n".join(f"{line(k)}:{line(doc['snapshots'][k])}" for k in keep),
+        line(dict(sorted(doc["underivable"].items()))))
+    path = snapshots_path()
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def record_snapshots(client: "SimiClient", today: date | None = None) -> None:
+    """Store the snapshot of every variant-year this run fetched (the newest
+    snapshot of a `through` month wins — it carries SIMI's latest restatements;
+    a month's snapshot stops changing once the next month is published)."""
+    today = today or date.today()
+    doc = load_snapshots()
+    for (variant, year), (snap, why) in sorted(client._snaps.items()):
+        if year < today.year - 1:
+            continue                    # an old backfill year, not a live snapshot
+        if snap is None:
+            print(f"[{variant} {year}] no brand snapshot: {why}")
             continue
-        if kind == "make":
-            key = (cls, market_top.clean(ds.get("label")), "")
-        else:
-            lab = ds.get("labels") or {}
-            b = market_top.clean(lab.get("make"))
-            key = (cls, b, market_top.strip_brand(b, market_top.clean(lab.get("model"))))
-        out[key] = out.get(key, 0) + n
+        entry = doc["snapshots"].setdefault(snap["through"], {})
+        body = {k: v for k, v in snap.items() if k not in ("year", "through")}
+        old = entry.get(variant) or {}
+        same = all(old.get(k) == v for k, v in body.items())
+        entry[variant] = {"taken": old["taken"] if same else today.isoformat(), **body}
+        print(f"[{variant} {year}] brand snapshot through {snap['through']} "
+              f"({'unchanged' if same else 'stored'})")
+    if save_snapshots(doc):
+        print(f"market/{snapshots_path().name}: updated")
+
+
+def derive_month_makes(prev: dict | None, cur: dict, period: str) -> tuple[dict, int]:
+    """({(class, brand, ""): units}, month total) of `period`: the difference
+    of the snapshot through `period` (`cur`) and the one before (`prev`; none
+    needed in January). Raises TopDeriveError unless every ranked class adds
+    up exactly to its month total in `cur`'s own month table."""
+    y, m = map(int, period.split("-"))
+    if cur.get("through") != period or cur.get("year") != y:
+        raise TopDeriveError(f"snapshot runs through {cur.get('through')}, not {period}")
+    if m > 1:
+        want = f"{y}-{m - 1:02d}"
+        if not prev or prev.get("through") != want:
+            raise TopDeriveError(f"no snapshot through {want} to subtract")
+    else:
+        prev = None
+    units: dict = {}
+    for cls in TOP_CLASSES:
+        expected = cur["monthly"][cls][m - 1]
+        now, before = cur["makes"].get(cls, {}), (prev or {}).get("makes", {}).get(cls, {})
+        listed = 0
+        for brand in sorted(set(now) | set(before)):
+            d = now.get(brand, 0) - before.get(brand, 0)
+            if d < 0:
+                raise TopDeriveError(f"{cls} {brand}: year to date fell by {-d} between the "
+                                     "snapshots (SIMI restated earlier months)")
+            if d:
+                units[(cls, brand, "")] = d
+                listed += d
+        if listed != expected:
+            drift = (sum(cur["monthly"][cls][:m - 1]) - sum(prev["monthly"][cls][:m - 1])
+                     if prev else 0)
+            raise TopDeriveError(
+                f"{cls}: the makes add up to {listed} but the month total is {expected} "
+                f"(residual {listed - expected:+d}; months before {period} changed by "
+                f"{drift:+d} since the previous snapshot)")
+    return units, sum(cur["monthly"][c][m - 1] for c in FUEL_COLS)
+
+
+def months_from_top(doc: dict, kind: str) -> dict:
+    """{period: ({(class, brand, model): n}, total)} of an existing top file's
+    single months — `kind` "make" rows (top-ten makes + the rest) or "model"
+    rows — refusing the file unless every month rebuilds to exactly what it
+    shows (historical entries must survive byte for byte)."""
+    out = {}
+    for m in doc.get("months") or []:
+        units: dict = {}
+        shown: dict = {}
+        for cls, v in (m.get("classes") or {}).items():
+            rows = v.get("brands" if kind == "make" else "models") or []
+            for r in rows:
+                units[(cls, r["brand"], r.get("model", ""))] = r["units"]
+            if v["units"] > sum(r["units"] for r in rows):
+                units[(cls, market_top.REST, "")] = v["units"] - sum(r["units"] for r in rows)
+            shown[cls] = {k: x for k, x in v.items()
+                          if (k != "models") == (kind == "make") or k in ("units", "share_of_market")}
+        rebuilt = market_top._classes(units, m["total_registrations"],
+                                      market_top.TOP_BRANDS_MONTH, market_top.TOP_MODELS_MONTH)
+        if {c: {k: x for k, x in v.items() if k in shown[c]} for c, v in rebuilt.items()} != shown:
+            raise RuntimeError(f"cannot reproduce the {kind} rows of {m['period']} in the "
+                               "existing top file from themselves; refusing to rebuild it")
+        out[m["period"]] = (units, m["total_registrations"])
     return out
 
 
-def with_rest(units: dict, cls: str, total: int, what: str) -> dict:
-    listed = sum(units.values())
-    if listed > total:
-        raise RuntimeError(f"{cls} {what}: listed {listed} > class total {total}")
-    return {**units, (cls, market_top.REST, ""): total - listed}
-
-
-def collect_top(client: "SimiClient", periods: list[str]) -> tuple[dict, dict]:
-    """(make months, model months) for build_top_monthly / splice_models."""
-    y0, m0 = map(int, periods[-1].split("-"))
-    options = client.partial("Whole", y0, m0, "engineTypes").get("engineTypes") or []
-    by_class = {c: [o for o in options if LABEL_TO_COL.get(o.get("name")) == c]
-                for c in TOP_CLASSES}
-    if not by_class["BEV"]:
-        raise RuntimeError(f"no 'Electric' engine type in {options}")
-    makes, models = {}, {}
-    for p in periods:
-        y, m = map(int, p.split("-"))
-        cols = client.fetch_month("Whole", y, m)
-        total = int(sum(cols.values()))
-        if not total:
-            continue
-        mk, md = {}, {}
-        for cls in TOP_CLASSES:
-            n_cls = int(cols.get(cls, 0))
-            if not n_cls or not by_class[cls]:
-                continue
-            got = client.partial("Whole", y, m, "carsByMake,carsByModel",
-                                 {"engine_types": [{"value": o["value"], "name": o["name"]}
-                                                   for o in by_class[cls]]})
-            mk.update(with_rest(top_units_from((got.get("carsByMake") or {}).get("datasets"),
-                                               cls, "make"), cls, n_cls, "makes"))
-            md.update(with_rest(top_units_from((got.get("carsByModel") or {}).get("datasets"),
-                                               cls, "model"), cls, n_cls, "models"))
-        makes[p], models[p] = (mk, total), (md, total)
-    return makes, models
+def top_attempt_needed(prev_period: str) -> bool:
+    """Is a top-list update for `prev_period` worth any request? Not when the
+    list is current, when that month was recorded as underivable, or when the
+    snapshot before it does not exist (the difference could never be taken)."""
+    if market_top.top_is_current(top_path(), prev_period):
+        return False
+    doc = load_snapshots()
+    if prev_period in doc["underivable"]:
+        return False
+    y, m = map(int, prev_period.split("-"))
+    return m == 1 or "Whole" in doc["snapshots"].get(f"{y}-{m - 1:02d}", {})
 
 
 def refresh_top(client: "SimiClient") -> None:
+    """Add the newest month's make ranking to the top list (see above)."""
     csv_path = VARIANT_CONFIG["Whole"]["csv"]
     with open(csv_path, newline="", encoding="utf-8") as f:
         have = sorted(r["period"] for r in csv.DictReader(f)
                       if r.get("variant", "Whole") == "Whole")
     target = have[-1]
     ty, tm = map(int, target.split("-"))
-    if not month_filter_honoured(client, ty, tm):
-        raise RuntimeError("stats.simi.ie no longer applies month filters, so per-month "
-                           "make/model rankings are unavailable (the dashboard only ranks "
-                           "the whole year to date); the existing top list is kept.")
-    periods = [p for p in market_top.month_window(target) if p in have]
-    makes, models = collect_top(client, periods)
-    top = market_top.build_top_monthly("Ireland", SOURCE, target, makes, TOP_UNIT)
-    market_top.splice_models(top, market_top.build_top_monthly(
-        "Ireland", SOURCE, target, models, TOP_UNIT))
-    path = market_top.MARKET_DIR / f"{TOP_SLUG}_top.json"
+    if market_top.top_is_current(top_path(), target):
+        print(f"{top_path().name}: already current for {target}")
+        return
+    doc = load_snapshots()
+    if target in doc["underivable"]:
+        print(f"{top_path().name}: {target} was recorded as underivable "
+              f"({doc['underivable'][target]}); leaving the list alone")
+        return
+    cur, why = client.snapshot("Whole", ty)
+    if cur is None:
+        raise RuntimeError(f"no brand snapshot for {ty}: {why}")
+    prev = doc["snapshots"].get(f"{ty}-{tm - 1:02d}" if tm > 1 else "", {}).get("Whole")
+    if prev:
+        prev = {"year": ty, "through": f"{ty}-{tm - 1:02d}", **prev}
+    elif tm > 1:
+        doc["underivable"][target] = (f"no snapshot through {ty}-{tm - 1:02d}: this month's makes "
+                                      "cannot be separated from the year to date")
+        save_snapshots(doc)
+        print(f"{top_path().name}: {target} not derivable, {doc['underivable'][target]}")
+        return
+    try:
+        units, total = derive_month_makes(prev, cur, target)
+    except TopDeriveError as e:
+        doc["underivable"][target] = str(e)
+        save_snapshots(doc)
+        raise RuntimeError(f"make ranking of {target} not derivable, existing list kept: {e}")
+    if total != sum(client.fetch_month("Whole", ty, tm).values()):
+        raise RuntimeError(f"{target}: month total of the snapshot differs from the CSV fetch")
+    try:
+        old_top = json.loads(top_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old_top = {}
+    store = months_path()
+    monthly = market_top.load_store(store)
+    if not monthly:
+        monthly = months_from_top(old_top, "make")
+    models = months_from_top(old_top, "model")      # months already in the file, as shown
+    monthly[target] = (units, total)
+    market_top.save_store(store, monthly, "Ireland", SOURCE)
+    top = market_top.build_top_monthly("Ireland", SOURCE, target, monthly, TOP_UNIT)
+    window = [p for p in market_top.month_window(target) if p in monthly]
+    with_models = {p: models[p] for p in window if p in models}
+    if with_models:
+        market_top.splice_models(top, market_top.build_top_monthly(
+            "Ireland", SOURCE, target, with_models, TOP_UNIT))
+    if len(with_models) < len(window):
+        # The dashboard has no month-level models, so a month derived from
+        # snapshots has none: a twelve-month model ranking would be a partial one.
+        for v in top["classes"].values():
+            v["models"] = []
+    path = top_path()
     market_top.report(top, path, market_top.write_top(top, path))
+
+
+def refresh_brands(client: "SimiClient", want_top: bool) -> None:
+    """Snapshots of what this run fetched, then (if wanted) the top list."""
+    if want_top:
+        client.fetch_year("Whole", previous_month()[0])      # cached if already fetched
+    record_snapshots(client)
+    if want_top:
+        refresh_top(client)
 
 
 def collect_variant(client: "SimiClient", variant: str, start, end) -> tuple[dict, dict]:
@@ -775,16 +1002,6 @@ def run_variant(client: "SimiClient", variant: str, start, end, force: bool = Fa
     check_rows(variant, new_rows, read_existing(cfg["csv"]), ytd, force)
     added, updated = upsert_csv(cfg["csv"], new_rows)
     print(f"[{variant}] {added} added, {updated} updated -> {cfg['csv']}")
-
-
-def month_filter_honoured(client: "SimiClient", y: int, m: int) -> bool:
-    """True when a month filter on the dashboard really isolates month m: its
-    engine-type total must equal the month total of the monthly table."""
-    month_total = sum(client.fetch_month("Whole", y, m).values())
-    got = client.partial("Whole", y, m, "carsByEngineType")["carsByEngineType"]
-    filtered = sum(int((ds.get("units") or [{}])[0].get("count") or 0)
-                   for ds in got.get("datasets") or [])
-    return bool(month_total) and filtered == month_total
 
 
 def main() -> None:
@@ -828,8 +1045,7 @@ def main() -> None:
         for v in [v for v in targets if v not in pending]:
             print(f"[{v}] CSV already has {prev_period}; skipping.")
         targets = pending
-    top_path = market_top.MARKET_DIR / f"{TOP_SLUG}_top.json"
-    top_stale = not market_top.top_is_current(top_path, prev_period)
+    top_stale = top_attempt_needed(prev_period)
     if not targets and not top_stale:
         print("All requested variants are current; nothing to do.")
         return
@@ -851,8 +1067,9 @@ def main() -> None:
         cfg = VARIANT_CONFIG[variant]
         added, updated = upsert_csv(cfg["csv"], new_rows)
         print(f"[{variant}] {added} added, {updated} updated -> {cfg['csv']}")
-    if "Whole" in targets or top_stale:
-        market_top.guarded(refresh_top, client)
+    # Brand snapshots of everything fetched; the top list when Whole is new or
+    # the list is behind and a month can still be derived.
+    market_top.guarded(refresh_brands, client, "Whole" in targets or top_stale)
 
 
 if __name__ == "__main__":
