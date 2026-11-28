@@ -4065,7 +4065,10 @@ const VIEW_START_YEAR = 2015;
       '<div class="upd-meta">'+meta.join(' · ')+'</div></div></li>';
   }
   function siteRow(e, ref){
-    var link = e.pr ? '<a href="https://github.com/LeRaffl/LeRaffl-Gallery/pull/'+encodeURIComponent(e.pr)+'" target="_blank" rel="noopener">#'+esc(e.pr)+' ↗</a>' : '';
+    var nums = (e.prs && e.prs.length) ? e.prs : (e.pr ? [e.pr] : []);
+    var link = nums.map(function(n){
+      return '<a href="https://github.com/LeRaffl/LeRaffl-Gallery/pull/'+encodeURIComponent(n)+'" target="_blank" rel="noopener">#'+esc(n)+' ↗</a>';
+    }).join(' ');
     return '<li class="upd-row"><time class="upd-date" datetime="'+esc(e.date)+'">'+esc(day(e.date,ref))+'</time>'+
       '<div class="upd-body"><div class="upd-line">'+esc(e.headline)+'</div>'+
       (link?'<div class="upd-meta">'+link+'</div>':'')+'</div></li>';

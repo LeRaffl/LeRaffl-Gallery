@@ -14,7 +14,7 @@ more" opens up to twenty:
 | Column | One row is | Comes from |
 |---|---|---|
 | **New figures** | one country on one day (UTC): new month(s), new country, new series (variant), new fuel column, or revised figures; the variants touched, the source, links to **Numbers** (`#rawdata?c=<Country>`) and the **Source** page (`sources/<slug>.html`) | the diffs of `data/<Country>[_<Variant>].csv` |
-| **On the site** | one merged pull request's `Release:` line, linking the PR | the PR body, the same line the monthly release note uses |
+| **On the site** | one distinct `Release:` sentence, linking every PR that used it | the PR body, the same line the monthly release note uses |
 
 Kinds, in the `kind` field of each data entry:
 
@@ -45,8 +45,10 @@ columns were added, if any.
    `sources/schedule.json`, which the same workflow builds one step earlier.
 4. `gh pr list --state merged --search merged:>=<60 days>` gives the PR
    bodies; every line that **starts** with `Release:` becomes a site entry
-   (AGENTS.md, "Conventions"); the `Release-section:` line that groups the
-   monthly release note is ignored here ([08 § 8.13](08-deploy-ops.md#813-monthly-release-note)).
+   (AGENTS.md, "Conventions"). The same sentence in several PRs is listed
+   once and cites all of them (`prs`, and `pr` for the first), matching the
+   monthly release note. The `Release-section:` line is ignored here
+   ([08 § 8.13](08-deploy-ops.md#813-monthly-release-note)).
 5. Merge with the previous `sources/updates.json`: fresh entries win inside
    the window, older ones are carried over, at most 80 entries are kept.
 
@@ -94,11 +96,12 @@ to skip the PR half, `--stdout` to only print). Tests:
       "variants": ["Whole"], "source": "TÜİK", "commit": "6069026164f2" },
     { "date": "2026-11-21", "time": "2026-11-21T15:26:59Z", "type": "site",
       "kind": "site", "headline": "Finland's charts now show hybrids …",
-      "title": "feat(fi): HEV for Finland …", "pr": 461 }
+      "title": "feat(fi): HEV for Finland …", "pr": 461, "prs": [461] }
   ]
 }
 ```
 
-`pr` is optional on data entries. Generated, do not hand-edit (AGENTS.md
+`pr` is optional on data entries. A site entry has `pr` (the first PR, for older
+readers) and `prs` (every PR that used the sentence, in number order). Generated, do not hand-edit (AGENTS.md
 invariant 1 covers all of `sources/`). To change wording or rules, edit the
 script, run it, and extend the test.
