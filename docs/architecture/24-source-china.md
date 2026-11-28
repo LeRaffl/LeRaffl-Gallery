@@ -26,8 +26,8 @@ column_map:
   ICE: combustion (not split into Petrol/Diesel)
 caveats:
 - The source reports combustion as one aggregate figure, so the ICE column is what it publishes — there
-  is no petrol/diesel split and those columns stay empty. OTHERS is empty for the same reason (not 0):
-  CPCA has no Other category. A 2026-08 cleanup had zeroed a spread, unsourced Other series and left
+  is no petrol/diesel split and those columns stay empty. OTHERS is empty for the same reason, not 0,
+  because CPCA has no Other category. A 2026-08 cleanup had zeroed a spread, unsourced Other series and left
   a typo `.0` at 2022-01; those cells are empty as of #429.
 - 'CPCA''s combustion bucket (常规燃油) includes full hybrids, so China has no HEV column at all. A like-for-like
   BEV-share comparison with a country that splits HEV out is fine, but an ICE-share comparison is not:
