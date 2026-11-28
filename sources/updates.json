@@ -18,6 +18,18 @@
   },
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T20:59:14Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Linked the CleanTechnica article with Ray Wills on hybrids as a waypoint.",
+   "title": "About: link the November CleanTechnica article with Ray Wills",
+   "pr": 510,
+   "prs": [
+    510
+   ]
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T20:34:31Z",
    "type": "site",
    "kind": "site",
@@ -1274,23 +1286,6 @@
    ],
    "source": "DIV",
    "commit": "85ba4a712241"
-  },
-  {
-   "date": "2026-11-02",
-   "time": "2026-11-02T23:52:23Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Paraguay",
-   "flag": "🇵🇾",
-   "slug": "paraguay",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used",
-   "variants": [
-    "Whole",
-    "Used"
-   ],
-   "source": "DNIT customs import declarations",
-   "commit": "e3e611ccefbc"
   }
  ]
 }
