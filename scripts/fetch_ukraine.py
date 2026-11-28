@@ -113,8 +113,9 @@ import json
 import os
 import re
 import sys
+import time
 import zipfile
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import requests
@@ -174,6 +175,19 @@ HTTP_HEADERS = {
                    "+https://leraffl.github.io/LeRaffl-Gallery/)"),
 }
 MIN_MONTH_FRACTION = 0.4
+
+# data.gov.ua sits behind Cloudflare and answers the runners with 403/5xx now
+# and then (2026-10: 500/503, 2026-11-23: 403 on package_show). One bad answer
+# must not cost a poll, so the package listing is asked up to PACKAGE_ATTEMPTS
+# times with a growing pause. The shared http_retry session already retries
+# 429/5xx and dropped connections on its own; a 403 is not covered there (it is
+# an answer, not a blip), so it is retried here, a few times and slowly.
+PACKAGE_ATTEMPTS = 3
+PACKAGE_BACKOFF = 20.0            # seconds; pauses 20, 40, … between attempts
+RETRY_HTTP = frozenset({403, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524})
+# The portal's own "complete through" signal: a dataset nobody has touched for
+# this long is reported (the MIA stopped refreshing after 2026-09-01).
+STALE_AFTER_DAYS = 45
 MAX_UNKNOWN_FUEL_SHARE = 0.02
 
 REPO = Path(__file__).resolve().parent.parent
@@ -397,11 +411,86 @@ def year_of_resource(res: dict) -> int | None:
     return None
 
 
-def list_year_urls(session: requests.Session) -> dict[int, str]:
-    r = session.get(PACKAGE_URL, timeout=120)
-    r.raise_for_status()
+def fetch_package(session: requests.Session, *, attempts: int = PACKAGE_ATTEMPTS,
+                  backoff: float | None = None, sleep=time.sleep) -> dict:
+    """CKAN package_show result, retried on 403/429/5xx and connection errors."""
+    backoff = PACKAGE_BACKOFF if backoff is None else backoff
+    last = ""
+    for n in range(1, attempts + 1):
+        try:
+            r = session.get(PACKAGE_URL, timeout=120)
+            if r.status_code not in RETRY_HTTP:
+                r.raise_for_status()
+                return r.json()["result"]
+            last = f"HTTP {r.status_code}"
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = f"{type(e).__name__}: {e}"
+        if n < attempts:
+            pause = backoff * n
+            print(f"data.gov.ua package_show: {last} (attempt {n}/{attempts}) — "
+                  f"retrying in {pause:.0f}s", flush=True)
+            sleep(pause)
+    sys.exit(f"data.gov.ua package_show failed {attempts} times in a row ({last}) — "
+             "the portal (Cloudflare) is not answering this runner; nothing was "
+             "written, the next scheduled run tries again. A source that never "
+             "answers for days is a portal problem, not a parser one.")
+
+
+def _stamp(value: str | None) -> datetime | None:
+    """CKAN stamps are naive UTC ISO strings; None when absent or unreadable."""
+    try:
+        return datetime.fromisoformat(value[:19]) if value else None
+    except ValueError:
+        return None
+
+
+def resource_stamps(pkg: dict) -> dict[int, datetime]:
+    """Last-modified (or created) stamp of the newest resource per year."""
     best: dict[int, tuple[str, str]] = {}
-    for res in r.json()["result"]["resources"]:
+    for res in pkg["resources"]:
+        y = year_of_resource(res)
+        if y is None:
+            continue
+        stamp = res.get("last_modified") or res.get("created") or ""
+        if y not in best or stamp > best[y][0]:
+            best[y] = (stamp, res["url"])
+    return {y: t for y, (st, _) in best.items() if (t := _stamp(st))}
+
+
+def source_age_days(pkg: dict, now: datetime | None = None) -> tuple[int, datetime] | None:
+    """Days since the portal last changed the dataset or its newest yearly file."""
+    stamps = [t for t in (_stamp(pkg.get("metadata_modified")),
+                          *resource_stamps(pkg).values()) if t]
+    if not stamps:
+        return None
+    last = max(stamps)
+    return ((now or datetime.now(timezone.utc).replace(tzinfo=None)) - last).days, last
+
+
+def warn_if_stale(pkg: dict, now: datetime | None = None) -> bool:
+    got = source_age_days(pkg, now)
+    if got is None or got[0] <= STALE_AFTER_DAYS:
+        return False
+    days, last = got
+    print(f"::warning::MIA source is stale: data.gov.ua last changed the dataset "
+          f"{days} days ago ({last:%Y-%m-%d}), over the {STALE_AFTER_DAYS}-day limit. "
+          "No new month can appear until the MIA uploads again; runs stay no-ops.")
+    return True
+
+
+def file_predates_month_end(pkg: dict, target: str) -> datetime | None:
+    """The yearly file of `target` when the portal says it was uploaded before
+    that month ended — it cannot hold the whole month, so downloading ~160 MB
+    to learn that is pointless. None when it may (or when unknown)."""
+    year, month = int(target[:4]), int(target[5:7])
+    stamp = resource_stamps(pkg).get(year)
+    month_end = datetime(year + month // 12, month % 12 + 1, 1)
+    return stamp if stamp and stamp < month_end else None
+
+
+def years_from_package(pkg: dict) -> dict[int, str]:
+    best: dict[int, tuple[str, str]] = {}
+    for res in pkg["resources"]:
         y = year_of_resource(res)
         if y is None:
             continue
@@ -409,6 +498,10 @@ def list_year_urls(session: requests.Session) -> dict[int, str]:
         if y not in best or stamp > best[y][0]:
             best[y] = (stamp, res["url"])
     return {y: u for y, (_, u) in best.items()}
+
+
+def list_year_urls(session: requests.Session, pkg: dict | None = None) -> dict[int, str]:
+    return years_from_package(pkg if pkg is not None else fetch_package(session))
 
 
 def ingest_year(session, url: str, agg: Aggregator) -> tuple[int, date | None, date | None]:
@@ -705,7 +798,15 @@ def main() -> int:
         urls.append(args.from_agg)
     else:
         session = make_session()
-        years = list_year_urls(session)
+        pkg = fetch_package(session)
+        warn_if_stale(pkg)
+        late = None if (args.force or backfill) else file_predates_month_end(pkg, target)
+        if late:
+            print(f"{target} is not published yet: the portal's {target[:4]} file was "
+                  f"last uploaded {late:%Y-%m-%d %H:%M} UTC, before the month ended — "
+                  "skipping the download, will retry on the next scheduled run.")
+            return emit(args, set())
+        years = list_year_urls(session, pkg)
         print("Yearly files on the portal:", {y: u.rsplit('/', 1)[-1] for y, u in sorted(years.items())})
         first = int(args.backfill_from[:4]) if backfill else int(target[:4]) - 1
         newest_all: date | None = None

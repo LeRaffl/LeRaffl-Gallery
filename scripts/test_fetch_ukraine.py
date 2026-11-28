@@ -15,7 +15,7 @@ import io
 import sys
 import tempfile
 import zipfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -240,6 +240,134 @@ def test_market_top_used_has_its_own_table():
                                                 "units": 1, "share_of_class": 1.0}]
     assert top["classes"]["HEV"]["units"] == 1                     # the combined Hybrid
     assert fu.build_top(agg, "2026-08")["classes"]["BEV"]["brands"][0]["brand"] == "BYD"
+
+
+class _Resp:
+    def __init__(self, code, result=None):
+        self.status_code, self._result = code, result
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise fu.requests.HTTPError(f"{self.status_code} Error")
+
+    def json(self):
+        return {"result": self._result}
+
+
+class _Session:
+    """Plays a script of responses/exceptions for package_show."""
+    def __init__(self, *script):
+        self.script, self.calls = list(script), 0
+
+    def get(self, url, timeout=None):
+        self.calls += 1
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+PKG = {"metadata_modified": "2026-09-01T11:06:18.663799",
+       "resources": [
+           {"name": "reestrTZ2025", "url": "https://x/reestrtz2025.zip",
+            "last_modified": "2026-05-08T08:49:11.714256"},
+           {"name": "reestrTZ2026", "url": "https://x/reestrtz2026.zip",
+            "last_modified": "2026-09-01T11:02:10.508375"}]}
+
+
+def _fetch(session, **kw):
+    pauses = []
+    kw.setdefault("backoff", 20.0)
+    return fu.fetch_package(session, sleep=pauses.append, **kw), pauses
+
+
+def test_package_retries_403_and_5xx_then_succeeds():
+    s = _Session(_Resp(403), _Resp(503), _Resp(200, PKG))
+    got, pauses = _fetch(s)
+    assert got is PKG and s.calls == 3 and pauses == [20.0, 40.0]
+
+
+def test_package_retries_connection_errors():
+    s = _Session(fu.requests.ConnectionError("reset"), fu.requests.Timeout("slow"),
+                 _Resp(200, PKG))
+    got, pauses = _fetch(s)
+    assert got is PKG and s.calls == 3 and len(pauses) == 2
+
+
+def test_package_gives_up_loudly_after_three_attempts():
+    s = _Session(_Resp(403), _Resp(403), _Resp(403))
+    try:
+        _fetch(s)
+    except SystemExit as e:
+        assert "failed 3 times" in str(e) and "HTTP 403" in str(e)
+    else:
+        raise AssertionError("expected SystemExit")
+    assert s.calls == 3
+
+
+def test_package_does_not_retry_a_plain_404():
+    s = _Session(_Resp(404))
+    try:
+        _fetch(s)
+    except fu.requests.HTTPError:
+        pass
+    else:
+        raise AssertionError("a 404 is an answer, not a blip")
+    assert s.calls == 1
+
+
+def test_list_year_urls_uses_the_retrying_fetch():
+    s = _Session(_Resp(429), _Resp(200, PKG))
+    fu.PACKAGE_BACKOFF, old = 0.0, fu.PACKAGE_BACKOFF
+    try:
+        years = fu.list_year_urls(s)
+    finally:
+        fu.PACKAGE_BACKOFF = old
+    assert years == {2025: "https://x/reestrtz2025.zip", 2026: "https://x/reestrtz2026.zip"}
+
+
+def test_staleness_warning_after_45_days():
+    assert fu.warn_if_stale(PKG, now=datetime(2026, 11, 28)) is True      # 88 days
+    assert fu.warn_if_stale(PKG, now=datetime(2026, 10, 17)) is False     # 45 days
+    assert fu.warn_if_stale(PKG, now=datetime(2026, 10, 18)) is True      # 46 days
+    assert fu.warn_if_stale({"resources": []}) is False                   # no stamp, no claim
+    # a refreshed resource keeps an old metadata stamp from alarming
+    fresh = {"metadata_modified": "2026-01-01T00:00:00",
+             "resources": [{"name": "reestrTZ2026", "url": "u/reestrtz2026.zip",
+                            "last_modified": "2026-11-20T00:00:00"}]}
+    assert fu.warn_if_stale(fresh, now=datetime(2026, 11, 28)) is False
+
+
+def test_download_skipped_when_file_predates_the_month_end():
+    # the portal file was uploaded 2026-09-01: it can hold August, not September
+    assert fu.file_predates_month_end(PKG, "2026-08") is None
+    assert fu.file_predates_month_end(PKG, "2026-09") == datetime(2026, 9, 1, 11, 2, 10)
+    assert fu.file_predates_month_end(PKG, "2026-12") is not None
+    # December target: the year file of that year, month end rolls into January
+    dec = {"resources": [{"name": "reestrTZ2026", "url": "u/reestrtz2026.zip",
+                          "last_modified": "2027-01-01T09:00:00"}]}
+    assert fu.file_predates_month_end(dec, "2026-12") is None
+    # unknown year / missing stamp → never skip on a guess
+    assert fu.file_predates_month_end(PKG, "2027-01") is None
+    assert fu.file_predates_month_end({"resources": [{"name": "reestrTZ2026",
+                                                      "url": "u/reestrtz2026.zip"}]},
+                                      "2026-09") is None
+
+
+def test_main_skips_the_download_while_the_portal_file_is_old():
+    """End to end with the real CSVs: target 2026-09, portal file from 2026-09-01
+    → warns, makes no download and writes nothing."""
+    calls = []
+    saved = (fu.make_session, fu.fetch_package, fu.ingest_year, sys.argv)
+    fu.make_session = lambda: object()
+    fu.fetch_package = lambda session: PKG
+    fu.ingest_year = lambda *a: calls.append(a)
+    sys.argv = ["fetch_ukraine.py", "--period", "2026-09", "--github-output", ""]
+    try:
+        assert fu.main() == 0
+    finally:
+        fu.make_session, fu.fetch_package, fu.ingest_year, sys.argv = saved
+    assert calls == []
 
 
 if __name__ == "__main__":

@@ -22,8 +22,10 @@ name: Fetch Ukraine data (MIA register)
 #
 # The MIA re-uploads the current year's zip at the start of each month, cut at
 # the previous month end (2026-08 landed 2026-09-01, ~11:00 UTC). Polled twice
-# daily on the 1st–15th; the script self-throttles via the CSVs, so once the
-# month is in, runs are a no-op without any HTTP. A normal run reads the
+# daily all month (the MIA has not re-uploaded since 2026-09-01 — a late upload
+# must not wait for the next 1st); the script self-throttles via the CSVs, so
+# once the month is in, runs are a no-op without any HTTP, and while the portal
+# file predates the month end they only ask package_show and skip the download. A normal run reads the
 # current and previous yearly file (~160 MB) so corrections to either land;
 # `backfill` re-derives everything from 2018-09.
 #
@@ -60,8 +62,10 @@ on:
         default: false
         type: boolean
   schedule:
-    # Twice daily on the 1st–15th, 08:40 and 20:40 UTC.
+    # Twice daily the whole month. 1st–15th at 08:40 and 20:40 UTC; from the
+    # 16th at :55 instead, because fetch-acea.yml owns the 08:40 slot there.
     - cron: '40 8,20 1-15 * *'
+    - cron: '55 8,20 16-31 * *'
 
 # One run per fetcher at a time: a manual dispatch or a late cron tick
 # queues behind a running fetch instead of racing it to the same CSVs.

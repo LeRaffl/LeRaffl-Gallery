@@ -16,7 +16,7 @@ source_links:
   note: the carmakers' association publishes new-car, EV and brand totals derived from the same register
 underlying: Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
 auth: none
-cadence: twice daily on the 1st–15th, 08:40 and 20:40 UTC — the MIA re-uploads the current year around the 1st of M+1
+cadence: twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA re-uploads the current year around the 1st of M+1
 variants:
 - Whole
 - Private
@@ -323,10 +323,39 @@ shows the same policy step and is the larger, steadier EV market.
 
 ## 8. Operations
 
-- **Schedule:** `40 8,20 1-15 * *`. Self-throttles on `data/Ukraine*.csv`
+- **Schedule:** `40 8,20 1-15 * *` and `55 8,20 16-31 * *` (the whole month; from the
+  16th `:55` because `fetch-acea.yml` owns the 08:40 slot there). Self-throttles on `data/Ukraine*.csv`
   (target = previous month); a normal run reads the current and previous
   yearly zip (~160 MB, ~2 min) so corrections to either year land. The MIA
   re-uploads past years too (the 2025 zip was refreshed 2026-05-08).
+- **Source pause since 2026-09-01.** The MIA's last upload to the portal was
+  the 2026 zip of 2026-09-01 (member `reestrtz31.08.2026.csv`, Last-Modified
+  11:03 UTC; dataset `metadata_modified` 2026-09-01 11:06, declared "once a
+  month"). The 1st of October and of November brought nothing, so the CSVs end
+  at 2026-08 and September onward is a **gap in the source, not in the fetcher**
+  (checked 2026-11-28; nothing was written wrongly). The fetcher waits correctly
+  ("not fully published yet — complete through 2026-08"); the cron window used
+  to close on the 15th, so a late upload would also have waited a month — hence
+  the whole-month schedule. If the MIA never resumes, the only recourse is
+  another public source (none identified).
+- **Portal errors.** data.gov.ua is behind Cloudflare and answers the runners
+  with 403 or 5xx now and then (2026-10-02…11: 500/503, 2026-11-23: 403 on
+  `package_show`). `fetch_package()` asks `package_show` up to 3 times (pauses of
+  20 s and 40 s) on 403, 429, 5xx and connection errors, on top of the shared
+  `http_retry` session (which already retries 429/5xx and dropped connections;
+  a 403 is not covered there). The log says which attempt failed and why; after
+  the third failure the run ends red with "the portal is not answering this
+  runner", nothing written. No other client identity is tried — the request
+  carries the same declared `User-Agent` every time. A 404 or any other 4xx
+  is an answer and fails at once.
+- **Staleness warning.** When the dataset's `metadata_modified` and its newest
+  yearly file are both older than 45 days, the run prints a `::warning::`
+  annotation ("MIA source is stale …"). It does not fail the run: the missing
+  month is the MIA's, and a red run could not fix it.
+- **No pointless download.** If the portal says the target month's yearly file
+  was uploaded before that month ended, the run logs it and stops after
+  `package_show`: the ~160 MB zip cannot hold the month. `--force` and
+  `backfill` skip this check; an unreadable or missing stamp never skips.
 - **Backfill / rebuild:** dispatch with `backfill = true` (all years from
   2018, ~800 MB, ~6 min).
 - **Render:** the fetch job dispatches `render-country.yml` once with the
