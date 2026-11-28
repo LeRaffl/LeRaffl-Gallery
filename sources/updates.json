@@ -4,6 +4,38 @@
  "entries": [
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T21:34:31+01:00",
+   "type": "data",
+   "kind": "revised",
+   "country": "China",
+   "flag": "🇨🇳",
+   "slug": "china",
+   "headline": "Figures revised",
+   "detail": "228 periods",
+   "variants": [],
+   "source": "",
+   "commit": "84c6b22b945e"
+  },
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T20:34:31Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Values a source does not report are no longer shown as zero: UK 2015–2017, Iceland 2018, USA Other, Uruguay and Indonesia. Singapore and Malaysia show a current 12-month BEV share again.",
+   "title": "fix(china): leave OTHERS empty; CPCA does not report Other",
+   "pr": 448,
+   "prs": [
+    448,
+    473,
+    475,
+    499,
+    500,
+    501,
+    509
+   ]
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T19:49:37Z",
    "type": "site",
    "kind": "site",
@@ -90,23 +122,6 @@
    "pr": 502,
    "prs": [
     502
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T16:31:55Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Values a source does not report are no longer shown as zero: UK 2015–2017, Iceland 2018, USA Other, Uruguay and Indonesia. Singapore and Malaysia show a current 12-month BEV share again.",
-   "title": "fix(usa): leave OTHERS empty; ANL does not report Other",
-   "pr": 448,
-   "prs": [
-    448,
-    473,
-    475,
-    499,
-    500,
-    501
    ]
   },
   {
@@ -1276,24 +1291,6 @@
    ],
    "source": "DNIT customs import declarations",
    "commit": "e3e611ccefbc"
-  },
-  {
-   "date": "2026-11-02",
-   "time": "2026-11-02T20:03:24Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Italy",
-   "flag": "🇮🇹",
-   "slug": "italy",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Rental, Non-rental",
-   "variants": [
-    "Whole",
-    "Rental",
-    "NonRental"
-   ],
-   "source": "UNRAE",
-   "commit": "b475eae23b37"
   }
  ]
 }
