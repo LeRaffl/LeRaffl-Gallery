@@ -8,8 +8,9 @@ that never gets revised again would go straight into the chart. These cases
 pin the row parser against lines copied from the real "Total Sales for
 Website" PDF (Aug-2026 release, text as pypdf extracts it), the sanity checks
 (gap, negative, sum > total, total band, repeated values), the drift report
-for rows outside the rewrite window, the upsert (OTHERS "" normalised to 0,
-ICE derived), and one end-to-end offline run of main().
+for rows outside the rewrite window, the upsert (OTHERS stays empty, not
+0; a leftover 0.0 is rewritten to empty), ICE derived, the live file's
+unreported Other column, and one end-to-end offline run of main().
 """
 import contextlib
 import csv
@@ -106,9 +107,9 @@ def test_validate_repeated_value_is_warning_only():
     assert warnings == ["2025-09: HEV identical to 2025-08 (187,113)"], warnings
 
 
-def test_build_row_derives_ice_and_zero_others():
+def test_build_row_derives_ice_and_empty_others():
     r = fu.build_row("2025-08", _table()["2025-08"])
-    assert r["OTHERS"] == 0.0
+    assert r["OTHERS"] == ""
     assert r["ICE"] == 1466105 - 148234 - 27597 - 187113
     assert r["source"] == "ANL" and r["variant"] == "Whole"
 
@@ -126,17 +127,34 @@ def _read(path):
         return {r["period"]: r for r in csv.DictReader(f)}
 
 
-def test_upsert_normalises_empty_others():
+def test_upsert_keeps_empty_others():
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "USA.csv"
+        row = fu.build_row("2025-11", dict(BEV=54634, PHEV=12346, HEV=175814,
+                                           TOTAL=1279378))
+        assert row["OTHERS"] == ""
+        legacy = {k: str(v) for k, v in row.items()}
+        legacy["OTHERS"] = ""
+        _write_csv(p, [legacy])
+        # Empty already matches: do not rewrite, do not paint 0.0.
+        assert fu.upsert_window(str(p), {"2025-11": dict(row)}, False) == []
+        assert _read(p)["2025-11"]["OTHERS"] == ""
+        # --force still writes empty, not 0.0.
+        assert fu.upsert_window(str(p), {"2025-11": dict(row)}, True) == ["2025-11"]
+        assert _read(p)["2025-11"]["OTHERS"] == ""
+
+
+def test_upsert_rewrites_zero_others_to_empty():
+    """A leftover 0.0 is not treated as already correct (#430)."""
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "USA.csv"
         row = fu.build_row("2025-11", dict(BEV=54634, PHEV=12346, HEV=175814,
                                            TOTAL=1279378))
         legacy = {k: str(v) for k, v in row.items()}
-        legacy["OTHERS"] = ""
+        legacy["OTHERS"] = "0.0"
         _write_csv(p, [legacy])
         assert fu.upsert_window(str(p), {"2025-11": dict(row)}, False) == ["2025-11"]
-        assert _read(p)["2025-11"]["OTHERS"] == "0.0"
-        # second run is a no-op
+        assert _read(p)["2025-11"]["OTHERS"] == ""
         assert fu.upsert_window(str(p), {"2025-11": dict(row)}, False) == []
 
 
@@ -172,8 +190,9 @@ def test_main_end_to_end_window_and_full_refresh():
         assert sorted(rows) == ["2025-07", "2025-08", "2025-09", "2025-10",
                                 "2025-11"]
         for r in rows.values():
+            assert r["OTHERS"] == "", r
             tot = float(r["TOTAL"])
-            parts = sum(float(r[k]) for k in ("BEV", "PHEV", "HEV", "OTHERS", "ICE"))
+            parts = sum(float(r[k]) for k in ("BEV", "PHEV", "HEV", "ICE"))
             assert parts == tot, r
 
 
@@ -221,9 +240,30 @@ def test_repo_csv_is_consistent():
         cur = fu._next_period(cur)
         assert cur == nxt, f"gap before {nxt}"
     for r in rows.values():
-        assert r["OTHERS"] not in ("", None), r["period"]
-        parts = sum(float(r[k]) for k in ("BEV", "PHEV", "HEV", "OTHERS", "ICE"))
+        # #430: ANL does not report Other; a stored 0.0 was wrong.
+        assert r["OTHERS"] == "", r["period"]
+        parts = sum(float(r[k]) for k in ("BEV", "PHEV", "HEV", "ICE"))
         assert parts == float(r["TOTAL"]), r["period"]
+
+
+def test_others_column_is_unreported():
+    """#430: every OTHERS cell is empty; no other field on those rows was rewritten."""
+    path = Path(__file__).resolve().parent.parent / "data" / "USA.csv"
+    raw = path.read_bytes()
+    assert b"\r\n" not in raw
+    lines = raw.splitlines()
+    header = lines[0].decode().split(",")
+    idx = header.index("OTHERS")
+    seen = 0
+    for line in lines[1:]:
+        parts = line.decode().split(",")
+        assert parts[idx] == "", parts[0]
+        # ICE still equals TOTAL − BEV − PHEV − HEV (FCEV stays in ICE).
+        bev, phev, hev, ice, total = (float(parts[header.index(c)])
+                                      for c in ("BEV", "PHEV", "HEV", "ICE", "TOTAL"))
+        assert ice == total - bev - phev - hev, parts[0]
+        seen += 1
+    assert seen == 191
 
 
 def main() -> int:
