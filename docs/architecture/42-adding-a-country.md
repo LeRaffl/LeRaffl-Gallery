@@ -132,7 +132,7 @@ runner too and diff the result against the offline build.
 | `index.html` → `SD_COUNTRIES` | `{ country: '<Country>', variants: ['Whole'] }`, alphabetical | `sd_countries` |
 | `index.html` → `TZ_COUNTRY` (or `TZ_PREFIX`) | the country's IANA zone(s) → home-country detection | `timezone` |
 | `index.html` → `COUNTRY_REGION` | continent (colour in Compare / map) | `region_color` |
-| `assets/flags/<slug>.png` | slug exactly as `slug_country()` in `R/render_country.R` builds it: lower case, non-alphanumerics → `_` (`hong_kong`, **not** `hongkong`) | `flag_png` |
+| `assets/flags/<slug>.png` | slug exactly as `slug_country()` in `R/render_country.R` builds it: lower case, non-alphanumerics → `_` (`hong_kong`, **not** `hongkong`). Add a row to [`assets/flags/SOURCES.md`](../../assets/flags/SOURCES.md) | `flag_png` |
 | `R/post_text.R` → `.pt_flag` | regional-indicator emoji; backtick names with spaces (`` `Hong Kong` ``) | `flag_emoji` |
 | `R/render_schedule.R` → `FLAG`, `LABEL` | keyed by the **workflow** slug (`fetch-hong-kong.yml` → `hong-kong`) | `workflow_docs` |
 | `footnotes.csv` | one caveat row per variant (scope, missing splits, policy shocks) | `footnote` (warning) |
