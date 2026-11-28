@@ -68,11 +68,12 @@ ANL column        → CSV column
     BEV           → BEV
     PHEV          → PHEV
     HEV           → HEV
-    (none)        → OTHERS  (0; the PDF has no FCEV column — FCEVs, a few
-                             dozen a month per ANL's web page, stay inside the
-                             ICE residual; see docs/architecture/62-source-usa.md)
+    (none)        → OTHERS  (empty, not 0: the PDF has no Other/FCEV column.
+                             FCEVs, a few dozen a month per ANL's web page,
+                             stay inside the ICE residual; see
+                             docs/architecture/62-source-usa.md)
     Total LDV     → TOTAL
-    (derived)     → ICE = TOTAL − BEV − PHEV − HEV − OTHERS
+    (derived)     → ICE = TOTAL − BEV − PHEV − HEV
 
 HTTP details
 ------------
@@ -274,8 +275,10 @@ def build_row(period: str, vals: dict[str, int]) -> dict:
     phev = float(vals["PHEV"])
     hev = float(vals["HEV"])
     total = float(vals["TOTAL"])
-    others = 0.0
-    ice = total - bev - phev - hev - others
+    # ANL does not report Other. Leave the cell empty (invariant 4). FCEVs
+    # stay inside the ICE residual; they are not written as a counted zero.
+    others = ""
+    ice = total - bev - phev - hev
     return {
         "period": period,
         "time_interval": "monthly",
@@ -294,21 +297,31 @@ def build_row(period: str, vals: dict[str, int]) -> dict:
 _NUMERIC_FIELDS = ("BEV", "PHEV", "HEV", "OTHERS", "ICE", "TOTAL")
 
 
-def _row_unchanged(existing: dict, new: dict) -> bool:
-    """True if the existing CSV row already carries `new`'s numeric values.
+def _cell_matches(raw, new) -> bool:
+    """Compare one CSV cell to the value `build_row` would write.
 
-    Legacy rows may store OTHERS as "" — treated as a mismatch so the value
-    is normalised to 0.0 on the next write.
+    Empty means "not reported". An empty stored cell matches an empty new
+    value. A stored 0.0 does not match an empty new value, so the next write
+    of that period leaves OTHERS empty instead of painting 0.0.
     """
-    for field in _NUMERIC_FIELDS:
-        raw = existing.get(field, "")
-        try:
-            cur = float(raw) if raw not in ("", None) else None
-        except ValueError:
-            cur = None
-        if cur != new[field]:
-            return False
-    return True
+    raw_empty = raw in ("", None)
+    new_empty = new in ("", None)
+    if raw_empty and new_empty:
+        return True
+    if raw_empty or new_empty:
+        return False
+    try:
+        return float(raw) == float(new)
+    except (TypeError, ValueError):
+        return False
+
+
+def _row_unchanged(existing: dict, new: dict) -> bool:
+    """True if the existing CSV row already carries `new`'s values."""
+    return all(
+        _cell_matches(existing.get(field, ""), new[field])
+        for field in _NUMERIC_FIELDS
+    )
 
 
 def csv_has_period(csv_path: str, period: str) -> bool:
