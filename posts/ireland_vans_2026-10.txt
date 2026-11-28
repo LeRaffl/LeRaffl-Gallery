@@ -1,0 +1,9 @@
+🇮🇪 Ireland (Vans) - October 26 - BEV Trajectory
+5.6% BEV
+3.8% PHEV
+90.6% ICE (of which 1.0%p were HEV)
+
+Trailing 12 months are:
+5.6% BEV
+3.7% PHEV
+90.6% ICE (of which 0.9%p were HEV)

@@ -1,9 +1,7 @@
 🇮🇪 Ireland (Vans) - TTM Market Split
 
-Oct24–Sep25  vs  Oct25–Sep26
-+1.1pp  BEV   (5.3% → 6.5%)
-+2.0pp  PHEV  (1.5% → 3.5%)
-+0.5pp  HEV   (0.4% → 0.8%)
-−3.5pp  ICE   (92.8% → 89.3%)
-
-Graphs are available in the Gallery: https://leraffl.github.io/LeRaffl-Gallery/
+Nov24–Oct25  vs  Nov25–Oct26
++0.5pp  BEV   (5.2% → 5.6%)
++2.2pp  PHEV  (1.5% → 3.7%)
++0.6pp  HEV   (0.4% → 0.9%)
+−3.2pp  ICE   (92.9% → 89.7%)
