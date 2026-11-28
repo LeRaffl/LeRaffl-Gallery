@@ -350,7 +350,7 @@ column. Because Albania's PHEV column is reported in some months and silent in
 others, blanking the silent months collapsed the Whole chart to a ~2-year
 stub. `_normalize_zero_cells` therefore fills every *active* column (any
 non-zero value in the file) with explicit `0`s, while leaving *entirely-zero*
-columns blank so the renderer skips them (e.g. PHEV/HEV for trucks). See §10.
+columns blank so the renderer skips them (e.g. PHEV/HEV for trucks). See §10. This is a deliberate exception to [invariant 4](../../AGENTS.md) (no-split → empty, never `0.0`); a global 0-vs-empty pass must skip Albania ([#441](https://github.com/LeRaffl/LeRaffl-Gallery/issues/441)).
 
 ## 9. Source attribution & footnote
 
