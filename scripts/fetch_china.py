@@ -100,8 +100,9 @@ Both CSVs share the China column set:
 
     period,time_interval,variant,source,BEV,PHEV,EREV,OTHERS,ICE,TOTAL,notes
 
-OTHERS is always 0 — CPCA's "常规燃油" already covers HEV + petrol + diesel +
-LPG (everything non-NEV). variant is "Whole" for retail and "Wholesale" for
+OTHERS is left empty — CPCA does not report a separate Other count.
+"常规燃油" already covers HEV + petrol + diesel + LPG (everything non-NEV)
+and is stored as ICE. variant is "Whole" for retail and "Wholesale" for
 wholesale.
 
 CPCA back-revisions
@@ -592,7 +593,7 @@ def build_rows(
             "BEV": rt_bev,
             "PHEV": rt_phev,
             "EREV": rt_erev,
-            "OTHERS": 0.0,
+            "OTHERS": "",
             "ICE": rt["ICE"],
             "TOTAL": rt["TOTAL"],
             "notes": "",
@@ -613,7 +614,7 @@ def build_rows(
             "BEV": ws["BEV"],
             "PHEV": ws["PHEV"],
             "EREV": ws["EREV"],
-            "OTHERS": 0.0,
+            "OTHERS": "",
             "ICE": ws["ICE"],
             "TOTAL": ws["TOTAL"],
             "notes": "",
