@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T19:49:37Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The monthly release notes are now grouped into Added, Changed and Data.",
+   "title": "docs: release note grouped by section, written as a changelog",
+   "pr": 506,
+   "prs": [
+    506
+   ]
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T18:52:22+01:00",
    "type": "data",
    "kind": "data",
@@ -43,54 +55,59 @@
    "time": "2026-11-28T18:44:41Z",
    "type": "site",
    "kind": "site",
-   "headline": "Ukraine's data fetch retries failed portal requests and warns when the MIA register stops updating, as it has since 1 September 2026 (the reason Ukraine ends in August 2026).",
+   "headline": "Ukraine fetch now retries portal errors and warns when MIA stops updating, as it has since 1 September.",
    "title": "fix(ukraine): retry package_show on 403/5xx, warn on a stale MIA source, poll the whole month",
-   "pr": 503
+   "pr": 503,
+   "prs": [
+    503
+   ]
   },
   {
    "date": "2026-11-28",
    "time": "2026-11-28T18:44:16Z",
    "type": "site",
    "kind": "site",
-   "headline": "Chile's monthly update recognises ANAC's renamed emissions report again, so the October 2026 figures can be added.",
+   "headline": "Chile, Indonesia, Türkiye, Italy, Ecuador and Estonia sources can be read again.",
    "title": "fix(chile): recognise ANAC_CyBE_<Mes>_<Año>_Final.pdf and fail loudly on an unrecognised monthly PDF",
-   "pr": 504
+   "pr": 390,
+   "prs": [
+    390,
+    391,
+    392,
+    398,
+    465,
+    495,
+    504
+   ]
   },
   {
    "date": "2026-11-28",
    "time": "2026-11-28T17:52:22Z",
    "type": "site",
    "kind": "site",
-   "headline": "Ireland's July–October 2026 figures are monthly counts again (after SIMI dropped its month filter they had briefly shown the year to date), and the Ireland top-makes list will resume with November 2026.",
+   "headline": "Ireland source can be read again, and July to October 2026 show monthly counts instead of year to date.",
    "title": "fix(ireland): read monthly values again after SIMI dropped month filters; snapshot makes",
-   "pr": 502
+   "pr": 502,
+   "prs": [
+    502
+   ]
   },
   {
    "date": "2026-11-28",
    "time": "2026-11-28T16:31:55Z",
    "type": "site",
    "kind": "site",
-   "headline": "Iceland's trailing 12-month shares now start in December 2019; 2018 had no reported fuel split and no longer counts as zero.",
-   "title": "fix(iceland): leave the 2018 combustion split empty, not 0",
-   "pr": 500
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T16:31:03Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "UK 2015-2017 no longer shows petrol and diesel as zero; that split was published by SMMT but never transcribed, so it is unknown in our data.",
-   "title": "fix(uk): leave 2015-2017 petrol and diesel empty",
-   "pr": 499
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T16:30:27Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The USA series no longer shows Other as zero; ANL does not report a separate Other count, and the few FCEVs stay in the ICE residual.",
+   "headline": "Values a source does not report are no longer shown as zero: UK 2015–2017, Iceland 2018, USA Other, Uruguay and Indonesia. Singapore and Malaysia show a current 12-month BEV share again.",
    "title": "fix(usa): leave OTHERS empty; ANL does not report Other",
-   "pr": 501
+   "pr": 448,
+   "prs": [
+    448,
+    473,
+    475,
+    499,
+    500,
+    501
+   ]
   },
   {
    "date": "2026-11-27",
@@ -111,6 +128,19 @@
    "source": "",
    "commit": "2b0b6aa8a97d",
    "pr": 495
+  },
+  {
+   "date": "2026-11-27",
+   "time": "2026-11-27T21:12:10Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Gallery cards now mark countries whose series include used imports, and chart titles name the vehicle class.",
+   "title": "Mark countries whose Whole includes used imports",
+   "pr": 416,
+   "prs": [
+    416,
+    496
+   ]
   },
   {
    "date": "2026-11-26",
@@ -153,36 +183,29 @@
    "time": "2026-11-25T17:40:24Z",
    "type": "site",
    "kind": "site",
-   "headline": "Every country and region brief now has previous and next buttons (and arrow keys) to step through all briefs in the directory's order, with its position shown, and they never appear in the printed PDF.",
-   "title": "feat(briefs): previous / next navigation through the country and region briefs",
-   "pr": 478
+   "headline": "Added a one-page A4 brief per country and region, with a ranked list of BEV makers, previous and next buttons and a PNG download.",
+   "title": "feat(briefs): Download PNG of the A4 sheet, next to Save as PDF",
+   "pr": 450,
+   "prs": [
+    450,
+    452,
+    453,
+    478,
+    489
+   ]
   },
   {
    "date": "2026-11-25",
    "time": "2026-11-25T17:37:42Z",
    "type": "site",
    "kind": "site",
-   "headline": "Data fetches run on days their sources actually publish, and Ireland, Czechia and Thailand no longer miss a month when the source is late.",
+   "headline": "Fetches now retry short outages, refuse empty or shrunken data, and run on the days their sources publish.",
    "title": "fetch: match cron windows to each source's real cadence",
-   "pr": 482
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T17:32:58Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Data fetches retry short outages instead of failing, refuse to save empty or shrunken data, and stop re-downloading sources that have nothing new.",
-   "title": "fetch: retry/backoff, output guard, concurrency and timeouts for all fetchers",
-   "pr": 481
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T16:23:02Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Country briefs can be downloaded as a PNG as well as saved as a PDF.",
-   "title": "feat(briefs): Download PNG of the A4 sheet, next to Save as PDF",
-   "pr": 489
+   "pr": 481,
+   "prs": [
+    481,
+    482
+   ]
   },
   {
    "date": "2026-11-25",
@@ -223,6 +246,20 @@
    ],
    "source": "DNRPA",
    "commit": "7a661b53ff68"
+  },
+  {
+   "date": "2026-11-23",
+   "time": "2026-11-23T20:37:22Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Social cards and a post kit now go with every brief, and the Charts tab shows them above the charts.",
+   "title": "feat: post kit, snippets of the country brief for threads",
+   "pr": 453,
+   "prs": [
+    453,
+    470,
+    480
+   ]
   },
   {
    "date": "2026-11-23",
@@ -495,36 +532,27 @@
    "time": "2026-11-22T12:54:12Z",
    "type": "site",
    "kind": "site",
-   "headline": "Denmark's charts now show hybrids (HEV, full and mild hybrids as ACEA counts them) separately from petrol and diesel from 2022, split out of Statistics Denmark's figures by ACEA's monthly shares (quarterly for 2022), and the EU and Northern Europe briefs now count hybrids from national data.",
+   "headline": "Denmark, Finland, the Netherlands and Czechia now show hybrids separately, and Denmark splits petrol and diesel from 2014.",
    "title": "feat(denmark): HEV for Whole from 2022-01 (Statbank petrol+diesel split by ACEA's shares)",
-   "pr": 477
-  },
-  {
-   "date": "2026-11-22",
-   "time": "2026-11-22T12:34:51Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Denmark's charts now split petrol and diesel from 2014 instead of 2018, filled in from Statistics Denmark's table BIL51.",
-   "title": "feat(denmark): petrol/diesel 2014–2017 from StatBank BIL51, footnote on the hybrid seam",
-   "pr": 471
-  },
-  {
-   "date": "2026-11-22",
-   "time": "2026-11-22T08:47:22Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Charts tab now puts each country's one-page brief, social card and data source right above its charts, with previews and one-click downloads, and every chart card links its brief.",
-   "title": "feat(gallery): country briefs, social cards and sources up front on the Charts tab",
-   "pr": 470
+   "pr": 460,
+   "prs": [
+    460,
+    461,
+    471,
+    477
+   ]
   },
   {
    "date": "2026-11-22",
    "time": "2026-11-22T08:47:17Z",
    "type": "site",
    "kind": "site",
-   "headline": "The home page shows the latest content updates (new months of data, new countries and series, revised figures, and site changes), built automatically from the data history and the release notes.",
+   "headline": "The home page now lists the latest content updates.",
    "title": "feat(home): Latest updates on the home page (data and site changes, never renders)",
-   "pr": 469
+   "pr": 469,
+   "prs": [
+    469
+   ]
   },
   {
    "date": "2026-11-21",
@@ -541,78 +569,6 @@
    ],
    "source": "TÜİK",
    "commit": "6069026164f2"
-  },
-  {
-   "date": "2026-11-21",
-   "time": "2026-11-21T16:50:55Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Region briefs now draw the members' combined 95% confidence band when it matches the curve's fits, and otherwise say exactly why no band can be stated.",
-   "title": "feat(region): honest group confidence bands for the region briefs (#454)",
-   "pr": 463
-  },
-  {
-   "date": "2026-11-21",
-   "time": "2026-11-21T15:26:59Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Finland's charts now show hybrids (HEV, full and mild hybrids as ACEA counts them) separately from petrol from 2014, split out of petrol by the hybrid share in Traficom's vehicle register (a flagged estimate before 2025, and for the newest months until the next quarterly snapshot).",
-   "title": "feat(fi): HEV for Finland from the Traficom register, kept current",
-   "pr": 461
-  },
-  {
-   "date": "2026-11-21",
-   "time": "2026-11-21T15:26:29Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Netherlands' and Czechia's charts now show hybrids (HEV, full and mild hybrids as ACEA counts them) separately from petrol over the whole period they cover: for the Netherlands from the RDW register's hybrid share (a flagged estimate before July 2023), for Czechia from SDA via ACEA (estimated from ACEA's quarterly shares before 2022).",
-   "title": "feat(nl, cz): HEV for the Netherlands from the RDW register, history estimates for NL and Czechia",
-   "pr": 460
-  },
-  {
-   "date": "2026-11-21",
-   "time": "2026-11-21T14:14:39Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "On region briefs the drawn 12-month BEV line now uses the same weighting as the headline figure, so it ends exactly on the printed number instead of slightly below it.",
-   "title": "fix(region): draw the 12-month line on the headline's weighted rule",
-   "pr": 464
-  },
-  {
-   "date": "2026-11-21",
-   "time": "2026-11-21T14:14:30Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Region briefs now show a volume-weighted year-to-date BEV share, consistent with the 12-month headline, instead of an unweighted average of monthly shares.",
-   "title": "fix(region): weight the brief YTD by member volumes, not a month mean (#458)",
-   "pr": 462
-  },
-  {
-   "date": "2026-11-19",
-   "time": "2026-11-19T20:38:58Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Social cards go live for every country and region, and region A4 briefs (EU, World, groups) join them. Flyer polish: labelled hero windows, a plain-language hook, a calmer curve, and a fade + chevron when \"other brands\" outruns the scale. The EU brief shows ACEA's own published HEV share as a labelled line.",
-   "title": "Region briefs and social cards (EU, World and groups)",
-   "pr": 453
-  },
-  {
-   "date": "2026-11-19",
-   "time": "2026-11-19T20:33:01Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Country briefs get a ranked brand block — who sells the battery-electric cars — with Wikimedia Commons logos and one consistent confidence-band term.",
-   "title": "Brand block and social cards for the country briefs",
-   "pr": 452
-  },
-  {
-   "date": "2026-11-19",
-   "time": "2026-11-19T20:24:06Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Every country has a one-page A4 brief — the shift to battery-electric cars in plain words, who gained and lost share, and where the fitted curve points. It saves as PDF, and the source pages open with the same figures.",
-   "title": "feat: country briefs (one-page A4) and model-card sections on the source pages",
-   "pr": 450
   },
   {
    "date": "2026-11-18",
@@ -717,54 +673,40 @@
   },
   {
    "date": "2026-11-15",
-   "time": "2026-11-15T20:57:36+01:00",
-   "type": "data",
-   "kind": "revised",
-   "country": "South Africa",
-   "flag": "🇿🇦",
-   "slug": "south_africa",
-   "headline": "Figures revised",
-   "detail": "2 periods",
-   "variants": [],
-   "source": "",
-   "commit": "a6957a4ba49c",
-   "pr": 418
-  },
-  {
-   "date": "2026-11-15",
    "time": "2026-11-15T20:39:17Z",
    "type": "site",
    "kind": "site",
-   "headline": "The Fleet tab now projects vans, heavy trucks and buses as their own vehicle classes, starting with Norway.",
+   "headline": "The Fleet tab now projects vans, heavy trucks and buses, starting with Norway, and is calibrated per country.",
    "title": "feat(fleet): vans, trucks and buses as vehicle classes (Norway pilot)",
-   "pr": 415
-  },
-  {
-   "date": "2026-11-15",
-   "time": "2026-11-15T20:37:51Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Chart titles now name the vehicles they count (\"Austria: New Cars\", \"new heavy truck registrations\"), and series that count more than passenger cars say \"Vehicles\".",
-   "title": "feat: name the vehicle kind in chart titles, one variant vocabulary for charts and UI",
-   "pr": 416
-  },
-  {
-   "date": "2026-11-15",
-   "time": "2026-11-15T20:11:47Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Singapore and Malaysia show a current 12-month BEV share again: zero counts that had been stored as empty are filled in, and Malaysia's history follows the register's restated counts.",
-   "title": "fix(singapore, malaysia): write a counted zero as 0.0, not as empty",
-   "pr": 448
+   "pr": 414,
+   "prs": [
+    414,
+    415
+   ]
   },
   {
    "date": "2026-11-15",
    "time": "2026-11-15T20:10:42Z",
    "type": "site",
    "kind": "site",
-   "headline": "Country source pages now open with that country's own 12-month powertrain mix.",
+   "headline": "Source pages now open with the country's own 12-month powertrain mix.",
    "title": "feat(sources): open each country page with its own 12-month powertrain mix",
-   "pr": 446
+   "pr": 446,
+   "prs": [
+    446
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "time": "2026-11-15T19:57:36Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected South Africa's Q4 2024 and Q4 2025 PHEV and HEV counts.",
+   "title": "fix(south-africa): restore Q4 PHEV/HEV after the Q3-2026 parse miss",
+   "pr": 418,
+   "prs": [
+    418
+   ]
   },
   {
    "date": "2026-11-15",
@@ -785,9 +727,12 @@
    "time": "2026-11-15T13:11:52Z",
    "type": "site",
    "kind": "site",
-   "headline": "Code is now licensed under MIT, and charts, fits, footnotes and method text under CC BY 4.0; the registration figures themselves are not licensed here.",
+   "headline": "Code is now licensed under MIT, and charts and texts under CC BY 4.0.",
    "title": "docs: license code as MIT and charts as CC BY",
-   "pr": 442
+   "pr": 442,
+   "prs": [
+    442
+   ]
   },
   {
    "date": "2026-11-14",
@@ -946,15 +891,6 @@
   },
   {
    "date": "2026-11-10",
-   "time": "2026-11-10T20:13:27Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Fleet tab's projection is now calibrated per country (observed turnover, mileage and grid intensity instead of global defaults), and a new page explains how it is calculated.",
-   "title": "Fleet tab: calibrate the projection per country, fix the emissions view",
-   "pr": 414
-  },
-  {
-   "date": "2026-11-10",
    "time": "2026-11-10T17:12:37Z",
    "type": "data",
    "kind": "data",
@@ -1052,36 +988,26 @@
    "time": "2026-11-08T13:32:22Z",
    "type": "site",
    "kind": "site",
-   "headline": "Portugal's petrol, diesel and other counts for January 2018 to July 2022 are now scaled to each month's total instead of repeating a quarterly figure; BEV, PHEV, HEV and the totals are unchanged.",
+   "headline": "Portugal's petrol, diesel and other counts for 2018 to July 2022 are now scaled to monthly totals.",
    "title": "fix(portugal): scale pasted combustion split onto the monthly residual",
-   "pr": 411
+   "pr": 411,
+   "prs": [
+    411
+   ]
   },
   {
    "date": "2026-11-07",
    "time": "2026-11-07T19:02:44Z",
    "type": "site",
    "kind": "site",
-   "headline": "Japan and South Korea report hydrogen fuel-cell cars as their own FCEV category in new months; earlier months keep them inside Other.",
+   "headline": "Raw Data now has a fuel selector, and Japan and South Korea log monthly hydrogen cars as FCEV.",
    "title": "feat: future-only Japan and Korea FCEV activation (step 4)",
-   "pr": 409
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T19:00:04Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Raw Data can show FCEV as its own band where a source confirms it, and its shares now divide by the source's original total.",
-   "title": "feat: optional FCEV schema and strict Raw Data coverage (step 3)",
-   "pr": 408
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T18:59:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Raw Data has a fuel selector: choose which fuel bands to show, while shares still divide by the full total.",
-   "title": "feat: add independent fuel selection to Raw Data",
-   "pr": 407
+   "pr": 407,
+   "prs": [
+    407,
+    408,
+    409
+   ]
   },
   {
    "date": "2026-11-07",
@@ -1101,6 +1027,273 @@
    ],
    "source": "ACAU",
    "commit": "655b258fc4da"
+  },
+  {
+   "date": "2026-11-07",
+   "time": "2026-11-07T13:46:35Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Estonia",
+   "flag": "🇪🇪",
+   "slug": "estonia",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Used, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "Transpordiamet",
+   "commit": "ac0ce307be6a"
+  },
+  {
+   "date": "2026-11-06",
+   "time": "2026-11-06T20:15:09Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Gallery country picker now has the same search and continent groups as Raw Data.",
+   "title": "fix(gallery): Raw-Data-style country picker",
+   "pr": 400,
+   "prs": [
+    400
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "time": "2026-11-06T10:16:29Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "slug": "japan",
+   "headline": "Oct 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "JADA",
+   "commit": "07157b32eeaa"
+  },
+  {
+   "date": "2026-11-05",
+   "time": "2026-11-05T16:11:59+01:00",
+   "type": "data",
+   "kind": "data",
+   "country": "UK",
+   "flag": "🇬🇧",
+   "slug": "uk",
+   "headline": "Oct 2026 data",
+   "detail": "Cars · 3 earlier periods revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "8be7054c39d5",
+   "pr": 396
+  },
+  {
+   "date": "2026-11-05",
+   "time": "2026-11-05T15:45:20Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Colombia",
+   "flag": "🇨🇴",
+   "slug": "colombia",
+   "headline": "Oct 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANDI/FENALCO (datos RUNT)",
+   "commit": "71cbbbbb5696"
+  },
+  {
+   "date": "2026-11-05",
+   "time": "2026-11-05T14:58:50Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Removed the Buy Me a Coffee icon from chart captions.",
+   "title": "Remove Buy Me a Coffee icon from R PNG captions",
+   "pr": 395,
+   "prs": [
+    395
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "time": "2026-11-05T12:44:41Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Finland",
+   "flag": "🇫🇮",
+   "slug": "finland",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 2 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "pxdata.stat.fi (StatFin 121d)",
+   "commit": "8ad62060aeca"
+  },
+  {
+   "date": "2026-11-05",
+   "time": "2026-11-05T08:50:52+01:00",
+   "type": "data",
+   "kind": "data",
+   "country": "Australia",
+   "flag": "🇦🇺",
+   "slug": "australia",
+   "headline": "Oct 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "682f241171ae",
+   "pr": 394
+  },
+  {
+   "date": "2026-11-04",
+   "time": "2026-11-04T13:24:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Germany",
+   "flag": "🇩🇪",
+   "slug": "germany",
+   "headline": "Oct 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "KBA",
+   "commit": "185ec7f2cd56"
+  },
+  {
+   "date": "2026-11-04",
+   "time": "2026-11-04T11:45:13Z",
+   "type": "data",
+   "kind": "data",
+   "country": "France",
+   "flag": "🇫🇷",
+   "slug": "france",
+   "headline": "Oct 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "SDES (motorisations série VP)",
+   "commit": "fa6bc455ba85"
+  },
+  {
+   "date": "2026-11-04",
+   "time": "2026-11-04T10:46:44Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ecuador",
+   "flag": "🇪🇨",
+   "slug": "ecuador",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Vans · 17 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans"
+   ],
+   "source": "SRI new-vehicle register (open data)",
+   "commit": "6c3ba51e698b"
+  },
+  {
+   "date": "2026-11-03",
+   "time": "2026-11-03T17:31:42Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Switzerland",
+   "flag": "🇨🇭",
+   "slug": "switzerland",
+   "headline": "Oct 2026 data",
+   "detail": "Used",
+   "variants": [
+    "Used"
+   ],
+   "source": "ASTRA",
+   "commit": "aa00343941c4"
+  },
+  {
+   "date": "2026-11-03",
+   "time": "2026-11-03T12:54:39Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Sweden",
+   "flag": "🇸🇪",
+   "slug": "sweden",
+   "headline": "Oct 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "statistikdatabasen.scb.se",
+   "commit": "7e4977a68dc8"
+  },
+  {
+   "date": "2026-11-02",
+   "time": "2026-11-02T23:52:46Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Belgium",
+   "flag": "🇧🇪",
+   "slug": "belgium",
+   "headline": "Sep 2026 data",
+   "detail": "Private, Industry, Vans, Trucks, Buses · 1 earlier period revised",
+   "variants": [
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "DIV",
+   "commit": "85ba4a712241"
+  },
+  {
+   "date": "2026-11-02",
+   "time": "2026-11-02T23:52:23Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Paraguay",
+   "flag": "🇵🇾",
+   "slug": "paraguay",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Used",
+   "variants": [
+    "Whole",
+    "Used"
+   ],
+   "source": "DNIT customs import declarations",
+   "commit": "e3e611ccefbc"
+  },
+  {
+   "date": "2026-11-02",
+   "time": "2026-11-02T20:03:24Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Italy",
+   "flag": "🇮🇹",
+   "slug": "italy",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Rental, Non-rental",
+   "variants": [
+    "Whole",
+    "Rental",
+    "NonRental"
+   ],
+   "source": "UNRAE",
+   "commit": "b475eae23b37"
   }
  ]
 }
