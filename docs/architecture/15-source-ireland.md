@@ -377,7 +377,7 @@ table, the engine-type breakdown and the make lists all give the same
 year-to-date. Hence a snapshot never contains part-data of a later month: the
 dashboard's daily data may run to late November (`environments[].data_up_to`,
 26/11/2026), but the year-to-date on the page — and every snapshot — ends with
-the monthly table (`environmentDate` `31/10/2026`, stored with each snapshot).
+the monthly table (`environmentDate` 31/10/2026, stored with each snapshot as `environment_date` 2026-10-31).
 The first snapshot (all four variants, through **2026-10**, taken 2026-11-28)
 is committed with the repair; its October month table matches the CSVs
 (passenger cars 2,480).

@@ -51,9 +51,10 @@ def test_a4_brand_block_shows_logos():
         return  # the brand block arrives with #452
     entries, _ = bsp.collect_entries()
     params = bsp.load_params()
-    # Ireland first; the block is only drawn while the top table's last month
-    # equals the data's (market_structure.load), and Ireland's top table cannot
-    # be refreshed while SIMI ignores month filters (see 15-source-ireland.md).
+    # Ireland first; the block is only drawn while the top table covers the
+    # data's last month in a full twelve-month window (market_structure.load),
+    # and Ireland's does not for now: October 2026 cannot be derived from the
+    # year-to-date snapshots and stays a gap (see 15-source-ireland.md §10b).
     # Any other country with a current top table shows the same logo block.
     candidates = sorted((fm for fm, _ in entries if fm.get("market_breakdown")),
                         key=lambda fm: fm.get("country") != "Ireland")
