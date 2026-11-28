@@ -245,6 +245,34 @@ def latest_period(csv_path: str) -> str | None:
     return max(periods) if periods else None
 
 
+def report_patterns(month_name: str, year: int) -> tuple[re.Pattern, re.Pattern]:
+    """Filename patterns of the two reports for one month (matched on the href).
+
+    Filenames seen in the wild:
+      04-ANAC-Mercado-Automotor-Abril-2026.pdf            (canonical)
+      04-ANAC-Mercado-Automotor-Abril-202634.pdf          (with version suffix)
+      ANAC-Mercado-Automotor-Octubre-2026.pdf             (no "<MM>-" prefix)
+      03-ANAC-Informe-Cero-y-Bajas-Emisiones-Marzo-2026.pdf
+      02-ANAC-Informe-Cero-y-Bajas-Emisiones-Febrero-202677.pdf
+      Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf     (Agosto-2026 rename)
+      ANAC_CyBE_Octubre_2026_Final.pdf                    (Octubre-2026 rename)
+    The leading "<MM>-" / "<MM>-ANAC-" prefix is optional, after the year a
+    versioning quirk may add trailing digits and/or "_", and the CyBE form
+    separates with "_" (or "-") and may end in "_Final".
+    """
+    mercado = re.compile(
+        rf"(?:\d{{2}}-)?ANAC-Mercado-Automotor-{month_name}-{year}[\d_]*\.pdf",
+        re.IGNORECASE,
+    )
+    emisiones = re.compile(
+        rf"(?:(?:\d{{2}}-ANAC-)?Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}"
+        rf"|(?:\d{{2}}[-_])?ANAC[-_]CyBE[-_]{month_name}[-_]{year}(?:[-_]Final)?)"
+        rf"[\d_]*\.pdf",
+        re.IGNORECASE,
+    )
+    return mercado, emisiones
+
+
 def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     """Deterministic ANAC upload URLs for a month's two reports.
 
@@ -259,10 +287,11 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     order until one resolves:
 
     * Mercado Automotor keeps the historical "<MM>-ANAC-…" prefix.
-    * Cero y Bajas Emisiones was renamed for Agosto-2026: the "<MM>-ANAC-"
-      prefix was dropped and a trailing "_" added, e.g.
-      "Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf". We probe both the new
-      prefix-less forms and the legacy "<MM>-ANAC-…" form.
+    * Cero y Bajas Emisiones was renamed twice: for Agosto-2026 the
+      "<MM>-ANAC-" prefix was dropped and a trailing "_" added
+      ("Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf"), for Octubre-2026 it
+      became "ANAC_CyBE_Octubre_2026_Final.pdf". We probe the newest form first,
+      then the older prefix-less forms and the legacy "<MM>-ANAC-…" form.
 
     Some months also carry a numeric version suffix on the filename
     (…-Abril-202634.pdf) that these canonical forms don't reproduce, so these
@@ -278,7 +307,10 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
         f"{base}/Mercado-Automotor-{month_name}-{year}.pdf",
     ]
     emisiones = [
-        # New form (Agosto-2026 onward): no "<MM>-ANAC-" prefix, trailing "_".
+        # Newest form (Octubre-2026 onward): "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
+        f"{base}/ANAC_CyBE_{month_name}_{year}_Final.pdf",
+        f"{base}/ANAC_CyBE_{month_name}_{year}.pdf",
+        # Agosto/Septiembre-2026: no "<MM>-ANAC-" prefix, trailing "_" (Agosto only).
         f"{base}/Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}_.pdf",
         f"{base}/Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}.pdf",
         # Legacy form (pre Agosto-2026).
@@ -314,25 +346,10 @@ def discover_pdfs(year: int, month: int) -> tuple[str | None, str | None]:
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # Filenames seen in the wild:
-    #   04-ANAC-Mercado-Automotor-Abril-2026.pdf            (canonical)
-    #   04-ANAC-Mercado-Automotor-Abril-202634.pdf          (with version suffix)
-    #   03-ANAC-Informe-Cero-y-Bajas-Emisiones-Marzo-2026.pdf
-    #   02-ANAC-Informe-Cero-y-Bajas-Emisiones-Febrero-202677.pdf
-    #   Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf     (Agosto-2026 rename)
-    # The leading "<MM>-ANAC-" prefix is optional — ANAC dropped it from the
-    # emisiones report in Agosto-2026 — and after the year a versioning quirk may
-    # add trailing digits and/or a trailing "_".
-    mercado_re = re.compile(
-        rf"(?:\d{{2}}-)?ANAC-Mercado-Automotor-{month_name}-{year}[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
-    emisiones_re = re.compile(
-        rf"(?:\d{{2}}-ANAC-)?Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
+    mercado_re, emisiones_re = report_patterns(month_name, year)
 
     mercado_url = emisiones_url = None
+    unrecognised: list[str] = []
     for a in soup.find_all("a", href=True):
         # ANAC occasionally renders hrefs with leading whitespace/newlines
         # (seen in the wild: "\nhttps://www.anac.cl/wp-content/..."). Without
@@ -344,6 +361,10 @@ def discover_pdfs(year: int, month: int) -> tuple[str | None, str | None]:
             mercado_url = href if href.startswith("http") else "https://www.anac.cl" + href
         if emisiones_url is None and emisiones_re.search(href):
             emisiones_url = href if href.startswith("http") else "https://www.anac.cl" + href
+        if (href.lower().endswith(".pdf")
+                and month_name.lower() in href.lower() and str(year) in href
+                and not mercado_re.search(href) and not emisiones_re.search(href)):
+            unrecognised.append(href)
 
     # Fallback: the category listing sometimes lacks a direct PDF link for the
     # newest report (seen for Julio-2026: Junio was listed with its PDF href,
@@ -362,7 +383,37 @@ def discover_pdfs(year: int, month: int) -> tuple[str | None, str | None]:
                 print(f"  (canonical fallback) Emisiones: {resolved}")
                 emisiones_url = resolved
 
+    _report_incomplete(month_name, year, mercado_url, emisiones_url, unrecognised)
     return mercado_url, emisiones_url
+
+
+def _report_incomplete(month_name: str, year: int, mercado_url: str | None,
+                       emisiones_url: str | None, unrecognised: list[str]) -> None:
+    """Make a half-found month loud.
+
+    One report without the other is normal for a while — the Emisiones report
+    trails Mercado by about three weeks (Octubre-2026: Mercado 6 Nov, Emisiones
+    26 Nov) — so that alone is a `::warning::` annotation, not a failure. But a
+    listed PDF for the same month that matches neither filename pattern means
+    ANAC renamed a file again (as for Agosto- and Octubre-2026, when the run
+    stayed green and silently waited for weeks): that fails the run.
+    """
+    found = [n for n, u in (("Mercado Automotor", mercado_url),
+                            ("Cero y Bajas Emisiones", emisiones_url)) if u]
+    missing = [n for n, u in (("Mercado Automotor", mercado_url),
+                              ("Cero y Bajas Emisiones", emisiones_url)) if not u]
+    if not missing:
+        return
+    if unrecognised:
+        sys.exit(
+            f"::error::ANAC lists PDF(s) for {month_name} {year} that match no known "
+            f"report filename: {unrecognised} — {', '.join(missing)} not found "
+            f"(found: {found or 'none'}). ANAC has renamed the files again; extend "
+            "report_patterns()/canonical_urls() in scripts/fetch_chile.py. Nothing written.")
+    if found:
+        print(f"::warning::Chile {month_name} {year}: found {', '.join(found)} but "
+              f"not {', '.join(missing)} — waiting (the second report usually "
+              "trails by up to three weeks; no unrecognised PDF for the month is listed).")
 
 
 def load_pdf_bytes(url_or_path: str) -> bytes:
