@@ -544,7 +544,7 @@ Maintainer-curated, now partly automated. `fleet/fleet_initial.csv` uses the har
 
 ### Where
 
-- `assets/flags/<slug>.png` — one per country/variant, used as a watermark in the corner of charts
+- `assets/flags/<slug>.png` — one per country/variant, used as a watermark in the corner of charts. Sources and licences: [`assets/flags/SOURCES.md`](../../assets/flags/SOURCES.md)
 - `assets/fonts/fontawesome/otfs/*.otf` — Font Awesome 6 Brands OTFs used for the X and Bluesky icons in chart captions (`render_country.R`). `icomoon.ttf` may still sit under `assets/fonts/` but is no longer referenced for captions.
 - `assets/variant/{ldv,hdv,bus}.png` — symbol overlays for variant slices
 
