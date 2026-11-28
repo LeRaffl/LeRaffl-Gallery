@@ -549,54 +549,29 @@ def test_austria_top_bev():
         pass
 
 
-class _FakeSimi:
-    ENGINE = [{"value": "03", "name": "Electric"}, {"value": "16", "name": "Petrol/Plug-In Electric Hybrid"},
-              {"value": "15", "name": "Diesel/Plug-In Electric Hybrid"}, {"value": "01", "name": "Petrol"},
-              {"value": "08", "name": "Petrol Electric (Hybrid)"}]
-    COLS = {"2026-07": {"BEV": 100.0, "PHEV": 40.0, "HEV": 0.0, "PETROL": 360.0},
-            "2026-08": {"BEV": 50.0, "PHEV": 0.0, "HEV": 10.0, "PETROL": 140.0}}
-
-    def __init__(self):
-        self.calls = []
-
-    def fetch_month(self, variant, y, m):
-        return dict(self.COLS.get(f"{y}-{m:02d}", {}))
-
-    def partial(self, variant, y, m, props, extra=None):
-        if props == "engineTypes":
-            return {"engineTypes": self.ENGINE}
-        codes = sorted(o["value"] for o in (extra or {}).get("engine_types", []))
-        self.calls.append((f"{y}-{m:02d}", codes))
-        k = 1 if m == 7 else 2                                # August: half the cars
-        if codes == ["03"]:
-            return {"carsByMake": {"datasets": [
-                        {"label": "Tesla", "units": [{"count": 60 // k}]},
-                        {"label": "KIA", "units": [{"count": 30 // k}]}]},
-                    "carsByModel": {"datasets": [
-                        {"labels": {"make": "TESLA", "model": "MODEL Y"}, "units": [{"count": 60 // k}]}]}}
-        return {"carsByMake": {"datasets": [{"label": "TOYOTA", "units": [{"count": 5}]}]},
-                "carsByModel": {"datasets": []}}
-
-
 def test_ireland_top():
+    """Ireland's single months are year-to-date snapshot differences (the
+    dashboard has no month filter); a month is only built when the makes add
+    up exactly to the class month total."""
     import fetch_ireland as fi
-    c = _FakeSimi()
-    makes, models = fi.collect_top(c, ["2026-07", "2026-08"])
-    assert ("2026-07", ["15", "16"]) in c.calls           # both plug-in codes in one filter
-    jul, total = makes["2026-07"]
-    assert total == 500
-    assert jul[("BEV", "TESLA", "")] == 60 and jul[("BEV", mt.REST, "")] == 10
-    assert models["2026-07"][0][("BEV", mt.REST, "")] == 40
-    top = mt.build_top_monthly("Ireland", "S", "2026-08", makes, "u")
-    mt.splice_models(top, mt.build_top_monthly("Ireland", "S", "2026-08", models, "u"))
+
+    def snap(through, makes, bev):
+        monthly = {c: [0] * 12 for c in fi.FUEL_COLS}
+        monthly["BEV"][:len(bev)] = bev
+        return {"year": 2026, "through": f"2026-{through:02d}", "monthly": monthly,
+                "makes": {c: makes.get(c, {}) for c in fi.FUEL_COLS}}
+    prev = snap(7, {"BEV": {"TESLA": 60, "KIA": 40}}, [0, 0, 0, 0, 0, 0, 100])
+    cur = snap(8, {"BEV": {"TESLA": 90, "KIA": 55, "BYD": 5}}, [0, 0, 0, 0, 0, 0, 100, 50])
+    units, total = fi.derive_month_makes(prev, cur, "2026-08")
+    assert total == 50 and units[("BEV", "TESLA", "")] == 30
+    top = mt.build_top_monthly("Ireland", "S", "2026-08", {"2026-08": (units, total)}, "u")
     bev = top["classes"]["BEV"]
-    assert bev["units"] == 150 and bev["brands"][0]["brand"] == "TESLA"
-    assert all(b["brand"] for b in bev["brands"])          # the rest is never ranked
-    assert bev["models"][0]["model"] == "MODEL Y" and bev["models"][0]["units"] == 90
+    assert bev["units"] == 50 and [b["brand"] for b in bev["brands"]] == ["TESLA", "KIA", "BYD"]
+    cur["monthly"]["BEV"][7] = 51          # makes add up to 50: not exact, no month
     try:
-        fi.with_rest({("BEV", "X", ""): 11}, "BEV", 10, "makes")
-        raise AssertionError("listed > total must raise")
-    except RuntimeError:
+        fi.derive_month_makes(prev, cur, "2026-08")
+        raise AssertionError("an inexact month must raise")
+    except fi.TopDeriveError:
         pass
 
 

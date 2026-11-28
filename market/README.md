@@ -28,7 +28,8 @@ PHEV with an EREV tag (`incl_erev`).
 | `georgia_top.json` | `scripts/fetch_georgia.py` (Geostat «Automobile» portal API, `mobile/treemap` — vehicles initially registered in Georgia by brand and model, top 25 brands per quarter; **every powertrain and vehicle category in one class `ALL`**, new and imported used; the last four quarters summed) |
 | `norway_top.json` (+ `norway_months.json`) | `scripts/fetch_norway.py` (OFV's monthly release — top-30 brands and top-30 models of new passenger cars; **every powertrain in one class `ALL`**: OFV's brand table has no fuel split, and ~98 % of the market is BEV) |
 | `austria_top.json` | `scripts/fetch_austria.py` (DE2 Tabelle 7 / 14 — top 10 BEV makes and types; year-to-date headline) |
-| `ireland_top.json` | `scripts/fetch_ireland.py` (SIMI dashboard make / model rankings per engine type) |
+| `ireland_top.json` + `ireland_months.json` | `scripts/fetch_ireland.py` (SIMI dashboard makes; SIMI only ranks a year to date, so a month = the difference of two year-to-date snapshots, kept only if every class adds up exactly to its month total; brands only, models exist up to 2026-09; the month store is created with the first derived month) |
+| `ireland_snapshots.json` | `scripts/fetch_ireland.py` — not a ranking: the complete year-to-date make list per class of all four Ireland variants, one snapshot per month it runs through, plus months that could not be derived (`underivable`); the input of `ireland_months.json` |
 | `czechia_top.json` + `czechia_months.json`, `czechia_used_top.json` + `czechia_used_months.json` | `scripts/fetch_czechia.py` (RSV register `Tovární značka` / `Obchodní označení`, Whole and Used; BEV / PHEV only — the register cannot identify full and mild hybrids) |
 | `greece_top.json` + `greece_months.json` | `scripts/fetch_greece.py` (SEAA's BEV / PHEV PDFs: make / "Range"; BEV / PHEV only — SEAA publishes hybrids as a share) |
 | `lithuania_top.json`, `lithuania_used_top.json` (+ `lithuania_fleet.json`, the PHEV/HEV split store) | `scripts/fetch_lithuania.py` (Regitra open register snapshot `MARKE` / `KOMERCINIS_PAV`, Whole and Used; BEV / PHEV / HEV from the EU hybrid category; cars still registered on the snapshot date) |
@@ -48,7 +49,7 @@ PHEV with an EREV tag (`incl_erev`).
 
 `<slug>_months.json` is the **month store** of a source whose files only
 carry a few recent months: per-month brand/model counts of the ranked classes the
-fetcher accumulates and rebuilds `<slug>_top.json` from. Also generated.
+fetcher accumulates and rebuilds `<slug>_top.json` from. Also generated. Ireland's store is filled from snapshot differences (`ireland_snapshots.json`).
 
 Argentina's equivalent is `classification/argentina_top.json` (same schema).
 

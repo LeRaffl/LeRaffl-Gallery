@@ -1336,22 +1336,22 @@ sequenceDiagram
     Cron->>Job: workflow_dispatch OR cron (1st–5th, 04:00 & 13:00 UTC)
     Job->>Job: Early-exit if CSV already has previous-month row
     Job->>SIMI: GET / (cookies XSRF-TOKEN + session; Inertia version from data-page)
-    loop per month in trailing window
-        Job->>SIMI: PATCH /filter/passenger {years:[{name,value}], month_from/to:{name,value}, registration_type:new-total}<br/>(X-XSRF-TOKEN) → 303
-        Job->>SIMI: GET / (X-Inertia, version, Partial-Data: carsByEngineType)
-        SIMI-->>Job: engine-type datasets for that month
-        Job->>Job: map labels → BEV/PHEV/HEV/PETROL/DIESEL/FLEXFUEL/OTHERS; skip TOTAL==0
+    loop per variant and year of the trailing window: unfiltered, then once per engine type
+        Job->>SIMI: PATCH /filter/passenger {years:[{name,value}], registration_type:new-total, engine_types:[…]}<br/>(X-XSRF-TOKEN, no month keys) → 303
+        Job->>SIMI: GET / (X-Inertia, version, Partial-Data: totalRegistrationsTable[,carsByMake])
+        SIMI-->>Job: monthly table (+ year-to-date make list per engine type)
+        Job->>Job: add the types up per column (BEV/PHEV/HEV/PETROL/DIESEL/FLEXFUEL/OTHERS); month and year-to-date sums must match; skip TOTAL==0
     end
     Job->>CSV: Upsert (13-col schema)
     alt CSV changed
-        Job->>CSV: Commit data/Ireland.csv
+        Job->>CSV: Commit data/Ireland*.csv (+ market/ireland_snapshots.json, ireland_months.json, ireland_top.json)
         Job->>Render: gh workflow run render-country.yml -f country=Ireland -f variants=<touched list>
     else unchanged
         Job-->>Cron: Exit cleanly (no-op)
     end
 ```
 
-**Where parsing lives:** [scripts/fetch_ireland.py](../../scripts/fetch_ireland.py). The full session-filter flow, the two killer quirks (`month_from`/`month_to` must be `{name,value}` objects — a bare int 500s; `X-Inertia-Version` must match or you get 409), the engine-type label map, the FLEXFUEL backfill gotcha, and the re-capture recipe live in [15-source-ireland.md](15-source-ireland.md).
+**Where parsing lives:** [scripts/fetch_ireland.py](../../scripts/fetch_ireland.py). The full session-filter flow, the quirks (SIMI ignores `month_from`/`month_to` since 2026-11, so months come from `totalRegistrationsTable` per engine type; `X-Inertia-Version` must match or you get 409), the year-to-date make snapshots behind the top makes, the engine-type label map, the FLEXFUEL backfill gotcha, and the re-capture recipe live in [15-source-ireland.md](15-source-ireland.md).
 
 **Vehicle scope:** Whole = passenger cars (M1); Vans = Light Commercial (N1 ≤3.5t, `/lcv`); HDV = Heavy Commercial (N2/N3 >3.5t goods incl. tractor units, `/hcv`); Buses = M2/M3 (`/bus`). Commercials backfilled to 2010-01 and are diesel-dominated with electrification just starting (noisy fits by design). See [15-source-ireland.md § 5](15-source-ireland.md).
 

@@ -50,10 +50,19 @@ def test_a4_brand_block_shows_logos():
     except ImportError:
         return  # the brand block arrives with #452
     entries, _ = bsp.collect_entries()
-    fm = next(fm for fm, _ in entries if fm.get("country") == "Ireland")
     params = bsp.load_params()
-    html = bsp.build_flyer_page(fm, params)
-    assert 'class="ms-logo"' in html
+    # Ireland first; the block is only drawn while the top table covers the
+    # data's last month in a full twelve-month window (market_structure.load),
+    # and Ireland's does not for now: October 2026 cannot be derived from the
+    # year-to-date snapshots and stays a gap (see 15-source-ireland.md §10b).
+    # Any other country with a current top table shows the same logo block.
+    candidates = sorted((fm for fm, _ in entries if fm.get("market_breakdown")),
+                        key=lambda fm: fm.get("country") != "Ireland")
+    assert candidates, "no country has a market_breakdown"
+    for fm in candidates:
+        if 'class="ms-logo"' in bsp.build_flyer_page(fm, params):
+            return
+    raise AssertionError("no country's A4 brand block shows logos")
 
 
 if __name__ == "__main__":

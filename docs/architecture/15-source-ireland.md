@@ -24,12 +24,13 @@ scope_note: Whole = passenger cars; Vans (LCV), HDV (HCV) and Buses are separate
 caveats:
 - Full hybrids (HEV) are a large slice in Ireland and are reported natively.
 - Data comes from a session-filtered SPA — there is no public REST API.
+- Monthly counts per fuel come from the dashboard's monthly table with one engine-type filter at a time (SIMI no longer applies month filters, §3); every month is cross-checked against the published month totals and the year-to-date breakdown before it is written.
 fetcher: scripts/fetch_ireland.py
 workflow: .github/workflows/fetch-ireland.yml
 fragility_doc: docs/architecture/15-source-ireland.md
 data_file: data/Ireland.csv
 market_breakdown: market/ireland_top.json
-market_designation_note: "Makes and models as SIMI's dashboard shows them, one engine-type filter per class; any make or model the dashboard does not list counts in the class total but is not ranked."
+market_designation_note: "Makes as SIMI's dashboard shows them, one engine-type filter per class. The dashboard only ranks a whole year to date, so a month's makes are the difference of two year-to-date snapshots (exact, or the month is left out); models exist only for the months up to 2026-09."
 ---
 
 # 15 · Source: Ireland (stats.simi.ie / SIMI motorstats)
@@ -52,7 +53,7 @@ is the most involved of the database-fed sources; read this before touching
 Source:    stats.simi.ie (SIMI / motorstats public dashboard)
            Stack: Laravel + Inertia.js SPA, no public REST API
 Auth:      None (public dashboard). members.simi.ie is a separate gated portal — not used.
-API:       Session-filter flow: GET <page> → PATCH /filter/<type> → GET <page> (Inertia partial)
+API:       Session-filter flow: GET <page> → PATCH /filter/<type> (years + engine type) → GET <page> (Inertia partial `totalRegistrationsTable`)
 Variants:  Whole (passenger), Vans (LCV /lcv), HDV (HCV /hcv), Buses (/bus) — see §5
            All four use the identical flow against different routes/components.
 HEV:       Reported natively (Petrol/Diesel Electric (Hybrid)) — a large slice in Ireland
@@ -96,31 +97,32 @@ query-param REST endpoint and no JSON-stat. We confirmed this by:
 2. PATCH https://stats.simi.ie/filter/passenger
    Headers: X-XSRF-TOKEN: <url-decoded XSRF-TOKEN cookie>
             Content-Type: application/json, X-Requested-With: XMLHttpRequest
-   Body (JSON):
+   Body (JSON) — exactly what the public filter form sends:
      {
        "years":[{"name":2026,"value":2026}],
-       "month_from":{"name":"April","value":4},
-       "month_to":  {"name":"April","value":4},
-       "day_from":null,"day_to":null,
        "registration_type":{"name":"Total New Registrations","value":"new-total"},
-       "sales_types":[],"makes":[],"models":[],"body_types":[],"transmissions":[],
-       "engine_types":[],"engine_capacities":[],"colours":[],"segments":[],"counties":[]
+       "engine_types":[{"value":"03","name":"Electric"}]      // [] = all engine types
      }
-   → 303 (See Other) on success. Stores the filter in the session.
+   → 302/303 on success. Stores the filter in the session.
 
 3. GET https://stats.simi.ie/
    Headers: X-Inertia: true
             X-Inertia-Version: <version from step 1>
             X-Inertia-Partial-Component: Public/Passenger
-            X-Inertia-Partial-Data: carsByEngineType
-   → JSON { props: { carsByEngineType: { years:[...], datasets:[{label, units:[{count,change}], shares:[...]}] } } }
+            X-Inertia-Partial-Data: totalRegistrationsTable[,carsByEngineType,engineTypes]
+   → JSON { props: { totalRegistrationsTable: { years:[2026], labels:["Jan",…],
+              datasets:[{label:2026, data:[{count,change}, …]}], totals:[{count}] } } }
 ```
 
 ### The two non-obvious quirks
 
-1. **`month_from` / `month_to` must be OBJECTS** `{"name":"April","value":4}`,
-   not bare integers. Sending an int returns **HTTP 500**. This single quirk
-   was the hardest part to find — every int-based attempt 500'd.
+1. **Month filters are ignored (since autumn 2026).** Until September the
+   route also honoured `month_from`/`month_to` (as OBJECTS
+   `{"name":"April","value":4}`; bare integers 500), which is how single months
+   were isolated. The server now drops those keys: the stored filter only
+   keeps `years`, `registration_type` and `engine_types` (the public form never
+   offered months). A "one month" request silently returns the **whole year to
+   date**. Do not send them and never read a month from `carsByEngineType`.
 2. **`X-Inertia-Version` must match** the asset version embedded in the page's
    `data-page`. A stale version returns **409** (Inertia version mismatch). The
    fetcher reads it fresh from the root HTML every run, so it self-heals when
@@ -132,24 +134,21 @@ SIMI can temporarily redirect the public dashboards to `/updating`
 (`Public/Updating`). That is **source downtime, not an empty registration
 month**. Bootstrap does not follow redirects and requires the passenger
 component and a valid asset version. A maintenance response stops before any
-filter request. The shared `partial()` transport used for registrations and
+filter request. The shared `_request()` transport used for registrations and
 rankings also rejects maintenance/unexpected redirects, non-200 responses,
 non-JSON/empty bodies, wrong components and missing requested props. Filter
 redirects must point back to the expected public dashboard; they are never
 followed to another destination. No member/login route or alternative endpoint
 is used.
 
-A valid engine dataset must explicitly contain a `datasets` list. Each listed
-engine type must carry exactly one finite, nonnegative integer monthly count,
-or an empty `units` list, which counts as an explicit zero (as since #64);
-missing/null counts are errors, not zero. An explicitly empty dataset or
-explicit all-zero counts retain the existing no-row policy. Unknown labels
-still fail rather than being dropped. Months are collected before the variant's
-upsert, so a failed registration request does not write a partial window.
-Registration errors propagate to workflow failure, preventing the commit/render steps; the fetcher does **not** turn downtime into a
-successful no-op. Retry the normal fetch after the public dashboard returns;
-this repair neither changes the trailing-window revision policy nor requests a
-backfill. The CSV writer/schema and fuel mapping are unchanged.
+A valid response must carry the requested props; the month table is checked hard
+(see "Monthly counts per fuel" below). Unknown engine-type labels still fail
+rather than being dropped. All variants are collected and checked before any
+CSV is written, so a failed request or a failed guard does not write a partial
+window. Registration errors propagate to workflow failure, preventing the
+commit/render steps; the fetcher does **not** turn downtime into a successful
+no-op. Retry the normal fetch after the public dashboard returns. The CSV
+writer/schema and fuel mapping are unchanged.
 
 **Observed failure, 2026-11-07 14:31 CET:** a public partial GET returned HTTP
 302, `Content-Type: text/html`, `Location: https://stats.simi.ie/updating`.
@@ -163,13 +162,39 @@ repair, **not a claim that SIMI's maintenance is fixed**. Sanitized evidence and
 offline synthetic healthy/error cases are covered by
 `scripts/fixtures/ireland/maintenance.json` and `scripts/test_fetch_ireland.py`.
 
-### Isolating a single month
+### Monthly counts per fuel
 
-Setting one `years` entry and `month_from == month_to` returns that single
-calendar month. `carsByEngineType.datasets[*].units[0].count` is then that
-month's count per engine type. Verified against the dashboard's
-`totalRegistrationsTable` (e.g. 2026-04 engine-type sum = 10,087 = the table's
-April total).
+`totalRegistrationsTable` is the per-**month** series behind the page's "Total
+Registrations" row, and it follows the engine-type filter. For every vehicle
+category and every year the fetch window touches, the fetcher reads
+
+1. the unfiltered table (month totals) together with `carsByEngineType`
+   (year-to-date count per engine type) and `engineTypes` (the filter values the
+   page offers), then
+2. the same table once per engine type (`engine_types:[{"value":"03","name":"Electric"}]`, …),
+
+and adds the engine types up per canonical column (§4). Nothing is estimated or
+differenced; each cell is a number SIMI publishes. A year is accepted only if
+
+- every engine-type label is mapped,
+- the table has years `[Y]`, month labels `Jan, Feb, …` and `totals` equal to the
+  sum of its months (shorter engine-type series are padded with zero, which the
+  next check would catch if wrong),
+- for **each month** the engine types add up to the unfiltered month total,
+- for **each engine type** the months add up to its `carsByEngineType`
+  year-to-date count, and the month totals to the year-to-date total.
+
+Validation of 2026-11-28 (public pages): all four variants, Jan–Oct, 0 mismatches;
+Jul–Sep within 0–34 units of the 2026-10-01 fetch (SIMI restated), October cars
+2,480 (monthly table; press release 2,501, BEV 1,091 vs 1,092), LCV 1,739 (press
+1,727), HGV 205, buses 7; the year-to-date totals 130,711 / 33,666 / 2,585 / 484
+match the page.
+
+**What went wrong on 2026-11-28:** the old flow isolated a month
+via `month_from`/`month_to` and read `carsByEngineType`. After SIMI stopped
+applying month filters every request returned the year to date, the fetch wrote
+130,711 (cars) to July–October and the flyers/posts were rendered from it. The
+repair above plus the guards in §9 make that impossible to repeat silently.
 
 ## 4. Column mapping
 
@@ -260,7 +285,8 @@ months are absorbed (the maintainer accepted backward corrections). The
 `previous_month` early-exit stops the daily polling once the new month lands;
 revisions to a month after it's locked are picked up in the next month's polling
 window. `--since YYYY-MM` overrides the window for a one-off backfill;
-`--force` skips the early-exit.
+`--force` skips the early-exit and allows the two soft guards of §9 (a >50%
+revision, a month far from last year's). It cannot override the structural ones.
 
 04:00 / 13:00 UTC are free slots (clear of the 03:17–11:00 fetch crowd).
 
@@ -271,9 +297,10 @@ flowchart TD
     Cron["Cron 1-5 * 04:00 & 13:00 UTC<br/>or workflow_dispatch"]
     Cron --> Fetch["scripts/fetch_ireland.py"]
     Fetch -->|"GET /"| Boot["stats.simi.ie<br/>cookies + Inertia version"]
-    Fetch -->|"per month: PATCH /filter/passenger (303)"| Filter["session filter"]
-    Fetch -->|"GET / Inertia partial carsByEngineType"| Data["engine-type counts"]
+    Fetch -->|"per year and engine type: PATCH /filter/passenger"| Filter["session filter"]
+    Fetch -->|"GET / Inertia partial totalRegistrationsTable"| Data["monthly counts per engine type"]
     Data --> Fetch
+    Fetch -->|"consistency + guards, then write"| Fetch
     Fetch -->|"upsert (13-col)"| CSV["data/Ireland.csv"]
     CSV -.->|"if changed"| GA["EndBug/add-and-commit"]
     GA --> Dispatch["gh workflow run render-country.yml<br/>(country=Ireland, once with the touched variants)"]
@@ -289,11 +316,14 @@ Single variant ⇒ no parallel-render push race.
 | SIMI redirects to `/updating` | explicit maintenance error, nonzero exit; no fabricated data or success | Wait for the public dashboard to return, then retry the normal fetch |
 | Unexpected redirect, non-JSON or malformed partial | explicit source error, not an empty month | Inspect the public response; do not follow login/member routes or substitute zeros |
 | SIMI redeploys (new asset version) | `X-Inertia-Version` mismatch → 409 | Self-heals: the fetcher reads the version fresh from `/` each run |
-| `month_from`/`month_to` sent as int | PATCH 500 | Must be `{"name":<MonthName>,"value":<n>}` — already handled |
+| Month filter ignored (current behaviour) | `month_from`/`month_to` are dropped, a "month" request returns the year to date | The fetcher no longer sends them; it reads `totalRegistrationsTable` (§3) |
+| Engine types do not add up to the month total, or months not to the year-to-date breakdown | `SimiSourceError`, nothing written | Inspect the public page; never fill the gap by hand-differencing |
+| Same fuel split in two months of one run, or a month total ≥ the year-to-date total | `FetchGuardError`, nothing written, **not** overridable | The month was not isolated — the 2026-11-28 signature |
+| Existing cell revised >50% (and ≥10 units), or month outside 0.1×–5× of the same month a year earlier (prior ≥100) | `FetchGuardError`, nothing written | Check the source; re-run with `--force` only if the change is real |
 | SIMI adds a new engine type | mapper raises `RuntimeError("unmapped engine-type label …")` before commit | Add the label to `LABEL_TO_COL` |
 | Inertia prop renamed (`carsByEngineType`) or invalid/missing counts | explicit source error; no partial-window upsert | Verify the public dashboard contract before changing the parser |
 | `/filter/passenger` route/shape changes | PATCH 404/422/500 | Re-inspect the dashboard's filter PATCH (capture the real request in a browser) |
-| SIMI restates recent months | upsert prints WARNING on >50% moves, still commits | Verify; revert manually if wrong |
+| SIMI restates recent months | small restatements are upserted; >50% moves fail the guard (above) | Verify against the public page |
 | New FLEXFUEL/other column left half-filled | TTM plot skipped ("nothing to plot") | Backfill the column across the full plotted span (see §6) |
 
 ## 10. Maintenance recipes
@@ -319,19 +349,80 @@ The flow was reverse-engineered with a headless Playwright trace:
    `/filter/passenger` (method, body shape, 303 status).
 3. Replicate with `requests` (cookies + `X-XSRF-TOKEN` + Inertia headers).
 
-## 10b. Top makes / models (`market/ireland_top.json`)
+## 10b. Top makes (`market/ireland_top.json`) from year-to-date snapshots
 
-The passenger dashboard also serves `carsByMake` and `carsByModel` partials
-for the stored filter, and its `engineTypes` partial lists the engine-type
-filter values (`{"value": "03", "name": "Electric"}`, …). `refresh_top()`
-maps those names through `LABEL_TO_COL` (same classes as the CSV: BEV, PHEV,
-HEV, PETROL, DIESEL — petrol and diesel since 2026-10), then per month of the trailing twelve stores the month plus one class's
-engine types and reloads both rankings. Class totals come from the unfiltered
-`carsByEngineType`; whatever the dashboard does not list is counted but not
-ranked (`market_top.REST`), and a list that exceeds its class total stops the
-refresh. ~80 filter round-trips per refresh; runs after a Whole update or when
-the top file lags, behind `market_top.guarded`. `--probe` (workflow input
-`probe`) logs the dashboard props and filter options without writing.
+The dashboard ranks makes (`carsByMake`) only for the stored filter, which is a
+whole year to date since SIMI dropped the month filter (§3) — there is no
+single-month make or model ranking any more. Two files carry what the
+fetcher derives instead:
+
+| file | content |
+|---|---|
+| `market/ireland_snapshots.json` | **Snapshots**: the complete year-to-date make list per class (BEV, PHEV, HEV, PETROL, DIESEL, FLEXFUEL, OTHERS) of **all four variants**, plus the monthly class series of the same fetch. One snapshot per month it runs through (`"2026-10"` = Jan–Oct 2026), newest 15 kept. Also `underivable`: months whose makes could not be derived, with the reason. |
+| `market/ireland_months.json` | The month store (as for every `*_months.json` fetcher): make counts per month and class. Created at the first derived month, seeded from the existing top file. |
+| `market/ireland_top.json` | The published top list (schema 3), rebuilt from the store by `market_top.build_top_monthly`. |
+
+**Capture (every fetch, no extra request).** The per-engine-type request that
+reads the month table also asks for `carsByMake` (`totalRegistrationsTable,carsByMake`,
+`carsByMake` optional). A snapshot is stored only if, per engine type, the make
+units add up exactly to that engine type's year-to-date count from the month
+table, and per class to the monthly series — an incomplete list is no snapshot
+(the month counts of the fetch are unaffected). The newest snapshot of a
+`through` month replaces the older one (it carries SIMI's latest restatements);
+once the next month is published nobody writes to it any more.
+
+**Cut-off and month reference.** `through` is the last month with data in the
+month table of the very same fetch, and the fetch is only accepted when that
+table, the engine-type breakdown and the make lists all give the same
+year-to-date. Hence a snapshot never contains part-data of a later month: the
+dashboard's daily data may run to late November (`environments[].data_up_to`,
+26/11/2026), but the year-to-date on the page — and every snapshot — ends with
+the monthly table (`environmentDate` 31/10/2026, stored with each snapshot as `environment_date` 2026-10-31).
+The first snapshot (all four variants, through **2026-10**, taken 2026-11-28)
+is committed with the repair; its October month table matches the CSVs
+(passenger cars 2,480).
+
+**Derivation (`derive_month_makes`).** Make counts of month M = snapshot(M) −
+snapshot(M−1) of the same year (January: the snapshot itself). Accepted only if
+in each of the five ranked classes the makes add up **exactly** to that class's
+month total in the month table, no make shrinks, and the two snapshots are
+consecutive. SIMI restates earlier months from time to time; the difference
+then contains the restatement, the residual is non-zero, and the month is
+written to `underivable` (no guessing, nothing changes, one warning). Such a
+month stays a gap in the list (`window.missing`); the next month is derived on
+its own. A month with no snapshot before it is not derivable either — this is
+the case for **2026-10** (the first snapshot is the October one), so the list
+resumes with **2026-11**, derived on the first run after SIMI publishes it.
+`top_attempt_needed` skips every request for a month that can never be derived.
+
+**Build.** An accepted month is added to the store; `ireland_top.json` is rebuilt
+from it. The store is seeded once from the existing top file — whose single
+months only carry their top ten makes plus the rest — and `months_from_top`
+refuses to start unless every historical month rebuilds to exactly what the file
+shows, so the historical entries are kept as they are. Consequences: months
+derived from snapshots carry all their makes (top ten + the class total, as
+before) but **no models** (the dashboard has none per month), so the
+twelve-month model ranking is left empty until its whole window consists of
+models-bearing months; and the twelve-month brand ranking sums months of which
+the pre-2026-11 ones only know their top ten, so a brand that sat outside a
+month's top ten there is under-counted until those months leave the window.
+
+**Considered and rejected: October from the stored months (checked 2026-11-28).**
+October per make = year to date minus the stored Jan–Sep months works only for
+makes that sit in the stored top ten of *every* month; that is 5–7 makes per
+class (BEV: VW, Skoda, Kia, BYD, Hyundai = 457 of 1,091; Tesla, MG, Toyota,
+Renault, BMW, … are not), so no October top ten is determinable and no make
+outside the list can be shown to be smaller than place ten. The stored months
+are also pre-restatement: Jan–Sep per class are now 5 / 1 / 20 / 1 / 2 units
+lower (BEV / PHEV / HEV / PETROL / DIESEL) than stored, which lands in the
+subtracted makes in unknown shares. October therefore stays a gap. Part-data of
+November is excluded (month table November = 0 and the make lists add up to the
+table through October).
+
+The workflow commits `market/ireland_snapshots.json`, `market/ireland_months.json`
+and `market/ireland_top.json`. The top refresh runs behind `market_top.guarded`
+(a warning annotation, never a failed fetch). `--probe` (workflow input `probe`)
+logs the dashboard props and filter options without writing.
 
 ## 11. What is **not** in this pipeline
 
