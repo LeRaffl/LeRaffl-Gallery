@@ -207,6 +207,23 @@ to auto-render still needs a one-off `render-country.yml` dispatch (October
   yield Feb-2023 brand data. Don't.
 - **Combined van hybrids** inflate Vans `OTHERS`; this is intentional and
   documented above (no split is available upstream).
+- **Vans: ACEA-to-PZPM break at 2026-04** (#432). `data/Poland_Vans.csv` holds
+  ACEA yearly and quarterly rows up to the quarter labelled 2026-02, then PZPM
+  monthly rows from 2026-04. ACEA reports van HEV (e.g. 41 in the 2025-11
+  quarter, 55 in 2026-02); PZPM does not, so HEV is empty from 2026-04 and the
+  combined hybrids sit in `OTHERS`. Two consequences: `OTHERS` is not
+  comparable across the break (PZPM months include hybrids, ACEA rows do not),
+  and the monthly trailing-12-month window has no HEV band, because every
+  monthly HEV cell is empty. Keep writing HEV empty for PZPM months; do not copy
+  ACEA's quarterly HEV into them, and do not write a single monthly HEV value
+  either, which would start a half-filled column inside the window.
+- **Whole: `OTHERS` history is mixed** (#432). Quarterly rows 2011..2017 have
+  `OTHERS` empty (no residual split). From 2018 the ACEA-era rows mix whole
+  numbers, `0` and fractional quarterly averages (e.g. 2019-07 `1544.593244`).
+  These are inherited from the ACEA history, not written by this fetcher, and
+  have not been checked against PZPM or ACEA yet. Do not fill the early empties
+  with 0, and do not rewrite the 2018–2020 values without the source tables
+  (invariant 3).
 - **Slow server / read timeouts.** `www.pzpm.org.pl` is a low-traffic association
   site. A 30 s timeout produced `requests.exceptions.ReadTimeout` in CI (observed
   2026-06-09). The fetcher now uses a 60 s read timeout and `urllib3.Retry(total=4,
