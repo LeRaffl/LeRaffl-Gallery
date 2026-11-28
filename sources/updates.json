@@ -24,6 +24,22 @@
   },
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T18:47:03Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Chile",
+   "flag": "🇨🇱",
+   "slug": "chile",
+   "headline": "Oct 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANAC",
+   "commit": "8023b6c9a43c"
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T18:44:41Z",
    "type": "site",
    "kind": "site",
@@ -1085,26 +1101,6 @@
    ],
    "source": "ACAU",
    "commit": "655b258fc4da"
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T13:46:35Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Estonia",
-   "flag": "🇪🇪",
-   "slug": "estonia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "Transpordiamet",
-   "commit": "ac0ce307be6a"
   }
  ]
 }

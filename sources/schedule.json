@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T18:47:48Z",
+ "generated": "2026-11-28T18:51:43Z",
  "today": "2026-11-28",
  "countries": [
   {
@@ -601,11 +601,11 @@
    "source_url": "https://www.anac.cl/category/estudio-de-mercado/",
    "cadence_text": "daily cron from the 14th, 08:20 UTC — runs are no-ops until both ANAC PDFs are out",
    "interval": "monthly",
-   "latest_period": "2026-09",
+   "latest_period": "2026-10",
    "expected_period": "2026-10",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -648,14 +648,14 @@
     ],
     "workflow": ".github/workflows/fetch-chile.yml"
    },
-   "last_render": "2026-10-27",
+   "last_render": "2026-11-28",
    "flag": "🇨🇱",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2015-01",
-     "rows": 141,
+     "rows": 142,
      "cadence": "monthly",
      "in_repo": true
     }

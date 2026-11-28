@@ -89,14 +89,14 @@
  },
  "Chile": {
   "data_file": "data/Chile.csv",
-  "delta": 1.3,
-  "head": "About 1 in 32 new cars is battery electric.",
+  "delta": 1.5,
+  "head": "About 1 in 31 new cars is battery electric.",
   "is_stub": true,
-  "share": 3.1,
+  "share": 3.3,
   "slug": "chile",
   "source": "ANAC — Asociación Nacional Automotriz de Chile",
   "source_url": "https://www.anac.cl/category/estudio-de-mercado/",
-  "through": "Sep 2026"
+  "through": "Oct 2026"
  },
  "China": {
   "data_file": "data/China.csv",
