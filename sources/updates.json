@@ -24,6 +24,24 @@
   },
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T18:44:41Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Ukraine's data fetch retries failed portal requests and warns when the MIA register stops updating, as it has since 1 September 2026 (the reason Ukraine ends in August 2026).",
+   "title": "fix(ukraine): retry package_show on 403/5xx, warn on a stale MIA source, poll the whole month",
+   "pr": 503
+  },
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T18:44:16Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Chile's monthly update recognises ANAC's renamed emissions report again, so the October 2026 figures can be added.",
+   "title": "fix(chile): recognise ANAC_CyBE_<Mes>_<Año>_Final.pdf and fail loudly on an unrecognised monthly PDF",
+   "pr": 504
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T17:52:22Z",
    "type": "site",
    "kind": "site",
@@ -1087,39 +1105,6 @@
    ],
    "source": "Transpordiamet",
    "commit": "ac0ce307be6a"
-  },
-  {
-   "date": "2026-11-06",
-   "time": "2026-11-06T10:16:29Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Japan",
-   "flag": "🇯🇵",
-   "slug": "japan",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "JADA",
-   "commit": "07157b32eeaa"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T16:11:59+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "UK",
-   "flag": "🇬🇧",
-   "slug": "uk",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 3 earlier periods revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "8be7054c39d5",
-   "pr": 396
   }
  ]
 }

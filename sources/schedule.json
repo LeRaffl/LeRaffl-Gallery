@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T18:22:48Z",
+ "generated": "2026-11-28T18:47:48Z",
  "today": "2026-11-28",
  "countries": [
   {
@@ -4530,7 +4530,7 @@
    "method": "file",
    "source_name": "data.gov.ua — MIA «Відомості про транспортні засоби та їх власників»",
    "source_url": "https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0",
-   "cadence_text": "twice daily on the 1st–15th, 08:40 and 20:40 UTC — the MIA re-uploads the current year around the 1st of M+1",
+   "cadence_text": "twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA re-uploads the current year around the 1st of M+1",
    "interval": "monthly",
    "latest_period": "2026-08",
    "expected_period": "2026-10",
@@ -4555,7 +4555,23 @@
      12,
      13,
      14,
-     15
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
     ],
     "months": [
      1,
@@ -4573,7 +4589,9 @@
     ],
     "times": [
      "08:40",
-     "20:40"
+     "08:55",
+     "20:40",
+     "20:55"
     ],
     "workflow": ".github/workflows/fetch-ukraine.yml"
    },
