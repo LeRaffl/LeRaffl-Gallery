@@ -50,10 +50,18 @@ def test_a4_brand_block_shows_logos():
     except ImportError:
         return  # the brand block arrives with #452
     entries, _ = bsp.collect_entries()
-    fm = next(fm for fm, _ in entries if fm.get("country") == "Ireland")
     params = bsp.load_params()
-    html = bsp.build_flyer_page(fm, params)
-    assert 'class="ms-logo"' in html
+    # Ireland first; the block is only drawn while the top table's last month
+    # equals the data's (market_structure.load), and Ireland's top table cannot
+    # be refreshed while SIMI ignores month filters (see 15-source-ireland.md).
+    # Any other country with a current top table shows the same logo block.
+    candidates = sorted((fm for fm, _ in entries if fm.get("market_breakdown")),
+                        key=lambda fm: fm.get("country") != "Ireland")
+    assert candidates, "no country has a market_breakdown"
+    for fm in candidates:
+        if 'class="ms-logo"' in bsp.build_flyer_page(fm, params):
+            return
+    raise AssertionError("no country's A4 brand block shows logos")
 
 
 if __name__ == "__main__":
