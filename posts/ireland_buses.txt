@@ -1,9 +1,9 @@
 🇮🇪 Ireland (Buses) - October 26 - BEV Trajectory
-13.2% BEV
+57.1% BEV
 0.0% PHEV
-86.8% ICE
+42.9% ICE
 
 Trailing 12 months are:
-12.7% BEV
+13.9% BEV
 0.0% PHEV
-87.3% ICE
+86.1% ICE
