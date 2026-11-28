@@ -591,6 +591,10 @@ No pipeline detail belongs on it.
 - In the mix, plug-ins and hybrids are their own band only where the 12-month window fills that column; before that they are inside the combustion band.
 - The QR code is drawn by `segno` (pinned in `build-source-pages.yml`, the only dependency besides `pyyaml`) as one SVG path, error level L so the modules stay large enough to scan from print.
 
+#### Region briefs (`scripts/region_card.py`)
+
+The region briefs (EU, World and the Builder groups) use the same sheet. The headline is a weighted average of the members' 12-month BEV shares (`weights.csv`), not a pool of raw units. A member counts only with a genuinely full 12-month window: monthly, no gap, BEV and TOTAL filled every month (an empty cell is unknown, never 0). All members are measured to one common end month T: the latest month at which the members that can form such a window ending at T carry at least 80 % of the group's known weight (if no month reaches 80 %, the month with the highest coverage). So a member may contribute a window that is not its own latest month, and a member that is a month behind drops out of the figure rather than pulling T back. **The EU brief is the exception:** it quotes ACEA's own EU27 total month by month from October 2024 (`reference/acea_eu_monthly.csv`, #485), with the plain sum of the 27 members' national rows before that, so its headline matches ACEA's release and does not depend on every member series being current. Checked for #455: the 16-of-27 EU coverage seen on 17 Nov 2026 (before #485) was timing, not broken series. ACEA's October release reached the CSVs on 23 Nov and Ireland's fetcher was repaired on 28 Nov (#502). On 28 Nov 2026 all 27 members have monthly rows through 2026-10; the one hole in the last 12 months is Malta 2026-07 (ACEA published no July release and, unlike the other ACEA countries, Malta has no derived July row).
+
 #### In the Gallery (`#galCountryHub`, `sources/briefs.json`)
 
 The briefs and source pages are also put where people look, the Charts tab, so nobody has to go card → *ⓘ Source* → source page → *Country brief* to find them:
