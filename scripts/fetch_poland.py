@@ -345,7 +345,17 @@ def upsert_csv(csv_path: str, new_rows: dict) -> tuple[int, int]:
             for row in csv.DictReader(f):
                 for c in CSV_COLUMNS:
                     row.setdefault(c, "")
-                existing[(row["period"], row["variant"])] = {k: row[k] for k in CSV_COLUMNS}
+                key = (row["period"], row["variant"])
+                rec = {k: row[k] for k in CSV_COLUMNS}
+                # Keep the first row if a period/variant appears twice. A later
+                # manual duplicate used to silently overwrite the first on the
+                # next upsert (June 2026 Vans was replaced by July's figures).
+                if key in existing:
+                    if existing[key] != rec:
+                        print(f"  WARNING {key[1]} {key[0]}: duplicate row in "
+                              f"{csv_path}; keeping the first.", file=sys.stderr)
+                    continue
+                existing[key] = rec
 
     added = updated = 0
     for key, new_row in sorted(new_rows.items()):
