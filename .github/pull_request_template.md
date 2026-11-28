@@ -14,19 +14,21 @@ without effect and docs-only changes: an empty line is ignored, and never write
 
 Style: one short changelog sentence, English, verb-led or "X now ..." / "X can
 be read again". Say what changed, not why or how: no justification, no method
-detail in parentheses, no table or file names. Write each story once (leave
-follow-up PRs of the same story without a line; fixes to something new this
-month get none). Examples:
+detail in parentheses, no table or file names. Vary the wording; do not start
+every Added line with "Added". One story, one line: follow-up PRs of the same
+feature in the same month reuse that exact sentence (the note cites all of
+them, e.g. "(#450, #452, #489)"); leave Release empty for fixes or small
+additions the sentence does not mention. Examples:
   Release: Added an A4 brief per country.
   Release: Ireland source can be read again.
   Release: Switched the source for <country> from ACEA to <source>.
   Release: Japan and South Korea now log monthly hydrogen cars.
   Release: The Fleet tab is now calibrated per country.
-Section, one of Added / Changed / Data / Data fetching (Highlights is rare):
-  Added = something new to use or see; Changed = an existing view, method or
-  licence behaves differently; Data = figures corrected, extended or
-  reclassified; Data fetching = a source is read again, or fetchers got more
-  robust.
+Section, one of Added / Changed / Data (Highlights is rare):
+  Added = a genuinely new feature a reader can use, not a small addition to
+  something new this month; Changed = an existing view, method or licence
+  behaves differently; Data = figures corrected, extended or reclassified, a
+  source that can be read again, or a more robust fetcher.
 -->
 Release:
 Release-section:

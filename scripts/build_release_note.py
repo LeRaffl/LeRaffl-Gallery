@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Fixed order of the note. A PR picks one with a `Release-section:` line.
-SECTIONS = ["Highlights", "Added", "Changed", "Data", "Data fetching"]
+SECTIONS = ["Highlights", "Added", "Changed", "Data"]
 OTHER = "Other"
 MAX_NAMED = 8
 
@@ -48,9 +48,14 @@ def release_lines(bodies: list[str]) -> list[str]:
     return out
 
 
+# Older PRs may still say "Data fetching"; that is Data.
+SECTION_ALIASES = {"data fetching": "Data", "data-fetching": "Data"}
+
+
 def section_of(body: str) -> str:
     """The first valid `Release-section:` value of a PR body, else ''."""
     by_key = {name.casefold(): name for name in SECTIONS}
+    by_key.update(SECTION_ALIASES)
     for line in (body or "").splitlines():
         if line.startswith("Release-section:"):
             value = " ".join(line.split(":", 1)[1].split()).casefold()
@@ -84,6 +89,7 @@ def release_items(prs: list[dict]) -> list[dict]:
             number = pr.get("number")
             if number and number not in item["prs"]:
                 item["prs"].append(number)
+                item["prs"].sort()
     return items
 
 
@@ -127,7 +133,7 @@ def data_half(latest: dict[str, str]) -> str:
 
 
 def _bullet(item: dict) -> str:
-    refs = ", ".join(f"#{n}" for n in sorted(item["prs"], reverse=True))
+    refs = ", ".join(f"#{n}" for n in sorted(item["prs"]))
     return f"- {item['text']} ({refs})" if refs else f"- {item['text']}"
 
 

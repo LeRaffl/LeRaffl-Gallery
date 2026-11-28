@@ -45,7 +45,7 @@ prs = [
 items = brn.release_items(prs)
 check("same sentence is listed once and cites both PRs",
       sum(i["text"].startswith("Added an A4") for i in items) == 1
-      and [i for i in items if i["text"].startswith("Added an A4")][0]["prs"] == [10, 8])
+      and [i for i in items if i["text"].startswith("Added an A4")][0]["prs"] == [8, 10])
 check("section name is case-insensitive", items[0]["section"] == "Added")
 check("unknown section falls back to none", [i for i in items if "no section" in i["text"]][0]["section"] == "")
 check("a section line alone makes no item", len(items) == 4)
@@ -55,8 +55,10 @@ note = brn.render_note("2026-11", items, data, "https://example.test/prs")
 check("note leads with the tag", note.startswith("## v2026-11"))
 heads = [l for l in note.splitlines() if l.startswith("### ")]
 check("sections come in the fixed order, unsectioned last",
-      heads == ["### Added", "### Changed", "### Data fetching", "### Other", "### Data status"])
-check("bullets cite their PRs", "- Added an A4 brief per country. (#10, #8)" in note)
+      heads == ["### Added", "### Changed", "### Data", "### Other", "### Data status"])
+check("bullets cite their PRs", "- Added an A4 brief per country. (#8, #10)" in note)
+check("Data fetching is an alias of Data",
+      [i for i in items if "Ireland" in i["text"]][0]["section"] == "Data")
 check("data status and link close the note", data in note and "[All merged pull requests of the month](https://example.test/prs)" in note)
 check("no collapsed title list any more", "<details>" not in note)
 flat = brn.render_note("2026-11", brn.release_items([{"number": 1, "body": "Release: Plain old line."}]), data)

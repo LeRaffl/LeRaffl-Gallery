@@ -202,7 +202,7 @@ fetcher and fans render-country out via a `workflow_call` matrix instead.
   its description with these two lines, at the start of the line, outside any
   list or quote:
   `Release: <one short changelog sentence>` and
-  `Release-section: <Added | Changed | Data | Data fetching>`
+  `Release-section: <Added | Changed | Data>`
   (`Highlights` also exists, for the rare headline). Only changes with no
   effect on data, fetcher behaviour or what is shown get no line: pure CI
   infrastructure, refactors without effect, docs-only changes, and the bots'
@@ -213,20 +213,26 @@ fetcher and fans render-country out via a `workflow_call` matrix instead.
   **Style: a changelog, not an explanation.** One sentence, English, verb-led or
   "X now …" / "X can be read again", for a reader who has not seen the PR. Say
   what changed, never why or how: no justification, no method detail in
-  parentheses, no table or file names, no PR numbers. Examples: `Added an A4
-  brief per country.` · `Ireland source can be read again.` · `Switched the
-  source for <country> from ACEA to <source>.` · `Japan and South Korea now log
-  monthly hydrogen cars.` · `The Fleet tab is now calibrated per country.` ·
-  `Removed the Buy Me a Coffee icon from chart captions.` Section: **Added** =
-  something new to use or see; **Changed** = an existing view, method or
-  licence behaves differently; **Data** = figures corrected, extended or
-  reclassified; **Data fetching** = a source is read again, or fetchers got more
-  robust. Write each story once: if several PRs make one change (one fix over
-  six countries, a feature and its follow-up fixes), put the line on the main PR
-  and leave the others with no line; fixes to something that is itself new this
-  month get no line at all. The same sentence in two PRs is listed once. A PR
-  with several lines shares its one `Release-section:`; split the PR's story so
-  that they fit one section. A missing or unknown section lands in "Other".
+  parentheses, no table or file names, no PR numbers. Vary the wording; do not
+  start every Added line with "Added". Examples: `Added an A4 brief per
+  country.` · `Ireland source can be read again.` · `Switched the source for
+  <country> from ACEA to <source>.` · `Japan and South Korea now log monthly
+  hydrogen cars.` · `The Fleet tab is now calibrated per country.` · `Removed
+  the Buy Me a Coffee icon from chart captions.`
+  **Sections.** **Added** = a genuinely new feature a reader can use, not a
+  small addition to a feature that is itself new this month. **Changed** = an
+  existing view, method or licence behaves differently. **Data** = figures
+  corrected, extended or reclassified, a source that can be read again, or a
+  more robust fetcher (older PRs may still say `Release-section: Data
+  fetching`, which is treated as Data).
+  **One story, one line.** If several PRs in the same month make one feature
+  or fix, they all reuse that exact `Release:` sentence and the same
+  `Release-section:`. The script lists the sentence once and cites every PR,
+  e.g. `(#450, #452, #489)`. Leave `Release:` empty on follow-ups whose change
+  the sentence does not mention (fixes to something new this month, or a small
+  addition to it). A PR with several `Release:` lines shares its one section;
+  use that only when the PR truly belongs to two stories. A missing or unknown
+  section lands in "Other".
 - **Never commit secrets/tokens.** Fetchers use repo secrets and relays
   (`docs/architecture/07-secrets-trust.md`, `08-deploy-ops.md` §8.4); the Worker
   holds a fine-grained PAT set via `wrangler secret`.
