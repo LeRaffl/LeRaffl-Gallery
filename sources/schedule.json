@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T13:33:24Z",
+ "generated": "2026-11-28T15:42:21Z",
  "today": "2026-11-28",
  "countries": [
   {
@@ -2050,11 +2050,11 @@
    "source_url": "https://stats.simi.ie/filter/passenger",
    "cadence_text": "twice-daily cron, 1st–5th of the month",
    "interval": "monthly",
-   "latest_period": "2026-09",
+   "latest_period": "2026-10",
    "expected_period": "2026-10",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2092,38 +2092,38 @@
     ],
     "workflow": ".github/workflows/fetch-ireland.yml"
    },
-   "last_render": "2026-10-01",
+   "last_render": "2026-11-28",
    "flag": "🇮🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2008-01",
-     "rows": 225,
+     "rows": 226,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2010-01",
-     "rows": 201,
+     "rows": 202,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2010-01",
-     "rows": 201,
+     "rows": 202,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2010-01",
-     "rows": 188,
+     "rows": 189,
      "cadence": "monthly",
      "in_repo": true
     }

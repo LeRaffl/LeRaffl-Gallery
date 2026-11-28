@@ -3,6 +3,25 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-11-28",
+   "time": "2026-11-28T15:36:03Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ireland",
+   "flag": "🇮🇪",
+   "slug": "ireland",
+   "headline": "Oct 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses · 12 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "stats.simi.ie",
+   "commit": "af18bb144f2d"
+  },
+  {
    "date": "2026-11-27",
    "time": "2026-11-27T21:15:40+01:00",
    "type": "data",
@@ -1134,22 +1153,6 @@
    ],
    "source": "KBA",
    "commit": "185ec7f2cd56"
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T11:45:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "France",
-   "flag": "🇫🇷",
-   "slug": "france",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SDES (motorisations série VP)",
-   "commit": "fa6bc455ba85"
   }
  ]
 }

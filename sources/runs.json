@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T13:33:24Z",
+ "generated": "2026-11-28T15:42:21Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8480,6 +8480,38 @@
    "slug": "indonesia",
    "period": "2026-10",
    "flag": "🇮🇩"
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Ireland",
+   "base": "Ireland",
+   "slug": "ireland",
+   "period": "2026-10",
+   "flag": "🇮🇪"
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Ireland (Buses)",
+   "base": "Ireland",
+   "slug": "ireland_buses",
+   "period": "2026-10",
+   "flag": "🇮🇪"
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Ireland (HDV)",
+   "base": "Ireland",
+   "slug": "ireland_hdv",
+   "period": "2026-10",
+   "flag": "🇮🇪"
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Ireland (Vans)",
+   "base": "Ireland",
+   "slug": "ireland_vans",
+   "period": "2026-10",
+   "flag": "🇮🇪"
   }
  ]
 }
