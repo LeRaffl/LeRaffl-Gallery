@@ -58,7 +58,7 @@ country flag are listed as such.
 | india_3.png | [Wikimedia Commons: Flag of India](https://commons.wikimedia.org/wiki/File:Flag_of_India.svg) | Public domain | Byte-identical copy of `india.png`, used as a variant slug. |
 | india_4.png | [Wikimedia Commons: Flag of India](https://commons.wikimedia.org/wiki/File:Flag_of_India.svg) | Public domain | Byte-identical copy of `india.png`, used as a variant slug. |
 | indonesia.png | [Wikimedia Commons: Flag of Indonesia](https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg) | Public domain | Official flag letterboxed on a transparent canvas. |
-| ireland.png | [Wikimedia Commons: Flag of Ireland](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | Public domain | A stylised, gradient render of the Irish flag, not the flat official drawing; exact file origin unrecorded. |
+| ireland.png | Official Irish flag, stylised (exact file origin unrecorded). Design also at [Wikimedia Commons: Flag of Ireland](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | Unrecorded | A gradient studio render, not the flat official drawing; this particular PNG is not a known Commons export, so its licence is not assumed. |
 | israel.png | [Wikimedia Commons: Flag of Israel](https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg) | Public domain | — |
 | italy.png | [Wikimedia Commons: Flag of Italy](https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg) | Public domain | — |
 | japan.png | [Wikimedia Commons: Flag of Japan](https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg) | Public domain | Official flag letterboxed on a transparent 16:9 canvas. |
@@ -73,8 +73,8 @@ country flag are listed as such.
 | netherlands.png | [Wikimedia Commons: Flag of the Netherlands](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | Public domain | — |
 | netherlands_hdv.png | [Wikimedia Commons: Flag of the Netherlands](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | Public domain | Byte-identical copy of `netherlands.png`, used as a variant slug. |
 | netherlands_used.png | [Wikimedia Commons: Flag of the Netherlands](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | Public domain | Byte-identical copy of `netherlands.png`, used as a variant slug. |
-| new_zealand.png | [Wikimedia Commons: Flag of New Zealand](https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg) | Public domain | Official flag as a rounded-corner icon on a square transparent canvas; exact file origin unrecorded. |
-| newzealand.png | [Wikimedia Commons: Flag of New Zealand](https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg) | Public domain | Byte-identical copy of `new_zealand.png`, used as a variant slug. |
+| new_zealand.png | Official New Zealand flag as a rounded-corner icon (exact file origin unrecorded). Design also at [Wikimedia Commons: Flag of New Zealand](https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg) | Unrecorded | Square transparent canvas with rounded corners; this particular PNG is not a known Commons export, so its licence is not assumed. |
+| newzealand.png | Same as `new_zealand.png` | Unrecorded | Byte-identical copy of `new_zealand.png`, used as a variant slug. |
 | northern_europe.png | Original for this project (2026) | CC BY 4.0, same as the Gallery charts | A compass rose on a dark field; not a Nordic national flag. |
 | norway.png | [Wikimedia Commons: Flag of Norway](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) | Public domain | — |
 | paraguay.png | [Wikimedia Commons: Flag of Paraguay](https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg) | Public domain | — |
