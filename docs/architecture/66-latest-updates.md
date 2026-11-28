@@ -45,7 +45,8 @@ columns were added, if any.
    `sources/schedule.json`, which the same workflow builds one step earlier.
 4. `gh pr list --state merged --search merged:>=<60 days>` gives the PR
    bodies; every line that **starts** with `Release:` becomes a site entry
-   (AGENTS.md, "Conventions").
+   (AGENTS.md, "Conventions"); the `Release-section:` line that groups the
+   monthly release note is ignored here ([08 § 8.13](08-deploy-ops.md#813-monthly-release-note)).
 5. Merge with the previous `sources/updates.json`: fresh entries win inside
    the window, older ones are carried over, at most 80 entries are kept.
 

@@ -17,6 +17,7 @@ Operational runbook. How to deploy, how to trigger, how to debug. Commands you c
 | Indonesia table shows ~5y 20→80 again | Frontend + backend recovery both already in place — see § "Indonesia v1=0 corruption" | [§ 8.8](#indonesia-v10-corruption) |
 | Manually snapshot Builder curves | Actions tab → "Snapshot Builder curves" → Run workflow | [§ 8.9](#89-snapshot-builder-curves) |
 | Look up when a country fetcher next runs | Cron schedule overview | [§ 8.11](#811-cron-schedule-overview) |
+| Preview or understand the monthly release note | `python3 scripts/build_release_note.py --month YYYY-MM` | [§ 8.13](#813-monthly-release-note) |
 
 ## 8.1 Deploy the Worker
 
@@ -245,6 +246,7 @@ public-submit PRs — are **Australia** (the UK since `fetch-uk.yml` and Georgia
 | [`runner-canary.yml`](../../.github/workflows/runner-canary.yml) | `29 5 20 * *` | Monthly 20th 05:29 UTC (+ dispatch, + push to the canary's own files) | Runs the OCR/PDF/Playwright fetchers, one render and the system-Python step on the pinned runner image and on the next one, and compares the results. Read-only, never commits; red when the next image changes or breaks something. See [56-runner-upgrades.md](56-runner-upgrades.md). |
 | [`preview-render.yml`](../../.github/workflows/preview-render.yml) | (no cron) | On pull requests touching `R/**` (and manual dispatch) | Renders a fixed set of series with the PR's `R/` and the base branch's `R/` from the same data; uploads the side-by-side `render-preview` artifact and edits one PR comment. Read-only: commits nothing ([02 § 2.17](02-components.md#217-render-preview-githubworkflowspreview-renderyml-scriptsbuild_render_previewpy)). |
 | [`check-country-integration.yml`](../../.github/workflows/check-country-integration.yml) | (no cron) | On pull requests touching data, `index.html`, R, flags, docs, `backtest/params` or a fetch workflow | Runs `scripts/check_country_integration.py`: fails a PR that leaves a country half-wired ([42](42-adding-a-country.md)). |
+| [`release-stand.yml`](../../.github/workflows/release-stand.yml) | `0 21 28-31 * *` | 21:00 UTC on the 28th–31st; publishes only when tomorrow is the 1st in Europe/Vienna (last evening, 22:00 or 23:00 Vienna time) | Monthly release note: on every push to `master` it rebuilds the current Vienna month's **draft** release; on the last evening it publishes it (and commits `CITATION.cff`). Details: [§ 8.13](#813-monthly-release-note). |
 | [`build-source-pages.yml`](../../.github/workflows/build-source-pages.yml) | `37 4 * * *` | Daily 04:37 UTC (+ on push to a source doc, the stub registry, a generator, `index.html`, `params.csv`; + dispatched by `build-manifest.yml` after every manifest commit, which is how a render reaches the briefs, because bot commits fire no push trigger) | Regenerates `sources/*.html` and `assets/theme.css`, plus the schedule JSON and the home page's Latest updates feed `sources/updates.json` (`scripts/build_updates.py`; needs the full history, so outside pull requests the checkout is `fetch-depth: 0` + `filter: blob:none`, and `pull-requests: read` for the `Release:` lines; a failure is a warning, [66](66-latest-updates.md)). On a **pull request** it only validates: `build_source_pages.py --check` for the content model and `build_theme.py --check` for palette drift — a PR that changes `index.html`'s `:root` without regenerating the stylesheet fails here. |
 
 ### Reading a cron expression quickly
@@ -268,6 +270,18 @@ From a 2026-11 audit of 60 days of fetch runs (≈2,400 runs, 277 red). Most red
 - **Job timeouts** — every fetch job has `timeout-minutes` (30, or 60 for the big-download fetchers; Czechia 330 and Paraguay 240 as before), every render-dispatch job 10. Before, a hung request could hold a runner for GitHub's 6-hour default.
 
 GitHub's cron is far less punctual than § 8.11 used to assume: in the audit window the median scheduled run started **5.6 h** after its cron time (p90 8.3 h), and of two slots on the same day the second was often dropped altogether (Lithuania ran 54 of 104 expected slots, Vietnam 17 of 70). An "office hours" slot is therefore a hint, not a time, and a second daily slot buys little.
+
+## 8.13 Monthly release note
+
+`release-stand.yml` keeps one release per Vienna month, tagged `vYYYY-MM`.
+
+- **Draft:** every push to `master` rebuilds the draft with `scripts/build_release_note.py` (`gh release edit --notes-file`). A hand edit of the draft is overwritten at the next push. A published release is never touched again.
+- **Publish:** cron `0 21 28-31 * *` wakes on four days and publishes only when tomorrow is the 1st in Europe/Vienna, i.e. the last evening (22:00 in winter, 23:00 in summer Vienna time). It commits `CITATION.cff` for that tag, then publishes the draft; Zenodo archives the published release. `workflow_dispatch` with `publish: true` does the same on demand and needs the owner's explicit approval.
+- **Source of the text:** the `Release:` lines in the bodies of the PRs merged that month (search `merged:>=YYYY-MM-01`), so the note changes when a PR body is edited, but is only rebuilt by the next push or publish. The month's PR list is a link at the end of the note, not a copy.
+- **Layout:** `## vYYYY-MM`, then the sections `Highlights`, `Added`, `Changed`, `Data`, `Data fetching` in that fixed order (empty ones are left out), then `Data status` (the series that are through the newest month, by name, and the ones still earlier), then the link to all merged PRs. Each line cites its PR(s) as `(#123)`.
+- **Per PR:** one `Release: <short changelog sentence>` line and one `Release-section: <section>` line, written in the description. A PR with several `Release:` lines shares its one section. The same sentence in two PRs is listed once, citing both. A missing or unknown section puts the line under `Other`; if no PR has a section the note is one flat list. Style guide and examples: AGENTS.md, Conventions, and the PR template.
+- **Also reads the lines:** the home page's Latest updates ([66](66-latest-updates.md)) shows every `Release:` line as a site entry; `Release-section:` is ignored there.
+- **Tests:** `python3 scripts/test_build_release_note.py` (no network). To preview a month without publishing: `python3 scripts/build_release_note.py --month YYYY-MM` prints the note to stdout (needs `gh`).
 
 ## 8.10 Restoring from disaster
 
