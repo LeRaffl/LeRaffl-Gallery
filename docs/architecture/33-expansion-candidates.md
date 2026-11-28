@@ -678,9 +678,9 @@ codes: `TOTAL`, `PET`, `PET_X_HYB`, `ELC_PET_HYB`, `ELC_PET_PI`, `DIE`,
 | Moldova | 1,990 | 55,095 | 3.6% |
 
 Caveat: "new" follows each country's own definition. Several of these totals
-are clearly first registrations including used imports (Albania 80,567 against
-a new-car market of a few thousand; Kosovo is about 86% used imports; Serbia
-52,826 against about 33,000 new cars a year from the importers' association).
+are clearly first registrations including used imports (Albania 80,567 for 2025;
+Kosovo is about 86% used imports, per #491; Serbia 52,826 against 16,473 new
+cars in H1 2025 from the importers' association, see Serbia above).
 So it can serve as an annual cross-check for ACEA countries and a scope-labelled
 annual series for the Western Balkans, not a monthly primary and not a
 new-car-only series there. Verdict: **lead** for annual cross-checks; not
