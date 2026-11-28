@@ -4,6 +4,33 @@
  "entries": [
   {
    "date": "2026-11-28",
+   "time": "2026-11-28T16:31:55Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Iceland's trailing 12-month shares now start in December 2019; 2018 had no reported fuel split and no longer counts as zero.",
+   "title": "fix(iceland): leave the 2018 combustion split empty, not 0",
+   "pr": 500
+  },
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T16:31:03Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "UK 2015-2017 no longer shows petrol and diesel as zero; that split was published by SMMT but never transcribed, so it is unknown in our data.",
+   "title": "fix(uk): leave 2015-2017 petrol and diesel empty",
+   "pr": 499
+  },
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T16:30:27Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The USA series no longer shows Other as zero; ANL does not report a separate Other count, and the few FCEVs stay in the ICE residual.",
+   "title": "fix(usa): leave OTHERS empty; ANL does not report Other",
+   "pr": 501
+  },
+  {
+   "date": "2026-11-28",
    "time": "2026-11-28T15:36:03Z",
    "type": "data",
    "kind": "data",
@@ -1099,60 +1126,6 @@
    ],
    "source": "ANDI/FENALCO (datos RUNT)",
    "commit": "71cbbbbb5696"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T12:44:41Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Finland",
-   "flag": "🇫🇮",
-   "slug": "finland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 2 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "pxdata.stat.fi (StatFin 121d)",
-   "commit": "8ad62060aeca"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T08:50:52+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "Australia",
-   "flag": "🇦🇺",
-   "slug": "australia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "682f241171ae",
-   "pr": 394
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T13:24:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Germany",
-   "flag": "🇩🇪",
-   "slug": "germany",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "KBA",
-   "commit": "185ec7f2cd56"
   }
  ]
 }
