@@ -60,7 +60,7 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
 | Trends (`trends`) | `#about` | Overview, Map |
-| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval |
+| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A compact `#standingsHero` (observed TTM of New Cars: data month, top five countries, the visitor's country with rank and share) sits above every Standings tab. A World/aggregate tile is rendered only if that name already exists as a series in `sources/shares.json`; it is never computed here. |
 | Sources (`sources`) | `#sources` | — (per-country hub; shell first, cards in a follow-up) |
 | Tools (`tools`) | `#gallery` | Charts, Compare, Raw Data, Builder, Fleet, Data freshness, Submit Data, Feedback |
 

@@ -3775,6 +3775,34 @@ select.country-field,
 .src-hub-links a{color:var(--accent);font-weight:600;text-decoration:none}
 .src-hub-links a:hover{text-decoration:underline}
 
+#standingsHero{border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));background:var(--bg)}
+#standingsHero[hidden]{display:none !important}
+.st-hero{padding:14px 0 16px}
+.st-hero-kicker{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.st-hero-asof{margin:2px 0 12px;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.st-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,16rem);gap:14px 24px;align-items:start}
+.st-hero-leaders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:6px 28px;min-width:0}
+.st-hero-leaders li{display:flex;align-items:center;gap:8px;min-width:0;padding:2px 0}
+.st-hero-leaders li.is-home{background:var(--surface-2, rgba(26,26,24,.04));border-radius:2px;padding:2px 8px}
+.st-hero-num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;width:1.5rem;text-align:right;flex:0 0 auto}
+.st-hero-name{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;font-size:14px}
+.st-hero-pct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:14px}
+.st-hero-date{color:var(--muted);font-size:11px;white-space:nowrap}
+.st-hero-home{flex:0 1 16rem;min-width:13rem;padding:8px 12px;border:1px solid var(--line-2, var(--line));border-radius:2px}
+.st-hero-home-label{margin:0 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.st-hero-home-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-hero-home-rank{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
+@media (max-width:900px){
+  .st-hero-grid{grid-template-columns:1fr}
+  .st-hero-leaders{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .st-hero{padding:12px 0 14px}
+  .st-hero-leaders{grid-template-columns:1fr;gap:6px}
+  .st-hero-home{min-width:0}
+}
+
+
 .rank-row-more{display:none;margin-top:3px;font-size:11px;color:var(--muted);font-weight:400;line-height:1.35;white-space:normal;max-width:100%}
 .speed-track{position:relative;height:16px;width:100%;min-width:6.5rem;background:transparent}
 .speed-bar{position:absolute;top:2px;height:12px;border-radius:3px;min-width:2px}
@@ -4176,6 +4204,21 @@ const VIEW_START_YEAR = 2015;
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule);
   })();
   </script>
+
+<!-- Standings current-state hero. Visible only while the Standings
+     family is active (Shares, Thresholds, Durations, Time Interval).
+     Observed TTM of New Cars; no extrapolation; no invented aggregate. -->
+<div id="standingsHero" hidden>
+  <div class="container st-hero">
+    <p class="st-hero-kicker">Observed TTM · New cars</p>
+    <p class="st-hero-asof" id="standingsHeroAsof"></p>
+    <div class="st-hero-grid">
+      <ol class="st-hero-leaders" id="standingsHeroLeaders"></ol>
+      <div class="st-hero-home" id="standingsHeroHome" hidden></div>
+      <div class="st-hero-home" id="standingsHeroWorld" hidden></div>
+    </div>
+  </div>
+</div>
 
 <!-- ABOUT / LANDING TAB -->
 <section id="tab-about" class="tab active">
@@ -6200,6 +6243,8 @@ function activateTabByHash(){
     if (typeof a.scrollIntoView === 'function')
       a.scrollIntoView({block:'nearest', inline:'nearest'});
   });
+  const stHero = document.getElementById('standingsHero');
+  if (stHero) stHero.hidden = family !== 'standings';
   if (typeof syncChartStats === 'function') syncChartStats();
 }
 window.addEventListener('hashchange', activateTabByHash);
@@ -9504,6 +9549,172 @@ function enhanceMultiSelect(sel){
   });
   btn.textContent = caption();
 }
+
+/* ------------------------------------------------------------------
+   STANDINGS HERO. Compact current-state summary above the ranking
+   tables: data month, the top New Cars (observed TTM), and the
+   visitor's own country with rank and share. A world or regional
+   aggregate is shown only if that name already exists as a series
+   in sources/shares.json — it is not computed here. Empty stays
+   unknown. No modelled / extrapolated values.
+   ------------------------------------------------------------------ */
+(function(){
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const TOP_N = 5;
+  const AGG_NAMES = new Set(['World','EU','EU27','Europe','Global','Aggregate']);
+  const $ = id => document.getElementById(id);
+  function monthLabel(key){
+    if (typeof rankMonthLabel === 'function') return rankMonthLabel(key);
+    const m = /^(\d{4})-(\d{2})$/.exec(key || '');
+    if (!m) return key || '';
+    return MONTHS[+m[2]-1] + ' ' + m[1];
+  }
+  function pct(x){
+    if (x == null || !isFinite(x)) return '—';
+    const n = x * 100;
+    if (n >= 99.95) return '100\u00A0%';
+    if (n < 0.05) return '0\u00A0%';
+    return n.toFixed(1) + '\u00A0%';
+  }
+  function flagHtml(c){
+    if (typeof rankFlagHtml === 'function') return rankFlagHtml(c.country);
+    if (!c || !c.flag) return '';
+    const src = new URL('assets/flags/' + c.flag, location.href).href;
+    return '<img class="rank-flag" alt="" src="' + src + '">';
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+  }
+  function variantOf(c){
+    if (!c) return 'whole';
+    if (c.variant_key) return String(c.variant_key).toLowerCase();
+    return String(c.variant || 'whole').trim().toLowerCase() || 'whole';
+  }
+  function observedAt(c, want){
+    const rows = c.obs || [];
+    for (let i = rows.length - 1; i >= 0; i--){
+      if (rows[i][0] === want) return { bev: rows[i][1], asOf: want, current: true };
+    }
+    let last = null;
+    for (const row of rows){
+      if (row[0] <= want) last = row;
+    }
+    if (!last) return null;
+    return { bev: last[1], asOf: last[0], current: false };
+  }
+  function modalLatest(data){
+    const by = data && data.latest_by_variant;
+    if (by){
+      for (const [v, month] of Object.entries(by)){
+        if (String(v).toLowerCase() === 'whole' && month) return month;
+      }
+    }
+    const ends = (data.countries || [])
+      .filter(c => variantOf(c) === 'whole' && c.obs && c.obs.length)
+      .map(c => c.obs[c.obs.length-1][0]);
+    const counts = {};
+    ends.forEach(e => { counts[e] = (counts[e] || 0) + 1; });
+    let best = '', n = -1;
+    Object.keys(counts).forEach(k => {
+      if (counts[k] > n || (counts[k] === n && k > best)) { n = counts[k]; best = k; }
+    });
+    return best || (data && data.latest) || '';
+  }
+  function rowsFor(data){
+    const key = modalLatest(data);
+    const rows = [];
+    (data.countries || []).forEach(c => {
+      if (variantOf(c) !== 'whole') return;
+      if (typeof isHiddenLeftoverSeries === 'function' && isHiddenLeftoverSeries(c.country, c.variant)) return;
+      const rec = observedAt(c, key);
+      if (!rec || rec.bev == null || !isFinite(rec.bev)) return;
+      rows.push({ c, ...rec });
+    });
+    rows.sort((a, b) => (b.bev - a.bev) || a.c.country.localeCompare(b.c.country));
+    return { key, rows };
+  }
+
+  let DATA = null;
+  function paint(){
+    const leaders = $('standingsHeroLeaders');
+    const homeEl = $('standingsHeroHome');
+    const asof = $('standingsHeroAsof');
+    if (!leaders || !DATA) return;
+    const frame = rowsFor(DATA);
+    if (asof){
+      asof.textContent = frame.key
+        ? ('As of ' + monthLabel(frame.key).replace(' ', '\u00A0'))
+        : '';
+    }
+    const names = frame.rows.map(r => r.c.country);
+    let home = null;
+    if (typeof window.__bevHomeInfo === 'function') {
+      const info = window.__bevHomeInfo(names);
+      home = (info && info.country) || null;
+    } else if (typeof rankHomeName === 'function') {
+      home = rankHomeName(names);
+    }
+    const top = frame.rows.slice(0, TOP_N);
+    leaders.innerHTML = top.map((r, i) => {
+      const date = r.current ? '' : ('<span class="st-hero-date">' + esc(monthLabel(r.asOf).replace(' ', '\u00A0')) + '</span>');
+      return '<li' + (home && r.c.country === home ? ' class="is-home"' : '') + ' data-country="' + esc(r.c.country) + '">'
+        + '<span class="st-hero-num">' + (i+1) + '</span>'
+        + '<span class="st-hero-name">' + flagHtml(r.c) + esc(r.c.country) + '</span>'
+        + '<span class="st-hero-pct">' + pct(r.bev) + '</span>'
+        + date
+        + '</li>';
+    }).join('');
+    if (homeEl){
+      if (home){
+        const rec = frame.rows.find(r => r.c.country === home);
+        const rank = rec ? (frame.rows.indexOf(rec) + 1) : null;
+        const inTop = !!(rec && rank && rank <= TOP_N);
+        homeEl.hidden = false;
+        homeEl.classList.toggle('is-in-leaders', inTop);
+        const date = rec && !rec.current ? ('<span class="st-hero-date">' + esc(monthLabel(rec.asOf).replace(' ', '\u00A0')) + '</span>') : '';
+        homeEl.innerHTML = '<p class="st-hero-home-label">Your country</p>'
+          + '<div class="st-hero-home-row">'
+          + '<span class="st-hero-name">' + (rec ? flagHtml(rec.c) : '') + esc(home) + '</span>'
+          + (rank ? ('<span class="st-hero-home-rank">#' + rank + '</span>') : '')
+          + (rec ? ('<span class="st-hero-pct">' + pct(rec.bev) + '</span>') : '<span class="st-hero-pct">—</span>')
+          + date
+          + '</div>';
+      } else {
+        homeEl.hidden = true;
+        homeEl.innerHTML = '';
+      }
+    }
+    const worldEl = $('standingsHeroWorld');
+    const world = frame.rows.find(r => AGG_NAMES.has(r.c.country));
+    if (worldEl){
+      if (world){
+        worldEl.hidden = false;
+        worldEl.innerHTML = '<p class="st-hero-home-label">' + esc(world.c.country) + '</p>'
+          + '<div class="st-hero-home-row"><span class="st-hero-pct">' + pct(world.bev) + '</span></div>';
+      } else {
+        worldEl.hidden = true;
+        worldEl.innerHTML = '';
+      }
+    }
+  }
+  function load(){
+    const urls = [
+      new URL('sources/shares.json', location.href).href,
+      'sources/shares.json'
+    ];
+    (function next(i){
+      if (i >= urls.length) return;
+      fetch(urls[i], { cache:'no-store' }).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(data => { DATA = data; paint(); }).catch(() => next(i+1));
+    })(0);
+  }
+  document.addEventListener('DOMContentLoaded', load);
+  window.addEventListener('bev-home-change', paint);
+})();
 
 /* ------------------------------------------------------------------
    SHARES TAB. Observed trailing-12-month BEV / PHEV shares from
