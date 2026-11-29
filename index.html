@@ -2596,6 +2596,11 @@ a:focus-visible{
 .about-hero .btn.primary{align-self:start}
 .about-hero-lede{margin:18px 0 0;color:var(--muted);line-height:1.65;font-size:17px;max-width:62ch}
 .about-hero-lede .about-hero-note{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.55}
+.about-hero-lede .about-hero-method{
+  color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px
+}
+.about-hero-lede .about-hero-method:hover,
+.about-hero-lede .about-hero-method:focus-visible{color:var(--text)}
 @media(max-width:820px){
   .about-hero{padding-top:0}
   .about-hero-lede{border-top:0;padding-top:0}
@@ -4310,7 +4315,7 @@ const VIEW_START_YEAR = 2015;
         <h2 class="about-title">How fast is each country replacing combustion cars?</h2>
       </div>
       <p class="about-hero-lede">Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.
-        <span class="about-hero-note">Updated as new figures land. Not every market counts the same thing.</span>
+        <span class="about-hero-note">Updated as new figures land. Not every market counts the same thing. <a class="about-hero-method" href="#faq">How the numbers work</a></span>
       </p>
     </div>
 
