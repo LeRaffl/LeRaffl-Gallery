@@ -8594,11 +8594,13 @@ const SEARCH_ALIASES = {
    pin-selects, and Rankings variant filters. Matched by display label
    ("Germany (20260507 Git)", "World (Interval …)", "New Zealand (Legacy)")
    or by country+variant / "Country · Variant" ("Germany · Custom",
-   "Canada · Non-Passenger"). India (4-Wheelers) is an intentional legacy
-   entry (owner 2026-10-31) — never add it here. */
+   "Canada · Non-Passenger"). Wholesale and 4-Wheelers stay in the CSVs,
+   params and builds, but are hidden from every UI surface (owner 2026-11-29).
+   2-Wheelers and 3-Wheelers remain visible. */
 function isHiddenLeftoverVariant(variant){
   const v = String(variant || '').trim().toLowerCase().replace(/\s+/g, '-');
-  return v === 'custom' || v === 'non-passenger' || v === 'nonpassenger';
+  return v === 'custom' || v === 'non-passenger' || v === 'nonpassenger'
+      || v === 'wholesale' || v === '4-wheelers' || v === '4-wheeler';
 }
 function isHiddenLeftoverSeries(countryOrLabel, variant){
   const s = String(countryOrLabel || '').trim();
@@ -8610,7 +8612,12 @@ function isHiddenLeftoverSeries(countryOrLabel, variant){
   if (/^Canada\s*[·•]\s*Non-Passenger$/i.test(s)) return true;
   if (/^Germany\s*\(\s*Custom\s*\)$/i.test(s)) return true;
   if (/^Canada\s*\(\s*Non-Passenger\s*\)$/i.test(s)) return true;
+  if (/\(\s*(4-Wheelers?|Wholesale)\s*\)/i.test(s)) return true;
+  if (/\s*[·•]\s*(4-Wheelers?|Wholesale)\s*$/i.test(s)) return true;
+  if (/^India-\s*4-?Wheelers?$/i.test(s)) return true;
   if (variant != null && String(variant).trim() !== '') {
+    const v = String(variant).trim().toLowerCase().replace(/\s+/g, '-');
+    if (v === 'wholesale' || v === '4-wheelers' || v === '4-wheeler') return true;
     const base = s.replace(/\s*\(.*\)\s*$/, '').trim();
     if (/^Germany$/i.test(base) && isHiddenLeftoverVariant(variant)) return true;
     if (/^Canada$/i.test(base) && isHiddenLeftoverVariant(variant)) return true;
@@ -8881,7 +8888,8 @@ function getSelectedWeightVariants(){
   // Deselecting every option (or the control not existing yet) used to yield
   // an empty list, which silently emptied the market-size groups downstream.
   // "New Cars" is the control's own default, so fall back to it.
-  return picked.length ? picked : ['whole'];
+  const raw = picked.length ? picked : ['whole'];
+  return raw.filter(v => typeof isHiddenLeftoverVariant !== 'function' || !isHiddenLeftoverVariant(v));
 }
 
 function fmtInt(n){
@@ -9828,7 +9836,8 @@ function enhanceMultiSelect(sel){
   function visibleCountries(){
     if (!DATA) return [];
     const sel = selectedVariants();
-    return DATA.countries.filter(c => sel.has(variantOf(c)));
+    return DATA.countries.filter(c => sel.has(variantOf(c))
+      && !(typeof isHiddenLeftoverSeries === 'function' && isHiddenLeftoverSeries(c.country, c.variant || variantOf(c))));
   }
   function selectedLatest(){
     if (!DATA) return '';
