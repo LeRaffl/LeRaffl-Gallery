@@ -3770,6 +3770,11 @@ select.country-field,
   box-shadow:inset 0 0 0 1px rgba(26,26,24,.16);flex:0 0 auto;
 }
 .rank-variant{white-space:nowrap;font-size:13px}
+
+.src-hub-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0 0;font-size:15px}
+.src-hub-links a{color:var(--accent);font-weight:600;text-decoration:none}
+.src-hub-links a:hover{text-decoration:underline}
+
 .rank-row-more{display:none;margin-top:3px;font-size:11px;color:var(--muted);font-weight:400;line-height:1.35;white-space:normal;max-width:100%}
 .speed-track{position:relative;height:16px;width:100%;min-width:6.5rem;background:transparent}
 .speed-bar{position:absolute;top:2px;height:12px;border-radius:3px;min-width:2px}
@@ -4111,35 +4116,36 @@ const VIEW_START_YEAR = 2015;
     <span class="detail" id="legacyDataBannerDetail"></span>
   </div>
 
-  <!-- VISUAL REDESIGN (2026-09-13). Die Seite IST die Gallery; die Kacheln
-       heißen deshalb Charts. Vier Ziele in der Leiste, Unterzeile nur in
-       der Familie. Hashes und IDs unverändert — #durations usw. funktionieren.
-       FAQ nicht in der Leiste: FAQ von About. Neues Feedback per FAB und
-       Emoji-Cluster (Kontext-Capture) — die LISTE aller Meldungen (#feedback)
-       aber steht unter Tools: FAB und Emojis oeffnen nur das Formular, ohne
-       diesen Link war die Liste nach dem Redesign nirgends mehr erreichbar. -->
+  <!-- Primary bar: Trends, Standings, Sources, Tools. Existing hashes
+       stay valid (#about is still home, #shares / #speed / #gallery etc.
+       still resolve). FAQ stays off the bar (from Trends/About). Feedback
+       list stays under Tools; the FAB and emoji cluster only open the form. -->
   <nav class="tabs" aria-label="Main sections">
     <div class="nav-primary">
-      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts">Charts</a>
-      <a href="#worldmap" class="tablink nav-primary-link" data-nav="map">Map</a>
-      <a href="#shares" class="tablink nav-primary-link" data-nav="rankings">Rankings</a>
-      <a href="#builder" class="tablink nav-primary-link" data-nav="tools">Tools</a>
+      <a href="#about" class="tablink nav-primary-link" data-nav="trends">Trends</a>
+      <a href="#shares" class="tablink nav-primary-link" data-nav="standings">Standings</a>
+      <a href="#sources" class="tablink nav-primary-link" data-nav="sources">Sources</a>
+      <a href="#gallery" class="tablink nav-primary-link" data-nav="tools">Tools</a>
     </div>
-    <div class="nav-sub" data-for="rankings" hidden>
+    <div class="nav-sub" data-for="trends" hidden>
+      <a href="#about" class="tablink">Overview</a>
+      <a href="#worldmap" class="tablink">Map</a>
+    </div>
+    <div class="nav-sub" data-for="standings" hidden>
       <a href="#shares" class="tablink">Shares</a>
       <a href="#thresholds" class="tablink">Thresholds</a>
       <a href="#durations" class="tablink">Durations</a>
       <a href="#speed" class="tablink">Time Interval</a>
     </div>
     <div class="nav-sub" data-for="tools" hidden>
-      <a href="#builder" class="tablink">Builder</a>
+      <a href="#gallery" class="tablink">Charts</a>
       <a href="#compare" class="tablink">Compare</a>
       <a href="#rawdata" class="tablink">Raw Data</a>
+      <a href="#builder" class="tablink">Builder</a>
       <a href="#fleet" class="tablink">Fleet</a>
       <a href="#schedule" class="tablink">Data freshness</a>
       <a href="#submit" class="tablink">Submit Data</a>
       <a href="#feedback" class="tablink">Feedback</a>
-      <a href="sources/" class="tablink">Data sources</a>
     </div>
   </nav>
   <script>
@@ -4776,6 +4782,25 @@ const VIEW_START_YEAR = 2015;
 
 
   <!-- SHARES TAB -->
+
+<section id="tab-sources" class="tab">
+  <div class="container">
+    <h2>Sources
+      <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
+        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
+        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
+        <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
+        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
+        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+      </span>
+    </h2>
+    <p class="rank-lede">Where each country's figures come from, when they arrive, and how they are counted. Per-country cards, A4 briefs and social cards will sit here; the existing source pages and the freshness board are one tap away.</p>
+    <p class="src-hub-links">
+      <a href="sources/">Source pages</a>
+      <a href="#schedule">Data freshness</a>
+    </p>
+  </div>
+</section>
   <section id="tab-shares" class="tab">
     <div class="container">
       <h2>Shares
@@ -6152,13 +6177,13 @@ function activateTabByHash(){
   const tab = document.getElementById('tab-' + id) || document.getElementById('tab-about');
   if (tab) tab.classList.add('active');
   const resolved = tab && tab.id ? tab.id.replace(/^tab-/,'') : 'about';
-  /* Vier-Ziele-Navigation: die Primärzeile markiert die Familie, die
-     Unterzeile nur den konkreten Tab. About/FAQ haben keine Primärmarke —
-     die Wortmarke ist der Heimweg. */
+  /* Four areas: Trends, Standings, Sources, Tools. About is Trends /
+     Overview and still the default home. The wordmark also goes to #about. */
   const FAMILY = {
-    gallery:'charts', worldmap:'map',
-    shares:'rankings', thresholds:'rankings', durations:'rankings', speed:'rankings',
-    builder:'tools', compare:'tools', rawdata:'tools', fleet:'tools',
+    about:'trends', worldmap:'trends', faq:'trends',
+    shares:'standings', thresholds:'standings', durations:'standings', speed:'standings',
+    sources:'sources',
+    gallery:'tools', builder:'tools', compare:'tools', rawdata:'tools', fleet:'tools',
     schedule:'tools', submit:'tools', feedback:'tools'
   };
   document.querySelectorAll('.nav-sub').forEach(s => { s.hidden = true; });

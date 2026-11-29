@@ -59,14 +59,14 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
-| Charts (`charts`) | `#gallery` | — (the landing surface; the page *is* the gallery) |
-| Map (`map`) | `#worldmap` | — |
-| Rankings (`rankings`) | `#shares` | Shares, Thresholds, Durations, Time Interval |
-| Tools (`tools`) | `#builder` | Builder, Compare, Raw Data, Fleet, Data freshness, Submit Data, Data sources |
+| Trends (`trends`) | `#about` | Overview, Map |
+| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval |
+| Sources (`sources`) | `#sources` | — (per-country hub; shell first, cards in a follow-up) |
+| Tools (`tools`) | `#gallery` | Charts, Compare, Raw Data, Builder, Fleet, Data freshness, Submit Data, Feedback |
 
-`.nav-sub` blocks are `hidden` and revealed only for the active family. FAQ and Feedback are deliberately **not** in the bar — FAQ is reached from About, Feedback via the FAB and the emoji cluster (both capture tab context).
+`.nav-sub` blocks are `hidden` and revealed only for the active family. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under Tools; the FAB and the emoji cluster only open the form (both capture tab context).
 
-**All 14 sections and every `#hash` are unchanged.** That is the reason old links, bookmarks and the `context.hash` recorded in feedback issues still resolve after the redesign — treat it as an invariant, not an accident. The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`.
+**Existing `#hash` values stay valid.** `#about` is still the default home, and old links, bookmarks and the `context.hash` recorded in feedback issues still resolve. The one addition is `#sources` (`tab-sources`). The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-shares`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`, `tab-sources`.
 
 A small inline script measures the header and the (now wrapping, not scrolling) tab bar into `--header-h` / `--tabs-h`, so `--chrome-h` and the sticky offsets stay correct at every width.
 

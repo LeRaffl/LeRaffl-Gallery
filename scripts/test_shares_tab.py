@@ -8,8 +8,8 @@ html = (ROOT / "index.html").read_text(encoding="utf-8")
 checks = {
     "tab markup": 'id="tab-shares"',
     "sub-nav": 'href="#shares" class="tablink">Shares</a>',
-    "family map": "shares:'rankings'",
-    "primary rankings link": 'href="#shares" class="tablink nav-primary-link" data-nav="rankings"',
+    "family map": "shares:'standings'",
+    "primary rankings link": 'href="#shares" class="tablink nav-primary-link" data-nav="standings"',
     "loads shares.json": "sources/shares.json",
     "fetch bypasses base href": "new URL('sources/shares.json', location.href)",
     "observed default": 'data-mode="obs" class="on"',
