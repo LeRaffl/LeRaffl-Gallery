@@ -59,12 +59,13 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
-| Trends (`trends`) | `#about` | Overview, Map |
+| Trends (`trends`) | `#about` | The start page (hero chart). No sub-bar. |
+| Charts (`charts`) | `#gallery` | The country-chart gallery. No sub-bar. |
 | Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A slim `#standingsHero` sits above every Standings tab as one compact row (You / World / EU, grouped left, not a stretched grid) with the observed data month as a small caption. It shows only what the table does not: the visitor's country with rank and TTM share of New Cars, and live World / EU aggregates. Those aggregates are the same live volume-weighted TTM the Trends hero already uses (`window.__bevWeightedTtm` over `__bevWorldMembers` / `__bevEuMembers`). They are not baked into `sources/shares.json`, so the number stays live. No top-N list, no modelled figures. |
 | Sources (`sources`) | `#sources` | Dense per-country list in the shared ranking-table style, from `sources/schedule.json`: flag + name, source, short cadence (Monthly/Quarterly · method; full fetch window in the tooltip), last data month, last fetch date, and compact icon links to `sources/{slug}.html`, the A4 brief and the social card. Search and sort remain. When sorted by country, rows are grouped by region. Rows are dense, with compact columns and small-caps region labels. On a narrow screen each country uses two compact lines. Wholesale and 4-Wheelers stay out of the labels. |
-| Tools (`tools`) | `#gallery` | Charts, Compare, Raw Data, Builder, Fleet, Data freshness, Submit Data, Feedback |
+| More (`more`) | `#rawdata` | Raw Data, Compare, Map, Builder, Fleet, Data freshness, Submit Data, Feedback |
 
-`.nav-sub` blocks are `hidden` and revealed only for the active family. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under Tools; the FAB and the emoji cluster only open the form (both capture tab context).
+`.nav-sub` blocks are `hidden` and revealed only for the active family (Standings and More). Trends, Charts and Sources have no sub-bar. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under More; the FAB and the emoji cluster only open the form (both capture tab context). Map lives under More so Trends stays a single start page.
 
 **Existing `#hash` values stay valid.** `#about` is still the default home, and old links, bookmarks and the `context.hash` recorded in feedback issues still resolve. The one addition is `#sources` (`tab-sources`). The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-shares`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`, `tab-sources`.
 
