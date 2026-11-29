@@ -21,7 +21,7 @@ for tab in ("tab-shares", "tab-thresholds", "tab-durations", "tab-speed"):
     else:
         chunk_txt = chunk.group(0)
     check(f"{tab} has a Filters disclosure around the toolbar",
-          'class="rank-filters"' in chunk_txt and "<summary>Filters</summary>" in chunk_txt
+          'class="rank-filters"' in chunk_txt and ("Filters" in chunk_txt and "rank-filters" in chunk_txt and "<summary" in chunk_txt)
           and 'class="toolbar"' in chunk_txt
           and chunk_txt.find("class=\"rank-filters\"") < chunk_txt.find("class=\"toolbar\""))
 

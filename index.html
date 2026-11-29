@@ -56,6 +56,167 @@
   apply();
 })();
 </script>
+
+<script>
+/* EN/DE UI chrome. Data, numbers and country names stay as they are.
+   Order: ?lang= , then localStorage bev-lang, then navigator.language (de* → de). */
+(function(){
+  var KEY = 'bev-lang';
+  var EN = {
+    'nav.trends':'Trends','nav.charts':'Charts','nav.standings':'Standings','nav.sources':'Sources','nav.more':'More',
+    'nav.shares':'Shares','nav.thresholds':'Thresholds','nav.durations':'Durations','nav.speed':'Time Interval',
+    'nav.rawdata':'Raw Data','nav.compare':'Compare','nav.map':'Map','nav.builder':'Builder','nav.fleet':'Fleet',
+    'nav.schedule':'Data freshness','nav.submit':'Submit Data','nav.feedback':'Feedback','nav.faq':'FAQ',
+    'nav.main':'Main sections',
+    'lang.toggle':'Language: English. Switch to German.',
+    'theme.auto':'Auto','theme.light':'Light','theme.dark':'Dark','theme.title':'Theme: Auto / Light / Dark',
+    'hero.title':'How fast is each country replacing combustion cars?',
+    'hero.lede':'Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.',
+    'hero.note':'Updated as new figures land. Not every market counts the same thing.',
+    'hero.method':'How the numbers work',
+    'hero.search.aria':'Search charts by country — opens Charts',
+    'hero.search.ph':'Search a country — Austria, Norway, Indonesia…',
+    'upd.title':'Latest updates',
+    'upd.intro':'What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.',
+    'upd.data':'New figures','upd.site':'On the site','upd.more':'Show more','upd.loading':'Loading…',
+    'upd.foot.a':'Data freshness',
+    'about.cando':'What you can do here',
+    'st.caption':'Observed TTM · New cars',
+    'st.you':'Your country','st.world':'World','st.eu':'EU',
+    'shares.h':'Shares','speed.h':'Time Interval','thresholds.h':'Thresholds','durations.h':'Durations',
+    'speed.sub':'Years from 20% to 80%',
+    'modelled.sub':'Extrapolation, not a forecast',
+    'label.view':'View','label.variant':'Variant','label.region':'Region','label.markets':'Markets',
+    'label.month':'Month','label.all':'All','label.big':'Big','obs':'Observed','modelled':'Modelled',
+    'filters':'Filters','export':'Export','card.country':'Country card','card.standings':'Standings card',
+    'policy':'Policy','policy.incentives.unknown':'Incentives: unknown.','policy.charging.unknown':'Charging: unknown.',
+    'policy.note':'Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.',
+    'cite.prefix':'Source:','cite.fits':'Charts and fits','cite.copy':'Copy','cite.copied':'Copied',
+    'legend.bev':'Battery electric','legend.phev':'Plug-in hybrid','legend.rest':'The rest',
+    'legend.bev.fit':'Battery electric, fitted','legend.phev.fit':'Plug-in, the gap','legend.rest.fit':'ICE, fitted',
+    'th.country':'Country','th.share':'Share','th.asof':'As of','th.tags':'Tags',
+    'faq.h':'FAQ','faq.search':'Search FAQ...',
+    'sources.h':'Sources'
+  };
+  var DE = {
+    'nav.trends':'Trends','nav.charts':'Charts','nav.standings':'Rangliste','nav.sources':'Quellen','nav.more':'Mehr',
+    'nav.shares':'Anteile','nav.thresholds':'Schwellen','nav.durations':'Dauern','nav.speed':'Time Interval',
+    'nav.rawdata':'Rohdaten','nav.compare':'Vergleich','nav.map':'Karte','nav.builder':'Builder','nav.fleet':'Bestand',
+    'nav.schedule':'Datenaktualität','nav.submit':'Daten einreichen','nav.feedback':'Feedback','nav.faq':'FAQ',
+    'nav.main':'Hauptbereiche',
+    'lang.toggle':'Sprache: Deutsch. Auf Englisch wechseln.',
+    'theme.auto':'Auto','theme.light':'Hell','theme.dark':'Dunkel','theme.title':'Darstellung: Auto / Hell / Dunkel',
+    'hero.title':'Wie schnell ersetzt jedes Land Verbrenner?',
+    'hero.lede':'Batterieelektrischer (BEV) Anteil an den monatlichen Pkw-Neuzulassungen, an eine S-Kurve angepasst. Ein Stand jeder Marktentwicklung — keine Prognose.',
+    'hero.note':'Wird aktualisiert, sobald neue Zahlen eintreffen. Nicht jeder Markt zählt dasselbe.',
+    'hero.method':'So entstehen die Zahlen',
+    'hero.search.aria':'Charts nach Land suchen — öffnet Charts',
+    'hero.search.ph':'Land suchen — Austria, Norway, Indonesia…',
+    'upd.title':'Aktuelle Änderungen',
+    'upd.intro':'Was sich an den Zahlen und auf der Seite geändert hat, das Neueste zuerst. Neue Monate, neue Länder und Serien, revidierte Werte. Neu gerenderte Charts bleiben außen vor.',
+    'upd.data':'Neue Zahlen','upd.site':'Auf der Seite','upd.more':'Mehr anzeigen','upd.loading':'Laden…',
+    'upd.foot.a':'Datenaktualität',
+    'about.cando':'Was Sie hier tun können',
+    'st.caption':'Beobachteter TTM · Pkw',
+    'st.you':'Ihr Land','st.world':'Welt','st.eu':'EU',
+    'shares.h':'Anteile','speed.h':'Time Interval','thresholds.h':'Schwellen','durations.h':'Dauern',
+    'speed.sub':'Jahre von 20 % auf 80 %',
+    'modelled.sub':'Extrapolation, keine Prognose',
+    'label.view':'Ansicht','label.variant':'Variante','label.region':'Region','label.markets':'Märkte',
+    'label.month':'Monat','label.all':'Alle','label.big':'Große','obs':'Beobachtet','modelled':'Modelled',
+    'filters':'Filter','export':'Export','card.country':'Länderkarte','card.standings':'Ranglistenkarte',
+    'policy':'Politik','policy.incentives.unknown':'Anreize: unbekannt.','policy.charging.unknown':'Laden: unbekannt.',
+    'policy.note':'Politik-Hinweise nennen amtliche öffentliche Quellen, wo wir welche haben. Leer heißt unbekannt, nicht „keine“. Ladezahlen gibt es in dieser Schicht noch nicht.',
+    'cite.prefix':'Quelle:','cite.fits':'Charts und Fits','cite.copy':'Kopieren','cite.copied':'Kopiert',
+    'legend.bev':'Batterieelektrisch','legend.phev':'Plug-in-Hybrid','legend.rest':'Der Rest',
+    'legend.bev.fit':'Batterieelektrisch, angepasst','legend.phev.fit':'Plug-in, die Lücke','legend.rest.fit':'ICE, angepasst',
+    'th.country':'Land','th.share':'Anteil','th.asof':'Stand','th.tags':'Tags',
+    'faq.h':'FAQ','faq.search':'FAQ durchsuchen…',
+    'sources.h':'Quellen',
+    'shares.lede.obs':'Beobachteter gleitender 12-Monats-Anteil von {class}, die batterieelektrisch sind, bis {month}. Nicht die angepasste Kurve. Ein leiseres Datum steht bei einer Reihe, deren letztes volles Fenster früher endet.',
+    'shares.lede.model':'Angepasster batterieelektrischer Anteil von {class}, {month}. Extrapolation der angepassten Kurve — dieselbe S-Kurve wie auf der Karte und im Hero-Chart — keine Prognose und keine Zählung.',
+    'class.newcars':'Pkw-Neuzulassungen'
+  };
+  EN['shares.lede.obs'] = 'Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.';
+  EN['shares.lede.model'] = 'Fitted battery-electric share of {class}, {month}. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.';
+  EN['class.newcars'] = 'new cars';
+  var DICT = { en: EN, de: DE };
+  function resolve(){
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q) {
+        var v = String(q).toLowerCase();
+        if (v.indexOf('de') === 0) return 'de';
+        if (v.indexOf('en') === 0) return 'en';
+      }
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s === 'de' || s === 'en') return s;
+    } catch (e) {}
+    var nav = String(navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return nav.indexOf('de') === 0 ? 'de' : 'en';
+  }
+  var lang = resolve();
+  function t(key){
+    return (DICT[lang] && DICT[lang][key]) || (DICT.en && DICT.en[key]) || key;
+  }
+  function months(){
+    return lang === 'de'
+      ? ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
+      : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  }
+  function monthLabel(key){
+    var m = /^(\d{4})-(\d{2})/.exec(String(key || '').trim());
+    if (!m) return key || '';
+    return months()[+m[2]-1] + ' ' + m[1];
+  }
+  function applyNodes(){
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (k) el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if (k) el.innerHTML = t(k);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    var btn = document.getElementById('langToggle');
+    if (btn){
+      btn.textContent = lang === 'de' ? 'DE' : 'EN';
+      btn.setAttribute('aria-pressed', lang === 'de' ? 'true' : 'false');
+      btn.setAttribute('title', t('lang.toggle'));
+      btn.setAttribute('aria-label', t('lang.toggle'));
+    }
+  }
+  function apply(next, persist){
+    if (next === 'de' || next === 'en') lang = next;
+    document.documentElement.lang = lang;
+    if (persist !== false){
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    }
+    applyNodes();
+    window.dispatchEvent(new CustomEvent('bev-lang', { detail: lang }));
+  }
+  window.__bevT = t;
+  window.__bevLang = function(){ return lang; };
+  window.__bevSetLang = function(next){ apply(next); };
+  window.__bevMonthLabel = monthLabel;
+  window.__bevMonths = months;
+  document.documentElement.lang = lang;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ apply(lang, false); });
+  else apply(lang, false);
+})();
+</script>
+
 <meta property="og:title" content="BEV Trajectories">
 <meta property="og:description" content="BEV registration trajectories per country.">
 <meta property="og:type" content="website">
@@ -1265,7 +1426,16 @@ h2 .fb-ctx-btn{width:30px;height:30px;font-size:16px;opacity:.6}
 }
 .theme-toggle:hover{border-color:var(--accent);color:var(--text)}
 .theme-toggle svg{width:14px;height:14px;display:block}
-@media (max-width:600px){.theme-toggle{margin-left:auto}}
+.header-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.lang-toggle{
+  flex:none;display:inline-flex;align-items:center;
+  padding:2px 8px;border:1px solid var(--line);border-radius:2px;
+  background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer;letter-spacing:.04em;min-width:2.4em;justify-content:center;
+}
+.lang-toggle:hover,.lang-toggle:focus-visible{border-color:var(--accent);color:var(--text)}
+.lang-toggle[aria-pressed="true"]{color:var(--text)}
+@media (max-width:600px){.theme-toggle{margin-left:0}}
 
 
 /* ─── proposed: respect prefers-reduced-motion ─── */
@@ -4239,10 +4409,13 @@ const VIEW_START_YEAR = 2015;
         <h1>BEV Trajectories</h1>
       </a>
       <div id="stats" aria-live="polite" class="small"></div>
-      <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark">
+      <div class="header-actions">
+      <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Language: English. Switch to German.">EN</button>
+      <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark" data-i18n-title="theme.title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
         <span id="themeToggleLabel">Auto</span>
       </button>
+      </div>
     </div>
   </header>
   <script>
@@ -4251,10 +4424,31 @@ const VIEW_START_YEAR = 2015;
   (function(){
     var btn = document.getElementById('themeToggle'), lab = document.getElementById('themeToggleLabel');
     if (!btn || !window.__setThemePref) return;
-    var NEXT = { auto:'light', light:'dark', dark:'auto' }, NAME = { auto:'Auto', light:'Light', dark:'Dark' };
-    function sync(){ var p = window.__getThemePref(); lab.textContent = NAME[p]; btn.setAttribute('aria-label', 'Theme: ' + NAME[p] + ' (click to change)'); }
+    var NEXT = { auto:'light', light:'dark', dark:'auto' };
+    function names(){
+      var tfn = window.__bevT;
+      return {
+        auto: tfn ? tfn('theme.auto') : 'Auto',
+        light: tfn ? tfn('theme.light') : 'Light',
+        dark: tfn ? tfn('theme.dark') : 'Dark'
+      };
+    }
+    function sync(){ var p = window.__getThemePref(); var NAME = names(); lab.textContent = NAME[p]; btn.setAttribute('aria-label', (window.__bevT ? window.__bevT('theme.title') : 'Theme') + ': ' + NAME[p]); }
     btn.addEventListener('click', function(){ window.__setThemePref(NEXT[window.__getThemePref()]); sync(); });
+    window.addEventListener('bev-lang', sync);
     sync();
+    var langBtn = document.getElementById('langToggle');
+    if (langBtn && window.__bevSetLang){
+      langBtn.addEventListener('click', function(){
+        var next = window.__bevLang() === 'de' ? 'en' : 'de';
+        window.__bevSetLang(next);
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('lang', next);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      });
+    }
   })();
   </script>
 
@@ -4278,29 +4472,29 @@ const VIEW_START_YEAR = 2015;
        Existing hashes stay valid (#about is still home, #gallery is Charts,
        #shares / #speed / #worldmap / #rawdata etc. still resolve). FAQ stays
        off the bar. The FAB and emoji cluster only open the form. -->
-  <nav class="tabs" aria-label="Main sections">
+  <nav class="tabs" aria-label="Main sections" data-i18n-aria="nav.main">
     <div class="nav-primary">
-      <a href="#about" class="tablink nav-primary-link" data-nav="trends">Trends</a>
-      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts">Charts</a>
-      <a href="#shares" class="tablink nav-primary-link" data-nav="standings">Standings</a>
-      <a href="#sources" class="tablink nav-primary-link" data-nav="sources">Sources</a>
-      <a href="#rawdata" class="tablink nav-primary-link" data-nav="more">More</a>
+      <a href="#about" class="tablink nav-primary-link" data-nav="trends" data-i18n="nav.trends">Trends</a>
+      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts" data-i18n="nav.charts">Charts</a>
+      <a href="#shares" class="tablink nav-primary-link" data-nav="standings" data-i18n="nav.standings">Standings</a>
+      <a href="#sources" class="tablink nav-primary-link" data-nav="sources" data-i18n="nav.sources">Sources</a>
+      <a href="#rawdata" class="tablink nav-primary-link" data-nav="more" data-i18n="nav.more">More</a>
     </div>
     <div class="nav-sub" data-for="standings" hidden>
-      <a href="#shares" class="tablink">Shares</a>
-      <a href="#thresholds" class="tablink">Thresholds</a>
-      <a href="#durations" class="tablink">Durations</a>
-      <a href="#speed" class="tablink">Time Interval</a>
+      <a href="#shares" class="tablink" data-i18n="nav.shares">Shares</a>
+      <a href="#thresholds" class="tablink" data-i18n="nav.thresholds">Thresholds</a>
+      <a href="#durations" class="tablink" data-i18n="nav.durations">Durations</a>
+      <a href="#speed" class="tablink" data-i18n="nav.speed">Time Interval</a>
     </div>
     <div class="nav-sub" data-for="more" hidden>
-      <a href="#rawdata" class="tablink">Raw Data</a>
-      <a href="#compare" class="tablink">Compare</a>
-      <a href="#worldmap" class="tablink">Map</a>
-      <a href="#builder" class="tablink">Builder</a>
-      <a href="#fleet" class="tablink">Fleet</a>
-      <a href="#schedule" class="tablink">Data freshness</a>
-      <a href="#submit" class="tablink">Submit Data</a>
-      <a href="#feedback" class="tablink">Feedback</a>
+      <a href="#rawdata" class="tablink" data-i18n="nav.rawdata">Raw Data</a>
+      <a href="#compare" class="tablink" data-i18n="nav.compare">Compare</a>
+      <a href="#worldmap" class="tablink" data-i18n="nav.map">Map</a>
+      <a href="#builder" class="tablink" data-i18n="nav.builder">Builder</a>
+      <a href="#fleet" class="tablink" data-i18n="nav.fleet">Fleet</a>
+      <a href="#schedule" class="tablink" data-i18n="nav.schedule">Data freshness</a>
+      <a href="#submit" class="tablink" data-i18n="nav.submit">Submit Data</a>
+      <a href="#feedback" class="tablink" data-i18n="nav.feedback">Feedback</a>
     </div>
   </nav>
   <script>
@@ -4337,7 +4531,7 @@ const VIEW_START_YEAR = 2015;
      data month as a small caption — not a repeat of the table. -->
 <div id="standingsHero" hidden>
   <div class="container st-hero">
-    <p class="st-hero-caption" id="standingsHeroAsof">Observed TTM · New cars</p>
+    <p class="st-hero-caption" id="standingsHeroAsof"><span data-i18n="st.caption">Observed TTM · New cars</span></p>
     <div class="st-hero-row">
       <div class="st-hero-tile" id="standingsHeroHome" hidden></div>
       <div class="st-hero-tile" id="standingsHeroWorld" hidden></div>
@@ -4358,10 +4552,10 @@ const VIEW_START_YEAR = 2015;
          Gallery. IDs unverändert. -->
     <div class="about-hero">
       <div class="about-hero-main">
-        <h2 class="about-title">How fast is each country replacing combustion cars?</h2>
+        <h2 class="about-title" data-i18n="hero.title">How fast is each country replacing combustion cars?</h2>
       </div>
-      <p class="about-hero-lede">Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.
-        <span class="about-hero-note">Updated as new figures land. Not every market counts the same thing. <a class="about-hero-method" href="#faq">How the numbers work</a></span>
+      <p class="about-hero-lede"><span data-i18n="hero.lede">Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.</span>
+        <span class="about-hero-note"><span data-i18n="hero.note">Updated as new figures land. Not every market counts the same thing.</span> <a class="about-hero-method" href="#faq" data-i18n="hero.method">How the numbers work</a></span>
       </p>
     </div>
 
@@ -4369,8 +4563,8 @@ const VIEW_START_YEAR = 2015;
       <div class="gal-search">
         <svg class="gal-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
         <input id="heroSearch" type="search" autocomplete="off"
-               aria-label="Search charts by country — opens Charts"
-               placeholder="Search a country — Austria, Norway, Indonesia…" />
+               aria-label="Search charts by country — opens Charts" data-i18n-aria="hero.search.aria"
+               placeholder="Search a country — Austria, Norway, Indonesia…" data-i18n-placeholder="hero.search.ph" />
         <p class="gal-search-hint" id="galSearchHint" hidden></p>
       </div>
 
@@ -4392,25 +4586,25 @@ const VIEW_START_YEAR = 2015;
          scripts/build_updates.py nach sources/updates.json (täglich und nach
          jedem Render, build-source-pages.yml). Doc 66. -->
     <section class="upd" id="latestUpdates" aria-labelledby="updTitle">
-      <h2 class="about-section-label" id="updTitle">Latest updates</h2>
-      <p class="upd-intro">What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.</p>
+      <h2 class="about-section-label" id="updTitle" data-i18n="upd.title">Latest updates</h2>
+      <p class="upd-intro" data-i18n="upd.intro">What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.</p>
       <div class="upd-grid">
         <div class="upd-col">
-          <h3 class="upd-col-head">New figures <span id="updDataCount"></span></h3>
-          <ul class="upd-list" id="updData"><li class="upd-empty">Loading…</li></ul>
-          <button type="button" class="upd-more" id="updDataMore" hidden>Show more</button>
+          <h3 class="upd-col-head"><span data-i18n="upd.data">New figures</span> <span id="updDataCount"></span></h3>
+          <ul class="upd-list" id="updData"><li class="upd-empty" data-i18n="upd.loading">Loading…</li></ul>
+          <button type="button" class="upd-more" id="updDataMore" hidden data-i18n="upd.more">Show more</button>
         </div>
         <div class="upd-col">
-          <h3 class="upd-col-head">On the site <span id="updSiteCount"></span></h3>
-          <ul class="upd-list upd-site" id="updSite"><li class="upd-empty">Loading…</li></ul>
-          <button type="button" class="upd-more" id="updSiteMore" hidden>Show more</button>
+          <h3 class="upd-col-head"><span data-i18n="upd.site">On the site</span> <span id="updSiteCount"></span></h3>
+          <ul class="upd-list upd-site" id="updSite"><li class="upd-empty" data-i18n="upd.loading">Loading…</li></ul>
+          <button type="button" class="upd-more" id="updSiteMore" hidden data-i18n="upd.more">Show more</button>
         </div>
       </div>
       <p class="upd-foot" id="updFoot">Built automatically from the data files’ history and the release notes. When each country’s next figures are due: <a href="#schedule">Data freshness</a>.</p>
     </section>
 
 
-    <div class="about-section-label">What you can do here</div>
+    <div class="about-section-label" data-i18n="about.cando">What you can do here</div>
     <div class="about-grid">
       <a class="about-card about-card--link" href="#gallery">
         <div class="about-card-group">Browse</div>
@@ -4618,7 +4812,7 @@ const VIEW_START_YEAR = 2015;
 <!-- FAQ TAB -->
 <section id="tab-faq" class="tab">
   <div class="container">
-    <h2>FAQ
+    <h2><span data-i18n="faq.h">FAQ</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"faq"}'>
         <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
         <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -4627,7 +4821,7 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
       </span>
     </h2>
-    <input id="faqSearch" placeholder="Search FAQ..." style="width:100%;padding:8px;margin-bottom:14px">
+    <input id="faqSearch" placeholder="Search FAQ..." data-i18n-placeholder="faq.search" style="width:100%;padding:8px;margin-bottom:14px">
     <!-- Cards are rendered from FAQ_DATA in the script block below. -->
     <div id="faqList"></div>
   </div>
@@ -4992,7 +5186,7 @@ const VIEW_START_YEAR = 2015;
 </section>
   <section id="tab-shares" class="tab">
     <div class="container">
-      <h2>Shares
+      <h2><span data-i18n="shares.h">Shares</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5000,7 +5194,7 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
-        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline">Extrapolation, not a forecast</span></span>
+        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline" data-i18n="modelled.sub">Extrapolation, not a forecast</span></span>
       </h2>
       <p class="rank-lede" id="sharesLede">
         Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
@@ -5012,21 +5206,21 @@ const VIEW_START_YEAR = 2015;
         <span><i class="sw sh-rest"></i>The rest</span>
       </p>
       <details class="rank-filters">
-        <summary>Filters</summary>
+        <summary data-i18n="filters">Filters</summary>
         <div class="toolbar">
         <div class="field">
-          <label id="sharesModeLab">View</label>
+          <label id="sharesModeLab" data-i18n="label.view">View</label>
           <div class="shares-seg" id="sharesMode" role="group" aria-labelledby="sharesModeLab">
-            <button type="button" data-mode="obs" class="on">Observed</button>
-            <button type="button" data-mode="modelled" title="Extrapolation, not a forecast">Modelled</button>
+            <button type="button" data-mode="obs" class="on" data-i18n="obs">Observed</button>
+            <button type="button" data-mode="modelled" title="Extrapolation, not a forecast" data-i18n="modelled" data-i18n-title="modelled.sub">Modelled</button>
           </div>
         </div>
         <div class="field">
-          <label for="variantShares">Variant</label>
+          <label for="variantShares" data-i18n="label.variant">Variant</label>
           <select id="variantShares" multiple size="4"></select>
         </div>
         <div class="field">
-          <label for="regionShares">Region</label>
+          <label for="regionShares" data-i18n="label.region">Region</label>
           <select id="regionShares" class="rank-region country-field"></select>
         </div>
         <div class="field">
@@ -5047,10 +5241,10 @@ const VIEW_START_YEAR = 2015;
         </div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
-              <button type="button" class="btn" id="exportSharesCountryPng">Country card</button>
-              <button type="button" class="btn" id="exportSharesStandingsPng">Standings card</button>
+              <button type="button" class="btn" id="exportSharesCountryPng" data-i18n="card.country">Country card</button>
+              <button type="button" class="btn" id="exportSharesStandingsPng" data-i18n="card.standings">Standings card</button>
             </div>
           </details>
         </div>
@@ -5061,7 +5255,7 @@ const VIEW_START_YEAR = 2015;
       <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
       <p id="sharesNote" class="rank-hidden-note"></p>
       <p id="sharesUsedNote" class="rank-hidden-note" hidden></p>
-      <p class="rank-hidden-note" id="sharesPolicyNote">Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.</p>
+      <p class="rank-hidden-note" id="sharesPolicyNote" data-i18n="policy.note">Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.</p>
       <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
@@ -5069,7 +5263,7 @@ const VIEW_START_YEAR = 2015;
   <!-- THRESHOLDS TAB -->
   <section id="tab-thresholds" class="tab">
     <div class="container">
-      <h2>Thresholds
+      <h2><span data-i18n="thresholds.h">Thresholds</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5086,7 +5280,7 @@ const VIEW_START_YEAR = 2015;
         <span class="is-late"><b>Red</b> — fitted 80% after January 2035</span>
       </p>
       <details class="rank-filters">
-        <summary>Filters</summary>
+        <summary data-i18n="filters">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMulti">Variant</label>
@@ -5106,7 +5300,7 @@ const VIEW_START_YEAR = 2015;
         </div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="exportCsv" class="btn">CSV</button>
               <button id="exportCsvEU" class="btn">CSV (EU)</button>
@@ -5200,7 +5394,7 @@ const VIEW_START_YEAR = 2015;
   <!-- DURATIONS TAB -->
   <section id="tab-durations" class="tab">
     <div class="container">
-      <h2>Durations
+      <h2><span data-i18n="durations.h">Durations</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5216,7 +5410,7 @@ const VIEW_START_YEAR = 2015;
         <span>No-transition rows: BEV share (trailing 12 months, TTM) below 1%, or the fit never really takes off.</span>
       </p>
       <details class="rank-filters">
-        <summary>Filters</summary>
+        <summary data-i18n="filters">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMultiD">Variant</label>
@@ -5240,7 +5434,7 @@ const VIEW_START_YEAR = 2015;
         </div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="exportDurCsv" class="btn">CSV</button>
               <button id="exportDurCsvEU" class="btn">CSV (EU)</button>
@@ -5263,7 +5457,7 @@ const VIEW_START_YEAR = 2015;
   <!-- SPEED TAB (20–80% transition interval plot) -->
   <section id="tab-speed" class="tab">
     <div class="container">
-      <h2>Time Interval
+      <h2><span data-i18n="speed.h">Time Interval</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5272,12 +5466,12 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
       </h2>
-      <p class="rank-sub">Years from 20% to 80%</p>
+      <p class="rank-sub" data-i18n="speed.sub">Years from 20% to 80%</p>
       <p class="rank-lede">
         Each row is the modelled span from <em>From%</em> to <em>To%</em> BEV share; the dot is the mid threshold. A bar truncated at the right edge (➜) continues past the visible window. Defaults 20 / 50 / 80%.
       </p>
       <details class="rank-filters">
-        <summary>Filters</summary>
+        <summary data-i18n="filters">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
           <label for="speedVariantMulti">Variant</label>
@@ -5303,7 +5497,7 @@ const VIEW_START_YEAR = 2015;
         <div class="field"><label for="speedApplyBtn">&nbsp;</label><button id="speedApplyBtn" class="btn">Recalculate</button></div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="speedExportPng" class="btn">PNG</button>
               <button id="speedExportSvg" class="btn">SVG</button>
@@ -8800,11 +8994,14 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
   function prettyDay(iso){
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return '';
-    return Number(m[3]) + ' ' + MONTHS[+m[2]-1] + ' ' + m[1];
+    const mon = (typeof window.__bevMonths === 'function') ? window.__bevMonths() : MONTHS;
+    return Number(m[3]) + ' ' + mon[+m[2]-1] + ' ' + m[1];
   }
   function line(date){
-    return 'Source: Raphael Wellmann, BEV Trajectory Gallery, ' + date
-      + '. Charts and fits <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.';
+    const prefix = (window.__bevT && window.__bevT('cite.prefix')) || 'Source:';
+    const fits = (window.__bevT && window.__bevT('cite.fits')) || 'Charts and fits';
+    return prefix + ' Raphael Wellmann, BEV Trajectory Gallery, ' + date
+      + '. ' + fits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.';
   }
   function plain(date){
     return 'Raphael Wellmann, BEV Trajectory Gallery (https://leraffl.github.io/LeRaffl-Gallery/), '
@@ -8813,14 +9010,16 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
   }
   function paint(date){
     const html = line(date);
+    const copyLab = (window.__bevT && window.__bevT('cite.copy')) || 'Copy';
+    const copiedLab = (window.__bevT && window.__bevT('cite.copied')) || 'Copied';
     document.querySelectorAll('[data-cite]').forEach(el => {
       el.hidden = false;
       el.innerHTML = html
-        + ' <button type="button" class="cite-copy">Copy</button>';
+        + ' <button type="button" class="cite-copy">' + copyLab + '</button>';
       const btn = el.querySelector('.cite-copy');
       if (btn) btn.addEventListener('click', () => {
         const text = plain(date);
-        const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1600); };
+        const done = () => { btn.textContent = copiedLab; setTimeout(() => { btn.textContent = copyLab; }, 1600); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(() => {});
         }
@@ -8834,8 +9033,31 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
       .then(j => prettyDay((j && (j[key] || j.generated || j.updated || '')).toString().slice(0, 10)))
       .catch(() => '');
   }
+  var citeIso = '';
+  function show(iso){
+    citeIso = iso || '2026-11-29';
+    paint(prettyDay(citeIso) || citeIso);
+  }
   take('sources/updates.json', 'generated').then(d => d || take('manifest.json', 'updated'))
-    .then(d => paint(d || prettyDay('2026-11-29') || '2026-11-29'));
+    .then(d => {
+      // take() already returns a pretty day; recover iso from updates when we can.
+      if (d && /^\d{1,2} /.test(d)) { window.__bevCitePretty = d; paint(d); }
+      else show(d || '2026-11-29');
+    });
+  window.addEventListener('bev-lang', function(){
+    if (citeIso) { paint(prettyDay(citeIso) || citeIso); return; }
+    if (window.__bevCitePretty){
+      // Recompute from the known generated day  — parse "29 Nov 2026" or "29 Okt 2026"
+      var parts = String(window.__bevCitePretty).split(/\s+/);
+      if (parts.length >= 3){
+        var monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var monthsDe = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+        var mi = monthsEn.indexOf(parts[1]); if (mi < 0) mi = monthsDe.indexOf(parts[1]);
+        if (mi >= 0) citeIso = parts[2] + '-' + String(mi+1).padStart(2,'0') + '-' + String(parts[0]).padStart(2,'0');
+      }
+      paint(citeIso ? prettyDay(citeIso) : window.__bevCitePretty);
+    }
+  });
 })();
 
 // -------- Lightbox ergonomics --------
@@ -9666,9 +9888,15 @@ function rankRegionOf(country){
 }
 
 function rankMonthLabel(key){
+  if (typeof window.__bevMonthLabel === 'function') {
+    const label = window.__bevMonthLabel(key);
+    if (label) return label;
+  }
   const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(key || '').trim());
   if (!m) return key || '';
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const months = (typeof window.__bevMonths === 'function')
+    ? window.__bevMonths()
+    : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return months[+m[2]-1] + ' ' + m[1];
 }
 function rankFlagSlug(country){
@@ -10356,10 +10584,12 @@ function enhanceMultiSelect(sel){
     const asof = $('standingsHeroAsof');
     if (!homeEl || !DATA) return;
     const frame = rowsFor(DATA);
+    const tt = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     if (asof){
+      const cap = tt('st.caption', 'Observed TTM \u00B7 New cars');
       asof.textContent = frame.key
-        ? ('Observed TTM \u00B7 New cars \u00B7 ' + monthLabel(frame.key).replace(' ', '\u00A0'))
-        : 'Observed TTM \u00B7 New cars';
+        ? (cap + ' \u00B7 ' + monthLabel(frame.key).replace(' ', '\u00A0'))
+        : cap;
     }
     const names = frame.rows.map(r => r.c.country);
     let home = null;
@@ -10373,7 +10603,7 @@ function enhanceMultiSelect(sel){
       const rec = frame.rows.find(r => r.c.country === home);
       const rank = rec ? (frame.rows.indexOf(rec) + 1) : null;
       const date = rec && !rec.current ? ('<span class="st-hero-date">' + esc(monthLabel(rec.asOf).replace(' ', '\u00A0')) + '</span>') : '';
-      paintTile('standingsHeroHome', 'Your country',
+      paintTile('standingsHeroHome', tt('st.you', 'Your country'),
         '<span class="st-hero-name">' + (rec ? flagHtml(rec.c) : flagHtml(home)) + esc(home) + '</span>'
         + (rank ? ('<span class="st-hero-home-rank">#' + rank + '</span>') : '')
         + (rec ? ('<span class="st-hero-pct">' + pct(rec.bev) + '</span>') : '<span class="st-hero-pct">—</span>')
@@ -10382,10 +10612,10 @@ function enhanceMultiSelect(sel){
       paintTile('standingsHeroHome', '', '');
     }
     const world = aggShare('World');
-    paintTile('standingsHeroWorld', 'World',
+    paintTile('standingsHeroWorld', tt('st.world', 'World'),
       isFinite(world) ? ('<span class="st-hero-pct">' + pct(world) + '</span>') : '');
     const eu = aggShare('EU');
-    paintTile('standingsHeroEu', 'EU',
+    paintTile('standingsHeroEu', tt('st.eu', 'EU'),
       isFinite(eu) ? ('<span class="st-hero-pct">' + pct(eu) + '</span>') : '');
     requestObservedCi('World', world, 'standingsHeroWorld', frame.key);
     requestObservedCi('EU', eu, 'standingsHeroEu', frame.key);
@@ -10446,6 +10676,7 @@ function enhanceMultiSelect(sel){
     setTimeout(() => clearInterval(id), 20000);
   });
   window.addEventListener('bev-home-change', paint);
+  window.addEventListener('bev-lang', paint);
 })();
 
 /* ------------------------------------------------------------------
@@ -10467,6 +10698,8 @@ function enhanceMultiSelect(sel){
   const BIG = new Set(['China','USA','India','Germany','Brazil','Japan','UK','France','South Korea','Italy','Canada','Spain','Australia']);
   const $ = id => document.getElementById(id);
   function monthLabel(key){
+    if (typeof rankMonthLabel === 'function') return rankMonthLabel(key);
+    if (typeof window.__bevMonthLabel === 'function') return window.__bevMonthLabel(key);
     const m = /^(\d{4})-(\d{2})$/.exec(key || '');
     if (!m) return key || '';
     return MONTHS[+m[2]-1] + ' ' + m[1];
@@ -10622,10 +10855,11 @@ function enhanceMultiSelect(sel){
   }
   function classPhrase(){
     const sel = selectedVariants();
-    if (sel.size !== 1) return 'the selected vehicle classes';
+    if (sel.size !== 1) return (window.__bevLang && window.__bevLang()==='de') ? 'den gewählten Fahrzeugklassen' : 'the selected vehicle classes';
     const only = [...sel][0];
     const sample = (DATA && DATA.countries || []).find(c => variantOf(c) === only);
     const label = (sample && variantLabelOf(sample) || 'New Cars').toLowerCase();
+    if (label === 'new cars' && window.__bevT) return window.__bevT('class.newcars');
     return label;
   }
 
@@ -10690,23 +10924,24 @@ function enhanceMultiSelect(sel){
   function paintChrome(f){
     const lede = $('sharesLede'), legend = $('sharesLegend'), badge = $('sharesModelledBadge');
     const play = $('sharesPlay');
+    const tt = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     if (badge) badge.hidden = !f.model;
     if (play) play.hidden = mode !== 'modelled' || reduce;
     const cls = classPhrase();
     if (lede){
       lede.textContent = f.model
-        ? 'Fitted battery-electric share of ' + cls + ', ' + monthLabel(f.key) + '. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.'
-        : 'Observed trailing-12-month share of ' + cls + ' that are battery-electric, to ' + monthLabel(f.key) + '. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.';
+        ? tt('shares.lede.model', 'Fitted battery-electric share of {class}, {month}. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.').replace('{class}', cls).replace('{month}', monthLabel(f.key))
+        : tt('shares.lede.obs', 'Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.').replace('{class}', cls).replace('{month}', monthLabel(f.key));
     }
     if (legend){
       legend.innerHTML = f.model
-        ? '<span><i class="sw sh-bev"></i>Battery electric, fitted</span><span><i class="sw sh-phev"></i>Plug-in, the gap</span><span><i class="sw sh-rest"></i>ICE, fitted</span>'
-        : '<span><i class="sw sh-bev"></i>Battery electric</span><span><i class="sw sh-phev"></i>Plug-in hybrid</span><span><i class="sw sh-rest"></i>The rest</span>';
+        ? '<span><i class="sw sh-bev"></i>' + tt('legend.bev.fit', 'Battery electric, fitted') + '</span><span><i class="sw sh-phev"></i>' + tt('legend.phev.fit', 'Plug-in, the gap') + '</span><span><i class="sw sh-rest"></i>' + tt('legend.rest.fit', 'ICE, fitted') + '</span>'
+        : '<span><i class="sw sh-bev"></i>' + tt('legend.bev', 'Battery electric') + '</span><span><i class="sw sh-phev"></i>' + tt('legend.phev', 'Plug-in hybrid') + '</span><span><i class="sw sh-rest"></i>' + tt('legend.rest', 'The rest') + '</span>';
     }
     const slider = $('sharesMonth');
     if (slider) slider.setAttribute('aria-valuetext', monthLabel(f.key) + (f.model ? ', modelled extrapolation' : ', observed'));
     const monthLab = $('sharesMonthLab');
-    if (monthLab) monthLab.textContent = 'Month · ' + monthLabel(f.key);
+    if (monthLab) monthLab.textContent = (tt('label.month', 'Month')) + ' · ' + monthLabel(f.key);
     const nLag = f.rows.filter(r => !r.current).length;
     const note = $('sharesNote');
     if (note){
@@ -10751,12 +10986,12 @@ function enhanceMultiSelect(sel){
       if (rec.as_of) body += ' <span class="sh-policy-asof">As of ' + escPolicy(rec.as_of) + '</span>';
       body += '</p>';
     } else {
-      body += '<p>Incentives: unknown.</p>';
+      body += '<p>' + ((window.__bevT && window.__bevT('policy.incentives.unknown')) || 'Incentives: unknown.') + '</p>';
     }
     if (charging) body += '<p>' + escPolicy(charging) + '</p>';
-    else body += '<p>Charging: unknown.</p>';
+    else body += '<p>' + ((window.__bevT && window.__bevT('policy.charging.unknown')) || 'Charging: unknown.') + '</p>';
     const empty = !incentive && !charging;
-    return '<details class="sh-policy' + (empty ? ' is-empty' : '') + '"><summary>Policy</summary>' + body + '</details>';
+    return '<details class="sh-policy' + (empty ? ' is-empty' : '') + '"><summary>' + ((window.__bevT && window.__bevT('policy')) || 'Policy') + '</summary>' + body + '</details>';
   }
   function escPolicy(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -10812,13 +11047,14 @@ function enhanceMultiSelect(sel){
       }
     }
     const aria = 'Trailing-12-month battery-electric share of ' + classPhrase();
+    const tht = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     mount.innerHTML = '<table class="tablecard__table rank-table" aria-label="' + esc(aria) + '"><thead><tr>'
       + '<th class="rank-num sh-num" scope="col">#</th>'
-      + th('country', '', 'Country')
-      + '<th scope="col">Share</th>'
+      + th('country', '', tht('th.country', 'Country'))
+      + '<th scope="col">' + tht('th.share', 'Share') + '</th>'
       + th('bev', 'sh-num', 'BEV')
-      + th('asOf', 'rank-col-secondary', 'As of')
-      + '<th scope="col">Tags</th>'
+      + th('asOf', 'rank-col-secondary', tht('th.asof', 'As of'))
+      + '<th scope="col">' + tht('th.tags', 'Tags') + '</th>'
       + '</tr></thead><tbody>' + pins + body + '</tbody></table>'
       + (aggNote ? '<p id="sharesAggNote">' + esc(aggNote) + '</p>' : '');
     mount.querySelectorAll('th.sortable').forEach(el => {
@@ -11161,6 +11397,7 @@ function enhanceMultiSelect(sel){
         .catch(() => nextPolicy(i + 1));
     })(0);
   }
+  window.addEventListener('bev-lang', function(){ if (DATA) draw(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
 })();
@@ -17174,7 +17411,9 @@ function wmYearFmt(yearFrac){
   if (!isFinite(yearFrac)) return '—';
   const y = Math.floor(yearFrac);
   const m = Math.min(12, Math.max(1, Math.floor((yearFrac - y) * 12) + 1));
-  return `${y}-${String(m).padStart(2,'0')}`;
+  const key = y + '-' + String(m).padStart(2,'0');
+  if (typeof window.__bevMonthLabel === 'function') return window.__bevMonthLabel(key);
+  return key;
 }
 
 function wmDurationFmt(years){
