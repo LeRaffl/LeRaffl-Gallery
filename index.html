@@ -4784,8 +4784,8 @@ const VIEW_START_YEAR = 2015;
         <div class="side-body">
         <!-- Filter sidebar v2 (2026-10-17): ordered by how often each control
              is used — search, country, types; one sort dropdown; month and the
-             the tag chips visible by default; Month and Latest only folded
-             under "More filters" (badge = active hidden settings).
+             the tag chips visible by default; Month, Latest only and New Cars
+             only folded under "More filters" (badge = active hidden settings).
              #countrySelect stays as the hidden source of truth that
              applyFilters() reads; #countryPickSum opens a Raw-Data-style
              search + continent-grouped list that drives it (data-fb-skip
@@ -4825,9 +4825,9 @@ const VIEW_START_YEAR = 2015;
           <span class="fx-lab">Types</span>
           <div class="chips fx-pills" role="group" aria-label="Chart types" data-fb-group="types">
             <label class="chip" title="BEV share trajectory: fitted S-curve of the battery-electric share of new registrations"><input type="checkbox" value="share" checked/> BEV</label>
-            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations"><input type="checkbox" value="ICE_BEV" checked/> ICE↔BEV</label>
-            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain"><input type="checkbox" value="ttm_shares" checked/> TTM split</label>
-            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share"><input type="checkbox" value="time" checked/> Transition time</label>
+            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations"><input type="checkbox" value="ICE_BEV"/> ICE↔BEV</label>
+            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain"><input type="checkbox" value="ttm_shares"/> TTM split</label>
+            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share"><input type="checkbox" value="time"/> Transition time</label>
           </div>
         </div>
 
@@ -4866,6 +4866,7 @@ const VIEW_START_YEAR = 2015;
           <label class="small" for="periodSelect">Month</label>
           <select id="periodSelect" hidden><option value="">All months</option></select>
           <label class="fx-toggle" title="Newest chart per country and type, unless a month is picked"><input type="checkbox" id="latestOnly" checked/> Latest only</label>
+          <label class="fx-toggle" title="Hide vans, trucks, buses and other sub-series. Ignored when you pick a variant country."><input type="checkbox" id="newCarsOnly" checked/> New Cars only</label>
         </details>
         </div><!-- /.side-body -->
       </aside>
@@ -8550,6 +8551,8 @@ const periodSelect  = document.getElementById('periodSelect');
 const searchInput   = document.getElementById('search');
 const stats         = document.getElementById('stats');
 const latestOnly    = document.getElementById('latestOnly');
+const newCarsOnly   = document.getElementById('newCarsOnly');
+const GALLERY_TYPE_DEFAULT = ['share'];
 const typeChecks    = [...document.querySelectorAll('.chip input[type="checkbox"][value]')];
 // Fixed gallery order: newest chart first (sort controls removed 2026-10-17).
 const GALLERY_SORT = { field: 'created', dir: 'desc' };
@@ -8721,7 +8724,11 @@ function galleryRegionName(country){
   if (/^India-\w*Wheelers?$/i.test(c)) return 'India';
   return c;
 }
-function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${SEARCH_ALIASES[it.country]||''} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
+function isGalleryVariantCountry(country){
+  const c = String(country || '').trim();
+  return c.replace(/\s*\(.*\)\s*$/, '').trim() !== c;
+}
+function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(newCarsOnly && newCarsOnly.checked && !isGalleryVariantCountry(country) && isGalleryVariantCountry(it.country)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${SEARCH_ALIASES[it.country]||''} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
 // Tag filters — logic in assets/tag_system.js (tagFilterValue/Passes/Counts);
 // these two read the chip state and look up a chart's tags.
 function getActiveTagFilters(){
@@ -8752,7 +8759,7 @@ loadManifest().then(({images})=>{
   const resetDebounced = debounce(reset, 150);
   [countrySelect,periodSelect].forEach(el=>el.addEventListener('change',reset));
   if(regionGal) regionGal.addEventListener('change',reset);
-  typeChecks.forEach(c=>c.addEventListener('change',reset)); latestOnly.addEventListener('change',reset); searchInput.addEventListener('input',resetDebounced);  loadMoreBtn.addEventListener('click',()=>showMore(Object.keys(galleryView?galleryView.sections:{}), loadMoreBtn)); if(showAllBtn) showAllBtn.addEventListener('click',()=>{ const l=Object.keys(galleryView?galleryView.sections:{}); showMore(l, showAllBtn, true); });
+  typeChecks.forEach(c=>c.addEventListener('change',reset)); latestOnly.addEventListener('change',reset); if(newCarsOnly) newCarsOnly.addEventListener('change',reset); searchInput.addEventListener('input',resetDebounced);  loadMoreBtn.addEventListener('click',()=>showMore(Object.keys(galleryView?galleryView.sections:{}), loadMoreBtn)); if(showAllBtn) showAllBtn.addEventListener('click',()=>{ const l=Object.keys(galleryView?galleryView.sections:{}); showMore(l, showAllBtn, true); });
   // Tag-filter chips — same reset() flow as the type chips.
   document.querySelectorAll('.tag-filter input[data-tag-value]').forEach(c => c.addEventListener('change', reset));
   update();
@@ -19634,9 +19641,10 @@ document.addEventListener('click', (e) => {
       if (sel.value) setCountry('');
       chips.forEach(c => { c.checked = false; });
       const searchEl = $('search'); if (searchEl && searchEl.value) searchEl.value = '';
-      // Types default = all four chart types on (TYPE_ORDER).
-      TYPE_ORDER.forEach(v => { const c = typeChecks.find(x => x.value === v); if (c) c.checked = true; });
+      // Types default = the BEV trajectory only (GALLERY_TYPE_DEFAULT).
+      TYPE_ORDER.forEach(v => { const c = typeChecks.find(x => x.value === v); if (c) c.checked = GALLERY_TYPE_DEFAULT.includes(v); });
       const lo = $('latestOnly'); if (lo) lo.checked = true;
+      const nco = $('newCarsOnly'); if (nco) nco.checked = true;
       fire(ps);                          // one re-render for everything
       $('search').focus({ preventScroll: true });
     };
@@ -19658,8 +19666,9 @@ document.addEventListener('click', (e) => {
       });
       const on = chips.filter(c => c.checked), ps = $('periodSelect'), lo = $('latestOnly');
       // Badge: settings folded away under "More filters" that differ from
-      // the default (a month picked, Latest only switched off).
-      const hiddenN = (ps.value ? 1 : 0) + (lo.checked ? 0 : 1);
+      // the default (a month picked, Latest only off, New Cars only off).
+      const nco = $('newCarsOnly');
+      const hiddenN = (ps.value ? 1 : 0) + (lo.checked ? 0 : 1) + (nco && !nco.checked ? 1 : 0);
       badge.textContent = hiddenN; badge.hidden = !hiddenN; clearBtn.hidden = !hiddenN;
       badge.setAttribute('aria-label', `${hiddenN} changed`);
       const rg = regionSel && regionSel.value;
@@ -19667,19 +19676,24 @@ document.addEventListener('click', (e) => {
       const searchEl = $('search');
       const searchQ = searchEl ? searchEl.value.trim() : '';
       const typeBoxes = TYPE_ORDER.map(v => typeChecks.find(x => x.value === v)).filter(Boolean);
-      const typesOff = typeBoxes.filter(c => !c.checked);
+      const typesDiffer = typeBoxes.some(c => c.checked !== GALLERY_TYPE_DEFAULT.includes(c.value));
       const loOff = !!(lo && !lo.checked);
+      const ncoOff = !!(nco && !nco.checked);
       const n = on.length + (ps.value ? 1 : 0) + (rg ? 1 : 0) + (cv ? 1 : 0)
-        + (searchQ ? 1 : 0) + (typesOff.length ? 1 : 0) + (loOff ? 1 : 0);
+        + (searchQ ? 1 : 0) + (typesDiffer ? 1 : 0) + (loOff ? 1 : 0) + (ncoOff ? 1 : 0);
       bar.replaceChildren();
       if (rg) bar.append(mk('Region: ' + regionSel.options[regionSel.selectedIndex].textContent, () => { regionSel.value = ''; fire(regionSel); }));
       if (cv) bar.append(mk('Country: ' + cv, () => { setCountry(''); }));
       if (searchQ) bar.append(mk('Search: ' + searchQ, () => { searchEl.value = ''; fire(ps); }));
-      if (typesOff.length) {
-        const lab = 'Types (−' + typesOff.map(c => c.parentNode.textContent.trim()).join(', −') + ')';
-        bar.append(mk(lab, () => { typeBoxes.forEach(c => { c.checked = true; }); fire(ps); }));
+      if (typesDiffer) {
+        const onTypes = typeBoxes.filter(c => c.checked);
+        const lab = onTypes.length
+          ? ('Types: ' + onTypes.map(c => c.parentNode.textContent.trim()).join(', '))
+          : 'Types: none';
+        bar.append(mk(lab, () => { typeBoxes.forEach(c => { c.checked = GALLERY_TYPE_DEFAULT.includes(c.value); }); fire(ps); }));
       }
       if (loOff) bar.append(mk('Latest only: off', () => { lo.checked = true; fire(lo); }));
+      if (ncoOff) bar.append(mk('New Cars only: off', () => { nco.checked = true; fire(nco); }));
       if (ps.value) bar.append(mk('Month: ' + ps.options[ps.selectedIndex].textContent, () => { ps.value = ''; fire(ps); }));
       on.forEach(c => { const b = mk(labelOf(c), () => { c.checked = false; fire(c); c.focus({ preventScroll: true }); });
         b.dataset.tone = c.parentNode.dataset.tone; bar.append(b); });
@@ -19695,7 +19709,7 @@ document.addEventListener('click', (e) => {
     }
     clearBtn.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
-      const ps = $('periodSelect'), lo = $('latestOnly'); ps.value = ''; lo.checked = true; fire(lo);
+      const ps = $('periodSelect'), lo = $('latestOnly'), nco2 = $('newCarsOnly'); ps.value = ''; lo.checked = true; if (nco2) nco2.checked = true; fire(lo);
     });
     if (window.__fxRefresh) window.__fxRefresh();
   });
