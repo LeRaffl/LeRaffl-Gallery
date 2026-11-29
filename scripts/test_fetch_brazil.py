@@ -128,7 +128,9 @@ def test_reported_zero_ethanol_stays_zero():
     assert got["TOTAL"] == 210.0
 
 
-def test_upsert_writes_unreported_fuel_as_empty():
+def test_upsert_never_blanks_a_stored_number():
+    # A re-fetch without the ETANOL column must not turn a stored 0.0 into empty:
+    # the stored row stays byte-identical and the run warns.
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "Brazil.csv"
         original = (
@@ -139,19 +141,38 @@ def test_upsert_writes_unreported_fuel_as_empty():
         path.write_text(original, encoding="utf-8")
         new = {
             "period": "2025-06", "time_interval": "monthly", "variant": "Whole",
-            "source": "ANFAVEA", "BEV": 20.0, "PHEV": 60.0, "HEV": 50.0,
+            "source": "ANFAVEA", "BEV": 25.0, "PHEV": 60.0, "HEV": 50.0,
             "PETROL": 40.0, "DIESEL": 10.0, "FLEXFUEL": 30.0, "OTHERS": "",
-            "TOTAL": 210.0,
+            "TOTAL": 215.0,
+        }
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            added, updated = fb.upsert_csv(str(path), {"2025-06": new}, "prov")
+        assert (added, updated) == (0, 0)
+        assert "::warning title=Brazil stored value kept::2025-06: OTHERS" in buf.getvalue()
+        assert path.read_text(encoding="utf-8") == original
+
+
+def test_upsert_fills_a_newly_reported_fuel():
+    # The other direction (empty → the source's number) is written: #424.
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "Brazil.csv"
+        path.write_text(
+            ",".join(fb.CSV_COLUMNS) + "\n"
+            "2025-06,monthly,Whole,ANFAVEA,20.0,60.0,50.0,40.0,10.0,30.0,,210.0,\n",
+            encoding="utf-8")
+        new = {
+            "period": "2025-06", "time_interval": "monthly", "variant": "Whole",
+            "source": "ANFAVEA", "BEV": 20.0, "PHEV": 60.0, "HEV": 50.0,
+            "PETROL": 40.0, "DIESEL": 10.0, "FLEXFUEL": 30.0, "OTHERS": 7.0,
+            "TOTAL": 217.0,
         }
         buf = io.StringIO()
         with redirect_stdout(buf):
             added, updated = fb.upsert_csv(str(path), {"2025-06": new}, "prov")
         assert (added, updated) == (0, 1)
-        assert "WARNING 2025-06 OTHERS" in buf.getvalue()
-        lines = path.read_text(encoding="utf-8").splitlines()
-        assert lines[1] == original.splitlines()[1]
-        assert lines[2] == (
-            "2025-06,monthly,Whole,ANFAVEA,20.0,60.0,50.0,40.0,10.0,30.0,,210.0,prov"
+        assert path.read_text(encoding="utf-8").splitlines()[1] == (
+            "2025-06,monthly,Whole,ANFAVEA,20.0,60.0,50.0,40.0,10.0,30.0,7.0,217.0,prov"
         )
 
 

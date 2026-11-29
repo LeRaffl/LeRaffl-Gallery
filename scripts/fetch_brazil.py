@@ -272,6 +272,12 @@ def upsert_csv(csv_path: str, new_rows: dict[str, dict], provenance: str) -> tup
     """
     Upsert new_rows into csv_path by the 'period' key.
     Returns (added, updated) counts. Warns on implausible changes (>50% delta).
+
+    A stored number is never blanked: if a re-fetch has no value for a fuel
+    that the stored row has (ANFAVEA dropped or renamed a column), the whole
+    stored row is kept unchanged and a ::warning is printed, so the row still
+    sums to its TOTAL. A fuel that was empty and now has a value is the
+    source's own figure and is written.
     """
     existing: dict[str, dict] = {}
     if os.path.exists(csv_path):
@@ -288,6 +294,15 @@ def upsert_csv(csv_path: str, new_rows: dict[str, dict], provenance: str) -> tup
             print(f"  + {period}")
         else:
             old = existing[period]
+            vanished = [c for c in FUEL_COLUMNS
+                        if old.get(c, "") not in ("", None) and new_row.get(c, "") in ("", None)]
+            if vanished:
+                print(
+                    f"::warning title=Brazil stored value kept::{period}: "
+                    f"{', '.join(vanished)} stored but missing in the re-fetch — "
+                    f"stored row kept unchanged (never blanked)"
+                )
+                continue
             for col in FUEL_COLUMNS:
                 old_raw = old.get(col, "")
                 new_raw = new_row.get(col, "")
@@ -295,12 +310,8 @@ def upsert_csv(csv_path: str, new_rows: dict[str, dict], provenance: str) -> tup
                 new_missing = new_raw in ("", None)
                 if old_missing and new_missing:
                     continue
-                if old_missing or new_missing:
-                    print(
-                        f"  WARNING {period} {col}: "
-                        f"existing={old_raw or 'empty'}, new={new_raw or 'empty'} "
-                        f"— reported/unreported changed"
-                    )
+                if old_missing:
+                    print(f"  NOTE {period} {col}: was empty, source now reports {new_raw}")
                     continue
                 old_val = float(old_raw)
                 new_val = float(new_raw)
