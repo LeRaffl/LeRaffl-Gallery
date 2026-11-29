@@ -288,6 +288,33 @@ dialog#lightbox::backdrop{background:rgba(0,0,0,.6)}
 .tablecard thead th{background:var(--surface-2)}
 .tablecard th,.tablecard td{padding:10px 12px;border-bottom:1px solid var(--line-3)}
 .tablecard tbody tr:nth-child(even){background:rgba(255,255,255,0.02)}
+
+/* Own-country highlight on ranking tables: a quiet frame and a slight
+   lift, no accent colour. Same treatment on Shares, Thresholds, Durations.
+   The Speed plot draws an equivalent backdrop in SVG. */
+.tablecard tbody tr.rank-home{
+  position:relative;
+  z-index:1;
+  background:var(--surface);
+  outline:1px solid var(--line);
+  outline-offset:-1px;
+  box-shadow:0 1px 2px rgba(26,26,24,.06), 0 6px 14px rgba(26,26,24,.05);
+}
+.tablecard tbody tr.rank-home:nth-child(even){
+  background:var(--surface);
+}
+.tablecard tbody tr.rank-home:hover{
+  background:var(--surface);
+  box-shadow:0 2px 4px rgba(26,26,24,.07), 0 8px 18px rgba(26,26,24,.07);
+}
+.tablecard tbody tr.rank-home td:nth-child(2),
+#sharesMount tbody tr.rank-home .sh-country{
+  font-weight:500;
+}
+[data-theme="dark"] .tablecard tbody tr.rank-home{
+  box-shadow:0 1px 2px rgba(0,0,0,.28), 0 8px 18px rgba(0,0,0,.32);
+}
+
 .export-title {
   font-size: 12px;
   color: var(--muted);
@@ -6979,6 +7006,7 @@ const QR = (() => {
   }
   function setHomePref(v){
     try { if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); } catch(e){}
+    try { window.dispatchEvent(new CustomEvent('bev-home-change')); } catch(e){}
   }
   /* -> {country, source} ; source: 'user' | 'tz' | 'missing' | 'fallback' | 'none'.
      'missing'  = Zeitzone kennt das Land, aber es ist nicht in den Daten.
@@ -6997,6 +7025,29 @@ const QR = (() => {
   window.__bevHomeInfo = homeInfo;
   window.__bevSetHomePref = setHomePref;
   window.__bevHomeNone = HOME_NONE;
+  /* Ranking tables reuse the hero's home market. country is set only when
+     the visitor (or their time zone) names a market in the data — never the
+     silent Germany fallback, and never when the highlight is off. */
+  function rankHomeName(names){
+    const info = homeInfo(names);
+    return (info && info.country) || null;
+  }
+  function markRankHomeRows(root){
+    const scope = root || document;
+    const rows = Array.from(scope.querySelectorAll('tr[data-country]'));
+    if (!rows.length) return;
+    const names = rows.map(tr => tr.getAttribute('data-country')).filter(Boolean);
+    const home = rankHomeName(names);
+    rows.forEach(tr => {
+      tr.classList.toggle('rank-home', !!(home && tr.getAttribute('data-country') === home));
+    });
+  }
+  window.__bevRankHomeName = rankHomeName;
+  window.__bevMarkRankHome = markRankHomeRows;
+  window.addEventListener('bev-home-change', function(){
+    markRankHomeRows();
+    try { if (typeof window.__bevRedrawSpeed === 'function') window.__bevRedrawSpeed(); } catch(e){}
+  });
 
   /* ---- fetching ---------------------------------------------------------- */
   // Per-country files (§ 4.8), so picking one country costs one request and a
@@ -9266,6 +9317,9 @@ function enhanceMultiSelect(sel){
     if (typeof window.__bevPaintTags === 'function') {
       try { window.__bevPaintTags(); } catch (e) {}
     }
+    if (typeof window.__bevMarkRankHome === 'function') {
+      try { window.__bevMarkRankHome(mount); } catch (e) {}
+    }
   }
 
   function observedMonths(){
@@ -9599,7 +9653,7 @@ function bodyHTML(){
   return `<tbody>${filtered.map((r,i)=>{
     const v = String(r.variant || '').trim();
     const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
-    return `<tr>
+    return `<tr data-country="${escapeHtml(r.country)}">
     <td class="num">${i+1}</td>
     <td>${escapeHtml(r.country)}${usedInWholeMark(r.country, r.variant)}</td>
     ${tdWithClass(r.val20, r._v20)}
@@ -9618,6 +9672,9 @@ function renderTable(){
 
   mount.classList.add('tablecard');
   mount.innerHTML = `<table class="tablecard__table">${headerHTML()}${bodyHTML()}</table>`;
+  if (typeof window.__bevMarkRankHome === 'function') {
+    try { window.__bevMarkRankHome(mount); } catch (e) {}
+  }
   const selectedBases = new Set(getSelectedCanonicals());
   const inRegionNote = rankRegionMatcher(regionEl ? regionEl.value : '');
   renderHiddenFitsNote(document.getElementById('thresholdsHiddenNote'), rows,
@@ -9768,7 +9825,7 @@ renderTable();
       return `<tbody>${arr.map((r,i)=>{
         const v = String(r.variant || '').trim();
         const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
-        return `<tr>
+        return `<tr data-country="${escapeHtml(r.country)}">
         <td class="num">${i+1}</td>
         <td>${escapeHtml(r.country)}${usedInWholeMark(r.country, r.variant)}</td>
         <td>${r.d2080_text}</td>
@@ -9780,7 +9837,7 @@ renderTable();
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
-    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.innerHTML=`<table class="tablecard__table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
+    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.innerHTML=`<table class="tablecard__table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); if (typeof window.__bevMarkRankHome === 'function') { try { window.__bevMarkRankHome(mount); } catch (e) {} } const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
     document.getElementById('applyDurBtn').addEventListener('click', draw); sel.addEventListener('change', draw);
     if(regionEl) regionEl.addEventListener('change', draw);
     ['customFrom','customTo'].forEach(id => document.getElementById(id).addEventListener('change', draw));
@@ -10116,10 +10173,23 @@ renderTable();
     svg.appendChild(svgEl('text',{x:padLeft+plotW/2,y:H-padBottom+44,fill:tok('--muted','#55534c'),'font-size':'12','text-anchor':'middle'},'Calendar year'));
 
     const tip=ensureTooltip(mount);
+    const home=(typeof window.__bevRankHomeName==='function')
+      ? window.__bevRankHomeName(sorted.map(d=>d.country))
+      : null;
 
     // Bars
     sorted.forEach((d,i)=>{
       const y=padTop + i*rowH + rowH/2;
+      if(home && d.country===home){
+        svg.appendChild(svgEl('rect',{
+          x:4, y:y-rowH/2+1.5, width:W-8, height:rowH-3,
+          rx:5, ry:5,
+          fill:tok('--surface','#ffffff'),
+          stroke:tok('--line','#e4e2dd'),
+          'stroke-width':'1',
+          style:'filter:drop-shadow(0 1px 2px rgba(26,26,24,.06)) drop-shadow(0 4px 10px rgba(26,26,24,.05))'
+        }));
+      }
       const xs=xScale(d.yStart);
       const truncated=d.yEnd>xMax;
       const xeRaw=truncated ? xScale(xMax) - 10 : xScale(d.yEnd);
@@ -10130,7 +10200,7 @@ renderTable();
       // label
       const labelText=labelFor(d);
       svg.appendChild(svgEl('text',{
-        x:padLeft-10, y:y+4, fill:tok('--text','#1a1a18'),'font-size':'11','text-anchor':'end'
+        x:padLeft-10, y:y+4, fill:tok('--text','#1a1a18'),'font-size':'11','font-weight':(home && d.country===home)?'600':'400','text-anchor':'end'
       }, labelText));
 
       // bar — solid uses flat color, patterned uses <pattern>, outline draws stroke-only
@@ -10325,6 +10395,7 @@ renderTable();
       window.addEventListener('resize', (()=>{
         let t; return ()=>{ clearTimeout(t); t=setTimeout(redraw,200); };
       })());
+      window.__bevRedrawSpeed = redraw;
       redraw();
     }).catch(err=>{
       const m=document.getElementById('speedMount');
