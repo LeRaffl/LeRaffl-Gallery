@@ -3771,91 +3771,100 @@ select.country-field,
 }
 .rank-variant{white-space:nowrap;font-size:13px}
 
-.src-hub-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0 0;font-size:15px}
+.src-hub-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-size:13px}
 .src-hub-links a{color:var(--accent);font-weight:600;text-decoration:none}
 .src-hub-links a:hover{text-decoration:underline}
 
-.src-hub-count{margin:4px 0 8px;font-size:13px;color:var(--muted)}
-.src-hub{margin:0 0 18px;overflow-x:hidden}
+#tab-sources .container > h2{margin:0;font-size:24px}
+#tab-sources .rank-lede{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:0;max-width:68ch}
+#tab-sources .toolbar{margin:0 0 4px;gap:8px 12px}
+#tab-sources .toolbar .field{min-width:0}
+.src-hub-count{margin:0 0 2px;font-size:12px;color:var(--muted)}
+.src-hub{margin:0 0 8px;overflow-x:hidden}
 #sourcesHub .rank-table{width:100%}
-#sourcesHub .rank-table thead th{white-space:nowrap}
-#sourcesHub td{vertical-align:middle}
+#sourcesHub .rank-table thead th{white-space:nowrap;padding:5px 8px;font-size:11px}
+#sourcesHub .rank-table td,
+#sourcesHub td{vertical-align:middle;padding:4px 8px;font-size:13px;line-height:1.25}
 #sourcesHub .src-name-link{color:inherit;text-decoration:none}
 #sourcesHub .src-name-link:hover{color:var(--accent)}
+#sourcesHub .src-country{white-space:nowrap;width:11.5rem}
 #sourcesHub .src-source,
 #sourcesHub .src-cadence{
   min-width:0;
-  max-width:22rem;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
+#sourcesHub .src-source{max-width:22rem}
 #sourcesHub .src-source a{color:var(--text);text-decoration:none}
 #sourcesHub .src-source a:hover{color:var(--accent)}
-#sourcesHub .src-cadence{color:var(--muted);font-size:13px}
+#sourcesHub .src-cadence{width:8.4rem;max-width:8.4rem;color:var(--muted);font-size:12px}
 #sourcesHub .src-when,
-#sourcesHub .src-fetched{white-space:nowrap;font-variant-numeric:tabular-nums}
+#sourcesHub .src-fetched{white-space:nowrap;font-variant-numeric:tabular-nums;width:6.8rem;font-size:12px}
 #sourcesHub .src-fetched{color:var(--muted)}
 #sourcesHub .src-status{margin-left:6px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
 #sourcesHub .src-status.is-late,
 #sourcesHub .src-status.is-due{color:var(--accent)}
-#sourcesHub .src-links{white-space:nowrap;text-align:right;padding-right:4px}
+#sourcesHub .src-links{white-space:nowrap;text-align:right;padding:4px 2px 4px 4px;width:4.6rem;display:inline-flex;justify-content:flex-end;gap:0;align-items:center}
 #sourcesHub .src-ico{
   display:inline-flex;align-items:center;justify-content:center;
-  width:28px;height:28px;margin-left:2px;border-radius:2px;
+  width:20px;height:20px;margin:0;border-radius:2px;
   color:var(--muted);text-decoration:none;
 }
 #sourcesHub .src-ico:hover{color:var(--accent);background:var(--surface-2, rgba(26,26,24,.04))}
-#sourcesHub .src-ico svg{display:block}
+#sourcesHub .src-ico svg{display:block;width:14px;height:14px}
 #sourcesHub .src-group th{
   position:static;
   box-shadow:none;
-  background:var(--bg);
-  padding:16px 12px 6px 12px;
-  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--muted);font-weight:600;border-bottom:1px solid var(--text);
+  background:transparent;
+  padding:6px 8px 2px 8px;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));
   text-align:left;
 }
 @media (max-width:700px){
+  #tab-sources .container > h2{font-size:22px}
+  #tab-sources .rank-lede{margin:2px 0 4px}
   #sourcesHub .rank-table thead{display:none}
   #sourcesHub tbody tr:not(.src-group){
     display:grid;
     grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;
-    column-gap:8px;row-gap:2px;
-    padding:8px 0;
+    column-gap:6px;row-gap:0;
+    padding:4px 0;
   }
   #sourcesHub tbody tr.src-group{display:block;padding:0}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(1){grid-column:1;grid-row:1;min-width:0}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(2){grid-column:2;grid-row:1;min-width:0}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(6){grid-column:3;grid-row:1}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(3){grid-column:1;grid-row:2}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(4){grid-column:2;grid-row:2}
-  #sourcesHub tbody tr:not(.src-group) td:nth-child(5){grid-column:3;grid-row:2;text-align:right}
+  #sourcesHub .src-group th{padding:5px 4px 1px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(1){grid-column:1;grid-row:1;min-width:0;width:auto;padding:1px 4px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(2){grid-column:2;grid-row:1;min-width:0;width:auto;padding:1px 4px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(6){grid-column:3;grid-row:1;width:auto;padding:1px 2px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(3){grid-column:1;grid-row:2;width:auto;padding:1px 4px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(4){grid-column:2;grid-row:2;width:auto;padding:1px 4px}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(5){grid-column:3;grid-row:2;text-align:right;width:auto;padding:1px 4px}
   #sourcesHub .src-source,
-  #sourcesHub .src-cadence{max-width:none}
-  #sourcesHub .src-ico{width:24px;height:24px}
+  #sourcesHub .src-cadence{max-width:none;width:auto}
+  #sourcesHub .src-ico{width:20px;height:20px}
   #sourcesHub td[data-label]::before{display:none}
 }
 
 
 #standingsHero{border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));background:var(--bg)}
 #standingsHero[hidden]{display:none !important}
-.st-hero{padding:12px 0 14px}
-.st-hero-kicker{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.st-hero-asof{margin:2px 0 10px;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
-.st-hero-grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px 20px;align-items:start}
-.st-hero-tile{min-width:0}
+.st-hero{padding:6px 0 7px}
+.st-hero-caption{margin:0 0 3px;font-size:11px;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.st-hero-row{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:6px 28px;width:max-content;max-width:100%}
+.st-hero-tile{flex:0 1 auto;min-width:0}
 .st-hero-name{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;font-size:14px}
-.st-hero-pct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:20px;font-family:var(--font-display, inherit);letter-spacing:-0.02em}
+.st-hero-pct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:16px;font-family:var(--font-display, inherit);letter-spacing:-0.02em}
 .st-hero-date{color:var(--muted);font-size:11px;white-space:nowrap}
-.st-hero-home-label{margin:0 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.st-hero-home-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.st-hero-home-label{margin:0 0 1px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.st-hero-home-row{display:flex;align-items:baseline;gap:6px;flex-wrap:nowrap}
 .st-hero-home-rank{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
 @media (max-width:700px){
-  .st-hero{padding:10px 0 12px}
-  .st-hero-grid{grid-template-columns:1fr 1fr;gap:10px 16px}
-  .st-hero-tile[data-span="home"]{grid-column:1 / -1}
-  .st-hero-pct{font-size:18px}
+  .st-hero{padding:5px 0 6px}
+  .st-hero-row{gap:4px 16px;width:100%;display:grid;grid-template-columns:auto auto auto;justify-content:start}
+  .st-hero-pct{font-size:15px}
+  .st-hero-name{font-size:13px;gap:4px}
+  .st-hero-home-row{gap:4px}
 }
 
 
@@ -4262,14 +4271,13 @@ const VIEW_START_YEAR = 2015;
   </script>
 
 <!-- Standings current-state hero. Visible only while the Standings
-     family is active. Slim on purpose: data month, the visitor's
-     country, and live World/EU aggregates — not a repeat of the table. -->
+     family is active. One compact row: You / World / EU, with the
+     data month as a small caption — not a repeat of the table. -->
 <div id="standingsHero" hidden>
   <div class="container st-hero">
-    <p class="st-hero-kicker">Observed TTM · New cars</p>
-    <p class="st-hero-asof" id="standingsHeroAsof"></p>
-    <div class="st-hero-grid">
-      <div class="st-hero-tile" data-span="home" id="standingsHeroHome" hidden></div>
+    <p class="st-hero-caption" id="standingsHeroAsof">Observed TTM · New cars</p>
+    <div class="st-hero-row">
+      <div class="st-hero-tile" id="standingsHeroHome" hidden></div>
       <div class="st-hero-tile" id="standingsHeroWorld" hidden></div>
       <div class="st-hero-tile" id="standingsHeroEu" hidden></div>
     </div>
@@ -4895,7 +4903,7 @@ const VIEW_START_YEAR = 2015;
     </h2>
     <p class="rank-lede">Where each country's figures come from, when they arrive, and how they are counted.</p>
     <div class="toolbar">
-      <div class="field" style="min-width:240px">
+      <div class="field">
         <label for="sourcesSearch">Search</label>
         <input id="sourcesSearch" type="search" placeholder="Country or source" autocomplete="off">
       </div>
@@ -9909,8 +9917,8 @@ function enhanceMultiSelect(sel){
     const frame = rowsFor(DATA);
     if (asof){
       asof.textContent = frame.key
-        ? ('As of ' + monthLabel(frame.key).replace(' ', '\u00A0'))
-        : '';
+        ? ('Observed TTM \u00B7 New cars \u00B7 ' + monthLabel(frame.key).replace(' ', '\u00A0'))
+        : 'Observed TTM \u00B7 New cars';
     }
     const names = frame.rows.map(r => r.c.country);
     let home = null;
