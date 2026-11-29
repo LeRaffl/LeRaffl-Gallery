@@ -33,10 +33,17 @@ check("denylist matches Canada · Non-Passenger",
 check("variant denylist covers custom + non-passenger",
       "v === 'custom'" in H and "v === 'non-passenger'" in H)
 
-# India (4-Wheelers) must stay visible — never on the denylist.
+# Wholesale and 4-Wheelers stay in the CSVs/builds but are hidden from the UI.
+# 2-Wheelers and 3-Wheelers must remain visible.
 helper = H[H.find("function isHiddenLeftoverVariant"):H.find("function galleryRegionName")]
-check("India (4-Wheelers) is NOT in the denylist helper",
-      "India" not in helper and "4-Wheelers" not in helper and "4-wheelers" not in helper)
+check("variant denylist covers wholesale and 4-wheelers",
+      "v === 'wholesale'" in helper and "v === '4-wheelers'" in helper)
+check("2-Wheelers are not hidden as a leftover variant",
+      "v === '2-wheelers'" not in helper)
+check("3-Wheelers are not hidden as a leftover variant",
+      "v === '3-wheelers'" not in helper)
+check("series denylist matches 4-Wheelers / Wholesale labels",
+      "(4-Wheelers?|Wholesale)" in helper)
 
 # --- applied in the right paths ---
 check("applyFilters rejects leftover series",
