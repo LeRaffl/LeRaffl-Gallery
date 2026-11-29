@@ -49,20 +49,21 @@ variant_notes:
   Whole: "Passenger cars ≈ M1: VAMA's total-industry passenger cars (members + non-member imports) + every VinFast delivery + Hyundai minus TC's commercial row. Pick-ups, vans, trucks, buses and special vehicles are left out. The all-vehicle total the media quote is rebuilt from the same inputs and compared every month (\"Why other figures differ\")."
 hev_split: true
 hev_note: "HEV = full hybrids, per model from VAMA's Detail sheet: VAMA's Hybrid segment minus the mild hybrids Suzuki XL7 Hybrid and Ertiga Hybrid (→ MHEV, counted as ICE like everywhere in the gallery) plus full hybrids VAMA files under a body style (Toyota Land Cruiser Hybrid, SUV). Kia's \"New Sorento HEV/PHEV\" is one line and counts as HEV. No PHEV is reported. Hyundai has no fuel split (counted as ICE); non-member imports have none either and are their own column OTHERS (shown as Other)."
-scope_note: "Passenger cars ≈ M1, sales and deliveries (VAMA's members' sales, VinFast deliveries, Hyundai sales), not registrations — the charts say \"new sales\". Not covered: brands that sell without reporting (VAMA estimates only the imported ones), personal and used imports. VinFast's EC Van stays in (named only in some months). Police registrations differ by timing, period and definition; see \"Why other figures differ\"."
+scope_note: "Passenger cars ≈ M1, sales and deliveries (VAMA's members' sales, VinFast deliveries, Hyundai sales), not registrations — the charts say \"new sales\". Not covered: brands that sell without reporting (VAMA estimates only the imported ones), personal and used imports — except their battery-electric cars, which are estimated from published brand figures from 2023-07 and flagged. VinFast's EC Van stays in (named only in some months). Police registrations differ by timing, period and definition; see \"Why other figures differ\"."
 backfill: "2021-01 onwards. 2024-09 … is fetched every month; 2021-01 … 2024-08 was assembled once from VAMA's archive, VinFast's releases and SEC filings and TC Group's releases. 15 months with no VinFast monthly figure (2022-09/10, 2023-08 … 2024-08) carry a yearly residual spread evenly and are labelled monthly_est (monthly, estimated from annual data; hollow points in the charts); before 2024 VAMA has no Hybrid block, so hybrids sit in ICE."
 caveats:
 - "VinFast reports deliveries, which include handovers to dealers (Thanh Niên: \"bàn giao đến tay khách hàng cũng như các đại lý\"); this is one reason the BEV share here is well above registration-based figures (2025: 28.9% here vs 17.8% in police registrations)."
 - "VinFast's monthly figures are preliminary and are sometimes revised through the year-to-date figure: the August 2026 release's year to date (154,073) is 3,785 below the July one plus August. The month before is then rewritten from the year to date (July 2026: 17,996, not 21,781); see \"How it works\"."
 - "VinFast's figures before 2025-04 are rounded (\"more than 9,300\"); VinFast and Hyundai sometimes include a few dozen exported or commercial units."
-- "Non-member imports (5,044 cars in 2026-09, 9.9%) are an association estimate without brand or fuel split: they are the column OTHERS (shown as Other in the fuel breakdown), never ICE. In the three-curve BEV / PHEV / ICE view every non-plug-in column falls in the ICE band, as for every country. The BYD and other imported EVs and plug-ins inside that pool are therefore not in BEV/PHEV. Whether the estimate already contains some of Hyundai's imported (CBU) models cannot be verified (at most 0.5–2.7% of the total)."
+- "Non-member imports (VAMA: 5,044 cars in 2026-09, 9.9%) are an association estimate without brand or fuel split: they are the column OTHERS (shown as Other in the fuel breakdown), never ICE. In the three-curve BEV / PHEV / ICE view every non-plug-in column falls in the ICE band, as for every country. Their estimated battery-electric part (BYD, Geely, GAC Aion; 698 in 2026-09) is moved from OTHERS to BEV and flagged in the notes (\"BEV incl. est.\"); their plug-in hybrids stay inside OTHERS. Whether the estimate already contains some of Hyundai's imported (CBU) models cannot be verified (at most 0.5–2.7% of the total)."
+- "Estimated non-VinFast BEV (from 2023-07): BYD, Geely and GAC Aion (imported, moved out of OTHERS) and Wuling (assembled locally, added to BEV and TOTAL) publish no monthly figures by powertrain. Their BEV part is estimated from published year or year-to-date brand figures (registrations, brand statements), split over the months and flagged in each row's notes as \"BEV incl. est. N\". About 3,950 cars in January–September 2026 (2% of BEV), about ±30%; +0.8 pp on the TTM BEV share. Months after the latest published figure carry its rate and say \"carried\". The brand tables stay observed-only."
 - "History estimates: VinFast published no monthly figure for 2022-09/10 and 2023-08 … 2024-08. Those months carry a yearly residual (the year figure from VinFast's SEC filings minus the published months), spread evenly; the rows are labelled monthly_est (counted as months everywhere, drawn as hollow points in the charts) and noted. VAMA and Hyundai in the same rows are the real monthly figures. Uncertainty: 2022-09/10 ±50 ICE / ±100 BEV per month, 2023-08 … 12 about ±100, 2024-01 … 08 at most ~110 too high (VinFast's Sep–Dec 2024 figures are 'more than' values)."
 - "Before 2024 VAMA reported no Hybrid block: full and mild hybrids are in its passenger-car block and therefore in ICE; HEV and MHEV are empty before 2024-01 and the TTM chart shows them from the first full twelve months (2024-12). VinFast sold petrol cars (Fadil, Lux A/SA) until late 2022: they count as ICE, its EVs as BEV."
 - "Lexus and BMW/MINI are VAMA members whose model figures VAMA publishes in separate sheets; they count in the totals and in ICE, but not in the brand/model tables."
 - "VAMA has twice uploaded January's Detail sheet under another month (May 2025, February 2026). Those months' mild hybrids and model figures are rebuilt from the neighbouring sheets' year-to-date columns; the totals come from the cover letter and are unaffected."
 - "Reference figures (media totals, police half-year and year) are entered by hand in checks/vietnam_reference.csv; a scheduled workflow keeps a GitHub issue open while one is due."
 notes:
-- "What goes where. BEV = every VinFast delivery (VinFast has built only electric vehicles since 2022 and reports \"electric vehicles\") plus VAMA's BEV segment (Ford Mustang Mach-E) and BEVs VAMA files under a body style. HEV = the full-hybrid models of VAMA's Detail sheet. MHEV = Suzuki XL7 Hybrid and Ertiga Hybrid. ICE = all other VAMA member passenger cars plus every Hyundai passenger model. Other = VAMA's estimate of non-member imported passenger cars. PHEV stays empty. September 2026: BEV 23,627 (46.3%), HEV 2,171 (4.3%), MHEV 113, ICE 20,058, Other 5,044 — Whole 51,013."
+- "What goes where. BEV = every VinFast delivery (VinFast has built only electric vehicles since 2022 and reports \"electric vehicles\") plus VAMA's BEV segment (Ford Mustang Mach-E) and BEVs VAMA files under a body style. HEV = the full-hybrid models of VAMA's Detail sheet. MHEV = Suzuki XL7 Hybrid and Ertiga Hybrid. ICE = all other VAMA member passenger cars plus every Hyundai passenger model. Other = VAMA's estimate of non-member imported passenger cars, minus their estimated BEVs. PHEV stays empty. BEV also holds the non-VinFast estimate (§2c). September 2026: BEV 24,364 (47.7%, of which 737 estimated), HEV 2,171 (4.3%), MHEV 113, ICE 20,058, Other 4,346 — Whole 51,052 (51,013 observed + 39 estimated Wuling)."
 - "How the total is built. The police publish registrations only as occasional aggregates, with no monthly fuel or brand split. The national total the media quote each month is VAMA's total industry plus the two big non-members that publish their own numbers, VinFast and Hyundai Thành Công. We take the same documents and check every month that our inputs add up to the published total: from 2024-09 to 2026-09 they did in every one of the 20 months with a published figure, within the media's rounding — except July 2026, where the media used VinFast's first figure (21,781) before its revision. The history back to 2021 is checked against the year figures VAMA, VinFast and TC Group published (\"Why other figures differ\")."
 reconciliation:
 - title: "From the media headline to the charted total — September 2026"
@@ -76,9 +77,11 @@ reconciliation:
   - ["− VAMA commercial vehicles (pick-ups, vans, trucks, buses)", "−9,807"]
   - ["− VAMA special-purpose vehicles", "−632"]
   - ["− Hyundai commercial vehicles", "−1,138"]
-  - ["= Whole (passenger cars ≈ M1)", "51,013"]
-  - ["of which BEV · HEV · MHEV · ICE · Other", "23,627 · 2,171 · 113 · 20,058 · 5,044"]
-  note: "BEV = VinFast 23,624 + VAMA BEV 3. ICE = VAMA members' passenger cars 17,440 − the Land Cruiser Hybrid (116, to HEV) + Hyundai passenger 2,734. Other = VAMA passenger cars 24,655 − members' passenger cars, Hybrid and BEV."
+  - ["= Whole as published (passenger cars ≈ M1)", "51,013"]
+  - ["+ estimated Wuling BEV (assembled locally, in no source; §2c)", "39"]
+  - ["= Whole in the CSV", "51,052"]
+  - ["of which BEV · HEV · MHEV · ICE · Other", "24,364 · 2,171 · 113 · 20,058 · 4,346"]
+  note: "BEV = VinFast 23,624 + VAMA BEV 3 + estimated non-VinFast 737 (698 BYD/Geely/Aion out of the import pool, 39 Wuling). ICE = VAMA members' passenger cars 17,440 − the Land Cruiser Hybrid (116, to HEV) + Hyundai passenger 2,734. Other = VAMA passenger cars 24,655 − members' passenger cars, Hybrid and BEV (5,044) − the estimated imported BEV (698)."
 - title: "History 2021 … 2024 — sources per period"
   lead: "Monthly wherever a monthly figure exists. Where VinFast published none, the month carries its share of a year figure and the row is labelled monthly_est (estimated from annual data)."
   head: [Period, VAMA (cover letter), VinFast, TC Group (Hyundai), Row]
@@ -287,9 +290,11 @@ Variant:   Whole — passenger cars ≈ M1, sales (charts say "new sales").
 Columns:   BEV (VinFast + VAMA BEV) · HEV · MHEV (XL7/Ertiga Hybrid) · ICE (VAMA
            members' PC + Hyundai) · OTHERS (VAMA's non-member import estimate) ·
            TOTAL = VAMA PC + VinFast + Hyundai passenger. PHEV empty.
+Estimate:  BEV also holds an estimate for non-VinFast brands from 2023-07
+           (BYD, Geely, Aion out of OTHERS; Wuling added) — notes "BEV incl. est." (§2c).
 History:   2021-01 … (69 months). Fetched monthly from 2024-09; 2021-01 … 2024-08
            assembled once. 15 months with a VinFast year residual are labelled
-           monthly_est, hollow points (§2a). HEV/MHEV from 2024-01. September 2026: 51,013, BEV 46.3%.
+           monthly_est, hollow points (§2a). HEV/MHEV from 2024-01. September 2026: 51,052, BEV 47.7% (46.3% without the estimate).
 Check:     our all-vehicle sum = the media's national total in all 20 months with a
            figure (within rounding), except 2026-07 (VinFast revision).
 ```
@@ -309,7 +314,9 @@ series is built the same way:
 | TC Group / Hyundai Thành Công (not a member) | Hyundai sales by model, commercial row | none |
 
 Brands outside all three — non-member brands assembling locally and personal imports —
-are not covered; their imported cars are in VAMA's estimate.
+are not covered; their imported cars are in VAMA's estimate. The battery-electric
+part of both (BYD, Geely, Aion; Wuling) is estimated from published brand figures
+(§2c).
 
 ## 2. From documents to columns
 
@@ -364,6 +371,79 @@ chart runs on a calendar month grid for Vietnam (`compute_ttm_long(calendar = TR
 `TTM_CALENDAR_COUNTRIES` in `R/data.R`), so the hybrid bands start after twelve
 months of their own data (before that their partial window stays in ICE).
 2020 is not added: TC Group's 2020 months were not collected.
+
+### 2c. Estimated non-VinFast BEV (from 2023-07)
+
+VinFast is not the only battery-electric brand in Vietnam, but it is the only
+one that publishes monthly figures. Chinese and other non-member brands
+publish no monthly sales by powertrain; VAMA counts their imported cars only
+inside one pooled estimate (OTHERS), and Wuling, assembled locally by TMT
+Motors, is in no source at all. Without an estimate the BEV share would be
+too low by about 0.4–0.8 percentage points (TTM). The estimate is therefore
+added, and flagged in every row it touches.
+
+**Method.** `data/raw/vietnam/bev_estimates.csv` holds one row per published
+brand figure (a year, or a year to date), the assumed BEV part of it, a low /
+high range, the reasoning and the source URL. `bev_estimates()` in
+`fetch_vietnam.py` turns them into months:
+
+| Pool | Brands | Monthly split | Where it goes |
+|---|---|---|---|
+| `import` | BYD, Geely (EX5, EX2), GAC Aion | in proportion to VAMA's import pool of the month | moved from OTHERS to BEV; TOTAL unchanged |
+| `local` | Wuling (Mini EV, Bingo; TMT) | evenly over the window | added to BEV **and** TOTAL |
+
+The BEV part of a brand figure is the brand's figure minus its known
+plug-in and combustion models (BYD minus the Sealion 6 PHEV; Geely: the EX5 /
+EX2 share). Months after the last published window carry the latest rates
+(import: the same share of the pool; local: the monthly mean) and their notes
+say "carried"; they are replaced when a new figure is entered. Before 2023-07
+no estimate is added: Wuling's Mini EV went on sale in mid-2023, BYD in
+July 2024, and earlier non-VinFast BEVs (a few Porsche, Mercedes-Benz,
+Hyundai Ioniq 5) are not documented in any figure.
+
+| Window | Imported BEV (central, range) | Wuling | Total estimated |
+|---|---|---|---|
+| 2023-07 … 2023-12 | — | 591 (TMT) | 591 |
+| 2024 | 485 BYD (from July) | 1,358 (TMT) | 1,843 |
+| 2025 | 2,300 BYD (1,900–2,700) + 400 Geely (150–650) + 2 Aion | 1,061 | 3,763 |
+| 2026-01 … 09 | 2,600 BYD (2,200–3,000) + 1,000 Geely (500–1,500, from April) | 351 | 3,951 |
+
+Effect on the TTM BEV share: +0.2 pp at 2023-12, +0.4 pp at 2024-12, +0.7 pp
+at 2025-12, +0.8 pp at 2026-09 (43.7% → 44.5%). Vietnam stays 10th among
+the New-Car shares; its tags (Fast, On track, no timing pill) are far from
+any cut-off.
+
+**Uncertainty.** The brand figures are registrations collected by VnExpress
+(2024, 2025; first and re-registrations) and a media compilation (2026), or
+the brand's own statement (BYD 2024, TMT 2023/2024). The BEV part is an
+assumption where no model split is published (Geely). Taken together the
+estimated part is uncertain by about ±30%, i.e. ±0.25 pp on the TTM share.
+A media estimate of "more than 210,000 electric cars" in January–October
+2026 (Vietbao, 17 Nov 2026; VinFast 200,593) would leave up to 9,400 for
+other brands; it likely counts plug-in hybrids, so it is an upper bound,
+not an anchor.
+
+**Where it shows.**
+
+- `data/Vietnam.csv`: the row stays `monthly`; its `notes` begin with
+  `BEV incl. est. N non-VinFast (…)` (03-data-objects.md, "A partly
+  estimated BEV column").
+- The chart footnote (`footnotes.csv`) and this source page say so.
+- `market/vietnam_top.json` stays observed-only: the brand and model
+  tables list what a source names, so the estimated brands are not ranked,
+  and its OTHERS row is VAMA's full pool. Its class totals therefore differ
+  from the CSV by the estimate.
+- The shares catalog marks any window containing such a row (`includes_estimates`,
+  `estimate_note`) once the Shares table is merged.
+- The reference check (§5) compares the components, not the CSV, so the
+  estimate does not affect it.
+
+**Maintenance.** When a new year figure appears (VnExpress publishes the
+Chinese brands' registrations each January; BYD, Geely/Tasco and TMT give
+figures at launches and AGMs), add a row to `bev_estimates.csv` and run
+`python scripts/fetch_vietnam.py --rebuild`. If VAMA, a brand or the police
+publish a real monthly BEV split, replace the estimate for those months and
+drop the anchor.
 
 ### Workflow
 

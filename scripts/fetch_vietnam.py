@@ -681,7 +681,103 @@ def complete(row: dict) -> bool:
                ("vama_ti_pc", "vama_members_pc", "vama_members_hybrid", "vinfast", "tc_total", "tc_commercial"))
 
 
-def compose(row: dict) -> dict:
+ESTIMATES_PATH = REPO / "data" / "raw" / "vietnam" / "bev_estimates.csv"
+EST_NOTE = "BEV incl. est. {n} non-VinFast"
+
+
+def _others_pc(row: dict) -> int:
+    """VAMA's non-member import estimate for passenger cars (the OTHERS pool)."""
+    return (_i(row, "vama_ti_pc") - _i(row, "vama_members_pc") - _i(row, "vama_members_hybrid")
+            - _i(row, "vama_members_bev"))
+
+
+def _months_between(a: str, b: str) -> list[str]:
+    out, p = [], a
+    while p <= b:
+        out.append(p)
+        y, m = int(p[:4]), int(p[5:7]) + 1
+        p = f"{y + (m > 12)}-{(m - 1) % 12 + 1:02d}"
+    return out
+
+
+def _largest_remainder(total: int, weights: dict[str, float]) -> dict[str, int]:
+    """Split an integer total over keys in proportion to weights, sum exact."""
+    wsum = sum(weights.values())
+    if total <= 0 or wsum <= 0:
+        return {k: 0 for k in weights}
+    raw = {k: total * w / wsum for k, w in weights.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    rest = total - sum(out.values())
+    for k in sorted(raw, key=lambda k: (-(raw[k] - out[k]), k))[:rest]:
+        out[k] += 1
+    return out
+
+
+def load_estimates(path: Path = ESTIMATES_PATH) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return [r for r in csv.DictReader(f) if (r.get("pool") or "").strip()]
+
+
+def bev_estimates(comp: dict[str, dict], anchors: list[dict] | None = None) -> dict[str, dict]:
+    """Estimated non-VinFast BEV per period (docs/architecture/64-source-vietnam.md §2c).
+
+    Each anchor is a published brand figure for a window of months with an
+    assumed BEV part (`bev_units`). `import` anchors are imported cars, which
+    VAMA's non-member estimate (OTHERS) already counts: they are split over
+    the window in proportion to that pool and moved from OTHERS to BEV, so
+    TOTAL is unchanged. `local` anchors (Wuling, assembled by TMT) are in no
+    source: they are split evenly and added to BEV and TOTAL. Months after
+    the last anchor carry the latest rates (import: the anchors' share of
+    the pool; local: the monthly mean) and are noted as carried, until a new
+    published figure replaces them. Months before the first anchor get
+    nothing; an anchor whose window is not complete in `comp` is skipped. Returns period → {"import", "local", "carried"}."""
+    anchors = load_estimates() if anchors is None else anchors
+    out: dict[str, dict] = {}
+    if not anchors:
+        return out
+    pool = {p: max(0, _others_pc(r)) for p, r in comp.items() if complete(r)}
+    last_end = max(a["to"] for a in anchors)
+    for a in anchors:
+        window = _months_between(a["from"], a["to"])
+        months = [m for m in window if m in pool]
+        if len(months) != len(window):
+            # the split needs every month of the window; a partial set (a test,
+            # or a month not yet complete) gets no share rather than all of it
+            continue
+        units = int(a["bev_units"])
+        if a["pool"] == "import":
+            split = _largest_remainder(units, {m: pool[m] for m in months})
+        else:
+            split = _largest_remainder(units, {m: 1.0 for m in months})
+        for m, n in split.items():
+            e = out.setdefault(m, {"import": 0, "local": 0, "carried": False})
+            e[a["pool"]] += n
+    # carry the latest window's rates forward
+    for kind in ("import", "local"):
+        latest = [a for a in anchors if a["pool"] == kind]
+        if not latest:
+            continue
+        end = max(a["to"] for a in latest)
+        start = min(a["from"] for a in latest if a["to"] == end)
+        window = [m for m in _months_between(start, end) if m in pool]
+        units = sum(out.get(m, {}).get(kind, 0) for m in window)
+        for m in sorted(p for p in pool if p > last_end):
+            e = out.setdefault(m, {"import": 0, "local": 0, "carried": True})
+            e["carried"] = True
+            if kind == "import":
+                base = sum(pool[w] for w in window)
+                e[kind] = round(units * pool[m] / base) if base else 0
+            else:
+                e[kind] = round(units / len(window)) if window else 0
+    for m, e in out.items():
+        if e["import"] > pool.get(m, 0):
+            raise ValueError(f"{m}: estimated imported BEV {e['import']} exceed the import pool {pool.get(m)}")
+    return out
+
+
+def compose(row: dict, est: dict | None = None) -> dict:
     """One components row → one Vietnam.csv row (see module docstring).
 
     History rows (2021-01 … 2024-08, assembled once): VinFast
@@ -702,6 +798,10 @@ def compose(row: dict) -> dict:
               - _i(row, "vama_members_bev"))
     total = bev + hev + mhev + ice + others
     assert abs(total - (_i(row, "vama_ti_pc") + vf + hyundai)) < 1e-6, row["period"]
+    est_imp = int((est or {}).get("import", 0))
+    est_loc = int((est or {}).get("local", 0))
+    if est_imp or est_loc:
+        bev, others, total = bev + est_imp + est_loc, others - est_imp, total + est_loc
     if min(bev, hev, mhev, ice, others) < 0:
         raise ValueError(f"{row['period']}: negative component {bev, hev, mhev, ice, others}")
     split_hybrids = row["period"] >= HYBRID_FROM
@@ -721,6 +821,11 @@ def compose(row: dict) -> dict:
         notes.append("no VAMA Hybrid block before 2024: HEV/MHEV inside ICE")
     if row.get("note"):
         notes.append(row["note"])
+    if est_imp or est_loc:
+        notes.append(EST_NOTE.format(n=est_imp + est_loc)
+                     + f" ({est_imp} imported BYD/Geely/Aion moved from OTHERS, {est_loc} Wuling added to TOTAL"
+                     + ("; carried from the latest published figures" if est.get("carried") else "")
+                     + "; data/raw/vietnam/bev_estimates.csv)")
     return {"period": row["period"], "time_interval": "monthly_est" if kind == "estimate" else "monthly",
             "variant": "Whole", "source": SOURCE,
             "BEV": _fmt(bev), "PHEV": "", "HEV": _fmt(hev) if split_hybrids else "",
@@ -735,7 +840,8 @@ def write_csv(comp: dict[str, dict], path: Path = CSV_PATH) -> list[str]:
     if path.exists():
         with path.open(newline="", encoding="utf-8") as f:
             old = {r["period"]: r for r in csv.DictReader(f)}
-    new = {p: compose(r) for p, r in comp.items() if p >= FIRST_PERIOD and complete(r)}
+    est = bev_estimates(comp)
+    new = {p: compose(r, est.get(p)) for p, r in comp.items() if p >= FIRST_PERIOD and complete(r)}
     changed = sorted(p for p in new if old.get(p) != new[p])
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CSV_COLUMNS, lineterminator="\n")
