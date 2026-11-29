@@ -2682,6 +2682,10 @@ a:focus-visible{
 .about-article-card--ext{border-left:0}
 .about-article-card--ext .article-pub{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:0;color:var(--accent);padding:0;border:0;border-radius:0}
 .about-article-card--ext .article-label{color:var(--muted)}
+.cite-line{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5;max-width:52rem}
+.cite-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cite-line button{margin-left:8px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.cite-line button:hover{color:var(--text)}
 .about-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:48px;padding:22px 0 0;background:transparent;border:0;border-top:1px solid var(--text);border-radius:0;font-size:13px;color:var(--muted);line-height:1.6;flex-wrap:wrap}
 .about-footer strong{color:var(--text)}
 .about-gh{font-size:13px;padding:7px 0;white-space:nowrap;border:0;background:transparent;color:var(--accent)}
@@ -4328,6 +4332,7 @@ const VIEW_START_YEAR = 2015;
         <div data-theme="light" class="gal-hero-plot" id="galHeroPlot"></div>
         <figcaption class="gal-hero-foot" id="galHeroFoot"></figcaption>
       </figure>
+      <p class="cite-line" data-cite hidden></p>
     </div>
 
     <!-- LATEST UPDATES. Inhaltliche Updates, keine Renders: neue Monate,
@@ -4881,6 +4886,7 @@ const VIEW_START_YEAR = 2015;
           <button id="loadMore" class="btn" type="button">Show more</button>
           <button id="showAll" class="btn btn--ghost" type="button">Show all</button>
         </div>
+        <p class="cite-line" data-cite hidden></p>
       </main>
     </div>
 
@@ -4992,6 +4998,7 @@ const VIEW_START_YEAR = 2015;
       <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
       <p id="sharesNote" class="rank-hidden-note"></p>
       <p id="sharesUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -5049,6 +5056,7 @@ const VIEW_START_YEAR = 2015;
       <div id="thresholdsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
       <p id="thresholdsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="thresholdsUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -5178,6 +5186,7 @@ const VIEW_START_YEAR = 2015;
       <div id="durationsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
       <p id="durationsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="durationsUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -5236,6 +5245,7 @@ const VIEW_START_YEAR = 2015;
       </div>
       <p id="speedHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="speedUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -8533,6 +8543,55 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
   if (table) tableToImage(table, stampedFilename(rankRegionFilename('bev_durations.png', 'regionDur')),
                             rankRegionTitle('BEV Durations', 'regionDur'));
 });
+
+
+/* Quiet citation line under the hero, the gallery and the ranking tables.
+   Wording follows LICENSE-CONTENT: name Raphael Wellmann and the BEV
+   Trajectory Gallery; charts and fits are CC BY 4.0; registration figures
+   stay with their sources. The date is the site's generated date
+   (sources/updates.json, else manifest.json). */
+(function(){
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function prettyDay(iso){
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return Number(m[3]) + ' ' + MONTHS[+m[2]-1] + ' ' + m[1];
+  }
+  function line(date){
+    return 'Source: Raphael Wellmann, BEV Trajectory Gallery, ' + date
+      + '. Charts and fits <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.';
+  }
+  function plain(date){
+    return 'Raphael Wellmann, BEV Trajectory Gallery (https://leraffl.github.io/LeRaffl-Gallery/), '
+      + date + '. Charts, fitted parameters and methodology text are licensed under CC BY 4.0 '
+      + '(https://creativecommons.org/licenses/by/4.0/). Registration figures remain under the terms of their original sources.';
+  }
+  function paint(date){
+    const html = line(date);
+    document.querySelectorAll('[data-cite]').forEach(el => {
+      el.hidden = false;
+      el.innerHTML = html
+        + ' <button type="button" class="cite-copy">Copy</button>';
+      const btn = el.querySelector('.cite-copy');
+      if (btn) btn.addEventListener('click', () => {
+        const text = plain(date);
+        const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        }
+      });
+    });
+  }
+  function take(url, key){
+    const href = new URL(url, location.href).href;
+    return fetch(href, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => prettyDay((j && (j[key] || j.generated || j.updated || '')).toString().slice(0, 10)))
+      .catch(() => '');
+  }
+  take('sources/updates.json', 'generated').then(d => d || take('manifest.json', 'updated'))
+    .then(d => paint(d || prettyDay('2026-11-29') || '2026-11-29'));
+})();
 
 // -------- Lightbox ergonomics --------
 const lb = document.getElementById('lightbox');
