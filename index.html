@@ -4023,6 +4023,23 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 #tab-shares .rank-lede{min-height:2.6em;margin:10px 0 0}
 #tab-shares .rank-legend{min-height:1.45em;margin:8px 0 0}
 #tab-shares .toolbar{min-height:4.4rem;margin:16px 0 8px;flex-wrap:wrap;align-items:flex-end;gap:12px 18px}
+.rank-filters{margin:16px 0 8px}
+.rank-filters > summary{
+  cursor:pointer;list-style:none;width:fit-content;
+  font-size:14px;font-weight:500;color:var(--muted);
+  text-decoration:underline;text-underline-offset:2px;
+  padding:4px 0;
+}
+.rank-filters > summary::-webkit-details-marker{display:none}
+.rank-filters .toolbar{margin:10px 0 0}
+@media (min-width:391px){
+  .rank-filters{margin:0}
+  .rank-filters > summary{display:none}
+  .rank-filters > .toolbar{display:flex}
+}
+@media (max-width:390px){
+  details.rank-filters:not([open]) > .toolbar{display:none}
+}
 .shares-seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .shares-seg button{appearance:none;background:transparent;border:0;margin:0;padding:7px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .shares-seg button.on{background:var(--text);color:var(--bg);font-weight:600}
@@ -4994,7 +5011,9 @@ const VIEW_START_YEAR = 2015;
         <span><i class="sw sh-phev"></i>Plug-in hybrid</span>
         <span><i class="sw sh-rest"></i>The rest</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary>Filters</summary>
+        <div class="toolbar">
         <div class="field">
           <label id="sharesModeLab">View</label>
           <div class="shares-seg" id="sharesMode" role="group" aria-labelledby="sharesModeLab">
@@ -5036,6 +5055,7 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
@@ -5065,7 +5085,9 @@ const VIEW_START_YEAR = 2015;
         <span class="is-past"><b>Green</b> — fitted curve already crossed</span>
         <span class="is-late"><b>Red</b> — fitted 80% after January 2035</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary>Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMulti">Variant</label>
           <select id="variantMulti" multiple size="4"></select>
@@ -5094,6 +5116,7 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
 
     </div>
     <div class="container tablepad">
@@ -5192,7 +5215,9 @@ const VIEW_START_YEAR = 2015;
       <p class="rank-legend" aria-label="Notes">
         <span>No-transition rows: BEV share (trailing 12 months, TTM) below 1%, or the fit never really takes off.</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary>Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMultiD">Variant</label>
           <select id="variantMultiD" multiple size="4"></select>
@@ -5225,6 +5250,7 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="durationsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
@@ -5250,7 +5276,9 @@ const VIEW_START_YEAR = 2015;
       <p class="rank-lede">
         Each row is the modelled span from <em>From%</em> to <em>To%</em> BEV share; the dot is the mid threshold. A bar truncated at the right edge (➜) continues past the visible window. Defaults 20 / 50 / 80%.
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary>Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="speedVariantMulti">Variant</label>
           <select id="speedVariantMulti" multiple size="4"></select>
@@ -5283,6 +5311,7 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="speedMount" data-theme="light" class="tablecard" style="padding:0">
@@ -11134,6 +11163,32 @@ function enhanceMultiSelect(sel){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
+})();
+
+
+(function(){
+  const mq = window.matchMedia('(max-width: 390px)');
+  function apply(){
+    document.querySelectorAll('details.rank-filters').forEach(d => {
+      if (mq.matches){
+        if (!d.hasAttribute('data-user')) d.open = false;
+      } else {
+        d.open = true;
+      }
+    });
+  }
+  function wire(){
+    document.querySelectorAll('details.rank-filters').forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (mq.matches) d.setAttribute('data-user', '1');
+      });
+    });
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
 })();
 
 function renderThresholds(csvText){
