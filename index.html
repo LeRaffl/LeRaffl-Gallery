@@ -3284,6 +3284,11 @@ h2 .fb-ctx-btn{
 .nav-primary-link{
   font-size:15px;
 }
+@media (max-width:700px){
+  .nav-primary{gap:0;justify-content:flex-start;}
+  .nav-primary-link{font-size:14px;padding:10px 9px 12px;}
+  .nav-sub .tablink{padding:6px 9px 10px;}
+}
 
 .field label,
 .fb-field label{
@@ -4214,20 +4219,17 @@ const VIEW_START_YEAR = 2015;
     <span class="detail" id="legacyDataBannerDetail"></span>
   </div>
 
-  <!-- Primary bar: Trends, Standings, Sources, Tools. Existing hashes
-       stay valid (#about is still home, #shares / #speed / #gallery etc.
-       still resolve). FAQ stays off the bar (from Trends/About). Feedback
-       list stays under Tools; the FAB and emoji cluster only open the form. -->
+  <!-- Primary bar: Trends, Charts, Standings, Sources, More.
+       Existing hashes stay valid (#about is still home, #gallery is Charts,
+       #shares / #speed / #worldmap / #rawdata etc. still resolve). FAQ stays
+       off the bar. The FAB and emoji cluster only open the form. -->
   <nav class="tabs" aria-label="Main sections">
     <div class="nav-primary">
       <a href="#about" class="tablink nav-primary-link" data-nav="trends">Trends</a>
+      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts">Charts</a>
       <a href="#shares" class="tablink nav-primary-link" data-nav="standings">Standings</a>
       <a href="#sources" class="tablink nav-primary-link" data-nav="sources">Sources</a>
-      <a href="#gallery" class="tablink nav-primary-link" data-nav="tools">Tools</a>
-    </div>
-    <div class="nav-sub" data-for="trends" hidden>
-      <a href="#about" class="tablink">Overview</a>
-      <a href="#worldmap" class="tablink">Map</a>
+      <a href="#rawdata" class="tablink nav-primary-link" data-nav="more">More</a>
     </div>
     <div class="nav-sub" data-for="standings" hidden>
       <a href="#shares" class="tablink">Shares</a>
@@ -4235,10 +4237,10 @@ const VIEW_START_YEAR = 2015;
       <a href="#durations" class="tablink">Durations</a>
       <a href="#speed" class="tablink">Time Interval</a>
     </div>
-    <div class="nav-sub" data-for="tools" hidden>
-      <a href="#gallery" class="tablink">Charts</a>
-      <a href="#compare" class="tablink">Compare</a>
+    <div class="nav-sub" data-for="more" hidden>
       <a href="#rawdata" class="tablink">Raw Data</a>
+      <a href="#compare" class="tablink">Compare</a>
+      <a href="#worldmap" class="tablink">Map</a>
       <a href="#builder" class="tablink">Builder</a>
       <a href="#fleet" class="tablink">Fleet</a>
       <a href="#schedule" class="tablink">Data freshness</a>
@@ -6306,14 +6308,16 @@ function activateTabByHash(){
   const tab = document.getElementById('tab-' + id) || document.getElementById('tab-about');
   if (tab) tab.classList.add('active');
   const resolved = tab && tab.id ? tab.id.replace(/^tab-/,'') : 'about';
-  /* Four areas: Trends, Standings, Sources, Tools. About is Trends /
-     Overview and still the default home. The wordmark also goes to #about. */
+  /* Five areas: Trends, Charts, Standings, Sources, More. About is Trends
+     and still the default home. The wordmark also goes to #about. Charts
+     is the gallery (#gallery). Map lives under More. */
   const FAMILY = {
-    about:'trends', worldmap:'trends', faq:'trends',
+    about:'trends', faq:'trends',
+    gallery:'charts',
     shares:'standings', thresholds:'standings', durations:'standings', speed:'standings',
     sources:'sources',
-    gallery:'tools', builder:'tools', compare:'tools', rawdata:'tools', fleet:'tools',
-    schedule:'tools', submit:'tools', feedback:'tools'
+    worldmap:'more', builder:'more', compare:'more', rawdata:'more', fleet:'more',
+    schedule:'more', submit:'more', feedback:'more'
   };
   document.querySelectorAll('.nav-sub').forEach(s => { s.hidden = true; });
   const family = FAMILY[resolved];
