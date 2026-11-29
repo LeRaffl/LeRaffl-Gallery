@@ -181,6 +181,7 @@ jobs:
           add: |
             sources
             assets/theme.css
+            data/derived
           message: 'chore: rebuild source pages (CI)'
           default_author: github_actions
           # Rebase over anything (manifest/source-page CI, another fetcher, a

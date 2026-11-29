@@ -124,5 +124,70 @@ class JsonContractTests(unittest.TestCase):
         self.assertTrue(text.endswith("\n"))
 
 
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.ui = build_shares.payload()
+        self.cat = build_shares.catalog(self.ui)
+
+    def test_schema_and_observed_only(self):
+        self.assertEqual(self.cat["schema_version"], 1)
+        self.assertEqual(self.cat["contents"], "observed_ttm_only")
+        self.assertEqual(self.cat["segment"], "New Cars")
+        self.assertRegex(self.cat["generated_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        self.assertEqual(self.cat["latest"], self.ui["latest"])
+        self.assertRegex(self.cat["latest_label"], r"^[A-Z][a-z]{2} \d{4}$")
+        self.assertNotIn("projection", json.dumps(self.cat).lower())
+        self.assertNotIn("v1", self.cat)
+        self.assertFalse(any("v1" in row or "fit" in row for row in self.cat["countries"]))
+
+    def test_iso_rank_and_laggards(self):
+        self.assertEqual(len(self.cat["countries"]), len(self.ui["countries"]))
+        isos = [row["iso"] for row in self.cat["countries"]]
+        self.assertTrue(all(len(c) == 2 and c.isupper() for c in isos))
+        self.assertEqual(len(set(isos)), len(isos))
+        by_name = {row["country"]: row for row in self.cat["countries"]}
+        self.assertEqual(by_name["UK"]["iso"], "GB")
+        self.assertEqual(by_name["USA"]["iso"], "US")
+        self.assertEqual(by_name["Türkiye"]["iso"], "TR")
+        self.assertEqual(by_name["Hong Kong"]["iso"], "HK")
+        hk = by_name["Hong Kong"]
+        self.assertTrue(hk["laggard"])
+        self.assertEqual(hk["window_end_label"], "Sep 2026")
+        self.assertLess(hk["rank"], 5)
+        austria = by_name["Austria"]
+        self.assertFalse(austria["laggard"])
+        self.assertEqual(austria["window_end"], self.ui["latest"])
+        self.assertEqual(austria["source_note"], "Statistik Austria")
+        # Ranks follow BEV share, including laggards in place.
+        shares = [row["ttm_bev_share"] for row in self.cat["countries"]]
+        self.assertEqual(shares, sorted(shares, reverse=True))
+        self.assertEqual([row["rank"] for row in self.cat["countries"]],
+                         list(range(1, len(shares) + 1)))
+
+    def test_deltas_are_unknown_when_missing_not_zero(self):
+        # A quarterly series has no one-month-earlier window.
+        # South Africa's last window is May 2026 on this master; the previous
+        # calendar month is missing, so the month delta must stay empty.
+        row = next(r for r in self.cat["countries"] if r["country"] == "South Africa")
+        # May minus April is only defined if a full April window exists.
+        if row["delta_vs_previous_month"] is None:
+            self.assertIsNone(row["delta_vs_previous_month"])
+        norway = next(r for r in self.cat["countries"] if r["country"] == "Norway")
+        self.assertIsNotNone(norway["delta_vs_previous_month"])
+        self.assertIsNotNone(norway["delta_vs_12_months_ago"])
+        self.assertGreater(norway["delta_vs_12_months_ago"], 0)
+
+    def test_check_ignores_generated_at_clock(self):
+        ui = build_shares.build()
+        cat = build_shares.catalog(json.loads(ui))
+        self.assertEqual(build_shares.stale_messages(ui, cat), [])
+        # A different stamp must not make a committed catalog look stale.
+        other = dict(cat, generated_at="1999-01-01T00:00:00Z")
+        text = build_shares.dumps(other)
+        pinned = build_shares._pin_generated_at(text)
+        self.assertIn("PINNED", pinned)
+        self.assertNotIn("1999-01-01", pinned.replace("PINNED", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

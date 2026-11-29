@@ -19,6 +19,7 @@ flowchart LR
         D12["builder_history/&lt;date&gt;.csv<br/>(monthly aggregate snapshots)"]
         D13["backtest/params|weights/&lt;YYYY-MM&gt;.csv<br/>(monthly refits from 2015)"]
         D14["backtest/series/&lt;group&gt;.json + .gif<br/>(pivoted for the Time-lapse UI)"]
+        D15["data/derived/shares.json<br/>.csv .md (observed TTM catalog)"]
     end
 
     subgraph Independent["Independent datasets"]
@@ -32,7 +33,7 @@ flowchart LR
         D11[("GitHub PRs<br/>(submissions)")]
     end
 
-    D1 --> D2 & D3 & D4 & D5
+    D1 --> D2 & D3 & D4 & D5 & D15
     D4 --> D6
     D2 & D3 --> D12 --> D13
 ```
@@ -972,7 +973,37 @@ so a re-render of unchanged data produces an identical file.
 Schema, maths, validation and how to quote the numbers:
 [44-uncertainty-bands.md](44-uncertainty-bands.md) — the canonical page.
 
+## 3.18 Observed TTM share catalog (`data/derived/shares.*`)
+
+The Rankings Shares tab and anyone preparing a post need the same observed
+trailing-12-month battery-electric share of new cars, every country, one
+row. `scripts/build_shares.py` writes both surfaces from the country CSVs
+in one run:
+
+- `sources/shares.json` — compact feed for the tab (windows plus the fit
+  coefficients the in-browser Projection slider uses).
+- `data/derived/shares.json`, `shares.csv`, `shares.md` — the catalog for
+  a post-prep LLM. **Observed shares only.** There are no projected rows
+  and no fit coefficients in these three files.
+
+A month is kept only when a full window exists (12 months or 4 quarters;
+an empty BEV or TOTAL cell drops the window, never as 0). The latest
+common month is the modal last-window month, so a country that is a month
+ahead does not make everyone else a laggard. A laggard keeps its last
+full window, is ranked by that share, and is flagged (`laggard: true`,
+`window_end` earlier than `latest`).
+
+`ttm_bev_share` and the two deltas are fractions in 0–1. A delta is
+`null` / empty when the earlier window does not exist (for example a
+quarterly series has no previous-month window). `window_end_label` is a
+month-year such as `Oct 2026`, never a decimal year. `iso` is ISO 3166-1
+alpha-2 (`UK` is `GB`). `generated_at` is UTC; `--check` ignores clock
+drift on that one field. `schema_version` is 1.
+
+Do not hand-edit these files. Tests: `scripts/test_build_shares.py`.
+
 ## See also
+
 
 - [04-interfaces.md](04-interfaces.md) — exactly how the Worker reads/writes these
 - [05-flows.md](05-flows.md) — when each object is created/updated in the user journeys

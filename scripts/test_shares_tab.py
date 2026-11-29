@@ -16,6 +16,9 @@ checks = {
     "month labels not decimal": "monthLabel",
     "laggard date": "earlier full window",
     "projection labelled": "not a count",
+    "sortable headers": 'th.sortable',
+    "aria-pressed on segments": "aria-pressed",
+    "reduced motion hides play": "prefers-reduced-motion",
 }
 failed = [name for name, needle in checks.items() if needle not in html]
 if failed:
