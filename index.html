@@ -3709,7 +3709,14 @@ select.country-field,
 .sh-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .sh-asof{color:var(--muted);font-size:12px;white-space:nowrap}
 .sh-asof.is-current{color:transparent}
+#sharesMount{overflow:auto;-webkit-overflow-scrolling:touch}
+#sharesMount table{min-width:32rem}
 #sharesMount table td,#sharesMount table th{vertical-align:middle}
+#sharesMount thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);box-shadow:0 1px 0 var(--line-3)}
+#sharesMount th.sortable{cursor:pointer}
+@media (max-width:600px){
+  #sharesMount th,#sharesMount td{padding:8px}
+}
 #sharesMount .sh-country{display:inline-flex;align-items:center;gap:8px}
 #sharesMount .sh-flag{width:18px;height:12px;object-fit:cover;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(26,26,24,.16)}
 #sharesMount .sh-proj{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -9150,6 +9157,8 @@ function enhanceMultiSelect(sel){
   let DATA = null;
   let mode = 'obs';
   let setName = 'all';
+  let sortKey = 'bev';
+  let sortAsc = false;
   let key = '';
   let playing = false;
   let raf = 0;
@@ -9196,7 +9205,19 @@ function enhanceMultiSelect(sel){
       if (!rec) return;
       rows.push({ c, ...rec });
     });
-    rows.sort((a, b) => (b.bev - a.bev) || a.c.country.localeCompare(b.c.country));
+    rows.sort((a, b) => {
+      const dir = sortAsc ? 1 : -1;
+      if (sortKey === 'country') return dir * a.c.country.localeCompare(b.c.country);
+      if (sortKey === 'asOf') {
+        const cmp = (a.asOf || '').localeCompare(b.asOf || '');
+        return (cmp ? dir * cmp : (b.bev - a.bev));
+      }
+      const av = a.bev, bv = b.bev;
+      if (av == null && bv == null) return a.c.country.localeCompare(b.c.country);
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return dir * (av - bv) || a.c.country.localeCompare(b.c.country);
+    });
     return { rows, key, model: mode === 'proj' };
   }
 
@@ -9217,6 +9238,8 @@ function enhanceMultiSelect(sel){
     }
     const slider = $('sharesMonth');
     if (slider) slider.setAttribute('aria-valuetext', monthLabel(f.key) + (f.model ? ', projection' : ', observed'));
+    const monthLab = $('sharesMonthLab');
+    if (monthLab) monthLab.textContent = 'Month · ' + monthLabel(f.key);
     const nLag = f.rows.filter(r => !r.current).length;
     const note = $('sharesNote');
     if (note){
@@ -9260,9 +9283,27 @@ function enhanceMultiSelect(sel){
         + '<td><div class="tag-stack" data-tag-country="' + esc(r.c.country) + '"></div></td>'
         + '</tr>';
     });
-    mount.innerHTML = '<table class="tablecard__table"><thead><tr>'
-      + '<th class="sh-num">#</th><th>Country</th><th>Share</th><th class="sh-num">BEV</th><th>As of</th><th>Tags</th>'
+    const th = (k, cls, label) => {
+      const on = sortKey === k;
+      return '<th class="' + cls + ' sortable' + (on ? (sortAsc ? ' asc' : ' desc') : '') + '" data-k="' + k + '" scope="col" aria-sort="'
+        + (on ? (sortAsc ? 'ascending' : 'descending') : 'none') + '">' + label + '</th>';
+    };
+    mount.innerHTML = '<table class="tablecard__table" aria-label="Trailing-12-month battery-electric share of new cars"><thead><tr>'
+      + '<th class="sh-num" scope="col">#</th>'
+      + th('country', '', 'Country')
+      + '<th scope="col">Share</th>'
+      + th('bev', 'sh-num', 'BEV')
+      + th('asOf', '', 'As of')
+      + '<th scope="col">Tags</th>'
       + '</tr></thead><tbody>' + body + '</tbody></table>';
+    mount.querySelectorAll('th.sortable').forEach(el => {
+      el.addEventListener('click', () => {
+        const k = el.dataset.k;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = (k === 'country' || k === 'asOf'); }
+        draw();
+      });
+    });
     if (typeof window.__bevPaintTags === 'function') {
       try { window.__bevPaintTags(); } catch (e) {}
     }
@@ -9323,6 +9364,7 @@ function enhanceMultiSelect(sel){
       return '<span class="' + m.cls + '"' + pos + '>' + m.label + '</span>';
     }).join('');
     axis.querySelectorAll('button').forEach(btn => {
+      btn.classList.toggle('is-on', +btn.dataset.i === i);
       btn.addEventListener('click', () => { go(+btn.dataset.i); });
     });
   }
@@ -9333,12 +9375,13 @@ function enhanceMultiSelect(sel){
     key = months[i];
     const slider = $('sharesMonth');
     if (slider) slider.value = String(i);
+    paintAxis();
     draw();
   }
   function stopPlay(){
     playing = false;
     const btn = $('sharesPlay');
-    if (btn) btn.textContent = 'Play';
+    if (btn){ btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); }
   }
   function tick(now){
     const months = axisMonths();
@@ -9356,11 +9399,19 @@ function enhanceMultiSelect(sel){
     if (playing) raf = requestAnimationFrame(tick);
     else raf = 0;
   }
+  function pressSeg(root, attr, value){
+    if (!root) return;
+    root.querySelectorAll('[' + attr + ']').forEach(b => {
+      const on = b.getAttribute(attr) === value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   function setMode(next){
     if (mode === next) return;
     stopPlay();
     mode = next;
-    document.querySelectorAll('#sharesMode [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    pressSeg($('sharesMode'), 'data-mode', mode);
     paintAxis();
     draw();
   }
@@ -9375,21 +9426,37 @@ function enhanceMultiSelect(sel){
     }
     paintAxis();
     const slider = $('sharesMonth');
-    if (slider) slider.addEventListener('input', () => go(+slider.value));
-    document.querySelectorAll('#sharesMode [data-mode]').forEach(btn => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mode));
-    });
-    document.querySelectorAll('#sharesSet [data-set]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (setName === btn.dataset.set) return;
-        setName = btn.dataset.set;
-        document.querySelectorAll('#sharesSet [data-set]').forEach(b => b.classList.toggle('on', b === btn));
-        draw();
+    if (slider){
+      slider.addEventListener('input', () => go(+slider.value));
+      slider.addEventListener('change', () => go(+slider.value));
+    }
+    function wireSeg(root, attr, apply){
+      if (!root) return;
+      const buttons = [...root.querySelectorAll('[' + attr + ']')];
+      buttons.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', btn.classList.contains('on') ? 'true' : 'false');
+        btn.addEventListener('click', () => apply(btn.getAttribute(attr)));
+        btn.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          e.preventDefault();
+          const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+          const next = buttons[(i + dir + buttons.length) % buttons.length];
+          next.focus();
+          apply(next.getAttribute(attr));
+        });
       });
+    }
+    wireSeg($('sharesMode'), 'data-mode', setMode);
+    wireSeg($('sharesSet'), 'data-set', next => {
+      if (setName === next) return;
+      setName = next;
+      pressSeg($('sharesSet'), 'data-set', setName);
+      draw();
     });
     const play = $('sharesPlay');
     if (play) play.addEventListener('click', () => {
-      if (playing){ stopPlay(); return; }
+      if (playing){ stopPlay(); play.setAttribute('aria-pressed', 'false'); return; }
+      play.setAttribute('aria-pressed', 'true');
       const months = axisMonths();
       if (!months.length) return;
       if (months.indexOf(key) >= months.length - 1) { key = months[0]; clock = 0; }
