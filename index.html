@@ -3316,6 +3316,27 @@ h2 .fb-ctx-btn{
   color:var(--muted);
   text-wrap:pretty;
 }
+.rank-sub{
+  margin:4px 0 0;
+  font-size:14px;
+  line-height:1.4;
+  color:var(--muted);
+  font-weight:400;
+}
+#sharesModelledBadge{
+  display:inline-block;
+  margin-left:10px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+  vertical-align:middle;
+}
+#sharesModelledBadge .rank-sub-inline{
+  font-weight:400;
+  margin-left:6px;
+}
 #tab-thresholds .rank-lede,
 #tab-durations .rank-lede{
   min-height:2.6em;
@@ -4954,7 +4975,7 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
-        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled</span>
+        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline">Extrapolation, not a forecast</span></span>
       </h2>
       <p class="rank-lede" id="sharesLede">
         Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
@@ -4970,7 +4991,7 @@ const VIEW_START_YEAR = 2015;
           <label id="sharesModeLab">View</label>
           <div class="shares-seg" id="sharesMode" role="group" aria-labelledby="sharesModeLab">
             <button type="button" data-mode="obs" class="on">Observed</button>
-            <button type="button" data-mode="modelled">Modelled</button>
+            <button type="button" data-mode="modelled" title="Extrapolation, not a forecast">Modelled</button>
           </div>
         </div>
         <div class="field">
@@ -5216,6 +5237,7 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
       </h2>
+      <p class="rank-sub">Years from 20% to 80%</p>
       <p class="rank-lede">
         Each row is the modelled span from <em>From%</em> to <em>To%</em> BEV share; the dot is the mid threshold. A bar truncated at the right edge (➜) continues past the visible window. Defaults 20 / 50 / 80%.
       </p>
