@@ -3776,32 +3776,65 @@ select.country-field,
 .src-hub-links a:hover{text-decoration:underline}
 
 .src-hub-count{margin:4px 0 8px;font-size:13px;color:var(--muted)}
-.src-head{display:grid;grid-template-columns:2.2rem minmax(8rem,12rem) minmax(10rem,1.4fr) minmax(8rem,1fr) 7.2rem 7.2rem;gap:6px 16px;padding:0 0 6px;border-bottom:1px solid var(--text);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.src-hub{margin:0 0 18px}
-.src-row{display:grid;grid-template-columns:2.2rem minmax(8rem,12rem) minmax(10rem,1.4fr) minmax(8rem,1fr) 7.2rem 7.2rem;gap:6px 16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08))}
-.src-row-flag{width:18px;height:12px;object-fit:cover;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(26,26,24,.16);margin-top:3px}
-.src-row-name{font-weight:600;font-size:15px;min-width:0}
-.src-row-name a{color:var(--text);text-decoration:none}
-.src-row-name a:hover{color:var(--accent)}
-.src-row-source{min-width:0;font-size:14px;line-height:1.4}
-.src-row-source a{color:var(--accent);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-.src-row-source a:hover{text-decoration:underline}
-.src-row-how{font-size:13px;color:var(--muted);line-height:1.4;min-width:0}
-.src-row-when,.src-row-fetched{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;color:var(--text)}
-.src-row-fetched{color:var(--muted)}
-.src-row-label{display:none;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-.src-row-status{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
-.src-row-status.is-late,.src-row-status.is-due{color:var(--accent)}
-.src-row-links{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:2px}
-.src-row-links a{color:var(--accent);font-weight:600;text-decoration:none;font-size:13px}
-.src-row-links a:hover{text-decoration:underline}
-.src-row-extra{grid-column:2 / -1;font-size:12px;color:var(--muted)}
-@media (max-width:800px){
-  .src-row{grid-template-columns:2.2rem 1fr;gap:4px 10px;padding:14px 0}
-  .src-row-source,.src-row-how,.src-row-when,.src-row-fetched,.src-row-links,.src-row-extra{grid-column:2}
-  .src-row-label{display:inline;margin-right:6px}
-  .src-row-when,.src-row-fetched{white-space:normal}
-  .src-head{display:none}
+.src-hub{margin:0 0 18px;overflow-x:hidden}
+#sourcesHub .rank-table{width:100%}
+#sourcesHub .rank-table thead th{white-space:nowrap}
+#sourcesHub td{vertical-align:middle}
+#sourcesHub .src-name-link{color:inherit;text-decoration:none}
+#sourcesHub .src-name-link:hover{color:var(--accent)}
+#sourcesHub .src-source,
+#sourcesHub .src-cadence{
+  min-width:0;
+  max-width:22rem;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#sourcesHub .src-source a{color:var(--text);text-decoration:none}
+#sourcesHub .src-source a:hover{color:var(--accent)}
+#sourcesHub .src-cadence{color:var(--muted);font-size:13px}
+#sourcesHub .src-when,
+#sourcesHub .src-fetched{white-space:nowrap;font-variant-numeric:tabular-nums}
+#sourcesHub .src-fetched{color:var(--muted)}
+#sourcesHub .src-status{margin-left:6px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+#sourcesHub .src-status.is-late,
+#sourcesHub .src-status.is-due{color:var(--accent)}
+#sourcesHub .src-links{white-space:nowrap;text-align:right;padding-right:4px}
+#sourcesHub .src-ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;margin-left:2px;border-radius:2px;
+  color:var(--muted);text-decoration:none;
+}
+#sourcesHub .src-ico:hover{color:var(--accent);background:var(--surface-2, rgba(26,26,24,.04))}
+#sourcesHub .src-ico svg{display:block}
+#sourcesHub .src-group th{
+  position:static;
+  box-shadow:none;
+  background:var(--bg);
+  padding:16px 12px 6px 12px;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--text);
+  text-align:left;
+}
+@media (max-width:700px){
+  #sourcesHub .rank-table thead{display:none}
+  #sourcesHub tbody tr:not(.src-group){
+    display:grid;
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;
+    column-gap:8px;row-gap:2px;
+    padding:8px 0;
+  }
+  #sourcesHub tbody tr.src-group{display:block;padding:0}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(1){grid-column:1;grid-row:1;min-width:0}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(6){grid-column:3;grid-row:1}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(3){grid-column:1;grid-row:2}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(4){grid-column:2;grid-row:2}
+  #sourcesHub tbody tr:not(.src-group) td:nth-child(5){grid-column:3;grid-row:2;text-align:right}
+  #sourcesHub .src-source,
+  #sourcesHub .src-cadence{max-width:none}
+  #sourcesHub .src-ico{width:24px;height:24px}
+  #sourcesHub td[data-label]::before{display:none}
 }
 
 
@@ -4877,9 +4910,6 @@ const VIEW_START_YEAR = 2015;
       </div>
     </div>
     <p class="src-hub-count" id="sourcesHubCount"></p>
-    <div class="src-head" aria-hidden="true">
-      <span></span><span>Country</span><span>Source</span><span>How</span><span>Data through</span><span>Fetched</span>
-    </div>
     <div id="sourcesHub" class="src-hub"></div>
     <p class="src-hub-links">
       <a href="sources/">All source pages</a>
@@ -9602,16 +9632,21 @@ function enhanceMultiSelect(sel){
 }
 
 /* ------------------------------------------------------------------
-   SOURCES HUB. Per country: source, cadence, last data month, last
-   fetch, and links to the source page, A4 brief and social card.
-   Fetch against location.href, not <base href>. Wholesale and
-   4-Wheelers stay out of the labels; they remain in the files.
+   SOURCES HUB. Dense per-country list in the shared ranking-table
+   style: flag + name, source, cadence, last data month, last fetch,
+   and compact icon links to the source page, A4 brief and social
+   card. Search stays. When sorted by country, rows are grouped by
+   region. Fetch against location.href, not <base href>.
+   Wholesale and 4-Wheelers stay out of the labels; they remain in the files.
    ------------------------------------------------------------------ */
 (function(){
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const STATUS_ORDER = { late:0, due:1, unknown:2, manual:3, current:4 };
   const STATUS_LABEL = { current:'up to date', due:'due', late:'late', manual:'by hand', unknown:'no data file' };
   const METHOD_LABEL = { file:'File', pdf:'PDF', api:'API', scrape:'Scrape', manual:'By hand' };
+  const ICO_PAGE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 2.5h5l3 3v8h-8z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M9.5 2.5v3h3"/></svg>';
+  const ICO_A4 = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 1.5h7v13h-7z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>';
+  const ICO_CARD = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="7" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 10.5l2.2-2 2 1.4 2.8-2.4"/></svg>';
   const $ = id => document.getElementById(id);
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
@@ -9619,7 +9654,10 @@ function enhanceMultiSelect(sel){
     }[ch]));
   }
   function monthLabel(key){
-    if (typeof rankMonthLabel === 'function') return rankMonthLabel(key);
+    if (typeof rankMonthLabel === 'function') {
+      const label = rankMonthLabel(key);
+      return label ? label.replace(' ', '\u00A0') : '—';
+    }
     const m = /^(\d{4})-(\d{2})$/.exec(key || '');
     if (!m) return key || '—';
     return MONTHS[+m[2]-1] + '\u00A0' + m[1];
@@ -9632,22 +9670,32 @@ function enhanceMultiSelect(sel){
   function href(path){
     return new URL(path, location.href).href;
   }
-  function variantVisible(name){
-    if (typeof isHiddenLeftoverVariant === 'function' && isHiddenLeftoverVariant(name)) return false;
-    const k = String(name || '').trim().toLowerCase().replace(/\s+/g, '-');
-    return k !== 'whole' && k !== '';
+  function cadenceLabel(row){
+    const interval = String(row.interval || '').trim().toLowerCase();
+    const cadence = interval === 'quarterly' ? 'Quarterly'
+      : interval === 'monthly' ? 'Monthly'
+      : interval ? (interval.charAt(0).toUpperCase() + interval.slice(1)) : '';
+    const method = METHOD_LABEL[row.method] || '';
+    return [cadence, method].filter(Boolean).join(' \u00B7 ') || (row.cadence_text || '—');
   }
-  function variantText(name){
-    if (typeof compactVariantLabel === 'function') return compactVariantLabel(name, [name]);
-    if (typeof displayLabelFromBase === 'function') return displayLabelFromBase(name);
-    return name;
+  function regionOf(row){
+    if (typeof rankRegionOf === 'function') return rankRegionOf(row.country);
+    return (window.COUNTRY_REGION && window.COUNTRY_REGION[row.country]) || 'Other';
+  }
+  function regionOrder(){
+    return (typeof RANK_REGION_CONTINENTS !== 'undefined' && RANK_REGION_CONTINENTS.length)
+      ? RANK_REGION_CONTINENTS
+      : ['Europe','North America','South America','Asia','Oceania','Africa','Other'];
   }
   function flagHtml(row){
     if (typeof rankFlagHtml === 'function') return rankFlagHtml(row.country);
     if (row.flag && /\.(png|svg|webp|jpe?g)$/i.test(row.flag)) {
-      return '<img class="src-row-flag" alt="" src="' + href('assets/flags/' + row.flag) + '">';
+      return '<img class="rank-flag" alt="" src="' + href('assets/flags/' + row.flag) + '">';
     }
-    return row.flag ? ('<span class="src-row-emoji" aria-hidden="true">' + esc(row.flag) + '</span>') : '';
+    return '';
+  }
+  function ico(hrefVal, label, svg){
+    return '<a class="src-ico" href="' + hrefVal + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + svg + '</a>';
   }
 
   let DATA = [];
@@ -9656,7 +9704,7 @@ function enhanceMultiSelect(sel){
     let rows = DATA.slice();
     if (q){
       rows = rows.filter(r => {
-        const blob = [r.country, r.slug, r.source_name, r.cadence_text, r.method].join(' ').toLowerCase();
+        const blob = [r.country, r.slug, r.source_name, r.cadence_text, r.method, r.interval, regionOf(r)].join(' ').toLowerCase();
         return blob.indexOf(q) !== -1;
       });
     }
@@ -9668,44 +9716,63 @@ function enhanceMultiSelect(sel){
         const av = STATUS_ORDER[a.status] ?? 9, bv = STATUS_ORDER[b.status] ?? 9;
         return av - bv || a.country.localeCompare(b.country);
       }
-      return a.country.localeCompare(b.country);
+      const ra = regionOf(a), rb = regionOf(b);
+      const order = regionOrder();
+      const ia = order.indexOf(ra), ib = order.indexOf(rb);
+      const da = ia === -1 ? 99 : ia, db = ib === -1 ? 99 : ib;
+      return da - db || a.country.localeCompare(b.country);
     });
-    return rows;
+    return { rows, sort };
+  }
+  function rowHtml(r){
+    const page = href('sources/' + r.slug + '.html');
+    const flyer = href('sources/flyer/' + r.slug + '.html');
+    const social = href('sources/flyer/' + r.slug + '_social.html');
+    const status = r.status && r.status !== 'current'
+      ? ('<span class="src-status is-' + esc(r.status) + '">' + esc(STATUS_LABEL[r.status] || r.status) + '</span>')
+      : '';
+    const srcName = r.source_name || 'Source';
+    const src = r.source_url
+      ? ('<a href="' + esc(r.source_url) + '" target="_blank" rel="noopener" title="' + esc(srcName) + '">' + esc(srcName) + '</a>')
+      : ('<span title="' + esc(srcName) + '">' + esc(srcName) + '</span>');
+    const country = (typeof rankCountryCell === 'function')
+      ? rankCountryCell(r.country, status)
+      : ('<span class="rank-country">' + flagHtml(r) + esc(r.country) + status + '</span>');
+    return '<tr data-country="' + esc(r.country) + '">'
+      + '<td class="src-country"><a href="' + page + '" class="src-name-link">' + country + '</a></td>'
+      + '<td class="src-source" data-label="Source">' + src + '</td>'
+      + '<td class="src-cadence" data-label="Cadence" title="' + esc(r.cadence_text || '') + '">' + esc(cadenceLabel(r)) + '</td>'
+      + '<td class="src-when" data-label="Data through">' + esc(monthLabel(r.latest_period)) + '</td>'
+      + '<td class="src-fetched" data-label="Fetched">' + esc(dayLabel(r.last_render)) + '</td>'
+      + '<td class="src-links">'
+      + ico(page, 'Source page', ICO_PAGE)
+      + ico(flyer, 'A4 brief', ICO_A4)
+      + ico(social, 'Social card', ICO_CARD)
+      + '</td>'
+      + '</tr>';
   }
   function paint(){
     const mount = $('sourcesHub');
     const count = $('sourcesHubCount');
     if (!mount) return;
-    const rows = filtered();
+    const { rows, sort } = filtered();
     if (count) count.textContent = rows.length ? (rows.length + (rows.length === 1 ? ' country' : ' countries')) : 'No matching countries';
-    mount.innerHTML = rows.map(r => {
-      const page = href('sources/' + r.slug + '.html');
-      const flyer = href('sources/flyer/' + r.slug + '.html');
-      const social = href('sources/flyer/' + r.slug + '_social.html');
-      const extras = (r.variants || []).filter(v => variantVisible(v.name)).map(v => variantText(v.name));
-      const how = [METHOD_LABEL[r.method] || r.method, r.cadence_text].filter(Boolean).join(' · ');
-      const status = r.status && r.status !== 'current'
-        ? ('<span class="src-row-status is-' + esc(r.status) + '">' + esc(STATUS_LABEL[r.status] || r.status) + '</span>')
-        : '';
-      const srcName = r.source_name || 'Source';
-      const src = r.source_url
-        ? ('<a href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(srcName) + '</a>')
-        : esc(srcName);
-      return '<article class="src-row" data-country="' + esc(r.country) + '">'
-        + '<div>' + flagHtml(r) + '</div>'
-        + '<div class="src-row-name"><a href="' + page + '">' + esc(r.country) + '</a>' + status + '</div>'
-        + '<div class="src-row-source"><span class="src-row-label">Source</span>' + src + '</div>'
-        + '<div class="src-row-how"><span class="src-row-label">How</span>' + esc(how || '—') + '</div>'
-        + '<div class="src-row-when"><span class="src-row-label">Data through</span>' + esc(monthLabel(r.latest_period)) + '</div>'
-        + '<div class="src-row-fetched"><span class="src-row-label">Fetched</span>' + esc(dayLabel(r.last_render)) + '</div>'
-        + '<div class="src-row-links">'
-        + '<a href="' + page + '">Source page</a>'
-        + '<a href="' + flyer + '">A4 brief</a>'
-        + '<a href="' + social + '">Social card</a>'
-        + '</div>'
-        + (extras.length ? ('<div class="src-row-extra">Also ' + esc(extras.join(' · ')) + '</div>') : '')
-        + '</article>';
-    }).join('');
+    const grouped = sort === 'country';
+    let body = '';
+    let lastRegion = null;
+    rows.forEach(r => {
+      if (grouped){
+        const region = regionOf(r);
+        if (region !== lastRegion){
+          body += '<tr class="src-group"><th colspan="6">' + esc(region) + '</th></tr>';
+          lastRegion = region;
+        }
+      }
+      body += rowHtml(r);
+    });
+    mount.innerHTML = '<table class="rank-table" aria-label="Data sources by country"><thead><tr>'
+      + '<th>Country</th><th>Source</th><th>Cadence</th><th>Data through</th><th>Fetched</th><th></th>'
+      + '</tr></thead><tbody>' + body + '</tbody></table>';
   }
   function load(){
     const url = new URL('sources/schedule.json', location.href).href;
