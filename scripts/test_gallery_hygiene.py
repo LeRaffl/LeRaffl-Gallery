@@ -63,18 +63,40 @@ check("Speed variant options skip leftover variants",
 check("clearAll resets search text",
       "searchEl.value = ''" in H or "searchEl.value=\"\"" in H
       or "if (searchEl && searchEl.value) searchEl.value = ''" in H)
-check("clearAll restores TYPE_ORDER checkboxes",
-      "TYPE_ORDER.forEach(v => { const c = typeChecks.find" in H)
+check("clearAll restores default type checkboxes",
+      "TYPE_ORDER.forEach(v => { const c = typeChecks.find" in H
+      and "GALLERY_TYPE_DEFAULT.includes(v)" in H)
 check("clearAll restores latestOnly to on",
       "lo.checked = true" in H and "clearAll" in H)
+check("clearAll restores New Cars only to on",
+      "nco.checked = true" in H and "clearAll" in H)
 check("applied bar has a Search chip", "'Search: '" in H or '"Search: "' in H)
-check("applied bar has a Types chip when deselected",
-      "'Types (−'" in H or '"Types (−"' in H)
+check("applied bar has a Types chip when the default set changes",
+      "'Types: '" in H or '"Types: "' in H)
 check("applied bar has a Latest only: off chip",
       "'Latest only: off'" in H or '"Latest only: off"' in H)
-check("chip bar counts search/types/latest toward visibility",
-      "(searchQ ? 1 : 0)" in H and "(typesOff.length ? 1 : 0)" in H
-      and "(loOff ? 1 : 0)" in H)
+check("applied bar has a New Cars only: off chip",
+      "'New Cars only: off'" in H or '"New Cars only: off"' in H)
+check("chip bar counts search/types/latest/new-cars toward visibility",
+      "(searchQ ? 1 : 0)" in H and "(typesDiffer ? 1 : 0)" in H
+      and "(loOff ? 1 : 0)" in H and "(ncoOff ? 1 : 0)" in H)
+
+# --- Charts default: New Cars + BEV trajectory ---
+check("BEV type chip starts checked",
+      'value="share" checked' in H)
+check("ICE↔BEV type chip starts unchecked",
+      'value="ICE_BEV"/> ICE↔BEV' in H and 'value="ICE_BEV" checked' not in H)
+check("TTM type chip starts unchecked",
+      'value="ttm_shares"/> TTM split' in H and 'value="ttm_shares" checked' not in H)
+check("Transition time chip starts unchecked",
+      'value="time"/> Transition time' in H and 'value="time" checked' not in H)
+check("New Cars only toggle exists and starts on",
+      'id="newCarsOnly" checked' in H)
+check("applyFilters hides variant series when New Cars only is on",
+      "isGalleryVariantCountry(it.country)" in H
+      and "newCarsOnly.checked" in H)
+check("New Cars only is ignored when a variant country is picked",
+      "isGalleryVariantCountry(country)" in H)
 
 # --- build_manifest.R optional skip ---
 check("build_manifest.R skips World Interval leftovers",
