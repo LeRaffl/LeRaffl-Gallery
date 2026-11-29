@@ -9212,9 +9212,7 @@ function enhanceMultiSelect(sel){
   let sortAsc = false;
   let key = '';
   let playing = false;
-  let raf = 0;
-  let lastTick = 0;
-  let clock = 0;
+  let playTimer = 0;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function obsIndex(c){
@@ -9437,24 +9435,21 @@ function enhanceMultiSelect(sel){
   }
   function stopPlay(){
     playing = false;
+    if (playTimer){ clearInterval(playTimer); playTimer = 0; }
     const btn = $('sharesPlay');
     if (btn){ btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); }
   }
-  function tick(now){
+  function playStep(){
     const months = axisMonths();
-    const dt = Math.min(0.05, lastTick ? (now - lastTick) / 1000 : 0.016);
-    lastTick = now;
-    if (playing && months.length){
-      clock = Math.min(months.length - 1, clock + dt * 4);
-      const i = Math.min(months.length - 1, Math.round(clock));
-      key = months[i];
-      const slider = $('sharesMonth');
-      if (slider && slider.value !== String(i)) slider.value = String(i);
-      draw();
-      if (clock >= months.length - 1){ stopPlay(); raf = 0; return; }
-    }
-    if (playing) raf = requestAnimationFrame(tick);
-    else raf = 0;
+    if (!months.length){ stopPlay(); return; }
+    const i = months.indexOf(key);
+    const next = Math.min(months.length - 1, (i < 0 ? 0 : i) + 1);
+    key = months[next];
+    const slider = $('sharesMonth');
+    if (slider) slider.value = String(next);
+    paintAxis();
+    draw();
+    if (next >= months.length - 1) stopPlay();
   }
   function pressSeg(root, attr, value){
     if (!root) return;
@@ -9516,12 +9511,12 @@ function enhanceMultiSelect(sel){
       play.setAttribute('aria-pressed', 'true');
       const months = axisMonths();
       if (!months.length) return;
-      if (months.indexOf(key) >= months.length - 1) { key = months[0]; clock = 0; }
-      else clock = Math.max(0, months.indexOf(key));
+      if (months.indexOf(key) >= months.length - 1) key = months[0];
       playing = true;
       play.textContent = 'Pause';
-      lastTick = 0;
-      if (!raf) raf = requestAnimationFrame(tick);
+      play.setAttribute('aria-pressed', 'true');
+      // setInterval, not rAF: headless WebKit and background tabs starve rAF.
+      if (!playTimer) playTimer = setInterval(playStep, 250);
     });
     draw();
   }
