@@ -609,8 +609,10 @@ The panel reads `sources/briefs.json`, written by `build_source_pages.py` (`brie
 
 `build_shares.py` writes `sources/shares.json` for the Rankings Shares tab
 and, from the same windows, `data/derived/shares.json` / `.csv` / `.md` for
-preparing posts. The catalog is observed trailing-12-month New-Car BEV
-shares only; projections stay in the tab. Schema: `03-data-objects.md` §3.18.
+preparing posts. The catalog is observed trailing-12-month BEV shares
+by country and vehicle class (`schema_version` 2, one row per
+country+variant); modelled values stay in the tab, as an extrapolation
+of the fitted curve, not a forecast. Schema: `03-data-objects.md` §3.18.
 
 #### The post kit (`scripts/snippet_card.py`, `scripts/export_post_kit.py`)
 

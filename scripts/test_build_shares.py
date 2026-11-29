@@ -107,7 +107,10 @@ class JsonContractTests(unittest.TestCase):
         self.assertGreaterEqual(len(data["countries"]), 50)
         names = [c["country"] for c in data["countries"]]
         self.assertEqual(names, sorted(names))
-        austria = next(c for c in data["countries"] if c["country"] == "Austria")
+        austria = next(c for c in data["countries"]
+                       if c["country"] == "Austria" and c["variant"] == "Whole")
+        self.assertEqual(austria["variant_key"], "whole")
+        self.assertEqual(austria["variant_label"], "New Cars")
         self.assertTrue(austria["obs"])
         last = austria["obs"][-1]
         self.assertEqual(last[0], austria["data_per"] or last[0])
@@ -115,8 +118,16 @@ class JsonContractTests(unittest.TestCase):
         self.assertLess(last[1], 0.4)
         # Empty-as-unknown: a window never stores a made-up BEV of 0 when the
         # series has real totals — Norway must be near 1, not 0.
-        norway = next(c for c in data["countries"] if c["country"] == "Norway")
+        norway = next(c for c in data["countries"]
+                      if c["country"] == "Norway" and c["variant"] == "Whole")
         self.assertGreater(norway["obs"][-1][1], 0.9)
+        self.assertIn("Whole", data["latest_by_variant"])
+        self.assertEqual(data["latest"], data["latest_by_variant"]["Whole"])
+        vans = [c for c in data["countries"] if c["variant"] == "Vans"]
+        self.assertGreaterEqual(len(vans), 10)
+        hidden = {c["variant"] for c in data["countries"]}
+        self.assertNotIn("Custom", hidden)
+        self.assertNotIn("Non-Passenger", hidden)
 
     def test_dumps_is_stable(self):
         text = build_shares.build()
@@ -130,9 +141,10 @@ class CatalogTests(unittest.TestCase):
         self.cat = build_shares.catalog(self.ui)
 
     def test_schema_and_observed_only(self):
-        self.assertEqual(self.cat["schema_version"], 1)
+        self.assertEqual(self.cat["schema_version"], 2)
         self.assertEqual(self.cat["contents"], "observed_ttm_only")
         self.assertEqual(self.cat["segment"], "New Cars")
+        self.assertIn("Whole", self.cat["latest_by_variant"])
         self.assertRegex(self.cat["generated_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
         self.assertEqual(self.cat["latest"], self.ui["latest"])
         self.assertRegex(self.cat["latest_label"], r"^[A-Z][a-z]{2} \d{4}$")
@@ -144,8 +156,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(self.cat["countries"]), len(self.ui["countries"]))
         isos = [row["iso"] for row in self.cat["countries"]]
         self.assertTrue(all(len(c) == 2 and c.isupper() for c in isos))
-        self.assertEqual(len(set(isos)), len(isos))
-        by_name = {row["country"]: row for row in self.cat["countries"]}
+        # ISO repeats across variants; uniqueness is per (iso, variant).
+        pairs = [(row["iso"], row["variant"]) for row in self.cat["countries"]]
+        self.assertEqual(len(set(pairs)), len(pairs))
+        by_name = {row["country"]: row for row in self.cat["countries"]
+                   if row["variant"] == "Whole"}
         self.assertEqual(by_name["UK"]["iso"], "GB")
         self.assertEqual(by_name["USA"]["iso"], "US")
         self.assertEqual(by_name["Türkiye"]["iso"], "TR")
@@ -158,21 +173,30 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(austria["laggard"])
         self.assertEqual(austria["window_end"], self.ui["latest"])
         self.assertEqual(austria["source_note"], "Statistik Austria")
-        # Ranks follow BEV share, including laggards in place.
-        shares = [row["ttm_bev_share"] for row in self.cat["countries"]]
-        self.assertEqual(shares, sorted(shares, reverse=True))
-        self.assertEqual([row["rank"] for row in self.cat["countries"]],
-                         list(range(1, len(shares) + 1)))
+        self.assertEqual(austria["variant"], "Whole")
+        self.assertEqual(austria["segment"], "New Cars")
+        # Ranks follow BEV share within each variant, laggards in place.
+        from collections import defaultdict
+        by_var = defaultdict(list)
+        for row in self.cat["countries"]:
+            by_var[row["variant"]].append(row)
+        for variant, items in by_var.items():
+            shares = [row["ttm_bev_share"] for row in items]
+            self.assertEqual(shares, sorted(shares, reverse=True), variant)
+            self.assertEqual([row["rank"] for row in items],
+                             list(range(1, len(shares) + 1)), variant)
+        # Whole block comes first in the catalog.
+        self.assertEqual(self.cat["countries"][0]["variant"], "Whole")
 
     def test_deltas_are_unknown_when_missing_not_zero(self):
         # A quarterly series has no one-month-earlier window.
         # South Africa's last window is May 2026 on this master; the previous
         # calendar month is missing, so the month delta must stay empty.
-        row = next(r for r in self.cat["countries"] if r["country"] == "South Africa")
+        row = next(r for r in self.cat["countries"] if r["country"] == "South Africa" and r["variant"] == "Whole")
         # May minus April is only defined if a full April window exists.
         if row["delta_vs_previous_month"] is None:
             self.assertIsNone(row["delta_vs_previous_month"])
-        norway = next(r for r in self.cat["countries"] if r["country"] == "Norway")
+        norway = next(r for r in self.cat["countries"] if r["country"] == "Norway" and r["variant"] == "Whole")
         self.assertIsNotNone(norway["delta_vs_previous_month"])
         self.assertIsNotNone(norway["delta_vs_12_months_ago"])
         self.assertGreater(norway["delta_vs_12_months_ago"], 0)
