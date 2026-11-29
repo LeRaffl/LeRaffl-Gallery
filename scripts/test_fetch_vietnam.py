@@ -157,6 +157,15 @@ SEC_EN = ("VinFast Auto Ltd. announced its preliminary domestic Vietnam deliveri
           "the VF 7 with 778 vehicles 1 . For the first nine months of 2025, the VF 3 and the VF 5 were "
           "VinFast’s two best-selling models with cumulative deliveries of 31,386 and 30,956 vehicles 1 , "
           "respectively. The Company also delivered 14,425 VF 6 vehicles 1 during the period.")
+VG_OCT = (  # vingroup.net, 11-11-2026 (excerpt): a model YTD (13.297) follows the brand YTD
+    "Ngày 11/11/2026, VinFast công bố đã bàn giao 22.896 ô tô điện các loại tại thị trường Việt Nam trong "
+    "tháng 10/2026, đưa tổng lượng xe bán ra sau 10 tháng đầu năm lên 200.593 chiếc. "
+    "Trong tháng 10, VF 3 là mẫu xe VinFast được khách hàng chọn mua nhiều nhất, với 3.960 xe bán ra, nâng "
+    "tổng số xe VF 3 đã được bàn giao từ đầu năm lên 46.232 chiếc. "
+    "Mẫu xe bán chạy thứ hai của VinFast trong tháng 10 là VF 6, với 3.716 xe được bàn giao cho khách hàng. "
+    "Cộng dồn 10 tháng, VF 6 đạt 22.742 xe bán ra, là mẫu xe đứng đầu phân khúc B-SUV tại thị trường Việt Nam. "
+    "Ở các vị trí tiếp theo lần lượt là VF MPV 7 với 1.319 xe bán ra trong tháng 10, lũy kế 10 tháng đạt "
+    "13.297 xe; VF 7 với 929 xe bán ra trong tháng 10, lũy kế 10 tháng đạt 9.841 xe.")
 ROUNDED = "VinFast đã bàn giao hơn 9.300 xe ô tô điện tới khách hàng trong tháng 9/2024."
 
 
@@ -171,6 +180,12 @@ def test_vinfast():
        "6-K models: Herio Green pooled with VF 5, footnote digits and cumulative figures ignored")
     v = fv.parse_vinfast(ROUNDED)
     eq((v["units"], v["exact"]), (9300, False), "'hơn' = rounded")
+    v = fv.parse_vinfast(VG_OCT)
+    eq((v["units"], v["period"], v["ytd"]), (22896, "2026-10", 200593),
+       "brand YTD, not the VF MPV 7 model YTD (13,297)")
+    eq(v["models"].get("VF 6"), 3716, "'Cộng dồn' clause is cumulative, not added to the month")
+    eq(fv.vinfast_ytd("lũy kế 10 tháng đạt 13.297 xe", 22896, "2026-10"), None,
+       "a YTD below the month it contains is unknown, not a number")
 
 
 def test_vingroup_links():
@@ -256,6 +271,15 @@ def test_revision():
     comp = {"2024-08": dict(SEP26, period="2024-08", vinfast="3948.75", vinfast_ytd="", vinfast_kind="estimate"),
             "2024-09": dict(SEP26, period="2024-09", vinfast="9300", vinfast_ytd="40000")}
     eq(fv.apply_vinfast_revision(comp, "2024-09"), None, "an estimate is never 'revised' from a YTD")
+    # Oct 2026 regression: a misread YTD must not turn September negative
+    comp = {"2026-08": dict(SEP26, period="2026-08", vinfast="20161", vinfast_ytd="154073"),
+            "2026-09": dict(SEP26, period="2026-09", vinfast="23624", vinfast_ytd="177697"),
+            "2026-10": dict(SEP26, period="2026-10", vinfast="22896", vinfast_ytd="13297")}
+    eq(fv.apply_vinfast_revision(comp, "2026-10"), None, "negative derivation refused")
+    eq((comp["2026-09"]["vinfast"], comp["2026-09"]["vinfast_ytd"], comp["2026-09"]["vinfast_kind"]),
+       ("23624", "177697", "exact"), "September left as stored")
+    comp["2026-10"]["vinfast_ytd"] = "200593"
+    eq(fv.apply_vinfast_revision(comp, "2026-10"), None, "correct YTD: nothing to revise")
 
 
 def test_models_roundtrip():

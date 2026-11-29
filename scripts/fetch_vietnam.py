@@ -464,7 +464,7 @@ _UNIT_RE = re.compile(NUM + r"\s+(?:(?!\d\d)[\w/]+\s+){0,3}?(?:xe|chiếc|vehicl
 # Year-to-date sentences: cut at a "bringing the total to" clause, then drop
 # what still refers to the year / the period as a whole.
 _CUT = re.compile(r"nâng tổng|nâng lũy kế|nâng luỹ kế|, bringing", re.I)
-_CUMUL = re.compile(r"lũy kế|luỹ kế|từ đầu năm|tính chung|\d+ tháng đầu năm|cả năm|cumulativ|"
+_CUMUL = re.compile(r"lũy kế|luỹ kế|cộng dồn|từ đầu năm|tính chung|\d+ tháng đầu năm|cả năm|cumulativ|"
                     r"year to date|year-to-date|for the first|for the full year|during the period|"
                     r"during the year|in the first", re.I)
 
@@ -484,14 +484,45 @@ def parse_vinfast(text: str) -> dict:
         if m and month_of(m.group(3)):
             out.update(units=num(m.group(2)), exact=not m.group(1),
                        period=f"{m.group(4)}-{month_of(m.group(3)):02d}")
-    m = (re.search(r"Lũy kế[^.]{0,80}?(?:tổng cộng|đạt|bán ra)[^.\d]{0,30}" + NUM + r" xe", t, re.I)
-         or re.search(r"(?:Cumulatively|Year to date|For the first [^,]{3,30}|For the full year \d{4})"
-                      r"[^.]{0,120}?total of " + NUM, t, re.I))
-    if m:
-        out["ytd"] = num(m.group(1))
+    ytd = vinfast_ytd(t, out.get("units"), out.get("period", ""))
+    if ytd is not None:
+        out["ytd"] = ytd
     if "units" in out:
         out["models"] = vinfast_models(t, out["units"])
     return out
+
+
+# Brand-level year-to-date wording. A release also gives per-model YTDs
+# ("VF MPV 7 ... lũy kế 10 tháng đạt 13.297 xe"); those must never be read as
+# the brand's YTD (Oct 2026: 13,297 instead of 200,593 turned September into
+# -163,672 via apply_vinfast_revision).
+_YTD_RES = (
+    re.compile(r"(?:đưa|nâng) tổng (?:lượng xe|số xe|doanh số|lượng)?[^.]{0,60}?(?:lên|đạt) " + NUM
+               + r" (?:chiếc|xe)", re.I),
+    re.compile(r"Lũy kế[^.]{0,80}?(?:tổng cộng|đạt|bán ra)[^.\d]{0,30}" + NUM + r" xe", re.I),
+    re.compile(r"(?:Cumulatively|Year to date|For the first [^,]{3,30}|For the full year \d{4})"
+               r"[^.]{0,120}?total of " + NUM, re.I),
+)
+
+
+def vinfast_ytd(t: str, units: int | None, period: str = "") -> int | None:
+    """The brand's year-to-date figure, or None (unknown).
+
+    Every candidate from the brand-level patterns is collected; a candidate
+    whose own clause names a VinFast model is a model YTD and is dropped. A
+    YTD cannot be below the month it contains (and must exceed it after
+    January), so smaller candidates are dropped too. Of what is left the
+    largest wins: model YTDs are always smaller than the brand's."""
+    cands = []
+    for rx in _YTD_RES:
+        for m in rx.finditer(t):
+            if _VF_RE.search(m.group(0)):
+                continue
+            cands.append(num(m.group(1)))
+    if units:
+        floor = units if period[5:] in ("", "01") else units + 1
+        cands = [c for c in cands if c >= floor]
+    return max(cands) if cands else None
 
 
 def vinfast_models(t: str, total: int) -> dict:
@@ -732,6 +763,13 @@ def apply_vinfast_revision(comp: dict[str, dict], period: str) -> str | None:
     if prev["period"][5:] != "01" and not (pp and pp.get("vinfast_ytd")):
         return None
     new_units = implied - base
+    if implied < 0 or new_units <= 0 or _i(cur, "vinfast_ytd") < _i(cur, "vinfast"):
+        # A negative or zero month is not a restatement, it is a misread YTD.
+        # Leave the stored month alone (no revision) and say so loudly.
+        print(f"::warning title=VinFast revision refused::{prev['period']}: YTD {period} "
+              f"{_i(cur, 'vinfast_ytd'):,} − {_i(cur, 'vinfast'):,} would give {new_units:,} "
+              f"for the month — not plausible, stored {_i(prev, 'vinfast'):,} kept")
+        return None
     msg = (f"VinFast {prev['period']}: {_i(prev, 'vinfast'):,} → {new_units:,} "
            f"(YTD {period} {_i(cur, 'vinfast_ytd'):,} − {_i(cur, 'vinfast'):,})")
     prev.update(vinfast=str(new_units), vinfast_ytd=str(implied), vinfast_kind="revised")
