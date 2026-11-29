@@ -61,9 +61,10 @@ VinFast revises silently: the next month's year-to-date figure is checked
 against the stored months; a gap is booked to the previous month (same
 calendar year, exact figures only) and noted.
 
-Also writes market/vietnam_top.json (BEV / HEV / MHEV brands and models) and
-market/vietnam_all_top.json (every powertrain, ALL — VAMA has no fuel per
-non-member brand, so non-member imports are one pooled row).
+Also writes market/vietnam_top.json (BEV / HEV / MHEV brands and models, plus ICE —
+members' other models and Hyundai, which has no fuel split — and OTHERS, the
+non-member imports as one pooled row) and market/vietnam_all_top.json (every
+powertrain, ALL — VAMA has no fuel per non-member brand).
 
 Usage
 -----
@@ -106,8 +107,10 @@ SOURCE = "VAMA + VinFast + TC Group"
 FIRST_PERIOD = "2021-01"      # history from here: docs/architecture/64-source-vietnam.md §2a
 HYBRID_FROM = "2024-01"       # VAMA's Hybrid block starts; before it hybrids sit in PC (→ ICE)
 COUNTRY = "Vietnam"
-TOP_SLUG = "vietnam"          # BEV / HEV / MHEV
+TOP_SLUG = "vietnam"          # BEV / HEV / MHEV + ICE + OTHERS (see fuel_units)
 ALL_SLUG = "vietnam_all"      # every powertrain (ALL)
+OTHER_IMPORTS = "OTHER IMPORTS (ALL BRANDS)"   # VAMA's non-member estimate, one pooled row
+FUEL_EXTRA = ("ICE", "OTHERS")
 
 CSV_COLUMNS = ["period", "time_interval", "variant", "source", "BEV", "PHEV", "HEV",
                "MHEV", "ICE", "OTHERS", "TOTAL", "notes"]
@@ -935,13 +938,56 @@ def month_units(row: dict, vama_units: dict | None) -> tuple[dict, dict]:
         al[("ALL", "HYUNDAI", k)] += v
     al[("ALL", "HYUNDAI", "")] += hy - sum(hym.values())
     others = _i(row, "vama_ti_pc") - members
-    al[("ALL", "OTHER IMPORTS (ALL BRANDS)", "")] += others
+    al[("ALL", OTHER_IMPORTS, "")] += others
     return ({k: v for k, v in el.items() if v}, {k: v for k, v in al.items() if v})
 
 
 TOP_UNIT = ("sales (VAMA member models; VinFast and Hyundai from their own releases; "
             "non-member imports are one row; Lexus and BMW/MINI, filed by VAMA in separate "
             "sheets, count in the totals only)")
+
+
+def fuel_units(el: dict, al: dict) -> dict:
+    """One month's units for the fuel table (vietnam_top.json): the electrified
+    rows as they are, plus two classes the sources really have —
+
+    ICE    every ALL row the electrified rows do not account for, model by model:
+           VAMA members' combustion models, Hyundai (its release has no fuel
+           split, so it is counted ICE exactly as in data/Vietnam.csv) and the
+           unparsed rest of the members' passenger cars (Lexus, BMW/MINI: counted,
+           never ranked). Nothing is split further than the sources split it.
+    OTHERS VAMA's non-member import estimate, one pooled row (no brand, no fuel).
+
+    ICE and OTHERS add up to the CSV's ICE and OTHERS columns."""
+    out = dict(el)
+    taken: collections.Counter = collections.Counter()
+    for (_c, b, m), n in el.items():
+        taken[(b, m)] += n
+    for (_c, b, m), n in al.items():
+        if b == OTHER_IMPORTS:
+            out[("OTHERS", b, m)] = out.get(("OTHERS", b, m), 0) + n
+        elif n - taken[(b, m)] > 0:
+            out[("ICE", b, m)] = out.get(("ICE", b, m), 0) + n - taken[(b, m)]
+    return out
+
+
+def rebuild_fuel_top() -> dict | None:
+    """market/vietnam_top.json from the two month stores (no network): the
+    stored electrified months plus the ICE / OTHERS rows derived from them and
+    the every-powertrain store (fuel_units). Returns the summary."""
+    el_store = market_top.load_store(market_top.MARKET_DIR / f"{TOP_SLUG}_months.json")
+    al_store = market_top.load_store(market_top.MARKET_DIR / f"{ALL_SLUG}_months.json")
+    # A month needs both stores — without the every-powertrain rows its ICE
+    # would be missing and the twelve months would add up to less than the market.
+    monthly = {p: (fuel_units(el_store[p][0], al_store[p][0]), el_store[p][1])
+               for p in el_store if p in al_store}
+    if not monthly:
+        return None
+    top = market_top.build_top_monthly(COUNTRY, SOURCE, max(monthly), monthly, TOP_UNIT,
+                                       extra=FUEL_EXTRA)
+    path = market_top.MARKET_DIR / f"{TOP_SLUG}_top.json"
+    market_top.report(top, path, market_top.write_top(top, path))
+    return top
 
 
 def refresh_tops(comp: dict[str, dict], vama_units: dict[str, dict | None]) -> None:
@@ -955,8 +1001,13 @@ def refresh_tops(comp: dict[str, dict], vama_units: dict[str, dict | None]) -> N
         el, al = month_units(comp[p], vu)
         fresh_el[p], fresh_all[p] = (el, total), (al, total)
     if fresh_el:
-        market_top.refresh_from_store(COUNTRY, SOURCE, TOP_UNIT, TOP_SLUG, fresh_el)
         market_top.refresh_from_store(COUNTRY, SOURCE, TOP_UNIT, ALL_SLUG, fresh_all)
+        # the fuel table adds ICE and OTHERS, derived from the two stores
+        store_path = market_top.MARKET_DIR / f"{TOP_SLUG}_months.json"
+        monthly = market_top.load_store(store_path)
+        monthly.update({p: v for p, v in fresh_el.items() if v[1]})
+        market_top.save_store(store_path, monthly, COUNTRY, SOURCE)
+        rebuild_fuel_top()
 
 
 def update_store_brand(slug: str, period: str, brand: str, units: dict) -> None:
@@ -1094,6 +1145,7 @@ def main(argv=None) -> int:
     if args.rebuild:
         changed = write_csv(comp)
         print(f"Rebuilt {CSV_PATH.relative_to(REPO)} from components: changed {changed or 'nothing'}")
+        market_top.guarded(rebuild_fuel_top)
         return emit(args, changed)
 
     period = args.period or default_target()

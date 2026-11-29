@@ -3,6 +3,18 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-11-29",
+   "time": "2026-11-29T17:06:18Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam brand tables now also rank combustion models and the pooled import estimate.",
+   "title": "feat(vietnam): rank ICE and OTHERS in the brand and model tables (#367)",
+   "pr": 518,
+   "prs": [
+    518
+   ]
+  },
+  {
    "date": "2026-11-28",
    "time": "2026-11-28T22:11:56Z",
    "type": "site",
@@ -1262,22 +1274,6 @@
    ],
    "source": "ASTRA",
    "commit": "aa00343941c4"
-  },
-  {
-   "date": "2026-11-03",
-   "time": "2026-11-03T12:54:39Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Sweden",
-   "flag": "🇸🇪",
-   "slug": "sweden",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "statistikdatabasen.scb.se",
-   "commit": "7e4977a68dc8"
   }
  ]
 }
