@@ -297,6 +297,51 @@ def test_reference_checks():
     check(any("CSGT H1 2026" in x for x in lines), "CSGT H1 due from July")
 
 
+# ── fuel table: ICE and OTHERS (issue #367) ───────────────────────────────
+def test_fuel_units():
+    el = {("BEV", "VINFAST", "VF 3"): 100, ("BEV", "VINFAST", ""): 10,
+          ("HEV", "TOYOTA", "COROLLA CROSS HYBRID"): 40}
+    al = {("ALL", "VINFAST", "VF 3"): 100, ("ALL", "VINFAST", ""): 10,
+          ("ALL", "TOYOTA", "COROLLA CROSS HYBRID"): 40, ("ALL", "TOYOTA", "VIOS"): 70,
+          ("ALL", "HYUNDAI", "CRETA"): 25, ("ALL", "HYUNDAI", ""): 5,
+          ("ALL", "", ""): 12, ("ALL", fv.OTHER_IMPORTS, ""): 33}
+    got = fv.fuel_units(el, al)
+    eq({k: v for k, v in got.items() if k[0] == "ICE"},
+       {("ICE", "TOYOTA", "VIOS"): 70, ("ICE", "HYUNDAI", "CRETA"): 25,
+        ("ICE", "HYUNDAI", ""): 5, ("ICE", "", ""): 12}, "ICE = every row the electrified ones do not take")
+    eq({k: v for k, v in got.items() if k[0] == "OTHERS"}, {("OTHERS", fv.OTHER_IMPORTS, ""): 33},
+       "OTHERS = the pooled non-member row, never split")
+    eq(sum(got.values()), sum(al.values()), "nothing lost, nothing invented")
+    # a month without VAMA detail sheet: the members' hybrid / BEV blocks sit in the electrified REST
+    el2 = {("HEV", "", ""): 8, ("BEV", "", ""): 2}
+    al2 = {("ALL", "", ""): 30}
+    eq(fv.fuel_units(el2, al2).get(("ICE", "", "")), 20, "REST: members' passenger cars minus hybrid and BEV blocks")
+    eq(fv.fuel_units({("BEV", "X", "Y"): 5}, {("ALL", "X", "Y"): 4}).get(("ICE", "X", "Y")), None,
+       "a negative remainder is never booked")
+
+
+def test_fuel_top_matches_csv():
+    """The committed fuel table ties to data/Vietnam.csv: per month and in the
+    trailing twelve months, BEV / HEV / MHEV / ICE / OTHERS = the CSV's columns."""
+    import csv
+    import json
+    rows = {r["period"]: r for r in csv.DictReader(open(fv.CSV_PATH, newline="", encoding="utf-8"))}
+    top = json.loads((fv.market_top.MARKET_DIR / "vietnam_top.json").read_text(encoding="utf-8"))
+    cols = ("BEV", "HEV", "MHEV", "ICE", "OTHERS")
+    check({"ICE", "OTHERS"} <= set(top["classes"]), "ICE and OTHERS are ranked")
+    for m in top["months"]:
+        for c in cols:
+            eq(float((m["classes"].get(c) or {}).get("units", 0)), float(rows[m["period"]][c] or 0),
+               f"{m['period']} {c} = CSV")
+    win = [m["period"] for m in top["months"]]
+    for c in cols:
+        eq(float(top["classes"][c]["units"]), sum(float(rows[p][c] or 0) for p in win), f"window {c} = CSV")
+    eq(float(top["total_registrations"]), sum(float(rows[p]["TOTAL"]) for p in win), "window total = CSV")
+    oth = top["classes"]["OTHERS"]
+    eq([b["brand"] for b in oth["brands"]], [fv.OTHER_IMPORTS], "OTHERS is one pooled row")
+    eq(oth["models"], [], "OTHERS has no model split")
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     pdf = have_pdf_tools()
