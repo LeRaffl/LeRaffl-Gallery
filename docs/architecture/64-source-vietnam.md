@@ -109,7 +109,10 @@ reconciliation:
 checks_file: market/vietnam_checks.json
 market_breakdown: market/vietnam_top.json
 market_total_word: new
-market_powertrain_note: "BEV = VinFast and VAMA members' battery-electric models; HEV = full-hybrid models (Toyota, Honda, Kia Sorento HEV/PHEV, Land Cruiser Hybrid); MHEV = Suzuki XL7 and Ertiga Hybrid. Sales, not registrations: VAMA's members, VinFast's release and TC Group's release. Hyundai and non-member imports carry no fuel split and appear only in the every-powertrain table below."
+market_powertrain_note: "BEV = VinFast and VAMA members' battery-electric models; HEV = full-hybrid models (Toyota, Honda, Kia Sorento HEV/PHEV, Land Cruiser Hybrid); MHEV = Suzuki XL7 and Ertiga Hybrid; ICE = VAMA members' other models plus Hyundai; OTHERS = VAMA's estimate of non-member imports. Sales, not registrations: VAMA's members, VinFast's release and TC Group's release. Lexus and BMW/MINI (separate VAMA sheets, not parsed yet) are counted in ICE but not ranked."
+market_class_labels:
+  ICE: "combustion models of VAMA's members plus Hyundai; Hyundai's release has no fuel split, so all of it is counted ICE, as in the chart's ICE column, a classification and not a measured split"
+  OTHERS: "non-member imports (VAMA's estimate): one pooled row for every powertrain, no brand split"
 market_designation_note: "Model names as the sources print them (CKD/CBU and model-year tags dropped). VinFast pools some models (VF 5 + Herio Green, VF 2 + Minio Green) and names only its top models — the rest is unranked. Non-member imports (BYD, Mercedes-Benz, …) are one pooled row: VAMA publishes no brand split for them."
 market_breakdown_extra:
 - path: market/vietnam_all_top.json
@@ -404,12 +407,22 @@ Results 2024-09 … 2026-09 (all in `market/vietnam_checks.json`):
 
 ## 4. Brand and model tables
 
-`market/vietnam_top.json` ranks BEV / HEV / MHEV; `market/vietnam_all_top.json` ranks
-every powertrain (class ALL — Hyundai and the non-member imports have no fuel split, so
-an ICE table would be incomplete). Month store: 15 months each (`*_months.json`).
-VinFast's unnamed models and Lexus/BMW-MINI (separate VAMA sheets, not parsed) are the
-unranked remainder; "Other imports (all brands)" — VAMA's non-member estimate — is one pooled row, skipped as
-the leading brand. A VinFast month revised downwards after its release has its models scaled to the
+`market/vietnam_top.json` ranks BEV / HEV / MHEV / ICE / OTHERS; `market/vietnam_all_top.json`
+ranks every powertrain (class ALL). Month store: 15 months each (`*_months.json`).
+
+ICE and OTHERS are the CSV's columns, shown so the fuel tables carry the whole market
+(they used to rank the electrified classes only, and a reader saw five makers for half a
+million cars). They are not read from a fuel field — no source has one for them — but
+derived from the two stores (`fuel_units`): every row of the every-powertrain store that
+the electrified rows do not account for, model by model, is ICE (VAMA members' combustion
+models, **Hyundai** — its release has no fuel split, counted ICE exactly as in the CSV and
+labelled so on the page — and the members' rest); the non-member import estimate is OTHERS,
+one pooled row ("Other imports (all brands)"), never split into brands. `python
+scripts/fetch_vietnam.py --rebuild` rebuilds the file offline from the stores. Every month's
+BEV / HEV / MHEV / ICE / OTHERS add up to the CSV's columns (`scripts/test_fetch_vietnam.py`).
+VinFast's unnamed models and Lexus/BMW-MINI (separate VAMA sheets, not parsed — they sit in the
+unranked rest of ICE, not dropped) are the unranked remainder; "Other imports (all brands)" is
+skipped as the leading brand. A VinFast month revised downwards after its release has its models scaled to the
 revised total.
 
 ## 5. Reference figures and the reminder
