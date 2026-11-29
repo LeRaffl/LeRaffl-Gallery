@@ -258,6 +258,51 @@ def test_compose_history():
     eq(fv.compose(SEP26)["time_interval"], "monthly", "exact VinFast month stays monthly")
 
 
+def test_bev_estimates():
+    # Two months of an import pool, one local brand; a later month is carried.
+    a = dict(SEP26, period="2026-08", vama_ti_pc="20000", vama_members_pc="17000",
+             vama_members_hybrid="1000", vama_members_bev="0")          # pool 2,000
+    b = dict(SEP26, period="2026-09", vama_ti_pc="24000", vama_members_pc="17000",
+             vama_members_hybrid="1000", vama_members_bev="0")          # pool 6,000
+    c = dict(b, period="2026-10")
+    comp = {"2026-08": a, "2026-09": b, "2026-10": c}
+    anchors = [
+        {"pool": "import", "brand": "X", "from": "2026-08", "to": "2026-09", "bev_units": "800"},
+        {"pool": "local", "brand": "W", "from": "2026-08", "to": "2026-09", "bev_units": "61"},
+    ]
+    est = fv.bev_estimates(comp, anchors)
+    eq((est["2026-08"]["import"], est["2026-09"]["import"]), (200, 600), "import split in proportion to the pool")
+    eq(est["2026-08"]["local"] + est["2026-09"]["local"], 61, "local split is exact")
+    check(not est["2026-09"]["carried"] and est["2026-10"]["carried"], "month after the last anchor is carried")
+    eq(est["2026-10"]["import"], round(800 * 6000 / 8000), "carried import = latest share of the pool")
+    check("2026-07" not in est, "no estimate before the first anchor")
+    base, row = fv.compose(dict(b)), fv.compose(dict(b), est["2026-09"])
+    eq(float(row["BEV"]) - float(base["BEV"]), 600 + est["2026-09"]["local"], "BEV gains imported + local")
+    eq(float(base["OTHERS"]) - float(row["OTHERS"]), 600, "imported part leaves OTHERS")
+    eq(float(row["TOTAL"]) - float(base["TOTAL"]), est["2026-09"]["local"], "only the local part adds to TOTAL")
+    eq(row["time_interval"], "monthly", "a component estimate keeps the row monthly")
+    check(row["notes"].startswith(fv.EST_NOTE.format(n=600 + est["2026-09"]["local"])), f"notes flag: {row['notes']}")
+    check("carried" in fv.compose(dict(c), est["2026-10"])["notes"], "carried month says so")
+    try:
+        fv.bev_estimates(comp, [{"pool": "import", "brand": "X", "from": "2026-08", "to": "2026-08",
+                                 "bev_units": "2500"}])
+        check(False, "an estimate above the import pool must fail")
+    except ValueError:
+        pass
+
+
+def test_bev_estimates_file():
+    rows = fv.load_estimates()
+    check(rows, "data/raw/vietnam/bev_estimates.csv has anchors")
+    for r in rows:
+        check(r["pool"] in ("import", "local"), f"pool {r['pool']}")
+        check(r["source_url"].startswith("https://"), f"source url {r['brand']} {r['from']}")
+        check(int(r["low"]) <= int(r["bev_units"]) <= int(r["high"]) <= max(int(r["brand_units"]), int(r["high"])),
+              f"low ≤ central ≤ high for {r['brand']} {r['from']}")
+        check(int(r["bev_units"]) <= int(r["brand_units"]), f"BEV part ≤ brand total for {r['brand']} {r['from']}")
+        check(r["from"] <= r["to"], f"window {r['brand']} {r['from']}")
+
+
 def test_revision():
     comp = {"2026-07": dict(SEP26, period="2026-07", vinfast="21781", vinfast_ytd="137697"),
             "2026-06": dict(SEP26, period="2026-06", vinfast="17955", vinfast_ytd="115916"),

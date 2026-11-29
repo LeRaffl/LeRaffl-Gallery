@@ -125,6 +125,15 @@ differs. An empty `notes` means "directly from the source" **for rows written
 or reviewed under this convention (June 2026 onward)**; legacy rows predating
 it may also carry empty `notes` simply because the convention didn't exist yet.
 
+**A partly estimated BEV column.** When a row's BEV figure contains an
+estimated part next to observed figures, the row stays `monthly` (it is not
+`monthly_est`, which means "the month itself is a share of a year figure")
+and its `notes` **start** a clause with the fixed phrase
+`BEV incl. est. N …`, N being the estimated units in that row's BEV. Machine
+readers (the shares catalog, the source pages) look for that phrase; keep it
+verbatim. Current user: Vietnam's non-VinFast BEV estimate
+([64](64-source-vietnam.md) §2c).
+
 ### Owner / lifecycle
 
 - **Author**: Maintainer (when transcribing from source) or Public Visitor (via Submit Data form, then merged after review).
