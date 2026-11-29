@@ -1,12 +1,14 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-11-29T14:30:00Z
+generated_at: 2026-11-29T17:43:29Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
 ttm_bev_share and the deltas are fractions (0–1). Empty deltas are unknown.
 laggard: the series' last full window ends before that variant's latest common month.
+†: includes used imports (includes_used_imports) — not a new-vehicle share; see scope_note in the JSON/CSV.
+est.: the window's BEV includes an estimated part (includes_estimates); see estimate_note in the JSON/CSV.
 
 ## New Cars
 
@@ -44,7 +46,7 @@ laggard: the series' last full window ends before that variant's latest common m
 | 30 | New Zealand | NZ | 0.1539 | Oct 2026 |  | 0.0073 | 0.0804 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 31 | Colombia | CO | 0.1490 | Oct 2026 |  | 0.0045 | 0.0763 | RUNT — official Colombian vehicle registry (via ANDI/FENALCO) |
 | 32 | Israel | IL | 0.1357 | Oct 2026 |  | 0.0018 | -0.0751 | Ministry of Transport and Road Safety — vehicle licensing database |
-| 33 | Albania | AL | 0.1240 | Oct 2026 |  | 0.0063 | 0.0644 | DPSHTRR — Albanian General Directorate of Road Transport Services |
+| 33 | Albania † | AL | 0.1240 | Oct 2026 |  | 0.0063 | 0.0644 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 34 | Ecuador | EC | 0.1183 | Oct 2026 |  | 0.0097 | 0.0743 | SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration) |
 | 35 | Taiwan | TW | 0.1152 | Oct 2026 |  | 0.0037 | 0.0314 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 36 | Spain | ES | 0.1140 | Oct 2026 |  | 0.0060 | 0.0297 | DGT — Dirección General de Tráfico |
@@ -57,9 +59,9 @@ laggard: the series' last full window ends before that variant's latest common m
 | 43 | Italy | IT | 0.0835 | Oct 2026 |  | 0.0008 | 0.0314 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
 | 44 | Romania | RO | 0.0816 | Oct 2026 |  | 0.0037 | 0.0246 | National registrations, aggregated by ACEA |
 | 45 | Greece | GR | 0.0809 | Oct 2026 |  | 0.0067 | 0.0167 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
-| 46 | Malaysia | MY | 0.0805 | Oct 2026 |  | 0.0008 | 0.0386 | data.gov.my (JPJ road-transport register) |
+| 46 | Malaysia † | MY | 0.0805 | Oct 2026 |  | 0.0008 | 0.0386 | data.gov.my (JPJ road-transport register) |
 | 47 | Estonia | EE | 0.0788 | Oct 2026 |  | 0.0047 | 0.0265 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 48 | Georgia | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |
+| 48 | Georgia † | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |
 | 49 | Czechia | CZ | 0.0722 | Oct 2026 |  | 0.0033 | 0.0162 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 50 | Slovakia | SK | 0.0711 | Oct 2026 |  | 0.0053 | 0.0311 | National registrations, aggregated by ACEA |
 | 51 | Brazil | BR | 0.0711 | Oct 2026 |  | 0.0046 | 0.0430 | Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores |
@@ -80,7 +82,7 @@ laggard: the series' last full window ends before that variant's latest common m
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Switzerland | CH | 0.0559 | Oct 2026 |  | 0.0009 | 0.0058 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
 | 2 | Spain | ES | 0.0324 | Oct 2026 |  | 0.0003 | -0.0025 | DGT — Dirección General de Tráfico |
-| 3 | Albania | AL | 0.0106 | Dec 2024 | yes | 0.0002 | -0.0055 | DPSHTRR — Albanian General Directorate of Road Transport Services |
+| 3 | Albania † | AL | 0.0106 | Dec 2024 | yes | 0.0002 | -0.0055 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 
 ## New 3-Wheelers
 
@@ -118,7 +120,7 @@ laggard: the series' last full window ends before that variant's latest common m
 | 23 | Hungary | HU | 0.0732 | Aug 2026 |  |  | 0.0032 | National registrations, aggregated by ACEA |
 | 24 | Czechia | CZ | 0.0712 | Oct 2026 |  | 0.0003 | 0.0266 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 25 | Thailand | TH | 0.0625 | Oct 2026 |  | 0.0069 | 0.0009 | Thailand Automotive Institute (thaiauto) |
-| 26 | Albania | AL | 0.0073 | Dec 2024 | yes | 0.0003 | 0.0073 | DPSHTRR — Albanian General Directorate of Road Transport Services |
+| 26 | Albania † | AL | 0.0073 | Dec 2024 | yes | 0.0003 | 0.0073 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 27 | Cyprus | CY | 0.0000 | Aug 2026 |  |  | 0.0000 | National registrations, aggregated by ACEA |
 
 ## New Heavy Trucks
@@ -152,7 +154,7 @@ laggard: the series' last full window ends before that variant's latest common m
 | 25 | Croatia | HR | 0.0037 | Aug 2026 | yes |  | 0.0026 | National registrations, aggregated by ACEA |
 | 26 | Ireland | IE | 0.0022 | Oct 2026 |  | -0.0001 | -0.0035 | SIMI — Society of the Irish Motor Industry |
 | 27 | Taiwan | TW | 0.0021 | Oct 2026 |  | -0.0006 | -0.0006 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
-| 28 | Albania | AL | 0.0021 | Dec 2024 | yes | -0.0000 | 0.0021 | DPSHTRR — Albanian General Directorate of Road Transport Services |
+| 28 | Albania † | AL | 0.0021 | Dec 2024 | yes | -0.0000 | 0.0021 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 29 | Slovenia | SI | 0.0017 | Aug 2026 | yes |  | -0.0039 | National registrations, aggregated by ACEA |
 | 30 | Latvia | LV | 0.0014 | Oct 2026 |  | -0.0016 | -0.0020 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 31 | Bulgaria | BG | 0.0008 | Aug 2026 | yes |  | 0.0000 | National registrations, aggregated by ACEA |

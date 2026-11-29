@@ -186,9 +186,9 @@ Both tabs have an **Uncertainty band** dropdown: Off / Confidence (CI, the defau
 
 When both gaps close for members carrying ≥ 80 % of the group weight, the shaded CI appears in the brief and the social card automatically — no further code change. The combination itself is tested in `scripts/test_region_card.py` (quadrature, gates, coverage floor, interpolation edges), including sabotage runs against the pre-fix behaviour.
 
-## 11. Approximate 90 % band for World and EU
+## 11. Approximate range for World and EU
 
-World and EU are not fitted series. They are live volume-weighted means of the member New-Cars curves (`window.__bevWeightedBevShare` / `__bevWeightedTtm`), the same aggregates the Trends hero, the Standings hero, Builder and Compare already use. There is no `bands/world.json`. The band shown around them is therefore **approximate**, and is labelled **approx. 90 % band**.
+World and EU are not fitted series. They are live volume-weighted means of the member New-Cars curves (`window.__bevWeightedBevShare` / `__bevWeightedTtm`), the same aggregates the Trends hero, the Standings hero, Builder and Compare already use. There is no `bands/world.json`. The band shown around them is therefore **approximate**, and is labelled **approx. range**. It was first labelled "approx. 90 % band"; that name was dropped because only part 1 below is a 90 % interval. Part 2 is a deterministic bound with no probability attached, so the combined range is not a 90 % confidence interval. The method itself is unchanged (owner decision on the method pending, see the PR review page).
 
 It has two parts, combined as a bound rather than a formal interval:
 

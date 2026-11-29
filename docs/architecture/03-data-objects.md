@@ -1017,7 +1017,54 @@ month-year such as `Oct 2026`, never a decimal year. `iso` is ISO 3166-1
 alpha-2 (`UK` is `GB`). `generated_at` is UTC; `--check` ignores clock
 drift on that one field.
 
+Each catalog row also has `includes_used_imports` (bool) and
+`scope_note`. They mark a series whose total also counts used imports or
+resales (Albania and Georgia in every variant, Malaysia in Whole; the
+list is `USED_IMPORTS_IN_WHOLE` in `build_shares.py`, mirrored from the
+`†` markers in `index.html`) and series named Used, Used imports or
+Resale. Such a row is not a new-car share; `shares.md` marks it `†`.
+Both fields are additive, so `schema_version` stays 2.
+
+`includes_estimates` (bool) and `estimate_note` mark a row whose latest
+window contains estimated BEV figures: a row whose `notes` start a clause
+with `BEV incl. est. N` (03 §3.1, "A partly estimated BEV column"; Vietnam's
+non-VinFast estimate) or a `monthly_est` row. The note gives the estimated
+units and their share of the window's BEV. In `sources/shares.json` a
+country object carries `est` (ranges `[from, to]` of window ends that hold
+an estimate) and `est_note`; the Shares table marks those windows *est.*
+(DE *gesch.*) with the explanation as a tooltip. `shares.md` adds `est.`
+after the country. Additive as well.
+
 Do not hand-edit these files. Tests: `scripts/test_build_shares.py`.
+
+**`--check` in pull requests.** `build-source-pages.yml` runs
+`build_shares.py --check` on every PR that touches `data/*.csv`,
+`index.html` or the script. A hand-made data PR therefore fails until it
+also commits the regenerated `sources/shares.json` and
+`data/derived/shares.*` (run `python3 scripts/build_shares.py` and commit
+the result). The fetch bots push straight to master, where the job
+rebuilds the files, so they are not affected.
+
+## 3.19 Policy context (`sources/policy-context.json`)
+
+Short, cited policy notes shown in a Shares row's *Policy* disclosure.
+Hand-kept, read by the browser only.
+
+```json
+{ "updated": "2026-11", "note": "...",
+  "countries": { "Germany": { "incentives": "...", "source": "BAFA",
+                              "url": "https://...", "as_of": "May 2026" } } }
+```
+
+- Keys are the country names used in `SD_COUNTRIES`.
+- `incentives`, `source`, `url` (https) and `as_of` (month-year of the
+  state described) are required for every entry. A country without an
+  entry shows *Incentives: unknown.*; that means unknown, not "no policy".
+- Official public sources only (government, agency, statute). No IEA
+  Global EV Outlook figures (Non-CC) and no charging numbers until a
+  documented source is in the repo.
+- `updated` is the month the file was last reviewed.
+- Tests: `scripts/test_policy_context.py`. Maintenance rule: AGENTS.md.
 
 ## See also
 

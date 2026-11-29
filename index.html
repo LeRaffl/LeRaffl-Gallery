@@ -92,6 +92,8 @@
     'policy':'Policy','policy.incentives.unknown':'Incentives: unknown.','policy.charging.unknown':'Charging: unknown.',
     'policy.note':'Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.',
     'cite.prefix':'Source:','cite.fits':'Charts and fits','cite.copy':'Copy','cite.copied':'Copied',
+    'cite.data':'Figures: national sources, see','cite.sources':'Sources',
+    'shares.est':'est.','shares.est.tip':'This window\'s BEV share includes an estimated part (for example brands that publish no monthly figures). The source page explains the method.',
     'legend.bev':'Battery electric','legend.phev':'Plug-in hybrid','legend.rest':'The rest',
     'legend.bev.fit':'Battery electric, fitted','legend.phev.fit':'Plug-in, the gap','legend.rest.fit':'ICE, fitted',
     'th.country':'Country','th.share':'Share','th.asof':'As of','th.tags':'Tags',
@@ -120,7 +122,7 @@
     'st.caption':'Beobachteter TTM · Pkw',
     'st.you':'Ihr Land','st.world':'Welt','st.eu':'EU',
     'shares.h':'Anteile','speed.h':'Time Interval','thresholds.h':'Schwellen','durations.h':'Dauern',
-    'speed.sub':'Jahre von 20 % auf 80 %',
+    'speed.sub':'Jahre von 20% auf 80%',
     'modelled.sub':'Extrapolation, keine Prognose',
     'label.view':'Ansicht','label.variant':'Variante','label.region':'Region','label.markets':'Märkte',
     'label.month':'Monat','label.all':'Alle','label.big':'Große','obs':'Beobachtet','modelled':'Modelled',
@@ -128,6 +130,8 @@
     'policy':'Politik','policy.incentives.unknown':'Anreize: unbekannt.','policy.charging.unknown':'Laden: unbekannt.',
     'policy.note':'Politik-Hinweise nennen amtliche öffentliche Quellen, wo wir welche haben. Leer heißt unbekannt, nicht „keine“. Ladezahlen gibt es in dieser Schicht noch nicht.',
     'cite.prefix':'Quelle:','cite.fits':'Charts und Fits','cite.copy':'Kopieren','cite.copied':'Kopiert',
+    'cite.data':'Zahlen: nationale Quellen, siehe','cite.sources':'Quellen',
+    'shares.est':'gesch.','shares.est.tip':'Der BEV-Anteil dieses Fensters enthält einen geschätzten Teil (zum Beispiel Marken ohne Monatszahlen). Die Quellseite erklärt die Methode.',
     'legend.bev':'Batterieelektrisch','legend.phev':'Plug-in-Hybrid','legend.rest':'Der Rest',
     'legend.bev.fit':'Batterieelektrisch, angepasst','legend.phev.fit':'Plug-in, die Lücke','legend.rest.fit':'ICE, angepasst',
     'th.country':'Land','th.share':'Anteil','th.asof':'Stand','th.tags':'Tags',
@@ -9000,9 +9004,29 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
   function line(date){
     const prefix = (window.__bevT && window.__bevT('cite.prefix')) || 'Source:';
     const fits = (window.__bevT && window.__bevT('cite.fits')) || 'Charts and fits';
+    const data = (window.__bevT && window.__bevT('cite.data')) || 'Figures: national sources, see';
+    const src = (window.__bevT && window.__bevT('cite.sources')) || 'Sources';
     return prefix + ' Raphael Wellmann, BEV Trajectory Gallery, ' + date
-      + '. ' + fits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.';
+      + '. ' + fits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.'
+      + ' ' + data + ' <a href="#sources">' + src + '</a>.';
   }
+  // English, whatever the UI language: the PNG social cards stay English
+  // (#538), so their source line must not follow the DE toggle.
+  function englishLine(date){
+    return 'Source: Raphael Wellmann, BEV Trajectory Gallery' + (date ? ', ' + date : '')
+      + '. Charts and fits CC BY 4.0. Figures: national sources.';
+  }
+  function englishDay(iso){
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? Number(m[3]) + ' ' + MONTHS[+m[2]-1] + ' ' + m[1] : '';
+  }
+  window.__bevCiteEn = function(){
+    if (citeIso) return englishLine(englishDay(citeIso));
+    const p = String(window.__bevCitePretty || '').split(/\s+/);
+    const de = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+    if (p.length >= 3) { const i = de.indexOf(p[1]); if (i >= 0) p[1] = MONTHS[i]; }
+    return englishLine(p.length >= 3 ? p.join(' ') : '');
+  };
   function plain(date){
     return 'Raphael Wellmann, BEV Trajectory Gallery (https://leraffl.github.io/LeRaffl-Gallery/), '
       + date + '. Charts, fitted parameters and methodology text are licensed under CC BY 4.0 '
@@ -9718,9 +9742,6 @@ function compactVariantLabel(v, selectedCanons){
 function rankNbsp(text){
   return String(text == null ? '' : text).replace(/ /g, '\u00A0');
 }
-function rankNbspPct(text){
-  return String(text == null ? '' : text).replace(/\s*%/g, '\u00A0%').replace(/(\d)%/g, '$1\u00A0%');
-}
 // What the abbreviations stand for. One list: the FAQ entry "What do the
 // abbreviations mean?" is rendered from it, and controls use it for tooltips.
 const ABBR_GLOSSARY = {
@@ -10113,20 +10134,22 @@ function bandNoteHtml(band, kind, prefix){
   const how = band.single ? '' : ' Combined from the member countries, treated as independent (approximate).';
   return `<div class="band-note">${who}shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.${how}${list}${link}</div>`;
 }
-/* Approximate 90 % band for World / EU aggregates.
+/* Approximate range for World / EU aggregates (method unchanged; the
+   wording says "approx. range" because part (b) is a bound, not a
+   probability).
    Two parts, combined as a bound rather than a formal interval:
-     (a) fit uncertainty — the existing per-country 95 % CIs
-         (aggregateBand), scaled to 90 % (z_90 / z_95) and combined
+     (a) fit uncertainty — the existing per-country 95% CIs
+         (aggregateBand), scaled to 90% (z_90 / z_95) and combined
          with the same weights as the curve, members treated as independent;
      (b) coverage uncertainty — the catalog's New-Cars weights cover only
          part of the 2025 world passenger-car market (WORLD_PASSENGER_REF,
          the same 91.7 M figure the Builder already prints). The uncatalogued
-         share is placed at 0 % (low) and at the 90th percentile of
+         share is placed at 0% (low) and at the 90th percentile of
          catalogued country shares at that date (high).
    EU is treated as complete (all 27 members live in the catalog), so (b)
    is zero there. Observed TTM has no fit uncertainty, only (b).
-   This is labelled "approx. 90 % band" on purpose: it is honest and
-   simple, not a profile-likelihood CI of a world fit. Explained in
+   It is labelled "approx. range": only part (a) is a 90% interval, part (b)
+   is a deterministic bound, so the whole is not a 90% CI of a world fit. Explained in
    docs/architecture/44-uncertainty-bands.md §11 and the FAQ. */
 const WORLD_PASSENGER_REF = 91.7e6;
 const Z90_OVER_Z95 = 1.6448536269514722 / 1.959963984540054;
@@ -10173,7 +10196,7 @@ window.__bevApproxWorldEuBand = async function(kind, years, shares, opts){
     const curvePct = curve01.map(s => isFinite(s) ? s * 100 : NaN);
     fit = await aggregateBand(rows, weightFn, 'ci', years, curvePct);
     if (fit && fit.ok) {
-      // Scale 95 % half-widths to 90 %.
+      // Scale 95% half-widths to 90%.
       fit.lo = fit.lo.map((l, k) => {
         const c = curvePct[k];
         if (l == null || !isFinite(c)) return null;
@@ -10220,9 +10243,9 @@ window.__bevApproxWorldEuBand = async function(kind, years, shares, opts){
     ok, lo, hi, years, kind, observed, usedFit,
     coverageMarket: marketC,
     coverageBands: fit ? fit.coverage : null,
-    label: 'approx. 90 % band',
-    note: 'Approx. 90 % band (' + parts.join(', ') + '). ' + coverageNote
-      + ' Uncatalogued volume is bounded at 0 % and at the 90th percentile of catalogued country shares. Not a formal profile-likelihood CI.'
+    label: 'approx. range',
+    note: 'Approx. range (' + parts.join(', ') + '). ' + coverageNote
+      + ' Uncatalogued volume is bounded at 0% and at the 90th percentile of catalogued country shares — a bound, not a probability. Only the fit part is a 90% interval, so the range is not a 90% CI.'
   };
 };
 
@@ -10495,9 +10518,9 @@ function enhanceMultiSelect(sel){
   function pct(x){
     if (x == null || !isFinite(x)) return '—';
     const n = x <= 1.5 ? x * 100 : x;
-    if (n >= 99.95) return '100\u00A0%';
-    if (n < 0.05) return '0\u00A0%';
-    return n.toFixed(1) + '\u00A0%';
+    if (n >= 99.95) return '100%';
+    if (n < 0.05) return '0%';
+    return n.toFixed(1) + '%';
   }
   function flagHtml(c){
     const country = (c && c.country) ? c.country : c;
@@ -10639,7 +10662,7 @@ function enhanceMultiSelect(sel){
       OBS_CI_REQ += '|' + req;
       let span = row.querySelector('.st-hero-ci');
       if (!span) { span = document.createElement('span'); span.className = 'st-hero-ci'; row.appendChild(span); }
-      span.textContent = (b.lo[0]*100).toFixed(0) + '–' + (b.hi[0]*100).toFixed(0) + ' %';
+      span.textContent = (b.lo[0]*100).toFixed(0) + '–' + (b.hi[0]*100).toFixed(0) + '%';
       span.title = b.note;
     }).catch(() => {});
   }
@@ -10726,9 +10749,9 @@ function enhanceMultiSelect(sel){
   function pct(x){
     if (x == null || !isFinite(x)) return '—';
     const n = x * 100;
-    if (n >= 99.95) return '100\u00A0%';
-    if (n < 0.05) return '0\u00A0%';
-    return n.toFixed(1) + '\u00A0%';
+    if (n >= 99.95) return '100%';
+    if (n < 0.05) return '0%';
+    return n.toFixed(1) + '%';
   }
   function curve(v1, v2, t0, key){
     if (!(v1 < 0) || !isFinite(v2) || !isFinite(t0) || v2 <= 0) return null;
@@ -10816,7 +10839,7 @@ function enhanceMultiSelect(sel){
     const band = rec.band && rec.band.ok ? rec.band : null;
     const ci = (band && band.lo[0] != null && band.hi[0] != null)
       ? ('<span class="sh-ci" title="' + esc(band.note || band.label) + '">'
-         + (band.lo[0]*100).toFixed(0) + '–' + (band.hi[0]*100).toFixed(0) + ' % · ' + esc(band.label) + '</span>')
+         + (band.lo[0]*100).toFixed(0) + '–' + (band.hi[0]*100).toFixed(0) + '% · ' + esc(band.label) + '</span>')
       : '';
     const flag = (typeof rankFlagHtml === 'function') ? rankFlagHtml(flagName || name) : '';
     return '<tr class="sh-agg" data-agg="' + esc(name) + '">'
@@ -11013,8 +11036,15 @@ function enhanceMultiSelect(sel){
         : variantLabelOf(r.c);
       const more = (asOf ? 'As of ' + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
+      // "est." when this window's BEV holds an estimated part (shares.json `est`
+      // ranges of window ends, from the CSV notes "BEV incl. est. N").
+      const T = k => (window.__bevT && window.__bevT(k)) || '';
+      const estHit = Array.isArray(r.c.est) && r.c.est.some(rg => r.asOf >= rg[0] && r.asOf <= rg[1]);
+      const estMark = estHit
+        ? ' <abbr class="sh-est" title="' + esc(T('shares.est.tip') || 'This window\'s BEV share includes an estimated part.') + '">' + esc(T('shares.est') || 'est.') + '</abbr>'
+        : '';
       const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(rankNbsp(r.c.country))
-        + dagger
+        + dagger + estMark
         + (showVar ? '<span class="sh-variant rank-variant">' + esc(compact) + '</span>' : '')
         + '</span>'
         + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '')
@@ -11280,9 +11310,9 @@ function enhanceMultiSelect(sel){
       return String(country||'').toLowerCase().replace(/['']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     }
     function citeLine(){
-      const el = document.querySelector('#tab-shares [data-cite]');
-      const t = el ? el.innerText.replace(/\s*Copy\s*$/,'').replace(/\s+/g,' ').trim() : '';
-      return t || 'Source: Raphael Wellmann, BEV Trajectory Gallery. Charts and fits CC BY 4.0.';
+      // Always English: the cards are English even when the UI is German.
+      if (typeof window.__bevCiteEn === 'function') return window.__bevCiteEn();
+      return 'Source: Raphael Wellmann, BEV Trajectory Gallery. Charts and fits CC BY 4.0. Figures: national sources.';
     }
     function fmtPct(v){
       return (Math.round((v||0)*1000)/10).toFixed(1) + '%';
@@ -11761,7 +11791,7 @@ renderTable();
     return k*invLambda*Math.pow(u,k-1)*Math.exp(-Math.pow(u,k)); 
   }
   function yx(r,y){ const v1=normNumber(r.v1), v2=normNumber(r.v2), t0=getT0Years(r); const res=inv_x_years(y,v1,v2,t0); return (res&&isFinite(res.x))?res.x:NaN; }
-  function fmtYearsMonths(dYears){ if(!isFinite(dYears)) return '—'; const totalM=Math.round(Math.abs(dYears)*12); const years=Math.floor(totalM/12); const months=totalM%12; const parts=[]; if(years) parts.push(`${years}y`); if(months||!years) parts.push(`${months}m`); return parts.join('\u00A0');}
+  function fmtYearsMonths(dYears){ if(!isFinite(dYears)) return '—'; const totalM=Math.round(Math.abs(dYears)*12); const years=Math.floor(totalM/12); const months=totalM%12; const parts=[]; if(years) parts.push(`${years}y`); if(months||!years) parts.push(`${months}m`); return parts.join(' ');}
   function makeVariantOptions(rows){ const rawBases=new Set(); rows.forEach(r=>{ const p=extractVariantParts(r.variant||''); if(p.base) rawBases.add(p.base); }); const sel=document.getElementById('variantMultiD'); sel.innerHTML=''; const seen=new Set(); [...rawBases].sort((a,b)=>a.localeCompare(b)).forEach(base=>{ const canon=normalizeBase(base); if(!canon||seen.has(canon)) return; if(isHiddenLeftoverVariant(canon)||isHiddenLeftoverVariant(base)) return; seen.add(canon); const opt=document.createElement('option'); opt.value=canon; opt.textContent=displayLabelFromBase(base); if(canon==='whole') opt.selected=true; sel.appendChild(opt); }); enhanceMultiSelect(sel); }
   function computeDurations(rows){ const fromPct=Math.max(1,Math.min(98,Number(document.getElementById('customFrom').value)||25)); const toPct=Math.max(fromPct+1,Math.min(99,Number(document.getElementById('customTo').value)||75)); function normDur(d){ if(!isFinite(d)) return {text:'—',val:null}; return {text:fmtYearsMonths(d),val:d}; } const NO_TRANS='shows no transition'; return rows.filter(r=>!rowIsUnreliableFit(r)).map(r=>{ const noTransition = rowHasNoTransition(r); const x10=yx(r,0.10), x20=yx(r,0.20), x80=yx(r,0.80), x90=yx(r,0.90); const xf=yx(r,fromPct/100), xt=yx(r,toPct/100); const d2080=normDur(x80-x20); const d1090=normDur(x90-x10); const dC=normDur(xt-xf); const sNum=slopeAtInflection(r.v1,r.v2); const speedText = noTransition ? NO_TRANS : (isFinite(sNum)?((sNum*100).toFixed(2)+' pp/year'):'—'); const speedVal  = (noTransition || !isFinite(sNum)) ? null : sNum; const p=extractVariantParts(r.variant||''); return { country:r.country||'', variant:r.variant||'', variantBaseCanonical:normalizeBase(p.base||''), d2080_text:noTransition?NO_TRANS:d2080.text,_d2080:noTransition?null:d2080.val, d1090_text:noTransition?NO_TRANS:d1090.text,_d1090:noTransition?null:d1090.val, dC_text:noTransition?NO_TRANS:dC.text,_dC:noTransition?null:dC.val, speed_text:speedText, _speed:speedVal, _noTrans:noTransition, data_per:getDataPer(r), _periodSort:Date.parse((getDataPer(r)||'')+'-01')||0 }; }); }
   function renderDurations(rows){
@@ -16750,11 +16780,11 @@ const FAQ_DATA = [
       'All three assume the S-curve shape is right. They do not cover a policy shock or a stall that changes the shape. A fit the gallery marks as <em>Volatile curve</em> or <em>Unreliable fit</em> gets no band, and neither does a series whose data keep deviating from the curve in one direction for years (a poor fit) or one that is too short (fewer than 48 data points) — the note under the chart says which. For a group (EU, Big Markets, \u2026) the members\u2019 bands are combined as if they were independent, which is exact for one country and an approximation for groups. The bands are shown for BEV only, and in Compare only with up to three series.',
       'The full explanation, the maths and how the bands were tested: <a href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener">docs/architecture/44-uncertainty-bands.md</a>.'
     ] },
-  { tag: 'general', label: 'General', q: 'What is the approx. 90 % band around World and EU?',
+  { tag: 'general', label: 'General', q: 'What is the approx. range around World and EU?',
     answers: [
-      'An <b>approximate 90 % band</b> around the live World and EU aggregates — on the Trends hero (shaded around those two curves), in Shares in Modelled mode (a quiet range on the pinned World and EU rows), and on the Standings summary for World as a small range next to the observed TTM. It is labelled approximate on purpose: it is not a formal profile-likelihood CI of a world fit.',
-      '<b>Fit uncertainty.</b> For the modelled curve it reuses the existing per-country 95 % confidence bands (the same files Builder and Compare use), scales them to 90 %, and combines them with the same volume weights as the aggregate, treating members as independent — the same combination already used for an EU or World group in Builder.',
-      '<b>Coverage uncertainty.</b> The catalogued New Cars weights cover only part of the 2025 world passenger-car market (the same ~91.7 million figure the Builder already prints, today a little under 80 %). The uncatalogued share is placed at 0 % on the low side and at the 90th percentile of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero there.',
+      'An <b>approximate range</b> around the live World and EU aggregates — on the Trends hero (shaded around those two curves), in Shares in Modelled mode (a quiet range on the pinned World and EU rows), and on the Standings summary for World as a small range next to the observed TTM. It is called a range, not a 90% band, on purpose: only the fit part is a 90% interval; the coverage part is a deterministic bound (0% to the 90th percentile of catalogued countries for the uncatalogued market), so the whole is not a confidence interval of a world fit.',
+      '<b>Fit uncertainty.</b> For the modelled curve it reuses the existing per-country 95% confidence bands (the same files Builder and Compare use), scales them to 90%, and combines them with the same volume weights as the aggregate, treating members as independent — the same combination already used for an EU or World group in Builder.',
+      '<b>Coverage uncertainty.</b> The catalogued New Cars weights cover only part of the 2025 world passenger-car market (the same ~91.7 million figure the Builder already prints, today a little under 80%). The uncatalogued share is placed at 0% on the low side and at the 90th percentile of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero there. This part is a bound, not a probability.',
       '<b>Observed TTM</b> (the Standings number) has no fit uncertainty, only coverage. If that coverage bound is narrower than 0.3 percentage points it is omitted. World is wide enough to show; EU typically is not.',
       'The full write-up: <a href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener">docs/architecture/44-uncertainty-bands.md</a>, section 11.'
     ] },
@@ -20010,7 +20040,7 @@ document.addEventListener('click', (e) => {
       '<b>Steps</b> observed trailing-12-month (TTM) BEV share — the share of new cars registered that are battery-electric — for Norway, China and the highlighted market, each dated at the '+
       '<b>centre</b> of its twelve-month window — which is why they end about half a year before the dotted '+
       '&ldquo;latest data&rdquo; line. <b>Solid</b> fitted trajectory, <b>dashed</b> projection. '+
-      (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. 90&nbsp;% band</b> — member-curve uncertainty, plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
+      (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. range</b> — member-curve uncertainty (90%), plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
       'Sources: '+(srcs.length===1?esc(srcs[0]):'national ministries')+
       (latest?' · Data through '+esc(monthName(latest)):'')+
       ' · Generalized S-curve fit.';
