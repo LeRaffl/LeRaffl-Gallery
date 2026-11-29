@@ -4992,6 +4992,15 @@ const VIEW_START_YEAR = 2015;
           <label>&nbsp;</label>
           <button type="button" class="btn" id="sharesPlay" hidden>Play</button>
         </div>
+        <div class="export-box">
+          <details>
+            <summary>Export</summary>
+            <div class="export-actions">
+              <button type="button" class="btn" id="exportSharesCountryPng">Country card</button>
+              <button type="button" class="btn" id="exportSharesStandingsPng">Standings card</button>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
     <div class="container tablepad">
@@ -7234,6 +7243,177 @@ const QR = (() => {
   }
   return { encode };
 })();
+
+/* Standings / country social cards, 1080×1350, flyer family (paper #fdfdfc,
+   Source Serif 4, Public Sans, BEV #3d9a68). Always light, even in dark mode.
+   Drawn on a canvas so the PNG is produced in the browser. */
+const SHARES_CARD = { W: 1080, H: 1350, paper: '#fdfdfc', ink: '#1a1a18',
+  muted: '#5c5a53', bev: '#3d9a68', phev: '#6f9ed4', rest: '#c7c3b7',
+  big: '#2c7a50', line: '#e8e6e0', footer: '#8a877e' };
+
+function sharesCardFlagUrl(flag){
+  if (!flag) return '';
+  return new URL('assets/flags/' + flag, location.href).href;
+}
+function loadCardImage(src){
+  return new Promise(resolve => {
+    if (!src){ resolve(null); return; }
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+async function readyCardFonts(){
+  if (!document.fonts || !document.fonts.load) return;
+  try {
+    await Promise.all([
+      document.fonts.load('600 132px "Source Serif 4"'),
+      document.fonts.load('400 28px "Public Sans"'),
+      document.fonts.ready
+    ]);
+  } catch (e) {}
+}
+function drawCardBar(ctx, x, y, w, h, bev, phev){
+  const rest = Math.max(0, 1 - (bev||0) - (phev||0));
+  let xx = x;
+  const segs = [[bev, SHARES_CARD.bev],[phev, SHARES_CARD.phev],[rest, SHARES_CARD.rest]];
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x,y,w,h,6) : ctx.rect(x,y,w,h);
+  ctx.save(); ctx.clip();
+  segs.forEach(([v, col]) => {
+    const ww = w * Math.max(0, v||0);
+    ctx.fillStyle = col; ctx.fillRect(xx, y, ww, h); xx += ww;
+  });
+  ctx.restore();
+}
+function drawCardQr(ctx, text, x, y, size){
+  if (!text || typeof QR === 'undefined') return;
+  try {
+    const q = QR.encode(text);
+    const px = size / q.size;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x - 8, y - 8, size + 16, size + 16);
+    ctx.fillStyle = '#111';
+    for (let r = 0; r < q.size; r++)
+      for (let c = 0; c < q.size; c++)
+        if (q.matrix[r][c]) ctx.fillRect(x + c*px, y + r*px, px+0.05, px+0.05);
+  } catch (e) {}
+}
+function drawCardFooter(ctx, cite, briefUrl){
+  const C = SHARES_CARD;
+  ctx.fillStyle = C.line; ctx.fillRect(64, C.H - 96, C.W - 128, 1);
+  ctx.fillStyle = C.footer;
+  ctx.font = '18px "Public Sans", system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(cite || '', 64, C.H - 54);
+  if (briefUrl){
+    const short = briefUrl.replace(/^https:\/\//, '');
+    ctx.font = '16px "Public Sans", system-ui, sans-serif';
+    ctx.fillText(short, 64, C.H - 28);
+  }
+}
+async function renderSharesCountryCard(p){
+  await readyCardFonts();
+  const C = SHARES_CARD;
+  const canvas = document.createElement('canvas');
+  canvas.width = C.W; canvas.height = C.H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, C.W, C.H);
+  const flag = await loadCardImage(p.flagSrc);
+  if (flag) ctx.drawImage(flag, 64, 72, 72, 48);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 44px "Source Serif 4", Georgia, serif';
+  ctx.fillText(p.country || '', flag ? 152 : 64, 110);
+  ctx.fillStyle = C.muted;
+  ctx.font = '500 18px "Public Sans", system-ui, sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0.08em';
+  const kicker = p.modelled
+    ? 'BATTERY-ELECTRIC SHARE, FITTED CURVE'
+    : 'BATTERY-ELECTRIC SHARE OF NEW CARS';
+  ctx.fillText(kicker, 64, 200);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  const pct = (Math.round((p.bev || 0) * 1000) / 10).toFixed(1) + '%';
+  ctx.fillStyle = C.big;
+  ctx.font = '600 168px "Source Serif 4", Georgia, serif';
+  ctx.fillText(pct, 64, 380);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 26px "Public Sans", system-ui, sans-serif';
+  const asOf = p.modelled
+    ? ('Extrapolation, not a forecast  ·  ' + (p.asOf || ''))
+    : ('Trailing 12 months to ' + (p.asOf || ''));
+  ctx.fillText(asOf, 64, 440);
+  drawCardBar(ctx, 64, 490, C.W - 128, 36, p.bev, p.phev);
+  ctx.font = '400 20px "Public Sans", system-ui, sans-serif';
+  ctx.fillStyle = C.bev; ctx.fillText('Battery electric', 64, 560);
+  ctx.fillStyle = C.phev; ctx.fillText('Plug-in hybrid', 340, 560);
+  ctx.fillStyle = C.rest; ctx.fillText('The rest', 600, 560);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 36px "Source Serif 4", Georgia, serif';
+  const rank = (p.rank && p.total) ? ('#' + p.rank + ' of ' + p.total) : '';
+  ctx.fillText(rank, 64, 680);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 24px "Public Sans", system-ui, sans-serif';
+  const cmp = [p.world != null ? ('World  ' + p.world) : '', p.eu != null ? ('EU  ' + p.eu) : '']
+    .filter(Boolean).join('    ');
+  if (cmp) ctx.fillText(cmp, 64, 730);
+  if (p.briefUrl) drawCardQr(ctx, p.briefUrl, C.W - 64 - 180, 900, 180);
+  drawCardFooter(ctx, p.cite, p.briefUrl);
+  return canvas;
+}
+async function renderSharesStandingsCard(p){
+  await readyCardFonts();
+  const C = SHARES_CARD;
+  const canvas = document.createElement('canvas');
+  canvas.width = C.W; canvas.height = C.H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, C.W, C.H);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 52px "Source Serif 4", Georgia, serif';
+  ctx.fillText('Battery-electric share of new cars', 64, 120);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 24px "Public Sans", system-ui, sans-serif';
+  const sub = p.modelled
+    ? ('Extrapolation, not a forecast  ·  ' + (p.asOf || ''))
+    : (p.asOf || '');
+  ctx.fillText(sub, 64, 168);
+  const rows = p.rows || [];
+  const topY = 220;
+  const rowH = Math.min(84, (C.H - 360) / Math.max(rows.length, 1));
+  for (let i = 0; i < rows.length; i++){
+    const r = rows[i];
+    const y = topY + i * rowH;
+    if (r.isHome){
+      ctx.fillStyle = 'rgba(44,122,80,0.06)';
+      ctx.fillRect(48, y - 8, C.W - 96, rowH);
+    }
+    ctx.fillStyle = C.muted;
+    ctx.font = '500 22px "Public Sans", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(String(r.rank), 64, y + 36);
+    const flag = await loadCardImage(r.flagSrc);
+    if (flag) ctx.drawImage(flag, 128, y + 14, 42, 28);
+    ctx.fillStyle = C.ink;
+    ctx.font = '600 28px "Public Sans", system-ui, sans-serif';
+    ctx.fillText(r.country, flag ? 184 : 128, y + 38);
+    drawCardBar(ctx, 520, y + 18, 320, 22, r.bev, r.phev);
+    ctx.fillStyle = C.ink;
+    ctx.font = '600 28px "Public Sans", system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText((Math.round((r.bev||0)*1000)/10).toFixed(1) + '%', C.W - 64, y + 38);
+    ctx.textAlign = 'left';
+  }
+  drawCardFooter(ctx, p.cite, 'https://leraffl.github.io/LeRaffl-Gallery/#shares');
+  return canvas;
+}
+function downloadSharesCard(canvas, filename){
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+window.__bevRenderSharesCountryCard = renderSharesCountryCard;
+window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
+
 
 
 /* ── Raw Data tab ────────────────────────────────────────────────────────────
@@ -10761,6 +10941,103 @@ function enhanceMultiSelect(sel){
       // setInterval, not rAF: headless WebKit and background tabs starve rAF.
       if (!playTimer) playTimer = setInterval(playStep, 250);
     });
+    function homeName(){
+      if (typeof window.__bevRankHomeName === 'function'){
+        try { return window.__bevRankHomeName() || ''; } catch (e) {}
+      }
+      if (typeof window.__bevHomeCountry === 'function'){
+        try { return window.__bevHomeCountry() || ''; } catch (e) {}
+      }
+      return '';
+    }
+    function slugOf(country){
+      if (typeof SOURCE_PAGES !== 'undefined' && SOURCE_PAGES[country]) return SOURCE_PAGES[country];
+      return String(country||'').toLowerCase().replace(/['']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    }
+    function citeLine(){
+      const el = document.querySelector('#tab-shares [data-cite]');
+      const t = el ? el.innerText.replace(/\s*Copy\s*$/,'').replace(/\s+/g,' ').trim() : '';
+      return t || 'Source: Raphael Wellmann, BEV Trajectory Gallery. Charts and fits CC BY 4.0.';
+    }
+    function fmtPct(v){
+      return (Math.round((v||0)*1000)/10).toFixed(1) + '%';
+    }
+    function rankedRows(){
+      const rows = ((frame().rows) || []).slice();
+      rows.sort((a, b) => (b.bev || 0) - (a.bev || 0) || a.c.country.localeCompare(b.c.country));
+      return rows;
+    }
+    function cardPayload(){
+      const f = frame();
+      const rows = rankedRows();
+      const home = homeName();
+      const homeRow = rows.find(r => r.c && r.c.country === home) || rows[0];
+      if (!homeRow) return null;
+      function aggregatePct(kind){
+        try {
+          const members = kind === 'EU' ? window.__bevEuMembers : window.__bevWorldMembers;
+          if (!members || !members.length || typeof window.__bevWeightedTtm !== 'function') return null;
+          const v = window.__bevWeightedTtm(members, 'whole');
+          if (!isFinite(v)) return null;
+          return fmtPct(v);
+        } catch (e) { return null; }
+      }
+      const worldTile = document.getElementById('standingsHeroWorld');
+      const euTile = document.getElementById('standingsHeroEu');
+      const worldTxt = (!f.model && aggregatePct('World')) || (worldTile && !worldTile.hidden ? ((worldTile.innerText.match(/(\d+[\.,]\d+\s*%)/)||[])[1]||null) : null);
+      const euTxt = (!f.model && aggregatePct('EU')) || (euTile && !euTile.hidden ? ((euTile.innerText.match(/(\d+[\.,]\d+\s*%)/)||[])[1]||null) : null);
+      const slug = slugOf(homeRow.c.country);
+      const hasBrief = typeof SOURCE_PAGES !== 'undefined' && SOURCE_PAGES[homeRow.c.country];
+      return {
+        country: homeRow.c.country,
+        flagSrc: sharesCardFlagUrl(homeRow.c.flag),
+        bev: homeRow.bev, phev: homeRow.phev,
+        asOf: (typeof monthLabel === 'function' ? monthLabel(f.key) : f.key),
+        rank: rows.indexOf(homeRow) + 1,
+        total: rows.length,
+        world: worldTxt, eu: euTxt,
+        modelled: !!f.model,
+        briefUrl: hasBrief
+          ? ('https://leraffl.github.io/LeRaffl-Gallery/sources/flyer/' + slug + '.html')
+          : 'https://leraffl.github.io/LeRaffl-Gallery/#shares',
+        cite: citeLine()
+      };
+    }
+    function standingsPayload(){
+      const f = frame();
+      const rows = rankedRows();
+      const home = homeName();
+      const take = [];
+      rows.forEach((r, i) => {
+        if (i < 10 || (r.c && r.c.country === home)) {
+          take.push({
+            rank: i + 1,
+            country: r.c.country,
+            flagSrc: sharesCardFlagUrl(r.c.flag),
+            bev: r.bev, phev: r.phev,
+            isHome: r.c.country === home
+          });
+        }
+      });
+      return {
+        asOf: (typeof monthLabel === 'function' ? monthLabel(f.key) : f.key),
+        modelled: !!f.model,
+        rows: take,
+        cite: citeLine()
+      };
+    }
+    const btnC = $('exportSharesCountryPng');
+    const btnS = $('exportSharesStandingsPng');
+    if (btnC) btnC.addEventListener('click', () => {
+      const p = cardPayload(); if (!p) return;
+      renderSharesCountryCard(p).then(cv => downloadSharesCard(cv, 'bev-share-' + (p.country||'country').toLowerCase().replace(/\s+/g,'-') + '.png'));
+    });
+    if (btnS) btnS.addEventListener('click', () => {
+      const p = standingsPayload();
+      renderSharesStandingsCard(p).then(cv => downloadSharesCard(cv, 'bev-standings.png'));
+    });
+    window.__bevSharesCardPayload = cardPayload;
+    window.__bevSharesStandingsPayload = standingsPayload;
     draw();
   }
 
