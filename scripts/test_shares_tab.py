@@ -11,6 +11,7 @@ checks = {
     "family map": "shares:'rankings'",
     "primary rankings link": 'href="#shares" class="tablink nav-primary-link" data-nav="rankings"',
     "loads shares.json": "sources/shares.json",
+    "fetch bypasses base href": "new URL('sources/shares.json', location.href)",
     "observed default": 'data-mode="obs" class="on"',
     "projection mode": 'data-mode="proj"',
     "month labels not decimal": "monthLabel",

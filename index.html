@@ -9313,7 +9313,10 @@ function enhanceMultiSelect(sel){
   }
   function flagHtml(c){
     if (!c.flag) return '';
-    return '<img class="sh-flag" alt="" src="assets/flags/' + c.flag + '">';
+    // Resolve against location.href, not <base href>, so a local preview
+    // does not go looking on the published site (see loadSchedule).
+    const src = new URL('assets/flags/' + c.flag, location.href).href;
+    return '<img class="sh-flag" alt="" src="' + src + '">';
   }
 
   function draw(){
@@ -9524,7 +9527,13 @@ function enhanceMultiSelect(sel){
   }
 
   function load(){
-    const urls = ['./sources/shares.json', 'sources/shares.json'];
+    // Same two-candidate dance as loadSchedule(): the page's <base href>
+    // points at the published site, so a bare relative fetch 404s on a
+    // local preview (and would miss this PR's new file until it lands).
+    const urls = [
+      new URL('sources/shares.json', location.href).href,
+      'sources/shares.json',
+    ];
     (function next(i){
       if (i >= urls.length){
         const m = $('sharesMount');
