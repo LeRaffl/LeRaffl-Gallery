@@ -3712,6 +3712,84 @@ select.country-field,
 /* Submit: three columns made the Country select ~111px wide on phones. */
 @media (max-width:600px){ .sd-grid{ grid-template-columns:1fr; } }
 
+
+/* Shared ranking-table chrome (Shares, Thresholds, Durations).
+   Typography, row height, flags, sticky headers and mobile
+   column disclosure live here so the four tables stay in step. */
+#sharesMount table,
+#thresholdsMount table,
+#durationsMount table,
+.rank-table{
+  width:100%;
+  border-collapse:collapse;
+  font-variant-numeric:tabular-nums;
+}
+#sharesMount thead th,
+#thresholdsMount thead th,
+#durationsMount thead th,
+.rank-table thead th{
+  position:sticky;top:0;z-index:2;
+  background:var(--surface-2);
+  box-shadow:0 1px 0 var(--line-3);
+  font-weight:600;font-size:12px;letter-spacing:.02em;
+  color:var(--muted);text-align:left;
+  padding:10px 12px;
+}
+#sharesMount td,
+#thresholdsMount td,
+#durationsMount td,
+.rank-table td{
+  padding:9px 12px;
+  vertical-align:middle;
+  font-size:13.5px;
+  border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));
+}
+#sharesMount th.sortable,
+#thresholdsMount th.sortable,
+#durationsMount th.sortable{cursor:pointer}
+.rank-num,
+#sharesMount .sh-num,
+#thresholdsMount .num,
+#durationsMount .num{
+  font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;
+}
+.rank-country,
+#sharesMount .sh-country{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.rank-flag,
+#sharesMount .sh-flag{
+  width:18px;height:12px;object-fit:cover;border-radius:1px;
+  box-shadow:inset 0 0 0 1px rgba(26,26,24,.16);flex:0 0 auto;
+}
+.rank-row-more{display:none;margin-top:3px;font-size:11px;color:var(--muted);font-weight:400;line-height:1.35;white-space:normal;max-width:28ch}
+@media (max-width:700px){
+  .rank-col-secondary,
+  #sharesMount .col-tags,
+  #thresholdsMount .col-tags,
+  #durationsMount .col-tags{display:none !important}
+  .rank-row-more{display:block}
+  #sharesMount table,
+  #thresholdsMount table,
+  #durationsMount table,
+  .rank-table{min-width:0 !important;width:100%}
+  #sharesMount th, #sharesMount td,
+  #thresholdsMount th, #thresholdsMount td,
+  #durationsMount th, #durationsMount td{padding:8px 8px}
+  .sh-bar{min-width:0;width:100%}
+  #tab-thresholds .rank-col-point{display:none !important}
+  #tab-thresholds .tablecard th,
+  #tab-thresholds .tablecard td,
+  #tab-durations .tablecard th,
+  #tab-durations .tablecard td{width:auto;min-width:0}
+  #tab-thresholds .tablecard th.col-tags,
+  #tab-thresholds .tablecard td.col-tags,
+  #tab-durations .tablecard th.col-tags,
+  #tab-durations .tablecard td.col-tags,
+  #tab-speed .tablecard th.col-tags,
+  #tab-speed .tablecard td.col-tags{min-width:0;width:auto}
+}
+
 /* Shares tab (Rankings): observed TTM bars, modelled (extrapolated) slider. */
 #tab-shares .rank-lede{min-height:2.6em;margin:10px 0 0}
 #tab-shares .rank-legend{min-height:1.45em;margin:8px 0 0}
@@ -3737,8 +3815,8 @@ select.country-field,
 .sh-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .sh-asof{color:var(--muted);font-size:12px;white-space:nowrap}
 .sh-asof.is-current{color:transparent}
-#sharesMount{overflow:auto;-webkit-overflow-scrolling:touch}
-#sharesMount table{min-width:32rem}
+#sharesMount,#thresholdsMount,#durationsMount{overflow:auto;-webkit-overflow-scrolling:touch}
+@media (min-width:701px){#sharesMount table{min-width:28rem}}
 #sharesMount table td,#sharesMount table th{vertical-align:middle}
 #sharesMount thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);box-shadow:0 1px 0 var(--line-3)}
 #sharesMount th.sortable{cursor:pointer}
@@ -8876,6 +8954,32 @@ function rankRegionOf(country){
   const c = String(country || '');
   return map[c] || map[rankRegionBase(c)] || 'Other';
 }
+
+function rankMonthLabel(key){
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(key || '').trim());
+  if (!m) return key || '';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[+m[2]-1] + ' ' + m[1];
+}
+function rankFlagSlug(country){
+  const pairs = [['ü','ue'],['ö','oe'],['ä','ae'],['ß','ss'],['Ü','Ue'],['Ö','Oe'],['Ä','Ae'],['ı','i'],['İ','I'],['ş','s'],['Ş','S'],['ğ','g'],['Ğ','G'],['ç','c'],['Ç','C']];
+  let text = String(country || '');
+  pairs.forEach(([a, b]) => { text = text.split(a).join(b); });
+  return text.replace(/[^A-Za-z0-9]+/g, '_').toLowerCase().replace(/^_|_$/g, '');
+}
+function rankFlagHtml(country){
+  const slug = rankFlagSlug(country);
+  if (!slug) return '';
+  const src = new URL('assets/flags/' + slug + '.png', location.href).href;
+  return '<img class="rank-flag" alt="" src="' + src + '" onerror="this.remove()">';
+}
+function rankCountryCell(country, extraHtml){
+  const esc = (typeof escapeHtml === 'function')
+    ? escapeHtml
+    : (s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));
+  return '<span class="rank-country">' + rankFlagHtml(country) + esc(country) + (extraHtml || '') + '</span>';
+}
+
 function fillRankRegionSelect(sel, rows){
   if (!sel) return;
   const keep = sel.value;
@@ -9392,7 +9496,7 @@ function enhanceMultiSelect(sel){
     // Resolve against location.href, not <base href>, so a local preview
     // does not go looking on the published site (see loadSchedule).
     const src = new URL('assets/flags/' + c.flag, location.href).href;
-    return '<img class="sh-flag" alt="" src="' + src + '">';
+    return '<img class="rank-flag sh-flag" alt="" src="' + src + '">';
   }
 
   function draw(){
@@ -9407,16 +9511,18 @@ function enhanceMultiSelect(sel){
       const asOf = r.current ? '' : monthLabel(r.asOf);
       const vkey = variantOf(r.c);
       const showVar = manyVariants || vkey !== 'whole';
-      const countryCell = '<span class="sh-country">' + flagHtml(r.c) + esc(r.c.country)
+      const more = (asOf ? 'As of ' + asOf : '') + (showVar ? ((asOf ? ' · ' : '') + variantLabelOf(r.c)) : '');
+      const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(r.c.country)
         + (showVar ? '<span class="sh-variant">' + esc(variantLabelOf(r.c)) + '</span>' : '')
-        + '</span>';
+        + '</span>'
+        + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '');
       body += '<tr data-country="' + esc(r.c.country) + '" data-variant="' + esc(vkey) + '">'
-        + '<td class="sh-num">' + (i+1) + '</td>'
+        + '<td class="rank-num sh-num">' + (i+1) + '</td>'
         + '<td>' + countryCell + '</td>'
         + '<td>' + barHtml(r) + '</td>'
-        + '<td class="sh-num">' + pct(r.bev) + '</td>'
-        + '<td class="sh-asof' + (r.current ? ' is-current' : '') + '">' + esc(asOf) + '</td>'
-        + '<td><div class="tag-stack" data-tag-country="' + esc(tagCountryOf(r.c)) + '"></div></td>'
+        + '<td class="rank-num sh-num">' + pct(r.bev) + '</td>'
+        + '<td class="sh-asof rank-col-secondary' + (r.current ? ' is-current' : '') + '">' + esc(asOf) + '</td>'
+        + '<td class="col-tags"><div class="tag-stack" data-tag-country="' + esc(tagCountryOf(r.c)) + '"></div></td>'
         + '</tr>';
     });
     const th = (k, cls, label) => {
@@ -9425,12 +9531,12 @@ function enhanceMultiSelect(sel){
         + (on ? (sortAsc ? 'ascending' : 'descending') : 'none') + '">' + label + '</th>';
     };
     const aria = 'Trailing-12-month battery-electric share of ' + classPhrase();
-    mount.innerHTML = '<table class="tablecard__table" aria-label="' + esc(aria) + '"><thead><tr>'
-      + '<th class="sh-num" scope="col">#</th>'
+    mount.innerHTML = '<table class="tablecard__table rank-table" aria-label="' + esc(aria) + '"><thead><tr>'
+      + '<th class="rank-num sh-num" scope="col">#</th>'
       + th('country', '', 'Country')
       + '<th scope="col">Share</th>'
       + th('bev', 'sh-num', 'BEV')
-      + th('asOf', '', 'As of')
+      + th('asOf', 'rank-col-secondary', 'As of')
       + '<th scope="col">Tags</th>'
       + '</tr></thead><tbody>' + body + '</tbody></table>';
     mount.querySelectorAll('th.sortable').forEach(el => {
@@ -9739,9 +9845,9 @@ function renderThresholds(csvText){
           const dstr = yearsIndexToDate(res.x, baseDate, baseYear);
           if(dstr){
             const ts = Date.parse(dstr);
-            return { text: dstr, val: isFinite(ts) ? ts : null };
+            return { text: rankMonthLabel(dstr), val: isFinite(ts) ? ts : null };
           }
-          return { text: res.x.toFixed(2), val: Number(res.x) };
+          return { text: '—', val: null };
         }
 
         const f20 = fmt(r20);
@@ -9812,14 +9918,14 @@ function renderThresholds(csvText){
     }
 function headerHTML(){
   return `<thead><tr>
-    <th class="num">#</th>
+    <th class="rank-num num">#</th>
     <th class="sortable" data-key="country">Country</th>
-    <th class="sortable" data-key="val20">20%</th>
+    <th class="sortable rank-col-point" data-key="val20">20%</th>
     <th class="sortable" data-key="val50">50%</th>
-    <th class="sortable" data-key="val80">80%</th>
-    <th class="sortable" data-key="custom">Custom</th>
-    <th class="sortable" data-key="data_per">Data per</th>
-    <th class="sortable" data-key="variant">Variant</th>
+    <th class="sortable rank-col-point" data-key="val80">80%</th>
+    <th class="sortable rank-col-secondary" data-key="custom">Custom</th>
+    <th class="sortable rank-col-secondary" data-key="data_per">Data per</th>
+    <th class="sortable rank-col-secondary" data-key="variant">Variant</th>
     <th class="col-tags">Tags</th>
   </tr></thead>`;
 }
@@ -9827,15 +9933,15 @@ function headerHTML(){
 const TODAY_TS = Date.now();
 const RED_80_TS = Date.parse('2035-01-01');
 
-function tdWithClass(text, ts, is80 = false){
-  let cls = '';
-
+function tdWithClass(text, ts, is80 = false, extraCls = ''){
+  const bits = [];
+  if(extraCls) bits.push(extraCls);
   if(ts != null && isFinite(ts)){
-    if(ts < TODAY_TS) cls = 'past';
-    if(is80 && ts > RED_80_TS) cls = 'late';
+    if(ts < TODAY_TS) bits.push('past');
+    if(is80 && ts > RED_80_TS) bits.push('late');
   }
-
-  return `<td class="${cls}">${text}</td>`;
+  const cls = bits.join(' ');
+  return `<td${cls ? ` class="${cls}"` : ''}>${text}</td>`;
 }
 
 function bodyHTML(){
@@ -9844,15 +9950,22 @@ function bodyHTML(){
   return `<tbody>${filtered.map((r,i)=>{
     const v = String(r.variant || '').trim();
     const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
+    const more = [
+      r.val20 && r.val20 !== '—' ? '20% · ' + r.val20 : '',
+      r.val80 && r.val80 !== '—' ? '80% · ' + r.val80 : '',
+      r.custom && r.custom !== '—' ? 'Custom · ' + r.custom : '',
+      r.data_per ? 'As of ' + rankMonthLabel(r.data_per) : '',
+      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? (typeof displayLabelFromBase === 'function' ? displayLabelFromBase(r.variant) : r.variant) : ''
+    ].filter(Boolean).join(' · ');
     return `<tr data-country="${escapeHtml(r.country)}">
-    <td class="num">${i+1}</td>
-    <td>${escapeHtml(r.country)}${usedInWholeMark(r.country, r.variant)}</td>
-    ${tdWithClass(r.val20, r._v20)}
+    <td class="rank-num num">${i+1}</td>
+    <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant))}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
+    ${tdWithClass(r.val20, r._v20, false, 'rank-col-point')}
     ${tdWithClass(r.val50, r._v50)}
-    ${tdWithClass(r.val80, r._v80, true)}
-    ${tdWithClass(r.custom, r._vc)}
-    <td class="data-per-col">${r.data_per || ''}</td>
-    <td class="variant-col">${displayVariantChip(r.variant)}</td>
+    ${tdWithClass(r.val80, r._v80, true, 'rank-col-point')}
+    ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary')}
+    <td class="data-per-col rank-col-secondary">${r.data_per ? rankMonthLabel(r.data_per) : ''}</td>
+    <td class="variant-col rank-col-secondary">${displayVariantChip(r.variant)}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
   </tr>`;}).join('')}</tbody>`;
 }
@@ -9862,7 +9975,7 @@ function renderTable(){
   doSort();
 
   mount.classList.add('tablecard');
-  mount.innerHTML = `<table class="tablecard__table">${headerHTML()}${bodyHTML()}</table>`;
+  mount.innerHTML = `<table class="tablecard__table rank-table">${headerHTML()}${bodyHTML()}</table>`;
   if (typeof window.__bevMarkRankHome === 'function') {
     try { window.__bevMarkRankHome(mount); } catch (e) {}
   }
@@ -10002,33 +10115,39 @@ renderTable();
     function filtered(){ const s=selected(); if(s.size===0) return []; const inRegion=rankRegionMatcher(regionEl?regionEl.value:''); return data.filter(r=>s.has(r.variantBaseCanonical||'') && inRegion(r.country)); }
     function sortNow(){ const arr=filtered(); arr.sort((a,b)=>{ const va=a[sortKey], vb=b[sortKey]; const aBad=(va==null||(typeof va==='number'&&!isFinite(va))); const bBad=(vb==null||(typeof vb==='number'&&!isFinite(vb))); if(aBad&&bBad) return 0; if(aBad) return 1; if(bBad) return -1; return va<vb?(sortAsc?-1:1):va>vb?(sortAsc?1:-1):0; }); return arr; }
     function head(){ return `<thead><tr>
-      <th class="num">#</th>
+      <th class="rank-num num">#</th>
       <th class="sortable" data-k="country">Country</th>
       <th class="sortable" data-k="_d2080">20→80%</th>
-      <th class="sortable" data-k="_d1090">10→90%</th>
-      <th class="sortable" data-k="_dC">Custom</th>
-      <th class="sortable" data-k="_speed" title="Steepest slope of the fitted curve, in percentage points (pp) of BEV share per year — the speed at the inflection point.">Numerical speed</th>
-      <th class="sortable" data-k="_periodSort">Data per</th>
-      <th class="sortable" data-k="variant">Variant</th>
+      <th class="sortable rank-col-secondary" data-k="_d1090">10→90%</th>
+      <th class="sortable rank-col-secondary" data-k="_dC">Custom</th>
+      <th class="sortable rank-col-secondary" data-k="_speed" title="Steepest slope of the fitted curve, in percentage points (pp) of BEV share per year — the speed at the inflection point.">Numerical speed</th>
+      <th class="sortable rank-col-secondary" data-k="_periodSort">Data per</th>
+      <th class="sortable rank-col-secondary" data-k="variant">Variant</th>
       <th class="col-tags">Tags</th>
     </tr></thead>`; }
     function body(arr){ 
       return `<tbody>${arr.map((r,i)=>{
         const v = String(r.variant || '').trim();
         const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
+        const more = [
+          r.d1090_text && r.d1090_text !== '—' ? '10→90% · ' + r.d1090_text : '',
+          r.dC_text && r.dC_text !== '—' ? 'Custom · ' + r.dC_text : '',
+          r.speed_text && r.speed_text !== '—' ? r.speed_text : '',
+          r.data_per ? 'As of ' + rankMonthLabel(r.data_per) : ''
+        ].filter(Boolean).join(' · ');
         return `<tr data-country="${escapeHtml(r.country)}">
-        <td class="num">${i+1}</td>
-        <td>${escapeHtml(r.country)}${usedInWholeMark(r.country, r.variant)}</td>
+        <td class="rank-num num">${i+1}</td>
+        <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant))}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
         <td>${r.d2080_text}</td>
-        <td>${r.d1090_text}</td>
-        <td>${r.dC_text}</td>
-        <td>${r.speed_text}</td>
-        <td class="data-per-col">${r.data_per}</td>
-        <td class="variant-col">${displayVariantChip(r.variant)}</td>
+        <td class="rank-col-secondary">${r.d1090_text}</td>
+        <td class="rank-col-secondary">${r.dC_text}</td>
+        <td class="rank-col-secondary">${r.speed_text}</td>
+        <td class="data-per-col rank-col-secondary">${r.data_per ? rankMonthLabel(r.data_per) : ''}</td>
+        <td class="variant-col rank-col-secondary">${displayVariantChip(r.variant)}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
-    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.innerHTML=`<table class="tablecard__table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); if (typeof window.__bevMarkRankHome === 'function') { try { window.__bevMarkRankHome(mount); } catch (e) {} } const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
+    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.innerHTML=`<table class="tablecard__table rank-table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); if (typeof window.__bevMarkRankHome === 'function') { try { window.__bevMarkRankHome(mount); } catch (e) {} } const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
     document.getElementById('applyDurBtn').addEventListener('click', draw); sel.addEventListener('change', draw);
     if(regionEl) regionEl.addEventListener('change', draw);
     ['customFrom','customTo'].forEach(id => document.getElementById(id).addEventListener('change', draw));
