@@ -2,12 +2,15 @@
 """Build the Shares table feed and the LLM-ready observed-share catalog.
 
 `sources/shares.json` is what the Rankings "Shares" tab reads (observed
-windows plus the fit coefficients the projection slider needs).
+windows plus the fit coefficients the Modelled slider needs, which
+extrapolates the fitted curve and is not a forecast).
 
 `data/derived/shares.json`, `shares.csv` and `shares.md` are the
 machine-readable catalog for preparing posts: observed trailing-12-month
-New-Car BEV shares only, no projections. Same windows as the tab, same
-empty-cell rule (unknown, never 0).
+BEV shares by country and vehicle class, no modelled or forecast values.
+Same windows as the tab, same empty-cell rule (unknown, never 0).
+schema_version 2 is one row per (country, variant); version 1 was
+New Cars only. Rank and laggard are within each variant.
 
 Usage:
   python3 scripts/build_shares.py            # write the files
@@ -29,8 +32,30 @@ DERIVED_JSON = DERIVED_DIR / "shares.json"
 DERIVED_CSV = DERIVED_DIR / "shares.csv"
 DERIVED_MD = DERIVED_DIR / "shares.md"
 
-SCHEMA_VERSION = 1
-SEGMENT = "New Cars"
+SCHEMA_VERSION = 2
+SEGMENT = "New Cars"  # default view; each catalog row has its own segment
+
+# Display labels match the rankings Variant filter (VARIANT_DISPLAY in
+# index.html). Leftover Custom / Non-Passenger series are excluded.
+VARIANT_LABEL = {
+    "Whole": "New Cars",
+    "Used": "Used Cars (imports)",
+    "Resale": "Used Cars (all registrations)",
+    "Private": "New Private Cars",
+    "Industry": "New Company Cars",
+    "Rental": "New Rental Cars",
+    "NonRental": "New Non-rental Cars",
+    "Vans": "New Vans",
+    "HDV": "New Heavy Trucks",
+    "Buses": "New Buses",
+    "Pickups": "New Pickups",
+    "2-Wheelers": "New 2-Wheelers",
+    "3-Wheelers": "New 3-Wheelers",
+    "4-Wheelers": "4-Wheelers (legacy model)",
+    "Wholesale": "Wholesale",
+}
+
+HIDDEN_VARIANT_KEYS = frozenset({"custom", "non-passenger", "nonpassenger"})
 
 # ISO 3166-1 alpha-2 for every gallery country name. UK is GB, USA is US,
 # Czechia is CZ, Türkiye is TR. A new country must be added here; the
@@ -58,12 +83,43 @@ ISO_ALPHA2 = {
 # The JSON does not need them; they live here so a test can pin the contract.
 
 
-def data_file_for(country: str) -> str | None:
-    """Path of the Whole CSV, relative to the repo, or None if missing."""
-    for name in (f"data/{country}.csv",):
-        if (REPO / name).is_file():
-            return name
-    return None
+def hidden_variant(variant: str) -> bool:
+    key = (variant or "").strip().lower().replace(" ", "-")
+    return key in HIDDEN_VARIANT_KEYS
+
+
+def variant_label(variant: str) -> str:
+    v = variant or "Whole"
+    return VARIANT_LABEL.get(v, v)
+
+
+def variant_key(variant: str) -> str:
+    """Canonical key, aligned with normalizeBase() in index.html."""
+    k = (variant or "Whole").strip().lower()
+    if k in {
+        "all", "total", "overall", "whole", "total market", "market total",
+        "entire", "entire market", "total vehicles", "fleet total",
+    }:
+        return "whole"
+    if k in {
+        "hdv", "heavy duty", "heavy-duty", "heavy duty vehicles",
+        "trucks", "truck", "commercial heavy", "heavy vehicles",
+    }:
+        return "hdv"
+    if k in {"bus", "buses"}:
+        return "buses"
+    if k in {"non rental", "non-rental", "nonrental"}:
+        return "nonrental"
+    return k
+
+
+def data_file_for(country: str, variant: str = "Whole") -> str | None:
+    """Path of the series CSV, relative to the repo, or None if missing."""
+    if variant in ("", "Whole", None):
+        name = f"data/{country}.csv"
+    else:
+        name = f"data/{country}_{variant}.csv"
+    return name if (REPO / name).is_file() else None
 
 
 def window_at(rows: list[dict], end_row: dict) -> tuple[float, float | None] | None:
@@ -136,20 +192,23 @@ def _finite(raw) -> float | None:
 def payload() -> dict:
     params = mc.read_keyed("params.csv")
     countries = []
-    last_ends: list[str] = []
-    for (country, variant), row in sorted(params.items(), key=lambda kv: kv[0][0]):
-        if variant != "Whole":
+    ends_by_variant: dict[str, list[str]] = {}
+    for (country, variant), row in params.items():
+        if hidden_variant(variant):
             continue
-        path = data_file_for(country)
+        path = data_file_for(country, variant)
         if not path:
             continue
-        rows = mc.series_rows(path, "Whole")
+        rows = mc.series_rows(path, variant)
         obs = all_windows(rows)
         if not obs:
             continue
         rel = mc.fit_reliability(row)
         rec = {
             "country": country,
+            "variant": variant,
+            "variant_key": variant_key(variant),
+            "variant_label": variant_label(variant),
             "data_per": row.get("data_per") or obs[-1][0],
             "fit": rel["status"],
             "v1": _finite(row.get("v1")),
@@ -162,9 +221,21 @@ def payload() -> dict:
             "obs": obs,
         }
         countries.append(rec)
-        last_ends.append(obs[-1][0])
-    latest = _mode_latest(last_ends)
-    return {"latest": latest, "countries": countries}
+        ends_by_variant.setdefault(variant, []).append(obs[-1][0])
+    countries.sort(key=lambda c: (
+        c["country"],
+        0 if c["variant"] == "Whole" else 1,
+        c["variant"],
+    ))
+    latest_by_variant = {v: _mode_latest(ends) for v, ends in ends_by_variant.items()}
+    latest = latest_by_variant.get("Whole") or _mode_latest(
+        [c["obs"][-1][0] for c in countries]
+    )
+    return {
+        "latest": latest,
+        "latest_by_variant": latest_by_variant,
+        "countries": countries,
+    }
 
 
 def _mode_latest(ends: list[str]) -> str:
@@ -237,54 +308,72 @@ def generated_at_iso() -> str:
 
 
 def catalog(data: dict) -> dict:
-    """Observed-only catalog for post preparation. No projections."""
-    latest = data["latest"]
+    """Observed-only catalog for post preparation. No modelled values."""
     notes = _source_notes()
-    rows = []
+    latest_by_variant = data.get("latest_by_variant") or {}
+    grouped: dict[str, list[dict]] = {}
     missing_iso = []
     for c in data["countries"]:
         iso = ISO_ALPHA2.get(c["country"])
         if not iso:
             missing_iso.append(c["country"])
             continue
+        variant = c.get("variant") or "Whole"
         obs = c["obs"]
         end, bev = obs[-1][0], obs[-1][1]
         prev = _obs_share(obs, add_months(end, -1))
         yoy = _obs_share(obs, add_months(end, -12))
-        rows.append({
+        var_latest = latest_by_variant.get(variant) or data["latest"]
+        grouped.setdefault(variant, []).append({
             "country": c["country"],
             "iso": iso,
-            "segment": SEGMENT,
+            "variant": variant,
+            "variant_key": c.get("variant_key") or variant_key(variant),
+            "variant_label": c.get("variant_label") or variant_label(variant),
+            "segment": variant_label(variant),
             "rank": 0,
             "ttm_bev_share": bev,
             "window_end": end,
             "window_end_label": mc.period_label(end),
-            "laggard": end < latest,
+            "laggard": bool(end and var_latest and end < var_latest),
             "delta_vs_previous_month": None if prev is None else round(bev - prev, 6),
             "delta_vs_12_months_ago": None if yoy is None else round(bev - yoy, 6),
             "source_note": notes.get(c["country"], ""),
         })
     if missing_iso:
         raise SystemExit(
-            "build_shares: no ISO alpha-2 for " + ", ".join(missing_iso)
+            "build_shares: no ISO alpha-2 for " + ", ".join(sorted(set(missing_iso)))
             + ". Add them to ISO_ALPHA2."
         )
-    rows.sort(key=lambda r: (-r["ttm_bev_share"], r["country"]))
-    for i, row in enumerate(rows, 1):
-        row["rank"] = i
+    rows = []
+    # Whole (New Cars) first, then the other classes in name order.
+    order = ["Whole"] + sorted(v for v in grouped if v != "Whole")
+    for variant in order:
+        items = grouped[variant]
+        items.sort(key=lambda r: (-r["ttm_bev_share"], r["country"]))
+        for i, row in enumerate(items, 1):
+            row["rank"] = i
+        rows.extend(items)
+    latest = data["latest"]
+    latest_labels = {
+        v: mc.period_label(p) for v, p in latest_by_variant.items() if p
+    }
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated_at_iso(),
         "segment": SEGMENT,
         "latest": latest,
-        "latest_label": mc.period_label(latest),
+        "latest_label": mc.period_label(latest) if latest else "",
+        "latest_by_variant": latest_by_variant,
+        "latest_label_by_variant": latest_labels,
         "contents": "observed_ttm_only",
         "countries": rows,
     }
 
 
 CATALOG_FIELDS = [
-    "country", "iso", "segment", "rank", "ttm_bev_share",
+    "country", "iso", "variant", "variant_key", "variant_label", "segment",
+    "rank", "ttm_bev_share",
     "window_end", "window_end_label", "laggard",
     "delta_vs_previous_month", "delta_vs_12_months_ago", "source_note",
 ]
@@ -311,17 +400,16 @@ def catalog_csv(cat: dict) -> str:
 
 def catalog_md(cat: dict) -> str:
     lines = [
-        "# Observed TTM BEV share of new cars",
+        "# Observed TTM BEV share by vehicle class",
         "",
         f"schema_version: {cat['schema_version']}",
         f"generated_at: {cat['generated_at']}",
-        f"latest: {cat['latest_label']} ({cat['latest']})",
-        "contents: observed_ttm_only — no projections.",
+        f"latest (New Cars): {cat['latest_label']} ({cat['latest']})",
+        "contents: observed_ttm_only — no modelled or forecast values.",
+        "One row per country and variant. Rank and laggard are within that variant.",
         "ttm_bev_share and the deltas are fractions (0–1). Empty deltas are unknown.",
-        "laggard: the country's last full window ends before the latest common month.",
+        "laggard: the series' last full window ends before that variant's latest common month.",
         "",
-        "| rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |",
-        "| ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |",
     ]
     def fmt(value):
         if value is None:
@@ -331,7 +419,19 @@ def catalog_md(cat: dict) -> str:
         if isinstance(value, bool):
             return "yes" if value else ""
         return str(value)
+    current = None
     for row in cat["countries"]:
+        label = row.get("variant_label") or row.get("segment") or row["variant"]
+        if label != current:
+            if current is not None:
+                lines.append("")
+            lines.append(f"## {label}")
+            lines.append("")
+            lines.append(
+                "| rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |"
+            )
+            lines.append("| ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |")
+            current = label
         lines.append(
             "| {rank} | {country} | {iso} | {share} | {end} | {lag} | {dm} | {dy} | {src} |".format(
                 rank=row["rank"],
@@ -409,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     write_all(ui_text, cat)
     print(f"wrote {OUT.relative_to(REPO)} and {DERIVED_DIR.relative_to(REPO)}/shares.{{json,csv,md}} "
-          f"({len(cat['countries'])} countries, latest {cat['latest']})")
+          f"({len(cat['countries'])} series, latest New Cars {cat['latest']})")
     return 0
 
 
