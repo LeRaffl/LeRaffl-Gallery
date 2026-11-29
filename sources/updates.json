@@ -1,7 +1,19 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-11-28",
+   "time": "2026-11-28T22:11:56Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Restored Poland's June van counts from the PZPM table.",
+   "title": "fix(poland): restore June van counts from the PZPM June table",
+   "pr": 516,
+   "prs": [
+    516
+   ]
+  },
   {
    "date": "2026-11-28",
    "time": "2026-11-28T21:34:31+01:00",
@@ -1266,26 +1278,6 @@
    ],
    "source": "statistikdatabasen.scb.se",
    "commit": "7e4977a68dc8"
-  },
-  {
-   "date": "2026-11-02",
-   "time": "2026-11-02T23:52:46Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Belgium",
-   "flag": "🇧🇪",
-   "slug": "belgium",
-   "headline": "Sep 2026 data",
-   "detail": "Private, Industry, Vans, Trucks, Buses · 1 earlier period revised",
-   "variants": [
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "DIV",
-   "commit": "85ba4a712241"
   }
  ]
 }
