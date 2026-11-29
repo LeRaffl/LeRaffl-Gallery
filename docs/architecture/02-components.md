@@ -193,6 +193,19 @@ ones. Two consequences follow:
 Not fixed here because it is a data question rather than a frontend one, but do
 not quote either row until it is resolved.
 
+### EN/DE interface
+
+The first inline script in `index.html` holds two dictionaries, `EN` and
+`DE`, for the UI chrome only. Data, numbers and country names are not
+translated, and exported PNG cards stay English (their citation line
+comes from `window.__bevCiteEn()`). The language is chosen from
+`?lang=`, then localStorage `bev-lang`, then `navigator.language`
+(`de*` → German), and switched by the toggle in the header. Static
+markup carries `data-i18n` (text), `data-i18n-html`, `data-i18n-title`,
+`data-i18n-aria` and `data-i18n-placeholder`. Script-built text calls
+`window.__bevT(key)` and repaints on the `bev-lang` window event. A new
+string needs an EN and a DE entry.
+
 ### Why a single file with no build?
 
 - The maintainer runs the project solo and wants to be able to edit the page in any text editor without setting up Node/Webpack/etc.

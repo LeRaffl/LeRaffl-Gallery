@@ -201,6 +201,30 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNotNone(norway["delta_vs_12_months_ago"])
         self.assertGreater(norway["delta_vs_12_months_ago"], 0)
 
+    def test_used_imports_are_flagged(self):
+        rows = {(r["country"], r["variant"]): r for r in self.cat["countries"]}
+        for country in ("Albania", "Georgia", "Malaysia"):
+            row = rows[(country, "Whole")]
+            self.assertTrue(row["includes_used_imports"], country)
+            self.assertIn("used", row["scope_note"].lower(), country)
+        self.assertFalse(rows[("Austria", "Whole")]["includes_used_imports"])
+        self.assertEqual(rows[("Austria", "Whole")]["scope_note"], "")
+        # Albania marks every variant; Malaysia only Whole; a Used series is not "new".
+        alb = [r for r in self.cat["countries"] if r["country"] == "Albania"]
+        self.assertTrue(all(r["includes_used_imports"] for r in alb))
+        self.assertEqual(build_shares.used_imports_scope("Malaysia", "Vans"), "")
+        self.assertEqual(build_shares.used_imports_scope("Georgia", "Used"), "")
+        csv_text = build_shares.catalog_csv(self.cat)
+        self.assertIn("includes_used_imports,scope_note,source_note", csv_text.splitlines()[0])
+        self.assertIn("Albania †", build_shares.catalog_md(self.cat))
+
+    def test_used_imports_mirror_index_html(self):
+        import re
+        html = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+        block = html.split("const USED_IN_WHOLE = {", 1)[1].split("\n};", 1)[0]
+        js = set(re.findall(r"^  ([A-Z][A-Za-z ]+): \{", block, re.M))
+        self.assertEqual(js, set(build_shares.USED_IMPORTS_IN_WHOLE))
+
     def test_check_ignores_generated_at_clock(self):
         ui = build_shares.build()
         cat = build_shares.catalog(json.loads(ui))

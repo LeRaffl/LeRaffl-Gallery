@@ -24,7 +24,11 @@ laggards stay in place), `ttm_bev_share` (fraction 0–1), `window_end`
 (`YYYY-MM`), `window_end_label` (`Oct 2026`), `laggard` (last full window
 is earlier than **that variant's** latest common month),
 `delta_vs_previous_month`, `delta_vs_12_months_ago` (fractions; empty /
-`null` = unknown, never a filled-in 0), `source_note`.
+`null` = unknown, never a filled-in 0), `source_note`,
+`includes_used_imports` (true when the total also counts used imports or
+resales, e.g. Albania, Georgia, Malaysia Whole; such a row is **not** a
+new-car share, `shares.md` marks it `†`) and `scope_note` (the reason, in
+words).
 
 The file header has `schema_version` (2), `generated_at` (UTC), `segment`
 (the default view, `New Cars`), `latest` / `latest_label` (the New Cars
@@ -34,5 +38,11 @@ only, one row per country.
 Tag and group rules follow the Gallery tag system: car subsets (Private,
 Industry, Used, …) are compared against Whole; HDV, Vans and Buses are
 their own groups.
+
+**Data PRs.** CI runs `build_shares.py --check` on pull requests that
+touch `data/*.csv`. If you change a CSV by hand in a PR, run
+`python3 scripts/build_shares.py` and commit these files too, or the
+check fails. The fetch bots are not affected; the push build regenerates
+the files.
 
 See `docs/architecture/03-data-objects.md` §3.18 and AGENTS.md Part 1.

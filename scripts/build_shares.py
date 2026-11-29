@@ -83,6 +83,33 @@ ISO_ALPHA2 = {
 # The JSON does not need them; they live here so a test can pin the contract.
 
 
+# Series whose "new" figures include used imports — the † in the Gallery.
+# Mirrors USED_IN_WHOLE in index.html (scripts/test_build_shares.py keeps the
+# two in step). A post must not call these shares "new cars".
+USED_IMPORTS_IN_WHOLE = {
+    "Albania": ("all", "first registrations including imported used vehicles — "
+                       "not new-vehicle sales; no new/used split is published"),
+    "Georgia": ("all", "first registrations of all vehicle categories, including used imports"),
+    "Malaysia": (("whole",), "passenger-car registrations including recon (used) imports; "
+                             "the recon share is not published"),
+}
+_USED_SERIES_KEYS = {"used", "used imports", "resale"}
+
+
+def used_imports_scope(country: str, variant: str) -> str:
+    """The scope note when this series includes used imports, else ''."""
+    rec = USED_IMPORTS_IN_WHOLE.get(country)
+    if not rec:
+        return ""
+    key = variant_key(variant)
+    if key in _USED_SERIES_KEYS:
+        return ""
+    variants, note = rec
+    if variants != "all" and key not in variants:
+        return ""
+    return note
+
+
 def hidden_variant(variant: str) -> bool:
     key = (variant or "").strip().lower().replace(" ", "-")
     return key in HIDDEN_VARIANT_KEYS
@@ -338,6 +365,8 @@ def catalog(data: dict) -> dict:
             "laggard": bool(end and var_latest and end < var_latest),
             "delta_vs_previous_month": None if prev is None else round(bev - prev, 6),
             "delta_vs_12_months_ago": None if yoy is None else round(bev - yoy, 6),
+            "includes_used_imports": bool(used_imports_scope(c["country"], variant)),
+            "scope_note": used_imports_scope(c["country"], variant),
             "source_note": notes.get(c["country"], ""),
         })
     if missing_iso:
@@ -375,7 +404,8 @@ CATALOG_FIELDS = [
     "country", "iso", "variant", "variant_key", "variant_label", "segment",
     "rank", "ttm_bev_share",
     "window_end", "window_end_label", "laggard",
-    "delta_vs_previous_month", "delta_vs_12_months_ago", "source_note",
+    "delta_vs_previous_month", "delta_vs_12_months_ago",
+    "includes_used_imports", "scope_note", "source_note",
 ]
 
 
@@ -409,6 +439,7 @@ def catalog_md(cat: dict) -> str:
         "One row per country and variant. Rank and laggard are within that variant.",
         "ttm_bev_share and the deltas are fractions (0–1). Empty deltas are unknown.",
         "laggard: the series' last full window ends before that variant's latest common month.",
+        "†: includes used imports (includes_used_imports) — not a new-vehicle share; see scope_note in the JSON/CSV.",
         "",
     ]
     def fmt(value):
@@ -435,7 +466,7 @@ def catalog_md(cat: dict) -> str:
         lines.append(
             "| {rank} | {country} | {iso} | {share} | {end} | {lag} | {dm} | {dy} | {src} |".format(
                 rank=row["rank"],
-                country=row["country"],
+                country=row["country"] + (" †" if row.get("includes_used_imports") else ""),
                 iso=row["iso"],
                 share=fmt(row["ttm_bev_share"]),
                 end=row["window_end_label"],
