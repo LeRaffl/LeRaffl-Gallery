@@ -391,10 +391,20 @@ def test_fuel_units():
 
 def test_fuel_top_matches_csv():
     """The committed fuel table ties to data/Vietnam.csv: per month and in the
-    trailing twelve months, BEV / HEV / MHEV / ICE / OTHERS = the CSV's columns."""
+    trailing twelve months, BEV / HEV / MHEV / ICE / OTHERS = the CSV's columns,
+    once the estimated non-VinFast BEV is taken out again (the fuel table is
+    observed-only; doc 64 §2c): BEV − estimate, OTHERS + imported part,
+    TOTAL − local part."""
     import csv
     import json
-    rows = {r["period"]: r for r in csv.DictReader(open(fv.CSV_PATH, newline="", encoding="utf-8"))}
+    rows = {r["period"]: dict(r) for r in csv.DictReader(open(fv.CSV_PATH, newline="", encoding="utf-8"))}
+    est = fv.bev_estimates(fv.read_components())
+    for p, r in rows.items():
+        e = est.get(p)
+        if e:
+            r["BEV"] = str(float(r["BEV"]) - e["import"] - e["local"])
+            r["OTHERS"] = str(float(r["OTHERS"]) + e["import"])
+            r["TOTAL"] = str(float(r["TOTAL"]) - e["local"])
     top = json.loads((fv.market_top.MARKET_DIR / "vietnam_top.json").read_text(encoding="utf-8"))
     cols = ("BEV", "HEV", "MHEV", "ICE", "OTHERS")
     check({"ICE", "OTHERS"} <= set(top["classes"]), "ICE and OTHERS are ranked")
