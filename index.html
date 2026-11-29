@@ -4990,6 +4990,7 @@ const VIEW_START_YEAR = 2015;
     <div class="container tablepad">
       <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
       <p id="sharesNote" class="rank-hidden-note"></p>
+      <p id="sharesUsedNote" class="rank-hidden-note" hidden></p>
     </div>
   </section>
 
@@ -8777,10 +8778,11 @@ const SCOPE_BADGES = {
   Malaysia: {
     label: 'Registrations incl. recon (used) imports',
     tip: 'Malaysia = JPJ first registrations of passenger cars, including reconditioned (used) imports, mostly from Japan. The recon share is not published; charts keep the new-registrations wording because recons are a minority.'
+  },
+  Albania: {
+    label: 'First registrations · incl. used imports',
+    tip: 'Albania = first registrations of passenger cars (Whole) and of heavy trucks, buses and two-wheelers, including imported used vehicles. The source has no new/used split. Not comparable 1:1 with new-vehicle registration series.'
   }
-  // Albania is deliberately omitted: the source cannot yet be split into new
-  // vs used, and the gallery / Compare / Rankings / Fleet labels stay as they
-  // are until that source problem is addressed (#342, left open; #439).
 };
 function scopeBadgeFor(country){
   const base = String(country || '').replace(/\s*\(.*\)\s*$/, '').trim();
@@ -8791,11 +8793,12 @@ function scopeBadgeFor(country){
 }
 
 /* Countries whose Whole series includes used imports and should be marked
-   in Compare, Rankings, Fleet and the Builder country list (#342). The
-   mark is †, not *, because * is already the ACEA "BEV column is really
-   EV" caveat. Albania is left unmarked on purpose (see SCOPE_BADGES).
-   Keep this in step with footnotes.csv and the source pages; do not add
-   a country unless the docs actually say used imports are in Whole. */
+   in Compare, Rankings (Shares, Thresholds, Durations, Time Interval),
+   Fleet and the Builder country list (#342). The mark is †, not *, because
+   * is already the ACEA "BEV column is really EV" caveat. Keep this in step
+   with footnotes.csv and the source pages; do not add a country unless the
+   docs actually say used imports are in Whole. Peru's "may include near-new
+   used imports" stays in the footnote only. */
 const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
@@ -8806,6 +8809,11 @@ const USED_IN_WHOLE = {
     variants: ['whole'],
     shortLabel: 'Cars incl. recon imports',
     brief: 'passenger-car registrations including recon (used) imports; the recon share is not published'
+  },
+  Albania: {
+    variants: 'all',
+    shortLabel: 'First registrations',
+    brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published'
   }
 };
 function usedInWholeScope(country, variantCanon){
@@ -10435,7 +10443,9 @@ function enhanceMultiSelect(sel){
         ? compactVariantLabel(vkey, [...selectedVariants()])
         : variantLabelOf(r.c);
       const more = (asOf ? 'As of ' + asOf : '');
+      const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
       const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(rankNbsp(r.c.country))
+        + dagger
         + (showVar ? '<span class="sh-variant rank-variant">' + esc(compact) + '</span>' : '')
         + '</span>'
         + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '');
@@ -10489,6 +10499,10 @@ function enhanceMultiSelect(sel){
     }
     if (typeof window.__bevMarkRankHome === 'function') {
       try { window.__bevMarkRankHome(mount); } catch (e) {}
+    }
+    if (typeof renderUsedInWholeNote === 'function') {
+      renderUsedInWholeNote(document.getElementById('sharesUsedNote'),
+        f.rows.map(r => ({ country: r.c.country, variant: variantOf(r.c) })));
     }
   }
 
