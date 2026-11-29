@@ -60,7 +60,7 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
 | Trends (`trends`) | `#about` | Overview, Map |
-| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A compact `#standingsHero` (observed TTM of New Cars: data month, top five countries, the visitor's country with rank and share) sits above every Standings tab. A World/aggregate tile is rendered only if that name already exists as a series in `sources/shares.json`; it is never computed here. |
+| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A slim `#standingsHero` sits above every Standings tab and shows only what the table does not: the observed data month, the visitor's country with rank and TTM share of New Cars, and World / EU tiles. Those aggregates are the same live volume-weighted TTM the Trends hero already uses (`window.__bevWeightedTtm` over `__bevWorldMembers` / `__bevEuMembers`). They are not baked into `sources/shares.json`, so the number stays live. No top-N list, no modelled figures. |
 | Sources (`sources`) | `#sources` | Per-country hub from `sources/schedule.json`: source, cadence, last data month (e.g. Oct 2026), last fetch date, links to `sources/{slug}.html`, the A4 brief and the social card. Search and sort. Wholesale and 4-Wheelers stay out of the labels. |
 | Tools (`tools`) | `#gallery` | Charts, Compare, Raw Data, Builder, Fleet, Data freshness, Submit Data, Feedback |
 
