@@ -1,13 +1,14 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-11-29T17:08:35Z
+generated_at: 2026-11-29T17:43:29Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
 ttm_bev_share and the deltas are fractions (0–1). Empty deltas are unknown.
 laggard: the series' last full window ends before that variant's latest common month.
 †: includes used imports (includes_used_imports) — not a new-vehicle share; see scope_note in the JSON/CSV.
+est.: the window's BEV includes an estimated part (includes_estimates); see estimate_note in the JSON/CSV.
 
 ## New Cars
 

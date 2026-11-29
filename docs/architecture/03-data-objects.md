@@ -1025,6 +1025,16 @@ list is `USED_IMPORTS_IN_WHOLE` in `build_shares.py`, mirrored from the
 Resale. Such a row is not a new-car share; `shares.md` marks it `†`.
 Both fields are additive, so `schema_version` stays 2.
 
+`includes_estimates` (bool) and `estimate_note` mark a row whose latest
+window contains estimated BEV figures: a row whose `notes` start a clause
+with `BEV incl. est. N` (03 §3.1, "A partly estimated BEV column"; Vietnam's
+non-VinFast estimate) or a `monthly_est` row. The note gives the estimated
+units and their share of the window's BEV. In `sources/shares.json` a
+country object carries `est` (ranges `[from, to]` of window ends that hold
+an estimate) and `est_note`; the Shares table marks those windows *est.*
+(DE *gesch.*) with the explanation as a tooltip. `shares.md` adds `est.`
+after the country. Additive as well.
+
 Do not hand-edit these files. Tests: `scripts/test_build_shares.py`.
 
 **`--check` in pull requests.** `build-source-pages.yml` runs

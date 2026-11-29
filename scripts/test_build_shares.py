@@ -215,8 +215,28 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(build_shares.used_imports_scope("Malaysia", "Vans"), "")
         self.assertEqual(build_shares.used_imports_scope("Georgia", "Used"), "")
         csv_text = build_shares.catalog_csv(self.cat)
-        self.assertIn("includes_used_imports,scope_note,source_note", csv_text.splitlines()[0])
+        self.assertIn("includes_used_imports,scope_note,", csv_text.splitlines()[0])
         self.assertIn("Albania †", build_shares.catalog_md(self.cat))
+
+    def test_estimates_are_flagged(self):
+        rows = [{"period": f"2026-{m:02d}", "time_interval": "monthly", "BEV": "100", "TOTAL": "1000",
+                 "notes": ""} for m in range(1, 13)]
+        rows[10]["notes"] = "VinFast revised; BEV incl. est. 7 non-VinFast (…)"
+        rows[11]["notes"] = "BEV incl. est. 5 non-VinFast (…)"
+        est = build_shares.estimate_windows(rows, ["2026-10", "2026-12"])
+        self.assertNotIn("2026-10", est)
+        self.assertEqual(est["2026-12"]["units"], 12)
+        self.assertEqual(est["2026-12"]["months"], 2)
+        note = build_shares.estimate_note(est["2026-12"], 1200)
+        self.assertIn("12 estimated BEV units (1.0% of the window's BEV) in 2 of 12 months", note)
+        self.assertEqual(build_shares.row_estimate({"notes": "", "time_interval": "monthly_est"}), (True, 0))
+        self.assertEqual(build_shares.row_estimate({"notes": "HEV estimated", "time_interval": "monthly"}), (False, 0))
+        self.assertEqual(build_shares._ranges(["2026-01", "2026-02", "2026-04"]),
+                         [["2026-01", "2026-02"], ["2026-04", "2026-04"]])
+        for row in self.cat["countries"]:
+            self.assertIn("includes_estimates", row)
+            self.assertEqual(bool(row["estimate_note"]), row["includes_estimates"])
+        self.assertIn("includes_estimates,estimate_note", build_shares.catalog_csv(self.cat).splitlines()[0])
 
     def test_used_imports_mirror_index_html(self):
         import re

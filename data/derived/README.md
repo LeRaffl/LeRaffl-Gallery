@@ -28,7 +28,11 @@ is earlier than **that variant's** latest common month),
 `includes_used_imports` (true when the total also counts used imports or
 resales, e.g. Albania, Georgia, Malaysia Whole; such a row is **not** a
 new-car share, `shares.md` marks it `†`) and `scope_note` (the reason, in
-words).
+words), `includes_estimates` (true when the window's BEV holds an estimated
+part, e.g. Vietnam's brands without monthly figures, or months estimated from
+a year figure; `shares.md` adds `est.`) and `estimate_note` (how much, in
+words). An estimated row is still an observed-share row in this catalog; the
+flag says that part of its BEV is not a published figure.
 
 The file header has `schema_version` (2), `generated_at` (UTC), `segment`
 (the default view, `New Cars`), `latest` / `latest_label` (the New Cars

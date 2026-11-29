@@ -93,6 +93,7 @@
     'policy.note':'Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.',
     'cite.prefix':'Source:','cite.fits':'Charts and fits','cite.copy':'Copy','cite.copied':'Copied',
     'cite.data':'Figures: national sources, see','cite.sources':'Sources',
+    'shares.est':'est.','shares.est.tip':'This window\'s BEV share includes an estimated part (for example brands that publish no monthly figures). The source page explains the method.',
     'legend.bev':'Battery electric','legend.phev':'Plug-in hybrid','legend.rest':'The rest',
     'legend.bev.fit':'Battery electric, fitted','legend.phev.fit':'Plug-in, the gap','legend.rest.fit':'ICE, fitted',
     'th.country':'Country','th.share':'Share','th.asof':'As of','th.tags':'Tags',
@@ -130,6 +131,7 @@
     'policy.note':'Politik-Hinweise nennen amtliche öffentliche Quellen, wo wir welche haben. Leer heißt unbekannt, nicht „keine“. Ladezahlen gibt es in dieser Schicht noch nicht.',
     'cite.prefix':'Quelle:','cite.fits':'Charts und Fits','cite.copy':'Kopieren','cite.copied':'Kopiert',
     'cite.data':'Zahlen: nationale Quellen, siehe','cite.sources':'Quellen',
+    'shares.est':'gesch.','shares.est.tip':'Der BEV-Anteil dieses Fensters enthält einen geschätzten Teil (zum Beispiel Marken ohne Monatszahlen). Die Quellseite erklärt die Methode.',
     'legend.bev':'Batterieelektrisch','legend.phev':'Plug-in-Hybrid','legend.rest':'Der Rest',
     'legend.bev.fit':'Batterieelektrisch, angepasst','legend.phev.fit':'Plug-in, die Lücke','legend.rest.fit':'ICE, angepasst',
     'th.country':'Land','th.share':'Anteil','th.asof':'Stand','th.tags':'Tags',
@@ -11034,8 +11036,15 @@ function enhanceMultiSelect(sel){
         : variantLabelOf(r.c);
       const more = (asOf ? 'As of ' + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
+      // "est." when this window's BEV holds an estimated part (shares.json `est`
+      // ranges of window ends, from the CSV notes "BEV incl. est. N").
+      const T = k => (window.__bevT && window.__bevT(k)) || '';
+      const estHit = Array.isArray(r.c.est) && r.c.est.some(rg => r.asOf >= rg[0] && r.asOf <= rg[1]);
+      const estMark = estHit
+        ? ' <abbr class="sh-est" title="' + esc(T('shares.est.tip') || 'This window\'s BEV share includes an estimated part.') + '">' + esc(T('shares.est') || 'est.') + '</abbr>'
+        : '';
       const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(rankNbsp(r.c.country))
-        + dagger
+        + dagger + estMark
         + (showVar ? '<span class="sh-variant rank-variant">' + esc(compact) + '</span>' : '')
         + '</span>'
         + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '')

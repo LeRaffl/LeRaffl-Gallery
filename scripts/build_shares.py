@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -94,6 +95,69 @@ USED_IMPORTS_IN_WHOLE = {
                              "the recon share is not published"),
 }
 _USED_SERIES_KEYS = {"used", "used imports", "resale"}
+
+
+# A row whose BEV holds an estimated part says so with this fixed phrase at
+# the start of a notes clause (docs/architecture/03-data-objects.md, "A partly
+# estimated BEV column"); a monthly_est row is a month estimated from a year.
+EST_RE = re.compile(r"(?:^|;\s*)BEV incl\. est\. (\d+)")
+
+
+def row_estimate(row: dict) -> tuple[bool, int]:
+    """(has an estimate, estimated BEV units if stated) for one CSV row."""
+    m = EST_RE.search(row.get("notes") or "")
+    if m:
+        return True, int(m.group(1))
+    if (row.get("time_interval") or "").strip().lower() == "monthly_est":
+        return True, 0
+    return False, 0
+
+
+def estimate_windows(rows: list[dict], ends: list[str]) -> dict[str, dict]:
+    """Window end → {"units", "months", "monthly_est"} for windows holding estimates.
+
+    Only monthly windows (12 months ending at the period) are looked at;
+    quarterly series carry no estimate flag today."""
+    est = {}
+    for row in rows:
+        has, units = row_estimate(row)
+        if has and row.get("period"):
+            est[row["period"][:7]] = (units, (row.get("time_interval") or "").strip().lower() == "monthly_est")
+    out = {}
+    if not est:
+        return out
+    for end in ends:
+        months = [add_months(end, -k) for k in range(12)]
+        hit = [est[m] for m in months if m in est]
+        if hit:
+            out[end] = {"units": sum(u for u, _ in hit), "months": len(hit),
+                        "monthly_est": any(me for _, me in hit)}
+    return out
+
+
+def estimate_note(info: dict | None, bev_units: float | None = None) -> str:
+    if not info:
+        return ""
+    bits = []
+    if info["units"]:
+        part = f"{info['units']:,} estimated BEV units"
+        if bev_units:
+            part += f" ({info['units'] / bev_units:.1%} of the window's BEV)"
+        bits.append(part + f" in {info['months']} of 12 months")
+    if info["monthly_est"]:
+        bits.append("months estimated from annual data (monthly_est)")
+    return "Window includes " + "; ".join(bits) + ". See the CSV notes and the source page."
+
+
+def _ranges(periods: list[str]) -> list[list[str]]:
+    """Consecutive YYYY-MM periods → [[from, to], ...]."""
+    out: list[list[str]] = []
+    for p in sorted(periods):
+        if out and add_months(out[-1][1], 1) == p:
+            out[-1][1] = p
+        else:
+            out.append([p, p])
+    return out
 
 
 def used_imports_scope(country: str, variant: str) -> str:
@@ -247,6 +311,15 @@ def payload() -> dict:
             "flag": mc.flag_filename(country=country) or "",
             "obs": obs,
         }
+        est = estimate_windows(rows, [o[0] for o in obs])
+        if est:
+            # windows whose BEV holds an estimate (the table marks them "est.")
+            rec["est"] = _ranges(list(est))
+            last = est.get(obs[-1][0])
+            if last:
+                bev_units = mc._full_sum([r for r in rows if r.get("period", "")[:7] in
+                                          {add_months(obs[-1][0], -k) for k in range(12)}], "BEV")
+                rec["est_note"] = estimate_note(last, bev_units)
         countries.append(rec)
         ends_by_variant.setdefault(variant, []).append(obs[-1][0])
     countries.sort(key=lambda c: (
@@ -367,6 +440,8 @@ def catalog(data: dict) -> dict:
             "delta_vs_12_months_ago": None if yoy is None else round(bev - yoy, 6),
             "includes_used_imports": bool(used_imports_scope(c["country"], variant)),
             "scope_note": used_imports_scope(c["country"], variant),
+            "includes_estimates": bool(c.get("est_note")),
+            "estimate_note": c.get("est_note", ""),
             "source_note": notes.get(c["country"], ""),
         })
     if missing_iso:
@@ -405,7 +480,7 @@ CATALOG_FIELDS = [
     "rank", "ttm_bev_share",
     "window_end", "window_end_label", "laggard",
     "delta_vs_previous_month", "delta_vs_12_months_ago",
-    "includes_used_imports", "scope_note", "source_note",
+    "includes_used_imports", "scope_note", "includes_estimates", "estimate_note", "source_note",
 ]
 
 
@@ -440,6 +515,7 @@ def catalog_md(cat: dict) -> str:
         "ttm_bev_share and the deltas are fractions (0–1). Empty deltas are unknown.",
         "laggard: the series' last full window ends before that variant's latest common month.",
         "†: includes used imports (includes_used_imports) — not a new-vehicle share; see scope_note in the JSON/CSV.",
+        "est.: the window's BEV includes an estimated part (includes_estimates); see estimate_note in the JSON/CSV.",
         "",
     ]
     def fmt(value):
@@ -466,7 +542,8 @@ def catalog_md(cat: dict) -> str:
         lines.append(
             "| {rank} | {country} | {iso} | {share} | {end} | {lag} | {dm} | {dy} | {src} |".format(
                 rank=row["rank"],
-                country=row["country"] + (" †" if row.get("includes_used_imports") else ""),
+                country=row["country"] + (" †" if row.get("includes_used_imports") else "")
+                + (" est." if row.get("includes_estimates") else ""),
                 iso=row["iso"],
                 share=fmt(row["ttm_bev_share"]),
                 end=row["window_end_label"],
