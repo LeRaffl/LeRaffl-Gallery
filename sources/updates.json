@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "time": "2026-12-01T12:21:17Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ireland",
+   "flag": "🇮🇪",
+   "slug": "ireland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses · 6 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "stats.simi.ie",
+   "commit": "354b32ce5ccc"
+  },
+  {
+   "date": "2026-12-01",
    "time": "2026-12-01T12:18:50Z",
    "type": "site",
    "kind": "site",
@@ -1263,22 +1282,6 @@
    "source": "",
    "commit": "682f241171ae",
    "pr": 394
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T13:24:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Germany",
-   "flag": "🇩🇪",
-   "slug": "germany",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "KBA",
-   "commit": "185ec7f2cd56"
   }
  ]
 }
