@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T16:07:16Z",
+ "generated": "2026-12-01T08:42:09Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8520,6 +8520,14 @@
    "slug": "ireland_vans",
    "period": "2026-10",
    "flag": "🇮🇪"
+  },
+  {
+   "date": "2026-12-01",
+   "label": "Portugal",
+   "base": "Portugal",
+   "slug": "portugal",
+   "period": "2026-11",
+   "flag": "🇵🇹"
   }
  ]
 }
