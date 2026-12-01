@@ -1,6 +1,46 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "images": [
+    {
+      "country": "Portugal",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-01",
+      "filename": "portugal_ICE_BEV_20261201.png",
+      "url": "images/2026-11/portugal_ICE_BEV_20261201.png",
+      "alt": "Portugal ICE-BEV-Hybrid trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-01",
+      "filename": "portugal_20261201.png",
+      "url": "images/2026-11/portugal_20261201.png",
+      "alt": "Portugal BEV trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-01",
+      "filename": "portugal_time_20261201.png",
+      "url": "images/2026-11/portugal_time_20261201.png",
+      "alt": "Portugal Transition time curve",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-01",
+      "filename": "portugal_ttm_shares_20261201.png",
+      "url": "images/2026-11/portugal_ttm_shares_20261201.png",
+      "alt": "Portugal TTM market split graph",
+      "country_slug": "portugal"
+    },
     {
       "country": "Chile",
       "type": "ICE_BEV",
