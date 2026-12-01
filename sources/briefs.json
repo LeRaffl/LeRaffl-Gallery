@@ -551,14 +551,14 @@
  },
  "Spain": {
   "data_file": "data/Spain.csv",
-  "delta": 3.0,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 3.4,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.4,
+  "share": 12.1,
   "slug": "spain",
   "source": "DGT — Dirección General de Tráfico",
   "source_url": "https://datos.gob.es/es/catalogo/e00130502-microdatos-de-matriculaciones-de-vehiculos-mensual",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Sweden": {
   "data_file": "data/Sweden.csv",

@@ -4,6 +4,29 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "time": "2026-12-01T10:09:28Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Spain",
+   "flag": "🇪🇸",
+   "slug": "spain",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Rental, Non-rental, Vans, Trucks, Buses, Two-wheelers",
+   "variants": [
+    "Whole",
+    "Used",
+    "Rental",
+    "NonRental",
+    "Vans",
+    "HDV",
+    "Buses",
+    "2-Wheelers"
+   ],
+   "source": "DGT",
+   "commit": "9e05ac963816"
+  },
+  {
+   "date": "2026-12-01",
    "time": "2026-12-01T08:36:55Z",
    "type": "data",
    "kind": "data",
@@ -1260,23 +1283,6 @@
    ],
    "source": "SDES (motorisations série VP)",
    "commit": "fa6bc455ba85"
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T10:46:44Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Ecuador",
-   "flag": "🇪🇨",
-   "slug": "ecuador",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans · 17 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans"
-   ],
-   "source": "SRI new-vehicle register (open data)",
-   "commit": "6c3ba51e698b"
   }
  ]
 }
