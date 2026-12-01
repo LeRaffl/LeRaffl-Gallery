@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "time": "2026-12-01T12:18:50Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Ireland fetcher now commits each new month reliably.",
+   "title": "fix: commit Ireland CSVs even before ireland_months.json exists",
+   "pr": 550,
+   "prs": [
+    550
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "time": "2026-12-01T10:09:28Z",
    "type": "data",
    "kind": "data",
@@ -1267,22 +1279,6 @@
    ],
    "source": "KBA",
    "commit": "185ec7f2cd56"
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T11:45:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "France",
-   "flag": "🇫🇷",
-   "slug": "france",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SDES (motorisations série VP)",
-   "commit": "fa6bc455ba85"
   }
  ]
 }
