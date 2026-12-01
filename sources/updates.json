@@ -7,7 +7,7 @@
    "time": "2026-12-01T12:18:50Z",
    "type": "site",
    "kind": "site",
-   "headline": "The Ireland fetcher now commits each new month reliably.",
+   "headline": "The Ireland fetcher now commits a new month even when that month's make ranking does not add up and cannot be derived.",
    "title": "fix: commit Ireland CSVs even before ireland_months.json exists",
    "pr": 550,
    "prs": [
