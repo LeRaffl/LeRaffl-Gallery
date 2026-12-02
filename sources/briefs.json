@@ -562,14 +562,14 @@
  },
  "Sweden": {
   "data_file": "data/Sweden.csv",
-  "delta": 6.9,
+  "delta": 7.7,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 41.9,
+  "share": 43.0,
   "slug": "sweden",
   "source": "SCB — Statistics Sweden",
   "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__TK__TK1001__TK1001A/PersBilarDrivMedel/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Switzerland": {
   "data_file": "data/Switzerland.csv",

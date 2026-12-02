@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-02",
+   "time": "2026-12-02T07:31:21Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Sweden",
+   "flag": "🇸🇪",
+   "slug": "sweden",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "statistikdatabasen.scb.se",
+   "commit": "760f14e20065"
+  },
+  {
+   "date": "2026-12-02",
    "time": "2026-12-02T07:08:33Z",
    "type": "data",
    "kind": "data",
@@ -1271,22 +1287,6 @@
    "source": "",
    "commit": "8be7054c39d5",
    "pr": 396
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T15:45:20Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Colombia",
-   "flag": "🇨🇴",
-   "slug": "colombia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANDI/FENALCO (datos RUNT)",
-   "commit": "71cbbbbb5696"
   }
  ]
 }

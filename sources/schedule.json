@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T07:14:44Z",
+ "generated": "2026-12-02T07:36:51Z",
  "today": "2026-12-02",
  "countries": [
   {
@@ -3977,11 +3977,11 @@
    "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__TK__TK1001__TK1001A/PersBilarDrivMedel/",
    "cadence_text": "daily cron, 1st–15th, 05:50 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4021,14 +4021,14 @@
     ],
     "workflow": ".github/workflows/fetch-sweden.yml"
    },
-   "last_render": "2026-11-03",
+   "last_render": "2026-12-02",
    "flag": "🇸🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2006-01",
-     "rows": 250,
+     "rows": 251,
      "cadence": "monthly",
      "in_repo": true
     }
