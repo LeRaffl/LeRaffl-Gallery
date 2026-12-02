@@ -122,6 +122,46 @@
       "country_slug": "italy_rental"
     },
     {
+      "country": "Norway",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-02",
+      "filename": "norway_ICE_BEV_20261202.png",
+      "url": "images/2026-11/norway_ICE_BEV_20261202.png",
+      "alt": "Norway ICE-BEV-Hybrid trajectory",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-02",
+      "filename": "norway_20261202.png",
+      "url": "images/2026-11/norway_20261202.png",
+      "alt": "Norway BEV trajectory",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-02",
+      "filename": "norway_time_20261202.png",
+      "url": "images/2026-11/norway_time_20261202.png",
+      "alt": "Norway Transition time curve",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-02",
+      "filename": "norway_ttm_shares_20261202.png",
+      "url": "images/2026-11/norway_ttm_shares_20261202.png",
+      "alt": "Norway TTM market split graph",
+      "country_slug": "norway"
+    },
+    {
       "country": "Ireland",
       "type": "ICE_BEV",
       "period": "2026-11",
