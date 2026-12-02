@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T23:05:43Z",
+ "generated": "2026-12-02T01:35:21Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8624,6 +8624,30 @@
    "slug": "spain_vans",
    "period": "2026-11",
    "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Italy",
+   "base": "Italy",
+   "slug": "italy",
+   "period": "2026-11",
+   "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Italy (NonRental)",
+   "base": "Italy",
+   "slug": "italy_nonrental",
+   "period": "2026-11",
+   "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Italy (Rental)",
+   "base": "Italy",
+   "slug": "italy_rental",
+   "period": "2026-11",
+   "flag": "🇮🇹"
   }
  ]
 }

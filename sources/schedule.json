@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T23:05:43Z",
- "today": "2026-12-01",
+ "generated": "2026-12-02T01:35:21Z",
+ "today": "2026-12-02",
  "countries": [
   {
    "country": "Albania",
@@ -305,10 +305,10 @@
    "cadence_text": "daily at 17:10 UTC on the 2nd–20th; DIV writes a month's file on the 2nd of the following month (~16:00 UTC)",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2206,11 +2206,11 @@
    "source_url": "https://www.unrae.it/dati-statistici",
    "cadence_text": "passenger 4×/day on the 1st–3rd; vans 3×/day on the 8th–16th",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2250,30 +2250,30 @@
     ],
     "workflow": ".github/workflows/fetch-italy.yml"
    },
-   "last_render": "2026-11-02",
+   "last_render": "2026-12-02",
    "flag": "🇮🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
+     "first": "2015-01",
+     "rows": 143,
+     "cadence": "monthly",
+     "in_repo": true
+    },
+    {
+     "name": "Rental",
+     "latest": "2026-11",
      "first": "2015-01",
      "rows": 142,
      "cadence": "monthly",
      "in_repo": true
     },
     {
-     "name": "Rental",
-     "latest": "2026-10",
-     "first": "2015-01",
-     "rows": 141,
-     "cadence": "monthly",
-     "in_repo": true
-    },
-    {
      "name": "NonRental",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 141,
+     "rows": 142,
      "cadence": "monthly",
      "in_repo": true
     },

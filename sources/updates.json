@@ -1,7 +1,25 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-02",
+   "time": "2026-12-02T01:29:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Italy",
+   "flag": "🇮🇹",
+   "slug": "italy",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Rental, Non-rental",
+   "variants": [
+    "Whole",
+    "Rental",
+    "NonRental"
+   ],
+   "source": "UNRAE",
+   "commit": "01fc1c979120"
+  },
   {
    "date": "2026-12-01",
    "time": "2026-12-01T12:21:17Z",
@@ -1265,23 +1283,6 @@
    ],
    "source": "pxdata.stat.fi (StatFin 121d)",
    "commit": "8ad62060aeca"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T08:50:52+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "Australia",
-   "flag": "🇦🇺",
-   "slug": "australia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "682f241171ae",
-   "pr": 394
   }
  ]
 }

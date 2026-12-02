@@ -320,14 +320,14 @@
  },
  "Italy": {
   "data_file": "data/Italy.csv",
-  "delta": 3.1,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 2.2,
+  "head": "About 1 in 13 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.3,
+  "share": 8.0,
   "slug": "italy",
   "source": "UNRAE / Ministero delle Infrastrutture e dei Trasporti",
   "source_url": "https://www.unrae.it/dati-statistici",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Japan": {
   "data_file": "data/Japan.csv",
