@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:26:11Z",
+ "generated": "2026-12-02T07:14:44Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8656,6 +8656,54 @@
    "slug": "norway",
    "period": "2026-11",
    "flag": "🇳🇴"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland",
+   "base": "Switzerland",
+   "slug": "switzerland",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland (2-Wheelers)",
+   "base": "Switzerland",
+   "slug": "switzerland_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland (Buses)",
+   "base": "Switzerland",
+   "slug": "switzerland_buses",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland (HDV)",
+   "base": "Switzerland",
+   "slug": "switzerland_hdv",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland (Used)",
+   "base": "Switzerland",
+   "slug": "switzerland_used",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Switzerland (Vans)",
+   "base": "Switzerland",
+   "slug": "switzerland_vans",
+   "period": "2026-11",
+   "flag": "🇨🇭"
   }
  ]
 }

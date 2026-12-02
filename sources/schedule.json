@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:26:11Z",
+ "generated": "2026-12-02T07:14:44Z",
  "today": "2026-12-02",
  "countries": [
   {
@@ -4042,11 +4042,11 @@
    "source_url": "https://www.astra.admin.ch/de/fahrzeugdaten",
    "cadence_text": "twice daily on the 1st–6th — ASTRA posts the new snapshot on the 1st; a month is written once, from the first snapshot after it ends",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4078,54 +4078,54 @@
     ],
     "workflow": ".github/workflows/fetch-switzerland.yml"
    },
-   "last_render": "2026-11-03",
+   "last_render": "2026-12-02",
    "flag": "🇨🇭",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 202,
+     "rows": 203,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "2-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     }

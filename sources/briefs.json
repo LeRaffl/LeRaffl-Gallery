@@ -573,14 +573,14 @@
  },
  "Switzerland": {
   "data_file": "data/Switzerland.csv",
-  "delta": 6.0,
+  "delta": 6.6,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 27.4,
+  "share": 28.3,
   "slug": "switzerland",
   "source": "IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)",
   "source_url": "https://www.astra.admin.ch/de/fahrzeugdaten",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Taiwan": {
   "data_file": "data/Taiwan.csv",

@@ -4,6 +4,27 @@
  "entries": [
   {
    "date": "2026-12-02",
+   "time": "2026-12-02T07:08:33Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Switzerland",
+   "flag": "🇨🇭",
+   "slug": "switzerland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks, Buses, Two-wheelers",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses",
+    "2-Wheelers"
+   ],
+   "source": "ASTRA",
+   "commit": "16c6496362ed"
+  },
+  {
+   "date": "2026-12-02",
    "time": "2026-12-02T04:21:12Z",
    "type": "data",
    "kind": "data",
@@ -1266,18 +1287,6 @@
    ],
    "source": "ANDI/FENALCO (datos RUNT)",
    "commit": "71cbbbbb5696"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T14:58:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Removed the Buy Me a Coffee icon from chart captions.",
-   "title": "Remove Buy Me a Coffee icon from R PNG captions",
-   "pr": 395,
-   "prs": [
-    395
-   ]
   }
  ]
 }
