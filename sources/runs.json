@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T01:35:21Z",
+ "generated": "2026-12-02T04:26:11Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8648,6 +8648,14 @@
    "slug": "italy_rental",
    "period": "2026-11",
    "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-02",
+   "label": "Norway",
+   "base": "Norway",
+   "slug": "norway",
+   "period": "2026-11",
+   "flag": "🇳🇴"
   }
  ]
 }

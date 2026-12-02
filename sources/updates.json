@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-02",
+   "time": "2026-12-02T04:21:12Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Norway",
+   "flag": "🇳🇴",
+   "slug": "norway",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "OFV",
+   "commit": "ead32006b5cd"
+  },
+  {
+   "date": "2026-12-02",
    "time": "2026-12-02T01:29:30Z",
    "type": "data",
    "kind": "data",
@@ -1262,27 +1278,6 @@
    "prs": [
     395
    ]
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T12:44:41Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Finland",
-   "flag": "🇫🇮",
-   "slug": "finland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 2 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "pxdata.stat.fi (StatFin 121d)",
-   "commit": "8ad62060aeca"
   }
  ]
 }
