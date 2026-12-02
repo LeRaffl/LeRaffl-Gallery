@@ -1,0 +1,9 @@
+🇸🇪 Sweden - November 26 - BEV Trajectory
+51.6% BEV
+20.2% PHEV
+28.2% ICE (of which 6.8%p were HEV)
+
+Trailing 12 months are:
+43.0% BEV
+22.9% PHEV
+34.1% ICE (of which 7.7%p were HEV)
