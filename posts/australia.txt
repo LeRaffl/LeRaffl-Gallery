@@ -1,9 +1,9 @@
-🇦🇺 Australia - October 26 - BEV Trajectory
-23.8% BEV
-11.3% PHEV
-64.9% ICE (of which 17.7%p were HEV)
+🇦🇺 Australia - November 26 - BEV Trajectory
+24.8% BEV
+11.1% PHEV
+64.1% ICE (of which 18.9%p were HEV)
 
 Trailing 12 months are:
-18.5% BEV
-8.8% PHEV
-72.8% ICE (of which 17.6%p were HEV)
+19.7% BEV
+9.3% PHEV
+71.0% ICE (of which 17.6%p were HEV)
