@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-02T07:36:51Z",
- "today": "2026-12-02",
+ "generated": "2026-12-03T02:26:24Z",
+ "today": "2026-12-03",
  "countries": [
   {
    "country": "Albania",
@@ -2975,10 +2975,10 @@
    "cadence_text": "twice daily on the 3rd–20th, 04:55 and 18:55 UTC — NZTA reloads the register once a month, accurate to the end of the previous month (September 2026 was loaded on 6 October)",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
