@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T18:42:21Z",
+ "generated": "2026-12-03T18:52:08Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8712,6 +8712,14 @@
    "slug": "switzerland_vans",
    "period": "2026-11",
    "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Australia",
+   "base": "Australia",
+   "slug": "australia",
+   "period": "2026-11",
+   "flag": "🇦🇺"
   },
   {
    "date": "2026-12-03",

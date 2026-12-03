@@ -23,14 +23,14 @@
  },
  "Australia": {
   "data_file": "data/Australia.csv",
-  "delta": 10.2,
+  "delta": 11.2,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 18.5,
+  "share": 19.7,
   "slug": "australia",
   "source": "FCAI — Federal Chamber of Automotive Industries (VFACTS)",
   "source_url": "https://www.fcai.com.au/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Austria": {
   "data_file": "data/Austria.csv",
@@ -45,14 +45,14 @@
  },
  "Belgium": {
   "data_file": "data/Belgium.csv",
-  "delta": 6.3,
+  "delta": 6.5,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 39.9,
+  "share": 40.6,
   "slug": "belgium",
   "source": "Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport",
   "source_url": "https://mobilit.belgium.be/nl/documenten/open-data/wegverkeer/inschrijvingen-van-voertuigen",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Brazil": {
   "data_file": "data/Brazil.csv",

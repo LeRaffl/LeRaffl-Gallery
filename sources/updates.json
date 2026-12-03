@@ -4,6 +4,44 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T19:41:54+01:00",
+   "type": "data",
+   "kind": "data",
+   "country": "Australia",
+   "flag": "🇦🇺",
+   "slug": "australia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "e70022b9516e",
+   "pr": 551
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T18:47:33Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Belgium",
+   "flag": "🇧🇪",
+   "slug": "belgium",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "DIV",
+   "commit": "451b3c34a2ae"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T18:36:26Z",
    "type": "data",
    "kind": "data",
@@ -1259,37 +1297,6 @@
    ],
    "source": "DIV",
    "commit": "d44c7f8f005f"
-  },
-  {
-   "date": "2026-11-09",
-   "time": "2026-11-09T13:29:05Z",
-   "type": "data",
-   "kind": "data",
-   "country": "New Zealand",
-   "flag": "🇳🇿",
-   "slug": "new-zealand",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV"
-   ],
-   "source": "NZTA Motor Vehicle Register",
-   "commit": "fa9c7f0698bd"
-  },
-  {
-   "date": "2026-11-08",
-   "time": "2026-11-08T13:32:22Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Portugal's petrol, diesel and other counts for 2018 to July 2022 are now scaled to monthly totals.",
-   "title": "fix(portugal): scale pasted combustion split onto the monthly residual",
-   "pr": 411,
-   "prs": [
-    411
-   ]
   }
  ]
 }

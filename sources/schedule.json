@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T18:42:21Z",
+ "generated": "2026-12-03T18:52:08Z",
  "today": "2026-12-03",
  "countries": [
   {
@@ -187,21 +187,21 @@
    "source_url": "https://www.fcai.com.au/",
    "cadence_text": "transcribed by hand each month, once VFACTS publishes",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": null,
    "behind": null,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "manual",
    "automated": false,
    "schedule": null,
-   "last_render": "2026-11-09",
+   "last_render": "2026-12-03",
    "flag": "🇦🇺",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-06",
-     "rows": 81,
+     "rows": 82,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -304,11 +304,11 @@
    "source_url": "https://mobilit.belgium.be/nl/documenten/open-data/wegverkeer/inschrijvingen-van-voertuigen",
    "cadence_text": "daily at 17:10 UTC on the 2nd–20th; DIV writes a month's file on the 2nd of the following month (~16:00 UTC)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -357,49 +357,49 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     }
