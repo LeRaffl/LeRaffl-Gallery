@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T20:36:05Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Social cards now share one x-axis (2018–2040), so countries read side by side.",
+   "title": "Social cards: one fixed x-axis (2018–2040)",
+   "pr": 553,
+   "prs": [
+    553
+   ]
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T20:30:33+01:00",
    "type": "data",
    "kind": "data",
@@ -1276,27 +1288,6 @@
    ],
    "source": "CPCA",
    "commit": "8b4c999bcc81"
-  },
-  {
-   "date": "2026-11-09",
-   "time": "2026-11-09T20:35:26Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Belgium",
-   "flag": "🇧🇪",
-   "slug": "belgium",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "DIV",
-   "commit": "d44c7f8f005f"
   }
  ]
 }
