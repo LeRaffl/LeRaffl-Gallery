@@ -111,14 +111,14 @@
  },
  "Colombia": {
   "data_file": "data/Colombia.csv",
-  "delta": 7.6,
+  "delta": 7.7,
   "head": "About 1 in 7 new cars is battery electric.",
   "is_stub": false,
-  "share": 14.9,
+  "share": 15.1,
   "slug": "colombia",
   "source": "RUNT — official Colombian vehicle registry (via ANDI/FENALCO)",
   "source_url": "https://www.andi.com.co/Home/Camara/4-automotriz",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Croatia": {
   "data_file": "data/Croatia.csv",

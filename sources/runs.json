@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:15:10Z",
+ "generated": "2026-12-03T08:19:38Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8712,6 +8712,14 @@
    "slug": "switzerland_vans",
    "period": "2026-11",
    "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Colombia",
+   "base": "Colombia",
+   "slug": "colombia",
+   "period": "2026-11",
+   "flag": "🇨🇴"
   },
   {
    "date": "2026-12-03",

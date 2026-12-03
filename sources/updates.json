@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T08:13:44Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Colombia",
+   "flag": "🇨🇴",
+   "slug": "colombia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANDI/FENALCO (datos RUNT)",
+   "commit": "1201779baa11"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T07:02:46Z",
    "type": "data",
    "kind": "data",
@@ -1273,22 +1289,6 @@
    "prs": [
     400
    ]
-  },
-  {
-   "date": "2026-11-06",
-   "time": "2026-11-06T10:16:29Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Japan",
-   "flag": "🇯🇵",
-   "slug": "japan",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "JADA",
-   "commit": "07157b32eeaa"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:15:10Z",
+ "generated": "2026-12-03T08:19:38Z",
  "today": "2026-12-03",
  "countries": [
   {
@@ -747,10 +747,10 @@
    "source_url": "https://www.andi.com.co/Home/Camara/4-automotriz",
    "cadence_text": "daily cron, 5th–25th, 07:30 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 1,
+   "behind": -1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -797,14 +797,14 @@
     ],
     "workflow": ".github/workflows/fetch-colombia.yml"
    },
-   "last_render": "2026-11-05",
+   "last_render": "2026-12-03",
    "flag": "🇨🇴",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     }
