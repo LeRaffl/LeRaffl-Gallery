@@ -362,6 +362,46 @@
       "country_slug": "new_zealand_vans"
     },
     {
+      "country": "Paraguay",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "paraguay_ICE_BEV_20261203.png",
+      "url": "images/2026-11/paraguay_ICE_BEV_20261203.png",
+      "alt": "Paraguay ICE-BEV-Hybrid trajectory",
+      "country_slug": "paraguay"
+    },
+    {
+      "country": "Paraguay",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "paraguay_20261203.png",
+      "url": "images/2026-11/paraguay_20261203.png",
+      "alt": "Paraguay BEV trajectory",
+      "country_slug": "paraguay"
+    },
+    {
+      "country": "Paraguay",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "paraguay_time_20261203.png",
+      "url": "images/2026-11/paraguay_time_20261203.png",
+      "alt": "Paraguay Transition time curve",
+      "country_slug": "paraguay"
+    },
+    {
+      "country": "Paraguay",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "paraguay_ttm_shares_20261203.png",
+      "url": "images/2026-11/paraguay_ttm_shares_20261203.png",
+      "alt": "Paraguay TTM market split graph",
+      "country_slug": "paraguay"
+    },
+    {
       "country": "Italy",
       "type": "ICE_BEV",
       "period": "2026-11",
