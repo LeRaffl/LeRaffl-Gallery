@@ -1,9 +1,9 @@
 🇧🇪 Belgium (Industry) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+8.7pp  BEV   (52.8% → 61.4%)
-−6.7pp  PHEV  (12.8% → 6.1%)
-+1.4pp  HEV   (17.5% → 18.9%)
-−3.4pp  ICE   (16.9% → 13.6%)
+Dec24–Nov25  vs  Dec25–Nov26
++8.6pp  BEV   (53.6% → 62.3%)
+−7.0pp  PHEV  (12.5% → 5.5%)
++1.3pp  HEV   (17.5% → 18.9%)
+−3.0pp  ICE   (16.3% → 13.3%)
 
-PHEV peaked at 22.8% in 2024-11 (declining for 23 months).
+PHEV peaked at 22.0% in 2024-12 (declining for 23 months).
