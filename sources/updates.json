@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T12:13:57Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Germany",
+   "flag": "🇩🇪",
+   "slug": "germany",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "KBA",
+   "commit": "f60f2c492ecc"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T08:13:44Z",
    "type": "data",
    "kind": "data",
@@ -1277,18 +1293,6 @@
    ],
    "source": "Transpordiamet",
    "commit": "ac0ce307be6a"
-  },
-  {
-   "date": "2026-11-06",
-   "time": "2026-11-06T20:15:09Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Gallery country picker now has the same search and continent groups as Raw Data.",
-   "title": "fix(gallery): Raw-Data-style country picker",
-   "pr": 400,
-   "prs": [
-    400
-   ]
   }
  ]
 }

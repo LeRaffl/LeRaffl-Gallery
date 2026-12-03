@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T08:19:38Z",
+ "generated": "2026-12-03T12:19:35Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8720,6 +8720,14 @@
    "slug": "colombia",
    "period": "2026-11",
    "flag": "🇨🇴"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Germany",
+   "base": "Germany",
+   "slug": "germany",
+   "period": "2026-11",
+   "flag": "🇩🇪"
   },
   {
    "date": "2026-12-03",
