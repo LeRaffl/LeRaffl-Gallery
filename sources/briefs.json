@@ -23,10 +23,10 @@
  },
  "Australia": {
   "data_file": "data/Australia.csv",
-  "delta": 11.2,
+  "delta": 11.3,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 19.7,
+  "share": 19.8,
   "slug": "australia",
   "source": "FCAI — Federal Chamber of Automotive Industries (VFACTS)",
   "source_url": "https://www.fcai.com.au/",

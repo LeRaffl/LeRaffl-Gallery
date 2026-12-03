@@ -4,20 +4,20 @@
  "entries": [
   {
    "date": "2026-12-03",
-   "time": "2026-12-03T19:41:54+01:00",
+   "time": "2026-12-03T20:30:33+01:00",
    "type": "data",
    "kind": "data",
    "country": "Australia",
    "flag": "🇦🇺",
    "slug": "australia",
    "headline": "Nov 2026 data",
-   "detail": "Cars",
+   "detail": "Cars · 1 earlier period revised",
    "variants": [
     "Whole"
    ],
    "source": "",
-   "commit": "e70022b9516e",
-   "pr": 551
+   "commit": "34e6b008168f",
+   "pr": 552
   },
   {
    "date": "2026-12-03",
