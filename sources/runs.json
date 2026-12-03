@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:24:06Z",
+ "generated": "2026-12-03T16:34:53Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8720,6 +8720,22 @@
    "slug": "colombia",
    "period": "2026-11",
    "flag": "🇨🇴"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Ecuador",
+   "base": "Ecuador",
+   "slug": "ecuador",
+   "period": "2026-11",
+   "flag": "🇪🇨"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Ecuador (Vans)",
+   "base": "Ecuador",
+   "slug": "ecuador_vans",
+   "period": "2026-11",
+   "flag": "🇪🇨"
   },
   {
    "date": "2026-12-03",

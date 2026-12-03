@@ -166,14 +166,14 @@
  },
  "Ecuador": {
   "data_file": "data/Ecuador.csv",
-  "delta": 7.4,
+  "delta": 7.8,
   "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.8,
+  "share": 12.6,
   "slug": "ecuador",
   "source": "SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration)",
   "source_url": "https://www.datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas&tags=Vehiculos+Nuevos",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Estonia": {
   "data_file": "data/Estonia.csv",

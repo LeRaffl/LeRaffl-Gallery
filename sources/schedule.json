@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:24:06Z",
+ "generated": "2026-12-03T16:34:53Z",
  "today": "2026-12-03",
  "countries": [
   {
@@ -1152,11 +1152,11 @@
    "source_url": "https://www.datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas&tags=Vehiculos+Nuevos",
    "cadence_text": "twice daily on the 1st–14th — SRI regenerates the current year's file early in the month (August 2026 on Sep 4)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1196,22 +1196,22 @@
     ],
     "workflow": ".github/workflows/fetch-ecuador.yml"
    },
-   "last_render": "2026-11-04",
+   "last_render": "2026-12-03",
    "flag": "🇪🇨",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }

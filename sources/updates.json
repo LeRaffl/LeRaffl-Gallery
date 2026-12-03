@@ -4,6 +4,23 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T16:29:26Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ecuador",
+   "flag": "🇪🇨",
+   "slug": "ecuador",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans · 18 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans"
+   ],
+   "source": "SRI new-vehicle register (open data)",
+   "commit": "d53d05f82f1c"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T12:18:58Z",
    "type": "data",
    "kind": "data",
@@ -1270,25 +1287,6 @@
     408,
     409
    ]
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T14:53:07Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Uruguay",
-   "flag": "🇺🇾",
-   "slug": "uruguay",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "ACAU",
-   "commit": "655b258fc4da"
   }
  ]
 }
