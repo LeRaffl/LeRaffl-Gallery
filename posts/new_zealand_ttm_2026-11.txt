@@ -3,8 +3,8 @@
 Dec24–Nov25  vs  Dec25–Nov26
 +8.8pp  BEV   (7.2% → 16.0%)
 +5.9pp  PHEV  (5.2% → 11.1%)
-−2.5pp  HEV   (39.8% → 37.2%)
-−12.1pp  ICE   (47.8% → 35.7%)
+−2.5pp  HEV   (39.8% → 37.3%)
+−12.2pp  ICE   (47.8% → 35.6%)
 
 HEV peaked at 40.2% in 2025-10 (declining for 13 months).
 If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2027-08.

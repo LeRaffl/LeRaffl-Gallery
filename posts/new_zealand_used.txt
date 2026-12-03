@@ -1,9 +1,9 @@
 🇳🇿 New Zealand (Used) - November 26 - BEV Trajectory
 4.3% BEV
 1.2% PHEV
-94.5% ICE (of which 55.6%p were HEV)
+94.5% ICE (of which 55.8%p were HEV)
 
 Trailing 12 months are:
 4.2% BEV
 1.1% PHEV
-94.7% ICE (of which 50.5%p were HEV)
+94.7% ICE (of which 50.6%p were HEV)
