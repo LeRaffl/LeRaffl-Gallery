@@ -3,6 +3,25 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-03",
+   "time": "2026-12-03T07:02:46Z",
+   "type": "data",
+   "kind": "data",
+   "country": "New Zealand",
+   "flag": "🇳🇿",
+   "slug": "new-zealand",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV"
+   ],
+   "source": "NZTA Motor Vehicle Register",
+   "commit": "ee993d5fd404"
+  },
+  {
    "date": "2026-12-02",
    "time": "2026-12-02T07:31:21Z",
    "type": "data",
@@ -1270,23 +1289,6 @@
    ],
    "source": "JADA",
    "commit": "07157b32eeaa"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T16:11:59+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "UK",
-   "flag": "🇬🇧",
-   "slug": "uk",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 3 earlier periods revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "8be7054c39d5",
-   "pr": 396
   }
  ]
 }

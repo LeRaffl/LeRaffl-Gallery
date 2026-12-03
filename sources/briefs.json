@@ -419,14 +419,14 @@
  },
  "New Zealand": {
   "data_file": "data/New Zealand.csv",
-  "delta": 8.0,
+  "delta": 8.8,
   "head": "About 1 in 6 new cars is battery electric.",
   "is_stub": false,
-  "share": 15.4,
+  "share": 16.0,
   "slug": "new-zealand",
   "source": "Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi",
   "source_url": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::motor-vehicle-register-1/about",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Norway": {
   "data_file": "data/Norway.csv",

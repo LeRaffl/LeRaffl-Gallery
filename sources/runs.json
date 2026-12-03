@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T04:15:39Z",
+ "generated": "2026-12-03T07:15:10Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8712,6 +8712,38 @@
    "slug": "switzerland_vans",
    "period": "2026-11",
    "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "New Zealand",
+   "base": "New Zealand",
+   "slug": "new_zealand",
+   "period": "2026-11",
+   "flag": "🇳🇿"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "New Zealand (HDV)",
+   "base": "New Zealand",
+   "slug": "new_zealand_hdv",
+   "period": "2026-11",
+   "flag": "🇳🇿"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "New Zealand (Used)",
+   "base": "New Zealand",
+   "slug": "new_zealand_used",
+   "period": "2026-11",
+   "flag": "🇳🇿"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "New Zealand (Vans)",
+   "base": "New Zealand",
+   "slug": "new_zealand_vans",
+   "period": "2026-11",
+   "flag": "🇳🇿"
   }
  ]
 }
