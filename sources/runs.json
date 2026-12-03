@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:34:53Z",
+ "generated": "2026-12-03T18:42:21Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8784,6 +8784,14 @@
    "slug": "new_zealand_vans",
    "period": "2026-11",
    "flag": "🇳🇿"
+  },
+  {
+   "date": "2026-12-03",
+   "label": "Paraguay",
+   "base": "Paraguay",
+   "slug": "paraguay",
+   "period": "2026-11",
+   "flag": "🇵🇾"
   }
  ]
 }

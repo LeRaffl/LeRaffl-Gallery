@@ -4,6 +4,23 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T18:36:26Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Paraguay",
+   "flag": "🇵🇾",
+   "slug": "paraguay",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used",
+   "variants": [
+    "Whole",
+    "Used"
+   ],
+   "source": "DNIT customs import declarations",
+   "commit": "52312c399c20"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T16:29:26Z",
    "type": "data",
    "kind": "data",
@@ -1272,20 +1289,6 @@
    "pr": 411,
    "prs": [
     411
-   ]
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T19:02:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Raw Data now has a fuel selector, and Japan and South Korea log monthly hydrogen cars as FCEV.",
-   "title": "feat: future-only Japan and Korea FCEV activation (step 4)",
-   "pr": 407,
-   "prs": [
-    407,
-    408,
-    409
    ]
   }
  ]
