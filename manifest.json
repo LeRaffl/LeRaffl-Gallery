@@ -2,6 +2,36 @@
   "updated": "2026-12-03",
   "images": [
     {
+      "country": "Australia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "australia_ICE_BEV_20261203.png",
+      "url": "images/2026-11/australia_ICE_BEV_20261203.png",
+      "alt": "Australia ICE-BEV-Hybrid trajectory",
+      "country_slug": "australia"
+    },
+    {
+      "country": "Australia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "australia_20261203.png",
+      "url": "images/2026-11/australia_20261203.png",
+      "alt": "Australia BEV trajectory",
+      "country_slug": "australia"
+    },
+    {
+      "country": "Australia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-03",
+      "filename": "australia_time_20261203.png",
+      "url": "images/2026-11/australia_time_20261203.png",
+      "alt": "Australia Transition time curve",
+      "country_slug": "australia"
+    },
+    {
       "country": "Colombia",
       "type": "ICE_BEV",
       "period": "2026-11",
