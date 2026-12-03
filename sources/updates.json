@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "time": "2026-12-03T21:22:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "New Zealand",
+   "flag": "🇳🇿",
+   "slug": "new-zealand",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV"
+   ],
+   "source": "NZTA Motor Vehicle Register",
+   "commit": "e4d42a5726cc"
+  },
+  {
+   "date": "2026-12-03",
    "time": "2026-12-03T20:36:05Z",
    "type": "site",
    "kind": "site",
@@ -133,25 +152,6 @@
    ],
    "source": "ANDI/FENALCO (datos RUNT)",
    "commit": "1201779baa11"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "2026-12-03T07:02:46Z",
-   "type": "data",
-   "kind": "data",
-   "country": "New Zealand",
-   "flag": "🇳🇿",
-   "slug": "new-zealand",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Used, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV"
-   ],
-   "source": "NZTA Motor Vehicle Register",
-   "commit": "ee993d5fd404"
   },
   {
    "date": "2026-12-02",
