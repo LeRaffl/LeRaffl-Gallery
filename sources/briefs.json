@@ -199,14 +199,14 @@
  },
  "France": {
   "data_file": "data/France.csv",
-  "delta": 12.5,
+  "delta": 13.6,
   "head": "About 1 in 3 new cars is battery electric.",
   "is_stub": false,
-  "share": 30.8,
+  "share": 32.6,
   "slug": "france",
   "source": "SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO",
   "source_url": "https://www.statistiques.developpement-durable.gouv.fr/immatriculation-des-vehicules-routiers",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Georgia": {
   "data_file": "data/Georgia.csv",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:19:35Z",
+ "generated": "2026-12-03T12:24:06Z",
  "today": "2026-12-03",
  "countries": [
   {
@@ -1444,10 +1444,10 @@
    "source_url": "https://www.statistiques.developpement-durable.gouv.fr/immatriculation-des-vehicules-routiers",
    "cadence_text": "monthly; SDES publishes the previous month ~3–4 weeks after month-end",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 1,
+   "behind": -1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1487,14 +1487,14 @@
     ],
     "workflow": ".github/workflows/fetch-france.yml"
    },
-   "last_render": "2026-11-04",
+   "last_render": "2026-12-03",
    "flag": "🇫🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2011-01",
-     "rows": 190,
+     "rows": 191,
      "cadence": "monthly",
      "in_repo": true
     }
