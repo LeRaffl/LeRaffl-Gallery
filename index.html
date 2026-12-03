@@ -307,7 +307,7 @@ th.sortable.desc::after{content:" ↓"}
 
 /* Compact Thresholds toolbar to match Durations */
 #tab-thresholds .toolbar .field:first-child{min-width:150px}
-#variantMulti,#variantMultiD,#speedVariantMulti{
+#variantMulti,#variantMultiD,#speedVariantMulti,#variantShares{
   position:absolute !important;
   opacity:0;
   pointer-events:none;
@@ -2521,7 +2521,8 @@ a:focus-visible{
   }
 
   #variantMulti,
-  #variantMultiD{
+  #variantMultiD,
+  #variantShares{
     min-width:0;
     width:100%;
   }
@@ -3683,6 +3684,48 @@ select.country-field,
 .compare-slot{ min-width:270px; max-width:100%; }
 /* Submit: three columns made the Country select ~111px wide on phones. */
 @media (max-width:600px){ .sd-grid{ grid-template-columns:1fr; } }
+
+/* Shares tab (Rankings): observed TTM bars, modelled (extrapolated) slider. */
+#tab-shares .rank-lede{min-height:2.6em;margin:10px 0 0}
+#tab-shares .rank-legend{min-height:1.45em;margin:8px 0 0}
+#tab-shares .toolbar{min-height:4.4rem;margin:16px 0 8px;flex-wrap:wrap;align-items:flex-end;gap:12px 18px}
+.shares-seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shares-seg button{appearance:none;background:transparent;border:0;margin:0;padding:7px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.shares-seg button.on{background:var(--text);color:var(--bg);font-weight:600}
+.shares-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shares-scrub{flex:1 1 220px;min-width:200px}
+.shares-scrub input[type=range]{width:100%;accent-color:var(--text);margin:0}
+.shares-axis{position:relative;height:16px;margin-top:2px;font-size:11px;color:var(--muted)}
+.shares-axis span,.shares-axis button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;font:inherit;color:inherit}
+.shares-axis .start{left:0;transform:none}
+.shares-axis .end{right:0;left:auto;transform:none}
+.shares-axis button{cursor:pointer;text-decoration:underline;text-underline-offset:2px;color:var(--muted)}
+.shares-axis button.is-on{color:var(--text);font-weight:600;text-decoration:none;cursor:default}
+#sharesLegend .sw, .shares-legend .sw{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:middle}
+.sh-bar{display:flex;height:11px;width:100%;min-width:80px;background:transparent}
+.sh-bar > span{display:block;height:100%}
+.sh-bev{background:#3d9a68}
+.sh-phev{background:#6f9ed4}
+.sh-rest{background:#c7c3b7}
+.sh-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sh-asof{color:var(--muted);font-size:12px;white-space:nowrap}
+.sh-asof.is-current{color:transparent}
+#sharesMount{overflow:auto;-webkit-overflow-scrolling:touch}
+#sharesMount table{min-width:32rem}
+#sharesMount table td,#sharesMount table th{vertical-align:middle}
+#sharesMount thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);box-shadow:0 1px 0 var(--line-3)}
+#sharesMount th.sortable{cursor:pointer}
+@media (max-width:600px){
+  #sharesMount th,#sharesMount td{padding:8px}
+}
+#sharesMount .sh-country{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sharesMount .sh-variant{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.01em}
+#sharesMount .sh-flag{width:18px;height:12px;object-fit:cover;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(26,26,24,.16)}
+#sharesMount .sh-proj{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (max-width:880px){
+  #tab-shares .toolbar{min-height:0}
+  .shares-scrub{flex-basis:100%}
+}
 </style>
 
 <script>
@@ -3804,10 +3847,11 @@ const VIEW_START_YEAR = 2015;
     <div class="nav-primary">
       <a href="#gallery" class="tablink nav-primary-link" data-nav="charts">Charts</a>
       <a href="#worldmap" class="tablink nav-primary-link" data-nav="map">Map</a>
-      <a href="#thresholds" class="tablink nav-primary-link" data-nav="rankings">Rankings</a>
+      <a href="#shares" class="tablink nav-primary-link" data-nav="rankings">Rankings</a>
       <a href="#builder" class="tablink nav-primary-link" data-nav="tools">Tools</a>
     </div>
     <div class="nav-sub" data-for="rankings" hidden>
+      <a href="#shares" class="tablink">Shares</a>
       <a href="#thresholds" class="tablink">Thresholds</a>
       <a href="#durations" class="tablink">Durations</a>
       <a href="#speed" class="tablink">Time Interval</a>
@@ -3926,6 +3970,11 @@ const VIEW_START_YEAR = 2015;
         <div class="about-card-group">Browse</div>
         <h3>World Map <span class="about-card-arrow">→</span></h3>
         <p>See BEV share geographically. Color-coded by transition stage — useful for spotting regional patterns at a glance.</p>
+      </a>
+      <a class="about-card about-card--link" href="#shares">
+        <div class="about-card-group">Rankings</div>
+        <h3>Shares <span class="about-card-arrow">→</span></h3>
+        <p>Battery-electric share of new cars, trailing 12 months, every country in one table. A Modelled view extrapolates the fitted curve — not a forecast.</p>
       </a>
       <a class="about-card about-card--link" href="#thresholds">
         <div class="about-card-group">Rankings</div>
@@ -4448,6 +4497,69 @@ const VIEW_START_YEAR = 2015;
         </div>
       </div>
     </dialog>
+  </section>
+
+
+  <!-- SHARES TAB -->
+  <section id="tab-shares" class="tab">
+    <div class="container">
+      <h2>Shares
+        <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+        </span>
+        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled</span>
+      </h2>
+      <p class="rank-lede" id="sharesLede">
+        Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
+        The Modelled view is an extrapolation of that curve, not a forecast.
+      </p>
+      <p class="rank-legend" id="sharesLegend" aria-label="Colour key">
+        <span><i class="sw sh-bev"></i>Battery electric</span>
+        <span><i class="sw sh-phev"></i>Plug-in hybrid</span>
+        <span><i class="sw sh-rest"></i>The rest</span>
+      </p>
+      <div class="toolbar">
+        <div class="field">
+          <label id="sharesModeLab">View</label>
+          <div class="shares-seg" id="sharesMode" role="group" aria-labelledby="sharesModeLab">
+            <button type="button" data-mode="obs" class="on">Observed</button>
+            <button type="button" data-mode="modelled">Modelled</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="variantShares">Variant</label>
+          <select id="variantShares" multiple size="4"></select>
+        </div>
+        <div class="field">
+          <label for="regionShares">Region</label>
+          <select id="regionShares" class="rank-region country-field"></select>
+        </div>
+        <div class="field">
+          <label id="sharesSetLab">Markets</label>
+          <div class="shares-seg" id="sharesSet" role="group" aria-labelledby="sharesSetLab">
+            <button type="button" data-set="all" class="on">All</button>
+            <button type="button" data-set="big" title="Over one million new cars a year">Big</button>
+          </div>
+        </div>
+        <div class="shares-scrub">
+          <label for="sharesMonth" id="sharesMonthLab">Month</label>
+          <input id="sharesMonth" type="range" min="0" max="0" value="0" aria-labelledby="sharesMonthLab">
+          <div class="shares-axis" id="sharesAxis"></div>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button type="button" class="btn" id="sharesPlay" hidden>Play</button>
+        </div>
+      </div>
+    </div>
+    <div class="container tablepad">
+      <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
+      <p id="sharesNote" class="rank-hidden-note"></p>
+    </div>
   </section>
 
   <!-- THRESHOLDS TAB -->
@@ -5761,7 +5873,7 @@ function activateTabByHash(){
      die Wortmarke ist der Heimweg. */
   const FAMILY = {
     gallery:'charts', worldmap:'map',
-    thresholds:'rankings', durations:'rankings', speed:'rankings',
+    shares:'rankings', thresholds:'rankings', durations:'rankings', speed:'rankings',
     builder:'tools', compare:'tools', rawdata:'tools', fleet:'tools',
     schedule:'tools', submit:'tools', feedback:'tools'
   };
@@ -6419,7 +6531,7 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
    Selects sofort aus) — die Optionen selbst werden spaeter von
    makeVariantOptions() gefuellt, was die Huelle nicht beruehrt. */
 window.addEventListener('DOMContentLoaded', () => {
-  ['variantMulti','variantMultiD','speedVariantMulti','builderWeightVariant']
+  ['variantMulti','variantMultiD','speedVariantMulti','variantShares','builderWeightVariant']
     .forEach(id => enhanceCountryMultiSelect(id, {compact:true}));
 });
 // Lazy-load the Fleet tab: only run initFleetTab() when the tab is
@@ -8986,6 +9098,519 @@ function enhanceMultiSelect(sel){
   });
   btn.textContent = caption();
 }
+
+/* ------------------------------------------------------------------
+   SHARES TAB. Observed trailing-12-month BEV / PHEV shares from
+   sources/shares.json (built from the country CSVs by
+   scripts/build_shares.py). Default view is the current month of
+   New Cars (the Variant filter defaults to New Cars). Modelled mode extrapolates the same S-curve as the hero
+   chart (v1, v2, t0 from params.csv). It is labelled as an
+   extrapolation of the fitted curve, not a forecast and not a count.
+
+   Laggards: a series whose latest full window is earlier than the
+   selected month stays in the list, sorted by that share, with the
+   earlier month shown quietly (e.g. Sep 2026). Alternatives considered
+   in the PR body: drop them, or pin them at the bottom. Laggard status
+   is against the selected variant's modal last-window month.
+   ------------------------------------------------------------------ */
+(function(){
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const BIG = new Set(['China','USA','India','Germany','Brazil','Japan','UK','France','South Korea','Italy','Canada','Spain','Australia']);
+  const $ = id => document.getElementById(id);
+  function monthLabel(key){
+    const m = /^(\d{4})-(\d{2})$/.exec(key || '');
+    if (!m) return key || '';
+    return MONTHS[+m[2]-1] + ' ' + m[1];
+  }
+  function atYear(key){
+    const m = /^(\d{4})-(\d{2})$/.exec(key || '');
+    if (!m) return NaN;
+    return +m[1] + (+m[2]-1)/12;
+  }
+  function addMonth(key, n){
+    const m = /^(\d{4})-(\d{2})$/.exec(key || '');
+    if (!m) return key;
+    let y = +m[1], mo = +m[2] + n;
+    y += Math.floor((mo-1)/12);
+    mo = ((mo-1) % 12 + 12) % 12 + 1;
+    return y + '-' + String(mo).padStart(2,'0');
+  }
+  function monthsFromTo(a, b){
+    const out = [];
+    if (!a || !b || a > b) return out;
+    for (let k = a; k <= b; k = addMonth(k, 1)) out.push(k);
+    return out;
+  }
+  function pct(x){
+    if (x == null || !isFinite(x)) return '—';
+    const n = x * 100;
+    if (n >= 99.95) return '100%';
+    if (n < 0.05) return '0%';
+    return n.toFixed(1) + '%';
+  }
+  function curve(v1, v2, t0, key){
+    if (!(v1 < 0) || !isFinite(v2) || !isFinite(t0) || v2 <= 0) return null;
+    const d = atYear(key) - t0;
+    if (d <= 0) return 0;
+    const y = 1 - Math.exp(v1 * Math.pow(d, v2));
+    return (isFinite(y) && y >= 0 && y <= 1) ? y : null;
+  }
+  function iceCurve(v1, v2, t0, key){
+    if (!(v1 < 0) || !isFinite(v2) || !isFinite(t0) || v2 <= 0) return null;
+    const d = atYear(key) - t0;
+    if (d <= 0) return 1;
+    const y = Math.exp(v1 * Math.pow(d, v2));
+    return (isFinite(y) && y >= 0 && y <= 1) ? y : null;
+  }
+  function variantKey(v){
+    if (typeof normalizeBase === 'function') return normalizeBase(v) || 'whole';
+    return String(v || 'whole').trim().toLowerCase() || 'whole';
+  }
+  function variantOf(c){
+    if (!c) return 'whole';
+    if (c.variant_key) return String(c.variant_key).toLowerCase();
+    return variantKey(c.variant || 'Whole');
+  }
+  function variantLabelOf(c){
+    if (!c) return 'New Cars';
+    if (c.variant_label) return c.variant_label;
+    if (typeof displayLabelFromBase === 'function') return displayLabelFromBase(c.variant || 'Whole');
+    return c.variant || 'New Cars';
+  }
+  function tagCountryOf(c){
+    const vkey = variantOf(c);
+    if (vkey === 'whole') return c.country;
+    return c.country + ' (' + (c.variant || 'Whole') + ')';
+  }
+  function modeLatest(ends){
+    const counts = {};
+    (ends || []).forEach(e => { if (e) counts[e] = (counts[e] || 0) + 1; });
+    let best = '', n = -1;
+    Object.keys(counts).forEach(k => {
+      if (counts[k] > n || (counts[k] === n && k > best)) { n = counts[k]; best = k; }
+    });
+    return best;
+  }
+
+  let DATA = null;
+  let mode = 'obs';
+  let setName = 'all';
+  let sortKey = 'bev';
+  let sortAsc = false;
+  let key = '';
+  let playing = false;
+  let playTimer = 0;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function selectedVariants(){
+    const sel = $('variantShares');
+    if (!sel) return new Set(['whole']);
+    const picked = [...sel.selectedOptions].map(o => o.value).filter(Boolean);
+    return new Set(picked.length ? picked : ['whole']);
+  }
+  function visibleCountries(){
+    if (!DATA) return [];
+    const sel = selectedVariants();
+    return DATA.countries.filter(c => sel.has(variantOf(c)));
+  }
+  function selectedLatest(){
+    if (!DATA) return '';
+    const sel = selectedVariants();
+    if (sel.size === 1 && DATA.latest_by_variant){
+      const only = [...sel][0];
+      for (const [v, month] of Object.entries(DATA.latest_by_variant)){
+        if (variantKey(v) === only && month) return month;
+      }
+    }
+    const ends = visibleCountries().map(c => (c.obs && c.obs.length) ? c.obs[c.obs.length-1][0] : '').filter(Boolean);
+    return modeLatest(ends) || DATA.latest;
+  }
+  function classPhrase(){
+    const sel = selectedVariants();
+    if (sel.size !== 1) return 'the selected vehicle classes';
+    const only = [...sel][0];
+    const sample = (DATA && DATA.countries || []).find(c => variantOf(c) === only);
+    const label = (sample && variantLabelOf(sample) || 'New Cars').toLowerCase();
+    return label;
+  }
+
+  function obsIndex(c){
+    const map = new Map();
+    (c.obs || []).forEach(row => map.set(row[0], row));
+    return map;
+  }
+  function observedAt(c, want){
+    const map = obsIndex(c);
+    if (map.has(want)) return { bev: map.get(want)[1], phev: map.get(want)[2], asOf: want, current: true };
+    // Last full window at or before the selected month.
+    let last = null;
+    for (const row of (c.obs || [])){
+      if (row[0] <= want) last = row;
+    }
+    if (!last) return null;
+    return { bev: last[1], phev: last[2], asOf: last[0], current: false };
+  }
+  function modelledAt(c, want){
+    if (c.fit === 'excluded') return observedAt(c, want);
+    const bev = curve(c.v1, c.v2, c.t0, want);
+    const ice = iceCurve(c.ice_v1, c.ice_v2, c.ice_t0, want);
+    if (bev == null) return observedAt(c, want);
+    const rest = ice == null ? Math.max(0, 1 - bev) : Math.min(ice, Math.max(0, 1 - bev));
+    const phev = ice == null ? null : Math.max(0, 1 - bev - rest);
+    return { bev, phev, ice: rest, asOf: want, current: true, fitted: true };
+  }
+
+  function frame(){
+    if (!DATA) return { rows: [], key, model: mode === 'modelled' };
+    const inRegion = typeof rankRegionMatcher === 'function'
+      ? rankRegionMatcher(($('regionShares') || {}).value || '')
+      : () => true;
+    const rows = [];
+    visibleCountries().forEach(c => {
+      if (setName === 'big' && !BIG.has(c.country)) return;
+      if (!inRegion(c.country)) return;
+      const rec = mode === 'modelled' ? modelledAt(c, key) : observedAt(c, key);
+      if (!rec) return;
+      rows.push({ c, ...rec });
+    });
+    rows.sort((a, b) => {
+      const dir = sortAsc ? 1 : -1;
+      if (sortKey === 'country') {
+        const cmp = a.c.country.localeCompare(b.c.country);
+        return (cmp ? dir * cmp : variantOf(a.c).localeCompare(variantOf(b.c)));
+      }
+      if (sortKey === 'asOf') {
+        const cmp = (a.asOf || '').localeCompare(b.asOf || '');
+        return (cmp ? dir * cmp : (b.bev - a.bev));
+      }
+      const av = a.bev, bv = b.bev;
+      if (av == null && bv == null) return a.c.country.localeCompare(b.c.country);
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return dir * (av - bv) || a.c.country.localeCompare(b.c.country);
+    });
+    return { rows, key, model: mode === 'modelled' };
+  }
+
+  function paintChrome(f){
+    const lede = $('sharesLede'), legend = $('sharesLegend'), badge = $('sharesModelledBadge');
+    const play = $('sharesPlay');
+    if (badge) badge.hidden = !f.model;
+    if (play) play.hidden = mode !== 'modelled' || reduce;
+    const cls = classPhrase();
+    if (lede){
+      lede.textContent = f.model
+        ? 'Fitted battery-electric share of ' + cls + ', ' + monthLabel(f.key) + '. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.'
+        : 'Observed trailing-12-month share of ' + cls + ' that are battery-electric, to ' + monthLabel(f.key) + '. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.';
+    }
+    if (legend){
+      legend.innerHTML = f.model
+        ? '<span><i class="sw sh-bev"></i>Battery electric, fitted</span><span><i class="sw sh-phev"></i>Plug-in, the gap</span><span><i class="sw sh-rest"></i>ICE, fitted</span>'
+        : '<span><i class="sw sh-bev"></i>Battery electric</span><span><i class="sw sh-phev"></i>Plug-in hybrid</span><span><i class="sw sh-rest"></i>The rest</span>';
+    }
+    const slider = $('sharesMonth');
+    if (slider) slider.setAttribute('aria-valuetext', monthLabel(f.key) + (f.model ? ', modelled extrapolation' : ', observed'));
+    const monthLab = $('sharesMonthLab');
+    if (monthLab) monthLab.textContent = 'Month · ' + monthLabel(f.key);
+    const nLag = f.rows.filter(r => !r.current).length;
+    const note = $('sharesNote');
+    if (note){
+      const unit = selectedVariants().size === 1 && selectedVariants().has('whole') ? 'countr' : 'series';
+      note.textContent = nLag
+        ? (unit === 'countr'
+            ? (nLag + (nLag === 1 ? ' country uses an earlier full window, shown with its date.'
+                                  : ' countries use an earlier full window, shown with their date.'))
+            : (nLag + (nLag === 1 ? ' series uses an earlier full window, shown with its date.'
+                                  : ' series use an earlier full window, shown with their date.')))
+        : '';
+    }
+  }
+
+  function barHtml(r){
+    const bev = Math.max(0, r.bev || 0);
+    const phev = r.phev == null ? 0 : Math.max(0, r.phev);
+    const rest = Math.max(0, 1 - bev - phev);
+    return '<div class="sh-bar" aria-hidden="true">'
+      + '<span class="sh-bev" style="width:' + (bev*100).toFixed(2) + '%"></span>'
+      + '<span class="sh-phev" style="width:' + (phev*100).toFixed(2) + '%"></span>'
+      + '<span class="sh-rest" style="width:' + (rest*100).toFixed(2) + '%"></span>'
+      + '</div>';
+  }
+  function flagHtml(c){
+    if (!c.flag) return '';
+    // Resolve against location.href, not <base href>, so a local preview
+    // does not go looking on the published site (see loadSchedule).
+    const src = new URL('assets/flags/' + c.flag, location.href).href;
+    return '<img class="sh-flag" alt="" src="' + src + '">';
+  }
+
+  function draw(){
+    const mount = $('sharesMount');
+    if (!mount || !DATA) return;
+    const f = frame();
+    paintChrome(f);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const manyVariants = selectedVariants().size > 1;
+    let body = '';
+    f.rows.forEach((r, i) => {
+      const asOf = r.current ? '' : monthLabel(r.asOf);
+      const vkey = variantOf(r.c);
+      const showVar = manyVariants || vkey !== 'whole';
+      const countryCell = '<span class="sh-country">' + flagHtml(r.c) + esc(r.c.country)
+        + (showVar ? '<span class="sh-variant">' + esc(variantLabelOf(r.c)) + '</span>' : '')
+        + '</span>';
+      body += '<tr data-country="' + esc(r.c.country) + '" data-variant="' + esc(vkey) + '">'
+        + '<td class="sh-num">' + (i+1) + '</td>'
+        + '<td>' + countryCell + '</td>'
+        + '<td>' + barHtml(r) + '</td>'
+        + '<td class="sh-num">' + pct(r.bev) + '</td>'
+        + '<td class="sh-asof' + (r.current ? ' is-current' : '') + '">' + esc(asOf) + '</td>'
+        + '<td><div class="tag-stack" data-tag-country="' + esc(tagCountryOf(r.c)) + '"></div></td>'
+        + '</tr>';
+    });
+    const th = (k, cls, label) => {
+      const on = sortKey === k;
+      return '<th class="' + cls + ' sortable' + (on ? (sortAsc ? ' asc' : ' desc') : '') + '" data-k="' + k + '" scope="col" aria-sort="'
+        + (on ? (sortAsc ? 'ascending' : 'descending') : 'none') + '">' + label + '</th>';
+    };
+    const aria = 'Trailing-12-month battery-electric share of ' + classPhrase();
+    mount.innerHTML = '<table class="tablecard__table" aria-label="' + esc(aria) + '"><thead><tr>'
+      + '<th class="sh-num" scope="col">#</th>'
+      + th('country', '', 'Country')
+      + '<th scope="col">Share</th>'
+      + th('bev', 'sh-num', 'BEV')
+      + th('asOf', '', 'As of')
+      + '<th scope="col">Tags</th>'
+      + '</tr></thead><tbody>' + body + '</tbody></table>';
+    mount.querySelectorAll('th.sortable').forEach(el => {
+      el.addEventListener('click', () => {
+        const k = el.dataset.k;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = (k === 'country' || k === 'asOf'); }
+        draw();
+      });
+    });
+    if (typeof window.__bevPaintTags === 'function') {
+      try { window.__bevPaintTags(); } catch (e) {}
+    }
+  }
+
+  function observedMonths(){
+    if (!DATA) return [];
+    const latest = selectedLatest();
+    let a = latest, b = latest;
+    visibleCountries().forEach(c => {
+      const obs = c.obs || [];
+      if (obs.length){
+        if (obs[0][0] < a) a = obs[0][0];
+        if (obs[obs.length-1][0] > b && obs[obs.length-1][0] <= latest) b = latest;
+      }
+    });
+    // Always include a few years of history so the slider has room, from 2020 or first data.
+    if (a > '2020-01') a = '2020-01';
+    return monthsFromTo(a, latest);
+  }
+  function modelledMonths(){
+    if (!DATA) return [];
+    const start = addMonth(selectedLatest(), 1);
+    return monthsFromTo(start, '2035-01');
+  }
+  function axisMonths(){
+    return mode === 'modelled' ? modelledMonths() : observedMonths();
+  }
+  function paintAxis(){
+    const months = axisMonths();
+    const slider = $('sharesMonth');
+    const axis = $('sharesAxis');
+    if (!slider || !axis || !months.length) return;
+    const latest = selectedLatest();
+    slider.min = '0';
+    slider.max = String(months.length - 1);
+    if (!months.includes(key)) key = mode === 'modelled' ? months[Math.min(11, months.length-1)] : latest;
+    let i = months.indexOf(key);
+    if (i < 0) i = months.length - 1;
+    slider.value = String(i);
+    key = months[i];
+    const marks = [];
+    function addMark(k, label, cls){
+      const j = months.indexOf(k);
+      if (j < 0) return;
+      const left = months.length === 1 ? 0 : (j / (months.length - 1) * 100);
+      marks.push({ k, label, cls, left, j });
+    }
+    if (mode === 'obs'){
+      addMark(months[0], months[0].slice(0, 4), 'start');
+      addMark(latest, 'latest', 'latest');
+    } else {
+      addMark(months[0], monthLabel(months[0]), 'start');
+      addMark('2030-01', '2030', '');
+      addMark(months[months.length-1], '2035', 'end');
+    }
+    axis.innerHTML = marks.map(m => {
+      const pos = (m.cls === 'start' || m.cls === 'end') ? '' : ' style="left:' + m.left.toFixed(2) + '%"';
+      if (m.cls === 'latest') return '<button type="button" data-i="' + m.j + '" class="is-on"' + pos + '>' + m.label + '</button>';
+      return '<span class="' + m.cls + '"' + pos + '>' + m.label + '</span>';
+    }).join('');
+    axis.querySelectorAll('button').forEach(btn => {
+      btn.classList.toggle('is-on', +btn.dataset.i === i);
+      btn.addEventListener('click', () => { go(+btn.dataset.i); });
+    });
+  }
+  function go(index){
+    stopPlay();
+    const months = axisMonths();
+    const i = Math.max(0, Math.min(months.length - 1, index));
+    key = months[i];
+    const slider = $('sharesMonth');
+    if (slider) slider.value = String(i);
+    paintAxis();
+    draw();
+  }
+  function stopPlay(){
+    playing = false;
+    if (playTimer){ clearInterval(playTimer); playTimer = 0; }
+    const btn = $('sharesPlay');
+    if (btn){ btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); }
+  }
+  function playStep(){
+    const months = axisMonths();
+    if (!months.length){ stopPlay(); return; }
+    const i = months.indexOf(key);
+    const next = Math.min(months.length - 1, (i < 0 ? 0 : i) + 1);
+    key = months[next];
+    const slider = $('sharesMonth');
+    if (slider) slider.value = String(next);
+    paintAxis();
+    draw();
+    if (next >= months.length - 1) stopPlay();
+  }
+  function pressSeg(root, attr, value){
+    if (!root) return;
+    root.querySelectorAll('[' + attr + ']').forEach(b => {
+      const on = b.getAttribute(attr) === value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setMode(next){
+    if (mode === next) return;
+    stopPlay();
+    mode = next;
+    pressSeg($('sharesMode'), 'data-mode', mode);
+    paintAxis();
+    draw();
+  }
+
+  function fillVariantSelect(){
+    const sel = $('variantShares');
+    if (!sel || !DATA) return;
+    const seen = new Set();
+    const items = [];
+    DATA.countries.forEach(c => {
+      const k = variantOf(c);
+      if (!k || seen.has(k)) return;
+      if (typeof isHiddenLeftoverVariant === 'function' && isHiddenLeftoverVariant(k)) return;
+      seen.add(k);
+      items.push({ key: k, label: variantLabelOf(c) });
+    });
+    items.sort((a, b) => (a.key === 'whole' ? 0 : 1) - (b.key === 'whole' ? 0 : 1) || a.label.localeCompare(b.label));
+    sel.innerHTML = '';
+    items.forEach(it => {
+      const opt = document.createElement('option');
+      opt.value = it.key;
+      opt.textContent = it.label;
+      if (it.key === 'whole') opt.selected = true;
+      sel.appendChild(opt);
+    });
+    if (typeof enhanceMultiSelect === 'function') enhanceMultiSelect(sel);
+    sel.addEventListener('change', () => {
+      stopPlay();
+      const latest = selectedLatest();
+      if (mode === 'obs') key = latest;
+      paintAxis();
+      draw();
+    });
+  }
+
+  function init(data){
+    DATA = data;
+    key = selectedLatest() || data.latest;
+    fillVariantSelect();
+    key = selectedLatest() || data.latest;
+    const region = $('regionShares');
+    if (region && typeof fillRankRegionSelect === 'function'){
+      fillRankRegionSelect(region, data.countries);
+      region.addEventListener('change', draw);
+    }
+    paintAxis();
+    const slider = $('sharesMonth');
+    if (slider){
+      slider.addEventListener('input', () => go(+slider.value));
+      slider.addEventListener('change', () => go(+slider.value));
+    }
+    function wireSeg(root, attr, apply){
+      if (!root) return;
+      const buttons = [...root.querySelectorAll('[' + attr + ']')];
+      buttons.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', btn.classList.contains('on') ? 'true' : 'false');
+        btn.addEventListener('click', () => apply(btn.getAttribute(attr)));
+        btn.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          e.preventDefault();
+          const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+          const next = buttons[(i + dir + buttons.length) % buttons.length];
+          next.focus();
+          apply(next.getAttribute(attr));
+        });
+      });
+    }
+    wireSeg($('sharesMode'), 'data-mode', setMode);
+    wireSeg($('sharesSet'), 'data-set', next => {
+      if (setName === next) return;
+      setName = next;
+      pressSeg($('sharesSet'), 'data-set', setName);
+      draw();
+    });
+    const play = $('sharesPlay');
+    if (play) play.addEventListener('click', () => {
+      if (playing){ stopPlay(); play.setAttribute('aria-pressed', 'false'); return; }
+      play.setAttribute('aria-pressed', 'true');
+      const months = axisMonths();
+      if (!months.length) return;
+      if (months.indexOf(key) >= months.length - 1) key = months[0];
+      playing = true;
+      play.textContent = 'Pause';
+      play.setAttribute('aria-pressed', 'true');
+      // setInterval, not rAF: headless WebKit and background tabs starve rAF.
+      if (!playTimer) playTimer = setInterval(playStep, 250);
+    });
+    draw();
+  }
+
+  function load(){
+    // Same two-candidate dance as loadSchedule(): the page's <base href>
+    // points at the published site, so a bare relative fetch 404s on a
+    // local preview (and would miss this PR's new file until it lands).
+    const urls = [
+      new URL('sources/shares.json', location.href).href,
+      'sources/shares.json',
+    ];
+    (function next(i){
+      if (i >= urls.length){
+        const m = $('sharesMount');
+        if (m){ m.classList.remove('tablecard'); m.innerHTML = '<div class="error">Could not load sources/shares.json.</div>'; }
+        return;
+      }
+      fetch(urls[i], { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(init)
+        .catch(() => next(i + 1));
+    })(0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+})();
+
 function renderThresholds(csvText){
   try{
     // D1(b): dedupe defensively before any downstream aggregation.

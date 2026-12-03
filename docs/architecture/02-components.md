@@ -605,6 +605,15 @@ The briefs and source pages are also put where people look, the Charts tab, so n
 
 The panel reads `sources/briefs.json`, written by `build_source_pages.py` (`briefs_map()`) from the same `flyer_summary()` figures as the brief directory, keyed by country like `sources.json`. If it is missing, the panel still links the brief, card and source page, just without the numbers. `scripts/test_country_hub.py` pins both halves.
 
+#### Observed share catalog (`scripts/build_shares.py`)
+
+`build_shares.py` writes `sources/shares.json` for the Rankings Shares tab
+and, from the same windows, `data/derived/shares.json` / `.csv` / `.md` for
+preparing posts. The catalog is observed trailing-12-month BEV shares
+by country and vehicle class (`schema_version` 2, one row per
+country+variant); modelled values stay in the tab, as an extrapolation
+of the fitted curve, not a forecast. Schema: `03-data-objects.md` §3.18.
+
 #### The post kit (`scripts/snippet_card.py`, `scripts/export_post_kit.py`)
 
 A thread about a country needs more than the card and the sheet: it needs the sections of the sheet as images of their own. The post kit lays out one section per image, 1080 px wide, with the flag, the country, the data month and a QR code on top and the source, scope note, address and licence below. Nothing is cropped from a finished page. `snippet_card.py` takes the same builder functions the brief calls (`hero_number()`, `bars_section()`, `facts_section()`, `two_block()`, `compare_strips()`) and sets the result larger, so a changed brief changes its snippets and every figure is the brief's figure.
