@@ -331,14 +331,14 @@
  },
  "Japan": {
   "data_file": "data/Japan.csv",
-  "delta": 2.5,
-  "head": "About 1 in 25 new cars is battery electric.",
+  "delta": 2.8,
+  "head": "About 1 in 23 new cars is battery electric.",
   "is_stub": true,
-  "share": 4.0,
+  "share": 4.3,
   "slug": "japan",
   "source": "JADA — Japan Automobile Dealers Association",
   "source_url": "https://www.jada.or.jp/pages/342/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Latvia": {
   "data_file": "data/Latvia.csv",

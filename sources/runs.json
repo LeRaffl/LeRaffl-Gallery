@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T09:09:15Z",
+ "generated": "2026-12-04T16:42:37Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8848,6 +8848,14 @@
    "slug": "paraguay",
    "period": "2026-11",
    "flag": "🇵🇾"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Japan",
+   "base": "Japan",
+   "slug": "japan",
+   "period": "2026-11",
+   "flag": "🇯🇵"
   },
   {
    "date": "2026-12-04",

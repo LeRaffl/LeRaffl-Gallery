@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-04",
+   "time": "2026-12-04T16:37:35Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "slug": "japan",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · FCEV added",
+   "variants": [
+    "Whole"
+   ],
+   "source": "JADA",
+   "commit": "e782aabb3854"
+  },
+  {
+   "date": "2026-12-04",
    "time": "2026-12-04T09:03:48Z",
    "type": "data",
    "kind": "data",
@@ -1269,24 +1285,6 @@
    ],
    "source": "PZPM (eRegistrations)",
    "commit": "8b64e65fde3a"
-  },
-  {
-   "date": "2026-11-10",
-   "time": "2026-11-10T16:19:05Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Austria",
-   "flag": "🇦🇹",
-   "slug": "austria",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "Statistik Austria (DE2/DE3/GE2)",
-   "commit": "9a025e57ae1a"
   }
  ]
 }
