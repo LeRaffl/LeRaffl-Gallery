@@ -617,14 +617,14 @@
  },
  "UK": {
   "data_file": "data/UK.csv",
-  "delta": 3.8,
+  "delta": 4.2,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 27.0,
+  "share": 27.6,
   "slug": "uk",
   "source": "DVLA (Driver and Vehicle Licensing Agency) registrations, compiled and published by SMMT (Society of Motor Manufacturers and Traders)",
   "source_url": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "USA": {
   "data_file": "data/USA.csv",

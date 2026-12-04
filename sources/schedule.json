@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T05:32:16Z",
+ "generated": "2026-12-04T09:09:15Z",
  "today": "2026-12-04",
  "countries": [
   {
@@ -4394,11 +4394,11 @@
    "source_url": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
    "cadence_text": "twice daily on the 1st–15th, 10:25 and 16:25 UTC — SMMT publishes month M at 09:00 UK time in the first working days of M+1; an early release carries preliminary figures, and the final ones follow a few days later (September 2026 — preliminary on October 2, final on October 5)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4439,14 +4439,14 @@
     ],
     "workflow": ".github/workflows/fetch-uk.yml"
    },
-   "last_render": "2026-11-05",
+   "last_render": "2026-12-04",
    "flag": "🇬🇧",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     }
