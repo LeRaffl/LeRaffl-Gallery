@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-04",
+   "time": "2026-12-04T19:19:05Z",
+   "type": "data",
+   "kind": "data",
+   "country": "UK",
+   "flag": "🇬🇧",
+   "slug": "uk",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "SMMT",
+   "commit": "91aee6e2ec7b"
+  },
+  {
+   "date": "2026-12-04",
    "time": "2026-12-04T16:37:35Z",
    "type": "data",
    "kind": "data",
@@ -17,22 +33,6 @@
    ],
    "source": "JADA",
    "commit": "e782aabb3854"
-  },
-  {
-   "date": "2026-12-04",
-   "time": "2026-12-04T09:03:48Z",
-   "type": "data",
-   "kind": "data",
-   "country": "UK",
-   "flag": "🇬🇧",
-   "slug": "uk",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SMMT",
-   "commit": "7cf9b6eb39ea"
   },
   {
    "date": "2026-12-03",
