@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03T21:28:06Z",
- "today": "2026-12-03",
+ "generated": "2026-12-04T04:25:10Z",
+ "today": "2026-12-04",
  "countries": [
   {
    "country": "Albania",
@@ -1577,8 +1577,8 @@
    "cadence_text": "fetched monthly, once KBA publishes the press release (typically the first week)",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-10",
-   "behind": -1,
+   "expected_period": "2026-11",
+   "behind": 0,
    "behind_now": 0,
    "status": "current",
    "automated": true,
