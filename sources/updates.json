@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-04",
+   "time": "2026-12-04T23:20:14Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Czechia",
+   "flag": "🇨🇿",
+   "slug": "czechia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "RSV (dataovozidlech.cz)",
+   "commit": "b828036f35a7"
+  },
+  {
+   "date": "2026-12-04",
    "time": "2026-12-04T19:19:05Z",
    "type": "data",
    "kind": "data",
@@ -1266,25 +1286,6 @@
    ],
    "source": "duurzamemobiliteit.databank.nl",
    "commit": "8b7cbf086728"
-  },
-  {
-   "date": "2026-11-10",
-   "time": "2026-11-10T17:12:37Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Poland",
-   "flag": "🇵🇱",
-   "slug": "poland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "PZPM (eRegistrations)",
-   "commit": "8b64e65fde3a"
   }
  ]
 }

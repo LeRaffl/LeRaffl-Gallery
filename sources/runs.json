@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T19:23:48Z",
+ "generated": "2026-12-04T23:27:11Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8848,6 +8848,46 @@
    "slug": "paraguay",
    "period": "2026-11",
    "flag": "🇵🇾"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Czechia",
+   "base": "Czechia",
+   "slug": "czechia",
+   "period": "2026-11",
+   "flag": "🇨🇿"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Czechia (Buses)",
+   "base": "Czechia",
+   "slug": "czechia_buses",
+   "period": "2026-11",
+   "flag": "🇨🇿"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Czechia (HDV)",
+   "base": "Czechia",
+   "slug": "czechia_hdv",
+   "period": "2026-11",
+   "flag": "🇨🇿"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Czechia (Used)",
+   "base": "Czechia",
+   "slug": "czechia_used",
+   "period": "2026-11",
+   "flag": "🇨🇿"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Czechia (Vans)",
+   "base": "Czechia",
+   "slug": "czechia_vans",
+   "period": "2026-11",
+   "flag": "🇨🇿"
   },
   {
    "date": "2026-12-04",
