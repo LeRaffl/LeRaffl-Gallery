@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T23:27:11Z",
- "today": "2026-12-04",
+ "generated": "2026-12-05T12:04:02Z",
+ "today": "2026-12-05",
  "countries": [
   {
    "country": "Albania",
@@ -748,8 +748,8 @@
    "cadence_text": "daily cron, 5th–25th, 07:30 UTC",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-10",
-   "behind": -1,
+   "expected_period": "2026-11",
+   "behind": 0,
    "behind_now": 0,
    "status": "current",
    "automated": true,
