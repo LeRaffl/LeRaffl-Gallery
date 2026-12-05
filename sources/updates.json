@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-05",
+   "time": "2026-12-05T16:41:13Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Added an article on the EU's plan to freeze the plug-in hybrid utility factor ahead of the TCMV vote on 8 December.",
+   "title": "Add article: Good on Paper: The Utility Factor",
+   "pr": 554,
+   "prs": [
+    554
+   ]
+  },
+  {
+   "date": "2026-12-05",
    "time": "2026-12-05T13:45:41Z",
    "type": "data",
    "kind": "data",
@@ -1271,24 +1283,6 @@
    ],
    "source": "UNRAE",
    "commit": "b454d23795f6"
-  },
-  {
-   "date": "2026-11-11",
-   "time": "2026-11-11T14:43:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Luxembourg",
-   "flag": "🇱🇺",
-   "slug": "luxembourg",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "lustat.statec.lu",
-   "commit": "b8f521d1576c"
   }
  ]
 }
