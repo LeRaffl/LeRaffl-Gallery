@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T13:43:10Z",
+ "generated": "2026-12-05T13:51:22Z",
  "today": "2026-12-05",
  "countries": [
   {
@@ -1339,11 +1339,11 @@
    "source_url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__merek/statfin_merek_pxt_121d.px/",
    "cadence_text": "daily cron, 1st–15th, 04:40 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1383,54 +1383,54 @@
     ],
     "workflow": ".github/workflows/fetch-finland.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-05",
    "flag": "🇫🇮",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     }

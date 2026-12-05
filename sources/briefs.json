@@ -188,14 +188,14 @@
  },
  "Finland": {
   "data_file": "data/Finland.csv",
-  "delta": 14.9,
+  "delta": 15.9,
   "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 50.3,
+  "share": 51.9,
   "slug": "finland",
   "source": "Tilastokeskus (Statistics Finland) / Traficom vehicle register",
   "source_url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__merek/statfin_merek_pxt_121d.px/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "France": {
   "data_file": "data/France.csv",

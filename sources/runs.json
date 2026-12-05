@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T13:43:10Z",
+ "generated": "2026-12-05T13:51:22Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8904,6 +8904,54 @@
    "slug": "uk",
    "period": "2026-11",
    "flag": "🇬🇧"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland",
+   "base": "Finland",
+   "slug": "finland",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland (Buses)",
+   "base": "Finland",
+   "slug": "finland_buses",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland (HDV)",
+   "base": "Finland",
+   "slug": "finland_hdv",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland (Industry)",
+   "base": "Finland",
+   "slug": "finland_industry",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland (Private)",
+   "base": "Finland",
+   "slug": "finland_private",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Finland (Vans)",
+   "base": "Finland",
+   "slug": "finland_vans",
+   "period": "2026-11",
+   "flag": "🇫🇮"
   }
  ]
 }

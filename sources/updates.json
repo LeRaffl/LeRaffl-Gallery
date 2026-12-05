@@ -3,6 +3,27 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-05",
+   "time": "2026-12-05T13:45:41Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Finland",
+   "flag": "🇫🇮",
+   "slug": "finland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "pxdata.stat.fi (StatFin 121d)",
+   "commit": "7d9aa93b41ac"
+  },
+  {
    "date": "2026-12-04",
    "time": "2026-12-04T23:20:14Z",
    "type": "data",
@@ -1268,24 +1289,6 @@
    ],
    "source": "lustat.statec.lu",
    "commit": "b8f521d1576c"
-  },
-  {
-   "date": "2026-11-11",
-   "time": "2026-11-11T14:39:56Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Netherlands",
-   "flag": "🇳🇱",
-   "slug": "netherlands",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Trucks · 41 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Used",
-    "HDV"
-   ],
-   "source": "duurzamemobiliteit.databank.nl",
-   "commit": "8b7cbf086728"
   }
  ]
 }
