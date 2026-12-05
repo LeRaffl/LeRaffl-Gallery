@@ -108,6 +108,13 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 .formula .pr{font-size:1.6em;vertical-align:-.15em;font-weight:200}
 .formula sup.ex{vertical-align:1.1em}
 .formula.mini{font-size:13.5px;padding:10px 4px;margin:.2em 0 .9em;white-space:nowrap;overflow-x:visible}
+details.take>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
+details.take>summary::-webkit-details-marker{display:none}
+details.take>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid #f5a623;border-bottom:1.5px solid #f5a623;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .15s}
+details.take:not([open])>summary::after{transform:rotate(-45deg);margin-top:0}
+details.take:not([open]){padding-bottom:10px}
+details.take:not([open])>summary{margin-bottom:0}
+details.take>summary:hover{color:#ffbe4d}
 
 </style>
 <body>
@@ -176,12 +183,12 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 
     <div class="with-note">
       <p>Take a plug-in hybrid with 100 km of electric range. The old curve assumed it drives 90% electric. The 2025 curve says 66%. The one that was due on Sunday says 44%. And the road? The ICCT took on-board fuel data from roughly 920,000 European PHEVs and asked where the dial would have to stand for the official numbers to match what the cars really burned. For cars registered in 2021 the answer was 5,012 km, for 2023 cars it was 9,302 km. Put that 9,302 into the same formula, and at 100 km you get about 24%<sup><a href="#src-8">[8]</a></sup>. Not 90%, not 66%, not even 44%. The curve the Commission wants to keep for "big"-battery plug-ins assumes almost three times as much electric driving as the data shows. And even the stricter update they want to postpone is still almost twice as generous as reality. So even if they enforced exactly what they now plan to loosen, it still wouldn't match the road.</p>
-      <aside class="take side r">
-        <div class="take-label">My take</div>
+      <details class="take side r" open>
+        <summary class="take-label">My take</summary>
         <p>So the reference distance really is the only lever that matters. That, or you finally fix <i>d</i>, which means fixing the WLTP cycle itself so it matches reality. That WLTP doesn't match reality is common knowledge, so that would be the clean way to do things. But it would take far more time and require an entirely new governance.</p>
         <p>And if you did rework WLTP, the new, lower official ranges would drop the utility factor too. Same outcome. You'd have to calibrate the new cycle against real data, just like they calibrated the 800 to 4,260. Either way, <em>somehow</em> real data has to get in, whether it's through the range, the reference distance or the ten fixed numbers. We just happen to have the numbers handy already: the EU's 4,260 is decided, and the ICCT's 9,300 is measured. Doing it that way is dirty, but fast.</p>
         <p>Changing <i>d</i><sub>n</sub> is a single number in a vote.<br>Changing WLTP (and with it <i>d</i>) or refitting the C's is an entirely new governance.<br>And changing <i>d</i><sub>n</sub> is exactly what they now want to <em>not</em> do, on 8 December in the TCMV.</p>
-      </aside>
+      </details>
     </div>
 
     <h2>What the road says</h2>
@@ -205,28 +212,28 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 
     <div class="with-note">
       <p>And drivers pay for that gap too. T&amp;E estimates the average PHEV owner spends around €500 a year more on fuel and electricity than the official values imply<sup><a href="#src-12">[12]</a></sup>.</p>
-      <aside class="take side r">
-        <div class="take-label">My take</div>
+      <details class="take side r" open>
+        <summary class="take-label">My take</summary>
         <p>You're legally scammed without noticing, and without anyone to complain to. Everybody did what they were supposed to. It's just that what they were supposed to do added up to scamming the buyer.</p>
-      </aside>
+      </details>
     </div>
 
     <h2>What the Commission wants</h2>
 
     <div class="with-note">
       <p>The draft is short. Plug-in hybrids with at least 80 km of electric range keep the 2025 dial (2,200 km) until the end of 2029, both when a new model gets its official approval and when a car gets registered. Everything under 80 km gets the stricter 4,260 km<sup><a href="#src-3">[3]</a></sup><sup><a href="#src-13">[13]</a></sup>. From 2030, the dial is supposed to be reset regularly based on the real-world data<sup><a href="#src-2">[2]</a></sup>. The stated reasons: continuity, less paperwork for industry, "business continuity and regulatory clarity"<sup><a href="#src-2">[2]</a></sup>.</p>
-      <aside class="take side l">
-        <div class="take-label">My take</div>
+      <details class="take side l" open>
+        <summary class="take-label">My take</summary>
         <p>2030 is far too late. If you follow my regular updates in the Gallery, you know that by then the plug-in hybrid question will mostly have answered itself.</p>
-      </aside>
+      </details>
     </div>
 
     <div class="with-note">
       <p>The press release even admits that the official CO₂ and the real-world data diverge, and continues: "Postponing the update of the 'Utility Factors' means that such discrepancy remains stable"<sup><a href="#src-2">[2]</a></sup>. That's the Commission describing its own proposal.</p>
-      <aside class="take side r">
-        <div class="take-label">My take</div>
+      <details class="take side r" open>
+        <summary class="take-label">My take</summary>
         <p>Keeping wrong numbers wrong, and selling it as "at least they stay wrong consistently", is absurd. What we want to hear is "at least we're correcting it".</p>
-      </aside>
+      </details>
     </div>
 
     <h2>Why "at least 80 km" fixes nothing</h2>
@@ -239,10 +246,10 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 
     <div class="with-note">
       <p><strong>80 km isn't an accident.</strong> T&amp;E reports that 80 km is the threshold France and Germany proposed, while Parliament backed 120 km<sup><a href="#src-1">[1]</a></sup>. And 80 km just "happens" to be exactly where Germany already draws its own lines: a plug-in hybrid company car gets the halved 0.5% tax rate with at least 80 km of electric range (or under 50 g/km)<sup><a href="#src-14">[14]</a></sup>, and the new German purchase grant pays for PHEVs with 80 km or more (or under 60 g/km)<sup><a href="#src-15">[15]</a></sup>.</p>
-      <aside class="take side l">
-        <div class="take-label">My take</div>
+      <details class="take side l" open>
+        <summary class="take-label">My take</summary>
         <p>Notice the quotes around "happens". This isn't about improving anything in real life. It's about saving PHEV sales.</p>
-      </aside>
+      </details>
     </div>
 
     <h2>The timing matters</h2>
@@ -259,20 +266,20 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 
     <div class="with-note">
       <p>Parliament's environment committee already has a plan. It would also keep the softer curve until 2029, but only for EU-made plug-ins with at least 120 km of range that cut engine power if the car hasn't been charged for 750 km<sup><a href="#src-17">[17]</a></sup>. Discount yes, but only if the car actually gets plugged in.</p>
-      <aside class="take side r">
-        <div class="take-label">My take</div>
+      <details class="take side r" open>
+        <summary class="take-label">My take</summary>
         <p>I don't love that version either. "Made in the EU" is the same protectionist reflex in a different coat. But at least it goes after the actual problem: a plug-in hybrid that never gets plugged in. The Commission's draft keeps the discount and drops the condition.</p>
-      </aside>
+      </details>
     </div>
 
     <p>The Commission's argument for acting now: the stricter curve was about to kick in, and the big law won't be done for a while. So it hit pause in the meantime. But here's the trick. The utility factor doesn't sit in the big law. It sits in the rulebook for the WLTP lab test, and the Commission can change that rulebook with a nod from the Technical Committee on Motor Vehicles (TCMV): experts from the national governments, chaired by the Commission<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-18">[18]</a></sup>. Yes, the same TCMV you know from the Tesla FSD/TAD approval saga. No new law, no big debate.</p>
 
     <div class="with-note">
       <p>And the Commission didn't come up with this on its own. Back in May, two member states asked it in that very committee to freeze the factor, calling it urgent for the car industry<sup><a href="#src-19">[19]</a></sup>.</p>
-      <aside class="take side l">
-        <div class="take-label">My take</div>
+      <details class="take side l" open>
+        <summary class="take-label">My take</summary>
         <p>The documents don't say which two, but it's not hard to guess. The 80 km cut-off reportedly came from Germany and France<sup><a href="#src-1">[1]</a></sup>, the two countries with the biggest legacy car industries. And the carmakers' lobby ACEA (VW, BMW, Mercedes, Renault, Stellantis, Toyota and others<sup><a href="#src-20">[20]</a></sup>) asked for the freeze too<sup><a href="#src-21">[21]</a></sup>. Germany, according to newmobility.news, had spoken out against the stricter step as well<sup><a href="#src-22">[22]</a></sup>.</p>
-      </aside>
+      </details>
     </div>
 
     <h2>What happens on 8 December</h2>
@@ -307,8 +314,8 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
 
     <h2>Where I land</h2>
 
-    <div class="take">
-      <div class="take-label">My take</div>
+    <details class="take" open>
+      <summary class="take-label">My take</summary>
 
       <p>We have the data. The ICCT has done the maths, and it says the dial should be somewhere around 9,300 km, not 2,200. When you have the best available evidence, you use it. That's how science moves us forward, and it's how policy should work too. Freezing the factor is a decision not to.</p>
 
@@ -317,7 +324,7 @@ h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing
       <p>This freeze looks to me like the latest version of the same plea: please don't let us die. Every time the numbers get honest, the rule gets bent until the old business model fits again. And it doesn't even help the ones it's meant to help. Every year a carmaker can hit its target with paper kilometres is a year it doesn't use to build the electric car people will actually want in 2030. Protecting the plug-in hybrid today means sending our own industry into the next decade with the wrong product, and probably watching most of it die on the way. Good for this year's balance sheet, bad for the climate, and in the end bad for the carmakers too.</p>
 
       <p>The utility factor was the one place where the EU had admitted its number was wrong, measured how wrong, and scheduled the fix. That's exactly how things should work. Don't throw it away on 8 December in the TCMV.</p>
-    </div>
+    </details>
 
   </div>
 
