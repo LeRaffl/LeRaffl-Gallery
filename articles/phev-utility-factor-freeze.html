@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Good on Paper: The Utility Factor — LeRaffl</title>
+<meta name="description" content="On 8 December the EU&#x27;s TCMV votes on freezing how plug-in hybrids are counted. On paper a 2024 PHEV emits 24 g/km, on the road 145. What the utility factor is, and who the freeze is for. By LeRaffl, December 2026.">
+<meta name="theme-color" content="#0a0d10">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta property="og:title" content="Good on Paper: The Utility Factor">
+<meta property="og:description" content="On 8 December the TCMV votes on freezing how the EU counts plug-in hybrids. On paper they emit 24 g/km. On the road, 145.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://leraffl.github.io/LeRaffl-Gallery/articles/phev-utility-factor-freeze.html">
+<meta property="og:image" content="https://leraffl.github.io/LeRaffl-Gallery/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Good on Paper: The Utility Factor">
+<meta name="twitter:description" content="On 8 December the TCMV votes on freezing how the EU counts plug-in hybrids. On paper they emit 24 g/km. On the road, 145.">
+<meta name="twitter:image" content="https://leraffl.github.io/LeRaffl-Gallery/assets/og-image.png">
+<script src="https://cdn.plot.ly/plotly-3.5.0.min.js" defer></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;background:#0b0c10;color:#e9eef2}
+a{color:#4da3ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
+header{position:sticky;top:0;z-index:5;background:#0f1117cc;backdrop-filter:saturate(120%) blur(6px);border-bottom:1px solid #1c2333}
+header .bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+header .back{display:inline-flex;align-items:center;gap:6px;color:#9fb3d1;font-size:14px;text-decoration:none;transition:color .15s}
+header .back:hover{color:#e9eef2;text-decoration:none}
+header .back svg{opacity:.7}
+header .site{font-size:14px;color:#4a6a8a}
+
+.article{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+
+.article-header{margin-bottom:40px}
+.article-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4da3ff;margin-bottom:14px}
+h1{margin:0 0 14px;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:#e9eef2}
+.article-sub{font-size:clamp(16px,2.2vw,20px);color:#9fb3d1;margin:0 0 24px;line-height:1.45;font-weight:400}
+.byline{font-size:13px;color:#4a6a8a;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.byline strong{color:#9fb3d1}
+.byline a{color:#4a6a8a}
+.byline a:hover{color:#9fb3d1}
+
+.article-body{font-size:16px;line-height:1.75;color:#c0cde0}
+.article-body p{margin:0 0 1.4em}
+.article-body h2{margin:2.2em 0 0.7em;font-size:20px;font-weight:700;color:#e9eef2;letter-spacing:-0.01em}
+.article-body ul{margin:0 0 1.4em;padding-left:1.4em}
+.article-body li{margin-bottom:0.6em}
+.article-body strong{color:#e9eef2;font-weight:600}
+.article-body em{color:#d5dfec}
+.article-body sup{font-size:11px;line-height:0}
+.article-body sup a{color:#4a6a8a}
+.article-body sup a:hover{color:#4da3ff}
+.article-body table{width:100%;border-collapse:collapse;margin:0 0 1.4em;font-size:14px}
+.article-body th,.article-body td{padding:8px 10px;text-align:left;border-bottom:1px solid #1f2a44}
+.article-body th{color:#9fb3d1;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.article-body td strong{font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin:0 0 1.4em}
+.table-scroll table{margin:0}
+
+.live-chart-block{margin:32px 0;background:#0f1525;border:1px solid #1f2a44;border-radius:14px;overflow:hidden}
+.live-chart-block .chart-caption{padding:10px 16px;font-size:12px;color:#4a6a8a;border-top:1px solid #1f2a44}
+.live-chart-block .plot{width:100%;height:400px}
+.live-chart-block .plot.tall{height:520px}
+
+.embed-fig{margin:32px 0;padding:0;background:#0f1525;border:1px solid #1f2a44;border-radius:14px;overflow:hidden}
+.embed-fig img{width:100%;height:auto;display:block}
+.embed-fig figcaption{padding:10px 16px;font-size:12px;color:#4a6a8a;border-top:1px solid #1f2a44}
+.embed-fig figcaption strong{color:#9fb3d1}
+
+.sources{margin-top:40px;padding-top:8px}
+.sources h2{margin:2.2em 0 0.7em;font-size:20px;font-weight:700;color:#e9eef2;letter-spacing:-0.01em}
+.sources ol{margin:0;padding-left:1.6em;font-size:13px;line-height:1.7;color:#4a6a8a}
+.sources li{margin-bottom:0.5em}
+.sources a{color:#9fb3d1}
+.sources a:hover{color:#4da3ff}
+
+.article-footer{margin-top:48px;padding-top:24px;border-top:1px solid #1f2a44;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.article-footer-left{font-size:13px;color:#4a6a8a;line-height:1.6}
+.article-footer-left strong{color:#9fb3d1}
+.social-links{display:flex;gap:8px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;border:1px solid #1f2a44;background:#101a33;color:#e9eef2;font-size:13px;font-weight:500;text-decoration:none;transition:border-color .15s,background .15s}
+.btn:hover{border-color:#3a4a72;background:#162235;text-decoration:none}
+
+@media(max-width:600px){
+  .article{padding:32px 16px 60px}
+  .article-footer{flex-direction:column;align-items:flex-start}
+}
+.take{margin:1.8em 0 2em;padding:14px 20px 2px;border-left:3px solid #f5a623;background:rgba(245,166,35,.07);border-radius:0 8px 8px 0}
+.take-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f5a623;margin:0 0 .6em}
+.with-note{position:relative}
+.take.side{margin:-.6em 0 1.6em;padding:10px 14px 1px;font-size:14px;line-height:1.6}
+.take.side p{margin:0 0 .8em}
+@media(min-width:1380px){
+  .with-note>.take.side{position:absolute;top:.2em;width:250px;margin:0}
+  .with-note>.take.side.r{left:calc(100% + 40px)}
+  .with-note>.take.side.l{right:calc(100% + 40px);border-left:none;border-right:3px solid #f5a623;border-radius:8px 0 0 8px}
+}
+.formula{margin:.4em 0 1.6em;padding:18px 16px;text-align:center;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:21px;color:#e9eef2;background:rgba(255,255,255,.03);border:1px solid #1f2a44;border-radius:10px;overflow-x:auto;white-space:nowrap}
+.formula .br{font-size:1.9em;vertical-align:-.18em;font-weight:200;margin:0 .05em}
+.formula .sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .2em}
+.formula .sum-sig{font-size:1.5em;line-height:1}
+.formula .sum-top,.formula .sum-bot{font-size:.55em}
+.formula .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em}
+.formula .frac>span:first-child{border-bottom:1px solid #c0cde0;padding:0 .25em}
+.formula .frac>span{line-height:1.25}
+.formula sub,.formula sup{font-size:.6em}
+.formula .pr{font-size:1.6em;vertical-align:-.15em;font-weight:200}
+.formula sup.ex{vertical-align:1.1em}
+.formula.mini{font-size:13.5px;padding:10px 4px;margin:.2em 0 .9em;white-space:nowrap;overflow-x:visible}
+
+</style>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="../#about" class="back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Gallery
+    </a>
+    <span class="site">BEV Trajectories</span>
+  </div>
+</header>
+
+<main class="article">
+
+  <div class="article-header">
+    <div class="article-label">Analysis · December 2026</div>
+    <h1>Good on Paper: The Utility Factor</h1>
+    <p class="article-sub">What the utility factor is, what the road data says, and who the freeze is for.</p>
+    <div class="byline">
+      <span>By <strong>@LeRaffl</strong></span>
+      <span>·</span>
+      <span>Data: EU on-board fuel monitoring, sources below</span>
+    </div>
+  </div>
+
+  <div class="article-body">
+
+    <p>On Sunday, 29 November 2026, Europe's plug-in hybrids were supposed to get a little more honest. Not in the real world, but on paper. You see, it's long been known that real-world data and the outcomes of test cycles like WLTP (the standardised lab test every new car in Europe has to pass) don't agree with one another. To fix that, a new calculation rule was due to kick in for newly approved models, pulling their official CO₂ figures closer to what they actually emit<sup><a href="#src-1">[1]</a></sup>. On Saturday, one day before that was supposed to happen, the European Commission proposed to freeze the old rule until 2030 for every plug-in with at least 80 km of electric range, retroactively from that very Sunday<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-3">[3]</a></sup>.</p>
+
+    <p>It sounds like a technical footnote, but it very much is not. Quick refresher: every carmaker has to keep the average CO₂ of all the new cars it sells in the EU under a limit, its fleet target. For 2025 to 2029 that's 93.6 grams of CO₂ per kilometre across the EU, adjusted a bit for each carmaker<sup><a href="#src-4">[4]</a></sup>. Miss it, and you pay. Big. €95 for every gram you're over, for every single new car you registered that year<sup><a href="#src-5">[5]</a></sup>. Sell a million cars, miss by 5 grams, and that's €475 million. Battery-electric cars count as 0 grams. Plug-in hybrids count as whatever the rule this article is about says they count as. And because of that, this rule also decides how many battery-electric cars a carmaker has to sell to hit its target<sup><a href="#src-1">[1]</a></sup> (sometimes even at a loss).</p>
+
+    <h2>What a utility factor actually is</h2>
+
+    <p>A plug-in hybrid (PHEV) is basically two cars in one: a battery car for the first few dozen kilometres, and a petrol or diesel car once the battery is empty. The WLTP lab test measures both and then has to guess how a real driver will split their kilometres between them. That guess is the <strong>utility factor</strong>: the assumed share of driving done on electricity. The official CO₂ figure is simply the utility factor times the CO₂ in battery mode, plus the rest times the CO₂ in engine mode<sup><a href="#src-6">[6]</a></sup>. The higher the guess, the lower the number on the window sticker and in the fleet average. Makes sense, right? The more you drive on the battery, the better for the environment. That's nothing new.</p>
+
+    <p>But that guess matters a lot. Say a PHEV emits next to nothing on the battery and 160 g/km on petrol. Assume it drives 75% electric, and its official number is 40 g/km. Assume 25% instead, and it's 120 g/km. Same car, three times the CO₂, just from the guess. And 40 g/km pulls a carmaker's average well below the 93.6 g/km target, while 120 g/km pushes it above. One helps avoid fines, the other causes them. In reality, the car simply emits what it emits. But until 2021, nobody knew what that real number was. So we had to guess.</p>
+
+    <p>The guess isn't one fixed percentage, though. It comes from a curve with a rather simple idea behind it: if you plug in every night, how much of your driving fits inside your battery? A car with 20 km of range covers the short daily hops, but not the weekend trip. A car with 100 km covers most days. Plot that for every possible range and you get the curve: more range, higher assumed electric share. Seems to make sense, right?</p>
+
+    <p>Want to see the actual maths? Here's the formula straight from the WLTP rulebook<sup><a href="#src-7">[7]</a></sup>:</p>
+
+    <div class="formula">UF(<i>d</i>) = 1 − exp<span class="br">(</span>− <span class="sum"><span class="sum-top">10</span><span class="sum-sig">Σ</span><span class="sum-bot">i=1</span></span> C<sub>i</sub> · <span class="pr">(</span><span class="frac"><span><i>d</i></span><span><i>d</i><sub>n</sub></span></span><span class="pr">)</span><sup class="ex">i</sup><span class="br">)</span></div>
+
+    <p>Looks scary, but it's only three ingredients:</p>
+
+    <ul>
+      <li><strong><i>d</i></strong> is your car's electric range from the WLTP test. That's the only thing that differs from car to car.</li>
+      <li><strong>C<sub>1</sub> to C<sub>10</sub></strong> are ten fixed numbers. They were fitted once, when the WLTP was designed, to the trip logs of about 1,400 ordinary petrol and diesel cars in Europe: how far people actually drive per day<sup><a href="#src-7">[7]</a></sup>. So 10 of the 11 numbers come from real data. Collected under questionable rules, sure, but at least it's data.</li>
+      <li><strong><i>d</i><sub>n</sub></strong> is the 11th, the <strong>reference distance</strong>. Think of it as a fictional electric range: the range at which the curve says a car would drive (almost) 100% electric<sup><a href="#src-8">[8]</a></sup>. In the original fit it was 800 km, roughly the longest days anyone in that data drove.</li>
+    </ul>
+
+    <p>Now notice something: <i>d</i> and <i>d</i><sub>n</sub> only ever show up together, as <i>d</i>/<i>d</i><sub>n</sub>. The curve only cares about the ratio between your range and the dial. And since the ten C's have never been touched, <i>d</i><sub>n</sub> is the one dial the EU actually turns<sup><a href="#src-8">[8]</a></sup>. Turn it up, and the same battery is assumed to cover less of your driving. Until 2024 it stood at 800 km. The first correction in 2025 turned it to 2,200 km, the second one, due now, to 4,260 km<sup><a href="#src-6">[6]</a></sup>. No plug-in hybrid comes anywhere near those ranges, they're pure calibration. Each step is the EU admitting: people drive electric less than we assumed.</p>
+
+    <p>Also: not one of those 1,400 cars had a plug. That doesn't exactly help the calibration of the C's and <i>d</i><sub>n</sub>.</p>
+
+    <p>That's the catch. The range on the bottom of the chart is how far the car <em>could</em> go on one charge. The curve turns that into a share: what part of <em>all</em> your driving <em>could</em> be electric, assuming you plug in every single night. The fleet target then treats that "could be electric" as "is electric". And those are very different things, as we've found out since 2021, when the EU first started collecting real-world data.</p>
+
+    <p>A PHEV with 100 km of range can do almost every commute on the battery. But only if somebody plugs it in. And when the engine just takes over anyway, a lot of people don't bother. The cable stays in the trunk.</p>
+
+    <div class="live-chart-block">
+      <div class="plot tall" id="ufChart"></div>
+      <div class="chart-caption">How much of the driving counts as electric, depending on the car's electric range. Solid lines ("paper"): the official curves with the dial at 800, 2,200 and 4,260 km. They match heise's worked example of 65.9% and 44.5% at 100 km<sup><a href="#src-6">[6]</a></sup>. Dashed lines ("road"): where the ICCT says the dial would have to stand for the official numbers to match the fuel the cars actually burned, for PHEVs registered in 2021 and 2023<sup><a href="#src-8">[8]</a></sup>. The two use slightly different definitions of electric range, so don't compare the decimals.</div>
+    </div>
+
+    <div class="with-note">
+      <p>Take a plug-in hybrid with 100 km of electric range. The old curve assumed it drives 90% electric. The 2025 curve says 66%. The one that was due on Sunday says 44%. And the road? The ICCT took on-board fuel data from roughly 920,000 European PHEVs and asked where the dial would have to stand for the official numbers to match what the cars really burned. For cars registered in 2021 the answer was 5,012 km, for 2023 cars it was 9,302 km. Put that 9,302 into the same formula, and at 100 km you get about 24%<sup><a href="#src-8">[8]</a></sup>. Not 90%, not 66%, not even 44%. The curve the Commission wants to keep for "big"-battery plug-ins assumes almost three times as much electric driving as the data shows. And even the stricter update they want to postpone is still almost twice as generous as reality. So even if they enforced exactly what they now plan to loosen, it still wouldn't match the road.</p>
+      <aside class="take side r">
+        <div class="take-label">My take</div>
+        <p>So the reference distance really is the only lever that matters. That, or you finally fix <i>d</i>, which means fixing the WLTP cycle itself so it matches reality. That WLTP doesn't match reality is common knowledge, so that would be the clean way to do things. But it would take far more time and require an entirely new governance.</p>
+        <p>And if you did rework WLTP, the new, lower official ranges would drop the utility factor too. Same outcome. You'd have to calibrate the new cycle against real data, just like they calibrated the 800 to 4,260. Either way, <em>somehow</em> real data has to get in, whether it's through the range, the reference distance or the ten fixed numbers. We just happen to have the numbers handy already: the EU's 4,260 is decided, and the ICCT's 9,300 is measured. Doing it that way is dirty, but fast.</p>
+        <p>Changing <i>d</i><sub>n</sub> is a single number in a vote.<br>Changing WLTP (and with it <i>d</i>) or refitting the C's is an entirely new governance.<br>And changing <i>d</i><sub>n</sub> is exactly what they now want to <em>not</em> do, on 8 December in the TCMV.</p>
+      </aside>
+    </div>
+
+    <h2>What the road says</h2>
+
+    <p>How do we know all this in the first place? Since 2021, every new car with a fuel tank in the EU carries an on-board fuel consumption meter, and carmakers have to send the readings to Brussels<sup><a href="#src-9">[9]</a></sup>. That's where these numbers come from. They're not a lab estimate or an NGO guess. They're the actual fuel that actual cars burned on actual roads.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>PHEVs registered in</th><th>Official CO₂</th><th>Measured on the road</th><th>Road vs. paper</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td><strong>40 g/km</strong></td><td><strong>140 g/km</strong></td><td>3.5×</td></tr>
+          <tr><td>2023</td><td><strong>28 g/km</strong></td><td><strong>138 g/km</strong></td><td>~5×</td></tr>
+          <tr><td>2024</td><td><strong>24 g/km</strong></td><td><strong>145 g/km</strong></td><td>6×</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>2021 is the Commission's own first report<sup><a href="#src-10">[10]</a></sup>; 2023 and 2024 are T&amp;E's reading of the EEA data<sup><a href="#src-11">[11]</a></sup>. Look at the direction more than at the numbers. The official number falls every year, mostly because the batteries inside PHEVs got bigger. The curve rewards range, so on paper everything got cleaner. The road number goes <em>up</em>.</p>
+
+    <p>A 2024 plug-in hybrid emitted only 14% less CO₂ on the road than the average combustion car at 169 g/km<sup><a href="#src-11">[11]</a></sup>. And those 145 g/km already include the kilometres driven on electricity, which count as zero. Take those out and count only the kilometres on fuel, and a rough estimate lands around 250 g/km. Running on fuel, the average PHEV is probably worse than the average petrol car (heavy battery, often a heavy SUV). But that's a side note. The real problem is much simpler: it doesn't get plugged in. In the ICCT's data, the share of kilometres driven on the battery actually fell from 46% to 42% between 2021 and 2023, while electric ranges went up<sup><a href="#src-8">[8]</a></sup>. Bigger batteries did <em>not</em> mean people drove more on electricity. What they did mean is fewer grams on paper, and fewer fines.</p>
+
+    <div class="with-note">
+      <p>And drivers pay for that gap too. T&amp;E estimates the average PHEV owner spends around €500 a year more on fuel and electricity than the official values imply<sup><a href="#src-12">[12]</a></sup>.</p>
+      <aside class="take side r">
+        <div class="take-label">My take</div>
+        <p>You're legally scammed without noticing, and without anyone to complain to. Everybody did what they were supposed to. It's just that what they were supposed to do added up to scamming the buyer.</p>
+      </aside>
+    </div>
+
+    <h2>What the Commission wants</h2>
+
+    <div class="with-note">
+      <p>The draft is short. Plug-in hybrids with at least 80 km of electric range keep the 2025 dial (2,200 km) until the end of 2029, both when a new model gets its official approval and when a car gets registered. Everything under 80 km gets the stricter 4,260 km<sup><a href="#src-3">[3]</a></sup><sup><a href="#src-13">[13]</a></sup>. From 2030, the dial is supposed to be reset regularly based on the real-world data<sup><a href="#src-2">[2]</a></sup>. The stated reasons: continuity, less paperwork for industry, "business continuity and regulatory clarity"<sup><a href="#src-2">[2]</a></sup>.</p>
+      <aside class="take side l">
+        <div class="take-label">My take</div>
+        <p>2030 is far too late. If you follow my regular updates in the Gallery, you know that by then the plug-in hybrid question will mostly have answered itself.</p>
+      </aside>
+    </div>
+
+    <div class="with-note">
+      <p>The press release even admits that the official CO₂ and the real-world data diverge, and continues: "Postponing the update of the 'Utility Factors' means that such discrepancy remains stable"<sup><a href="#src-2">[2]</a></sup>. That's the Commission describing its own proposal.</p>
+      <aside class="take side r">
+        <div class="take-label">My take</div>
+        <p>Keeping wrong numbers wrong, and selling it as "at least they stay wrong consistently", is absurd. What we want to hear is "at least we're correcting it".</p>
+      </aside>
+    </div>
+
+    <h2>Why "at least 80 km" fixes nothing</h2>
+
+    <p>The 80 km condition is sold as the catch: only the "good" plug-ins with big batteries get the old curve<sup><a href="#src-2">[2]</a></sup>. Three problems with that.</p>
+
+    <p><strong>Almost every new PHEV already has 80+ km.</strong> According to T&amp;E, the average electric range of plug-in hybrids sold in the first half of 2026 was 91 km, and 111 km for newly launched models<sup><a href="#src-1">[1]</a></sup>. So the freeze covers almost the whole market. The stricter curve would only hit the few small-battery leftovers, and the new models keep getting rewarded for emissions they don't save.</p>
+
+    <p><strong>More range doesn't close the gap.</strong> The ICCT split the on-board data by electric range and found the same pattern in all three years: the longer the range, the <em>bigger</em> the gap between paper and road. In their words, there is "no empirical evidence that higher EAER [electric range] leads to an improvement in the gap"<sup><a href="#src-8">[8]</a></sup>. They add their own caveats (only a few cars in the highest range groups, and long-range PHEVs may more often be company cars), but the direction is clear. A bigger battery only helps if someone plugs it in, and PHEVs simply don't get plugged in nearly enough.</p>
+
+    <div class="with-note">
+      <p><strong>80 km isn't an accident.</strong> T&amp;E reports that 80 km is the threshold France and Germany proposed, while Parliament backed 120 km<sup><a href="#src-1">[1]</a></sup>. And 80 km just "happens" to be exactly where Germany already draws its own lines: a plug-in hybrid company car gets the halved 0.5% tax rate with at least 80 km of electric range (or under 50 g/km)<sup><a href="#src-14">[14]</a></sup>, and the new German purchase grant pays for PHEVs with 80 km or more (or under 60 g/km)<sup><a href="#src-15">[15]</a></sup>.</p>
+      <aside class="take side l">
+        <div class="take-label">My take</div>
+        <p>Notice the quotes around "happens". This isn't about improving anything in real life. It's about saving PHEV sales.</p>
+      </aside>
+    </div>
+
+    <h2>The timing matters</h2>
+
+    <p>To get why this is sneaky, you need to know who makes the rules in the EU. There are three players:</p>
+
+    <ul>
+      <li><strong>The Commission</strong> is the EU's executive, sort of its civil service. It writes the proposals.</li>
+      <li><strong>The Parliament</strong> is the people you elect at the European elections.</li>
+      <li><strong>The Council</strong> is the governments of the 27 member states.</li>
+    </ul>
+
+    <p>The EU is rewriting its car CO₂ law right now, the one with the fleet targets and the fines. For that, Parliament and Council have to agree. How plug-in hybrids should count is one of the open fights<sup><a href="#src-1">[1]</a></sup>. The governments want to settle their position on 11 December, and Parliament votes on 14 December<sup><a href="#src-16">[16]</a></sup>.</p>
+
+    <div class="with-note">
+      <p>Parliament's environment committee already has a plan. It would also keep the softer curve until 2029, but only for EU-made plug-ins with at least 120 km of range that cut engine power if the car hasn't been charged for 750 km<sup><a href="#src-17">[17]</a></sup>. Discount yes, but only if the car actually gets plugged in.</p>
+      <aside class="take side r">
+        <div class="take-label">My take</div>
+        <p>I don't love that version either. "Made in the EU" is the same protectionist reflex in a different coat. But at least it goes after the actual problem: a plug-in hybrid that never gets plugged in. The Commission's draft keeps the discount and drops the condition.</p>
+      </aside>
+    </div>
+
+    <p>The Commission's argument for acting now: the stricter curve was about to kick in, and the big law won't be done for a while. So it hit pause in the meantime. But here's the trick. The utility factor doesn't sit in the big law. It sits in the rulebook for the WLTP lab test, and the Commission can change that rulebook with a nod from the Technical Committee on Motor Vehicles (TCMV): experts from the national governments, chaired by the Commission<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-18">[18]</a></sup>. Yes, the same TCMV you know from the Tesla FSD/TAD approval saga. No new law, no big debate.</p>
+
+    <div class="with-note">
+      <p>And the Commission didn't come up with this on its own. Back in May, two member states asked it in that very committee to freeze the factor, calling it urgent for the car industry<sup><a href="#src-19">[19]</a></sup>.</p>
+      <aside class="take side l">
+        <div class="take-label">My take</div>
+        <p>The documents don't say which two, but it's not hard to guess. The 80 km cut-off reportedly came from Germany and France<sup><a href="#src-1">[1]</a></sup>, the two countries with the biggest legacy car industries. And the carmakers' lobby ACEA (VW, BMW, Mercedes, Renault, Stellantis, Toyota and others<sup><a href="#src-20">[20]</a></sup>) asked for the freeze too<sup><a href="#src-21">[21]</a></sup>. Germany, according to newmobility.news, had spoken out against the stricter step as well<sup><a href="#src-22">[22]</a></sup>.</p>
+      </aside>
+    </div>
+
+    <h2>What happens on 8 December</h2>
+
+    <p>This is where it gets decided. The Commission first asked the national experts in writing, in a round that ran from 28 November to 4 December<sup><a href="#src-23">[23]</a></sup>. On that last day, it called an extra meeting at short notice: Tuesday, 8 December, from 9 to 11 in the morning, with exactly two items on the agenda after the formalities: a vote on the freeze for Euro 7 cars, and a vote on the freeze for Euro 6 cars<sup><a href="#src-24">[24]</a></sup>. (Tesla's FSD is not on it. That's the next meeting, on 15 December<sup><a href="#src-25">[25]</a></sup>.)</p>
+
+    <p>If enough governments say yes, the Euro 7 part is basically through<sup><a href="#src-2">[2]</a></sup>. The Euro 6 part then goes to Parliament and Council, who can still block it<sup><a href="#src-2">[2]</a></sup>. Denmark has already announced a no<sup><a href="#src-6">[6]</a></sup>. Whether that's enough depends on the big countries. Under the EU's voting rules they weigh the most, and they're the ones with the car factories.</p>
+
+    <p>So while Parliament and Council are still arguing about how plug-ins should count, the Commission and the national experts are about to settle it without them.</p>
+
+    <p>The reactions were what you'd expect. T&amp;E's Lucien Mathieu calls it "scandalous to pre-empt the automotive package negotiations"<sup><a href="#src-1">[1]</a></sup>. The German industry association VDA welcomed the move, and then complained that a freeze only until the end of 2029 doesn't give enough planning certainty<sup><a href="#src-22">[22]</a></sup>.</p>
+
+    <h2>So who is this for?</h2>
+
+    <p>Not only who you'd think. According to Automotive News, cited by heise, the freeze mainly helps German premium brands, but also Chinese carmakers, and could lower fleet averages by up to 5 g/km<sup><a href="#src-6">[6]</a></sup>. Remember the fines: at €95 per gram per car, 5 grams on a million cars is €475 million a year. The best-selling plug-in hybrid in Europe in 2025 wasn't a Volkswagen or a Volvo, it was the BYD Seal U, ahead of the VW Tiguan and the Volvo XC60<sup><a href="#src-26">[26]</a></sup>. If the goal was to protect European industry, the tool doesn't even aim straight. But there's a second thing to consider when asking who this is for.</p>
+
+    <h2>Why Europe needs this more than anyone</h2>
+
+    <p>China sells more plug-in hybrids than anyone, about 70% of the world's 7.2 million in 2025, including range extenders (plug-ins whose engine only acts as a generator)<sup><a href="#src-27">[27]</a></sup>. But China doesn't <em>need</em> them. Battery-electric cars alone were a third of all new passenger cars there in 2025, and the plug-in share of China's electric car sales fell from 42% to 35% in a single year<sup><a href="#src-28">[28]</a></sup>. Chinese carmakers <em>can</em> do both, and they're already steering away from plug-in hybrids.</p>
+
+    <p>European carmakers can't afford to drop them. The big three German carmakers delivered about a third fewer cars in China in 2025 than in 2019<sup><a href="#src-29">[29]</a></sup>. In August we wrote in CleanTechnica that German and other European makers "are increasingly reliant on this semi-protected basin even as they lose share in more open markets"<sup><a href="#src-30">[30]</a></sup>. Europe is where they still sell. For now, at least. And it's also where a plug-in hybrid counts as a 24-gram car in the fleet target while being a 145-gram car in reality.</p>
+
+    <p>Europe is where a gram of paper CO₂ is worth the most. That's how a test-procedure parameter turns into industrial policy. In Europe, the plug-in hybrid isn't just a product. It's a way to hit the fleet target, and the utility factor sets the exchange rate.</p>
+
+    <h2>Not the first time</h2>
+
+    <p>Climate rules that bend around who builds stuff aren't rare. France's 2025 social leasing is another example: a new electric car for roughly €80 to €200 a month, but only cars with an "éco-score" of at least 60<sup><a href="#src-31">[31]</a></sup>. Seems like a legitimately good deal, right? For customers it may very well be. But look at where the money went.</p>
+
+    <p>Eligibility hinged on that éco-score, and about a third of the leased cars ended up built or assembled in France<sup><a href="#src-32">[32]</a></sup>. More than two thirds of the orders went to Renault, Peugeot and Citroën, and the Renault 5 from Douai alone took a quarter<sup><a href="#src-33">[33]</a></sup>.</p>
+
+    <p>The difference: the leasing scheme at least put people into electric cars. The utility-factor freeze buys combustion kilometres and books them as electric.</p>
+
+    <h2>Where I land</h2>
+
+    <div class="take">
+      <div class="take-label">My take</div>
+
+      <p>We have the data. The ICCT has done the maths, and it says the dial should be somewhere around 9,300 km, not 2,200. When you have the best available evidence, you use it. That's how science moves us forward, and it's how policy should work too. Freezing the factor is a decision not to.</p>
+
+      <p>If a carmaker can't build cars that meet the rules, the market's answer is supposed to be that someone else will. I honestly don't care whether the factory gate says Volkswagen, Tesla or BYD, as long as my life is a good one and getting better. If BYD, XPeng or Tesla are the ones that improve it instead of VW, then so be it. Forcing it to be VW is just favouritism.</p>
+
+      <p>This freeze looks to me like the latest version of the same plea: please don't let us die. Every time the numbers get honest, the rule gets bent until the old business model fits again. And it doesn't even help the ones it's meant to help. Every year a carmaker can hit its target with paper kilometres is a year it doesn't use to build the electric car people will actually want in 2030. Protecting the plug-in hybrid today means sending our own industry into the next decade with the wrong product, and probably watching most of it die on the way. Good for this year's balance sheet, bad for the climate, and in the end bad for the carmakers too.</p>
+
+      <p>The utility factor was the one place where the EU had admitted its number was wrong, measured how wrong, and scheduled the fix. That's exactly how things should work. Don't throw it away on 8 December in the TCMV.</p>
+    </div>
+
+  </div>
+
+  <div class="sources" id="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li id="src-1">T&amp;E, <a href="https://www.transportenvironment.org/articles/commission-undercuts-eu-car-talks-with-plug-in-hybrid-greenwashing-loophole" target="_blank" rel="noopener">Commission undercuts EU car talks with plug-in-hybrid greenwashing loophole (30 Nov 2026)</a>.</li>
+      <li id="src-2">European Commission, <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2604" target="_blank" rel="noopener">IP/26/2604: Commission prepares for temporary flexibility for plug-in hybrid electric vehicles (28 Nov 2026)</a>.</li>
+      <li id="src-3">European Commission, <a href="https://commission.europa.eu/document/download/6a6ec1dc-ec7c-411f-b1c3-766f10e61c69_en?filename=Implementing-act-euro7.pdf" target="_blank" rel="noopener">draft implementing regulation amending (EU) 2025/1706 (Euro 7), utility factors for OVC-HEVs</a>.</li>
+      <li id="src-4">Just Auto, <a href="https://www.just-auto.com/news/eu-proposes-three-year-flexibility-for-co2-fleet-average-standards/" target="_blank" rel="noopener">EU proposes three-year flexibility for CO2 fleet average standards (target 93.6 g/km per Implementing Decision (EU) 2023/1623)</a>.</li>
+      <li id="src-5">EUR-Lex, <a href="https://eur-lex.europa.eu/EN/legal-content/summary/reduction-in-co2-emissions-of-new-passenger-cars-and-of-new-light-commercial-vehicles.html" target="_blank" rel="noopener">Summary of Regulation (EU) 2019/631: CO2 emission standards for new cars and vans</a>.</li>
+      <li id="src-6">heise autos, <a href="https://www.heise.de/en/news/Delay-in-PHEV-CO2-factor-could-benefit-German-and-Chinese-automakers-11550133.html" target="_blank" rel="noopener">Delay in PHEV CO2 factor could benefit German and Chinese automakers (4 Dec 2026)</a>.</li>
+      <li id="src-7">UNECE, <a href="https://unece.org/sites/default/files/datastore/fileadmin/DAM/trans/main/wp29/wp29wgs/wp29gen/wp29registry/ECE-TRANS-180a15am2app1e.pdf" target="_blank" rel="noopener">Technical report on GTR No. 15 (WLTP), ECE/TRANS/180/Add.15/Amend.2/Appendix 1: development of the European utility factor curve (2017)</a>.</li>
+      <li id="src-8">ICCT (J. Dornoff), <a href="https://theicct.org/wp-content/uploads/2026/09/Report-PHEV-Sep-26.pdf" target="_blank" rel="noopener">Fair game: Restoring technology neutrality through plug-in hybrid utility factor adjustment (Sep 2026)</a>.</li>
+      <li id="src-9">European Commission (DG CLIMA), <a href="https://climate.ec.europa.eu/news-other-reads/news/first-commission-report-real-world-co2-emissions-cars-and-vans-using-data-board-fuel-consumption-2024-03-18_en" target="_blank" rel="noopener">First report on real-world CO2 emissions from OBFCM data (18 Mar 2024)</a>.</li>
+      <li id="src-10">European Commission, <a href="https://climate.ec.europa.eu/document/download/b644dafe-1385-4b56-98d9-21e7e9f3601b_en" target="_blank" rel="noopener">Report on the evolution of the real-world CO2 emissions gap (OBFCM, vehicles registered 2021)</a>.</li>
+      <li id="src-11">T&amp;E, <a href="https://www.transportenvironment.org/articles/plug-in-hybrids-emit-six-times-on-average-what-official-tests-claim-new-eu-data" target="_blank" rel="noopener">Plug-in hybrids emit six times, on average, what official tests claim (7 Sep 2026)</a>.</li>
+      <li id="src-12">T&amp;E, <a href="https://www.transportenvironment.org/articles/smoke-screen-the-growing-phev-emissions-scandal" target="_blank" rel="noopener">Smoke screen: the growing PHEV emissions scandal (Oct 2025)</a>.</li>
+      <li id="src-13">European Commission, <a href="https://commission.europa.eu/document/download/7cd17958-3f5b-4d4b-8b7f-68c6e53e4a5e_en?filename=Implementing-act-euro6.pdf" target="_blank" rel="noopener">draft regulation amending (EU) 2017/1151 (Euro 6), utility factors for OVC-HEVs</a>.</li>
+      <li id="src-14">steuerschroeder.de, <a href="https://www.steuerschroeder.de/PKW-Nutzung.html" target="_blank" rel="noopener">Dienstwagen versteuern 2026 (§ 6 EStG, 0.5% rule for plug-in hybrids)</a>.</li>
+      <li id="src-15">German Federal Environment Ministry (BMUKN), <a href="https://www.bundesumweltministerium.de/faq/welche-plug-in-hybride-und-elektrofahrzeuge-mit-range-extender-sind-foerderfaehig" target="_blank" rel="noopener">FAQ: Which plug-in hybrids and range extenders are eligible for the EV grant?</a>.</li>
+      <li id="src-16">European Parliament, <a href="https://www.europarl.europa.eu/legislative-train/theme-environment-climate-and-food-safety-envi/file-co2-emission-standards-for-new-light-duty-vehicles-and-labelling" target="_blank" rel="noopener">Legislative Train: CO2 emission standards for new light-duty vehicles (as of 20 Nov 2026)</a>.</li>
+      <li id="src-17">European Parliament ENVI, <a href="https://www.europarl.europa.eu/meetdocs/2024_2029/plmrep/COMMITTEES/ENVI/DV/2026/11-04/CO2-cars-vans_ENVI_compromise_EN.pdf" target="_blank" rel="noopener">compromise amendments on CO2 standards for cars and vans (Art. 5ba, 23 Oct 2026)</a>.</li>
+      <li id="src-18">EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2011/182/oj" target="_blank" rel="noopener">Regulation (EU) No 182/2011 (comitology rules), Art. 3: committees chaired by the Commission, chair does not vote</a>.</li>
+      <li id="src-19">European Commission, <a href="https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/542246/117503/1/attachment" target="_blank" rel="noopener">Comitology Register: Summary record of the 117th TCMV meeting, 5 May 2026 (15 Jul 2026)</a>.</li>
+      <li id="src-20">ACEA, <a href="https://www.acea.auto/acea-members/" target="_blank" rel="noopener">ACEA members</a>.</li>
+      <li id="src-21">T&amp;E (B. Gebel), <a href="https://www.transportenvironment.org/articles/electric-light-commercial-vehicles-europes-next-industrial-test" target="_blank" rel="noopener">Electric Light Commercial Vehicles: Europe&#x27;s next industrial test (8 Jul 2026)</a>.</li>
+      <li id="src-22">newmobility.news, <a href="https://newmobility.news/en/2026/12/01/eu-seeks-temporary-flexibility-for-plug-in-hybrid-electric-vehicles" target="_blank" rel="noopener">EU seeks temporary flexibility for plug-in hybrid electric vehicles (1 Dec 2026)</a>.</li>
+      <li id="src-23">European Commission, <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD%282026%292144/consult?lang=en" target="_blank" rel="noopener">Comitology Register: Written consultation of the TCMV on the Euro 7 utility factor draft, 28 Nov to 4 Dec 2026</a>.</li>
+      <li id="src-24">European Commission, <a href="https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/558809/119909/1/attachment" target="_blank" rel="noopener">Comitology Register: Draft agenda of the TCMV meeting on 8 December 2026 (4 Dec 2026)</a>.</li>
+      <li id="src-25">European Commission, <a href="https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/556176/119538/1/attachment" target="_blank" rel="noopener">Comitology Register: Draft agenda of the TCMV meeting on 15 December 2026 (25 Nov 2026)</a>.</li>
+      <li id="src-26">InsideEVs, <a href="https://insideevs.com/news/785001/europe-phev-sales-2025-byd-vw-volvo" target="_blank" rel="noopener">Europe&#x27;s most popular plug-in hybrid last year was this BYD (Jan 2026, DataForce)</a>.</li>
+      <li id="src-27">Autovista24 / EV Volumes via J.D. Power, <a href="https://www.jdpower.com/business/news/the-worlds-best-selling-new-bevs-phevs-2025" target="_blank" rel="noopener">The world&#x27;s best-selling new BEVs and PHEVs of 2025 (Feb 2026)</a>.</li>
+      <li id="src-28">Oxford Institute for Energy Studies (A. Hove), <a href="https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/03/Comment-China-new-energy-vehicle-NEV-update.pdf" target="_blank" rel="noopener">China new energy vehicle (NEV) update: a slowdown and shift to battery-electric vehicles (Mar 2026)</a>.</li>
+      <li id="src-29">AFP, <a href="https://www.afp.com/en/german-carmakers-hit-dead-end-china-drives-past" target="_blank" rel="noopener">German carmakers hit a dead end as China drives past (6 Nov 2026)</a>.</li>
+      <li id="src-30">CleanTechnica (R. Wellmann, <a href="https://cleantechnica.com/2026/08/08/one-in-five-isnt-ev-leadership" target="_blank" rel="noopener">R. Wills, P. Newman), One in Five Isn&#x27;t EV Leadership (8 Aug 2026)</a>.</li>
+      <li id="src-31">L&#x27;argus, <a href="https://www.largus.fr/actualite-automobile/leasing-social-50-000-vehicules-electriques-subventionnes-mission-accomplie-30045168.html" target="_blank" rel="noopener">Leasing social: 50 000 véhicules électriques subventionnés (eligibility criteria)</a>.</li>
+      <li id="src-32">Institut Mobilités en Transition, <a href="https://institut-mobilites-en-transition.org/wp-content/uploads/2026/02/01_IMT_ST0126_13FEV.pdf" target="_blank" rel="noopener">L&#x27;intérêt du leasing social 2025 pour les budgets des ménages (Feb 2026)</a>.</li>
+      <li id="src-33">franceinfo/AFP, <a href="https://www.franceinfo.fr/economie/automobile/l-objectif-de-50-000-nouveaux-vehicules-electriques-au-titre-du-leasing-social-2025-a-ete-atteint_7737121.html" target="_blank" rel="noopener">Social leasing 2025 target of 50,000 EVs reached (12 Jan 2026)</a>.</li>
+    </ol>
+    <p style="font-size:12px;color:#4a6a8a;margin-top:1em">Utility-factor curves in the chart: computed from the WLTP formula (Regulation (EU) 2017/1151, Annex XXI) with the reference distances named in the text. The 24% at 100 km is the ICCT's 2023 reference distance (9,302 km) put through the same formula.</p>
+  </div>
+
+  <div class="article-footer">
+    <div class="article-footer-left">
+      By <strong>@LeRaffl</strong> · Data: EU on-board fuel monitoring (OBFCM) via Commission, ICCT and T&amp;E; sources above<br>
+      More charts in the <a href="../#gallery">BEV Trajectory Gallery</a>
+    </div>
+    <div class="social-links">
+      <a href="https://x.com/leRaffl" class="btn" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @LeRaffl
+      </a>
+      <a href="https://bsky.app/profile/leraffl.bsky.social" class="btn" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 600 530" fill="currentColor"><path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0173-2.9357-1.1937.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.109 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/></svg>
+        Bluesky
+      </a>
+      <a href="../#gallery" class="btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Gallery
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<script type="application/json" id="ufData">{"x": [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150], "800": [46.4, 49.5, 52.3, 54.9, 57.3, 59.6, 61.7, 63.7, 65.5, 67.3, 68.9, 70.4, 71.8, 73.1, 74.3, 75.5, 76.5, 77.6, 78.5, 79.4, 80.3, 81.1, 81.8, 82.5, 83.2, 83.8, 84.4, 85.0, 85.5, 86.0, 86.5, 87.0, 87.4, 87.8, 88.2, 88.6, 88.9, 89.3, 89.6, 89.9, 90.2, 90.5, 90.8, 91.0, 91.3, 91.5, 91.7, 92.0, 92.2, 92.4, 92.6, 92.8, 93.0, 93.1, 93.3, 93.5, 93.6, 93.8, 93.9, 94.1, 94.2, 94.4, 94.5, 94.6, 94.7, 94.8], "2200": [20.9, 22.7, 24.5, 26.2, 27.9, 29.5, 31.1, 32.6, 34.1, 35.5, 36.9, 38.3, 39.7, 41.0, 42.2, 43.5, 44.7, 45.9, 47.0, 48.1, 49.2, 50.2, 51.3, 52.3, 53.2, 54.2, 55.1, 56.0, 56.9, 57.8, 58.6, 59.4, 60.2, 61.0, 61.7, 62.5, 63.2, 63.9, 64.5, 65.2, 65.9, 66.5, 67.1, 67.7, 68.3, 68.9, 69.4, 70.0, 70.5, 71.0, 71.5, 72.0, 72.5, 73.0, 73.4, 73.9, 74.3, 74.7, 75.2, 75.6, 76.0, 76.3, 76.7, 77.1, 77.5, 77.8], "4260": [11.5, 12.6, 13.6, 14.7, 15.7, 16.7, 17.7, 18.7, 19.6, 20.6, 21.5, 22.5, 23.4, 24.3, 25.2, 26.1, 26.9, 27.8, 28.6, 29.4, 30.3, 31.1, 31.9, 32.7, 33.4, 34.2, 34.9, 35.7, 36.4, 37.1, 37.9, 38.6, 39.3, 39.9, 40.6, 41.3, 41.9, 42.6, 43.2, 43.8, 44.5, 45.1, 45.7, 46.3, 46.9, 47.4, 48.0, 48.6, 49.1, 49.7, 50.2, 50.8, 51.3, 51.8, 52.3, 52.8, 53.3, 53.8, 54.3, 54.8, 55.3, 55.7, 56.2, 56.6, 57.1, 57.5], "5012": [9.9, 10.8, 11.7, 12.6, 13.5, 14.4, 15.3, 16.1, 17.0, 17.8, 18.7, 19.5, 20.3, 21.1, 21.9, 22.7, 23.5, 24.2, 25.0, 25.7, 26.5, 27.2, 27.9, 28.7, 29.4, 30.1, 30.7, 31.4, 32.1, 32.8, 33.4, 34.1, 34.7, 35.4, 36.0, 36.6, 37.2, 37.8, 38.4, 39.0, 39.6, 40.2, 40.7, 41.3, 41.9, 42.4, 43.0, 43.5, 44.0, 44.6, 45.1, 45.6, 46.1, 46.6, 47.1, 47.6, 48.1, 48.6, 49.0, 49.5, 50.0, 50.4, 50.9, 51.3, 51.8, 52.2], "9302": [5.5, 6.0, 6.5, 7.0, 7.6, 8.1, 8.6, 9.1, 9.6, 10.1, 10.6, 11.1, 11.6, 12.1, 12.6, 13.1, 13.5, 14.0, 14.5, 15.0, 15.4, 15.9, 16.4, 16.8, 17.3, 17.7, 18.2, 18.6, 19.1, 19.5, 19.9, 20.4, 20.8, 21.3, 21.7, 22.1, 22.5, 22.9, 23.4, 23.8, 24.2, 24.6, 25.0, 25.4, 25.8, 26.2, 26.6, 27.0, 27.4, 27.8, 28.2, 28.6, 28.9, 29.3, 29.7, 30.1, 30.4, 30.8, 31.2, 31.6, 31.9, 32.3, 32.6, 33.0, 33.3, 33.7]}</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('ufData').textContent);
+  const GRID = '#1f2a44', PAPER = '#0f1525', TICK = '#4a6a8a', TEXT = '#c0cde0';
+  const GREY = '#6b7a90', BLUE = '#4da3ff', GREEN = '#7ed4a4', AMBER = '#f5a623', RED = '#ff7a7a';
+  function tr(key, name, color, dash, width){
+    return { x: D.x, y: D[key], mode: 'lines', name: name,
+      line: { color: color, width: width || 2.5, dash: dash || 'solid' },
+      hovertemplate: '%{x} km: %{y:.0f}%<extra>' + name + '</extra>' };
+  }
+  function render(){
+    if(typeof Plotly === 'undefined') return false;
+    Plotly.newPlot('ufChart', [
+      tr('800',  'Paper, until 2024 (800 km)', GREY, 'solid', 2),
+      tr('2200', 'Paper, 2025 – to be frozen for ≥80 km (2,200 km)', BLUE),
+      tr('4260', 'Paper, due 29 Nov 2026 (4,260 km)', GREEN),
+      tr('5012', 'Road, 2021 cars (ICCT)', AMBER, 'dash'),
+      tr('9302', 'Road, 2023 cars (ICCT)', RED, 'dash')
+    ], {
+      paper_bgcolor: PAPER, plot_bgcolor: PAPER,
+      font: { color: '#9fb3d1', family: 'system-ui, sans-serif', size: 12 },
+      margin: { t: 28, r: 20, b: 110, l: 52 },
+      xaxis: { title: { text: 'electric range (km)', font: { size: 11, color: TICK } }, range: [20, 150], gridcolor: GRID, zerolinecolor: GRID, linecolor: GRID, tickfont: { color: TICK } },
+      yaxis: { title: { text: 'assumed electric share', font: { size: 11, color: TICK } }, range: [0, 100], ticksuffix: '%', gridcolor: GRID, zerolinecolor: GRID, linecolor: GRID, tickfont: { color: TICK } },
+      legend: { orientation: 'h', bgcolor: 'rgba(0,0,0,0)', font: { color: TEXT, size: 11 }, x: 0, xanchor: 'left', y: -0.2, yanchor: 'top' },
+      shapes: [{ type: 'line', x0: 80, x1: 80, y0: 0, y1: 1, yref: 'paper', line: { color: '#9fb3d1', width: 1.2, dash: 'dot' } }],
+      annotations: [{ x: 80, y: 1, yref: 'paper', yanchor: 'bottom', xanchor: 'left', text: ' 80 km freeze threshold', showarrow: false, font: { size: 11, color: '#9fb3d1' } }],
+      hovermode: 'x unified',
+      hoverlabel: { bgcolor: PAPER, bordercolor: GRID, font: { color: '#e9eef2' } }
+    }, { responsive: true, displayModeBar: false });
+    return true;
+  }
+  function wire(){ if(render()) return; const w = setInterval(() => { if(render()) clearInterval(w); }, 50); }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', wire); } else { wire(); }
+})();
+</script>
+</body>
+</html>
