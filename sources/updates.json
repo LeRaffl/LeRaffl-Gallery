@@ -3,6 +3,42 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:35:15Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam's VinFast figures read the brand's year-to-date total again, and a misread total can no longer turn a month negative.",
+   "title": "fix(vietnam): read VinFast's brand YTD, refuse a negative revised month",
+   "pr": 544,
+   "prs": [
+    544
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:34:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Brazil's 2025 figures are restated from ANFAVEA, including the ethanol counts that were missing.",
+   "title": "fix(brazil): restate 2025 from ANFAVEA; never blank a stored number (re-cut of #498)",
+   "pr": 547,
+   "prs": [
+    547
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:34:01Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The monthly release now comes out on the 1st of the following month.",
+   "title": "fix(release): publish the previous month on the 1st, not on the last evening",
+   "pr": 549,
+   "prs": [
+    549
+   ]
+  },
+  {
    "date": "2026-12-05",
    "time": "2026-12-05T16:41:13Z",
    "type": "site",
@@ -1233,56 +1269,6 @@
    ],
    "source": "Regitra",
    "commit": "6d307f6c7b90"
-  },
-  {
-   "date": "2026-11-13",
-   "time": "2026-11-13T13:08:53Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks · 19 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV"
-   ],
-   "source": "api.statbank.dk (BIL53)",
-   "commit": "2bcac54a7006"
-  },
-  {
-   "date": "2026-11-12",
-   "time": "2026-11-12T20:07:45Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "South Africa",
-   "flag": "🇿🇦",
-   "slug": "south_africa",
-   "headline": "Figures revised",
-   "detail": "2 periods",
-   "variants": [],
-   "source": "naamsa quarterly review",
-   "commit": "11903412b46c"
-  },
-  {
-   "date": "2026-11-12",
-   "time": "2026-11-12T17:55:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Italy",
-   "flag": "🇮🇹",
-   "slug": "italy",
-   "headline": "Oct 2026 data",
-   "detail": "Vans",
-   "variants": [
-    "Vans"
-   ],
-   "source": "UNRAE",
-   "commit": "b454d23795f6"
   }
  ]
 }
