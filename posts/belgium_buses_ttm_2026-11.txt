@@ -1,0 +1,8 @@
+🇧🇪 Belgium (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−27.1pp  BEV     (50.2% → 23.1%)
+−0.4pp  Hybrid  (2.7% → 2.3%)
++27.5pp  ICE     (47.1% → 74.6%)
+
+Hybrid peaked at 9.6% in 2024-12 (declining for 23 months).

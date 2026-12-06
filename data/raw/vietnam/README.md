@@ -27,6 +27,24 @@ CSV from this file without the network. Method and decisions:
 - **ICE** = `vama_members_pc` − `vama_hev_in_pc` − `vama_bev_in_pc` + Hyundai passenger (`tc_total` − `tc_commercial`; Hyundai is not split by powertrain and counted ICE) + `vinfast_ice`
 - **OTHERS** = non-member imports: `vama_ti_pc` − members' PC − Hybrid − BEV (every powertrain, VAMA estimates them as one figure)
 - **TOTAL** = `vama_ti_pc` + VinFast + Hyundai passenger. PHEV stays empty (no source splits it).
+- **Estimated non-VinFast BEV** (`bev_estimates.csv`, from 2023-07): the
+  `import` part (BYD, Geely, GAC Aion) is moved from OTHERS to BEV; the
+  `local` part (Wuling, assembled by TMT, in no source) is added to BEV and
+  TOTAL. The row's `notes` start with `BEV incl. est. N non-VinFast`. Method,
+  sources and uncertainty: doc 64 §2c.
+
+## `bev_estimates.csv`
+
+One row per published brand figure: `pool` (`import` / `local`), `brand`,
+`from` / `to` (the months the figure covers), `brand_units` (the published
+figure, every powertrain), `bev_units` (the assumed battery-electric part,
+central), `low` / `high` (its range), `basis` (how the BEV part was derived)
+and `source_url`. `fetch_vietnam.py` splits `bev_units` over the window
+(`import`: in proportion to VAMA's monthly import pool; `local`: evenly).
+Months after the last `to` carry the latest window's rates and say so in
+`notes`. **When a new year or YTD figure is published**, add a row (or
+replace a carried window with a real one) and run `--rebuild`; never edit
+`data/Vietnam.csv` directly.
 
 **Editing by hand** (a source that cannot be fetched): fill the columns, set
 `vinfast_kind` to `manual` where VinFast was typed in (the fetcher then leaves

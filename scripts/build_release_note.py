@@ -172,19 +172,33 @@ def render_note(month: str, items: list[dict], data: str, link: str = "") -> str
 
 
 def citation(tag: str, released: str) -> str:
+    # Two licences (scripts/test_citation_line.py pins both): MIT for the
+    # code, CC BY 4.0 for charts, fits, footnotes and methodology text.
     return f"""cff-version: 1.2.0
 message: >-
   Cite this release, not the moving branch. Cite the original source for a
-  number, and the Gallery for a fit or a chart. Code is MIT; charts and fits
-  are CC BY 4.0. Registration figures are not licensed here.
+  number, and the Gallery for a fit or a chart. The code is under the MIT
+  License (LICENSE); charts, fitted parameters, footnotes and methodology
+  text are under CC BY 4.0 (LICENSE-CONTENT). Registration figures in data/
+  are not covered by either licence; they remain under the terms of their
+  original sources.
 title: BEV Trajectory Gallery
 version: {tag}
 date-released: {released}
 url: https://github.com/LeRaffl/LeRaffl-Gallery/releases/tag/{tag}
+repository-code: https://github.com/LeRaffl/LeRaffl-Gallery
 authors:
   - family-names: Wellmann
     given-names: Raphael
-license: MIT
+    alias: "@LeRaffl"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - battery-electric vehicles
+  - market share
+  - S-curve
+  - trailing twelve months
 """
 
 

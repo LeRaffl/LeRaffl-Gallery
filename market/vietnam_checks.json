@@ -267,15 +267,15 @@
   {
    "period": "2026-10",
    "check": "Media: whole market, every vehicle type",
-   "source": "",
-   "url": "",
+   "source": "VAMA total industry + VinFast + TC Group (our inputs, summed the same way)",
+   "tolerance": "±0.1%",
    "ours": null,
-   "theirs": null,
+   "theirs": 55275,
    "gap": null,
    "gap_pct": null,
-   "tolerance": "",
-   "status": "missing",
-   "note": "reference figure not entered yet"
+   "status": "info",
+   "url": "https://thanhnien.vn/nguoi-viet-mua-sam-hon-nua-trieu-o-to-moi-trong-10-thang-dau-nam-2026-185261114091021919.htm",
+   "note": "Thanh Niên 16 Nov 2026: \"55.275 xe ô tô các loại\" = VAMA 28.957 + Hyundai 3.422 + VinFast 22.896"
   },
   {
    "period": "2021",
