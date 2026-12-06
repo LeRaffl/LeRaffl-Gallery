@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-06",
+   "time": "2026-12-06T18:40:14Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam's BEV figures now include a flagged estimate for brands other than VinFast.",
+   "title": "data(vietnam): estimate non-VinFast BEV (BYD, Geely, Aion, Wuling), flagged",
+   "pr": 546,
+   "prs": [
+    546
+   ]
+  },
+  {
+   "date": "2026-12-06",
    "time": "2026-12-06T18:35:15Z",
    "type": "site",
    "kind": "site",
@@ -1252,23 +1264,6 @@
    ],
    "source": "dpshtrr.al",
    "commit": "c2afaa26fcab"
-  },
-  {
-   "date": "2026-11-13",
-   "time": "2026-11-13T14:53:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Lithuania",
-   "flag": "🇱🇹",
-   "slug": "lithuania",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used",
-   "variants": [
-    "Whole",
-    "Used"
-   ],
-   "source": "Regitra",
-   "commit": "6d307f6c7b90"
   }
  ]
 }

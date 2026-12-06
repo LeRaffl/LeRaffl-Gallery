@@ -661,10 +661,10 @@
  },
  "Vietnam": {
   "data_file": "data/Vietnam.csv",
-  "delta": 11.3,
+  "delta": 11.5,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 43.7,
+  "share": 44.5,
   "slug": "vietnam",
   "source": "VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records",
   "source_url": "http://vama.org.vn/en/sales-report.html",
