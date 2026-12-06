@@ -1,0 +1,6 @@
+🇪🇸 Spain (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.2pp  BEV   (1.5% → 1.3%)
++0.0pp  PHEV  (0.0% → 0.0%)
++0.2pp  ICE   (98.5% → 98.7%)

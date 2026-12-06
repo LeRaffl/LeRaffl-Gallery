@@ -61,9 +61,10 @@ VinFast revises silently: the next month's year-to-date figure is checked
 against the stored months; a gap is booked to the previous month (same
 calendar year, exact figures only) and noted.
 
-Also writes market/vietnam_top.json (BEV / HEV / MHEV brands and models) and
-market/vietnam_all_top.json (every powertrain, ALL — VAMA has no fuel per
-non-member brand, so non-member imports are one pooled row).
+Also writes market/vietnam_top.json (BEV / HEV / MHEV brands and models, plus ICE —
+members' other models and Hyundai, which has no fuel split — and OTHERS, the
+non-member imports as one pooled row) and market/vietnam_all_top.json (every
+powertrain, ALL — VAMA has no fuel per non-member brand).
 
 Usage
 -----
@@ -106,8 +107,10 @@ SOURCE = "VAMA + VinFast + TC Group"
 FIRST_PERIOD = "2021-01"      # history from here: docs/architecture/64-source-vietnam.md §2a
 HYBRID_FROM = "2024-01"       # VAMA's Hybrid block starts; before it hybrids sit in PC (→ ICE)
 COUNTRY = "Vietnam"
-TOP_SLUG = "vietnam"          # BEV / HEV / MHEV
+TOP_SLUG = "vietnam"          # BEV / HEV / MHEV + ICE + OTHERS (see fuel_units)
 ALL_SLUG = "vietnam_all"      # every powertrain (ALL)
+OTHER_IMPORTS = "OTHER IMPORTS (ALL BRANDS)"   # VAMA's non-member estimate, one pooled row
+FUEL_EXTRA = ("ICE", "OTHERS")
 
 CSV_COLUMNS = ["period", "time_interval", "variant", "source", "BEV", "PHEV", "HEV",
                "MHEV", "ICE", "OTHERS", "TOTAL", "notes"]
@@ -464,7 +467,7 @@ _UNIT_RE = re.compile(NUM + r"\s+(?:(?!\d\d)[\w/]+\s+){0,3}?(?:xe|chiếc|vehicl
 # Year-to-date sentences: cut at a "bringing the total to" clause, then drop
 # what still refers to the year / the period as a whole.
 _CUT = re.compile(r"nâng tổng|nâng lũy kế|nâng luỹ kế|, bringing", re.I)
-_CUMUL = re.compile(r"lũy kế|luỹ kế|từ đầu năm|tính chung|\d+ tháng đầu năm|cả năm|cumulativ|"
+_CUMUL = re.compile(r"lũy kế|luỹ kế|cộng dồn|từ đầu năm|tính chung|\d+ tháng đầu năm|cả năm|cumulativ|"
                     r"year to date|year-to-date|for the first|for the full year|during the period|"
                     r"during the year|in the first", re.I)
 
@@ -484,14 +487,45 @@ def parse_vinfast(text: str) -> dict:
         if m and month_of(m.group(3)):
             out.update(units=num(m.group(2)), exact=not m.group(1),
                        period=f"{m.group(4)}-{month_of(m.group(3)):02d}")
-    m = (re.search(r"Lũy kế[^.]{0,80}?(?:tổng cộng|đạt|bán ra)[^.\d]{0,30}" + NUM + r" xe", t, re.I)
-         or re.search(r"(?:Cumulatively|Year to date|For the first [^,]{3,30}|For the full year \d{4})"
-                      r"[^.]{0,120}?total of " + NUM, t, re.I))
-    if m:
-        out["ytd"] = num(m.group(1))
+    ytd = vinfast_ytd(t, out.get("units"), out.get("period", ""))
+    if ytd is not None:
+        out["ytd"] = ytd
     if "units" in out:
         out["models"] = vinfast_models(t, out["units"])
     return out
+
+
+# Brand-level year-to-date wording. A release also gives per-model YTDs
+# ("VF MPV 7 ... lũy kế 10 tháng đạt 13.297 xe"); those must never be read as
+# the brand's YTD (Oct 2026: 13,297 instead of 200,593 turned September into
+# -163,672 via apply_vinfast_revision).
+_YTD_RES = (
+    re.compile(r"(?:đưa|nâng) tổng (?:lượng xe|số xe|doanh số|lượng)?[^.]{0,60}?(?:lên|đạt) " + NUM
+               + r" (?:chiếc|xe)", re.I),
+    re.compile(r"Lũy kế[^.]{0,80}?(?:tổng cộng|đạt|bán ra)[^.\d]{0,30}" + NUM + r" xe", re.I),
+    re.compile(r"(?:Cumulatively|Year to date|For the first [^,]{3,30}|For the full year \d{4})"
+               r"[^.]{0,120}?total of " + NUM, re.I),
+)
+
+
+def vinfast_ytd(t: str, units: int | None, period: str = "") -> int | None:
+    """The brand's year-to-date figure, or None (unknown).
+
+    Every candidate from the brand-level patterns is collected; a candidate
+    whose own clause names a VinFast model is a model YTD and is dropped. A
+    YTD cannot be below the month it contains (and must exceed it after
+    January), so smaller candidates are dropped too. Of what is left the
+    largest wins: model YTDs are always smaller than the brand's."""
+    cands = []
+    for rx in _YTD_RES:
+        for m in rx.finditer(t):
+            if _VF_RE.search(m.group(0)):
+                continue
+            cands.append(num(m.group(1)))
+    if units:
+        floor = units if period[5:] in ("", "01") else units + 1
+        cands = [c for c in cands if c >= floor]
+    return max(cands) if cands else None
 
 
 def vinfast_models(t: str, total: int) -> dict:
@@ -647,7 +681,103 @@ def complete(row: dict) -> bool:
                ("vama_ti_pc", "vama_members_pc", "vama_members_hybrid", "vinfast", "tc_total", "tc_commercial"))
 
 
-def compose(row: dict) -> dict:
+ESTIMATES_PATH = REPO / "data" / "raw" / "vietnam" / "bev_estimates.csv"
+EST_NOTE = "BEV incl. est. {n} non-VinFast"
+
+
+def _others_pc(row: dict) -> int:
+    """VAMA's non-member import estimate for passenger cars (the OTHERS pool)."""
+    return (_i(row, "vama_ti_pc") - _i(row, "vama_members_pc") - _i(row, "vama_members_hybrid")
+            - _i(row, "vama_members_bev"))
+
+
+def _months_between(a: str, b: str) -> list[str]:
+    out, p = [], a
+    while p <= b:
+        out.append(p)
+        y, m = int(p[:4]), int(p[5:7]) + 1
+        p = f"{y + (m > 12)}-{(m - 1) % 12 + 1:02d}"
+    return out
+
+
+def _largest_remainder(total: int, weights: dict[str, float]) -> dict[str, int]:
+    """Split an integer total over keys in proportion to weights, sum exact."""
+    wsum = sum(weights.values())
+    if total <= 0 or wsum <= 0:
+        return {k: 0 for k in weights}
+    raw = {k: total * w / wsum for k, w in weights.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    rest = total - sum(out.values())
+    for k in sorted(raw, key=lambda k: (-(raw[k] - out[k]), k))[:rest]:
+        out[k] += 1
+    return out
+
+
+def load_estimates(path: Path = ESTIMATES_PATH) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return [r for r in csv.DictReader(f) if (r.get("pool") or "").strip()]
+
+
+def bev_estimates(comp: dict[str, dict], anchors: list[dict] | None = None) -> dict[str, dict]:
+    """Estimated non-VinFast BEV per period (docs/architecture/64-source-vietnam.md §2c).
+
+    Each anchor is a published brand figure for a window of months with an
+    assumed BEV part (`bev_units`). `import` anchors are imported cars, which
+    VAMA's non-member estimate (OTHERS) already counts: they are split over
+    the window in proportion to that pool and moved from OTHERS to BEV, so
+    TOTAL is unchanged. `local` anchors (Wuling, assembled by TMT) are in no
+    source: they are split evenly and added to BEV and TOTAL. Months after
+    the last anchor carry the latest rates (import: the anchors' share of
+    the pool; local: the monthly mean) and are noted as carried, until a new
+    published figure replaces them. Months before the first anchor get
+    nothing; an anchor whose window is not complete in `comp` is skipped. Returns period → {"import", "local", "carried"}."""
+    anchors = load_estimates() if anchors is None else anchors
+    out: dict[str, dict] = {}
+    if not anchors:
+        return out
+    pool = {p: max(0, _others_pc(r)) for p, r in comp.items() if complete(r)}
+    last_end = max(a["to"] for a in anchors)
+    for a in anchors:
+        window = _months_between(a["from"], a["to"])
+        months = [m for m in window if m in pool]
+        if len(months) != len(window):
+            # the split needs every month of the window; a partial set (a test,
+            # or a month not yet complete) gets no share rather than all of it
+            continue
+        units = int(a["bev_units"])
+        if a["pool"] == "import":
+            split = _largest_remainder(units, {m: pool[m] for m in months})
+        else:
+            split = _largest_remainder(units, {m: 1.0 for m in months})
+        for m, n in split.items():
+            e = out.setdefault(m, {"import": 0, "local": 0, "carried": False})
+            e[a["pool"]] += n
+    # carry the latest window's rates forward
+    for kind in ("import", "local"):
+        latest = [a for a in anchors if a["pool"] == kind]
+        if not latest:
+            continue
+        end = max(a["to"] for a in latest)
+        start = min(a["from"] for a in latest if a["to"] == end)
+        window = [m for m in _months_between(start, end) if m in pool]
+        units = sum(out.get(m, {}).get(kind, 0) for m in window)
+        for m in sorted(p for p in pool if p > last_end):
+            e = out.setdefault(m, {"import": 0, "local": 0, "carried": True})
+            e["carried"] = True
+            if kind == "import":
+                base = sum(pool[w] for w in window)
+                e[kind] = round(units * pool[m] / base) if base else 0
+            else:
+                e[kind] = round(units / len(window)) if window else 0
+    for m, e in out.items():
+        if e["import"] > pool.get(m, 0):
+            raise ValueError(f"{m}: estimated imported BEV {e['import']} exceed the import pool {pool.get(m)}")
+    return out
+
+
+def compose(row: dict, est: dict | None = None) -> dict:
     """One components row → one Vietnam.csv row (see module docstring).
 
     History rows (2021-01 … 2024-08, assembled once): VinFast
@@ -668,6 +798,10 @@ def compose(row: dict) -> dict:
               - _i(row, "vama_members_bev"))
     total = bev + hev + mhev + ice + others
     assert abs(total - (_i(row, "vama_ti_pc") + vf + hyundai)) < 1e-6, row["period"]
+    est_imp = int((est or {}).get("import", 0))
+    est_loc = int((est or {}).get("local", 0))
+    if est_imp or est_loc:
+        bev, others, total = bev + est_imp + est_loc, others - est_imp, total + est_loc
     if min(bev, hev, mhev, ice, others) < 0:
         raise ValueError(f"{row['period']}: negative component {bev, hev, mhev, ice, others}")
     split_hybrids = row["period"] >= HYBRID_FROM
@@ -687,6 +821,11 @@ def compose(row: dict) -> dict:
         notes.append("no VAMA Hybrid block before 2024: HEV/MHEV inside ICE")
     if row.get("note"):
         notes.append(row["note"])
+    if est_imp or est_loc:
+        notes.append(EST_NOTE.format(n=est_imp + est_loc)
+                     + f" ({est_imp} imported BYD/Geely/Aion moved from OTHERS, {est_loc} Wuling added to TOTAL"
+                     + ("; carried from the latest published figures" if est.get("carried") else "")
+                     + "; data/raw/vietnam/bev_estimates.csv)")
     return {"period": row["period"], "time_interval": "monthly_est" if kind == "estimate" else "monthly",
             "variant": "Whole", "source": SOURCE,
             "BEV": _fmt(bev), "PHEV": "", "HEV": _fmt(hev) if split_hybrids else "",
@@ -701,7 +840,8 @@ def write_csv(comp: dict[str, dict], path: Path = CSV_PATH) -> list[str]:
     if path.exists():
         with path.open(newline="", encoding="utf-8") as f:
             old = {r["period"]: r for r in csv.DictReader(f)}
-    new = {p: compose(r) for p, r in comp.items() if p >= FIRST_PERIOD and complete(r)}
+    est = bev_estimates(comp)
+    new = {p: compose(r, est.get(p)) for p, r in comp.items() if p >= FIRST_PERIOD and complete(r)}
     changed = sorted(p for p in new if old.get(p) != new[p])
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CSV_COLUMNS, lineterminator="\n")
@@ -732,6 +872,13 @@ def apply_vinfast_revision(comp: dict[str, dict], period: str) -> str | None:
     if prev["period"][5:] != "01" and not (pp and pp.get("vinfast_ytd")):
         return None
     new_units = implied - base
+    if implied < 0 or new_units <= 0 or _i(cur, "vinfast_ytd") < _i(cur, "vinfast"):
+        # A negative or zero month is not a restatement, it is a misread YTD.
+        # Leave the stored month alone (no revision) and say so loudly.
+        print(f"::warning title=VinFast revision refused::{prev['period']}: YTD {period} "
+              f"{_i(cur, 'vinfast_ytd'):,} − {_i(cur, 'vinfast'):,} would give {new_units:,} "
+              f"for the month — not plausible, stored {_i(prev, 'vinfast'):,} kept")
+        return None
     msg = (f"VinFast {prev['period']}: {_i(prev, 'vinfast'):,} → {new_units:,} "
            f"(YTD {period} {_i(cur, 'vinfast_ytd'):,} − {_i(cur, 'vinfast'):,})")
     prev.update(vinfast=str(new_units), vinfast_ytd=str(implied), vinfast_kind="revised")
@@ -791,13 +938,56 @@ def month_units(row: dict, vama_units: dict | None) -> tuple[dict, dict]:
         al[("ALL", "HYUNDAI", k)] += v
     al[("ALL", "HYUNDAI", "")] += hy - sum(hym.values())
     others = _i(row, "vama_ti_pc") - members
-    al[("ALL", "OTHER IMPORTS (ALL BRANDS)", "")] += others
+    al[("ALL", OTHER_IMPORTS, "")] += others
     return ({k: v for k, v in el.items() if v}, {k: v for k, v in al.items() if v})
 
 
 TOP_UNIT = ("sales (VAMA member models; VinFast and Hyundai from their own releases; "
             "non-member imports are one row; Lexus and BMW/MINI, filed by VAMA in separate "
             "sheets, count in the totals only)")
+
+
+def fuel_units(el: dict, al: dict) -> dict:
+    """One month's units for the fuel table (vietnam_top.json): the electrified
+    rows as they are, plus two classes the sources really have —
+
+    ICE    every ALL row the electrified rows do not account for, model by model:
+           VAMA members' combustion models, Hyundai (its release has no fuel
+           split, so it is counted ICE exactly as in data/Vietnam.csv) and the
+           unparsed rest of the members' passenger cars (Lexus, BMW/MINI: counted,
+           never ranked). Nothing is split further than the sources split it.
+    OTHERS VAMA's non-member import estimate, one pooled row (no brand, no fuel).
+
+    ICE and OTHERS add up to the CSV's ICE and OTHERS columns."""
+    out = dict(el)
+    taken: collections.Counter = collections.Counter()
+    for (_c, b, m), n in el.items():
+        taken[(b, m)] += n
+    for (_c, b, m), n in al.items():
+        if b == OTHER_IMPORTS:
+            out[("OTHERS", b, m)] = out.get(("OTHERS", b, m), 0) + n
+        elif n - taken[(b, m)] > 0:
+            out[("ICE", b, m)] = out.get(("ICE", b, m), 0) + n - taken[(b, m)]
+    return out
+
+
+def rebuild_fuel_top() -> dict | None:
+    """market/vietnam_top.json from the two month stores (no network): the
+    stored electrified months plus the ICE / OTHERS rows derived from them and
+    the every-powertrain store (fuel_units). Returns the summary."""
+    el_store = market_top.load_store(market_top.MARKET_DIR / f"{TOP_SLUG}_months.json")
+    al_store = market_top.load_store(market_top.MARKET_DIR / f"{ALL_SLUG}_months.json")
+    # A month needs both stores — without the every-powertrain rows its ICE
+    # would be missing and the twelve months would add up to less than the market.
+    monthly = {p: (fuel_units(el_store[p][0], al_store[p][0]), el_store[p][1])
+               for p in el_store if p in al_store}
+    if not monthly:
+        return None
+    top = market_top.build_top_monthly(COUNTRY, SOURCE, max(monthly), monthly, TOP_UNIT,
+                                       extra=FUEL_EXTRA)
+    path = market_top.MARKET_DIR / f"{TOP_SLUG}_top.json"
+    market_top.report(top, path, market_top.write_top(top, path))
+    return top
 
 
 def refresh_tops(comp: dict[str, dict], vama_units: dict[str, dict | None]) -> None:
@@ -811,8 +1001,13 @@ def refresh_tops(comp: dict[str, dict], vama_units: dict[str, dict | None]) -> N
         el, al = month_units(comp[p], vu)
         fresh_el[p], fresh_all[p] = (el, total), (al, total)
     if fresh_el:
-        market_top.refresh_from_store(COUNTRY, SOURCE, TOP_UNIT, TOP_SLUG, fresh_el)
         market_top.refresh_from_store(COUNTRY, SOURCE, TOP_UNIT, ALL_SLUG, fresh_all)
+        # the fuel table adds ICE and OTHERS, derived from the two stores
+        store_path = market_top.MARKET_DIR / f"{TOP_SLUG}_months.json"
+        monthly = market_top.load_store(store_path)
+        monthly.update({p: v for p, v in fresh_el.items() if v[1]})
+        market_top.save_store(store_path, monthly, COUNTRY, SOURCE)
+        rebuild_fuel_top()
 
 
 def update_store_brand(slug: str, period: str, brand: str, units: dict) -> None:
@@ -950,6 +1145,7 @@ def main(argv=None) -> int:
     if args.rebuild:
         changed = write_csv(comp)
         print(f"Rebuilt {CSV_PATH.relative_to(REPO)} from components: changed {changed or 'nothing'}")
+        market_top.guarded(rebuild_fuel_top)
         return emit(args, changed)
 
     period = args.period or default_target()

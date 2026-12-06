@@ -1,0 +1,10 @@
+🇳🇴 Norway - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++3.4pp  BEV   (94.5% → 97.9%)
+−1.4pp  PHEV  (1.9% → 0.5%)
+−1.3pp  HEV   (2.0% → 0.7%)
+−0.7pp  ICE   (1.5% → 0.8%)
+
+PHEV peaked at 3.2% in 2025-03 (declining for 20 months).
+HEV peaked at 5.7% in 2024-12 (declining for 23 months).

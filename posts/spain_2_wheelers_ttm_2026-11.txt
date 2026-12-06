@@ -1,0 +1,6 @@
+🇪🇸 Spain (2-Wheelers) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.5pp  BEV   (3.7% → 3.2%)
++0.0pp  PHEV  (0.0% → 0.0%)
++0.5pp  ICE   (96.3% → 96.8%)
