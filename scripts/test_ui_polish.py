@@ -64,9 +64,10 @@ for rid in ("regionThr", "regionDur", "speedRegion"):
     tag = re.search(r'<select[^>]*id="%s"[^>]*>' % rid, H)
     check(f"#{rid} carries country-field", bool(tag and "country-field" in tag.group(0)))
 check("fillRankRegionSelect default is All regions",
-      '<option value="">All regions</option>' in H)
+      "'<option value=\"\">' + bevTr('All regions', 'Alle Regionen')" in H
+      and '<option value="" data-de="Alle Regionen">All regions</option>' in H)
 check("Compare fill default option text is All regions",
-      "fillRegion.options[0].textContent = 'All regions'" in H)
+      "fillRegion.options[0].textContent = bevTr('All regions', 'Alle Regionen')" in H)
 check("no region-filter 'All countries' left in fillRankRegionSelect",
       "All countries</option><optgroup label=\"Continents\">" not in H)
 
@@ -83,12 +84,12 @@ check("Compare Pin 1 placeholder is not Choose region",
 
 # --- 15. Fleet category capitalization ---
 check("Fleet checkbox labels use title case Diesel/Petrol/Hybrid/Other",
-      "label: 'Diesel'" in H and "label: 'Petrol'" in H
-      and "label: 'Hybrid (combined PHEV+HEV)'" in H
-      and "label: 'Other'" in H)
+      "label: 'Diesel'" in H and "label: bevTr('Petrol', 'Benzin')" in H
+      and "label: bevTr('Hybrid (combined PHEV+HEV)'" in H
+      and "label: bevTr('Other', 'Sonstige')" in H)
 check("Fleet plot labels are not ALL CAPS for those categories",
-      "label:'Diesel'" in H and "label:'Petrol'" in H
-      and "label:'Hybrid'" in H and "label:'Other'" in H)
+      "label:'Diesel'" in H and "label:bevTr('Petrol', 'Benzin')" in H
+      and "label:'Hybrid'" in H and "label:bevTr('Other', 'Sonstige')" in H)
 check("Fleet data keys stay uppercase (DIESEL/PETROL/HYBRID/OTHERS)",
       "key:'DIESEL'" in H and "key:'PETROL'" in H
       and "key:'HYBRID'" in H and "key:'OTHERS'" in H)

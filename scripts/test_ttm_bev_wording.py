@@ -10,7 +10,7 @@ HTML = (pathlib.Path(__file__).resolve().parent.parent / "index.html").read_text
 checks = [
     ("Durations note spells out TTM", "BEV share (trailing 12 months, TTM) below 1%" in HTML),
     ("Raw Data intro spells out TTM", "trailing-12-months (TTM) charts roll" in HTML),
-    ("gallery column title spells out TTM", "ttm_shares:'Trailing 12 months (TTM) market split'" in HTML),
+    ("gallery column title spells out TTM", "ttm_shares:bevTr('Trailing 12 months (TTM) market split'" in HTML),
     ("gallery chips carry tooltips", HTML.count('<label class="chip" title="') >= 4),
     ("map lede is plain English", "as per smoothed out model" not in HTML and "BEV transition by country, based on the smoothed model." in HTML),
     ("HDV explained on the map", "HDV (heavy-duty vehicles)" in HTML),

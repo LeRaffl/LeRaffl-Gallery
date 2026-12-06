@@ -94,9 +94,9 @@ check("BEV type chip starts checked",
 check("ICE↔BEV type chip starts unchecked",
       'value="ICE_BEV"/> ICE↔BEV' in H and 'value="ICE_BEV" checked' not in H)
 check("TTM type chip starts unchecked",
-      'value="ttm_shares"/> TTM split' in H and 'value="ttm_shares" checked' not in H)
+      'value="ttm_shares"/> <span data-de="12-Monats-Mix">TTM split</span>' in H and 'value="ttm_shares" checked' not in H)
 check("Transition time chip starts unchecked",
-      'value="time"/> Transition time' in H and 'value="time" checked' not in H)
+      'value="time"/> <span data-de="Umstiegsdauer">Transition time</span>' in H and 'value="time" checked' not in H)
 check("New Cars only toggle exists and starts on",
       'id="newCarsOnly" checked' in H)
 check("applyFilters hides variant series when New Cars only is on",

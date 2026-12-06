@@ -36,7 +36,7 @@ region_fn = HTML.split("function builderRegionPresetLabel(")[1][:1200]
 check("region preset path can return Europe",
       "return r;" in region_fn and "REGION_PRESET_ORDER" in region_fn)
 check("publication title still uses where",
-      "'BEV, ICE & PHEV share — ' + where" in HTML)
+      "bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where" in HTML)
 
 print(f"{9 - len(fails)}/9 passed")
 sys.exit(1 if fails else 0)

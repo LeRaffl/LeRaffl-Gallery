@@ -293,7 +293,8 @@ check(near(feGridAt('Clean', 2024, 'constant').mix.renew, 0.98, 1e-9), 'mix is f
 
 console.log(JSON.stringify(out));
 `;
-eval(src + '\n' + TESTS);
+// bevTr is the EN/DE helper from the page head; the extracted code calls it at load.
+eval('const bevTr = en => en;\n' + src + '\n' + TESTS);
 """
 
 

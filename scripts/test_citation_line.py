@@ -20,7 +20,7 @@ check("CITATION.cff names Raphael Wellmann", "Wellmann" in CFF and "Raphael" in 
 check("CITATION.cff is CC-BY-4.0", "CC-BY-4.0" in CFF)
 check("CITATION.cff has no invented DOI", "doi:" not in CFF.lower())
 check("CITATION.cff names MIT for the code", "- MIT" in CFF and "- CC-BY-4.0" in CFF)
-check("line points to the national sources", "Figures: national sources" in H and "'cite.data'" in H)
+check("line points to the national sources", "Figures: national sources" in H and "bevTr('Figures: national sources, see'" in H)
 check("card source line is English, not the DE chrome", "window.__bevCiteEn" in H and "return window.__bevCiteEn()" in H)
 check("citation helper exists", "function line(date)" in H or "BEV Trajectory Gallery" in H and "data-cite" in H)
 check("names Raphael Wellmann in the line", "Source: Raphael Wellmann, BEV Trajectory Gallery" in H)
