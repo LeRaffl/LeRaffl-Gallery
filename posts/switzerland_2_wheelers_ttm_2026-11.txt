@@ -1,0 +1,5 @@
+🇨🇭 Switzerland (2-Wheelers) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.7pp  BEV  (5.0% → 5.7%)
+−0.7pp  ICE  (95.0% → 94.3%)

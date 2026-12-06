@@ -1,8 +1,8 @@
 🇨🇿 Czechia (Vans) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+3.0pp  BEV   (6.3% → 9.4%)
-+0.9pp  PHEV  (0.9% → 1.8%)
-−3.9pp  ICE   (92.8% → 88.9%)
+Dec24–Nov25  vs  Dec25–Nov26
++3.3pp  BEV   (6.4% → 9.7%)
++0.7pp  PHEV  (1.0% → 1.7%)
+−4.0pp  ICE   (92.6% → 88.6%)
 
-If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2034-02.
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2034-10.

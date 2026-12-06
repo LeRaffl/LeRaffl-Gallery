@@ -197,6 +197,166 @@
      "share_of_class": 1.0
     }
    ]
+  },
+  "ICE": {
+   "units": 265347,
+   "share_of_market": 0.46528,
+   "brands": [
+    {
+     "brand": "TOYOTA",
+     "units": 57090,
+     "share_of_class": 0.2152
+    },
+    {
+     "brand": "MITSUBISHI",
+     "units": 46017,
+     "share_of_class": 0.1734
+    },
+    {
+     "brand": "HYUNDAI",
+     "units": 38365,
+     "share_of_class": 0.1446
+    },
+    {
+     "brand": "MAZDA",
+     "units": 33143,
+     "share_of_class": 0.1249
+    },
+    {
+     "brand": "KIA",
+     "units": 32782,
+     "share_of_class": 0.1235
+    },
+    {
+     "brand": "FORD",
+     "units": 27076,
+     "share_of_class": 0.102
+    },
+    {
+     "brand": "HONDA",
+     "units": 22447,
+     "share_of_class": 0.0846
+    },
+    {
+     "brand": "SUZUKI",
+     "units": 1878,
+     "share_of_class": 0.0071
+    },
+    {
+     "brand": "PEUGEOT",
+     "units": 1568,
+     "share_of_class": 0.0059
+    },
+    {
+     "brand": "ISUZU",
+     "units": 238,
+     "share_of_class": 0.0009
+    }
+   ],
+   "models": [
+    {
+     "brand": "MITSUBISHI",
+     "model": "XPANDER",
+     "units": 17949,
+     "share_of_class": 0.0676
+    },
+    {
+     "brand": "MAZDA",
+     "model": "CX-5",
+     "units": 17849,
+     "share_of_class": 0.0673
+    },
+    {
+     "brand": "MITSUBISHI",
+     "model": "XFORCE",
+     "units": 16676,
+     "share_of_class": 0.0628
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "YARIS CROSS",
+     "units": 15450,
+     "share_of_class": 0.0582
+    },
+    {
+     "brand": "FORD",
+     "model": "TERRITORY",
+     "units": 13649,
+     "share_of_class": 0.0514
+    },
+    {
+     "brand": "FORD",
+     "model": "EVEREST",
+     "units": 13427,
+     "share_of_class": 0.0506
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "VIOS",
+     "units": 11859,
+     "share_of_class": 0.0447
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "VELOZ CROSS",
+     "units": 10090,
+     "share_of_class": 0.038
+    },
+    {
+     "brand": "HONDA",
+     "model": "CITY",
+     "units": 9974,
+     "share_of_class": 0.0376
+    },
+    {
+     "brand": "MITSUBISHI",
+     "model": "DESTINATOR",
+     "units": 9826,
+     "share_of_class": 0.037
+    },
+    {
+     "brand": "KIA",
+     "model": "SELTOS",
+     "units": 9740,
+     "share_of_class": 0.0367
+    },
+    {
+     "brand": "HYUNDAI",
+     "model": "CRETA",
+     "units": 8545,
+     "share_of_class": 0.0322
+    },
+    {
+     "brand": "KIA",
+     "model": "SONET",
+     "units": 8145,
+     "share_of_class": 0.0307
+    },
+    {
+     "brand": "HYUNDAI",
+     "model": "TUCSON",
+     "units": 8117,
+     "share_of_class": 0.0306
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "INNOVA CROSS",
+     "units": 6858,
+     "share_of_class": 0.0258
+    }
+   ]
+  },
+  "OTHERS": {
+   "units": 35386,
+   "share_of_market": 0.06205,
+   "brands": [
+    {
+     "brand": "OTHER IMPORTS (ALL BRANDS)",
+     "units": 35386,
+     "share_of_class": 1.0
+    }
+   ],
+   "models": []
   }
  },
  "months": [
@@ -360,6 +520,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 20058,
+     "share_of_market": 0.39319,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 4572,
+       "share_of_class": 0.2279
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 3192,
+       "share_of_class": 0.1591
+      },
+      {
+       "brand": "KIA",
+       "units": 2846,
+       "share_of_class": 0.1419
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2734,
+       "share_of_class": 0.1363
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2550,
+       "share_of_class": 0.1271
+      },
+      {
+       "brand": "FORD",
+       "units": 2361,
+       "share_of_class": 0.1177
+      },
+      {
+       "brand": "HONDA",
+       "units": 1268,
+       "share_of_class": 0.0632
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 155,
+       "share_of_class": 0.0077
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 92,
+       "share_of_class": 0.0046
+      },
+      {
+       "brand": "ISUZU",
+       "units": 4,
+       "share_of_class": 0.0002
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1449,
+       "share_of_class": 0.0722
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1386,
+       "share_of_class": 0.0691
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1323,
+       "share_of_class": 0.066
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1285,
+       "share_of_class": 0.0641
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1152,
+       "share_of_class": 0.0574
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1076,
+       "share_of_class": 0.0536
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "TUCSON",
+       "units": 1004,
+       "share_of_class": 0.0501
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 954,
+       "share_of_class": 0.0476
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "DESTINATOR",
+       "units": 861,
+       "share_of_class": 0.0429
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 849,
+       "share_of_class": 0.0423
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 5044,
+     "share_of_market": 0.09888,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 5044,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -517,6 +807,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 13763,
+     "share_of_market": 0.35442,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 3159,
+       "share_of_class": 0.2295
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2064,
+       "share_of_class": 0.15
+      },
+      {
+       "brand": "KIA",
+       "units": 2060,
+       "share_of_class": 0.1497
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2055,
+       "share_of_class": 0.1493
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 1933,
+       "share_of_class": 0.1404
+      },
+      {
+       "brand": "FORD",
+       "units": 1300,
+       "share_of_class": 0.0945
+      },
+      {
+       "brand": "HONDA",
+       "units": 750,
+       "share_of_class": 0.0545
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 113,
+       "share_of_class": 0.0082
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 82,
+       "share_of_class": 0.006
+      },
+      {
+       "brand": "ISUZU",
+       "units": 6,
+       "share_of_class": 0.0004
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1092,
+       "share_of_class": 0.0793
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 741,
+       "share_of_class": 0.0538
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 690,
+       "share_of_class": 0.0501
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 686,
+       "share_of_class": 0.0498
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "DESTINATOR",
+       "units": 674,
+       "share_of_class": 0.049
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 668,
+       "share_of_class": 0.0485
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 664,
+       "share_of_class": 0.0482
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 656,
+       "share_of_class": 0.0477
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 610,
+       "share_of_class": 0.0443
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 609,
+       "share_of_class": 0.0442
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3517,
+     "share_of_market": 0.09057,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3517,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -668,6 +1088,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 20101,
+     "share_of_market": 0.44174,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 4915,
+       "share_of_class": 0.2445
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 3075,
+       "share_of_class": 0.153
+      },
+      {
+       "brand": "KIA",
+       "units": 2823,
+       "share_of_class": 0.1404
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2557,
+       "share_of_class": 0.1272
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2318,
+       "share_of_class": 0.1153
+      },
+      {
+       "brand": "HONDA",
+       "units": 1848,
+       "share_of_class": 0.0919
+      },
+      {
+       "brand": "FORD",
+       "units": 1829,
+       "share_of_class": 0.091
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 196,
+       "share_of_class": 0.0098
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 131,
+       "share_of_class": 0.0065
+      },
+      {
+       "brand": "ISUZU",
+       "units": 18,
+       "share_of_class": 0.0009
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1503,
+       "share_of_class": 0.0748
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1229,
+       "share_of_class": 0.0611
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1170,
+       "share_of_class": 0.0582
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1083,
+       "share_of_class": 0.0539
+      },
+      {
+       "brand": "HONDA",
+       "model": "CITY",
+       "units": 1034,
+       "share_of_class": 0.0514
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 980,
+       "share_of_class": 0.0488
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 968,
+       "share_of_class": 0.0482
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELOZ CROSS",
+       "units": 899,
+       "share_of_class": 0.0447
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 849,
+       "share_of_class": 0.0422
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 742,
+       "share_of_class": 0.0369
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 5765,
+     "share_of_market": 0.12669,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 5765,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -819,6 +1369,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 18042,
+     "share_of_market": 0.43556,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 3600,
+       "share_of_class": 0.1995
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2937,
+       "share_of_class": 0.1628
+      },
+      {
+       "brand": "KIA",
+       "units": 2675,
+       "share_of_class": 0.1483
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2461,
+       "share_of_class": 0.1364
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2361,
+       "share_of_class": 0.1309
+      },
+      {
+       "brand": "HONDA",
+       "units": 1628,
+       "share_of_class": 0.0902
+      },
+      {
+       "brand": "FORD",
+       "units": 1602,
+       "share_of_class": 0.0888
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 230,
+       "share_of_class": 0.0127
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 122,
+       "share_of_class": 0.0068
+      },
+      {
+       "brand": "ISUZU",
+       "units": 8,
+       "share_of_class": 0.0004
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1144,
+       "share_of_class": 0.0634
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1095,
+       "share_of_class": 0.0607
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1051,
+       "share_of_class": 0.0583
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 982,
+       "share_of_class": 0.0544
+      },
+      {
+       "brand": "HONDA",
+       "model": "CITY",
+       "units": 912,
+       "share_of_class": 0.0505
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 818,
+       "share_of_class": 0.0453
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 787,
+       "share_of_class": 0.0436
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "INNOVA CROSS",
+       "units": 786,
+       "share_of_class": 0.0436
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 784,
+       "share_of_class": 0.0435
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 702,
+       "share_of_class": 0.0389
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3073,
+     "share_of_market": 0.07419,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3073,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -976,6 +1656,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 18472,
+     "share_of_market": 0.44847,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 4006,
+       "share_of_class": 0.2169
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2976,
+       "share_of_class": 0.1611
+      },
+      {
+       "brand": "KIA",
+       "units": 2512,
+       "share_of_class": 0.136
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2504,
+       "share_of_class": 0.1356
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2304,
+       "share_of_class": 0.1247
+      },
+      {
+       "brand": "FORD",
+       "units": 2077,
+       "share_of_class": 0.1124
+      },
+      {
+       "brand": "HONDA",
+       "units": 1273,
+       "share_of_class": 0.0689
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 213,
+       "share_of_class": 0.0115
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 84,
+       "share_of_class": 0.0045
+      },
+      {
+       "brand": "ISUZU",
+       "units": 12,
+       "share_of_class": 0.0006
+      }
+     ],
+     "models": [
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1236,
+       "share_of_class": 0.0669
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1214,
+       "share_of_class": 0.0657
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1159,
+       "share_of_class": 0.0627
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1062,
+       "share_of_class": 0.0575
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1015,
+       "share_of_class": 0.0549
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "DESTINATOR",
+       "units": 940,
+       "share_of_class": 0.0509
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELOZ CROSS",
+       "units": 797,
+       "share_of_class": 0.0431
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 760,
+       "share_of_class": 0.0411
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 693,
+       "share_of_class": 0.0375
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 691,
+       "share_of_class": 0.0374
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 1530,
+     "share_of_market": 0.03715,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 1530,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1127,6 +1937,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 18852,
+     "share_of_market": 0.38773,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 4625,
+       "share_of_class": 0.2453
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 3227,
+       "share_of_class": 0.1712
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2564,
+       "share_of_class": 0.136
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2532,
+       "share_of_class": 0.1343
+      },
+      {
+       "brand": "KIA",
+       "units": 2469,
+       "share_of_class": 0.131
+      },
+      {
+       "brand": "FORD",
+       "units": 1575,
+       "share_of_class": 0.0835
+      },
+      {
+       "brand": "HONDA",
+       "units": 1239,
+       "share_of_class": 0.0657
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 90,
+       "share_of_class": 0.0048
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 72,
+       "share_of_class": 0.0038
+      },
+      {
+       "brand": "ISUZU",
+       "units": 3,
+       "share_of_class": 0.0002
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "VELOZ CROSS",
+       "units": 1503,
+       "share_of_class": 0.0797
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1273,
+       "share_of_class": 0.0675
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1250,
+       "share_of_class": 0.0663
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1238,
+       "share_of_class": 0.0657
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1177,
+       "share_of_class": 0.0624
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 934,
+       "share_of_class": 0.0495
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 750,
+       "share_of_class": 0.0398
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 742,
+       "share_of_class": 0.0394
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 641,
+       "share_of_class": 0.034
+      },
+      {
+       "brand": "MAZDA",
+       "model": "MAZDA2",
+       "units": 640,
+       "share_of_class": 0.0339
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3224,
+     "share_of_market": 0.06631,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3224,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1285,6 +2225,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 22955,
+     "share_of_market": 0.41319,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 5300,
+       "share_of_class": 0.2309
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 4619,
+       "share_of_class": 0.2012
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 3088,
+       "share_of_class": 0.1345
+      },
+      {
+       "brand": "KIA",
+       "units": 2849,
+       "share_of_class": 0.1241
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2796,
+       "share_of_class": 0.1218
+      },
+      {
+       "brand": "FORD",
+       "units": 2579,
+       "share_of_class": 0.1124
+      },
+      {
+       "brand": "HONDA",
+       "units": 1085,
+       "share_of_class": 0.0473
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 135,
+       "share_of_class": 0.0059
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 103,
+       "share_of_class": 0.0045
+      },
+      {
+       "brand": "ISUZU",
+       "units": 16,
+       "share_of_class": 0.0007
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1914,
+       "share_of_class": 0.0834
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1763,
+       "share_of_class": 0.0768
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "DESTINATOR",
+       "units": 1663,
+       "share_of_class": 0.0724
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1531,
+       "share_of_class": 0.0667
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1443,
+       "share_of_class": 0.0629
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1136,
+       "share_of_class": 0.0495
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1050,
+       "share_of_class": 0.0457
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 1004,
+       "share_of_class": 0.0437
+      },
+      {
+       "brand": "KIA",
+       "model": "SONET",
+       "units": 773,
+       "share_of_class": 0.0337
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "INNOVA CROSS",
+       "units": 750,
+       "share_of_class": 0.0327
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 1848,
+     "share_of_market": 0.03326,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 1848,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1442,6 +2512,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 12435,
+     "share_of_market": 0.50679,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 2310,
+       "share_of_class": 0.1858
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2258,
+       "share_of_class": 0.1816
+      },
+      {
+       "brand": "MAZDA",
+       "units": 1790,
+       "share_of_class": 0.1439
+      },
+      {
+       "brand": "KIA",
+       "units": 1740,
+       "share_of_class": 0.1399
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 1721,
+       "share_of_class": 0.1384
+      },
+      {
+       "brand": "FORD",
+       "units": 1477,
+       "share_of_class": 0.1188
+      },
+      {
+       "brand": "HONDA",
+       "units": 798,
+       "share_of_class": 0.0642
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 98,
+       "share_of_class": 0.0079
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 71,
+       "share_of_class": 0.0057
+      },
+      {
+       "brand": "ISUZU",
+       "units": 13,
+       "share_of_class": 0.001
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1008,
+       "share_of_class": 0.0811
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 747,
+       "share_of_class": 0.0601
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 730,
+       "share_of_class": 0.0587
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 645,
+       "share_of_class": 0.0519
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 615,
+       "share_of_class": 0.0495
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "TUCSON",
+       "units": 614,
+       "share_of_class": 0.0494
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELOZ CROSS",
+       "units": 595,
+       "share_of_class": 0.0478
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 573,
+       "share_of_class": 0.0461
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 545,
+       "share_of_class": 0.0438
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 530,
+       "share_of_class": 0.0426
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 1079,
+     "share_of_market": 0.04397,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 1079,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1582,6 +2782,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 27305,
+     "share_of_market": 0.57924,
+     "brands": [
+      {
+       "brand": "HYUNDAI",
+       "units": 4865,
+       "share_of_class": 0.1782
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 4597,
+       "share_of_class": 0.1684
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 4507,
+       "share_of_class": 0.1651
+      },
+      {
+       "brand": "MAZDA",
+       "units": 3515,
+       "share_of_class": 0.1287
+      },
+      {
+       "brand": "KIA",
+       "units": 3487,
+       "share_of_class": 0.1277
+      },
+      {
+       "brand": "FORD",
+       "units": 2935,
+       "share_of_class": 0.1075
+      },
+      {
+       "brand": "HONDA",
+       "units": 2493,
+       "share_of_class": 0.0913
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 214,
+       "share_of_class": 0.0078
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 191,
+       "share_of_class": 0.007
+      },
+      {
+       "brand": "ISUZU",
+       "units": 30,
+       "share_of_class": 0.0011
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 2104,
+       "share_of_class": 0.0771
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 1938,
+       "share_of_class": 0.071
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1666,
+       "share_of_class": 0.061
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1545,
+       "share_of_class": 0.0566
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1390,
+       "share_of_class": 0.0509
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 1222,
+       "share_of_class": 0.0448
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "TUCSON",
+       "units": 1161,
+       "share_of_class": 0.0425
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 1118,
+       "share_of_class": 0.0409
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1118,
+       "share_of_class": 0.0409
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1058,
+       "share_of_class": 0.0387
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 2799,
+     "share_of_market": 0.05938,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 2799,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1744,6 +3074,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 37938,
+     "share_of_market": 0.55032,
+     "brands": [
+      {
+       "brand": "MITSUBISHI",
+       "units": 8381,
+       "share_of_class": 0.2209
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 7173,
+       "share_of_class": 0.1891
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 5486,
+       "share_of_class": 0.1446
+      },
+      {
+       "brand": "MAZDA",
+       "units": 4670,
+       "share_of_class": 0.1231
+      },
+      {
+       "brand": "KIA",
+       "units": 4215,
+       "share_of_class": 0.1111
+      },
+      {
+       "brand": "FORD",
+       "units": 3509,
+       "share_of_class": 0.0925
+      },
+      {
+       "brand": "HONDA",
+       "units": 3381,
+       "share_of_class": 0.0891
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 232,
+       "share_of_class": 0.0061
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 202,
+       "share_of_class": 0.0053
+      },
+      {
+       "brand": "ISUZU",
+       "units": 66,
+       "share_of_class": 0.0017
+      }
+     ],
+     "models": [
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 3163,
+       "share_of_class": 0.0834
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 2596,
+       "share_of_class": 0.0684
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 2575,
+       "share_of_class": 0.0679
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "DESTINATOR",
+       "units": 2377,
+       "share_of_class": 0.0627
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 1972,
+       "share_of_class": 0.052
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1847,
+       "share_of_class": 0.0487
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 1696,
+       "share_of_class": 0.0447
+      },
+      {
+       "brand": "HONDA",
+       "model": "CITY",
+       "units": 1685,
+       "share_of_class": 0.0444
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1662,
+       "share_of_class": 0.0438
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "TUCSON",
+       "units": 1401,
+       "share_of_class": 0.0369
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 1701,
+     "share_of_market": 0.02467,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 1701,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -1889,6 +3349,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 28861,
+     "share_of_market": 0.51519,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 6499,
+       "share_of_class": 0.2252
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 4587,
+       "share_of_class": 0.1589
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 4257,
+       "share_of_class": 0.1475
+      },
+      {
+       "brand": "HONDA",
+       "units": 3686,
+       "share_of_class": 0.1277
+      },
+      {
+       "brand": "MAZDA",
+       "units": 3199,
+       "share_of_class": 0.1108
+      },
+      {
+       "brand": "FORD",
+       "units": 2988,
+       "share_of_class": 0.1035
+      },
+      {
+       "brand": "KIA",
+       "units": 2851,
+       "share_of_class": 0.0988
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 185,
+       "share_of_class": 0.0064
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 178,
+       "share_of_class": 0.0062
+      },
+      {
+       "brand": "ISUZU",
+       "units": 29,
+       "share_of_class": 0.001
+      }
+     ],
+     "models": [
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 2234,
+       "share_of_class": 0.0774
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 2203,
+       "share_of_class": 0.0763
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1766,
+       "share_of_class": 0.0612
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1663,
+       "share_of_class": 0.0576
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 1554,
+       "share_of_class": 0.0538
+      },
+      {
+       "brand": "HONDA",
+       "model": "CITY",
+       "units": 1550,
+       "share_of_class": 0.0537
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1539,
+       "share_of_class": 0.0533
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1449,
+       "share_of_class": 0.0502
+      },
+      {
+       "brand": "HONDA",
+       "model": "HR-V",
+       "units": 1141,
+       "share_of_class": 0.0395
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 817,
+       "share_of_class": 0.0283
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 2633,
+     "share_of_market": 0.047,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 2633,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   },
@@ -2051,6 +3641,136 @@
        "share_of_class": 1.0
       }
      ]
+    },
+    "ICE": {
+     "units": 26565,
+     "share_of_market": 0.51559,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 6424,
+       "share_of_class": 0.2418
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 4641,
+       "share_of_class": 0.1747
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 3897,
+       "share_of_class": 0.1467
+      },
+      {
+       "brand": "HONDA",
+       "units": 2998,
+       "share_of_class": 0.1129
+      },
+      {
+       "brand": "FORD",
+       "units": 2844,
+       "share_of_class": 0.1071
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2814,
+       "share_of_class": 0.1059
+      },
+      {
+       "brand": "KIA",
+       "units": 2255,
+       "share_of_class": 0.0849
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 183,
+       "share_of_class": 0.0069
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 74,
+       "share_of_class": 0.0028
+      },
+      {
+       "brand": "ISUZU",
+       "units": 33,
+       "share_of_class": 0.0012
+      }
+     ],
+     "models": [
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 2644,
+       "share_of_class": 0.0995
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1854,
+       "share_of_class": 0.0698
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1748,
+       "share_of_class": 0.0658
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1594,
+       "share_of_class": 0.06
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 1429,
+       "share_of_class": 0.0538
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 1415,
+       "share_of_class": 0.0533
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 1402,
+       "share_of_class": 0.0528
+      },
+      {
+       "brand": "HONDA",
+       "model": "CITY",
+       "units": 1287,
+       "share_of_class": 0.0484
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELOZ CROSS",
+       "units": 817,
+       "share_of_class": 0.0308
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "COROLLA CROSS",
+       "units": 750,
+       "share_of_class": 0.0282
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3173,
+     "share_of_market": 0.06158,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3173,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
     }
    }
   }

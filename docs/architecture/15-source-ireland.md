@@ -420,7 +420,10 @@ November is excluded (month table November = 0 and the make lists add up to the
 table through October).
 
 The workflow commits `market/ireland_snapshots.json`, `market/ireland_months.json`
-and `market/ireland_top.json`. The top refresh runs behind `market_top.guarded`
+and `market/ireland_top.json`, listed as the one pathspec `market/ireland_*.json`:
+the commit action runs a single `git add`, and a path that does not exist yet
+(`ireland_months.json` before the first derivable month) would abort it and
+leave the CSVs uncommitted while the run still shows green. The top refresh runs behind `market_top.guarded`
 (a warning annotation, never a failed fetch). `--probe` (workflow input `probe`)
 logs the dashboard props and filter options without writing.
 

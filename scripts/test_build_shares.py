@@ -201,6 +201,50 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNotNone(norway["delta_vs_12_months_ago"])
         self.assertGreater(norway["delta_vs_12_months_ago"], 0)
 
+    def test_used_imports_are_flagged(self):
+        rows = {(r["country"], r["variant"]): r for r in self.cat["countries"]}
+        for country in ("Albania", "Georgia", "Malaysia"):
+            row = rows[(country, "Whole")]
+            self.assertTrue(row["includes_used_imports"], country)
+            self.assertIn("used", row["scope_note"].lower(), country)
+        self.assertFalse(rows[("Austria", "Whole")]["includes_used_imports"])
+        self.assertEqual(rows[("Austria", "Whole")]["scope_note"], "")
+        # Albania marks every variant; Malaysia only Whole; a Used series is not "new".
+        alb = [r for r in self.cat["countries"] if r["country"] == "Albania"]
+        self.assertTrue(all(r["includes_used_imports"] for r in alb))
+        self.assertEqual(build_shares.used_imports_scope("Malaysia", "Vans"), "")
+        self.assertEqual(build_shares.used_imports_scope("Georgia", "Used"), "")
+        csv_text = build_shares.catalog_csv(self.cat)
+        self.assertIn("includes_used_imports,scope_note,", csv_text.splitlines()[0])
+        self.assertIn("Albania †", build_shares.catalog_md(self.cat))
+
+    def test_estimates_are_flagged(self):
+        rows = [{"period": f"2026-{m:02d}", "time_interval": "monthly", "BEV": "100", "TOTAL": "1000",
+                 "notes": ""} for m in range(1, 13)]
+        rows[10]["notes"] = "VinFast revised; BEV incl. est. 7 non-VinFast (…)"
+        rows[11]["notes"] = "BEV incl. est. 5 non-VinFast (…)"
+        est = build_shares.estimate_windows(rows, ["2026-10", "2026-12"])
+        self.assertNotIn("2026-10", est)
+        self.assertEqual(est["2026-12"]["units"], 12)
+        self.assertEqual(est["2026-12"]["months"], 2)
+        note = build_shares.estimate_note(est["2026-12"], 1200)
+        self.assertIn("12 estimated BEV units (1.0% of the window's BEV) in 2 of 12 months", note)
+        self.assertEqual(build_shares.row_estimate({"notes": "", "time_interval": "monthly_est"}), (True, 0))
+        self.assertEqual(build_shares.row_estimate({"notes": "HEV estimated", "time_interval": "monthly"}), (False, 0))
+        self.assertEqual(build_shares._ranges(["2026-01", "2026-02", "2026-04"]),
+                         [["2026-01", "2026-02"], ["2026-04", "2026-04"]])
+        for row in self.cat["countries"]:
+            self.assertIn("includes_estimates", row)
+            self.assertEqual(bool(row["estimate_note"]), row["includes_estimates"])
+        self.assertIn("includes_estimates,estimate_note", build_shares.catalog_csv(self.cat).splitlines()[0])
+
+    def test_used_imports_mirror_index_html(self):
+        import re
+        html = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+        block = html.split("const USED_IN_WHOLE = {", 1)[1].split("\n};", 1)[0]
+        js = set(re.findall(r"^  ([A-Z][A-Za-z ]+): \{", block, re.M))
+        self.assertEqual(js, set(build_shares.USED_IMPORTS_IN_WHOLE))
+
     def test_check_ignores_generated_at_clock(self):
         ui = build_shares.build()
         cat = build_shares.catalog(json.loads(ui))

@@ -185,3 +185,20 @@ Both tabs have an **Uncertainty band** dropdown: Off / Confidence (CI, the defau
 - `bands/` holds only the latest render. Once a member's data moves past the frame month, its band belongs to a newer fit and is left out ("band out of date").
 
 When both gaps close for members carrying ≥ 80 % of the group weight, the shaded CI appears in the brief and the social card automatically — no further code change. The combination itself is tested in `scripts/test_region_card.py` (quadrature, gates, coverage floor, interpolation edges), including sabotage runs against the pre-fix behaviour.
+
+## 11. Approximate range for World and EU
+
+World and EU are not fitted series. They are live volume-weighted means of the member New-Cars curves (`window.__bevWeightedBevShare` / `__bevWeightedTtm`), the same aggregates the Trends hero, the Standings hero, Builder and Compare already use. There is no `bands/world.json`. The band shown around them is therefore **approximate**, and is labelled **approx. range**. It was first labelled "approx. 90 % band"; that name was dropped because only part 1 below is a 90 % interval. Part 2 is a deterministic bound with no probability attached, so the combined range is not a 90 % confidence interval. The method itself is unchanged (owner decision on the method pending, see the PR review page).
+
+It has two parts, combined as a bound rather than a formal interval:
+
+1. **Fit uncertainty** (modelled curve only). Each member's existing 95 % CI from `bands/<slug>.json` is combined with `aggregateBand()` — the same function Builder and Compare already use for a group, with the same 80 % usable-weight gate and the same independence assumption — then scaled from 95 % to 90 % by `z_90 / z_95`. Observed TTM has no fit uncertainty, so this part is omitted there.
+2. **Coverage uncertainty.** The catalogued New Cars weights are compared with the 2025 world passenger-car market of ~91.7 million (the same reference the Builder already prints). The uncatalogued share of that market is placed at **0 %** on the low side and at the **90th percentile** of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero for EU.
+
+Where it appears:
+
+- **Trends hero:** a light shaded ribbon around the World and EU curves.
+- **Shares, Modelled mode only:** World and EU are pinned as unnumbered rows above the country list, with the range written quietly under the share. They are not ranked, and they are hidden again in Observed mode and when the variant is not New Cars.
+- **Standings hero:** a small range next to the World TTM if the coverage bound is at least 0.3 percentage points. EU's observed number typically has no range (coverage is complete; there is no fit uncertainty on a TTM).
+
+This is deliberately simpler than a new world-level profile-likelihood fit, and it is honest about what it does not cover: a policy shock, a stall that changes the S-shape, or countries whose BEV share sits outside the catalogued 0–p90 envelope.

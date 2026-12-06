@@ -14,10 +14,16 @@ checks = {
     "source page path": "sources/' + r.slug + '.html'",
     "flyer path": "sources/flyer/' + r.slug + '.html'",
     "social path": "sources/flyer/' + r.slug + '_social.html'",
-    "hides leftover variants": "isHiddenLeftoverVariant(name)",
+    "hides leftover variants": "Wholesale and 4-Wheelers stay out of the labels",
     "month-year data": "monthLabel(r.latest_period)",
     "fetch date": "dayLabel(r.last_render)",
     "freshness link": 'href="#schedule">Data freshness</a>',
+    "rank table": 'class="rank-table"',
+    "region grouping": 'class="src-group"',
+    "short cadence from interval": "interval === 'monthly'",
+    "source page icon": "Source page",
+    "A4 icon": "A4 brief",
+    "social icon": "Social card",
 }
 failed = [name for name, needle in checks.items() if needle not in html]
 if failed:
