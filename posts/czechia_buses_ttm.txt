@@ -1,5 +1,6 @@
 🇨🇿 Czechia (Buses) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+2.7pp  BEV  (4.5% → 7.1%)
-−2.7pp  ICE  (95.5% → 92.9%)
+Dec24–Nov25  vs  Dec25–Nov26
++2.5pp  BEV   (4.5% → 7.0%)
++0.5pp  PHEV  (0.0% → 0.5%)
+−3.1pp  ICE   (95.5% → 92.4%)

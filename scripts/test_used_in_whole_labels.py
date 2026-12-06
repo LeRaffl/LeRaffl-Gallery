@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Static checks for #342: countries whose Whole includes used imports.
 
-Gallery cards, Compare, Rankings, Fleet and the Builder must mark Georgia
-and Malaysia, and must leave Albania's gallery / cross-country labels
-unchanged (the source still cannot be split).
+Gallery cards, Compare, Rankings (including Shares), Fleet and the Builder
+must mark Georgia, Malaysia and Albania. Peru stays footnote-only.
 
     python scripts/test_used_in_whole_labels.py
 """
@@ -52,14 +51,13 @@ used_block = block_between(
 check("SCOPE_BADGES lists USA", "USA:" in scope_block)
 check("SCOPE_BADGES lists Georgia", "Georgia:" in scope_block)
 check("SCOPE_BADGES lists Malaysia", "Malaysia:" in scope_block)
-check("SCOPE_BADGES does not list Albania", "Albania:" not in scope_block)
+check("SCOPE_BADGES lists Albania", "Albania:" in scope_block)
 check("USED_IN_WHOLE lists Georgia", "Georgia:" in used_block)
 check("USED_IN_WHOLE lists Malaysia", "Malaysia:" in used_block)
-check("USED_IN_WHOLE does not list Albania", "Albania:" not in used_block)
+check("USED_IN_WHOLE lists Albania", "Albania:" in used_block)
+check("USED_IN_WHOLE Albania covers every variant",
+      "variants: 'all'" in used_block[used_block.find("Albania:"):])
 check("USED_IN_WHOLE does not list Peru", "Peru:" not in used_block)
-check("Albania omission is documented next to the maps",
-      "Albania is deliberately omitted" in H or "Albania is left unmarked" in H
-      or "deliberately omitted" in scope_block)
 
 # Mark character is †, distinct from the ACEA * caveat.
 check("usedInWholeMark uses a dagger", " ? ' †' : ''" in H or '? " †" : ""' in H)
@@ -74,6 +72,10 @@ check("Builder country list uses usedInWholeMark",
 check("Compare country list uses usedInWholeMark",
       "usedInWholeMark(r.country, vc)" in H
       and "usedInWholeNote(usedMarked)" in H)
+check("Shares table marks the country cell",
+      "sharesUsedNote" in H
+      and "usedInWholeMark(r.c.country, vkey)" in H
+      and "renderUsedInWholeNote(document.getElementById('sharesUsedNote')" in H)
 check("Thresholds table marks the country cell",
       "thresholdsUsedNote" in H
       and "usedInWholeMark(r.country, r.variant)" in H)
@@ -90,15 +92,17 @@ check("Fleet picker marks countries whose Whole includes used imports",
       and "updateFleetUsedNote()" in H)
 
 # HTML mounts exist.
-for mid in ("thresholdsUsedNote", "durationsUsedNote", "speedUsedNote", "fleetUsedNote"):
+for mid in ("sharesUsedNote", "thresholdsUsedNote", "durationsUsedNote", "speedUsedNote", "fleetUsedNote"):
     check(f"#{mid} mount exists", f'id="{mid}"' in H)
 
-# Glossary records the policy, including leaving Albania's UI labels as they are.
+# Glossary records the policy, including Albania's † as the interim mark.
 check("glossary mentions the gallery / † marks",
       "SCOPE_BADGES" in GLOSS and "USED_IN_WHOLE" in GLOSS)
-check("glossary still leaves Albania's UI labels to the source split",
-      "gallery and cross-country labels stay as" in GLOSS
-      or "labels stay as they are until the source can be split" in GLOSS)
+check("glossary lists Albania with Georgia and Malaysia",
+      "Malaysia and Albania are marked" in GLOSS
+      or "Georgia, Malaysia and Albania are marked" in GLOSS)
+check("glossary no longer defers Albania's cross-country mark",
+      "labels stay as they are until the source can be split" not in GLOSS)
 
 # usedInWholeNote / rankings cells call escapeHtml. The helper inside the
 # Builder IIFE is not visible to them, so a top-level copy must exist above

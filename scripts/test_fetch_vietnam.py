@@ -157,6 +157,15 @@ SEC_EN = ("VinFast Auto Ltd. announced its preliminary domestic Vietnam deliveri
           "the VF 7 with 778 vehicles 1 . For the first nine months of 2025, the VF 3 and the VF 5 were "
           "VinFast’s two best-selling models with cumulative deliveries of 31,386 and 30,956 vehicles 1 , "
           "respectively. The Company also delivered 14,425 VF 6 vehicles 1 during the period.")
+VG_OCT = (  # vingroup.net, 11-11-2026 (excerpt): a model YTD (13.297) follows the brand YTD
+    "Ngày 11/11/2026, VinFast công bố đã bàn giao 22.896 ô tô điện các loại tại thị trường Việt Nam trong "
+    "tháng 10/2026, đưa tổng lượng xe bán ra sau 10 tháng đầu năm lên 200.593 chiếc. "
+    "Trong tháng 10, VF 3 là mẫu xe VinFast được khách hàng chọn mua nhiều nhất, với 3.960 xe bán ra, nâng "
+    "tổng số xe VF 3 đã được bàn giao từ đầu năm lên 46.232 chiếc. "
+    "Mẫu xe bán chạy thứ hai của VinFast trong tháng 10 là VF 6, với 3.716 xe được bàn giao cho khách hàng. "
+    "Cộng dồn 10 tháng, VF 6 đạt 22.742 xe bán ra, là mẫu xe đứng đầu phân khúc B-SUV tại thị trường Việt Nam. "
+    "Ở các vị trí tiếp theo lần lượt là VF MPV 7 với 1.319 xe bán ra trong tháng 10, lũy kế 10 tháng đạt "
+    "13.297 xe; VF 7 với 929 xe bán ra trong tháng 10, lũy kế 10 tháng đạt 9.841 xe.")
 ROUNDED = "VinFast đã bàn giao hơn 9.300 xe ô tô điện tới khách hàng trong tháng 9/2024."
 
 
@@ -171,6 +180,12 @@ def test_vinfast():
        "6-K models: Herio Green pooled with VF 5, footnote digits and cumulative figures ignored")
     v = fv.parse_vinfast(ROUNDED)
     eq((v["units"], v["exact"]), (9300, False), "'hơn' = rounded")
+    v = fv.parse_vinfast(VG_OCT)
+    eq((v["units"], v["period"], v["ytd"]), (22896, "2026-10", 200593),
+       "brand YTD, not the VF MPV 7 model YTD (13,297)")
+    eq(v["models"].get("VF 6"), 3716, "'Cộng dồn' clause is cumulative, not added to the month")
+    eq(fv.vinfast_ytd("lũy kế 10 tháng đạt 13.297 xe", 22896, "2026-10"), None,
+       "a YTD below the month it contains is unknown, not a number")
 
 
 def test_vingroup_links():
@@ -243,6 +258,51 @@ def test_compose_history():
     eq(fv.compose(SEP26)["time_interval"], "monthly", "exact VinFast month stays monthly")
 
 
+def test_bev_estimates():
+    # Two months of an import pool, one local brand; a later month is carried.
+    a = dict(SEP26, period="2026-08", vama_ti_pc="20000", vama_members_pc="17000",
+             vama_members_hybrid="1000", vama_members_bev="0")          # pool 2,000
+    b = dict(SEP26, period="2026-09", vama_ti_pc="24000", vama_members_pc="17000",
+             vama_members_hybrid="1000", vama_members_bev="0")          # pool 6,000
+    c = dict(b, period="2026-10")
+    comp = {"2026-08": a, "2026-09": b, "2026-10": c}
+    anchors = [
+        {"pool": "import", "brand": "X", "from": "2026-08", "to": "2026-09", "bev_units": "800"},
+        {"pool": "local", "brand": "W", "from": "2026-08", "to": "2026-09", "bev_units": "61"},
+    ]
+    est = fv.bev_estimates(comp, anchors)
+    eq((est["2026-08"]["import"], est["2026-09"]["import"]), (200, 600), "import split in proportion to the pool")
+    eq(est["2026-08"]["local"] + est["2026-09"]["local"], 61, "local split is exact")
+    check(not est["2026-09"]["carried"] and est["2026-10"]["carried"], "month after the last anchor is carried")
+    eq(est["2026-10"]["import"], round(800 * 6000 / 8000), "carried import = latest share of the pool")
+    check("2026-07" not in est, "no estimate before the first anchor")
+    base, row = fv.compose(dict(b)), fv.compose(dict(b), est["2026-09"])
+    eq(float(row["BEV"]) - float(base["BEV"]), 600 + est["2026-09"]["local"], "BEV gains imported + local")
+    eq(float(base["OTHERS"]) - float(row["OTHERS"]), 600, "imported part leaves OTHERS")
+    eq(float(row["TOTAL"]) - float(base["TOTAL"]), est["2026-09"]["local"], "only the local part adds to TOTAL")
+    eq(row["time_interval"], "monthly", "a component estimate keeps the row monthly")
+    check(row["notes"].startswith(fv.EST_NOTE.format(n=600 + est["2026-09"]["local"])), f"notes flag: {row['notes']}")
+    check("carried" in fv.compose(dict(c), est["2026-10"])["notes"], "carried month says so")
+    try:
+        fv.bev_estimates(comp, [{"pool": "import", "brand": "X", "from": "2026-08", "to": "2026-08",
+                                 "bev_units": "2500"}])
+        check(False, "an estimate above the import pool must fail")
+    except ValueError:
+        pass
+
+
+def test_bev_estimates_file():
+    rows = fv.load_estimates()
+    check(rows, "data/raw/vietnam/bev_estimates.csv has anchors")
+    for r in rows:
+        check(r["pool"] in ("import", "local"), f"pool {r['pool']}")
+        check(r["source_url"].startswith("https://"), f"source url {r['brand']} {r['from']}")
+        check(int(r["low"]) <= int(r["bev_units"]) <= int(r["high"]) <= max(int(r["brand_units"]), int(r["high"])),
+              f"low ≤ central ≤ high for {r['brand']} {r['from']}")
+        check(int(r["bev_units"]) <= int(r["brand_units"]), f"BEV part ≤ brand total for {r['brand']} {r['from']}")
+        check(r["from"] <= r["to"], f"window {r['brand']} {r['from']}")
+
+
 def test_revision():
     comp = {"2026-07": dict(SEP26, period="2026-07", vinfast="21781", vinfast_ytd="137697"),
             "2026-06": dict(SEP26, period="2026-06", vinfast="17955", vinfast_ytd="115916"),
@@ -256,6 +316,15 @@ def test_revision():
     comp = {"2024-08": dict(SEP26, period="2024-08", vinfast="3948.75", vinfast_ytd="", vinfast_kind="estimate"),
             "2024-09": dict(SEP26, period="2024-09", vinfast="9300", vinfast_ytd="40000")}
     eq(fv.apply_vinfast_revision(comp, "2024-09"), None, "an estimate is never 'revised' from a YTD")
+    # Oct 2026 regression: a misread YTD must not turn September negative
+    comp = {"2026-08": dict(SEP26, period="2026-08", vinfast="20161", vinfast_ytd="154073"),
+            "2026-09": dict(SEP26, period="2026-09", vinfast="23624", vinfast_ytd="177697"),
+            "2026-10": dict(SEP26, period="2026-10", vinfast="22896", vinfast_ytd="13297")}
+    eq(fv.apply_vinfast_revision(comp, "2026-10"), None, "negative derivation refused")
+    eq((comp["2026-09"]["vinfast"], comp["2026-09"]["vinfast_ytd"], comp["2026-09"]["vinfast_kind"]),
+       ("23624", "177697", "exact"), "September left as stored")
+    comp["2026-10"]["vinfast_ytd"] = "200593"
+    eq(fv.apply_vinfast_revision(comp, "2026-10"), None, "correct YTD: nothing to revise")
 
 
 def test_models_roundtrip():
@@ -295,6 +364,61 @@ def test_reference_checks():
     check(any("URL missing" in x for x in cr.due_items(comp, refs, dt.date(2026, 10, 24))[0]),
           "empty URL is due")
     check(any("CSGT H1 2026" in x for x in lines), "CSGT H1 due from July")
+
+
+# ── fuel table: ICE and OTHERS (issue #367) ───────────────────────────────
+def test_fuel_units():
+    el = {("BEV", "VINFAST", "VF 3"): 100, ("BEV", "VINFAST", ""): 10,
+          ("HEV", "TOYOTA", "COROLLA CROSS HYBRID"): 40}
+    al = {("ALL", "VINFAST", "VF 3"): 100, ("ALL", "VINFAST", ""): 10,
+          ("ALL", "TOYOTA", "COROLLA CROSS HYBRID"): 40, ("ALL", "TOYOTA", "VIOS"): 70,
+          ("ALL", "HYUNDAI", "CRETA"): 25, ("ALL", "HYUNDAI", ""): 5,
+          ("ALL", "", ""): 12, ("ALL", fv.OTHER_IMPORTS, ""): 33}
+    got = fv.fuel_units(el, al)
+    eq({k: v for k, v in got.items() if k[0] == "ICE"},
+       {("ICE", "TOYOTA", "VIOS"): 70, ("ICE", "HYUNDAI", "CRETA"): 25,
+        ("ICE", "HYUNDAI", ""): 5, ("ICE", "", ""): 12}, "ICE = every row the electrified ones do not take")
+    eq({k: v for k, v in got.items() if k[0] == "OTHERS"}, {("OTHERS", fv.OTHER_IMPORTS, ""): 33},
+       "OTHERS = the pooled non-member row, never split")
+    eq(sum(got.values()), sum(al.values()), "nothing lost, nothing invented")
+    # a month without VAMA detail sheet: the members' hybrid / BEV blocks sit in the electrified REST
+    el2 = {("HEV", "", ""): 8, ("BEV", "", ""): 2}
+    al2 = {("ALL", "", ""): 30}
+    eq(fv.fuel_units(el2, al2).get(("ICE", "", "")), 20, "REST: members' passenger cars minus hybrid and BEV blocks")
+    eq(fv.fuel_units({("BEV", "X", "Y"): 5}, {("ALL", "X", "Y"): 4}).get(("ICE", "X", "Y")), None,
+       "a negative remainder is never booked")
+
+
+def test_fuel_top_matches_csv():
+    """The committed fuel table ties to data/Vietnam.csv: per month and in the
+    trailing twelve months, BEV / HEV / MHEV / ICE / OTHERS = the CSV's columns,
+    once the estimated non-VinFast BEV is taken out again (the fuel table is
+    observed-only; doc 64 §2c): BEV − estimate, OTHERS + imported part,
+    TOTAL − local part."""
+    import csv
+    import json
+    rows = {r["period"]: dict(r) for r in csv.DictReader(open(fv.CSV_PATH, newline="", encoding="utf-8"))}
+    est = fv.bev_estimates(fv.read_components())
+    for p, r in rows.items():
+        e = est.get(p)
+        if e:
+            r["BEV"] = str(float(r["BEV"]) - e["import"] - e["local"])
+            r["OTHERS"] = str(float(r["OTHERS"]) + e["import"])
+            r["TOTAL"] = str(float(r["TOTAL"]) - e["local"])
+    top = json.loads((fv.market_top.MARKET_DIR / "vietnam_top.json").read_text(encoding="utf-8"))
+    cols = ("BEV", "HEV", "MHEV", "ICE", "OTHERS")
+    check({"ICE", "OTHERS"} <= set(top["classes"]), "ICE and OTHERS are ranked")
+    for m in top["months"]:
+        for c in cols:
+            eq(float((m["classes"].get(c) or {}).get("units", 0)), float(rows[m["period"]][c] or 0),
+               f"{m['period']} {c} = CSV")
+    win = [m["period"] for m in top["months"]]
+    for c in cols:
+        eq(float(top["classes"][c]["units"]), sum(float(rows[p][c] or 0) for p in win), f"window {c} = CSV")
+    eq(float(top["total_registrations"]), sum(float(rows[p]["TOTAL"]) for p in win), "window total = CSV")
+    oth = top["classes"]["OTHERS"]
+    eq([b["brand"] for b in oth["brands"]], [fv.OTHER_IMPORTS], "OTHERS is one pooled row")
+    eq(oth["models"], [], "OTHERS has no model split")
 
 
 def main() -> int:
