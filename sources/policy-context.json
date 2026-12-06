@@ -1,0 +1,54 @@
+{
+  "updated": "2026-11",
+  "note": "Documented official public sources only. An empty field means unknown, not 'no policy'. This file does not include IEA Global EV Outlook dataset figures (the 2026 data product is Non-CC). It also has no EAFO charging snapshot yet — none lives in this repo, so charging is left unknown rather than scraped.",
+  "countries": {
+    "New Zealand": {
+      "incentives": "Clean Car Discount ended 31 December 2023.",
+      "source": "NZ Transport Agency Waka Kotahi",
+      "url": "https://www.nzta.govt.nz/vehicles/clean-car-programme/clean-car-discount-ended-on-31-december-2023",
+      "as_of": "Dec 2023"
+    },
+    "Iceland": {
+      "incentives": "The VAT exemption for electric cars ended 31 December 2023, replaced by a smaller capped grant and a per-km charge from January 2024.",
+      "source": "Ísland.is",
+      "url": "https://island.is/en/electric-car-grants",
+      "as_of": "Jan 2024"
+    },
+    "Germany": {
+      "incentives": "E-Auto-Förderung for private buyers: up to €6,000 for a new battery-electric car first registered from 1 January 2026, depending on household income and children; applications through BAFA since 19 May 2026. The earlier Umweltbonus ended in December 2023.",
+      "source": "BAFA (Federal Office for Economic Affairs and Export Control)",
+      "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Foerdervoraussetzungen/Foerdervoraussetzungen.html",
+      "as_of": "May 2026"
+    },
+    "Sweden": {
+      "incentives": "Klimatbonus ended for vehicles ordered after 8 November 2022.",
+      "source": "Transportstyrelsen",
+      "url": "https://www.transportstyrelsen.se/en/road/vehicles/taxes-and-fees/bonus/",
+      "as_of": "Nov 2022"
+    },
+    "Finland": {
+      "incentives": "Applications for the private BEV purchase subsidy closed 31 December 2022 (no appropriation for 2023).",
+      "source": "Finnish Ministry of Transport and Communications",
+      "url": "https://lvm.fi/en/-/changes-to-application-periods-in-the-purchase-subsidy-scheme-for-low-emission-vehicles-1891843",
+      "as_of": "Dec 2022"
+    },
+    "Hong Kong": {
+      "incentives": "First-registration tax concessions, including One-for-One, ended 31 March 2026.",
+      "source": "HKSAR Government",
+      "url": "https://www.info.gov.hk/gia/general/202602/25/P2026022500288.htm",
+      "as_of": "Mar 2026"
+    },
+    "UK": {
+      "incentives": "Electric Car Grant since 15 July 2025: up to £3,750 off eligible new electric cars priced at or under £37,000, applied by the dealer; funded to 2030. The earlier plug-in car grant ended in June 2022.",
+      "source": "GOV.UK (Office for Zero Emission Vehicles)",
+      "url": "https://www.gov.uk/zero-emission-vehicle-grants/cars",
+      "as_of": "Dec 2025"
+    },
+    "Israel": {
+      "incentives": "Purchase tax on BEVs has been stepped up from 10% toward 45–48% over 2023–26.",
+      "source": "Israel Tax Authority",
+      "url": "https://www.gov.il/en/pages/sa121125-1",
+      "as_of": "2023–26"
+    }
+  }
+}

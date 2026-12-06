@@ -1,0 +1,9 @@
+🇧🇪 Belgium (Private) - November 26 - BEV Trajectory
+20.6% BEV
+8.3% PHEV
+71.1% ICE (of which 46.1%p were HEV)
+
+Trailing 12 months are:
+12.7% BEV
+6.1% PHEV
+81.2% ICE (of which 48.6%p were HEV)

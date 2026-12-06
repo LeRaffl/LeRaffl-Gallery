@@ -1,0 +1,9 @@
+🇩🇪 Germany - November 26 - BEV Trajectory
+38.0% BEV
+12.1% PHEV
+50.0% ICE (of which 25.1%p were HEV)
+
+Trailing 12 months are:
+28.6% BEV
+11.3% PHEV
+60.1% ICE (of which 28.0%p were HEV)
