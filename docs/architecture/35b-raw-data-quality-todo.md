@@ -2,7 +2,7 @@
 
 **Generated, not hand-written** — `python3 scripts/build_series.py` rewrites this file on every build. Items disappear when the rows behind them are fixed, so `git diff` on this file is the progress report. Nothing here is a rendering bug: every entry is a statement about what is in `data/<Country>.csv`, phrased so it can be checked against the file.
 
-**Status:** 61 countries · 7,162 periods drawable · 139 held back · **45 of 61 files cost the chart nothing.**
+**Status:** 61 countries · 7,167 periods drawable · 136 held back · **45 of 61 files cost the chart nothing.**
 
 ---
 
@@ -42,11 +42,6 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 - [ ] **3 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 3-month cycle (2 of 3 rows present)) · 2020-02…2020-04
 → *Symptom:* 1 visible gap in the chart, 3 months (worst 2020-02…2020-05).
 
-### Vietnam  ·  costs 8 periods
-
-- [ ] **4 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 3-month cycle (2 of 3 rows present)) · 2023-08…2023-09, 2024-07…2024-08
-→ *Symptom:* 2 visible gaps in the chart, 4 months (worst 2023-08…2023-12).
-
 ### Malta  ·  costs 7 periods
 
 - [ ] **No rows for 2026-07…2026-07** — 1 periods the CSV says nothing about.
@@ -71,6 +66,11 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 ### Uruguay  ·  costs 2 periods
 
 - [ ] **2 rows with an exactly-zero combustion side** — only the EV columns were filled and `TOTAL` computed from them · 2021-06, 2022-06
+
+### Vietnam  ·  costs 2 periods
+
+- [ ] **1 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 3-month cycle (1 of 3 rows present)) · 2024-03
+→ *Symptom:* 1 visible gap in the chart, 1 months (worst 2024-03…2024-06).
 
 ### Peru  ·  costs 1 periods
 
@@ -202,10 +202,6 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 
 - A coarse figure is written across finer rows in **`BEV`, `HEV`, `TOTAL`** — up to 36 rows, 2016-01…2022-06. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
 - `time_interval` says **yearly** on 36 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
-
-### Vietnam
-
-- A coarse figure is written across finer rows in **`BEV`** — up to 13 rows, 2023-08…2024-08. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
 
 ---
 
