@@ -126,6 +126,15 @@ differs. An empty `notes` means "directly from the source" **for rows written
 or reviewed under this convention (June 2026 onward)**; legacy rows predating
 it may also carry empty `notes` simply because the convention didn't exist yet.
 
+**A partly estimated BEV column.** When a row's BEV figure contains an
+estimated part next to observed figures, the row stays `monthly` (it is not
+`monthly_est`, which means "the month itself is a share of a year figure")
+and its `notes` **start** a clause with the fixed phrase
+`BEV incl. est. N …`, N being the estimated units in that row's BEV. Machine
+readers (the shares catalog, the source pages) look for that phrase; keep it
+verbatim. Current user: Vietnam's non-VinFast BEV estimate
+([64](64-source-vietnam.md) §2c).
+
 ### Owner / lifecycle
 
 - **Author**: Maintainer (when transcribing from source) or Public Visitor (via Submit Data form, then merged after review).
@@ -731,7 +740,7 @@ hand-edited. Argentina's equivalent is `classification/argentina_top.json`
 | Paraguay | `fetch_paraguay.py` | customs `MARCA ITEM` (brand aliases merged: GREATWALL → GREAT WALL) / the designation after `MODELO` in the declaration's free-text `MERCADERIA` (first three words; short descriptions without `MODELO` taken whole — GWM declares just `TANK 400 PHEV 4WD`), Whole; classes BEV / PHEV / HEV / PETROL / DIESEL from the tariff subheading, exactly as in the CSV. Free text, so a model can be blank (still counted for its brand) | every real run — the newest two months it downloads anyway → month store `market/paraguay_months.json` (a month file is 300 MB, twelve per run would be wasteful) |
 | Ecuador | `fetch_ecuador.py` | SRI register `MARCA` / the start of the catalogue description `MODELO` (up to the first trim or specification word, at most two words — `YUAN PRO GS AC 5P 4X2 TA EV` → YUAN PRO), Whole; classes BEV, PHEV, EREV and HEV (relabelled «Hybrid» on the page via `market_class_names`), exactly as in the CSV — the plug-ins via `classification/ecuador_rules.csv` | every real run — from the newest two yearly files the fetch reads anyway |
 | Taiwan | `fetch_taiwan.py` | MOTC statistics database, THB brand table (Seq 118) — new passenger cars by registrant brand per month, **brands only and every powertrain together** (THB publishes brands and fuels in separate tables): one class `ALL` instead of the electrified classes; local makers that build one marque are merged with its imports (國瑞 → Toyota, 三陽 → Hyundai, …), THB's own 其他 line counts towards the total, unranked. The page heading becomes "Who sells the new cars" (front-matter `market_heading`) | every real run — from the 24 months of the brand table the fetch reads anyway for its cross-check |
-| Vietnam | `fetch_vietnam.py` | VAMA Detail sheet maker / model (members; THACO makers → Kia / Mazda / Peugeot, CKD/CBU tags dropped) + the models VinFast names in its release + TC Group's Hyundai model table; `vietnam_top.json` ranks BEV / HEV / MHEV, `vietnam_all_top.json` every powertrain (class `ALL`, front-matter `market_breakdown_extra`) with VAMA's non-member imports as one pooled row; VinFast's unnamed models and Lexus / BMW-MINI = unranked rest | with every month written; month stores `vietnam_months.json` / `vietnam_all_months.json` |
+| Vietnam | `fetch_vietnam.py` | VAMA Detail sheet maker / model (members; THACO makers → Kia / Mazda / Peugeot, CKD/CBU tags dropped) + the models VinFast names in its release + TC Group's Hyundai model table; `vietnam_top.json` ranks BEV / HEV / MHEV plus `ICE` (members' other models and Hyundai, which has no fuel split and is counted ICE as in the CSV; Lexus / BMW-MINI sit in its unranked rest) and `OTHERS` (VAMA's non-member imports, one pooled row, no brand split) — both opt-in classes derived from the two month stores, so they add up to the CSV's ICE and OTHERS; `vietnam_all_top.json` every powertrain (class `ALL`, front-matter `market_breakdown_extra`); VinFast's unnamed models = unranked rest | with every month written; month stores `vietnam_months.json` / `vietnam_all_months.json` |
 | Finland | `fetch_finland.py` | Traficom PxWeb (`trafi2.stat.fi`) make × driving power × month for brands and totals, model series × driving power × month for the designations; BEV / PHEV / PETROL with the CSV's codes (01 petrol — full hybrids inside, neither source has a hybrid code); **no DIESEL ranking**: Traficom's passenger-car table holds ~130 diesel cars a month fewer than StatFin (the whole gap between the two totals); scope-checked against `data/Finland.csv` | when Whole data is written or the top file lags — twelve one-month queries per table |
 | Ireland | `fetch_ireland.py` | SIMI dashboard `carsByMake`, one `engine_types` filter per class (BEV, PHEV, HEV, PETROL, DIESEL), **year to date only** (no month filter): kept as complete snapshots in `market/ireland_snapshots.json`; a month = the difference of two consecutive snapshots, accepted only when every class adds up exactly to its month total, else left as a gap; **no models** for derived months | every fetch stores the snapshots (same requests as the month table); the list grows by one month per publication → month store |
 | Austria | `fetch_austria.py` | DE2 Tabelle 7 (month) / Tabelle 14 (January to date) — top 10 BEV makes and types + "Sonstige"; **BEV only**, headline year-to-date | with the Whole parse of the newest DE2 file |
@@ -797,7 +806,10 @@ page shows it under the heading set by `market_heading`.
 
 **`PETROL` / `DIESEL` — combustion (since 2026-10).** A fetcher passes them
 only when its brand counts use the CSV's **own** petrol / diesel logic;
-`OTHERS` (LPG, CNG, hydrogen, …) is never ranked, it only counts in the total.
+`OTHERS` (LPG, CNG, hydrogen, …) is never ranked, it only counts in the total
+— except where a fetcher opts in with `extra=("ICE", "OTHERS")` (`market_top.OPT_IN`;
+**Vietnam** only, below): the source has a combustion-only count and one pooled
+non-member import count, but no petrol / diesel split.
 Where the CSV folds full hybrids into petrol / diesel (Netherlands, Finland),
 so does the ranking, and the source doc's `market_class_labels` says so on the
 page. Files carry `"schema": 3`; `market_top.top_is_current` treats an older
@@ -1017,7 +1029,54 @@ month-year such as `Oct 2026`, never a decimal year. `iso` is ISO 3166-1
 alpha-2 (`UK` is `GB`). `generated_at` is UTC; `--check` ignores clock
 drift on that one field.
 
+Each catalog row also has `includes_used_imports` (bool) and
+`scope_note`. They mark a series whose total also counts used imports or
+resales (Albania and Georgia in every variant, Malaysia in Whole; the
+list is `USED_IMPORTS_IN_WHOLE` in `build_shares.py`, mirrored from the
+`†` markers in `index.html`) and series named Used, Used imports or
+Resale. Such a row is not a new-car share; `shares.md` marks it `†`.
+Both fields are additive, so `schema_version` stays 2.
+
+`includes_estimates` (bool) and `estimate_note` mark a row whose latest
+window contains estimated BEV figures: a row whose `notes` start a clause
+with `BEV incl. est. N` (03 §3.1, "A partly estimated BEV column"; Vietnam's
+non-VinFast estimate) or a `monthly_est` row. The note gives the estimated
+units and their share of the window's BEV. In `sources/shares.json` a
+country object carries `est` (ranges `[from, to]` of window ends that hold
+an estimate) and `est_note`; the Shares table marks those windows *est.*
+(DE *gesch.*) with the explanation as a tooltip. `shares.md` adds `est.`
+after the country. Additive as well.
+
 Do not hand-edit these files. Tests: `scripts/test_build_shares.py`.
+
+**`--check` in pull requests.** `build-source-pages.yml` runs
+`build_shares.py --check` on every PR that touches `data/*.csv`,
+`index.html` or the script. A hand-made data PR therefore fails until it
+also commits the regenerated `sources/shares.json` and
+`data/derived/shares.*` (run `python3 scripts/build_shares.py` and commit
+the result). The fetch bots push straight to master, where the job
+rebuilds the files, so they are not affected.
+
+## 3.19 Policy context (`sources/policy-context.json`)
+
+Short, cited policy notes shown in a Shares row's *Policy* disclosure.
+Hand-kept, read by the browser only.
+
+```json
+{ "updated": "2026-11", "note": "...",
+  "countries": { "Germany": { "incentives": "...", "source": "BAFA",
+                              "url": "https://...", "as_of": "May 2026" } } }
+```
+
+- Keys are the country names used in `SD_COUNTRIES`.
+- `incentives`, `source`, `url` (https) and `as_of` (month-year of the
+  state described) are required for every entry. A country without an
+  entry shows *Incentives: unknown.*; that means unknown, not "no policy".
+- Official public sources only (government, agency, statute). No IEA
+  Global EV Outlook figures (Non-CC) and no charging numbers until a
+  documented source is in the repo.
+- `updated` is the month the file was last reviewed.
+- Tests: `scripts/test_policy_context.py`. Maintenance rule: AGENTS.md.
 
 ## See also
 

@@ -1,0 +1,8 @@
+🇫🇮 Finland (Private) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++17.8pp  BEV   (33.1% → 50.9%)
+−8.7pp  PHEV  (18.5% → 9.9%)
+−9.1pp  ICE   (48.3% → 39.2%)
+
+PHEV peaked at 19.0% in 2025-08 (declining for 15 months).

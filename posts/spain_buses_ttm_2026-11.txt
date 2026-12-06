@@ -1,0 +1,9 @@
+🇪🇸 Spain (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.3pp  BEV   (11.0% → 10.6%)
++0.0pp  PHEV  (0.0% → 0.0%)
++0.6pp  HEV   (17.4% → 18.0%)
+−0.2pp  ICE   (71.6% → 71.4%)
+
+HEV peaked at 19.4% in 2024-12 (declining for 23 months).
