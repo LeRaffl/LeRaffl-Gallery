@@ -1,0 +1,9 @@
+🇵🇾 Paraguay - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.5pp  BEV   (2.5% → 4.0%)
++4.4pp  PHEV  (3.5% → 8.0%)
++5.8pp  HEV   (6.4% → 12.2%)
+−11.7pp  ICE   (87.5% → 75.8%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2031-02.

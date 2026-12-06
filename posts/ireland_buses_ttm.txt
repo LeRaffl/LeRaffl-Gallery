@@ -1,8 +1,8 @@
 🇮🇪 Ireland (Buses) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+8.5pp  BEV   (5.3% → 13.9%)
+Dec24–Nov25  vs  Dec25–Nov26
++11.7pp  BEV   (6.0% → 17.7%)
 +0.0pp  PHEV  (0.0% → 0.0%)
-−8.5pp  ICE   (94.7% → 86.1%)
+−11.7pp  ICE   (94.0% → 82.3%)
 
-If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2029-01.
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2028-04.

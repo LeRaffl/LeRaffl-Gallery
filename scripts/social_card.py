@@ -22,22 +22,12 @@ PAD_X = 60
 INNER = W - 2 * PAD_X
 
 
+X_START, X_END = 2018, 2040
+
+
 def x_range(rows: list[dict], state: dict | None) -> tuple[float, float]:
-    """From the first year with a 1 % month (2018 at the latest), at least six
-    years before the data end; to the year the fit reaches 90 % when a curve
-    is drawn, else about two years after the data."""
-    last = mc.month_index(rows[-1]["period"]) / 12
-    first = mc.month_index(rows[0]["period"]) // 12
-    one = mc.first_year_over(rows, 1.0)
-    start = min(one if one is not None else 2018, 2018)
-    start = max(first, min(start, math.floor(last) - 6))
-    end = math.ceil(last + 2)
-    if state and state["quotable"]:
-        reach = mc.fit_year(0.9, state["v1"], state["v2"], state["t0"])
-        if math.isfinite(reach):
-            cap = math.ceil(last + mc.CURVE_HORIZON_YEARS)
-            end = max(math.ceil(last + 2), min(cap, math.ceil(reach)))
-    return float(start), float(end)
+    """One fixed span for every country card, so cards read side by side."""
+    return float(X_START), float(X_END)
 
 
 def build_social(fm: dict, rows: list[dict], figures: dict, state: dict | None,

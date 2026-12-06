@@ -129,3 +129,4 @@ period,time_interval,variant,source,BEV,PHEV,PETROL,DIESEL,OTHERS,TOTAL,notes
 2026-08,monthly,Buses,RSV (dataovozidlech.cz),6.0,0.0,0.0,44.0,3.0,53.0,
 2026-09,monthly,Buses,RSV (dataovozidlech.cz),1.0,0.0,0.0,71.0,0.0,72.0,
 2026-10,monthly,Buses,RSV (dataovozidlech.cz),1.0,0.0,0.0,67.0,3.0,71.0,
+2026-11,monthly,Buses,RSV (dataovozidlech.cz),0.0,5.0,0.0,47.0,43.0,95.0,
