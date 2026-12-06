@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07",
+  "updated": "2026-11",
   "note": "Documented official public sources only. An empty field means unknown, not 'no policy'. This file does not include IEA Global EV Outlook dataset figures (the 2026 data product is Non-CC). It also has no EAFO charging snapshot yet — none lives in this repo, so charging is left unknown rather than scraped.",
   "countries": {
     "New Zealand": {
@@ -15,10 +15,10 @@
       "as_of": "Jan 2024"
     },
     "Germany": {
-      "incentives": "Umweltbonus ended for corporate buyers on 1 September 2023 and for all buyers on 17 December 2023.",
-      "source": "dena, Monitoringbericht 2025",
-      "url": "https://www.dena.de/fileadmin/dena/Publikationen/PDFs/2025/Monitoringbericht_2025.pdf",
-      "as_of": "Dec 2023"
+      "incentives": "E-Auto-Förderung for private buyers: up to €6,000 for a new battery-electric car first registered from 1 January 2026, depending on household income and children; applications through BAFA since 19 May 2026. The earlier Umweltbonus ended in December 2023.",
+      "source": "BAFA (Federal Office for Economic Affairs and Export Control)",
+      "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/E-Auto_Foerderung_2026/Foerdervoraussetzungen/Foerdervoraussetzungen.html",
+      "as_of": "May 2026"
     },
     "Sweden": {
       "incentives": "Klimatbonus ended for vehicles ordered after 8 November 2022.",
@@ -39,10 +39,10 @@
       "as_of": "Mar 2026"
     },
     "UK": {
-      "incentives": "The plug-in car grant ended in June 2022.",
-      "source": "GOV.UK",
-      "url": "https://www.gov.uk/government/news/plug-in-grant-for-cars-to-end-as-focus-moves-to-improving-electric-vehicle-charging",
-      "as_of": "Jun 2022"
+      "incentives": "Electric Car Grant since 15 July 2025: up to £3,750 off eligible new electric cars priced at or under £37,000, applied by the dealer; funded to 2030. The earlier plug-in car grant ended in June 2022.",
+      "source": "GOV.UK (Office for Zero Emission Vehicles)",
+      "url": "https://www.gov.uk/zero-emission-vehicle-grants/cars",
+      "as_of": "Dec 2025"
     },
     "Israel": {
       "incentives": "Purchase tax on BEVs has been stepped up from 10% toward 45–48% over 2023–26.",

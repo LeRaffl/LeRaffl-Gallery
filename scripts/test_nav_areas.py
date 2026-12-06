@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Primary nav is Trends / Charts / Standings / Sources / More; hashes stay valid."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-html = (ROOT / "index.html").read_text(encoding="utf-8")
+# data-i18n attributes (German UI, #543) are not part of what these checks pin.
+html = re.sub(r'\s+data-i18n(?:-[a-z]+)?="[^"]*"', "", (ROOT / "index.html").read_text(encoding="utf-8"))
 
 checks = {
     "trends primary": 'href="#about" class="tablink nav-primary-link" data-nav="trends">Trends</a>',

@@ -1,9 +1,9 @@
-🇮🇪 Ireland - October 26 - BEV Trajectory
-44.0% BEV
-18.6% PHEV
-37.4% ICE (of which 16.9%p were HEV)
+🇮🇪 Ireland - November 26 - BEV Trajectory
+35.4% BEV
+23.7% PHEV
+41.0% ICE (of which 12.7%p were HEV)
 
 Trailing 12 months are:
 27.9% BEV
-15.4% PHEV
-56.7% ICE (of which 25.0%p were HEV)
+15.5% PHEV
+56.6% ICE (of which 24.9%p were HEV)

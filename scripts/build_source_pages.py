@@ -1213,7 +1213,7 @@ CLASS_LABEL = {
     "EREV": "Range-extended EV (a plug-in; counted with PHEV in the curves)",
     "HEV": "Full hybrid (no plug; counted as ICE in the curves)",
     "MHEV": "Mild hybrid (counted as ICE)", "ICE": "Combustion only",
-    "PETROL": "Petrol", "DIESEL": "Diesel",
+    "PETROL": "Petrol", "DIESEL": "Diesel", "OTHERS": "Other or unclassified",
     "ALL": "Every powertrain (the source has no brand × fuel table)",
 }
 GH_RAW = "https://raw.githubusercontent.com/LeRaffl/LeRaffl-Gallery/master"
@@ -1319,7 +1319,7 @@ def _grid(classes: dict, order: list, key: str, names: dict, caption: str,
 
 
 # Column order of the grids: electrified first, then combustion.
-MARKET_ORDER = ("BEV", "PHEV", "EREV", "HEV", "MHEV", "PETROL", "DIESEL", "ALL")
+MARKET_ORDER = ("BEV", "PHEV", "EREV", "HEV", "MHEV", "PETROL", "DIESEL", "ICE", "OTHERS", "ALL")
 
 
 def _market_view(classes: dict, names: dict, labels: dict,
@@ -1404,8 +1404,9 @@ def _market_section(fm: dict, rel: str, sec: str, heading: str, note: str,
     classes = top.get("classes") or {}
     # A file that ranks petrol / diesel is no longer about the electrified cars
     # alone: "Who sells the new electrified cars" → "Who sells the new cars".
+    # (ICE, ranked by a source with no petrol / diesel split — Vietnam — counts.)
     if any(c in m.get("classes", {}) for m in [top] + (top.get("months") or [])
-           for c in ("PETROL", "DIESEL")):
+           for c in ("PETROL", "DIESEL", "ICE")):
         heading = heading.replace("electrified ", "")
     total = top.get("total_registrations")
     n_months = win.get("months", 12)
