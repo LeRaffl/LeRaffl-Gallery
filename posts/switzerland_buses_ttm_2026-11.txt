@@ -1,0 +1,10 @@
+🇨🇭 Switzerland (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++6.1pp  BEV   (45.4% → 51.5%)
+−0.4pp  PHEV  (0.4% → 0.0%)
++4.5pp  HEV   (8.9% → 13.3%)
+−10.2pp  ICE   (45.4% → 35.2%)
+
+PHEV peaked at 0.4% in 2025-06 (declining for 17 months).
+HEV peaked at 19.5% in 2024-12 (declining for 23 months).

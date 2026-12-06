@@ -56,6 +56,171 @@
   apply();
 })();
 </script>
+
+<script>
+/* EN/DE UI chrome. Data, numbers and country names stay as they are.
+   Order: ?lang= , then localStorage bev-lang, then navigator.language (de* → de). */
+(function(){
+  var KEY = 'bev-lang';
+  var EN = {
+    'nav.trends':'Trends','nav.charts':'Charts','nav.standings':'Standings','nav.sources':'Sources','nav.more':'More',
+    'nav.shares':'Shares','nav.thresholds':'Thresholds','nav.durations':'Durations','nav.speed':'Time Interval',
+    'nav.rawdata':'Raw Data','nav.compare':'Compare','nav.map':'Map','nav.builder':'Builder','nav.fleet':'Fleet',
+    'nav.schedule':'Data freshness','nav.submit':'Submit Data','nav.feedback':'Feedback','nav.faq':'FAQ',
+    'nav.main':'Main sections',
+    'lang.toggle':'Language: English. Switch to German.',
+    'theme.auto':'Auto','theme.light':'Light','theme.dark':'Dark','theme.title':'Theme: Auto / Light / Dark',
+    'hero.title':'How fast is each country replacing combustion cars?',
+    'hero.lede':'Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.',
+    'hero.note':'Updated as new figures land. Not every market counts the same thing.',
+    'hero.method':'How the numbers work',
+    'hero.search.aria':'Search charts by country — opens Charts',
+    'hero.search.ph':'Search a country — Austria, Norway, Indonesia…',
+    'upd.title':'Latest updates',
+    'upd.intro':'What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.',
+    'upd.data':'New figures','upd.site':'On the site','upd.more':'Show more','upd.loading':'Loading…',
+    'upd.foot.a':'Data freshness',
+    'about.cando':'What you can do here',
+    'st.caption':'Observed TTM · New cars',
+    'st.you':'Your country','st.world':'World','st.eu':'EU',
+    'shares.h':'Shares','speed.h':'Time Interval','thresholds.h':'Thresholds','durations.h':'Durations',
+    'speed.sub':'Years from 20% to 80%',
+    'modelled.sub':'Extrapolation, not a forecast',
+    'label.view':'View','label.variant':'Variant','label.region':'Region','label.markets':'Markets',
+    'label.month':'Month','label.all':'All','label.big':'Big','obs':'Observed','modelled':'Modelled',
+    'filters':'Filters','export':'Export','card.country':'Country card','card.standings':'Standings card',
+    'policy':'Policy','policy.incentives.unknown':'Incentives: unknown.','policy.charging.unknown':'Charging: unknown.',
+    'policy.note':'Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.',
+    'cite.prefix':'Source:','cite.fits':'Charts and fits','cite.copy':'Copy','cite.copied':'Copied',
+    'cite.data':'Figures: national sources, see','cite.sources':'Sources',
+    'shares.est':'est.','shares.est.tip':'This window\'s BEV share includes an estimated part (for example brands that publish no monthly figures). The source page explains the method.',
+    'legend.bev':'Battery electric','legend.phev':'Plug-in hybrid','legend.rest':'The rest',
+    'legend.bev.fit':'Battery electric, fitted','legend.phev.fit':'Plug-in, the gap','legend.rest.fit':'ICE, fitted',
+    'th.country':'Country','th.share':'Share','th.asof':'As of','th.tags':'Tags',
+    'faq.h':'FAQ','faq.search':'Search FAQ...',
+    'sources.h':'Sources'
+  };
+  var DE = {
+    'nav.trends':'Trends','nav.charts':'Charts','nav.standings':'Rangliste','nav.sources':'Quellen','nav.more':'Mehr',
+    'nav.shares':'Anteile','nav.thresholds':'Schwellen','nav.durations':'Dauern','nav.speed':'Time Interval',
+    'nav.rawdata':'Rohdaten','nav.compare':'Vergleich','nav.map':'Karte','nav.builder':'Builder','nav.fleet':'Bestand',
+    'nav.schedule':'Datenaktualität','nav.submit':'Daten einreichen','nav.feedback':'Feedback','nav.faq':'FAQ',
+    'nav.main':'Hauptbereiche',
+    'lang.toggle':'Sprache: Deutsch. Auf Englisch wechseln.',
+    'theme.auto':'Auto','theme.light':'Hell','theme.dark':'Dunkel','theme.title':'Darstellung: Auto / Hell / Dunkel',
+    'hero.title':'Wie schnell ersetzt jedes Land Verbrenner?',
+    'hero.lede':'Batterieelektrischer (BEV) Anteil an den monatlichen Pkw-Neuzulassungen, an eine S-Kurve angepasst. Ein Stand jeder Marktentwicklung — keine Prognose.',
+    'hero.note':'Wird aktualisiert, sobald neue Zahlen eintreffen. Nicht jeder Markt zählt dasselbe.',
+    'hero.method':'So entstehen die Zahlen',
+    'hero.search.aria':'Charts nach Land suchen — öffnet Charts',
+    'hero.search.ph':'Land suchen — Austria, Norway, Indonesia…',
+    'upd.title':'Aktuelle Änderungen',
+    'upd.intro':'Was sich an den Zahlen und auf der Seite geändert hat, das Neueste zuerst. Neue Monate, neue Länder und Serien, revidierte Werte. Neu gerenderte Charts bleiben außen vor.',
+    'upd.data':'Neue Zahlen','upd.site':'Auf der Seite','upd.more':'Mehr anzeigen','upd.loading':'Laden…',
+    'upd.foot.a':'Datenaktualität',
+    'about.cando':'Was Sie hier tun können',
+    'st.caption':'Beobachteter TTM · Pkw',
+    'st.you':'Ihr Land','st.world':'Welt','st.eu':'EU',
+    'shares.h':'Anteile','speed.h':'Time Interval','thresholds.h':'Schwellen','durations.h':'Dauern',
+    'speed.sub':'Jahre von 20% auf 80%',
+    'modelled.sub':'Extrapolation, keine Prognose',
+    'label.view':'Ansicht','label.variant':'Variante','label.region':'Region','label.markets':'Märkte',
+    'label.month':'Monat','label.all':'Alle','label.big':'Große','obs':'Beobachtet','modelled':'Modelled',
+    'filters':'Filter','export':'Export','card.country':'Länderkarte','card.standings':'Ranglistenkarte',
+    'policy':'Politik','policy.incentives.unknown':'Anreize: unbekannt.','policy.charging.unknown':'Laden: unbekannt.',
+    'policy.note':'Politik-Hinweise nennen amtliche öffentliche Quellen, wo wir welche haben. Leer heißt unbekannt, nicht „keine“. Ladezahlen gibt es in dieser Schicht noch nicht.',
+    'cite.prefix':'Quelle:','cite.fits':'Charts und Fits','cite.copy':'Kopieren','cite.copied':'Kopiert',
+    'cite.data':'Zahlen: nationale Quellen, siehe','cite.sources':'Quellen',
+    'shares.est':'gesch.','shares.est.tip':'Der BEV-Anteil dieses Fensters enthält einen geschätzten Teil (zum Beispiel Marken ohne Monatszahlen). Die Quellseite erklärt die Methode.',
+    'legend.bev':'Batterieelektrisch','legend.phev':'Plug-in-Hybrid','legend.rest':'Der Rest',
+    'legend.bev.fit':'Batterieelektrisch, angepasst','legend.phev.fit':'Plug-in, die Lücke','legend.rest.fit':'ICE, angepasst',
+    'th.country':'Land','th.share':'Anteil','th.asof':'Stand','th.tags':'Tags',
+    'faq.h':'FAQ','faq.search':'FAQ durchsuchen…',
+    'sources.h':'Quellen',
+    'shares.lede.obs':'Beobachteter gleitender 12-Monats-Anteil von {class}, die batterieelektrisch sind, bis {month}. Nicht die angepasste Kurve. Ein leiseres Datum steht bei einer Reihe, deren letztes volles Fenster früher endet.',
+    'shares.lede.model':'Angepasster batterieelektrischer Anteil von {class}, {month}. Extrapolation der angepassten Kurve — dieselbe S-Kurve wie auf der Karte und im Hero-Chart — keine Prognose und keine Zählung.',
+    'class.newcars':'Pkw-Neuzulassungen'
+  };
+  EN['shares.lede.obs'] = 'Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.';
+  EN['shares.lede.model'] = 'Fitted battery-electric share of {class}, {month}. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.';
+  EN['class.newcars'] = 'new cars';
+  var DICT = { en: EN, de: DE };
+  function resolve(){
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q) {
+        var v = String(q).toLowerCase();
+        if (v.indexOf('de') === 0) return 'de';
+        if (v.indexOf('en') === 0) return 'en';
+      }
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s === 'de' || s === 'en') return s;
+    } catch (e) {}
+    var nav = String(navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return nav.indexOf('de') === 0 ? 'de' : 'en';
+  }
+  var lang = resolve();
+  function t(key){
+    return (DICT[lang] && DICT[lang][key]) || (DICT.en && DICT.en[key]) || key;
+  }
+  function months(){
+    return lang === 'de'
+      ? ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
+      : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  }
+  function monthLabel(key){
+    var m = /^(\d{4})-(\d{2})/.exec(String(key || '').trim());
+    if (!m) return key || '';
+    return months()[+m[2]-1] + ' ' + m[1];
+  }
+  function applyNodes(){
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (k) el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if (k) el.innerHTML = t(k);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    var btn = document.getElementById('langToggle');
+    if (btn){
+      btn.textContent = lang === 'de' ? 'DE' : 'EN';
+      btn.setAttribute('aria-pressed', lang === 'de' ? 'true' : 'false');
+      btn.setAttribute('title', t('lang.toggle'));
+      btn.setAttribute('aria-label', t('lang.toggle'));
+    }
+  }
+  function apply(next, persist){
+    if (next === 'de' || next === 'en') lang = next;
+    document.documentElement.lang = lang;
+    if (persist !== false){
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    }
+    applyNodes();
+    window.dispatchEvent(new CustomEvent('bev-lang', { detail: lang }));
+  }
+  window.__bevT = t;
+  window.__bevLang = function(){ return lang; };
+  window.__bevSetLang = function(next){ apply(next); };
+  window.__bevMonthLabel = monthLabel;
+  window.__bevMonths = months;
+  document.documentElement.lang = lang;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ apply(lang, false); });
+  else apply(lang, false);
+})();
+</script>
+
 <meta property="og:title" content="BEV Trajectories">
 <meta property="og:description" content="BEV registration trajectories per country.">
 <meta property="og:type" content="website">
@@ -1265,7 +1430,16 @@ h2 .fb-ctx-btn{width:30px;height:30px;font-size:16px;opacity:.6}
 }
 .theme-toggle:hover{border-color:var(--accent);color:var(--text)}
 .theme-toggle svg{width:14px;height:14px;display:block}
-@media (max-width:600px){.theme-toggle{margin-left:auto}}
+.header-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.lang-toggle{
+  flex:none;display:inline-flex;align-items:center;
+  padding:2px 8px;border:1px solid var(--line);border-radius:2px;
+  background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer;letter-spacing:.04em;min-width:2.4em;justify-content:center;
+}
+.lang-toggle:hover,.lang-toggle:focus-visible{border-color:var(--accent);color:var(--text)}
+.lang-toggle[aria-pressed="true"]{color:var(--text)}
+@media (max-width:600px){.theme-toggle{margin-left:0}}
 
 
 /* ─── proposed: respect prefers-reduced-motion ─── */
@@ -2596,6 +2770,11 @@ a:focus-visible{
 .about-hero .btn.primary{align-self:start}
 .about-hero-lede{margin:18px 0 0;color:var(--muted);line-height:1.65;font-size:17px;max-width:62ch}
 .about-hero-lede .about-hero-note{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.55}
+.about-hero-lede .about-hero-method{
+  color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px
+}
+.about-hero-lede .about-hero-method:hover,
+.about-hero-lede .about-hero-method:focus-visible{color:var(--text)}
 @media(max-width:820px){
   .about-hero{padding-top:0}
   .about-hero-lede{border-top:0;padding-top:0}
@@ -2682,6 +2861,10 @@ a:focus-visible{
 .about-article-card--ext{border-left:0}
 .about-article-card--ext .article-pub{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:0;color:var(--accent);padding:0;border:0;border-radius:0}
 .about-article-card--ext .article-label{color:var(--muted)}
+.cite-line{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5;max-width:52rem}
+.cite-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cite-line button{margin-left:8px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.cite-line button:hover{color:var(--text)}
 .about-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:48px;padding:22px 0 0;background:transparent;border:0;border-top:1px solid var(--text);border-radius:0;font-size:13px;color:var(--muted);line-height:1.6;flex-wrap:wrap}
 .about-footer strong{color:var(--text)}
 .about-gh{font-size:13px;padding:7px 0;white-space:nowrap;border:0;background:transparent;color:var(--accent)}
@@ -3307,6 +3490,27 @@ h2 .fb-ctx-btn{
   color:var(--muted);
   text-wrap:pretty;
 }
+.rank-sub{
+  margin:4px 0 0;
+  font-size:14px;
+  line-height:1.4;
+  color:var(--muted);
+  font-weight:400;
+}
+#sharesModelledBadge{
+  display:inline-block;
+  margin-left:10px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--muted);
+  vertical-align:middle;
+}
+#sharesModelledBadge .rank-sub-inline{
+  font-weight:400;
+  margin-left:6px;
+}
 #tab-thresholds .rank-lede,
 #tab-durations .rank-lede{
   min-height:2.6em;
@@ -3854,7 +4058,7 @@ select.country-field,
 
 #standingsHero{border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));background:var(--bg)}
 #standingsHero[hidden]{display:none !important}
-.st-hero{padding:6px 0 7px}
+.st-hero{padding-top:6px;padding-bottom:7px}
 .st-hero-caption{margin:0 0 3px;font-size:11px;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
 .st-hero-row{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:6px 28px;width:max-content;max-width:100%}
 .st-hero-tile{flex:0 1 auto;min-width:0}
@@ -3870,7 +4074,7 @@ select.country-field,
 #sharesMount tr.sh-agg .rank-country{font-weight:600}
 #sharesAggNote{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.4;max-width:68ch}
 @media (max-width:700px){
-  .st-hero{padding:5px 0 6px}
+  .st-hero{padding-top:5px;padding-bottom:6px}
   .st-hero-row{gap:4px 16px;width:100%;display:grid;grid-template-columns:auto auto auto;justify-content:start}
   .st-hero-pct{font-size:15px}
   .st-hero-name{font-size:13px;gap:4px}
@@ -3993,6 +4197,23 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 #tab-shares .rank-lede{min-height:2.6em;margin:10px 0 0}
 #tab-shares .rank-legend{min-height:1.45em;margin:8px 0 0}
 #tab-shares .toolbar{min-height:4.4rem;margin:16px 0 8px;flex-wrap:wrap;align-items:flex-end;gap:12px 18px}
+.rank-filters{margin:16px 0 8px}
+.rank-filters > summary{
+  cursor:pointer;list-style:none;width:fit-content;
+  font-size:14px;font-weight:500;color:var(--muted);
+  text-decoration:underline;text-underline-offset:2px;
+  padding:4px 0;
+}
+.rank-filters > summary::-webkit-details-marker{display:none}
+.rank-filters .toolbar{margin:10px 0 0}
+@media (min-width:391px){
+  .rank-filters{margin:0}
+  .rank-filters > summary{display:none}
+  .rank-filters > .toolbar{display:flex}
+}
+@media (max-width:390px){
+  details.rank-filters:not([open]) > .toolbar{display:none}
+}
 .shares-seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .shares-seg button{appearance:none;background:transparent;border:0;margin:0;padding:7px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .shares-seg button.on{background:var(--text);color:var(--bg);font-weight:600}
@@ -4026,6 +4247,14 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 #sharesMount .sh-variant{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.01em}
 #sharesMount .sh-flag{width:18px;height:12px;object-fit:cover;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(26,26,24,.16)}
 #sharesMount .sh-proj{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sh-policy{margin:4px 0 0;max-width:42ch;font-size:12px;line-height:1.45;color:var(--muted);font-weight:400}
+.sh-policy summary{cursor:pointer;list-style:none;width:fit-content;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.sh-policy summary::-webkit-details-marker{display:none}
+.sh-policy[open] summary{margin-bottom:4px}
+.sh-policy p{margin:0 0 4px}
+.sh-policy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.sh-policy a:hover,.sh-policy a:focus-visible{color:var(--text)}
+.sh-policy-asof{opacity:.8}
 @media (max-width:880px){
   #tab-shares .toolbar{min-height:0}
   .shares-scrub{flex-basis:100%}
@@ -4184,10 +4413,13 @@ const VIEW_START_YEAR = 2015;
         <h1>BEV Trajectories</h1>
       </a>
       <div id="stats" aria-live="polite" class="small"></div>
-      <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark">
+      <div class="header-actions">
+      <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Language: English. Switch to German.">EN</button>
+      <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark" data-i18n-title="theme.title">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
         <span id="themeToggleLabel">Auto</span>
       </button>
+      </div>
     </div>
   </header>
   <script>
@@ -4196,10 +4428,31 @@ const VIEW_START_YEAR = 2015;
   (function(){
     var btn = document.getElementById('themeToggle'), lab = document.getElementById('themeToggleLabel');
     if (!btn || !window.__setThemePref) return;
-    var NEXT = { auto:'light', light:'dark', dark:'auto' }, NAME = { auto:'Auto', light:'Light', dark:'Dark' };
-    function sync(){ var p = window.__getThemePref(); lab.textContent = NAME[p]; btn.setAttribute('aria-label', 'Theme: ' + NAME[p] + ' (click to change)'); }
+    var NEXT = { auto:'light', light:'dark', dark:'auto' };
+    function names(){
+      var tfn = window.__bevT;
+      return {
+        auto: tfn ? tfn('theme.auto') : 'Auto',
+        light: tfn ? tfn('theme.light') : 'Light',
+        dark: tfn ? tfn('theme.dark') : 'Dark'
+      };
+    }
+    function sync(){ var p = window.__getThemePref(); var NAME = names(); lab.textContent = NAME[p]; btn.setAttribute('aria-label', (window.__bevT ? window.__bevT('theme.title') : 'Theme') + ': ' + NAME[p]); }
     btn.addEventListener('click', function(){ window.__setThemePref(NEXT[window.__getThemePref()]); sync(); });
+    window.addEventListener('bev-lang', sync);
     sync();
+    var langBtn = document.getElementById('langToggle');
+    if (langBtn && window.__bevSetLang){
+      langBtn.addEventListener('click', function(){
+        var next = window.__bevLang() === 'de' ? 'en' : 'de';
+        window.__bevSetLang(next);
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('lang', next);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      });
+    }
   })();
   </script>
 
@@ -4223,29 +4476,29 @@ const VIEW_START_YEAR = 2015;
        Existing hashes stay valid (#about is still home, #gallery is Charts,
        #shares / #speed / #worldmap / #rawdata etc. still resolve). FAQ stays
        off the bar. The FAB and emoji cluster only open the form. -->
-  <nav class="tabs" aria-label="Main sections">
+  <nav class="tabs" aria-label="Main sections" data-i18n-aria="nav.main">
     <div class="nav-primary">
-      <a href="#about" class="tablink nav-primary-link" data-nav="trends">Trends</a>
-      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts">Charts</a>
-      <a href="#shares" class="tablink nav-primary-link" data-nav="standings">Standings</a>
-      <a href="#sources" class="tablink nav-primary-link" data-nav="sources">Sources</a>
-      <a href="#rawdata" class="tablink nav-primary-link" data-nav="more">More</a>
+      <a href="#about" class="tablink nav-primary-link" data-nav="trends" data-i18n="nav.trends">Trends</a>
+      <a href="#gallery" class="tablink nav-primary-link" data-nav="charts" data-i18n="nav.charts">Charts</a>
+      <a href="#shares" class="tablink nav-primary-link" data-nav="standings" data-i18n="nav.standings">Standings</a>
+      <a href="#sources" class="tablink nav-primary-link" data-nav="sources" data-i18n="nav.sources">Sources</a>
+      <a href="#rawdata" class="tablink nav-primary-link" data-nav="more" data-i18n="nav.more">More</a>
     </div>
     <div class="nav-sub" data-for="standings" hidden>
-      <a href="#shares" class="tablink">Shares</a>
-      <a href="#thresholds" class="tablink">Thresholds</a>
-      <a href="#durations" class="tablink">Durations</a>
-      <a href="#speed" class="tablink">Time Interval</a>
+      <a href="#shares" class="tablink" data-i18n="nav.shares">Shares</a>
+      <a href="#thresholds" class="tablink" data-i18n="nav.thresholds">Thresholds</a>
+      <a href="#durations" class="tablink" data-i18n="nav.durations">Durations</a>
+      <a href="#speed" class="tablink" data-i18n="nav.speed">Time Interval</a>
     </div>
     <div class="nav-sub" data-for="more" hidden>
-      <a href="#rawdata" class="tablink">Raw Data</a>
-      <a href="#compare" class="tablink">Compare</a>
-      <a href="#worldmap" class="tablink">Map</a>
-      <a href="#builder" class="tablink">Builder</a>
-      <a href="#fleet" class="tablink">Fleet</a>
-      <a href="#schedule" class="tablink">Data freshness</a>
-      <a href="#submit" class="tablink">Submit Data</a>
-      <a href="#feedback" class="tablink">Feedback</a>
+      <a href="#rawdata" class="tablink" data-i18n="nav.rawdata">Raw Data</a>
+      <a href="#compare" class="tablink" data-i18n="nav.compare">Compare</a>
+      <a href="#worldmap" class="tablink" data-i18n="nav.map">Map</a>
+      <a href="#builder" class="tablink" data-i18n="nav.builder">Builder</a>
+      <a href="#fleet" class="tablink" data-i18n="nav.fleet">Fleet</a>
+      <a href="#schedule" class="tablink" data-i18n="nav.schedule">Data freshness</a>
+      <a href="#submit" class="tablink" data-i18n="nav.submit">Submit Data</a>
+      <a href="#feedback" class="tablink" data-i18n="nav.feedback">Feedback</a>
     </div>
   </nav>
   <script>
@@ -4282,7 +4535,7 @@ const VIEW_START_YEAR = 2015;
      data month as a small caption — not a repeat of the table. -->
 <div id="standingsHero" hidden>
   <div class="container st-hero">
-    <p class="st-hero-caption" id="standingsHeroAsof">Observed TTM · New cars</p>
+    <p class="st-hero-caption" id="standingsHeroAsof"><span data-i18n="st.caption">Observed TTM · New cars</span></p>
     <div class="st-hero-row">
       <div class="st-hero-tile" id="standingsHeroHome" hidden></div>
       <div class="st-hero-tile" id="standingsHeroWorld" hidden></div>
@@ -4303,10 +4556,10 @@ const VIEW_START_YEAR = 2015;
          Gallery. IDs unverändert. -->
     <div class="about-hero">
       <div class="about-hero-main">
-        <h2 class="about-title">How fast is each country replacing combustion cars?</h2>
+        <h2 class="about-title" data-i18n="hero.title">How fast is each country replacing combustion cars?</h2>
       </div>
-      <p class="about-hero-lede">Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.
-        <span class="about-hero-note">Updated as new figures land. Not every market counts the same thing.</span>
+      <p class="about-hero-lede"><span data-i18n="hero.lede">Battery-electric (BEV) share of monthly new-car registrations, fitted to an S-curve. A snapshot of each market’s transition — not a forecast.</span>
+        <span class="about-hero-note"><span data-i18n="hero.note">Updated as new figures land. Not every market counts the same thing.</span> <a class="about-hero-method" href="#faq" data-i18n="hero.method">How the numbers work</a></span>
       </p>
     </div>
 
@@ -4314,8 +4567,8 @@ const VIEW_START_YEAR = 2015;
       <div class="gal-search">
         <svg class="gal-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
         <input id="heroSearch" type="search" autocomplete="off"
-               aria-label="Search charts by country — opens Charts"
-               placeholder="Search a country — Austria, Norway, Indonesia…" />
+               aria-label="Search charts by country — opens Charts" data-i18n-aria="hero.search.aria"
+               placeholder="Search a country — Austria, Norway, Indonesia…" data-i18n-placeholder="hero.search.ph" />
         <p class="gal-search-hint" id="galSearchHint" hidden></p>
       </div>
 
@@ -4328,6 +4581,7 @@ const VIEW_START_YEAR = 2015;
         <div data-theme="light" class="gal-hero-plot" id="galHeroPlot"></div>
         <figcaption class="gal-hero-foot" id="galHeroFoot"></figcaption>
       </figure>
+      <p class="cite-line" data-cite hidden></p>
     </div>
 
     <!-- LATEST UPDATES. Inhaltliche Updates, keine Renders: neue Monate,
@@ -4336,25 +4590,25 @@ const VIEW_START_YEAR = 2015;
          scripts/build_updates.py nach sources/updates.json (täglich und nach
          jedem Render, build-source-pages.yml). Doc 66. -->
     <section class="upd" id="latestUpdates" aria-labelledby="updTitle">
-      <h2 class="about-section-label" id="updTitle">Latest updates</h2>
-      <p class="upd-intro">What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.</p>
+      <h2 class="about-section-label" id="updTitle" data-i18n="upd.title">Latest updates</h2>
+      <p class="upd-intro" data-i18n="upd.intro">What changed in the numbers and on the site, newest first. New months, new countries and series, revised figures. Chart re-renders are left out.</p>
       <div class="upd-grid">
         <div class="upd-col">
-          <h3 class="upd-col-head">New figures <span id="updDataCount"></span></h3>
-          <ul class="upd-list" id="updData"><li class="upd-empty">Loading…</li></ul>
-          <button type="button" class="upd-more" id="updDataMore" hidden>Show more</button>
+          <h3 class="upd-col-head"><span data-i18n="upd.data">New figures</span> <span id="updDataCount"></span></h3>
+          <ul class="upd-list" id="updData"><li class="upd-empty" data-i18n="upd.loading">Loading…</li></ul>
+          <button type="button" class="upd-more" id="updDataMore" hidden data-i18n="upd.more">Show more</button>
         </div>
         <div class="upd-col">
-          <h3 class="upd-col-head">On the site <span id="updSiteCount"></span></h3>
-          <ul class="upd-list upd-site" id="updSite"><li class="upd-empty">Loading…</li></ul>
-          <button type="button" class="upd-more" id="updSiteMore" hidden>Show more</button>
+          <h3 class="upd-col-head"><span data-i18n="upd.site">On the site</span> <span id="updSiteCount"></span></h3>
+          <ul class="upd-list upd-site" id="updSite"><li class="upd-empty" data-i18n="upd.loading">Loading…</li></ul>
+          <button type="button" class="upd-more" id="updSiteMore" hidden data-i18n="upd.more">Show more</button>
         </div>
       </div>
       <p class="upd-foot" id="updFoot">Built automatically from the data files’ history and the release notes. When each country’s next figures are due: <a href="#schedule">Data freshness</a>.</p>
     </section>
 
 
-    <div class="about-section-label">What you can do here</div>
+    <div class="about-section-label" data-i18n="about.cando">What you can do here</div>
     <div class="about-grid">
       <a class="about-card about-card--link" href="#gallery">
         <div class="about-card-group">Browse</div>
@@ -4415,6 +4669,12 @@ const VIEW_START_YEAR = 2015;
     </div>
 
     <div class="about-section-label">Articles</div>
+    <a href="articles/phev-utility-factor-freeze.html" class="about-article-card">
+      <div class="article-label">Analysis · December 2026 · EU</div>
+      <h3>Good on Paper: The Utility Factor</h3>
+      <p>One day before Europe's plug-in hybrids were due to count a little closer to reality, the Commission proposed to freeze the maths until 2030. On paper a 2024 plug-in hybrid emits 24&nbsp;g/km, on the road 145. What the utility factor actually is, why the 80&nbsp;km cut-off fixes nothing, and why the vote that decides it happens in the TCMV on 8&nbsp;December.</p>
+      <div class="article-arrow">Read article →</div>
+    </a>
     <a href="articles/incentives-speed-not-destination.html" class="about-article-card">
       <div class="article-label">Analysis · July 2026 · Twelve markets</div>
       <h3>Incentives Buy Speed, Not the Destination</h3>
@@ -4562,7 +4822,7 @@ const VIEW_START_YEAR = 2015;
 <!-- FAQ TAB -->
 <section id="tab-faq" class="tab">
   <div class="container">
-    <h2>FAQ
+    <h2><span data-i18n="faq.h">FAQ</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"faq"}'>
         <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
         <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -4571,7 +4831,7 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
       </span>
     </h2>
-    <input id="faqSearch" placeholder="Search FAQ..." style="width:100%;padding:8px;margin-bottom:14px">
+    <input id="faqSearch" placeholder="Search FAQ..." data-i18n-placeholder="faq.search" style="width:100%;padding:8px;margin-bottom:14px">
     <!-- Cards are rendered from FAQ_DATA in the script block below. -->
     <div id="faqList"></div>
   </div>
@@ -4784,8 +5044,8 @@ const VIEW_START_YEAR = 2015;
         <div class="side-body">
         <!-- Filter sidebar v2 (2026-10-17): ordered by how often each control
              is used — search, country, types; one sort dropdown; month and the
-             the tag chips visible by default; Month and Latest only folded
-             under "More filters" (badge = active hidden settings).
+             the tag chips visible by default; Month, Latest only and New Cars
+             only folded under "More filters" (badge = active hidden settings).
              #countrySelect stays as the hidden source of truth that
              applyFilters() reads; #countryPickSum opens a Raw-Data-style
              search + continent-grouped list that drives it (data-fb-skip
@@ -4825,9 +5085,9 @@ const VIEW_START_YEAR = 2015;
           <span class="fx-lab">Types</span>
           <div class="chips fx-pills" role="group" aria-label="Chart types" data-fb-group="types">
             <label class="chip" title="BEV share trajectory: fitted S-curve of the battery-electric share of new registrations"><input type="checkbox" value="share" checked/> BEV</label>
-            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations"><input type="checkbox" value="ICE_BEV" checked/> ICE↔BEV</label>
-            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain"><input type="checkbox" value="ttm_shares" checked/> TTM split</label>
-            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share"><input type="checkbox" value="time" checked/> Transition time</label>
+            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations"><input type="checkbox" value="ICE_BEV"/> ICE↔BEV</label>
+            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain"><input type="checkbox" value="ttm_shares"/> TTM split</label>
+            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share"><input type="checkbox" value="time"/> Transition time</label>
           </div>
         </div>
 
@@ -4866,6 +5126,7 @@ const VIEW_START_YEAR = 2015;
           <label class="small" for="periodSelect">Month</label>
           <select id="periodSelect" hidden><option value="">All months</option></select>
           <label class="fx-toggle" title="Newest chart per country and type, unless a month is picked"><input type="checkbox" id="latestOnly" checked/> Latest only</label>
+          <label class="fx-toggle" title="Hide vans, trucks, buses and other sub-series. Ignored when you pick a variant country."><input type="checkbox" id="newCarsOnly" checked/> New Cars only</label>
         </details>
         </div><!-- /.side-body -->
       </aside>
@@ -4880,6 +5141,7 @@ const VIEW_START_YEAR = 2015;
           <button id="loadMore" class="btn" type="button">Show more</button>
           <button id="showAll" class="btn btn--ghost" type="button">Show all</button>
         </div>
+        <p class="cite-line" data-cite hidden></p>
       </main>
     </div>
 
@@ -4934,7 +5196,7 @@ const VIEW_START_YEAR = 2015;
 </section>
   <section id="tab-shares" class="tab">
     <div class="container">
-      <h2>Shares
+      <h2><span data-i18n="shares.h">Shares</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -4942,7 +5204,7 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
-        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled</span>
+        <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline" data-i18n="modelled.sub">Extrapolation, not a forecast</span></span>
       </h2>
       <p class="rank-lede" id="sharesLede">
         Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
@@ -4953,20 +5215,22 @@ const VIEW_START_YEAR = 2015;
         <span><i class="sw sh-phev"></i>Plug-in hybrid</span>
         <span><i class="sw sh-rest"></i>The rest</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary data-i18n="filters">Filters</summary>
+        <div class="toolbar">
         <div class="field">
-          <label id="sharesModeLab">View</label>
+          <label id="sharesModeLab" data-i18n="label.view">View</label>
           <div class="shares-seg" id="sharesMode" role="group" aria-labelledby="sharesModeLab">
-            <button type="button" data-mode="obs" class="on">Observed</button>
-            <button type="button" data-mode="modelled">Modelled</button>
+            <button type="button" data-mode="obs" class="on" data-i18n="obs">Observed</button>
+            <button type="button" data-mode="modelled" title="Extrapolation, not a forecast" data-i18n="modelled" data-i18n-title="modelled.sub">Modelled</button>
           </div>
         </div>
         <div class="field">
-          <label for="variantShares">Variant</label>
+          <label for="variantShares" data-i18n="label.variant">Variant</label>
           <select id="variantShares" multiple size="4"></select>
         </div>
         <div class="field">
-          <label for="regionShares">Region</label>
+          <label for="regionShares" data-i18n="label.region">Region</label>
           <select id="regionShares" class="rank-region country-field"></select>
         </div>
         <div class="field">
@@ -4985,18 +5249,31 @@ const VIEW_START_YEAR = 2015;
           <label>&nbsp;</label>
           <button type="button" class="btn" id="sharesPlay" hidden>Play</button>
         </div>
+        <div class="export-box">
+          <details>
+            <summary data-i18n="export">Export</summary>
+            <div class="export-actions">
+              <button type="button" class="btn" id="exportSharesCountryPng" data-i18n="card.country">Country card</button>
+              <button type="button" class="btn" id="exportSharesStandingsPng" data-i18n="card.standings">Standings card</button>
+            </div>
+          </details>
+        </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
       <p id="sharesNote" class="rank-hidden-note"></p>
+      <p id="sharesUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="rank-hidden-note" id="sharesPolicyNote" data-i18n="policy.note">Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.</p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
   <!-- THRESHOLDS TAB -->
   <section id="tab-thresholds" class="tab">
     <div class="container">
-      <h2>Thresholds
+      <h2><span data-i18n="thresholds.h">Thresholds</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5012,7 +5289,9 @@ const VIEW_START_YEAR = 2015;
         <span class="is-past"><b>Green</b> — fitted curve already crossed</span>
         <span class="is-late"><b>Red</b> — fitted 80% after January 2035</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary data-i18n="filters">Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMulti">Variant</label>
           <select id="variantMulti" multiple size="4"></select>
@@ -5031,7 +5310,7 @@ const VIEW_START_YEAR = 2015;
         </div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="exportCsv" class="btn">CSV</button>
               <button id="exportCsvEU" class="btn">CSV (EU)</button>
@@ -5041,12 +5320,14 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
 
     </div>
     <div class="container tablepad">
       <div id="thresholdsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
       <p id="thresholdsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="thresholdsUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -5123,7 +5404,7 @@ const VIEW_START_YEAR = 2015;
   <!-- DURATIONS TAB -->
   <section id="tab-durations" class="tab">
     <div class="container">
-      <h2>Durations
+      <h2><span data-i18n="durations.h">Durations</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5138,7 +5419,9 @@ const VIEW_START_YEAR = 2015;
       <p class="rank-legend" aria-label="Notes">
         <span>No-transition rows: BEV share (trailing 12 months, TTM) below 1%, or the fit never really takes off.</span>
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary data-i18n="filters">Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="variantMultiD">Variant</label>
           <select id="variantMultiD" multiple size="4"></select>
@@ -5161,7 +5444,7 @@ const VIEW_START_YEAR = 2015;
         </div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="exportDurCsv" class="btn">CSV</button>
               <button id="exportDurCsvEU" class="btn">CSV (EU)</button>
@@ -5171,18 +5454,20 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="durationsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
       <p id="durationsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="durationsUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
   <!-- SPEED TAB (20–80% transition interval plot) -->
   <section id="tab-speed" class="tab">
     <div class="container">
-      <h2>Time Interval
+      <h2><span data-i18n="speed.h">Time Interval</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
@@ -5191,10 +5476,13 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
         </span>
       </h2>
+      <p class="rank-sub" data-i18n="speed.sub">Years from 20% to 80%</p>
       <p class="rank-lede">
         Each row is the modelled span from <em>From%</em> to <em>To%</em> BEV share; the dot is the mid threshold. A bar truncated at the right edge (➜) continues past the visible window. Defaults 20 / 50 / 80%.
       </p>
-      <div class="toolbar">
+      <details class="rank-filters">
+        <summary data-i18n="filters">Filters</summary>
+        <div class="toolbar">
         <div class="field rank-variant">
           <label for="speedVariantMulti">Variant</label>
           <select id="speedVariantMulti" multiple size="4"></select>
@@ -5219,7 +5507,7 @@ const VIEW_START_YEAR = 2015;
         <div class="field"><label for="speedApplyBtn">&nbsp;</label><button id="speedApplyBtn" class="btn">Recalculate</button></div>
         <div class="export-box">
           <details>
-            <summary>Export</summary>
+            <summary data-i18n="export">Export</summary>
             <div class="export-actions">
               <button id="speedExportPng" class="btn">PNG</button>
               <button id="speedExportSvg" class="btn">SVG</button>
@@ -5227,6 +5515,7 @@ const VIEW_START_YEAR = 2015;
           </details>
         </div>
       </div>
+        </details>
     </div>
     <div class="container tablepad">
       <div id="speedMount" data-theme="light" class="tablecard" style="padding:0">
@@ -5234,6 +5523,7 @@ const VIEW_START_YEAR = 2015;
       </div>
       <p id="speedHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="speedUsedNote" class="rank-hidden-note" hidden></p>
+      <p class="cite-line" data-cite hidden></p>
     </div>
   </section>
 
@@ -7223,6 +7513,177 @@ const QR = (() => {
   return { encode };
 })();
 
+/* Standings / country social cards, 1080×1350, flyer family (paper #fdfdfc,
+   Source Serif 4, Public Sans, BEV #3d9a68). Always light, even in dark mode.
+   Drawn on a canvas so the PNG is produced in the browser. */
+const SHARES_CARD = { W: 1080, H: 1350, paper: '#fdfdfc', ink: '#1a1a18',
+  muted: '#5c5a53', bev: '#3d9a68', phev: '#6f9ed4', rest: '#c7c3b7',
+  big: '#2c7a50', line: '#e8e6e0', footer: '#8a877e' };
+
+function sharesCardFlagUrl(flag){
+  if (!flag) return '';
+  return new URL('assets/flags/' + flag, location.href).href;
+}
+function loadCardImage(src){
+  return new Promise(resolve => {
+    if (!src){ resolve(null); return; }
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+async function readyCardFonts(){
+  if (!document.fonts || !document.fonts.load) return;
+  try {
+    await Promise.all([
+      document.fonts.load('600 132px "Source Serif 4"'),
+      document.fonts.load('400 28px "Public Sans"'),
+      document.fonts.ready
+    ]);
+  } catch (e) {}
+}
+function drawCardBar(ctx, x, y, w, h, bev, phev){
+  const rest = Math.max(0, 1 - (bev||0) - (phev||0));
+  let xx = x;
+  const segs = [[bev, SHARES_CARD.bev],[phev, SHARES_CARD.phev],[rest, SHARES_CARD.rest]];
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x,y,w,h,6) : ctx.rect(x,y,w,h);
+  ctx.save(); ctx.clip();
+  segs.forEach(([v, col]) => {
+    const ww = w * Math.max(0, v||0);
+    ctx.fillStyle = col; ctx.fillRect(xx, y, ww, h); xx += ww;
+  });
+  ctx.restore();
+}
+function drawCardQr(ctx, text, x, y, size){
+  if (!text || typeof QR === 'undefined') return;
+  try {
+    const q = QR.encode(text);
+    const px = size / q.size;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x - 8, y - 8, size + 16, size + 16);
+    ctx.fillStyle = '#111';
+    for (let r = 0; r < q.size; r++)
+      for (let c = 0; c < q.size; c++)
+        if (q.matrix[r][c]) ctx.fillRect(x + c*px, y + r*px, px+0.05, px+0.05);
+  } catch (e) {}
+}
+function drawCardFooter(ctx, cite, briefUrl){
+  const C = SHARES_CARD;
+  ctx.fillStyle = C.line; ctx.fillRect(64, C.H - 96, C.W - 128, 1);
+  ctx.fillStyle = C.footer;
+  ctx.font = '18px "Public Sans", system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(cite || '', 64, C.H - 54);
+  if (briefUrl){
+    const short = briefUrl.replace(/^https:\/\//, '');
+    ctx.font = '16px "Public Sans", system-ui, sans-serif';
+    ctx.fillText(short, 64, C.H - 28);
+  }
+}
+async function renderSharesCountryCard(p){
+  await readyCardFonts();
+  const C = SHARES_CARD;
+  const canvas = document.createElement('canvas');
+  canvas.width = C.W; canvas.height = C.H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, C.W, C.H);
+  const flag = await loadCardImage(p.flagSrc);
+  if (flag) ctx.drawImage(flag, 64, 72, 72, 48);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 44px "Source Serif 4", Georgia, serif';
+  ctx.fillText(p.country || '', flag ? 152 : 64, 110);
+  ctx.fillStyle = C.muted;
+  ctx.font = '500 18px "Public Sans", system-ui, sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0.08em';
+  const kicker = p.modelled
+    ? 'BATTERY-ELECTRIC SHARE, FITTED CURVE'
+    : 'BATTERY-ELECTRIC SHARE OF NEW CARS';
+  ctx.fillText(kicker, 64, 200);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  const pct = (Math.round((p.bev || 0) * 1000) / 10).toFixed(1) + '%';
+  ctx.fillStyle = C.big;
+  ctx.font = '600 168px "Source Serif 4", Georgia, serif';
+  ctx.fillText(pct, 64, 380);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 26px "Public Sans", system-ui, sans-serif';
+  const asOf = p.modelled
+    ? ('Extrapolation, not a forecast  ·  ' + (p.asOf || ''))
+    : ('Trailing 12 months to ' + (p.asOf || ''));
+  ctx.fillText(asOf, 64, 440);
+  drawCardBar(ctx, 64, 490, C.W - 128, 36, p.bev, p.phev);
+  ctx.font = '400 20px "Public Sans", system-ui, sans-serif';
+  ctx.fillStyle = C.bev; ctx.fillText('Battery electric', 64, 560);
+  ctx.fillStyle = C.phev; ctx.fillText('Plug-in hybrid', 340, 560);
+  ctx.fillStyle = C.rest; ctx.fillText('The rest', 600, 560);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 36px "Source Serif 4", Georgia, serif';
+  const rank = (p.rank && p.total) ? ('#' + p.rank + ' of ' + p.total) : '';
+  ctx.fillText(rank, 64, 680);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 24px "Public Sans", system-ui, sans-serif';
+  const cmp = [p.world != null ? ('World  ' + p.world) : '', p.eu != null ? ('EU  ' + p.eu) : '']
+    .filter(Boolean).join('    ');
+  if (cmp) ctx.fillText(cmp, 64, 730);
+  if (p.briefUrl) drawCardQr(ctx, p.briefUrl, C.W - 64 - 180, 900, 180);
+  drawCardFooter(ctx, p.cite, p.briefUrl);
+  return canvas;
+}
+async function renderSharesStandingsCard(p){
+  await readyCardFonts();
+  const C = SHARES_CARD;
+  const canvas = document.createElement('canvas');
+  canvas.width = C.W; canvas.height = C.H;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, C.W, C.H);
+  ctx.fillStyle = C.ink;
+  ctx.font = '600 52px "Source Serif 4", Georgia, serif';
+  ctx.fillText('Battery-electric share of new cars', 64, 120);
+  ctx.fillStyle = C.muted;
+  ctx.font = '400 24px "Public Sans", system-ui, sans-serif';
+  const sub = p.modelled
+    ? ('Extrapolation, not a forecast  ·  ' + (p.asOf || ''))
+    : (p.asOf || '');
+  ctx.fillText(sub, 64, 168);
+  const rows = p.rows || [];
+  const topY = 220;
+  const rowH = Math.min(84, (C.H - 360) / Math.max(rows.length, 1));
+  for (let i = 0; i < rows.length; i++){
+    const r = rows[i];
+    const y = topY + i * rowH;
+    if (r.isHome){
+      ctx.fillStyle = 'rgba(44,122,80,0.06)';
+      ctx.fillRect(48, y - 8, C.W - 96, rowH);
+    }
+    ctx.fillStyle = C.muted;
+    ctx.font = '500 22px "Public Sans", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(String(r.rank), 64, y + 36);
+    const flag = await loadCardImage(r.flagSrc);
+    if (flag) ctx.drawImage(flag, 128, y + 14, 42, 28);
+    ctx.fillStyle = C.ink;
+    ctx.font = '600 28px "Public Sans", system-ui, sans-serif';
+    ctx.fillText(r.country, flag ? 184 : 128, y + 38);
+    drawCardBar(ctx, 520, y + 18, 320, 22, r.bev, r.phev);
+    ctx.fillStyle = C.ink;
+    ctx.font = '600 28px "Public Sans", system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText((Math.round((r.bev||0)*1000)/10).toFixed(1) + '%', C.W - 64, y + 38);
+    ctx.textAlign = 'left';
+  }
+  drawCardFooter(ctx, p.cite, 'https://leraffl.github.io/LeRaffl-Gallery/#shares');
+  return canvas;
+}
+function downloadSharesCard(canvas, filename){
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+window.__bevRenderSharesCountryCard = renderSharesCountryCard;
+window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
+
+
 
 /* ── Raw Data tab ────────────────────────────────────────────────────────────
    Draws the country CSVs as stacked bars, each bar a rolling trailing window.
@@ -8532,6 +8993,103 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
                             rankRegionTitle('BEV Durations', 'regionDur'));
 });
 
+
+/* Quiet citation line under the hero, the gallery and the ranking tables.
+   Wording follows LICENSE-CONTENT: name Raphael Wellmann and the BEV
+   Trajectory Gallery; charts and fits are CC BY 4.0; registration figures
+   stay with their sources. The date is the site's generated date
+   (sources/updates.json, else manifest.json). */
+(function(){
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function prettyDay(iso){
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    const mon = (typeof window.__bevMonths === 'function') ? window.__bevMonths() : MONTHS;
+    return Number(m[3]) + ' ' + mon[+m[2]-1] + ' ' + m[1];
+  }
+  function line(date){
+    const prefix = (window.__bevT && window.__bevT('cite.prefix')) || 'Source:';
+    const fits = (window.__bevT && window.__bevT('cite.fits')) || 'Charts and fits';
+    const data = (window.__bevT && window.__bevT('cite.data')) || 'Figures: national sources, see';
+    const src = (window.__bevT && window.__bevT('cite.sources')) || 'Sources';
+    return prefix + ' Raphael Wellmann, BEV Trajectory Gallery, ' + date
+      + '. ' + fits + ' <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.'
+      + ' ' + data + ' <a href="#sources">' + src + '</a>.';
+  }
+  // English, whatever the UI language: the PNG social cards stay English
+  // (#538), so their source line must not follow the DE toggle.
+  function englishLine(date){
+    return 'Source: Raphael Wellmann, BEV Trajectory Gallery' + (date ? ', ' + date : '')
+      + '. Charts and fits CC BY 4.0. Figures: national sources.';
+  }
+  function englishDay(iso){
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? Number(m[3]) + ' ' + MONTHS[+m[2]-1] + ' ' + m[1] : '';
+  }
+  window.__bevCiteEn = function(){
+    if (citeIso) return englishLine(englishDay(citeIso));
+    const p = String(window.__bevCitePretty || '').split(/\s+/);
+    const de = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+    if (p.length >= 3) { const i = de.indexOf(p[1]); if (i >= 0) p[1] = MONTHS[i]; }
+    return englishLine(p.length >= 3 ? p.join(' ') : '');
+  };
+  function plain(date){
+    return 'Raphael Wellmann, BEV Trajectory Gallery (https://leraffl.github.io/LeRaffl-Gallery/), '
+      + date + '. Charts, fitted parameters and methodology text are licensed under CC BY 4.0 '
+      + '(https://creativecommons.org/licenses/by/4.0/). Registration figures remain under the terms of their original sources.';
+  }
+  function paint(date){
+    const html = line(date);
+    const copyLab = (window.__bevT && window.__bevT('cite.copy')) || 'Copy';
+    const copiedLab = (window.__bevT && window.__bevT('cite.copied')) || 'Copied';
+    document.querySelectorAll('[data-cite]').forEach(el => {
+      el.hidden = false;
+      el.innerHTML = html
+        + ' <button type="button" class="cite-copy">' + copyLab + '</button>';
+      const btn = el.querySelector('.cite-copy');
+      if (btn) btn.addEventListener('click', () => {
+        const text = plain(date);
+        const done = () => { btn.textContent = copiedLab; setTimeout(() => { btn.textContent = copyLab; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        }
+      });
+    });
+  }
+  function take(url, key){
+    const href = new URL(url, location.href).href;
+    return fetch(href, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => prettyDay((j && (j[key] || j.generated || j.updated || '')).toString().slice(0, 10)))
+      .catch(() => '');
+  }
+  var citeIso = '';
+  function show(iso){
+    citeIso = iso || '2026-11-29';
+    paint(prettyDay(citeIso) || citeIso);
+  }
+  take('sources/updates.json', 'generated').then(d => d || take('manifest.json', 'updated'))
+    .then(d => {
+      // take() already returns a pretty day; recover iso from updates when we can.
+      if (d && /^\d{1,2} /.test(d)) { window.__bevCitePretty = d; paint(d); }
+      else show(d || '2026-11-29');
+    });
+  window.addEventListener('bev-lang', function(){
+    if (citeIso) { paint(prettyDay(citeIso) || citeIso); return; }
+    if (window.__bevCitePretty){
+      // Recompute from the known generated day  — parse "29 Nov 2026" or "29 Okt 2026"
+      var parts = String(window.__bevCitePretty).split(/\s+/);
+      if (parts.length >= 3){
+        var monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var monthsDe = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+        var mi = monthsEn.indexOf(parts[1]); if (mi < 0) mi = monthsDe.indexOf(parts[1]);
+        if (mi >= 0) citeIso = parts[2] + '-' + String(mi+1).padStart(2,'0') + '-' + String(parts[0]).padStart(2,'0');
+      }
+      paint(citeIso ? prettyDay(citeIso) : window.__bevCitePretty);
+    }
+  });
+})();
+
 // -------- Lightbox ergonomics --------
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
@@ -8549,6 +9107,8 @@ const periodSelect  = document.getElementById('periodSelect');
 const searchInput   = document.getElementById('search');
 const stats         = document.getElementById('stats');
 const latestOnly    = document.getElementById('latestOnly');
+const newCarsOnly   = document.getElementById('newCarsOnly');
+const GALLERY_TYPE_DEFAULT = ['share'];
 const typeChecks    = [...document.querySelectorAll('.chip input[type="checkbox"][value]')];
 // Fixed gallery order: newest chart first (sort controls removed 2026-10-17).
 const GALLERY_SORT = { field: 'created', dir: 'desc' };
@@ -8720,7 +9280,11 @@ function galleryRegionName(country){
   if (/^India-\w*Wheelers?$/i.test(c)) return 'India';
   return c;
 }
-function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${SEARCH_ALIASES[it.country]||''} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
+function isGalleryVariantCountry(country){
+  const c = String(country || '').trim();
+  return c.replace(/\s*\(.*\)\s*$/, '').trim() !== c;
+}
+function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(newCarsOnly && newCarsOnly.checked && !isGalleryVariantCountry(country) && isGalleryVariantCountry(it.country)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${SEARCH_ALIASES[it.country]||''} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
 // Tag filters — logic in assets/tag_system.js (tagFilterValue/Passes/Counts);
 // these two read the chip state and look up a chart's tags.
 function getActiveTagFilters(){
@@ -8751,7 +9315,7 @@ loadManifest().then(({images})=>{
   const resetDebounced = debounce(reset, 150);
   [countrySelect,periodSelect].forEach(el=>el.addEventListener('change',reset));
   if(regionGal) regionGal.addEventListener('change',reset);
-  typeChecks.forEach(c=>c.addEventListener('change',reset)); latestOnly.addEventListener('change',reset); searchInput.addEventListener('input',resetDebounced);  loadMoreBtn.addEventListener('click',()=>showMore(Object.keys(galleryView?galleryView.sections:{}), loadMoreBtn)); if(showAllBtn) showAllBtn.addEventListener('click',()=>{ const l=Object.keys(galleryView?galleryView.sections:{}); showMore(l, showAllBtn, true); });
+  typeChecks.forEach(c=>c.addEventListener('change',reset)); latestOnly.addEventListener('change',reset); if(newCarsOnly) newCarsOnly.addEventListener('change',reset); searchInput.addEventListener('input',resetDebounced);  loadMoreBtn.addEventListener('click',()=>showMore(Object.keys(galleryView?galleryView.sections:{}), loadMoreBtn)); if(showAllBtn) showAllBtn.addEventListener('click',()=>{ const l=Object.keys(galleryView?galleryView.sections:{}); showMore(l, showAllBtn, true); });
   // Tag-filter chips — same reset() flow as the type chips.
   document.querySelectorAll('.tag-filter input[data-tag-value]').forEach(c => c.addEventListener('change', reset));
   update();
@@ -8770,6 +9334,10 @@ const SCOPE_BADGES = {
     label: 'Sales · cars + light trucks incl. pickups',
     tip: 'USA = new light-vehicle SALES, not registrations: passenger cars AND light trucks (pickups, SUVs, vans) up to 10,000 lb GVWR, compiled by Argonne National Laboratory (ANL) from Wards Auto. Not comparable 1:1 with passenger-car (EU M1) registration series.'
   },
+  Vietnam: {
+    label: 'Sales · BEV incl. est. for other brands',
+    tip: 'Vietnam = new passenger-car SALES (VAMA + VinFast + Hyundai), not registrations. From Jul 2023 BEV includes an ESTIMATE for brands that publish no monthly figures (BYD, Geely, GAC Aion, Wuling): about 2% of BEV, ±30%, from published year figures. Each such month says "BEV incl. est." in the CSV notes; method on the source page.'
+  },
   Georgia: {
     label: 'First registrations · all vehicles incl. used imports',
     tip: 'Georgia = first registrations of every vehicle category, including used imports (79% over 2 years old in Q3 2026). Not comparable 1:1 with new passenger-car registration series.'
@@ -8777,10 +9345,11 @@ const SCOPE_BADGES = {
   Malaysia: {
     label: 'Registrations incl. recon (used) imports',
     tip: 'Malaysia = JPJ first registrations of passenger cars, including reconditioned (used) imports, mostly from Japan. The recon share is not published; charts keep the new-registrations wording because recons are a minority.'
+  },
+  Albania: {
+    label: 'First registrations · incl. used imports',
+    tip: 'Albania = first registrations of passenger cars (Whole) and of heavy trucks, buses and two-wheelers, including imported used vehicles. The source has no new/used split. Not comparable 1:1 with new-vehicle registration series.'
   }
-  // Albania is deliberately omitted: the source cannot yet be split into new
-  // vs used, and the gallery / Compare / Rankings / Fleet labels stay as they
-  // are until that source problem is addressed (#342, left open; #439).
 };
 function scopeBadgeFor(country){
   const base = String(country || '').replace(/\s*\(.*\)\s*$/, '').trim();
@@ -8791,11 +9360,12 @@ function scopeBadgeFor(country){
 }
 
 /* Countries whose Whole series includes used imports and should be marked
-   in Compare, Rankings, Fleet and the Builder country list (#342). The
-   mark is †, not *, because * is already the ACEA "BEV column is really
-   EV" caveat. Albania is left unmarked on purpose (see SCOPE_BADGES).
-   Keep this in step with footnotes.csv and the source pages; do not add
-   a country unless the docs actually say used imports are in Whole. */
+   in Compare, Rankings (Shares, Thresholds, Durations, Time Interval),
+   Fleet and the Builder country list (#342). The mark is †, not *, because
+   * is already the ACEA "BEV column is really EV" caveat. Keep this in step
+   with footnotes.csv and the source pages; do not add a country unless the
+   docs actually say used imports are in Whole. Peru's "may include near-new
+   used imports" stays in the footnote only. */
 const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
@@ -8806,6 +9376,11 @@ const USED_IN_WHOLE = {
     variants: ['whole'],
     shortLabel: 'Cars incl. recon imports',
     brief: 'passenger-car registrations including recon (used) imports; the recon share is not published'
+  },
+  Albania: {
+    variants: 'all',
+    shortLabel: 'First registrations',
+    brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published'
   }
 };
 function usedInWholeScope(country, variantCanon){
@@ -9177,9 +9752,6 @@ function compactVariantLabel(v, selectedCanons){
 function rankNbsp(text){
   return String(text == null ? '' : text).replace(/ /g, '\u00A0');
 }
-function rankNbspPct(text){
-  return String(text == null ? '' : text).replace(/\s*%/g, '\u00A0%').replace(/(\d)%/g, '$1\u00A0%');
-}
 // What the abbreviations stand for. One list: the FAQ entry "What do the
 // abbreviations mean?" is rendered from it, and controls use it for tooltips.
 const ABBR_GLOSSARY = {
@@ -9347,9 +9919,15 @@ function rankRegionOf(country){
 }
 
 function rankMonthLabel(key){
+  if (typeof window.__bevMonthLabel === 'function') {
+    const label = window.__bevMonthLabel(key);
+    if (label) return label;
+  }
   const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(key || '').trim());
   if (!m) return key || '';
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const months = (typeof window.__bevMonths === 'function')
+    ? window.__bevMonths()
+    : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return months[+m[2]-1] + ' ' + m[1];
 }
 function rankFlagSlug(country){
@@ -9566,20 +10144,22 @@ function bandNoteHtml(band, kind, prefix){
   const how = band.single ? '' : ' Combined from the member countries, treated as independent (approximate).';
   return `<div class="band-note">${who}shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.${how}${list}${link}</div>`;
 }
-/* Approximate 90 % band for World / EU aggregates.
+/* Approximate range for World / EU aggregates (method unchanged; the
+   wording says "approx. range" because part (b) is a bound, not a
+   probability).
    Two parts, combined as a bound rather than a formal interval:
-     (a) fit uncertainty — the existing per-country 95 % CIs
-         (aggregateBand), scaled to 90 % (z_90 / z_95) and combined
+     (a) fit uncertainty — the existing per-country 95% CIs
+         (aggregateBand), scaled to 90% (z_90 / z_95) and combined
          with the same weights as the curve, members treated as independent;
      (b) coverage uncertainty — the catalog's New-Cars weights cover only
          part of the 2025 world passenger-car market (WORLD_PASSENGER_REF,
          the same 91.7 M figure the Builder already prints). The uncatalogued
-         share is placed at 0 % (low) and at the 90th percentile of
+         share is placed at 0% (low) and at the 90th percentile of
          catalogued country shares at that date (high).
    EU is treated as complete (all 27 members live in the catalog), so (b)
    is zero there. Observed TTM has no fit uncertainty, only (b).
-   This is labelled "approx. 90 % band" on purpose: it is honest and
-   simple, not a profile-likelihood CI of a world fit. Explained in
+   It is labelled "approx. range": only part (a) is a 90% interval, part (b)
+   is a deterministic bound, so the whole is not a 90% CI of a world fit. Explained in
    docs/architecture/44-uncertainty-bands.md §11 and the FAQ. */
 const WORLD_PASSENGER_REF = 91.7e6;
 const Z90_OVER_Z95 = 1.6448536269514722 / 1.959963984540054;
@@ -9626,7 +10206,7 @@ window.__bevApproxWorldEuBand = async function(kind, years, shares, opts){
     const curvePct = curve01.map(s => isFinite(s) ? s * 100 : NaN);
     fit = await aggregateBand(rows, weightFn, 'ci', years, curvePct);
     if (fit && fit.ok) {
-      // Scale 95 % half-widths to 90 %.
+      // Scale 95% half-widths to 90%.
       fit.lo = fit.lo.map((l, k) => {
         const c = curvePct[k];
         if (l == null || !isFinite(c)) return null;
@@ -9673,9 +10253,9 @@ window.__bevApproxWorldEuBand = async function(kind, years, shares, opts){
     ok, lo, hi, years, kind, observed, usedFit,
     coverageMarket: marketC,
     coverageBands: fit ? fit.coverage : null,
-    label: 'approx. 90 % band',
-    note: 'Approx. 90 % band (' + parts.join(', ') + '). ' + coverageNote
-      + ' Uncatalogued volume is bounded at 0 % and at the 90th percentile of catalogued country shares. Not a formal profile-likelihood CI.'
+    label: 'approx. range',
+    note: 'Approx. range (' + parts.join(', ') + '). ' + coverageNote
+      + ' Uncatalogued volume is bounded at 0% and at the 90th percentile of catalogued country shares — a bound, not a probability. Only the fit part is a 90% interval, so the range is not a 90% CI.'
   };
 };
 
@@ -9948,9 +10528,9 @@ function enhanceMultiSelect(sel){
   function pct(x){
     if (x == null || !isFinite(x)) return '—';
     const n = x <= 1.5 ? x * 100 : x;
-    if (n >= 99.95) return '100\u00A0%';
-    if (n < 0.05) return '0\u00A0%';
-    return n.toFixed(1) + '\u00A0%';
+    if (n >= 99.95) return '100%';
+    if (n < 0.05) return '0%';
+    return n.toFixed(1) + '%';
   }
   function flagHtml(c){
     const country = (c && c.country) ? c.country : c;
@@ -10037,10 +10617,12 @@ function enhanceMultiSelect(sel){
     const asof = $('standingsHeroAsof');
     if (!homeEl || !DATA) return;
     const frame = rowsFor(DATA);
+    const tt = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     if (asof){
+      const cap = tt('st.caption', 'Observed TTM \u00B7 New cars');
       asof.textContent = frame.key
-        ? ('Observed TTM \u00B7 New cars \u00B7 ' + monthLabel(frame.key).replace(' ', '\u00A0'))
-        : 'Observed TTM \u00B7 New cars';
+        ? (cap + ' \u00B7 ' + monthLabel(frame.key).replace(' ', '\u00A0'))
+        : cap;
     }
     const names = frame.rows.map(r => r.c.country);
     let home = null;
@@ -10054,7 +10636,7 @@ function enhanceMultiSelect(sel){
       const rec = frame.rows.find(r => r.c.country === home);
       const rank = rec ? (frame.rows.indexOf(rec) + 1) : null;
       const date = rec && !rec.current ? ('<span class="st-hero-date">' + esc(monthLabel(rec.asOf).replace(' ', '\u00A0')) + '</span>') : '';
-      paintTile('standingsHeroHome', 'Your country',
+      paintTile('standingsHeroHome', tt('st.you', 'Your country'),
         '<span class="st-hero-name">' + (rec ? flagHtml(rec.c) : flagHtml(home)) + esc(home) + '</span>'
         + (rank ? ('<span class="st-hero-home-rank">#' + rank + '</span>') : '')
         + (rec ? ('<span class="st-hero-pct">' + pct(rec.bev) + '</span>') : '<span class="st-hero-pct">—</span>')
@@ -10063,10 +10645,10 @@ function enhanceMultiSelect(sel){
       paintTile('standingsHeroHome', '', '');
     }
     const world = aggShare('World');
-    paintTile('standingsHeroWorld', 'World',
+    paintTile('standingsHeroWorld', tt('st.world', 'World'),
       isFinite(world) ? ('<span class="st-hero-pct">' + pct(world) + '</span>') : '');
     const eu = aggShare('EU');
-    paintTile('standingsHeroEu', 'EU',
+    paintTile('standingsHeroEu', tt('st.eu', 'EU'),
       isFinite(eu) ? ('<span class="st-hero-pct">' + pct(eu) + '</span>') : '');
     requestObservedCi('World', world, 'standingsHeroWorld', frame.key);
     requestObservedCi('EU', eu, 'standingsHeroEu', frame.key);
@@ -10090,7 +10672,7 @@ function enhanceMultiSelect(sel){
       OBS_CI_REQ += '|' + req;
       let span = row.querySelector('.st-hero-ci');
       if (!span) { span = document.createElement('span'); span.className = 'st-hero-ci'; row.appendChild(span); }
-      span.textContent = (b.lo[0]*100).toFixed(0) + '–' + (b.hi[0]*100).toFixed(0) + ' %';
+      span.textContent = (b.lo[0]*100).toFixed(0) + '–' + (b.hi[0]*100).toFixed(0) + '%';
       span.title = b.note;
     }).catch(() => {});
   }
@@ -10127,6 +10709,7 @@ function enhanceMultiSelect(sel){
     setTimeout(() => clearInterval(id), 20000);
   });
   window.addEventListener('bev-home-change', paint);
+  window.addEventListener('bev-lang', paint);
 })();
 
 /* ------------------------------------------------------------------
@@ -10148,6 +10731,8 @@ function enhanceMultiSelect(sel){
   const BIG = new Set(['China','USA','India','Germany','Brazil','Japan','UK','France','South Korea','Italy','Canada','Spain','Australia']);
   const $ = id => document.getElementById(id);
   function monthLabel(key){
+    if (typeof rankMonthLabel === 'function') return rankMonthLabel(key);
+    if (typeof window.__bevMonthLabel === 'function') return window.__bevMonthLabel(key);
     const m = /^(\d{4})-(\d{2})$/.exec(key || '');
     if (!m) return key || '';
     return MONTHS[+m[2]-1] + ' ' + m[1];
@@ -10174,9 +10759,9 @@ function enhanceMultiSelect(sel){
   function pct(x){
     if (x == null || !isFinite(x)) return '—';
     const n = x * 100;
-    if (n >= 99.95) return '100\u00A0%';
-    if (n < 0.05) return '0\u00A0%';
-    return n.toFixed(1) + '\u00A0%';
+    if (n >= 99.95) return '100%';
+    if (n < 0.05) return '0%';
+    return n.toFixed(1) + '%';
   }
   function curve(v1, v2, t0, key){
     if (!(v1 < 0) || !isFinite(v2) || !isFinite(t0) || v2 <= 0) return null;
@@ -10223,6 +10808,7 @@ function enhanceMultiSelect(sel){
   }
 
   let DATA = null;
+  let POLICY = { countries: {} };
   let mode = 'obs';
   let setName = 'all';
   let sortKey = 'bev';
@@ -10263,7 +10849,7 @@ function enhanceMultiSelect(sel){
     const band = rec.band && rec.band.ok ? rec.band : null;
     const ci = (band && band.lo[0] != null && band.hi[0] != null)
       ? ('<span class="sh-ci" title="' + esc(band.note || band.label) + '">'
-         + (band.lo[0]*100).toFixed(0) + '–' + (band.hi[0]*100).toFixed(0) + ' % · ' + esc(band.label) + '</span>')
+         + (band.lo[0]*100).toFixed(0) + '–' + (band.hi[0]*100).toFixed(0) + '% · ' + esc(band.label) + '</span>')
       : '';
     const flag = (typeof rankFlagHtml === 'function') ? rankFlagHtml(flagName || name) : '';
     return '<tr class="sh-agg" data-agg="' + esc(name) + '">'
@@ -10302,10 +10888,11 @@ function enhanceMultiSelect(sel){
   }
   function classPhrase(){
     const sel = selectedVariants();
-    if (sel.size !== 1) return 'the selected vehicle classes';
+    if (sel.size !== 1) return (window.__bevLang && window.__bevLang()==='de') ? 'den gewählten Fahrzeugklassen' : 'the selected vehicle classes';
     const only = [...sel][0];
     const sample = (DATA && DATA.countries || []).find(c => variantOf(c) === only);
     const label = (sample && variantLabelOf(sample) || 'New Cars').toLowerCase();
+    if (label === 'new cars' && window.__bevT) return window.__bevT('class.newcars');
     return label;
   }
 
@@ -10370,23 +10957,24 @@ function enhanceMultiSelect(sel){
   function paintChrome(f){
     const lede = $('sharesLede'), legend = $('sharesLegend'), badge = $('sharesModelledBadge');
     const play = $('sharesPlay');
+    const tt = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     if (badge) badge.hidden = !f.model;
     if (play) play.hidden = mode !== 'modelled' || reduce;
     const cls = classPhrase();
     if (lede){
       lede.textContent = f.model
-        ? 'Fitted battery-electric share of ' + cls + ', ' + monthLabel(f.key) + '. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.'
-        : 'Observed trailing-12-month share of ' + cls + ' that are battery-electric, to ' + monthLabel(f.key) + '. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.';
+        ? tt('shares.lede.model', 'Fitted battery-electric share of {class}, {month}. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.').replace('{class}', cls).replace('{month}', monthLabel(f.key))
+        : tt('shares.lede.obs', 'Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.').replace('{class}', cls).replace('{month}', monthLabel(f.key));
     }
     if (legend){
       legend.innerHTML = f.model
-        ? '<span><i class="sw sh-bev"></i>Battery electric, fitted</span><span><i class="sw sh-phev"></i>Plug-in, the gap</span><span><i class="sw sh-rest"></i>ICE, fitted</span>'
-        : '<span><i class="sw sh-bev"></i>Battery electric</span><span><i class="sw sh-phev"></i>Plug-in hybrid</span><span><i class="sw sh-rest"></i>The rest</span>';
+        ? '<span><i class="sw sh-bev"></i>' + tt('legend.bev.fit', 'Battery electric, fitted') + '</span><span><i class="sw sh-phev"></i>' + tt('legend.phev.fit', 'Plug-in, the gap') + '</span><span><i class="sw sh-rest"></i>' + tt('legend.rest.fit', 'ICE, fitted') + '</span>'
+        : '<span><i class="sw sh-bev"></i>' + tt('legend.bev', 'Battery electric') + '</span><span><i class="sw sh-phev"></i>' + tt('legend.phev', 'Plug-in hybrid') + '</span><span><i class="sw sh-rest"></i>' + tt('legend.rest', 'The rest') + '</span>';
     }
     const slider = $('sharesMonth');
     if (slider) slider.setAttribute('aria-valuetext', monthLabel(f.key) + (f.model ? ', modelled extrapolation' : ', observed'));
     const monthLab = $('sharesMonthLab');
-    if (monthLab) monthLab.textContent = 'Month · ' + monthLabel(f.key);
+    if (monthLab) monthLab.textContent = (tt('label.month', 'Month')) + ' · ' + monthLabel(f.key);
     const nLag = f.rows.filter(r => !r.current).length;
     const note = $('sharesNote');
     if (note){
@@ -10419,6 +11007,28 @@ function enhanceMultiSelect(sel){
     return '<img class="rank-flag sh-flag" alt="" src="' + src + '">';
   }
 
+  function policyHtml(country){
+    const rec = (POLICY && POLICY.countries && POLICY.countries[country]) || null;
+    const incentive = rec && rec.incentives;
+    const charging = rec && rec.charging;
+    let body = '';
+    if (incentive){
+      body += '<p>' + escPolicy(incentive);
+      if (rec.url && rec.source) body += ' <a href="' + escPolicy(rec.url) + '" target="_blank" rel="noopener">' + escPolicy(rec.source) + '</a>';
+      else if (rec.source) body += ' (' + escPolicy(rec.source) + ')';
+      if (rec.as_of) body += ' <span class="sh-policy-asof">As of ' + escPolicy(rec.as_of) + '</span>';
+      body += '</p>';
+    } else {
+      body += '<p>' + ((window.__bevT && window.__bevT('policy.incentives.unknown')) || 'Incentives: unknown.') + '</p>';
+    }
+    if (charging) body += '<p>' + escPolicy(charging) + '</p>';
+    else body += '<p>' + ((window.__bevT && window.__bevT('policy.charging.unknown')) || 'Charging: unknown.') + '</p>';
+    const empty = !incentive && !charging;
+    return '<details class="sh-policy' + (empty ? ' is-empty' : '') + '"><summary>' + ((window.__bevT && window.__bevT('policy')) || 'Policy') + '</summary>' + body + '</details>';
+  }
+  function escPolicy(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
   function draw(){
     const mount = $('sharesMount');
     if (!mount || !DATA) return;
@@ -10435,10 +11045,20 @@ function enhanceMultiSelect(sel){
         ? compactVariantLabel(vkey, [...selectedVariants()])
         : variantLabelOf(r.c);
       const more = (asOf ? 'As of ' + asOf : '');
+      const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
+      // "est." when this window's BEV holds an estimated part (shares.json `est`
+      // ranges of window ends, from the CSV notes "BEV incl. est. N").
+      const T = k => (window.__bevT && window.__bevT(k)) || '';
+      const estHit = Array.isArray(r.c.est) && r.c.est.some(rg => r.asOf >= rg[0] && r.asOf <= rg[1]);
+      const estMark = estHit
+        ? ' <abbr class="sh-est" title="' + esc(T('shares.est.tip') || 'This window\'s BEV share includes an estimated part.') + '">' + esc(T('shares.est') || 'est.') + '</abbr>'
+        : '';
       const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(rankNbsp(r.c.country))
+        + dagger + estMark
         + (showVar ? '<span class="sh-variant rank-variant">' + esc(compact) + '</span>' : '')
         + '</span>'
-        + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '');
+        + (more ? '<div class="rank-row-more">' + esc(more) + '</div>' : '')
+        + policyHtml(r.c.country);
       body += '<tr data-country="' + esc(r.c.country) + '" data-variant="' + esc(vkey) + '">'
         + '<td class="rank-num sh-num">' + (i+1) + '</td>'
         + '<td>' + countryCell + '</td>'
@@ -10467,13 +11087,14 @@ function enhanceMultiSelect(sel){
       }
     }
     const aria = 'Trailing-12-month battery-electric share of ' + classPhrase();
+    const tht = (k, fb) => (window.__bevT && window.__bevT(k)) || fb;
     mount.innerHTML = '<table class="tablecard__table rank-table" aria-label="' + esc(aria) + '"><thead><tr>'
       + '<th class="rank-num sh-num" scope="col">#</th>'
-      + th('country', '', 'Country')
-      + '<th scope="col">Share</th>'
+      + th('country', '', tht('th.country', 'Country'))
+      + '<th scope="col">' + tht('th.share', 'Share') + '</th>'
       + th('bev', 'sh-num', 'BEV')
-      + th('asOf', 'rank-col-secondary', 'As of')
-      + '<th scope="col">Tags</th>'
+      + th('asOf', 'rank-col-secondary', tht('th.asof', 'As of'))
+      + '<th scope="col">' + tht('th.tags', 'Tags') + '</th>'
       + '</tr></thead><tbody>' + pins + body + '</tbody></table>'
       + (aggNote ? '<p id="sharesAggNote">' + esc(aggNote) + '</p>' : '');
     mount.querySelectorAll('th.sortable').forEach(el => {
@@ -10489,6 +11110,10 @@ function enhanceMultiSelect(sel){
     }
     if (typeof window.__bevMarkRankHome === 'function') {
       try { window.__bevMarkRankHome(mount); } catch (e) {}
+    }
+    if (typeof renderUsedInWholeNote === 'function') {
+      renderUsedInWholeNote(document.getElementById('sharesUsedNote'),
+        f.rows.map(r => ({ country: r.c.country, variant: variantOf(r.c) })));
     }
   }
 
@@ -10681,6 +11306,103 @@ function enhanceMultiSelect(sel){
       // setInterval, not rAF: headless WebKit and background tabs starve rAF.
       if (!playTimer) playTimer = setInterval(playStep, 250);
     });
+    function homeName(){
+      if (typeof window.__bevRankHomeName === 'function'){
+        try { return window.__bevRankHomeName() || ''; } catch (e) {}
+      }
+      if (typeof window.__bevHomeCountry === 'function'){
+        try { return window.__bevHomeCountry() || ''; } catch (e) {}
+      }
+      return '';
+    }
+    function slugOf(country){
+      if (typeof SOURCE_PAGES !== 'undefined' && SOURCE_PAGES[country]) return SOURCE_PAGES[country];
+      return String(country||'').toLowerCase().replace(/['']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    }
+    function citeLine(){
+      // Always English: the cards are English even when the UI is German.
+      if (typeof window.__bevCiteEn === 'function') return window.__bevCiteEn();
+      return 'Source: Raphael Wellmann, BEV Trajectory Gallery. Charts and fits CC BY 4.0. Figures: national sources.';
+    }
+    function fmtPct(v){
+      return (Math.round((v||0)*1000)/10).toFixed(1) + '%';
+    }
+    function rankedRows(){
+      const rows = ((frame().rows) || []).slice();
+      rows.sort((a, b) => (b.bev || 0) - (a.bev || 0) || a.c.country.localeCompare(b.c.country));
+      return rows;
+    }
+    function cardPayload(){
+      const f = frame();
+      const rows = rankedRows();
+      const home = homeName();
+      const homeRow = rows.find(r => r.c && r.c.country === home) || rows[0];
+      if (!homeRow) return null;
+      function aggregatePct(kind){
+        try {
+          const members = kind === 'EU' ? window.__bevEuMembers : window.__bevWorldMembers;
+          if (!members || !members.length || typeof window.__bevWeightedTtm !== 'function') return null;
+          const v = window.__bevWeightedTtm(members, 'whole');
+          if (!isFinite(v)) return null;
+          return fmtPct(v);
+        } catch (e) { return null; }
+      }
+      const worldTile = document.getElementById('standingsHeroWorld');
+      const euTile = document.getElementById('standingsHeroEu');
+      const worldTxt = (!f.model && aggregatePct('World')) || (worldTile && !worldTile.hidden ? ((worldTile.innerText.match(/(\d+[\.,]\d+\s*%)/)||[])[1]||null) : null);
+      const euTxt = (!f.model && aggregatePct('EU')) || (euTile && !euTile.hidden ? ((euTile.innerText.match(/(\d+[\.,]\d+\s*%)/)||[])[1]||null) : null);
+      const slug = slugOf(homeRow.c.country);
+      const hasBrief = typeof SOURCE_PAGES !== 'undefined' && SOURCE_PAGES[homeRow.c.country];
+      return {
+        country: homeRow.c.country,
+        flagSrc: sharesCardFlagUrl(homeRow.c.flag),
+        bev: homeRow.bev, phev: homeRow.phev,
+        asOf: (typeof monthLabel === 'function' ? monthLabel(f.key) : f.key),
+        rank: rows.indexOf(homeRow) + 1,
+        total: rows.length,
+        world: worldTxt, eu: euTxt,
+        modelled: !!f.model,
+        briefUrl: hasBrief
+          ? ('https://leraffl.github.io/LeRaffl-Gallery/sources/flyer/' + slug + '.html')
+          : 'https://leraffl.github.io/LeRaffl-Gallery/#shares',
+        cite: citeLine()
+      };
+    }
+    function standingsPayload(){
+      const f = frame();
+      const rows = rankedRows();
+      const home = homeName();
+      const take = [];
+      rows.forEach((r, i) => {
+        if (i < 10 || (r.c && r.c.country === home)) {
+          take.push({
+            rank: i + 1,
+            country: r.c.country,
+            flagSrc: sharesCardFlagUrl(r.c.flag),
+            bev: r.bev, phev: r.phev,
+            isHome: r.c.country === home
+          });
+        }
+      });
+      return {
+        asOf: (typeof monthLabel === 'function' ? monthLabel(f.key) : f.key),
+        modelled: !!f.model,
+        rows: take,
+        cite: citeLine()
+      };
+    }
+    const btnC = $('exportSharesCountryPng');
+    const btnS = $('exportSharesStandingsPng');
+    if (btnC) btnC.addEventListener('click', () => {
+      const p = cardPayload(); if (!p) return;
+      renderSharesCountryCard(p).then(cv => downloadSharesCard(cv, 'bev-share-' + (p.country||'country').toLowerCase().replace(/\s+/g,'-') + '.png'));
+    });
+    if (btnS) btnS.addEventListener('click', () => {
+      const p = standingsPayload();
+      renderSharesStandingsCard(p).then(cv => downloadSharesCard(cv, 'bev-standings.png'));
+    });
+    window.__bevSharesCardPayload = cardPayload;
+    window.__bevSharesStandingsPayload = standingsPayload;
     draw();
   }
 
@@ -10703,9 +11425,47 @@ function enhanceMultiSelect(sel){
         .then(init)
         .catch(() => next(i + 1));
     })(0);
+    const policyUrls = [
+      new URL('sources/policy-context.json', location.href).href,
+      'sources/policy-context.json',
+    ];
+    (function nextPolicy(i){
+      if (i >= policyUrls.length) return;
+      fetch(policyUrls[i], { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(j => { POLICY = j || { countries: {} }; if (DATA) draw(); })
+        .catch(() => nextPolicy(i + 1));
+    })(0);
   }
+  window.addEventListener('bev-lang', function(){ if (DATA) draw(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
+})();
+
+
+(function(){
+  const mq = window.matchMedia('(max-width: 390px)');
+  function apply(){
+    document.querySelectorAll('details.rank-filters').forEach(d => {
+      if (mq.matches){
+        if (!d.hasAttribute('data-user')) d.open = false;
+      } else {
+        d.open = true;
+      }
+    });
+  }
+  function wire(){
+    document.querySelectorAll('details.rank-filters').forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (mq.matches) d.setAttribute('data-user', '1');
+      });
+    });
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
 })();
 
 function renderThresholds(csvText){
@@ -11041,7 +11801,7 @@ renderTable();
     return k*invLambda*Math.pow(u,k-1)*Math.exp(-Math.pow(u,k)); 
   }
   function yx(r,y){ const v1=normNumber(r.v1), v2=normNumber(r.v2), t0=getT0Years(r); const res=inv_x_years(y,v1,v2,t0); return (res&&isFinite(res.x))?res.x:NaN; }
-  function fmtYearsMonths(dYears){ if(!isFinite(dYears)) return '—'; const totalM=Math.round(Math.abs(dYears)*12); const years=Math.floor(totalM/12); const months=totalM%12; const parts=[]; if(years) parts.push(`${years}y`); if(months||!years) parts.push(`${months}m`); return parts.join('\u00A0');}
+  function fmtYearsMonths(dYears){ if(!isFinite(dYears)) return '—'; const totalM=Math.round(Math.abs(dYears)*12); const years=Math.floor(totalM/12); const months=totalM%12; const parts=[]; if(years) parts.push(`${years}y`); if(months||!years) parts.push(`${months}m`); return parts.join(' ');}
   function makeVariantOptions(rows){ const rawBases=new Set(); rows.forEach(r=>{ const p=extractVariantParts(r.variant||''); if(p.base) rawBases.add(p.base); }); const sel=document.getElementById('variantMultiD'); sel.innerHTML=''; const seen=new Set(); [...rawBases].sort((a,b)=>a.localeCompare(b)).forEach(base=>{ const canon=normalizeBase(base); if(!canon||seen.has(canon)) return; if(isHiddenLeftoverVariant(canon)||isHiddenLeftoverVariant(base)) return; seen.add(canon); const opt=document.createElement('option'); opt.value=canon; opt.textContent=displayLabelFromBase(base); if(canon==='whole') opt.selected=true; sel.appendChild(opt); }); enhanceMultiSelect(sel); }
   function computeDurations(rows){ const fromPct=Math.max(1,Math.min(98,Number(document.getElementById('customFrom').value)||25)); const toPct=Math.max(fromPct+1,Math.min(99,Number(document.getElementById('customTo').value)||75)); function normDur(d){ if(!isFinite(d)) return {text:'—',val:null}; return {text:fmtYearsMonths(d),val:d}; } const NO_TRANS='shows no transition'; return rows.filter(r=>!rowIsUnreliableFit(r)).map(r=>{ const noTransition = rowHasNoTransition(r); const x10=yx(r,0.10), x20=yx(r,0.20), x80=yx(r,0.80), x90=yx(r,0.90); const xf=yx(r,fromPct/100), xt=yx(r,toPct/100); const d2080=normDur(x80-x20); const d1090=normDur(x90-x10); const dC=normDur(xt-xf); const sNum=slopeAtInflection(r.v1,r.v2); const speedText = noTransition ? NO_TRANS : (isFinite(sNum)?((sNum*100).toFixed(2)+' pp/year'):'—'); const speedVal  = (noTransition || !isFinite(sNum)) ? null : sNum; const p=extractVariantParts(r.variant||''); return { country:r.country||'', variant:r.variant||'', variantBaseCanonical:normalizeBase(p.base||''), d2080_text:noTransition?NO_TRANS:d2080.text,_d2080:noTransition?null:d2080.val, d1090_text:noTransition?NO_TRANS:d1090.text,_d1090:noTransition?null:d1090.val, dC_text:noTransition?NO_TRANS:dC.text,_dC:noTransition?null:dC.val, speed_text:speedText, _speed:speedVal, _noTrans:noTransition, data_per:getDataPer(r), _periodSort:Date.parse((getDataPer(r)||'')+'-01')||0 }; }); }
   function renderDurations(rows){
@@ -16030,11 +16790,11 @@ const FAQ_DATA = [
       'All three assume the S-curve shape is right. They do not cover a policy shock or a stall that changes the shape. A fit the gallery marks as <em>Volatile curve</em> or <em>Unreliable fit</em> gets no band, and neither does a series whose data keep deviating from the curve in one direction for years (a poor fit) or one that is too short (fewer than 48 data points) — the note under the chart says which. For a group (EU, Big Markets, \u2026) the members\u2019 bands are combined as if they were independent, which is exact for one country and an approximation for groups. The bands are shown for BEV only, and in Compare only with up to three series.',
       'The full explanation, the maths and how the bands were tested: <a href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener">docs/architecture/44-uncertainty-bands.md</a>.'
     ] },
-  { tag: 'general', label: 'General', q: 'What is the approx. 90 % band around World and EU?',
+  { tag: 'general', label: 'General', q: 'What is the approx. range around World and EU?',
     answers: [
-      'An <b>approximate 90 % band</b> around the live World and EU aggregates — on the Trends hero (shaded around those two curves), in Shares in Modelled mode (a quiet range on the pinned World and EU rows), and on the Standings summary for World as a small range next to the observed TTM. It is labelled approximate on purpose: it is not a formal profile-likelihood CI of a world fit.',
-      '<b>Fit uncertainty.</b> For the modelled curve it reuses the existing per-country 95 % confidence bands (the same files Builder and Compare use), scales them to 90 %, and combines them with the same volume weights as the aggregate, treating members as independent — the same combination already used for an EU or World group in Builder.',
-      '<b>Coverage uncertainty.</b> The catalogued New Cars weights cover only part of the 2025 world passenger-car market (the same ~91.7 million figure the Builder already prints, today a little under 80 %). The uncatalogued share is placed at 0 % on the low side and at the 90th percentile of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero there.',
+      'An <b>approximate range</b> around the live World and EU aggregates — on the Trends hero (shaded around those two curves), in Shares in Modelled mode (a quiet range on the pinned World and EU rows), and on the Standings summary for World as a small range next to the observed TTM. It is called a range, not a 90% band, on purpose: only the fit part is a 90% interval; the coverage part is a deterministic bound (0% to the 90th percentile of catalogued countries for the uncatalogued market), so the whole is not a confidence interval of a world fit.',
+      '<b>Fit uncertainty.</b> For the modelled curve it reuses the existing per-country 95% confidence bands (the same files Builder and Compare use), scales them to 90%, and combines them with the same volume weights as the aggregate, treating members as independent — the same combination already used for an EU or World group in Builder.',
+      '<b>Coverage uncertainty.</b> The catalogued New Cars weights cover only part of the 2025 world passenger-car market (the same ~91.7 million figure the Builder already prints, today a little under 80%). The uncatalogued share is placed at 0% on the low side and at the 90th percentile of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero there. This part is a bound, not a probability.',
       '<b>Observed TTM</b> (the Standings number) has no fit uncertainty, only coverage. If that coverage bound is narrower than 0.3 percentage points it is omitted. World is wide enough to show; EU typically is not.',
       'The full write-up: <a href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener">docs/architecture/44-uncertainty-bands.md</a>, section 11.'
     ] },
@@ -16691,7 +17451,9 @@ function wmYearFmt(yearFrac){
   if (!isFinite(yearFrac)) return '—';
   const y = Math.floor(yearFrac);
   const m = Math.min(12, Math.max(1, Math.floor((yearFrac - y) * 12) + 1));
-  return `${y}-${String(m).padStart(2,'0')}`;
+  const key = y + '-' + String(m).padStart(2,'0');
+  if (typeof window.__bevMonthLabel === 'function') return window.__bevMonthLabel(key);
+  return key;
 }
 
 function wmDurationFmt(years){
@@ -19288,7 +20050,7 @@ document.addEventListener('click', (e) => {
       '<b>Steps</b> observed trailing-12-month (TTM) BEV share — the share of new cars registered that are battery-electric — for Norway, China and the highlighted market, each dated at the '+
       '<b>centre</b> of its twelve-month window — which is why they end about half a year before the dotted '+
       '&ldquo;latest data&rdquo; line. <b>Solid</b> fitted trajectory, <b>dashed</b> projection. '+
-      (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. 90&nbsp;% band</b> — member-curve uncertainty, plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
+      (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. range</b> — member-curve uncertainty (90%), plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
       'Sources: '+(srcs.length===1?esc(srcs[0]):'national ministries')+
       (latest?' · Data through '+esc(monthName(latest)):'')+
       ' · Generalized S-curve fit.';
@@ -19620,9 +20382,10 @@ document.addEventListener('click', (e) => {
       if (sel.value) setCountry('');
       chips.forEach(c => { c.checked = false; });
       const searchEl = $('search'); if (searchEl && searchEl.value) searchEl.value = '';
-      // Types default = all four chart types on (TYPE_ORDER).
-      TYPE_ORDER.forEach(v => { const c = typeChecks.find(x => x.value === v); if (c) c.checked = true; });
+      // Types default = the BEV trajectory only (GALLERY_TYPE_DEFAULT).
+      TYPE_ORDER.forEach(v => { const c = typeChecks.find(x => x.value === v); if (c) c.checked = GALLERY_TYPE_DEFAULT.includes(v); });
       const lo = $('latestOnly'); if (lo) lo.checked = true;
+      const nco = $('newCarsOnly'); if (nco) nco.checked = true;
       fire(ps);                          // one re-render for everything
       $('search').focus({ preventScroll: true });
     };
@@ -19644,8 +20407,9 @@ document.addEventListener('click', (e) => {
       });
       const on = chips.filter(c => c.checked), ps = $('periodSelect'), lo = $('latestOnly');
       // Badge: settings folded away under "More filters" that differ from
-      // the default (a month picked, Latest only switched off).
-      const hiddenN = (ps.value ? 1 : 0) + (lo.checked ? 0 : 1);
+      // the default (a month picked, Latest only off, New Cars only off).
+      const nco = $('newCarsOnly');
+      const hiddenN = (ps.value ? 1 : 0) + (lo.checked ? 0 : 1) + (nco && !nco.checked ? 1 : 0);
       badge.textContent = hiddenN; badge.hidden = !hiddenN; clearBtn.hidden = !hiddenN;
       badge.setAttribute('aria-label', `${hiddenN} changed`);
       const rg = regionSel && regionSel.value;
@@ -19653,19 +20417,24 @@ document.addEventListener('click', (e) => {
       const searchEl = $('search');
       const searchQ = searchEl ? searchEl.value.trim() : '';
       const typeBoxes = TYPE_ORDER.map(v => typeChecks.find(x => x.value === v)).filter(Boolean);
-      const typesOff = typeBoxes.filter(c => !c.checked);
+      const typesDiffer = typeBoxes.some(c => c.checked !== GALLERY_TYPE_DEFAULT.includes(c.value));
       const loOff = !!(lo && !lo.checked);
+      const ncoOff = !!(nco && !nco.checked);
       const n = on.length + (ps.value ? 1 : 0) + (rg ? 1 : 0) + (cv ? 1 : 0)
-        + (searchQ ? 1 : 0) + (typesOff.length ? 1 : 0) + (loOff ? 1 : 0);
+        + (searchQ ? 1 : 0) + (typesDiffer ? 1 : 0) + (loOff ? 1 : 0) + (ncoOff ? 1 : 0);
       bar.replaceChildren();
       if (rg) bar.append(mk('Region: ' + regionSel.options[regionSel.selectedIndex].textContent, () => { regionSel.value = ''; fire(regionSel); }));
       if (cv) bar.append(mk('Country: ' + cv, () => { setCountry(''); }));
       if (searchQ) bar.append(mk('Search: ' + searchQ, () => { searchEl.value = ''; fire(ps); }));
-      if (typesOff.length) {
-        const lab = 'Types (−' + typesOff.map(c => c.parentNode.textContent.trim()).join(', −') + ')';
-        bar.append(mk(lab, () => { typeBoxes.forEach(c => { c.checked = true; }); fire(ps); }));
+      if (typesDiffer) {
+        const onTypes = typeBoxes.filter(c => c.checked);
+        const lab = onTypes.length
+          ? ('Types: ' + onTypes.map(c => c.parentNode.textContent.trim()).join(', '))
+          : 'Types: none';
+        bar.append(mk(lab, () => { typeBoxes.forEach(c => { c.checked = GALLERY_TYPE_DEFAULT.includes(c.value); }); fire(ps); }));
       }
       if (loOff) bar.append(mk('Latest only: off', () => { lo.checked = true; fire(lo); }));
+      if (ncoOff) bar.append(mk('New Cars only: off', () => { nco.checked = true; fire(nco); }));
       if (ps.value) bar.append(mk('Month: ' + ps.options[ps.selectedIndex].textContent, () => { ps.value = ''; fire(ps); }));
       on.forEach(c => { const b = mk(labelOf(c), () => { c.checked = false; fire(c); c.focus({ preventScroll: true }); });
         b.dataset.tone = c.parentNode.dataset.tone; bar.append(b); });
@@ -19681,7 +20450,7 @@ document.addEventListener('click', (e) => {
     }
     clearBtn.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
-      const ps = $('periodSelect'), lo = $('latestOnly'); ps.value = ''; lo.checked = true; fire(lo);
+      const ps = $('periodSelect'), lo = $('latestOnly'), nco2 = $('newCarsOnly'); ps.value = ''; lo.checked = true; if (nco2) nco2.checked = true; fire(lo);
     });
     if (window.__fxRefresh) window.__fxRefresh();
   });
