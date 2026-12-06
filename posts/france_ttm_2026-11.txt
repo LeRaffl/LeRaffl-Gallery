@@ -1,0 +1,11 @@
+🇫🇷 France - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++13.6pp  BEV   (19.0% → 32.6%)
+−0.7pp  PHEV  (7.0% → 6.4%)
+−2.2pp  HEV   (43.1% → 40.9%)
+−10.8pp  ICE   (30.9% → 20.1%)
+
+PHEV peaked at 8.4% in 2024-12 (declining for 23 months).
+HEV peaked at 43.9% in 2026-03 (declining for 8 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-04.

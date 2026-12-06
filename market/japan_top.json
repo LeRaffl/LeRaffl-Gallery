@@ -3,174 +3,174 @@
  "country": "Japan",
  "variant": "Whole",
  "source": "JADA",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
   "from": "2026-01",
-  "to": "2026-10",
-  "months": 10
+  "to": "2026-11",
+  "months": 11
  },
- "total_registrations": 2204125,
+ "total_registrations": 2400775,
  "unit": "registrations (brand = JADA maker row; imports are one row; no models published)",
  "classes": {
   "BEV": {
-   "units": 95614,
-   "share_of_market": 0.04338,
+   "units": 108190,
+   "share_of_market": 0.04506,
    "brands": [
     {
      "brand": "IMPORTS (ALL BRANDS)",
-     "units": 39045,
-     "share_of_class": 0.4084
+     "units": 44934,
+     "share_of_class": 0.4153
     },
     {
      "brand": "TOYOTA",
-     "units": 27549,
-     "share_of_class": 0.2881
+     "units": 30607,
+     "share_of_class": 0.2829
     },
     {
      "brand": "NISSAN",
-     "units": 17485,
-     "share_of_class": 0.1829
+     "units": 18770,
+     "share_of_class": 0.1735
     },
     {
      "brand": "HONDA",
-     "units": 7176,
-     "share_of_class": 0.0751
+     "units": 8847,
+     "share_of_class": 0.0818
     },
     {
      "brand": "SUBARU",
-     "units": 4359,
-     "share_of_class": 0.0456
+     "units": 5032,
+     "share_of_class": 0.0465
     }
    ],
    "models": []
   },
   "PHEV": {
-   "units": 39376,
-   "share_of_market": 0.01786,
+   "units": 44500,
+   "share_of_market": 0.01854,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 24017,
-     "share_of_class": 0.6099
+     "units": 27993,
+     "share_of_class": 0.6291
     },
     {
      "brand": "IMPORTS (ALL BRANDS)",
-     "units": 7831,
-     "share_of_class": 0.1989
+     "units": 8384,
+     "share_of_class": 0.1884
     },
     {
      "brand": "MITSUBISHI",
-     "units": 7364,
-     "share_of_class": 0.187
+     "units": 7946,
+     "share_of_class": 0.1786
     },
     {
      "brand": "MAZDA",
-     "units": 164,
-     "share_of_class": 0.0042
+     "units": 177,
+     "share_of_class": 0.004
     }
    ],
    "models": []
   },
   "HEV": {
-   "units": 1351861,
-   "share_of_market": 0.61333,
+   "units": 1472934,
+   "share_of_market": 0.61352,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 744391,
-     "share_of_class": 0.5506
+     "units": 810413,
+     "share_of_class": 0.5502
     },
     {
      "brand": "HONDA",
-     "units": 196975,
-     "share_of_class": 0.1457
+     "units": 212712,
+     "share_of_class": 0.1444
     },
     {
      "brand": "NISSAN",
-     "units": 134063,
-     "share_of_class": 0.0992
+     "units": 146607,
+     "share_of_class": 0.0995
     },
     {
      "brand": "IMPORTS (ALL BRANDS)",
-     "units": 105920,
-     "share_of_class": 0.0784
+     "units": 115641,
+     "share_of_class": 0.0785
     },
     {
      "brand": "SUZUKI",
-     "units": 79884,
-     "share_of_class": 0.0591
+     "units": 87400,
+     "share_of_class": 0.0593
     },
     {
      "brand": "SUBARU",
-     "units": 41582,
-     "share_of_class": 0.0308
+     "units": 46680,
+     "share_of_class": 0.0317
     },
     {
      "brand": "MAZDA",
-     "units": 34951,
-     "share_of_class": 0.0259
+     "units": 38952,
+     "share_of_class": 0.0264
     },
     {
      "brand": "DAIHATSU",
-     "units": 8874,
-     "share_of_class": 0.0066
+     "units": 8921,
+     "share_of_class": 0.0061
     },
     {
      "brand": "MITSUBISHI",
-     "units": 5221,
-     "share_of_class": 0.0039
+     "units": 5608,
+     "share_of_class": 0.0038
     }
    ],
    "models": []
   },
   "PETROL": {
-   "units": 631019,
-   "share_of_market": 0.28629,
+   "units": 683782,
+   "share_of_market": 0.28482,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 309520,
-     "share_of_class": 0.4905
+     "units": 332770,
+     "share_of_class": 0.4867
     },
     {
      "brand": "IMPORTS (ALL BRANDS)",
-     "units": 129951,
-     "share_of_class": 0.2059
+     "units": 143971,
+     "share_of_class": 0.2106
     },
     {
      "brand": "HONDA",
-     "units": 71685,
-     "share_of_class": 0.1136
+     "units": 77842,
+     "share_of_class": 0.1138
     },
     {
      "brand": "MAZDA",
-     "units": 37967,
-     "share_of_class": 0.0602
+     "units": 40594,
+     "share_of_class": 0.0594
     },
     {
      "brand": "SUBARU",
-     "units": 32805,
-     "share_of_class": 0.052
+     "units": 35516,
+     "share_of_class": 0.0519
     },
     {
      "brand": "NISSAN",
-     "units": 17262,
-     "share_of_class": 0.0274
+     "units": 18313,
+     "share_of_class": 0.0268
     },
     {
      "brand": "SUZUKI",
-     "units": 14922,
-     "share_of_class": 0.0236
+     "units": 16939,
+     "share_of_class": 0.0248
     },
     {
      "brand": "DAIHATSU",
-     "units": 13297,
-     "share_of_class": 0.0211
+     "units": 14146,
+     "share_of_class": 0.0207
     },
     {
      "brand": "MITSUBISHI",
-     "units": 3609,
-     "share_of_class": 0.0057
+     "units": 3690,
+     "share_of_class": 0.0054
     },
     {
      "brand": "ISUZU",
@@ -181,34 +181,230 @@
    "models": []
   },
   "DIESEL": {
-   "units": 85843,
-   "share_of_market": 0.03895,
+   "units": 90930,
+   "share_of_market": 0.03788,
    "brands": [
     {
      "brand": "MITSUBISHI",
-     "units": 28240,
-     "share_of_class": 0.329
+     "units": 30498,
+     "share_of_class": 0.3354
     },
     {
      "brand": "IMPORTS (ALL BRANDS)",
-     "units": 21834,
-     "share_of_class": 0.2543
+     "units": 23632,
+     "share_of_class": 0.2599
     },
     {
      "brand": "MAZDA",
-     "units": 18577,
-     "share_of_class": 0.2164
+     "units": 19193,
+     "share_of_class": 0.2111
     },
     {
      "brand": "TOYOTA",
-     "units": 17192,
-     "share_of_class": 0.2003
+     "units": 17607,
+     "share_of_class": 0.1936
     }
    ],
    "models": []
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 196650,
+   "classes": {
+    "BEV": {
+     "units": 12576,
+     "share_of_market": 0.06395,
+     "brands": [
+      {
+       "brand": "IMPORTS (ALL BRANDS)",
+       "units": 5889,
+       "share_of_class": 0.4683
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 3058,
+       "share_of_class": 0.2432
+      },
+      {
+       "brand": "HONDA",
+       "units": 1671,
+       "share_of_class": 0.1329
+      },
+      {
+       "brand": "NISSAN",
+       "units": 1285,
+       "share_of_class": 0.1022
+      },
+      {
+       "brand": "SUBARU",
+       "units": 673,
+       "share_of_class": 0.0535
+      }
+     ],
+     "models": []
+    },
+    "PHEV": {
+     "units": 5124,
+     "share_of_market": 0.02606,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 3976,
+       "share_of_class": 0.776
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 582,
+       "share_of_class": 0.1136
+      },
+      {
+       "brand": "IMPORTS (ALL BRANDS)",
+       "units": 553,
+       "share_of_class": 0.1079
+      },
+      {
+       "brand": "MAZDA",
+       "units": 13,
+       "share_of_class": 0.0025
+      }
+     ],
+     "models": []
+    },
+    "HEV": {
+     "units": 121073,
+     "share_of_market": 0.61568,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 66022,
+       "share_of_class": 0.5453
+      },
+      {
+       "brand": "HONDA",
+       "units": 15737,
+       "share_of_class": 0.13
+      },
+      {
+       "brand": "NISSAN",
+       "units": 12544,
+       "share_of_class": 0.1036
+      },
+      {
+       "brand": "IMPORTS (ALL BRANDS)",
+       "units": 9721,
+       "share_of_class": 0.0803
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 7516,
+       "share_of_class": 0.0621
+      },
+      {
+       "brand": "SUBARU",
+       "units": 5098,
+       "share_of_class": 0.0421
+      },
+      {
+       "brand": "MAZDA",
+       "units": 4001,
+       "share_of_class": 0.033
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 387,
+       "share_of_class": 0.0032
+      },
+      {
+       "brand": "DAIHATSU",
+       "units": 47,
+       "share_of_class": 0.0004
+      }
+     ],
+     "models": []
+    },
+    "PETROL": {
+     "units": 52763,
+     "share_of_market": 0.26831,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 23250,
+       "share_of_class": 0.4406
+      },
+      {
+       "brand": "IMPORTS (ALL BRANDS)",
+       "units": 14020,
+       "share_of_class": 0.2657
+      },
+      {
+       "brand": "HONDA",
+       "units": 6157,
+       "share_of_class": 0.1167
+      },
+      {
+       "brand": "SUBARU",
+       "units": 2711,
+       "share_of_class": 0.0514
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2627,
+       "share_of_class": 0.0498
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 2017,
+       "share_of_class": 0.0382
+      },
+      {
+       "brand": "NISSAN",
+       "units": 1051,
+       "share_of_class": 0.0199
+      },
+      {
+       "brand": "DAIHATSU",
+       "units": 849,
+       "share_of_class": 0.0161
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 81,
+       "share_of_class": 0.0015
+      }
+     ],
+     "models": []
+    },
+    "DIESEL": {
+     "units": 5087,
+     "share_of_market": 0.02587,
+     "brands": [
+      {
+       "brand": "MITSUBISHI",
+       "units": 2258,
+       "share_of_class": 0.4439
+      },
+      {
+       "brand": "IMPORTS (ALL BRANDS)",
+       "units": 1798,
+       "share_of_class": 0.3534
+      },
+      {
+       "brand": "MAZDA",
+       "units": 616,
+       "share_of_class": 0.1211
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 415,
+       "share_of_class": 0.0816
+      }
+     ],
+     "models": []
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 216757,

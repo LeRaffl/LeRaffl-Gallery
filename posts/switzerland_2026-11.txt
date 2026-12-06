@@ -1,0 +1,9 @@
+🇨🇭 Switzerland - November 26 - BEV Trajectory
+34.8% BEV
+12.4% PHEV
+52.7% ICE (of which 33.3%p were HEV)
+
+Trailing 12 months are:
+28.3% BEV
+12.1% PHEV
+59.6% ICE (of which 35.0%p were HEV)

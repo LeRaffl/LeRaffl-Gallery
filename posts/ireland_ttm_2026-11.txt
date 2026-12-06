@@ -1,0 +1,9 @@
+🇮🇪 Ireland - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++8.9pp  BEV   (19.0% → 27.9%)
++0.4pp  PHEV  (15.1% → 15.5%)
++1.2pp  HEV   (23.7% → 24.9%)
+−10.5pp  ICE   (42.2% → 31.7%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-02.

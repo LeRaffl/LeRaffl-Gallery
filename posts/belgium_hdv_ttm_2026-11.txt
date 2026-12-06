@@ -1,0 +1,6 @@
+🇧🇪 Belgium (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.6pp  BEV   (3.8% → 3.2%)
+−0.0pp  PHEV  (0.0% → 0.0%)
++0.6pp  ICE   (96.2% → 96.8%)
