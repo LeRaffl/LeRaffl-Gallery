@@ -1,0 +1,6 @@
+🇫🇮 Finland (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.2pp  BEV   (3.0% → 3.2%)
++0.3pp  PHEV  (0.0% → 0.3%)
+−0.5pp  ICE   (97.0% → 96.5%)

@@ -1,0 +1,7 @@
+🇪🇸 Spain (Rental) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.5pp  BEV   (4.4% → 3.9%)
++2.9pp  PHEV  (8.1% → 11.0%)
++8.5pp  HEV   (39.1% → 47.6%)
+−10.9pp  ICE   (48.4% → 37.5%)

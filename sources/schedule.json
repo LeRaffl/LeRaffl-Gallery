@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-29T17:07:42Z",
- "today": "2026-11-29",
+ "generated": "2026-12-06T13:55:09Z",
+ "today": "2026-12-06",
  "countries": [
   {
    "country": "Albania",
@@ -13,7 +13,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -106,7 +106,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -187,21 +187,21 @@
    "source_url": "https://www.fcai.com.au/",
    "cadence_text": "transcribed by hand each month, once VFACTS publishes",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": null,
    "behind": null,
    "behind_now": 0,
    "status": "manual",
    "automated": false,
    "schedule": null,
-   "last_render": "2026-11-09",
+   "last_render": "2026-12-03",
    "flag": "🇦🇺",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-06",
-     "rows": 81,
+     "rows": 82,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -218,7 +218,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -304,8 +304,8 @@
    "source_url": "https://mobilit.belgium.be/nl/documenten/open-data/wegverkeer/inschrijvingen-van-voertuigen",
    "cadence_text": "daily at 17:10 UTC on the 2nd–20th; DIV writes a month's file on the 2nd of the following month (~16:00 UTC)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -352,54 +352,54 @@
     ],
     "workflow": ".github/workflows/fetch-belgium.yml"
    },
-   "last_render": "2026-11-09",
+   "last_render": "2026-12-03",
    "flag": "🇧🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2013-01",
-     "rows": 166,
+     "rows": 167,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -416,7 +416,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -467,7 +467,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -533,7 +533,7 @@
    "latest_period": "2026-05",
    "expected_period": "2026-05",
    "behind": 0,
-   "behind_now": 5,
+   "behind_now": 6,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -604,7 +604,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -670,10 +670,10 @@
    "cadence_text": "daily cron 11:00 UTC; CPCA publishes the prior month around the 8th–11th",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -747,8 +747,8 @@
    "source_url": "https://www.andi.com.co/Home/Camara/4-automotriz",
    "cadence_text": "daily cron, 5th–25th, 07:30 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -797,14 +797,14 @@
     ],
     "workflow": ".github/workflows/fetch-colombia.yml"
    },
-   "last_render": "2026-11-05",
+   "last_render": "2026-12-03",
    "flag": "🇨🇴",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -821,7 +821,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -887,7 +887,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -950,8 +950,8 @@
    "source_url": "https://download.dataovozidlech.cz/",
    "cadence_text": "twice daily on the 1st–8th — the extract is regenerated on the 1st; one real run a month streams the whole file (one to two hours), every other run reads only the response headers",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -1001,46 +1001,46 @@
     ],
     "workflow": ".github/workflows/fetch-czechia.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-04",
    "flag": "🇨🇿",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2011-01",
-     "rows": 190,
+     "rows": 191,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1055,10 +1055,10 @@
    "cadence_text": "daily cron, 1st–15th, 05:15 UTC",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1152,8 +1152,8 @@
    "source_url": "https://www.datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas&tags=Vehiculos+Nuevos",
    "cadence_text": "twice daily on the 1st–14th — SRI regenerates the current year's file early in the month (August 2026 on Sep 4)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -1196,22 +1196,22 @@
     ],
     "workflow": ".github/workflows/fetch-ecuador.yml"
    },
-   "last_render": "2026-11-04",
+   "last_render": "2026-12-03",
    "flag": "🇪🇨",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1226,10 +1226,10 @@
    "cadence_text": "twice daily (07:05 and 13:05 UTC) on the 1st–15th; the month's workbook is posted in the first days of the next month and never restated",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1339,8 +1339,8 @@
    "source_url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__merek/statfin_merek_pxt_121d.px/",
    "cadence_text": "daily cron, 1st–15th, 04:40 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -1383,54 +1383,54 @@
     ],
     "workflow": ".github/workflows/fetch-finland.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-05",
    "flag": "🇫🇮",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2014-01",
-     "rows": 154,
+     "rows": 155,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1444,9 +1444,9 @@
    "source_url": "https://www.statistiques.developpement-durable.gouv.fr/immatriculation-des-vehicules-routiers",
    "cadence_text": "monthly; SDES publishes the previous month ~3–4 weeks after month-end",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-10",
-   "behind": 0,
+   "behind": -1,
    "behind_now": 0,
    "status": "current",
    "automated": true,
@@ -1487,14 +1487,14 @@
     ],
     "workflow": ".github/workflows/fetch-france.yml"
    },
-   "last_render": "2026-11-04",
+   "last_render": "2026-12-03",
    "flag": "🇫🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2011-01",
-     "rows": 190,
+     "rows": 191,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1511,7 +1511,7 @@
    "latest_period": "2026-08",
    "expected_period": "2026-08",
    "behind": 0,
-   "behind_now": 2,
+   "behind_now": 3,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1576,8 +1576,8 @@
    "source_url": "https://www.kba.de/",
    "cadence_text": "fetched monthly, once KBA publishes the press release (typically the first week)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -1611,14 +1611,14 @@
     ],
     "workflow": ".github/workflows/fetch-germany.yml"
    },
-   "last_render": "2026-11-04",
+   "last_render": "2026-12-03",
    "flag": "🇩🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2012-01",
-     "rows": 178,
+     "rows": 179,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1635,7 +1635,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1709,7 +1709,7 @@
    "latest_period": "2026-09",
    "expected_period": "2026-10",
    "behind": 1,
-   "behind_now": 1,
+   "behind_now": 2,
    "status": "due",
    "automated": true,
    "schedule": {
@@ -1797,7 +1797,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1863,7 +1863,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1929,7 +1929,7 @@
    "latest_period": "2026-09",
    "expected_period": null,
    "behind": null,
-   "behind_now": 1,
+   "behind_now": 2,
    "status": "manual",
    "automated": false,
    "schedule": null,
@@ -1957,7 +1957,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2050,8 +2050,8 @@
    "source_url": "https://stats.simi.ie/filter/passenger",
    "cadence_text": "twice-daily cron, 1st–5th of the month",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -2092,38 +2092,38 @@
     ],
     "workflow": ".github/workflows/fetch-ireland.yml"
    },
-   "last_render": "2026-11-28",
+   "last_render": "2026-12-01",
    "flag": "🇮🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2008-01",
-     "rows": 226,
+     "rows": 227,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 202,
+     "rows": 203,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 202,
+     "rows": 203,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 189,
+     "rows": 190,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2140,7 +2140,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2206,8 +2206,8 @@
    "source_url": "https://www.unrae.it/dati-statistici",
    "cadence_text": "passenger 4×/day on the 1st–3rd; vans 3×/day on the 8th–16th",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -2250,30 +2250,30 @@
     ],
     "workflow": ".github/workflows/fetch-italy.yml"
    },
-   "last_render": "2026-11-02",
+   "last_render": "2026-12-02",
    "flag": "🇮🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
+     "first": "2015-01",
+     "rows": 143,
+     "cadence": "monthly",
+     "in_repo": true
+    },
+    {
+     "name": "Rental",
+     "latest": "2026-11",
      "first": "2015-01",
      "rows": 142,
      "cadence": "monthly",
      "in_repo": true
     },
     {
-     "name": "Rental",
-     "latest": "2026-10",
-     "first": "2015-01",
-     "rows": 141,
-     "cadence": "monthly",
-     "in_repo": true
-    },
-    {
      "name": "NonRental",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 141,
+     "rows": 142,
      "cadence": "monthly",
      "in_repo": true
     },
@@ -2295,8 +2295,8 @@
    "source_url": "https://www.jada.or.jp/pages/342/",
    "cadence_text": "daily cron, 08:00 UTC — no-op until JADA publishes, usually the first business week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -2339,14 +2339,14 @@
     ],
     "workflow": ".github/workflows/fetch-japan.yml"
    },
-   "last_render": "2026-11-06",
+   "last_render": "2026-12-04",
    "flag": "🇯🇵",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2012-01",
-     "rows": 178,
+     "rows": 179,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2363,7 +2363,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2478,10 +2478,10 @@
    "cadence_text": "twice daily (06:35 and 12:35 UTC); Regitra posts the year file for a month in the first ten days of the next one (August 2026 was up on 9 September) and restates the year on every update",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2591,10 +2591,10 @@
    "cadence_text": "daily cron, 1st–15th, 06:45 UTC (STATEC publishes around the 6th)",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2674,7 +2674,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2741,7 +2741,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2805,9 +2805,9 @@
    "cadence_text": "daily 07:50 UTC; cheap-skips until DoC publishes a new month",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-10",
-   "behind": -1,
-   "behind_now": -1,
+   "expected_period": "2026-11",
+   "behind": 0,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2894,10 +2894,10 @@
    "cadence_text": "daily cron, 1st–15th of the month",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2974,8 +2974,8 @@
    "source_url": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::motor-vehicle-register-1/about",
    "cadence_text": "twice daily on the 3rd–20th, 04:55 and 18:55 UTC — NZTA reloads the register once a month, accurate to the end of the previous month (September 2026 was loaded on 6 October)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -3021,38 +3021,38 @@
     ],
     "workflow": ".github/workflows/fetch-new-zealand.yml"
    },
-   "last_render": "2026-11-09",
+   "last_render": "2026-12-03",
    "flag": "🇳🇿",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2012-01",
-     "rows": 178,
+     "rows": 179,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3066,8 +3066,8 @@
    "source_url": "https://ofv.no/statistikk",
    "cadence_text": "twice daily on the 1st–12th, 07:10 and 15:10 UTC — OFV publishes month M early on the first working day of M+1 (September 2026 on 1 October, 05:37 UTC)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -3108,14 +3108,14 @@
     ],
     "workflow": ".github/workflows/fetch-norway.yml"
    },
-   "last_render": "2026-11-02",
+   "last_render": "2026-12-02",
    "flag": "🇳🇴",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2005-01",
-     "rows": 262,
+     "rows": 263,
      "cadence": "monthly",
      "in_repo": true
     },
@@ -3153,8 +3153,8 @@
    "source_url": "https://datosabiertos.aduana.gov.py/ddaa/app/#/inicio",
    "cadence_text": "twice daily on the 1st–7th — the portal regenerates month M's files on the 1st of M+1",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -3190,14 +3190,14 @@
     ],
     "workflow": ".github/workflows/fetch-paraguay.yml"
    },
-   "last_render": "2026-11-02",
+   "last_render": "2026-12-03",
    "flag": "🇵🇾",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3212,10 +3212,10 @@
    "cadence_text": "daily 15:45 UTC — AAP reloads the report on no fixed day; a month is written once it is before the reload month, classified by AAP and confirmed by AAP's printed monthly report",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3301,10 +3301,10 @@
    "cadence_text": "twice-daily cron, 6th–10th, 09:30 & 13:30 UTC",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3380,8 +3380,8 @@
    "source_url": "https://www.acap.pt/pt/estatisticas/dados",
    "cadence_text": "twice-daily cron, 1st–5th, 17:30 & 20:30 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -3415,38 +3415,38 @@
     ],
     "workflow": ".github/workflows/fetch-portugal.yml"
    },
-   "last_render": "2026-11-01",
+   "last_render": "2026-12-01",
    "flag": "🇵🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 202,
+     "rows": 203,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2026-01",
-     "rows": 10,
+     "rows": 11,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2026-01",
-     "rows": 10,
+     "rows": 11,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2026-01",
-     "rows": 10,
+     "rows": 11,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3463,7 +3463,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3529,7 +3529,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3596,7 +3596,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3662,7 +3662,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3728,7 +3728,7 @@
    "latest_period": "2026-05",
    "expected_period": "2026-08",
    "behind": 3,
-   "behind_now": 5,
+   "behind_now": 6,
    "status": "due",
    "automated": true,
    "schedule": {
@@ -3792,7 +3792,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3854,8 +3854,8 @@
    "source_url": "https://datos.gob.es/es/catalogo/e00130502-microdatos-de-matriculaciones-de-vehiculos-mensual",
    "cadence_text": "provisional month from the daily files on the 1st–2nd, final monthly file on the 15th (weeks before ACEA)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -3900,70 +3900,70 @@
     ],
     "workflow": ".github/workflows/fetch-spain.yml"
    },
-   "last_render": "2026-11-15",
+   "last_render": "2026-12-01",
    "flag": "🇪🇸",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Rental",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "NonRental",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "2-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-10",
-     "rows": 133,
+     "rows": 134,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3977,8 +3977,8 @@
    "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__TK__TK1001__TK1001A/PersBilarDrivMedel/",
    "cadence_text": "daily cron, 1st–15th, 05:50 UTC",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -4021,14 +4021,14 @@
     ],
     "workflow": ".github/workflows/fetch-sweden.yml"
    },
-   "last_render": "2026-11-03",
+   "last_render": "2026-12-02",
    "flag": "🇸🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2006-01",
-     "rows": 250,
+     "rows": 251,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4042,8 +4042,8 @@
    "source_url": "https://www.astra.admin.ch/de/fahrzeugdaten",
    "cadence_text": "twice daily on the 1st–6th — ASTRA posts the new snapshot on the 1st; a month is written once, from the first snapshot after it ends",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -4078,54 +4078,54 @@
     ],
     "workflow": ".github/workflows/fetch-switzerland.yml"
    },
-   "last_render": "2026-11-03",
+   "last_render": "2026-12-02",
    "flag": "🇨🇭",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-01",
-     "rows": 202,
+     "rows": 203,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "2-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4142,7 +4142,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -4232,10 +4232,10 @@
    "cadence_text": "daily 04:40 UTC, 1st–20th of the month",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4330,7 +4330,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -4394,8 +4394,8 @@
    "source_url": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
    "cadence_text": "twice daily on the 1st–15th, 10:25 and 16:25 UTC — SMMT publishes month M at 09:00 UK time in the first working days of M+1; an early release carries preliminary figures, and the final ones follow a few days later (September 2026 — preliminary on October 2, final on October 5)",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
    "behind_now": 0,
    "status": "current",
@@ -4439,14 +4439,14 @@
     ],
     "workflow": ".github/workflows/fetch-uk.yml"
    },
-   "last_render": "2026-11-05",
+   "last_render": "2026-12-04",
    "flag": "🇬🇧",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4463,7 +4463,7 @@
    "latest_period": "2026-10",
    "expected_period": "2026-10",
    "behind": 0,
-   "behind_now": 0,
+   "behind_now": 1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -4533,9 +4533,9 @@
    "cadence_text": "twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA re-uploads the current year around the 1st of M+1",
    "interval": "monthly",
    "latest_period": "2026-08",
-   "expected_period": "2026-10",
-   "behind": 2,
-   "behind_now": 2,
+   "expected_period": "2026-11",
+   "behind": 3,
+   "behind_now": 3,
    "status": "late",
    "automated": true,
    "schedule": {
@@ -4649,10 +4649,10 @@
    "cadence_text": "daily from the 1st of the month, self-throttling per variant",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 0,
-   "status": "current",
+   "expected_period": "2026-11",
+   "behind": 1,
+   "behind_now": 1,
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4740,7 +4740,7 @@
    "latest_period": "2026-09",
    "expected_period": "2026-10",
    "behind": 1,
-   "behind_now": 1,
+   "behind_now": 2,
    "status": "due",
    "automated": true,
    "schedule": {

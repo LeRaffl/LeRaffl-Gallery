@@ -23,14 +23,14 @@
  },
  "Australia": {
   "data_file": "data/Australia.csv",
-  "delta": 10.2,
+  "delta": 11.3,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 18.5,
+  "share": 19.8,
   "slug": "australia",
   "source": "FCAI — Federal Chamber of Automotive Industries (VFACTS)",
   "source_url": "https://www.fcai.com.au/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Austria": {
   "data_file": "data/Austria.csv",
@@ -45,14 +45,14 @@
  },
  "Belgium": {
   "data_file": "data/Belgium.csv",
-  "delta": 6.3,
+  "delta": 6.5,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 39.9,
+  "share": 40.6,
   "slug": "belgium",
   "source": "Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport",
   "source_url": "https://mobilit.belgium.be/nl/documenten/open-data/wegverkeer/inschrijvingen-van-voertuigen",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Brazil": {
   "data_file": "data/Brazil.csv",
@@ -111,14 +111,14 @@
  },
  "Colombia": {
   "data_file": "data/Colombia.csv",
-  "delta": 7.6,
+  "delta": 7.7,
   "head": "About 1 in 7 new cars is battery electric.",
   "is_stub": false,
-  "share": 14.9,
+  "share": 15.1,
   "slug": "colombia",
   "source": "RUNT — official Colombian vehicle registry (via ANDI/FENALCO)",
   "source_url": "https://www.andi.com.co/Home/Camara/4-automotriz",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Croatia": {
   "data_file": "data/Croatia.csv",
@@ -144,14 +144,14 @@
  },
  "Czechia": {
   "data_file": "data/Czechia.csv",
-  "delta": 1.6,
-  "head": "About 1 in 14 new cars is battery electric.",
+  "delta": 2.0,
+  "head": "About 1 in 13 new cars is battery electric.",
   "is_stub": false,
-  "share": 7.2,
+  "share": 7.6,
   "slug": "czechia",
   "source": "RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)",
   "source_url": "https://download.dataovozidlech.cz/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Denmark": {
   "data_file": "data/Denmark.csv",
@@ -166,14 +166,14 @@
  },
  "Ecuador": {
   "data_file": "data/Ecuador.csv",
-  "delta": 7.4,
+  "delta": 7.8,
   "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.8,
+  "share": 12.6,
   "slug": "ecuador",
   "source": "SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration)",
   "source_url": "https://www.datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas&tags=Vehiculos+Nuevos",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Estonia": {
   "data_file": "data/Estonia.csv",
@@ -188,25 +188,25 @@
  },
  "Finland": {
   "data_file": "data/Finland.csv",
-  "delta": 14.9,
+  "delta": 15.9,
   "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 50.3,
+  "share": 51.9,
   "slug": "finland",
   "source": "Tilastokeskus (Statistics Finland) / Traficom vehicle register",
   "source_url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__merek/statfin_merek_pxt_121d.px/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "France": {
   "data_file": "data/France.csv",
-  "delta": 12.5,
+  "delta": 13.6,
   "head": "About 1 in 3 new cars is battery electric.",
   "is_stub": false,
-  "share": 30.8,
+  "share": 32.6,
   "slug": "france",
   "source": "SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO",
   "source_url": "https://www.statistiques.developpement-durable.gouv.fr/immatriculation-des-vehicules-routiers",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Georgia": {
   "data_file": "data/Georgia.csv",
@@ -221,14 +221,14 @@
  },
  "Germany": {
   "data_file": "data/Germany.csv",
-  "delta": 9.4,
+  "delta": 10.1,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": true,
-  "share": 27.2,
+  "share": 28.6,
   "slug": "germany",
   "source": "KBA — Germany's federal motor-transport authority (the registry)",
   "source_url": "https://www.kba.de/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Greece": {
   "data_file": "data/Greece.csv",
@@ -305,7 +305,7 @@
   "slug": "ireland",
   "source": "SIMI — Society of the Irish Motor Industry",
   "source_url": "https://stats.simi.ie/filter/passenger",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Israel": {
   "data_file": "data/Israel.csv",
@@ -320,25 +320,25 @@
  },
  "Italy": {
   "data_file": "data/Italy.csv",
-  "delta": 3.1,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 2.2,
+  "head": "About 1 in 13 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.3,
+  "share": 8.0,
   "slug": "italy",
   "source": "UNRAE / Ministero delle Infrastrutture e dei Trasporti",
   "source_url": "https://www.unrae.it/dati-statistici",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Japan": {
   "data_file": "data/Japan.csv",
-  "delta": 2.5,
-  "head": "About 1 in 25 new cars is battery electric.",
+  "delta": 2.8,
+  "head": "About 1 in 23 new cars is battery electric.",
   "is_stub": true,
-  "share": 4.0,
+  "share": 4.3,
   "slug": "japan",
   "source": "JADA — Japan Automobile Dealers Association",
   "source_url": "https://www.jada.or.jp/pages/342/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Latvia": {
   "data_file": "data/Latvia.csv",
@@ -419,36 +419,36 @@
  },
  "New Zealand": {
   "data_file": "data/New Zealand.csv",
-  "delta": 8.0,
+  "delta": 8.8,
   "head": "About 1 in 6 new cars is battery electric.",
   "is_stub": false,
-  "share": 15.4,
+  "share": 16.0,
   "slug": "new-zealand",
   "source": "Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi",
   "source_url": "https://opendata-nzta.opendata.arcgis.com/datasets/NZTA::motor-vehicle-register-1/about",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Norway": {
   "data_file": "data/Norway.csv",
-  "delta": 3.9,
+  "delta": 3.4,
   "head": "Almost every new car is battery electric: 98 in 100.",
   "is_stub": false,
   "share": 97.9,
   "slug": "norway",
   "source": "Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV",
   "source_url": "https://ofv.no/statistikk",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Paraguay": {
   "data_file": "data/Paraguay.csv",
-  "delta": 1.3,
+  "delta": 1.5,
   "head": "About 1 in 25 new cars is battery electric.",
   "is_stub": false,
-  "share": 3.9,
+  "share": 4.0,
   "slug": "paraguay",
   "source": "SOFIA, the customs declaration system of the Dirección Nacional de Ingresos Tributarios (DNIT)",
   "source_url": "https://datosabiertos.aduana.gov.py/ddaa/app/#/inicio",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Peru": {
   "data_file": "data/Peru.csv",
@@ -474,14 +474,14 @@
  },
  "Portugal": {
   "data_file": "data/Portugal.csv",
-  "delta": 7.5,
+  "delta": 7.9,
   "head": "About 1 in 3 new cars is battery electric.",
   "is_stub": false,
-  "share": 30.1,
+  "share": 31.0,
   "slug": "portugal",
   "source": "ACAP — Associação Automóvel de Portugal",
   "source_url": "https://www.acap.pt/pt/estatisticas/dados",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Romania": {
   "data_file": "data/Romania.csv",
@@ -551,36 +551,36 @@
  },
  "Spain": {
   "data_file": "data/Spain.csv",
-  "delta": 3.0,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 3.4,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.4,
+  "share": 12.1,
   "slug": "spain",
   "source": "DGT — Dirección General de Tráfico",
   "source_url": "https://datos.gob.es/es/catalogo/e00130502-microdatos-de-matriculaciones-de-vehiculos-mensual",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Sweden": {
   "data_file": "data/Sweden.csv",
-  "delta": 6.9,
+  "delta": 7.7,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 41.9,
+  "share": 43.0,
   "slug": "sweden",
   "source": "SCB — Statistics Sweden",
   "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__TK__TK1001__TK1001A/PersBilarDrivMedel/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Switzerland": {
   "data_file": "data/Switzerland.csv",
-  "delta": 6.0,
+  "delta": 6.6,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 27.4,
+  "share": 28.3,
   "slug": "switzerland",
   "source": "IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)",
   "source_url": "https://www.astra.admin.ch/de/fahrzeugdaten",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Taiwan": {
   "data_file": "data/Taiwan.csv",
@@ -617,14 +617,14 @@
  },
  "UK": {
   "data_file": "data/UK.csv",
-  "delta": 3.8,
+  "delta": 4.2,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 27.0,
+  "share": 27.6,
   "slug": "uk",
   "source": "DVLA (Driver and Vehicle Licensing Agency) registrations, compiled and published by SMMT (Society of Motor Manufacturers and Traders)",
   "source_url": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "USA": {
   "data_file": "data/USA.csv",

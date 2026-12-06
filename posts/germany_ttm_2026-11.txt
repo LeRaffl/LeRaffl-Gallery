@@ -1,0 +1,10 @@
+🇩🇪 Germany - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++10.1pp  BEV   (18.5% → 28.6%)
++0.7pp  PHEV  (10.6% → 11.3%)
+−0.7pp  HEV   (28.8% → 28.0%)
+−10.1pp  ICE   (42.2% → 32.1%)
+
+HEV peaked at 28.9% in 2025-09 (declining for 14 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-01.

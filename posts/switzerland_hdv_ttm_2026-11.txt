@@ -1,0 +1,8 @@
+🇨🇭 Switzerland (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++8.5pp  BEV   (21.0% → 29.5%)
++0.0pp  PHEV  (0.0% → 0.0%)
+−8.5pp  ICE   (79.0% → 70.5%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2029-07.
