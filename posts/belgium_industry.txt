@@ -1,9 +1,9 @@
-🇧🇪 Belgium (Industry) - October 26 - BEV Trajectory
-67.7% BEV
-3.9% PHEV
-28.4% ICE (of which 17.5%p were HEV)
+🇧🇪 Belgium (Industry) - November 26 - BEV Trajectory
+70.1% BEV
+3.8% PHEV
+26.1% ICE (of which 16.6%p were HEV)
 
 Trailing 12 months are:
-61.4% BEV
-6.1% PHEV
-32.5% ICE (of which 18.9%p were HEV)
+62.3% BEV
+5.5% PHEV
+32.2% ICE (of which 18.9%p were HEV)

@@ -261,3 +261,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2026-08,monthly,Whole,ACEA,13274.0,51.0,31.0,30.0,65.0,0.0,13451.0,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf
 2026-09,monthly,Whole,OFV,18511,32,99,14,77,0,18733,https://ofv.no/aktuelt/sterk-vekst-i-nybilregistreringene-i-september-opp-30-prosent
 2026-10,monthly,Whole,OFV,15536,33,53,14,89,0,15725,https://ofv.no/aktuelt/flest-nye-biler-i-en-oktober-pa-over-30-ar-mer-enn-en-av-fem-er-kinesisk
+2026-11,monthly,Whole,OFV,20196,45,313,18,97,0,20669,https://ofv.no/aktuelt/historisk-sterk-november-desember-blir-avgjorende-for-om-2026-blir-et-nytt-rekordar

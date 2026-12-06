@@ -1,0 +1,7 @@
+🇫🇮 Finland (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++12.9pp  BEV  (34.5% → 47.4%)
+−12.9pp  ICE  (65.5% → 52.6%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-06.

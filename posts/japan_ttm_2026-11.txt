@@ -1,0 +1,9 @@
+🇯🇵 Japan - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++2.8pp  BEV   (1.5% → 4.3%)
++0.1pp  PHEV  (1.7% → 1.8%)
++0.7pp  HEV   (60.5% → 61.3%)
+−3.7pp  ICE   (36.2% → 32.6%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2029-11.
