@@ -21,7 +21,7 @@ def ok(cond: bool, msg: str) -> None:
 
 def extract_iife() -> str:
     m = re.search(
-        r"/\* ---+\s+STANDINGS HERO\.(.*?)window\.addEventListener\('bev-home-change', paint\);\s*\}\)\(\);",
+        r"/\* ---+\s+STANDINGS HERO\.(.*?)window\.addEventListener\('bev-home-change', paint\);\s*(?:window\.addEventListener\('bev-lang', paint\);\s*)?\}\)\(\);",
         HTML,
         re.S,
     )
