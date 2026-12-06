@@ -1,9 +1,9 @@
-🇨🇿 Czechia (Buses) - October 26 - BEV Trajectory
-1.4% BEV
-0.0% PHEV
-98.6% ICE
+🇨🇿 Czechia (Buses) - November 26 - BEV Trajectory
+0.0% BEV
+5.3% PHEV
+94.7% ICE
 
 Trailing 12 months are:
-7.1% BEV
-0.0% PHEV
-92.9% ICE
+7.0% BEV
+0.5% PHEV
+92.4% ICE

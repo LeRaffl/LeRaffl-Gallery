@@ -116,14 +116,17 @@ jobs:
         id: commit
         uses: EndBug/add-and-commit@v10
         with:
+          # The action runs ONE `git add` over all of these, so a single
+          # pathspec that matches nothing (market/ireland_months.json before
+          # the first derivable make ranking) aborts the whole add and the CSVs
+          # are silently not committed. A pathspec glob always matches
+          # ireland_top.json and picks up _months/_snapshots once they exist.
           add: |
             data/Ireland.csv
             data/Ireland_Vans.csv
             data/Ireland_HDV.csv
             data/Ireland_Buses.csv
-            market/ireland_top.json
-            market/ireland_months.json
-            market/ireland_snapshots.json
+            market/ireland_*.json
           message: 'chore: update Ireland data from stats.simi.ie'
           default_author: github_actions
           # Rebase over anything (manifest/source-page CI, another fetcher, a

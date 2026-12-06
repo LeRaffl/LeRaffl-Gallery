@@ -132,3 +132,4 @@ period,time_interval,variant,source,BEV,PHEV,EREV,HEV,PETROL,DIESEL,OTHERS,TOTAL
 2026-08,monthly,Vans,DGT,563.0,236.0,0.0,5.0,125.0,6944.0,26.0,7899.0,https://www.dgt.es/microdatos/salida/2026/8/vehiculos/matriculaciones/export_mensual_mat_202608.zip
 2026-09,monthly,Vans,DGT,605.0,315.0,0.0,7.0,201.0,9810.0,55.0,10993.0,https://www.dgt.es/microdatos/salida/2026/9/vehiculos/matriculaciones/export_mensual_mat_202609.zip
 2026-10,monthly,Vans,DGT,829.0,333.0,0.0,70.0,197.0,10368.0,72.0,11869.0,https://www.dgt.es/microdatos/salida/2026/10/vehiculos/matriculaciones/export_mensual_mat_202610.zip
+2026-11,monthly,Vans,DGT (daily),872.0,398.0,0.0,127.0,224.0,10511.0,37.0,12169.0,provisional: sum of 22 DGT daily files export_mat_20261102..20261130; replaced by the monthly file (published around the 15th)

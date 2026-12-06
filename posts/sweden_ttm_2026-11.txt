@@ -1,0 +1,10 @@
+🇸🇪 Sweden - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++7.7pp  BEV   (35.3% → 43.0%)
+−2.7pp  PHEV  (25.5% → 22.9%)
+−0.5pp  HEV   (8.2% → 7.7%)
+−4.6pp  ICE   (31.0% → 26.4%)
+
+PHEV peaked at 25.9% in 2026-01 (declining for 10 months).
+HEV peaked at 9.2% in 2024-12 (declining for 23 months).

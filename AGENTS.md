@@ -199,7 +199,7 @@ fetcher and fans render-country out via a `workflow_call` matrix instead.
   exactly one `data/<Country>.csv` and nothing else.
 - **The monthly release note is written in PR descriptions.**
   `release-stand.yml` rebuilds the month's draft release on every push to
-  `master` and publishes it on the last evening of the month; Zenodo archives
+  `master` and publishes it on the 1st of the next month; Zenodo archives
   what is published (`scripts/build_release_note.py`, [08 § 8.13](docs/architecture/08-deploy-ops.md)).
   Its visible part is every line that starts with `Release:` in a PR merged
   that month, grouped by that PR's `Release-section:` line, each sentence
