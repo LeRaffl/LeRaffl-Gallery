@@ -40,7 +40,7 @@ checks = [
     ("no spaced 'N %' in index.html code / markup", not any(b.startswith("index.html") for b in bad)),
     ("no spaced 'N %' in generated sources/*.html", not any(b.startswith(tuple(p.name for p in (R/'sources').glob('*.html'))) for b in bad)),
     ("generator gap text unspaced", "({g_txt}%)</span>" in gen),
-    ("map legend: '4.2% BEV'", "toFixed(1)}% BEV in the last 12 months" in html),
+    ("map legend: '4.2% BEV'", "toFixed(1)}% ` + bevTr('BEV in the last 12 months'" in html),
     ("pct() helper unspaced", "replace(/\\.0$/, '') + '%';" in html),
     ("band label unspaced", "'95% confidence band'" in html),
     ("time-lapse hover: single % after threshold", "predicted ${t}% in %{text}" in html),
@@ -49,7 +49,7 @@ checks = [
     ("fleet share hover has no space before %",
      "%{y:.1f}%</b>" in html
      and "</b> ' + (mode === 'absolute' ? 'vehicles' : '%')" not in html),
-    ("fleet absolute hover uses integer thousands", "%{y:,.0f}</b> vehicles" in html),
+    ("fleet absolute hover uses integer thousands", "%{y:,.0f}</b> ' + bevTr('vehicles'" in html),
 ]
 for n, ok in checks: print(("PASS " if ok else "FAIL ") + n)
 for b in bad[:30]: print("  spaced:", b)

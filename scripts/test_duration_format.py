@@ -25,7 +25,7 @@ CASES = {2.0: "2y", 2.98: "3y", 2.5: "2y 6m", 0.99: "1y", 0.25: "3m", 0.0: "0m",
 def main():
     if not shutil.which("node"):
         print("SKIP: node not found"); return 0
-    js = grab("fmtYearsMonths") + "\n" + grab("wmDurationFmt") + """
+    js = "const bevTr = en => en;\n" + grab("fmtYearsMonths") + "\n" + grab("wmDurationFmt") + """
 const cases = %s; const out = {};
 for (const k of Object.keys(cases)) out[k] = [fmtYearsMonths(+k), wmDurationFmt(+k)];
 out.neg = [fmtYearsMonths(NaN), wmDurationFmt(NaN), wmDurationFmt(-2.98)];

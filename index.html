@@ -115,6 +115,8 @@
     each('data-de-title', function(el, v){ el.setAttribute('title', v); });
     each('data-de-placeholder', function(el, v){ el.setAttribute('placeholder', v); });
     each('data-de-aria', function(el, v){ el.setAttribute('aria-label', v); });
+    each('data-de-label', function(el, v){ el.setAttribute('label', v); });
+    each('data-de-tip', function(el, v){ el.setAttribute('data-tip', v); });
   }
   function paintToggle(){
     var btn = document.getElementById('langToggle');
@@ -5481,48 +5483,48 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
-      <p class="rank-lede">
+      <p class="rank-lede" data-de-html="Die BEV-Kurven der Länder, zu einer Kurve für eine Region oder die ganze Welt zusammengelegt und nach Marktgröße aus <code>weights.csv</code> gewichtet: Große Märkte geben den Ton an, kleine zählen anteilig mit. Hat ein Land keine Kurve für Lkw oder Transporter, nimmt der Baukasten die Pkw; gibt es die Klasse (wie bei den Ranglisten), nimmt er sie. Kleine Rundungsfehler sind normal, das Ganze läuft auf deinem Gerät.">
         National BEV curves stacked into one regional or global trajectory, weighted by market size from <code>weights.csv</code> — large markets dominate, small ones contribute in proportion. Defaults to New Cars when a country has no HDV or Vans parameters; if the variant exists (as in Rankings), the builder uses it. Rounding artefacts are expected: this runs on your device.
       </p>
       <div class="toolbar settings-strip">
         <div class="field settings-block is-primary">
-          <label for="builderCountries">Countries</label>
+          <label for="builderCountries" data-de="Länder">Countries</label>
           <select id="builderCountries" multiple size="8"></select>
         </div>
         <div class="field settings-block is-compact">
-          <label for="builderGroups">Quick groups</label>
+          <label for="builderGroups" data-de="Schnellauswahl">Quick groups</label>
             <select id="builderGroups">
-              <option value="">— select group —</option>
-              <option value="none">None</option>
-              <option value="world">World</option>
-              <optgroup label="Europe">
-                <option value="western_europe">Western Europe</option>
-                <option value="northern_europe">Northern Europe</option>
-                <option value="southern_europe">Southern Europe</option>
-                <option value="eastern_europe">Eastern Europe</option>
+              <option value="" data-de="— Gruppe wählen —">— select group —</option>
+              <option value="none" data-de="Keine">None</option>
+              <option value="world" data-de="Welt">World</option>
+              <optgroup label="Europe" data-de-label="Europa">
+                <option value="western_europe" data-de="Westeuropa">Western Europe</option>
+                <option value="northern_europe" data-de="Nordeuropa">Northern Europe</option>
+                <option value="southern_europe" data-de="Südeuropa">Southern Europe</option>
+                <option value="eastern_europe" data-de="Osteuropa">Eastern Europe</option>
                 <option value="eu">EU</option>
               </optgroup>
-              <optgroup label="Americas">
-                <option value="north_america">North America</option>
-                <option value="south_america">South America</option>
-                <option value="americas">Americas (all)</option>
+              <optgroup label="Americas" data-de-label="Amerika">
+                <option value="north_america" data-de="Nordamerika">North America</option>
+                <option value="south_america" data-de="Südamerika">South America</option>
+                <option value="americas" data-de="Amerika (ganz)">Americas (all)</option>
               </optgroup>
-              <optgroup label="Global">
+              <optgroup label="Global" data-de-label="Global">
                 <option value="g7">G7</option>
-                <option value="asia">Asia</option>
-                <option value="oceania">Oceania</option>
+                <option value="asia" data-de="Asien">Asia</option>
+                <option value="oceania" data-de="Ozeanien">Oceania</option>
               </optgroup>
-              <optgroup label="Analytical">
-                <option value="small_markets">Small Markets (&lt;50k units/year)</option>
-                <option value="medium_markets">Medium Markets (50k-1M units/year)</option>
-                <option value="big_markets">Big Markets (&gt;1M units/year)</option>
+              <optgroup label="Analytical" data-de-label="Nach Marktgröße">
+                <option value="small_markets" data-de="Kleine Märkte (unter 50k/Jahr)">Small Markets (&lt;50k units/year)</option>
+                <option value="medium_markets" data-de="Mittlere Märkte (50k bis 1 Mio./Jahr)">Medium Markets (50k-1M units/year)</option>
+                <option value="big_markets" data-de="Große Märkte (über 1 Mio./Jahr)">Big Markets (&gt;1M units/year)</option>
               </optgroup>
             </select>
         </div>
         <div class="field settings-block is-compact">
-          <label for="builderWeightVariant">Weights variant</label>
+          <label for="builderWeightVariant" data-de="Fahrzeugklasse">Weights variant</label>
           <select id="builderWeightVariant" multiple size="4">
-            <option value="whole" selected>&#x1F697;&nbsp;New Cars</option>
+            <option value="whole" selected data-de="&#x1F697;&nbsp;Neue Pkw">&#x1F697;&nbsp;New Cars</option>
             <!--
               Legacy option intentionally kept as a disabled reminder, do NOT delete.
               Background: India used to expose its passenger cars under the non-
@@ -5538,21 +5540,21 @@ const VIEW_START_YEAR = 2015;
               "4-Wheelers").
             -->
             <!-- <option value="4-wheelers" >4-Wheelers</option> -->
-            <option value="hdv">&#x1F69B;&nbsp;New Heavy Trucks</option>
-            <option value="vans">&#x1F690;&nbsp;New Vans</option>
-            <option value="buses">&#x1F68C;&nbsp;New Buses</option>
+            <option value="hdv" data-de="&#x1F69B;&nbsp;Neue schwere Lkw">&#x1F69B;&nbsp;New Heavy Trucks</option>
+            <option value="vans" data-de="&#x1F690;&nbsp;Neue Transporter">&#x1F690;&nbsp;New Vans</option>
+            <option value="buses" data-de="&#x1F68C;&nbsp;Neue Busse">&#x1F68C;&nbsp;New Buses</option>
           </select>
         </div>
         <div class="field settings-block is-compact">
-          <label for="builderBand">Uncertainty band <a class="band-info" href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener" title="What the confidence, prediction and tolerance bands mean">ⓘ</a></label>
-          <select id="builderBand" title="Shaded band around the fitted BEV curve">
-            <option value="off">Off</option>
-            <option value="ci" selected>Confidence (CI)</option>
-            <option value="pi">Prediction (PI)</option>
-            <option value="ti">Tolerance (TI)</option>
+          <label for="builderBand"><span data-de="Unsicherheitsband">Uncertainty band</span> <a class="band-info" href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener" title="What the confidence, prediction and tolerance bands mean" data-de-title="Was Konfidenz-, Vorhersage- und Toleranzband bedeuten (auf Englisch)">ⓘ</a></label>
+          <select id="builderBand" title="Shaded band around the fitted BEV curve" data-de-title="Schattiertes Band um die BEV-Kurve">
+            <option value="off" data-de="Aus">Off</option>
+            <option value="ci" selected data-de="Konfidenz (CI)">Confidence (CI)</option>
+            <option value="pi" data-de="Vorhersage (PI)">Prediction (PI)</option>
+            <option value="ti" data-de="Toleranz (TI)">Tolerance (TI)</option>
           </select>
         </div>
-        <button type="button" id="buildCurve" class="btn primary">Build curve</button>
+        <button type="button" id="buildCurve" class="btn primary" data-de="Kurve bauen">Build curve</button>
       </div>
       <div class="card builder-card">
         <div data-theme="light" id="builderPlot"></div>
@@ -5566,8 +5568,8 @@ const VIEW_START_YEAR = 2015;
            country picks, so folding it into the country selector would
            promise a view the data cannot produce. -->
       <div class="card builder-card" id="tlCard" style="margin-top:18px">
-        <h3 style="margin:0 0 4px">Time-lapse — what the model said, as the data came in</h3>
-        <p class="small" style="margin:0 0 10px;opacity:.85">
+        <h3 style="margin:0 0 4px" data-de="Zeitraffer: Was das Modell sagte, als die Daten reinkamen">Time-lapse — what the model said, as the data came in</h3>
+        <p class="small" style="margin:0 0 10px;opacity:.85" data-de="Jedes Bild rechnet die Kurve neu, nur mit den Daten, die es zu diesem Monat gab, zurück bis 2015. So siehst du, wie das Modell seine Meinung ändert, während Daten dazukommen. Das ist keine Prognose und auch nicht das, was die Galerie damals veröffentlicht hat.">
           Every frame re-runs the fit on the observations available at that
           month, back to 2015. It shows the model changing its mind as data
           arrives — it is not a forecast, and not a record of what the gallery
@@ -5582,30 +5584,30 @@ const VIEW_START_YEAR = 2015;
         <div data-theme="light" id="tlConv"></div>
         <p class="small tl-note" id="tlConvNote" style="margin:4px 0 16px"></p>
 
-        <h4 style="margin:18px 0 6px;font-size:15px">The curves behind it</h4>
+        <h4 style="margin:18px 0 6px;font-size:15px" data-de="Die Kurven dahinter">The curves behind it</h4>
 
         <div class="tl-controls">
           <div class="field">
-            <label for="tlGroup">Group</label>
+            <label for="tlGroup" data-de="Gruppe">Group</label>
             <select id="tlGroup"></select>
           </div>
           <div class="field">
-            <label for="tlCountrySet">Countries</label>
+            <label for="tlCountrySet" data-de="Länder">Countries</label>
             <select id="tlCountrySet">
-              <option value="cohort" selected>Fixed cohort (same every frame)</option>
-              <option value="all">All covered on each date</option>
+              <option value="cohort" selected data-de="Feste Auswahl (in jedem Bild gleich)">Fixed cohort (same every frame)</option>
+              <option value="all" data-de="Alle, die es zum jeweiligen Datum gab">All covered on each date</option>
             </select>
           </div>
           <div class="field tl-transport">
-            <button type="button" class="btn" id="tlPrev" aria-label="Previous frame">◀</button>
+            <button type="button" class="btn" id="tlPrev" aria-label="Previous frame" data-de-aria="Bild zurück">◀</button>
             <button type="button" class="btn" id="tlPlay" aria-label="Play">▶ Play</button>
-            <button type="button" class="btn" id="tlNext" aria-label="Next frame">▶</button>
+            <button type="button" class="btn" id="tlNext" aria-label="Next frame" data-de-aria="Bild vor">▶</button>
           </div>
         </div>
 
         <div class="tl-scrub">
           <input type="range" id="tlSlider" min="0" max="0" value="0" step="1"
-                 aria-label="Snapshot date">
+                 aria-label="Snapshot date" data-de-aria="Stand der Daten">
           <output id="tlStamp" class="tl-stamp"></output>
         </div>
 
@@ -5616,7 +5618,7 @@ const VIEW_START_YEAR = 2015;
                nothing is encoded in the browser. Hidden until a HEAD says
                the file is really there, so a group without one shows no
                dead button. -->
-          <a id="tlGif" class="btn chart-dl" hidden download>↓ Download animation</a>
+          <a id="tlGif" class="btn chart-dl" hidden download data-de="↓ Animation herunterladen">↓ Download animation</a>
         </div>
         <p class="small tl-note" id="tlCaveat" style="margin-top:10px"></p>
         <p class="small tl-note" id="tlNote" style="margin-top:10px"></p>
@@ -5790,9 +5792,9 @@ const VIEW_START_YEAR = 2015;
       </span>
     </h2>
     <p class="small" id="fleetHowLine" style="margin:-4px 0 12px;">
-      Cars on the road by drivetrain, projected forward and converted into energy and CO<span class="fe-sub">2</span>.
-      Every input is observed per country where statistics exist.
-      <a href="sources/fleet.html" id="fleetHowLink">How this is calculated &rarr;</a>
+      <span data-de-html="Pkw auf der Straße nach Antrieb, in die Zukunft hochgerechnet und in Energie und CO<span class='fe-sub'>2</span> umgerechnet. Wo es Statistiken gibt, ist jede Eingabe pro Land gemessen.">Cars on the road by drivetrain, projected forward and converted into energy and CO<span class="fe-sub">2</span>.
+      Every input is observed per country where statistics exist.</span>
+      <a href="sources/fleet.html" id="fleetHowLink" data-de="So wird gerechnet (auf Englisch) →">How this is calculated &rarr;</a>
     </p>
     <!-- Fleet errors -->
     <div id="fleetErrors"
@@ -5802,8 +5804,8 @@ const VIEW_START_YEAR = 2015;
     
 <div class="field" hidden style="margin:0 0 12px;">
   <div style="display:flex; align-items:center; gap:6px;">
-    <label>Vehicle class</label>
-    <span class="info-tip" data-tip="One class at a time. Cars = passenger cars (EU class M1), Vans = goods vehicles up to 3.5 t (N1), Heavy Trucks = goods vehicles over 3.5 t (N2 + N3), Buses = M2 + M3. The number is how many countries have stock data for the class. Stock, new registrations, the fitted curves and the observed turnover are all read for the class you pick. Energy and CO2 are calculated for cars only so far.">i</span>
+    <label data-de="Fahrzeugklasse">Vehicle class</label>
+    <span class="info-tip" data-tip="One class at a time. Cars = passenger cars (EU class M1), Vans = goods vehicles up to 3.5 t (N1), Heavy Trucks = goods vehicles over 3.5 t (N2 + N3), Buses = M2 + M3. The number is how many countries have stock data for the class. Stock, new registrations, the fitted curves and the observed turnover are all read for the class you pick. Energy and CO2 are calculated for cars only so far." data-de-tip="Immer eine Klasse. Pkw = Personenwagen (EU-Klasse M1), Transporter = Güterfahrzeuge bis 3.5 t (N1), schwere Lkw = Güterfahrzeuge über 3.5 t (N2 + N3), Busse = M2 + M3. Die Zahl sagt, für wie viele Länder es Bestandsdaten zu der Klasse gibt. Bestand, Neuzulassungen, Kurven und gemessener Abgang gelten alle für die Klasse, die du wählst. Energie und CO2 gibt es bisher nur für Pkw.">i</span>
   </div>
   <div id="fleetVariantChips" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
 </div>
@@ -5811,7 +5813,7 @@ const VIEW_START_YEAR = 2015;
 <div class="toolbar settings-strip" style="gap: 20px; flex-wrap: wrap; align-items: flex-start;">
   <!-- Zeile 1: Countries – schmal & fix (max 340px) -->
   <div class="field settings-block is-primary" style="flex: 1 1 360px; max-width: 460px;">
-    <label for="fleetCountries">Countries (multi-select)</label>
+    <label for="fleetCountries" data-de="Länder (Mehrfachauswahl)">Countries (multi-select)</label>
     <select id="fleetCountries" multiple size="6"></select>
     <p id="fleetUsedNote" class="rank-hidden-note" hidden></p>
   </div>
@@ -5820,29 +5822,29 @@ const VIEW_START_YEAR = 2015;
   <!-- Zeile 2: View Mode untereinander + Build – schlank, aber lesbar -->
   <div class="settings-block is-compact" style="display: flex; flex-direction: column; gap: 12px; min-width: 180px; max-width: 220px; flex: 0 0 220px;">
     <div class="field">
-      <label>View Mode</label>
+      <label data-de="Ansicht">View Mode</label>
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <label class="chip">
-          <input type="radio" name="fleetMode" value="absolute" checked> Absolute
+          <input type="radio" name="fleetMode" value="absolute" checked> <span data-de="Absolut">Absolute</span>
         </label>
         <label class="chip">
-          <input type="radio" name="fleetMode" value="relative"> Relative (%)
+          <input type="radio" name="fleetMode" value="relative"> <span data-de="Relativ (%)">Relative (%)</span>
         </label>
-        <label class="chip" title="One BEV-share line per selected country instead of one combined fleet (#288)">
-          <input type="radio" name="fleetMode" value="compare"> Compare BEV share
+        <label class="chip" title="One BEV-share line per selected country instead of one combined fleet (#288)" data-de-title="Eine BEV-Linie pro Land statt eines gemeinsamen Bestands">
+          <input type="radio" name="fleetMode" value="compare"> <span data-de="BEV-Anteil vergleichen">Compare BEV share</span>
         </label>
       </div>
     </div>
     <div class="field">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetStartYear">Start year</label>
-        <span class="info-tip" data-tip="First year shown in the chart (default 2015). Clear the field to show every observed year (Denmark goes back to 1993, Finland to 1990). Only the view changes; the projection still starts from the last observed year.">i</span>
+        <label for="fleetStartYear" data-de="Startjahr">Start year</label>
+        <span class="info-tip" data-tip="First year shown in the chart (default 2015). Clear the field to show every observed year (Denmark goes back to 1993, Finland to 1990). Only the view changes; the projection still starts from the last observed year." data-de-tip="Erstes Jahr im Diagramm (Standard 2015). Lass das Feld leer, dann siehst du alle gemessenen Jahre (Dänemark reicht bis 1993 zurück, Finnland bis 1990). Das ändert nur die Ansicht; die Hochrechnung startet weiter ab dem letzten gemessenen Jahr.">i</span>
       </div>
-      <input id="fleetStartYear" type="number" min="1990" max="2100" step="1" placeholder="all years">
+      <input id="fleetStartYear" type="number" min="1990" max="2100" step="1" placeholder="all years" data-de-placeholder="alle Jahre">
     </div>
     <div class="field">
       <label> </label>
-      <button id="fleetBuild" class="btn primary" style="width: 100%; padding: 10px 12px; font-size: 14px;">Build</button>
+      <button id="fleetBuild" class="btn primary" style="width: 100%; padding: 10px 12px; font-size: 14px;" data-de="Berechnen">Build</button>
     </div>
   </div>
 
@@ -5851,36 +5853,36 @@ const VIEW_START_YEAR = 2015;
 <!-- Section 1: Projection (collapsible, starts open) -->
 <div class="fc-section" id="fleetProjectionControls" style="margin: 14px 0 0;">
   <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyProjection','fcBtnProjection')">
-    <span class="fc-section-title">Projection</span>
-    <span class="fc-section-hint">When does the projection run, and how far?</span>
-    <button class="fc-collapse-btn" id="fcBtnProjection" tabindex="-1">▾ hide</button>
+    <span class="fc-section-title" data-de="Hochrechnung">Projection</span>
+    <span class="fc-section-hint" data-de="Ob und wie weit in die Zukunft gerechnet wird">When does the projection run, and how far?</span>
+    <button class="fc-collapse-btn" id="fcBtnProjection" tabindex="-1" data-de="▾ ausblenden">▾ hide</button>
   </div>
   <div id="fcBodyProjection" class="fc-collapsible-body">
   <div class="fc-row">
     <div class="field" style="min-width:200px;">
       <label>
-        Enable
-        <span class="info-tip" data-tip="Turns future fleet projection on or off. If disabled, only observed historical fleet data is shown.">i</span>
+        <span data-de="Ein">Enable</span>
+        <span class="info-tip" data-tip="Turns future fleet projection on or off. If disabled, only observed historical fleet data is shown." data-de-tip="Schaltet die Hochrechnung ein oder aus. Ohne sie siehst du nur den gemessenen Bestand.">i</span>
       </label>
       <label class="chip">
         <input type="checkbox" id="fleetEnableProjection" checked>
-        Enable future projection
+        <span data-de="Zukunft hochrechnen">Enable future projection</span>
       </label>
     </div>
     <div class="field" style="min-width:140px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetProjectionEndYear">Project until</label>
-        <span class="info-tip" data-tip="Last year shown in the fleet projection. Projection starts after the last common observed year across the selected countries.">i</span>
+        <label for="fleetProjectionEndYear" data-de="Hochrechnen bis">Project until</label>
+        <span class="info-tip" data-tip="Last year shown in the fleet projection. Projection starts after the last common observed year across the selected countries." data-de-tip="Letztes Jahr der Hochrechnung. Sie beginnt nach dem letzten Jahr, das alle gewählten Länder gemeinsam haben.">i</span>
       </div>
       <input id="fleetProjectionEndYear" type="number" min="2025" max="2100" step="1" value="2035">
     </div>
     <div class="field">
-      <label>Categories</label>
+      <label data-de="Kategorien">Categories</label>
       <div id="fleetCategoryContainer" style="display: flex; flex-wrap: wrap; gap: 10px;">
         <label class="chip"><input type="checkbox" id="fleetShowBEV"    checked> BEV</label>
         <label class="chip"><input type="checkbox" id="fleetShowPHEV"   checked> PHEV</label>
         <label class="chip"><input type="checkbox" id="fleetShowHEV"    checked> HEV</label>
-        <label class="chip"><input type="checkbox" id="fleetShowOTHERS" checked> Other</label>
+        <label class="chip"><input type="checkbox" id="fleetShowOTHERS" checked> <span data-de="Sonstige">Other</span></label>
       </div>
     </div>
   </div>
@@ -5890,32 +5892,32 @@ const VIEW_START_YEAR = 2015;
 <!-- Section 2: Inflow (collapsible, starts collapsed) -->
 <div class="fc-section" style="margin: 8px 0 0;">
   <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyInflow','fcBtnInflow')">
-    <span class="fc-section-title">Inflow of new vehicles</span>
-    <span class="fc-section-hint">How many new cars are sold each year, and what mix?</span>
-    <button class="fc-collapse-btn" id="fcBtnInflow" tabindex="-1">▸ show</button>
+    <span class="fc-section-title" data-de="Zugang an Neufahrzeugen">Inflow of new vehicles</span>
+    <span class="fc-section-hint" data-de="Wie viele neue Autos pro Jahr dazukommen, und in welchem Mix">How many new cars are sold each year, and what mix?</span>
+    <button class="fc-collapse-btn" id="fcBtnInflow" tabindex="-1" data-de="▸ einblenden">▸ show</button>
   </div>
   <div id="fcBodyInflow" class="fc-collapsible-body fc-body-hidden">
   <div class="fc-row">
     <div class="field" style="min-width:160px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetInflowMultiplier">Inflow multiplier</label>
-        <span class="info-tip" data-tip="Scales the annual inflow used in the projection. 1 means baseline inflow, 0.8 means 20% lower inflow, 1.2 means 20% higher inflow. Baseline inflow is the weight used in the Builder Tab and equals the trailing 12 months overall new registrations number of vehicles.">i</span>
+        <label for="fleetInflowMultiplier" data-de="Faktor für den Zugang">Inflow multiplier</label>
+        <span class="info-tip" data-tip="Scales the annual inflow used in the projection. 1 means baseline inflow, 0.8 means 20% lower inflow, 1.2 means 20% higher inflow. Baseline inflow is the weight used in the Builder Tab and equals the trailing 12 months overall new registrations number of vehicles." data-de-tip="Skaliert den jährlichen Zugang in der Hochrechnung. 1 heißt Ausgangswert, 0.8 heißt 20% weniger, 1.2 heißt 20% mehr. Der Ausgangswert ist das Gewicht aus dem Baukasten, also alle Neuzulassungen der letzten 12 Monate.">i</span>
       </div>
       <input id="fleetInflowMultiplier" type="number" min="0" max="5" step="0.05" value="1">
     </div>
     <div class="field" style="min-width:160px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetNetImportsPerYear">Net imports / year</label>
+        <label for="fleetNetImportsPerYear" data-de="Netto-Importe pro Jahr">Net imports / year</label>
         <span class="info-tip"
-          data-tip="Net number of vehicles added to or removed from the fleet each year outside regular inflow. Positive values increase fleet size, negative values reduce it.">i</span>
+          data-tip="Net number of vehicles added to or removed from the fleet each year outside regular inflow. Positive values increase fleet size, negative values reduce it." data-de-tip="Wie viele Fahrzeuge jedes Jahr neben den Neuzulassungen netto dazukommen oder wegfallen. Positive Werte vergrößern den Bestand, negative verkleinern ihn.">i</span>
       </div>
       <input id="fleetNetImportsPerYear" type="number" step="1" value="0">
     </div>
     <div class="field" style="min-width:200px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetBevImportShare">BEV share of net imports (0 to 1)</label>
+        <label for="fleetBevImportShare" data-de="BEV-Anteil der Netto-Importe (0 bis 1)">BEV share of net imports (0 to 1)</label>
         <span class="info-tip"
-          data-tip="Share of net imports/exports assigned to BEVs. Positive imports: bevImportShare goes to BEV, the rest to OTHERS/UNCATEGORIZED. Negative imports (= exports): bevImportShare is removed from BEV, the remaining share is removed from all non-BEV categories proportionally to their current fleet mix.">i</span>
+          data-tip="Share of net imports/exports assigned to BEVs. Positive imports: bevImportShare goes to BEV, the rest to OTHERS/UNCATEGORIZED. Negative imports (= exports): bevImportShare is removed from BEV, the remaining share is removed from all non-BEV categories proportionally to their current fleet mix." data-de-tip="Welcher Teil der Netto-Importe oder -Exporte auf BEV entfällt. Bei Importen geht dieser Anteil an BEV, der Rest an OTHERS/UNCATEGORIZED. Bei Exporten (negative Werte) geht dieser Anteil von den BEV ab, der Rest von allen anderen Kategorien im Verhältnis zu ihrem aktuellen Bestand.">i</span>
       </div>
       <input id="fleetBevImportShare" type="number" min="0" max="1" step="0.001" value="1">
     </div>
@@ -5924,33 +5926,33 @@ const VIEW_START_YEAR = 2015;
   <!-- Sub-card: robotaxi inflow decay (active when floor < 1) -->
   <div class="fc-sub" id="fcSubInflowDecay">
     <div class="fc-sub-head">
-      <span>Robotaxi / shared-mobility decay</span>
+      <span data-de="Robotaxi und Sharing: weniger Neuwagen">Robotaxi / shared-mobility decay</span>
       <span class="info-tip"
-        data-tip="Optional scenario: the inflow of new vehicles shrinks exponentially over time toward a floor (e.g. 10% of today's value), AND the BEV share of whatever remains rises toward 100% on the same schedule. One control, both effects. Activated by setting the floor below 1.">i</span>
-      <span class="fc-sub-status" id="fcSubInflowDecayStatus">off — floor = 1</span>
+        data-tip="Optional scenario: the inflow of new vehicles shrinks exponentially over time toward a floor (e.g. 10% of today's value), AND the BEV share of whatever remains rises toward 100% on the same schedule. One control, both effects. Activated by setting the floor below 1." data-de-tip="Optionales Szenario: Der Zugang an Neuwagen schrumpft mit der Zeit exponentiell auf einen Boden (z. B. 10% von heute), UND der BEV-Anteil am Rest steigt im selben Takt auf 100%. Ein Regler, beide Effekte. Aktiv, sobald der Boden unter 1 liegt.">i</span>
+      <span class="fc-sub-status" id="fcSubInflowDecayStatus" data-de="aus, Boden = 1">off — floor = 1</span>
     </div>
     <div class="fc-row">
       <div class="field" style="min-width:160px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="fleetInflowDecayFloor">Floor</label>
+          <label for="fleetInflowDecayFloor" data-de="Boden">Floor</label>
           <span class="info-tip"
-            data-tip="Fraction of today's inflow that the decay converges toward. Examples: 1.00 = decay disabled (default, every year sees today's inflow); 0.50 = mild shared-mobility scenario, long-run inflow halves because some households drop a second car; 0.25 = strong shift, roughly one in four of today's new cars still gets bought while the rest are replaced by shared/robotaxi trips; 0.10 = aggressive robotaxi scenario, only 10% of today's inflow remains in the long run because one autonomous vehicle serves many riders; 0.05 = extreme upper-bound 'fleet on demand' world.">i</span>
+            data-tip="Fraction of today's inflow that the decay converges toward. Examples: 1.00 = decay disabled (default, every year sees today's inflow); 0.50 = mild shared-mobility scenario, long-run inflow halves because some households drop a second car; 0.25 = strong shift, roughly one in four of today's new cars still gets bought while the rest are replaced by shared/robotaxi trips; 0.10 = aggressive robotaxi scenario, only 10% of today's inflow remains in the long run because one autonomous vehicle serves many riders; 0.05 = extreme upper-bound 'fleet on demand' world." data-de-tip="Auf welchen Anteil des heutigen Zugangs der Rückgang zuläuft. Beispiele: 1.00 = aus (Standard, jedes Jahr so viele Neuwagen wie heute); 0.50 = milder Sharing-Fall, langfristig halb so viele, weil manche Haushalte den Zweitwagen abschaffen; 0.25 = starker Wandel, nur noch etwa jeder vierte der heutigen Neuwagen wird gekauft, den Rest ersetzen Sharing- und Robotaxi-Fahrten; 0.10 = aggressiver Robotaxi-Fall, langfristig bleiben nur 10%, weil ein autonomes Fahrzeug viele Fahrgäste bedient; 0.05 = extremer Grenzfall, eine Welt mit Autos auf Abruf.">i</span>
         </div>
         <input id="fleetInflowDecayFloor" type="number" min="0" max="1" step="0.01" value="1">
       </div>
       <div class="field" style="min-width:160px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="fleetInflowDecayStart">Start year</label>
+          <label for="fleetInflowDecayStart" data-de="Startjahr">Start year</label>
           <span class="info-tip"
-            data-tip="First projection year in which the inflow decay kicks in. Before this year the inflow stays at its baseline value. Default 2030.">i</span>
+            data-tip="First projection year in which the inflow decay kicks in. Before this year the inflow stays at its baseline value. Default 2030." data-de-tip="Erstes Jahr der Hochrechnung, in dem der Rückgang einsetzt. Davor bleibt der Zugang beim Ausgangswert. Standard 2030.">i</span>
         </div>
         <input id="fleetInflowDecayStart" type="number" min="2020" max="2100" step="1" value="2030">
       </div>
       <div class="field" style="min-width:160px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="fleetInflowDecayLambda">Decay rate (&lambda;)</label>
+          <label for="fleetInflowDecayLambda" data-de="Tempo (λ)">Decay rate (&lambda;)</label>
           <span class="info-tip"
-            data-tip="Speed of the exponential decay. Half-life in years ≈ ln(2) / λ — so a smaller λ means a slower, more gradual transition. Examples: λ = 0.05 → ~14-year half-life (very slow, transition barely visible before 2050); λ = 0.10 → ~7-year half-life (default, after 7 years the inflow has covered 50% of the way from start to floor, after ~23 years 90% of the way); λ = 0.20 → ~3.5-year half-life (fast transition, most of the change within a decade); λ = 0.35 → ~2-year half-life (very fast, fleet flips within one car generation); λ = 0.70 → ~1-year half-life (practically a step change).">i</span>
+            data-tip="Speed of the exponential decay. Half-life in years ≈ ln(2) / λ — so a smaller λ means a slower, more gradual transition. Examples: λ = 0.05 → ~14-year half-life (very slow, transition barely visible before 2050); λ = 0.10 → ~7-year half-life (default, after 7 years the inflow has covered 50% of the way from start to floor, after ~23 years 90% of the way); λ = 0.20 → ~3.5-year half-life (fast transition, most of the change within a decade); λ = 0.35 → ~2-year half-life (very fast, fleet flips within one car generation); λ = 0.70 → ~1-year half-life (practically a step change)." data-de-tip="Wie schnell der Rückgang läuft. Halbwertszeit in Jahren ≈ ln(2) / λ, ein kleineres λ heißt also einen langsameren Übergang. Beispiele: λ = 0.05 → ~14 Jahre Halbwertszeit (sehr langsam, vor 2050 kaum zu sehen); λ = 0.10 → ~7 Jahre (Standard: nach 7 Jahren ist die Hälfte des Wegs zum Boden geschafft, nach ~23 Jahren 90%); λ = 0.20 → ~3.5 Jahre (schnell, das meiste innerhalb eines Jahrzehnts); λ = 0.35 → ~2 Jahre (sehr schnell, der Bestand kippt innerhalb einer Autogeneration); λ = 0.70 → ~1 Jahr (praktisch ein Sprung).">i</span>
         </div>
         <input id="fleetInflowDecayLambda" type="number" min="0" max="2" step="0.01" value="0.10">
       </div>
@@ -5962,59 +5964,59 @@ const VIEW_START_YEAR = 2015;
 <!-- Section 3: Hazard / attrition (collapsible, starts collapsed) -->
 <div class="fc-section" style="margin: 8px 0 0;">
   <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyHazard','fcBtnHazard')">
-    <span class="fc-section-title">Hazard &amp; attrition</span>
-    <span class="fc-section-hint">How many vehicles leave the fleet each year, calibrated per country</span>
-    <button class="fc-collapse-btn" id="fcBtnHazard" tabindex="-1">▸ show</button>
+    <span class="fc-section-title" data-de="Abgang aus dem Bestand">Hazard &amp; attrition</span>
+    <span class="fc-section-hint" data-de="Wie viele Fahrzeuge jedes Jahr aus dem Bestand gehen, pro Land kalibriert">How many vehicles leave the fleet each year, calibrated per country</span>
+    <button class="fc-collapse-btn" id="fcBtnHazard" tabindex="-1" data-de="▸ einblenden">▸ show</button>
   </div>
   <div id="fcBodyHazard" class="fc-collapsible-body fc-body-hidden">
 
   <div class="fc-row" style="align-items:center;">
     <div class="field" style="min-width:140px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label>Hazard model</label>
+        <label data-de="Abgangsmodell">Hazard model</label>
         <span class="info-tip"
-          data-tip="Two ways of computing how cars leave the fleet. Per-vintage Weibull (default) tracks each model year on its own: a young car almost never leaves, an old one leaves fast, so a young battery-car fleet keeps nearly all its cars for years. Constant rate removes the same share of every category every year whatever its age: simpler, but it retires young battery cars as fast as old petrol cars.">i</span>
+          data-tip="Two ways of computing how cars leave the fleet. Per-vintage Weibull (default) tracks each model year on its own: a young car almost never leaves, an old one leaves fast, so a young battery-car fleet keeps nearly all its cars for years. Constant rate removes the same share of every category every year whatever its age: simpler, but it retires young battery cars as fast as old petrol cars." data-de-tip="Zwei Arten zu rechnen, wie Autos aus dem Bestand gehen. Weibull nach Baujahr (Standard) folgt jedem Modelljahr einzeln: Ein junges Auto geht fast nie, ein altes schnell, ein junger E-Auto-Bestand behält also jahrelang fast alle Autos. Feste Rate nimmt jedes Jahr denselben Anteil aus jeder Kategorie, egal wie alt: einfacher, aber dann gehen junge E-Autos so schnell wie alte Benziner.">i</span>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <label class="chip">
           <input type="radio" name="hazardMode" value="weibull" checked>
-          Per-vintage Weibull
+          <span data-de="Weibull nach Baujahr">Per-vintage Weibull</span>
         </label>
         <label class="chip">
           <input type="radio" name="hazardMode" value="linear">
-          Constant rate
+          <span data-de="Feste Rate">Constant rate</span>
         </label>
       </div>
     </div>
     <div class="field" style="min-width:240px;">
       <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetCalibrate">Calibration</label>
+        <label for="fleetCalibrate" data-de="Kalibrierung">Calibration</label>
         <span class="info-tip"
-          data-tip="On (default): the rates below are scaled, country by country, so that the fleet loses the share it has actually been losing. That share is observed, not assumed: last year's stock plus the year's new registrations minus this year's stock, as a median over the last five years. It is a NET figure (scrappage and exports minus used imports), so it is high for countries that export young used cars and close to zero for countries that import them. The boxes then only set how the categories differ from each other. Off: the rates apply as typed, the same for every country.">i</span>
+          data-tip="On (default): the rates below are scaled, country by country, so that the fleet loses the share it has actually been losing. That share is observed, not assumed: last year's stock plus the year's new registrations minus this year's stock, as a median over the last five years. It is a NET figure (scrappage and exports minus used imports), so it is high for countries that export young used cars and close to zero for countries that import them. The boxes then only set how the categories differ from each other. Off: the rates apply as typed, the same for every country." data-de-tip="Ein (Standard): Die Raten unten werden Land für Land so skaliert, dass der Bestand den Anteil verliert, den er tatsächlich verliert. Dieser Anteil ist gemessen, nicht angenommen: Bestand des Vorjahrs plus Neuzulassungen des Jahres minus Bestand dieses Jahres, als Median der letzten fünf Jahre. Das ist ein NETTO-Wert (Verschrottung und Exporte minus Gebrauchtimporte), also hoch in Ländern, die junge Gebrauchte exportieren, und nahe null in Ländern, die sie importieren. Die Felder legen dann nur fest, wie sich die Kategorien untereinander unterscheiden. Aus: Die Raten gelten wie eingetippt, für jedes Land gleich.">i</span>
       </div>
       <label class="chip">
         <input type="checkbox" id="fleetCalibrate" checked>
-        Match each country&#39;s observed turnover
+        <span data-de="An den gemessenen Abgang jedes Landes anpassen">Match each country&#39;s observed turnover</span>
       </label>
     </div>
   </div>
   <div class="small" id="fleetCalibrationStatus" style="margin:10px 0 0;"></div>
-  <div class="small" style="margin:4px 0 0;"><a href="sources/fleet.html#turnover">Where these rates come from, with every country&#39;s figure &rarr;</a></div>
+  <div class="small" style="margin:4px 0 0;"><a href="sources/fleet.html#turnover" data-de="Woher die Raten kommen, mit der Zahl jedes Landes (auf Englisch) →">Where these rates come from, with every country&#39;s figure &rarr;</a></div>
 
   <!-- Sub-card: Weibull-only setting (shape) -->
   <div class="fc-sub" id="fcSubWeibull">
     <div class="fc-sub-head">
-      <span>Weibull settings</span>
+      <span data-de="Weibull-Einstellungen">Weibull settings</span>
       <span class="info-tip"
-        data-tip="Only used when the Per-vintage Weibull hazard model is selected. Controls how sharply the survival curve bends with age.">i</span>
-      <span class="fc-sub-status" id="fcSubWeibullStatus">active</span>
+        data-tip="Only used when the Per-vintage Weibull hazard model is selected. Controls how sharply the survival curve bends with age." data-de-tip="Gilt nur für das Modell Weibull nach Baujahr. Legt fest, wie scharf die Überlebenskurve mit dem Alter abknickt.">i</span>
+      <span class="fc-sub-status" id="fcSubWeibullStatus" data-de="aktiv">active</span>
     </div>
     <div class="fc-row">
       <div class="field" style="min-width:160px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="weibullShape">Weibull shape</label>
+          <label for="weibullShape" data-de="Weibull-Form">Weibull shape</label>
           <span class="info-tip"
-            data-tip="How sharply the chance of leaving the fleet rises with a car's age. shape = 1 means age does not matter (the Constant rate mode). shape = 2.5 (default): few exits in the first years, most of them around and after the average lifetime. Higher values give a sharper end-of-life cliff. The default is fitted, not assumed: against Eurostat's stock by age, the eight registries that are neither fed by used imports nor drained by exports give shapes from 2.1 to 3.2, median 2.5 (fleet/survival_fit.csv). Ignored in Constant rate mode.">i</span>
+            data-tip="How sharply the chance of leaving the fleet rises with a car's age. shape = 1 means age does not matter (the Constant rate mode). shape = 2.5 (default): few exits in the first years, most of them around and after the average lifetime. Higher values give a sharper end-of-life cliff. The default is fitted, not assumed: against Eurostat's stock by age, the eight registries that are neither fed by used imports nor drained by exports give shapes from 2.1 to 3.2, median 2.5 (fleet/survival_fit.csv). Ignored in Constant rate mode." data-de-tip="Wie stark die Chance, aus dem Bestand zu gehen, mit dem Alter steigt. shape = 1 heißt, das Alter spielt keine Rolle (wie bei fester Rate). shape = 2.5 (Standard): wenige Abgänge in den ersten Jahren, die meisten um die mittlere Lebensdauer und danach. Höhere Werte machen das Lebensende abrupter. Der Standard ist angepasst, nicht angenommen: Gegen Eurostats Bestand nach Alter ergeben die acht Register, die weder Gebrauchtimporte füllen noch Exporte leeren, Werte von 2.1 bis 3.2, Median 2.5 (fleet/survival_fit.csv). Bei fester Rate egal.">i</span>
         </div>
         <input id="weibullShape" type="number" min="0.5" max="10" step="0.1" value="2.5">
       </div>
@@ -6022,9 +6024,9 @@ const VIEW_START_YEAR = 2015;
   </div>
 
   <div class="small" style="margin:14px 0 8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-    <span>Annual turnover by category</span>
+    <span data-de="Jährlicher Abgang nach Kategorie">Annual turnover by category</span>
     <span class="info-tip"
-      data-tip="The share of a mature fleet of each type that leaves per year, the same meaning in both modes. 0.045 = 4.5% a year, an average life of about 22 years in the registry. In Weibull mode a fleet younger than that (battery cars today) loses far less, because its cars have not reached the age at which cars leave. With calibration on, the level is set per country from its own record and these boxes only set how the categories differ: by default diesels leave about 1.1 times as fast as everything else, and battery cars are given the petrol rate because no battery fleet is old enough to show otherwise.">i</span>
+      data-tip="The share of a mature fleet of each type that leaves per year, the same meaning in both modes. 0.045 = 4.5% a year, an average life of about 22 years in the registry. In Weibull mode a fleet younger than that (battery cars today) loses far less, because its cars have not reached the age at which cars leave. With calibration on, the level is set per country from its own record and these boxes only set how the categories differ: by default diesels leave about 1.1 times as fast as everything else, and battery cars are given the petrol rate because no battery fleet is old enough to show otherwise." data-de-tip="Welcher Anteil eines ausgereiften Bestands jeder Art pro Jahr geht, in beiden Modellen gleich gemeint. 0.045 = 4.5% pro Jahr, im Schnitt also etwa 22 Jahre im Register. Im Weibull-Modell verliert ein jüngerer Bestand (E-Autos heute) viel weniger, weil seine Autos das Alter noch nicht erreicht haben, in dem Autos gehen. Mit Kalibrierung kommt das Niveau pro Land aus den eigenen Zahlen, und die Felder legen nur fest, wie sich die Kategorien unterscheiden: Standardmäßig gehen Diesel etwa 1.1-mal so schnell wie alles andere, und E-Autos bekommen die Benzinrate, weil noch kein E-Auto-Bestand alt genug ist, um etwas anderes zu zeigen.">i</span>
   </div>
 
 <div id="fleetHazardGrid" style="
@@ -6036,7 +6038,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazBEV">BEV</label>
       <span class="info-tip"
-            data-tip="Share of a mature BEV fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature BEV fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften BEV-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6047,7 +6049,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazPHEV">PHEV</label>
       <span class="info-tip"
-            data-tip="Share of a mature PHEV fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature PHEV fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften PHEV-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6058,7 +6060,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazHEV">HEV</label>
       <span class="info-tip"
-            data-tip="Share of a mature HEV fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature HEV fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften HEV-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6069,7 +6071,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazHYBRID">HYBRID</label>
       <span class="info-tip"
-            data-tip="Share of a mature HYBRID fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature HYBRID fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften HYBRID-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6080,7 +6082,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazPETROL">PETROL</label>
       <span class="info-tip"
-            data-tip="Share of a mature PETROL fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature PETROL fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften PETROL-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6091,7 +6093,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazDIESEL">DIESEL</label>
       <span class="info-tip"
-            data-tip="Share of a mature DIESEL fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature DIESEL fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften DIESEL-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6102,7 +6104,7 @@ const VIEW_START_YEAR = 2015;
     <div style="display:flex; align-items:center; gap:6px;">
       <label for="hazOTHERS">OTHERS/UNCATEGORIZED</label>
       <span class="info-tip"
-            data-tip="Share of a mature OTHERS fleet that leaves per year. Example: 0.045 means 4.5% a year.">
+            data-tip="Share of a mature OTHERS fleet that leaves per year. Example: 0.045 means 4.5% a year." data-de-tip="Anteil eines ausgereiften OTHERS-Bestands, der pro Jahr geht. Beispiel: 0.045 heißt 4.5% pro Jahr.">
         i
       </span>
     </div>
@@ -6113,25 +6115,25 @@ const VIEW_START_YEAR = 2015;
   <!-- Sub-card: Linear-only setting (knee + slope) -->
   <div class="fc-sub" id="fcSubLinearCurve">
     <div class="fc-sub-head">
-      <span>Constant rate: optional age curve</span>
+      <span data-de="Feste Rate: optionale Alterskurve">Constant rate: optional age curve</span>
       <span class="info-tip"
-        data-tip="Only used in Constant rate mode, and off by default (slope = 0). With a slope, the rates above stay constant until the projection is knee years old, then climb by slope per year: rate = base + slope × max(0, years projected − knee). It follows projection time, not the age of the cars, so use it as a stress test rather than a forecast.">i</span>
-      <span class="fc-sub-status" id="fcSubLinearCurveStatus">off</span>
+        data-tip="Only used in Constant rate mode, and off by default (slope = 0). With a slope, the rates above stay constant until the projection is knee years old, then climb by slope per year: rate = base + slope × max(0, years projected − knee). It follows projection time, not the age of the cars, so use it as a stress test rather than a forecast." data-de-tip="Gilt nur bei fester Rate und ist standardmäßig aus (Steigung = 0). Mit einer Steigung bleiben die Raten oben gleich, bis die Hochrechnung den Knick erreicht, und steigen dann jedes Jahr um die Steigung: Rate = Basis + Steigung × max(0, Jahre seit Start − Knick). Das folgt der Zeit der Hochrechnung, nicht dem Alter der Autos. Nimm es als Stresstest, nicht als Prognose.">i</span>
+      <span class="fc-sub-status" id="fcSubLinearCurveStatus" data-de="aus">off</span>
     </div>
     <div class="fc-row" id="fleetHazardCurveGrid">
       <div class="field" style="min-width:180px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="hazardKneeYear">Knee (years into projection)</label>
+          <label for="hazardKneeYear" data-de="Knick (Jahre nach Start)">Knee (years into projection)</label>
           <span class="info-tip"
-            data-tip="Number of projection years before the rates start climbing. Only has an effect when the slope is above 0.">i</span>
+            data-tip="Number of projection years before the rates start climbing. Only has an effect when the slope is above 0." data-de-tip="Wie viele Jahre der Hochrechnung vergehen, bevor die Raten steigen. Wirkt nur mit einer Steigung über 0.">i</span>
         </div>
         <input id="hazardKneeYear" type="number" min="0" max="50" step="1" value="12">
       </div>
       <div class="field" style="min-width:180px;">
         <div style="display:flex; align-items:center; gap:6px;">
-          <label for="hazardSlope">Slope (per year past knee)</label>
+          <label for="hazardSlope" data-de="Steigung (pro Jahr nach dem Knick)">Slope (per year past knee)</label>
           <span class="info-tip"
-            data-tip="Annual increase added to every category's rate once the projection passes the knee. 0 (default) keeps the rates constant. 0.004 = +0.4 percentage points per year past the knee.">i</span>
+            data-tip="Annual increase added to every category's rate once the projection passes the knee. 0 (default) keeps the rates constant. 0.004 = +0.4 percentage points per year past the knee." data-de-tip="Was jedes Jahr nach dem Knick auf die Rate jeder Kategorie dazukommt. 0 (Standard) hält die Raten fest. 0.004 = +0.4 Prozentpunkte pro Jahr nach dem Knick.">i</span>
         </div>
         <input id="hazardSlope" type="number" min="0" max="0.05" step="0.001" value="0">
       </div>
@@ -6144,9 +6146,9 @@ const VIEW_START_YEAR = 2015;
 
 <!-- ── Fleet sub-tabs: vehicles vs energy ───────────────────────── -->
 <div class="fleet-subnav" id="fleetSubnav">
-  <button class="fsub is-on" data-view="vehicles">Vehicles</button>
-  <button class="fsub" data-view="energy">Energy</button>
-  <span class="fsub-hint">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
+  <button class="fsub is-on" data-view="vehicles" data-de="Fahrzeuge">Vehicles</button>
+  <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
+  <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
 </div>
 <div id="fleetPlotWrap">
   <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
@@ -6154,15 +6156,15 @@ const VIEW_START_YEAR = 2015;
 </div>
 <div id="fleetEnergyView" hidden>
   <div class="fe-kpis">
-    <div class="fe-kpi"><div class="fe-k">Primary energy</div><div class="fe-v" id="feK1">&mdash;</div><div class="fe-s">TWh per year</div></div>
-    <div class="fe-kpi"><div class="fe-k">Reaches the wheel</div><div class="fe-v fe-ok" id="feK2">&mdash;</div><div class="fe-s">the rest becomes heat</div></div>
-    <div class="fe-kpi"><div class="fe-k">Per car</div><div class="fe-v" id="feK3">&mdash;</div><div class="fe-s" id="feK3s">kWh per car per year</div></div>
-    <div class="fe-kpi"><div class="fe-k">Fleet</div><div class="fe-v" id="feK4">&mdash;</div><div class="fe-s">million cars</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Primärenergie">Primary energy</div><div class="fe-v" id="feK1">&mdash;</div><div class="fe-s" data-de="TWh pro Jahr">TWh per year</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Kommt am Rad an">Reaches the wheel</div><div class="fe-v fe-ok" id="feK2">&mdash;</div><div class="fe-s" data-de="der Rest wird Wärme">the rest becomes heat</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Pro Auto">Per car</div><div class="fe-v" id="feK3">&mdash;</div><div class="fe-s" id="feK3s" data-de="kWh pro Auto und Jahr">kWh per car per year</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Bestand">Fleet</div><div class="fe-v" id="feK4">&mdash;</div><div class="fe-s" data-de="Millionen Autos">million cars</div></div>
   </div>
   <div class="fe-ctl">
     <span class="fe-year" id="feYear">&mdash;</span>
-    <span class="fe-badge" id="feBadge">observed</span>
-    <input type="range" id="feSlider" min="0" max="0" step="1" value="0" aria-label="Year">
+    <span class="fe-badge" id="feBadge" data-de="gemessen">observed</span>
+    <input type="range" id="feSlider" min="0" max="0" step="1" value="0" aria-label="Year" data-de-aria="Jahr">
     <button class="btn" id="fePlay">&#9654; Play</button>
   </div>
   <div id="feSankey"></div>
@@ -6173,26 +6175,26 @@ const VIEW_START_YEAR = 2015;
   <div class="fe-co2">
     <div class="fe-co2-head">
       <div>
-        <div class="fe-co2-title">CO<span class="fe-sub">2</span>e emissions over time</div>
-        <div class="fe-co2-sub">well-to-wheel &middot; use phase &middot; same countries &amp; projection as above</div>
+        <div class="fe-co2-title" data-de-html="CO<span class='fe-sub'>2</span>e-Emissionen über die Jahre">CO<span class="fe-sub">2</span>e emissions over time</div>
+        <div class="fe-co2-sub" data-de="Well-to-Wheel · nur Nutzung · gleiche Länder und Hochrechnung wie oben">well-to-wheel &middot; use phase &middot; same countries &amp; projection as above</div>
       </div>
       <div class="fe-co2-now">
         <span class="fe-co2-val" id="feCo2Val">&mdash;</span>
-        <span class="fe-co2-unit">Mt CO<span class="fe-sub">2</span>e / yr</span>
+        <span class="fe-co2-unit" data-de-html="Mt CO<span class='fe-sub'>2</span>e / Jahr">Mt CO<span class="fe-sub">2</span>e / yr</span>
         <div class="fe-co2-meta" id="feCo2Meta">&mdash;</div>
       </div>
     </div>
     <div class="fe-co2-scen" id="feGridScen">
-      <span class="fe-co2-scen-lbl">Power grid</span>
-      <label title="Each country's own grid, its ten-year trend in CO2e per kWh continued"><input type="radio" name="feGridScen" value="trend" checked> recent trend continues</label>
-      <label title="Linear to about 20 gCO2e/kWh by 2040, the IEA Net Zero by 2050 path. A normative scenario, not a forecast."><input type="radio" name="feGridScen" value="nze"> net-zero path (IEA&nbsp;NZE &rarr; 2040)</label>
-      <label title="Each country's last observed grid, held forever"><input type="radio" name="feGridScen" value="constant"> today&#39;s grid held</label>
+      <span class="fe-co2-scen-lbl" data-de="Stromnetz">Power grid</span>
+      <label title="Each country's own grid, its ten-year trend in CO2e per kWh continued" data-de-title="Das Netz jedes Landes, sein Zehnjahrestrend bei CO2e pro kWh fortgeschrieben"><input type="radio" name="feGridScen" value="trend" checked> <span data-de="Trend der letzten Jahre geht weiter">recent trend continues</span></label>
+      <label title="Linear to about 20 gCO2e/kWh by 2040, the IEA Net Zero by 2050 path. A normative scenario, not a forecast." data-de-title="Linear auf etwa 20 gCO2e/kWh bis 2040, der Pfad aus IEA Net Zero by 2050. Ein Zielszenario, keine Prognose."><input type="radio" name="feGridScen" value="nze"> <span data-de="Netto-Null-Pfad (IEA NZE → 2040)">net-zero path (IEA&nbsp;NZE &rarr; 2040)</span></label>
+      <label title="Each country's last observed grid, held forever" data-de-title="Das zuletzt gemessene Netz jedes Landes, für immer gehalten"><input type="radio" name="feGridScen" value="constant"> <span data-de="Netz von heute bleibt">today&#39;s grid held</span></label>
     </div>
     <div id="feCo2Chart" data-theme="light"></div>
     <div id="feCo2Legend" class="fe-legend"></div>
   </div>
 
-  <p class="small fe-intro">
+  <p class="small fe-intro" data-de-html="<b>Was du hier siehst.</b> Derselbe Bestand und dieselbe Hochrechnung wie unter Fahrzeuge, umgerechnet in die Energie, die er braucht. Von links nach rechts: was aus dem Boden kommt, was im Tank oder Akku landet, welche Autos es verbrauchen, was wirklich an den Rädern ankommt und wofür diese Arbeit draufgeht. Verluste zweigen dort ab, wo sie entstehen. So siehst du, dass ein Verbrenner rund drei Viertel seines Kraftstoffs verliert, bevor sich die Räder drehen, ein E-Auto etwa ein Fünftel. Genau deshalb ändert die Elektrifizierung die Summe.<br><br><b>Hier wird kein Verhalten geraten.</b> Energie geht nicht verloren, und jeder Umwandlungsschritt hat einen gemessenen Wirkungsgrad, das Diagramm geht also von selbst auf. Gerechnet wird nach der <b>IEA-Methode für den physikalischen Energiegehalt</b>. E-Autos laden aus dem <b>Netz ihres eigenen Landes</b>: mit dem Strommix jedes erfassten Jahres (Ember, in <code>fleet/grid_mix.csv</code>). Nach dem letzten erfassten Jahr bleibt dieser Mix stehen, der Stromsektor wird also nicht sauberer; der elektrische Verkehr steht in diesem Diagramm so schlecht da wie möglich. Die <b>Fahrleistung</b> kommt je Kraftstoff und Land von Eurostat oder dem nationalen Amt, wo es sie veröffentlicht (<code>fleet/mileage.csv</code>: 16 Länder, für den Rest der Median der Länder mit Angaben je Kraftstoff). Die Kilometer pro Auto bleiben in der Hochrechnung gleich, die Elektrifizierung bringt also keine zusätzlichen Fahrten. Verbrauch und Wirkungsgrad sind für jedes Land dieselben Mittelwerte. Faktoren und Quellen stehen in <code>energy_factors.csv</code>. Die ganze Rechnung mit den Daten hinter jedem Schritt steht auf <a href='sources/fleet.html'>So rechnet der Tab Fahrzeugbestand</a> (auf Englisch; Kilometer: <a href='sources/fleet.html#mileage'>nach Land und Kraftstoff</a>; Strom: <a href='sources/fleet.html#grid'>nach Land</a>), die Beschreibung für Entwickler in <code>architecture/energy-view-methodology.md</code>.<br><br><b>Der Emissionsstreifen</b> zeigt denselben Bestand als CO<span class='fe-sub'>2</span>-Äquivalent, <b>Well-to-Wheel</b>: die Treibhausgase dafür, Kraftstoff oder Strom zum Auto zu bringen und zu nutzen, nach Quelle über die Jahre gestapelt, damit du siehst, wie sie sich entwickeln, während der Bestand elektrisch wird. Für Kraftstoffe gelten die Well-to-Wheel-Werte von JEC. Strom zählt mit der Netzintensität des jeweiligen Landes (Ember: etwa 30&amp;nbsp;gCO<span class='fe-sub'>2</span>e/kWh in Norwegen, 330 in Deutschland, 525 in China), Jahr für Jahr, so weit die Daten reichen. Für die Jahre danach wählst du das Szenario: <b>Trend der letzten Jahre geht weiter</b>, jedes Netz wird im eigenen Tempo der letzten zehn Jahre sauberer, nicht schneller; <b>Netto-Null-Pfad</b>, jedes Netz fällt linear auf etwa 20&amp;nbsp;g bis 2040, das Szenario IEA Net Zero by 2050, ein Ziel und keine Prognose; oder <b>Netz von heute bleibt</b>, der schlechteste Fall für die elektrische Seite. Gezählt wird <b>nur die Nutzung</b>; der Bau von Auto oder Akku ist eine eigene Frage.">
     <b>What this shows.</b> The same fleet and the same projection as the Vehicles view,
     converted into the energy it needs. Reading left to right: what comes out of the ground,
     what reaches the tank or battery, which cars burn it, what actually arrives at the wheels,
@@ -6233,7 +6235,7 @@ const VIEW_START_YEAR = 2015;
 
 </div>
 
-<p class="small" style="margin-top:12px;">
+<p class="small" style="margin-top:12px;" data-de-html="Gemessener Bestand (auf der Straße) nach Antrieb. Die Hochrechnung nutzt modellierten Zugang und Abgang (siehe Einstellungen oben); standardmäßig ist der Abgang an die eigenen Zahlen jedes Landes aus den letzten fünf Jahren angepasst.<br>Bei mehreren Ländern werden die Kategorien gestapelt. Fehlt einem Land die Trennung PHEV/HEV, stehen beide unter HYBRID; fehlt die Trennung Benzin/Diesel, stehen beide unter OTHERS.">
   Observed fleet stock (on the road) by drivetrain. Projections use modeled inflow &amp; attrition (see controls above); by default attrition is calibrated to each country's own record of the last five years.
   <br>When multiple countries are selected they are stacked by category. If a country lacks a PHEV/HEV split, both appear under HYBRID; if PETROL/DIESEL detail is missing they appear under OTHERS.
 </p>
@@ -6258,23 +6260,23 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
-    <p class="wm-lede">BEV transition by country, based on the smoothed model.</p>
+    <p class="wm-lede" data-de="Der Umstieg auf BEV nach Ländern, nach dem geglätteten Modell.">BEV transition by country, based on the smoothed model.</p>
 
     <div class="wm-bar">
-      <div class="wm-seg" role="radiogroup" aria-label="Metric">
-        <label class="wm-tab"><input type="radio" name="wmMode" value="year" checked> Year</label>
-        <label class="wm-tab"><input type="radio" name="wmMode" value="duration"> Duration</label>
-        <label class="wm-tab"><input type="radio" name="wmMode" value="share"> Share</label>
+      <div class="wm-seg" role="radiogroup" aria-label="Metric" data-de-aria="Kennzahl">
+        <label class="wm-tab"><input type="radio" name="wmMode" value="year" checked> <span data-de="Jahr">Year</span></label>
+        <label class="wm-tab"><input type="radio" name="wmMode" value="duration"> <span data-de="Dauer">Duration</span></label>
+        <label class="wm-tab"><input type="radio" name="wmMode" value="share"> <span data-de="Anteil">Share</span></label>
       </div>
-      <div class="wm-seg" id="wmVarSeg" role="group" aria-label="Variant"></div>
-      <div class="wm-seg" role="radiogroup" aria-label="Colours" title="Blue is safe for colour blindness; Classic is the old orange-green look">
-        <label class="wm-tab"><input type="radio" name="wmPal" value="blue" checked> Blue</label>
-        <label class="wm-tab"><input type="radio" name="wmPal" value="classic"> Classic</label>
+      <div class="wm-seg" id="wmVarSeg" role="group" aria-label="Variant" data-de-aria="Fahrzeugklasse"></div>
+      <div class="wm-seg" role="radiogroup" aria-label="Colours" title="Blue is safe for colour blindness; Classic is the old orange-green look" data-de-aria="Farben" data-de-title="Blau funktioniert bei jeder Farbsehschwäche; Klassisch ist der alte Look in Orange-Grün">
+        <label class="wm-tab"><input type="radio" name="wmPal" value="blue" checked> <span data-de="Blau">Blue</span></label>
+        <label class="wm-tab"><input type="radio" name="wmPal" value="classic"> <span data-de="Klassisch">Classic</span></label>
       </div>
       <select id="wmVariant" hidden></select>
 
       <div id="wmInputsYear" class="wm-inline">
-        <label for="wmThreshold">Threshold</label>
+        <label for="wmThreshold" data-de="Marke">Threshold</label>
         <input id="wmThreshold" class="rank-num" type="number" min="1" max="99" step="1" value="80">
         <span class="wm-unit">%</span>
       </div>
@@ -6282,13 +6284,13 @@ const VIEW_START_YEAR = 2015;
       <div id="wmInputsShare" class="wm-inline" hidden>
         <span id="wmShareYearLabel" class="wm-year">2026</span>
         <button id="wmPlayBtn" class="wm-btn" title="Play">▶</button>
-        <input id="wmShareYear" type="range" min="2010" max="2070" step="1" value="2026" aria-label="Year">
+        <input id="wmShareYear" type="range" min="2010" max="2070" step="1" value="2026" aria-label="Year" data-de-aria="Jahr">
       </div>
 
       <div id="wmInputsDuration" class="wm-inline" hidden>
-        <label for="wmThresholdFrom">From</label>
+        <label for="wmThresholdFrom" data-de="Von">From</label>
         <input id="wmThresholdFrom" class="rank-num" type="number" min="1" max="98" step="1" value="20">
-        <label for="wmThresholdTo">to</label>
+        <label for="wmThresholdTo" data-de="bis">to</label>
         <input id="wmThresholdTo" class="rank-num" type="number" min="2" max="99" step="1" value="80">
         <span class="wm-unit">%</span>
       </div>
@@ -6297,19 +6299,19 @@ const VIEW_START_YEAR = 2015;
 
     <div class="card" style="padding:0;">
       <div id="wmRegionBar" style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 6px; align-items:center; border-bottom:1px solid var(--line);">
-        <span class="small" style="margin-right:4px; opacity:0.8;">View</span>
-        <button class="wm-btn" data-region="world">🌍 World</button>
-        <button class="wm-btn" data-region="europe">Europe</button>
-        <button class="wm-btn" data-region="namerica">N. America</button>
-        <button class="wm-btn" data-region="samerica">S. America</button>
-        <button class="wm-btn" data-region="asia">Asia</button>
-        <button class="wm-btn" data-region="africa">Africa</button>
-        <button class="wm-btn" data-region="oceania">Oceania</button>
+        <span class="small" style="margin-right:4px; opacity:0.8;" data-de="Ausschnitt">View</span>
+        <button class="wm-btn" data-region="world" data-de="🌍 Welt">🌍 World</button>
+        <button class="wm-btn" data-region="europe" data-de="Europa">Europe</button>
+        <button class="wm-btn" data-region="namerica" data-de="Nordamerika">N. America</button>
+        <button class="wm-btn" data-region="samerica" data-de="Südamerika">S. America</button>
+        <button class="wm-btn" data-region="asia" data-de="Asien">Asia</button>
+        <button class="wm-btn" data-region="africa" data-de="Afrika">Africa</button>
+        <button class="wm-btn" data-region="oceania" data-de="Ozeanien">Oceania</button>
         <span style="flex:1"></span>
         <span class="small" style="margin-right:4px; opacity:0.8;">Zoom</span>
-        <button class="wm-btn wm-btn-zoom" data-zoom="-1" title="Zoom out">−</button>
-        <button class="wm-btn wm-btn-zoom" data-zoom="+1" title="Zoom in">+</button>
-        <button class="wm-btn wm-btn-zoom" data-zoom="reset" title="Reset view">⟲</button>
+        <button class="wm-btn wm-btn-zoom" data-zoom="-1" title="Zoom out" data-de-title="Herauszoomen">−</button>
+        <button class="wm-btn wm-btn-zoom" data-zoom="+1" title="Zoom in" data-de-title="Hineinzoomen">+</button>
+        <button class="wm-btn wm-btn-zoom" data-zoom="reset" title="Reset view" data-de-title="Ansicht zurücksetzen">⟲</button>
       </div>
       <div class="wm-stage">
         <div class="wm-figcap wm-figcap--above">
@@ -6320,44 +6322,44 @@ const VIEW_START_YEAR = 2015;
         <div class="wm-fig-foot"><span id="wmFigNote"></span><span>@LeRaffl</span></div>
       </div>
       <button class="btn chart-dl" onclick="downloadPlotlyChart('worldMapPlot','world_map.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
-      <button class="btn chart-dl" id="wmGifBtn" title="BEV share year by year, as an animated GIF to post">↓ Download GIF</button>
+      <button class="btn chart-dl" id="wmGifBtn" title="BEV share year by year, as an animated GIF to post" data-de="↓ GIF herunterladen" data-de-title="BEV-Anteil Jahr für Jahr als animiertes GIF zum Posten (Beschriftung auf Englisch)">↓ Download GIF</button>
       <p class="small" style="margin:4px 14px 10px; color:var(--muted-2);">
-        Color scale is clipped at the 5th and 95th percentile so regular countries get a useful gradient.
+        <span data-de="Die Farbskala ist beim 5. und 95. Perzentil abgeschnitten, damit die normalen Länder einen brauchbaren Verlauf bekommen.">Color scale is clipped at the 5th and 95th percentile so regular countries get a useful gradient.</span>
         <span id="wmScaleNote">The scale runs <b>light&nbsp;→&nbsp;dark</b> in a single hue, so it stays readable with any form of
         colour blindness — dark always means further along.</span>
-        <span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span><b data-wm-name="pioneer">Amber</b> = pioneers that have already reached the threshold.
-        <span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span><b data-wm-name="stalled">Dark grey</b> = no transition: the same markets the tables list as "shows no transition" (under 1&nbsp;% BEV, or a negligible adoption rate), plus fits that do not reach the threshold within a reasonable horizon.
-        Both sit outside the scale and carry a heavier outline, so they never read as just another step.
-        <span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span><b data-wm-name="withheld">Pale grey</b> = too volatile to show: we have data, but the curve can't give a year yet; listed under the map.
+        <span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span><b data-wm-name="pioneer">Amber</b> <span data-de="= Vorreiter, die die Marke schon erreicht haben.">= pioneers that have already reached the threshold.</span>
+        <span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span><b data-wm-name="stalled">Dark grey</b> <span data-de="= kein Umstieg: dieselben Märkte, die in den Tabellen „kein Umstieg“ stehen (unter 1&nbsp;% BEV oder kaum Wachstum), plus Kurven, die die Marke in absehbarer Zeit nicht erreichen. Beide liegen außerhalb der Skala und haben einen kräftigeren Rand, damit sie nie wie eine weitere Stufe aussehen.">= no transition: the same markets the tables list as "shows no transition" (under 1&nbsp;% BEV, or a negligible adoption rate), plus fits that do not reach the threshold within a reasonable horizon.
+        Both sit outside the scale and carry a heavier outline, so they never read as just another step.</span>
+        <span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span><b data-wm-name="withheld">Pale grey</b> <span data-de-html="= zu unruhig zum Zeigen: Daten gibt es, aber die Kurve kann noch kein Jahr nennen; die Länder stehen unter der Karte. Schwere Lkw, Busse und die anderen Klassen nutzen die Farbskala der <b>Pkw</b>, dieselbe Farbe heißt also überall dasselbe Jahr. Die genauen Werte stehen immer im Tooltip.">= too volatile to show: we have data, but the curve can't give a year yet; listed under the map.
         HDV (heavy-duty vehicles), Buses and the other variants use the <b>Cars</b> colour scale, so the same colour means the same year on every variant.
-        Exact values always live in the hover tooltip.
+        Exact values always live in the hover tooltip.</span>
       </p>
     </div>
 
     <div class="card" style="margin-top:14px;">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px;">
         <div>
-          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="rampHi" style="background:#143a6b"></span>Leaders</h3>
+          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="rampHi" style="background:#143a6b"></span><span data-de="Vorne">Leaders</span></h3>
           <ol id="wmTopList" style="margin:0; padding:0 0 0 22px; color:var(--text); font-size:13px; line-height:1.7;"></ol>
         </div>
         <div>
-          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="rampLo" style="background:#aecce9"></span>Laggards</h3>
+          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="rampLo" style="background:#aecce9"></span><span data-de="Hinten">Laggards</span></h3>
           <ol id="wmBottomList" style="margin:0; padding:0 0 0 22px; color:var(--text); font-size:13px; line-height:1.7;"></ol>
         </div>
         <div>
-          <h3 class="wm-list-h"><span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span>Pioneers</h3>
+          <h3 class="wm-list-h"><span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span><span data-de="Vorreiter">Pioneers</span></h3>
           <ul id="wmPioneerList" style="margin:0 0 0; padding:0 0 0 22px; color:var(--text); font-size:13px; line-height:1.7;"></ul>
         </div>
         <div>
-          <h3 class="wm-list-h"><span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span>No transition</h3>
+          <h3 class="wm-list-h"><span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span><span data-de="Kein Umstieg">No transition</span></h3>
           <ul id="wmStalledList" style="margin:0 0 0; padding:0 0 0 22px; color:var(--text); font-size:13px; line-height:1.7;"></ul>
         </div>
         <div>
-          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span>Too volatile to show</h3>
+          <h3 class="wm-list-h"><span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span><span data-de="Zu unruhig zum Zeigen">Too volatile to show</span></h3>
           <ul id="wmHiddenList" style="margin:0 0 0; padding:0 0 0 22px; color:var(--text); font-size:13px; line-height:1.7;"></ul>
         </div>
       </div>
-      <p class="small" style="margin:12px 0 0; color:var(--muted-2);">
+      <p class="small" style="margin:12px 0 0; color:var(--muted-2);" data-de-html="<b>Vorne</b> und <b>Hinten</b> sind die fünf <em>normalen</em> Länder an der Spitze und am Ende der gewählten Kennzahl (das Farbfeld ist die dunkelste bzw. hellste Stufe der Skala). <b>Vorreiter</b> hatten die Marke beim letzten Datenpunkt schon erreicht. Länder ohne <b>Umstieg</b> verkaufen unter 1&amp;nbsp;% BEV oder haben eine Kurve, die die Marke in absehbarer Zeit nicht erreicht; das ist dieselbe Regel wie „kein Umstieg“ bei Meilensteine und Zeitspannen. <b>Zu unruhig zum Zeigen</b>: Daten gibt es, aber die Kurve kann noch kein Jahr nennen, weil sie sich mit jedem neuen Monat noch stark bewegt (in der Galerie heißt das <em>Kurve schwankt</em>). Die wenigen mit unsicherer Kurve (zusammengefallen oder veraltet) stehen auch hier, entsprechend markiert. Ihre Diagramme bleiben in der Galerie.">
         Leaders / Laggards are the top and bottom five <em>normal</em> countries for the selected metric (the swatch is the darkest / lightest step of the scale). <b>Pioneers</b> have already reached the threshold at the time of the last data point. <b>No transition</b> countries sell under 1&nbsp;% BEV or have a fitted curve that does not reach the threshold within a reasonable horizon — the same rule as the "shows no transition" label in Thresholds and Durations. <b>Too volatile to show</b>: we have data, but the fitted curve can't give a year yet, because it still moves a lot with each new month (the gallery tags these <em>Volatile curve</em>). The few with an unreliable fit (collapsed or stale) are listed here too, marked as such. Their charts stay in the gallery.
       </p>
     </div>
@@ -12922,7 +12924,7 @@ function marketBucket(rows, vars, test){
         return ((opt && opt.textContent) || key).replace(/\s+/g, ' ').trim();
       }
       const region = builderRegionPresetLabel(chosen);
-      if(region) return region;
+      if(region) return regionLabel(region);
       if(groupSel){
         for(const opt of [...groupSel.options]){
           if(!opt.value || opt.value === 'none') continue;
@@ -12930,7 +12932,7 @@ function marketBucket(rows, vars, test){
             return opt.textContent.replace(/\s+/g, ' ').trim();
         }
       }
-      return chosen.length + ' countries';
+      return chosen.length + bevTr(' countries', ' Länder');
     }
 
 
@@ -12942,7 +12944,7 @@ function marketBucket(rows, vars, test){
     sel.innerHTML = '';
     // Disabled placeholder so the picker matches the Fleet tab affordance.
     const ph = document.createElement('option');
-    ph.textContent = '— Choose countries —';
+    ph.textContent = bevTr('— Choose countries —', '— Länder wählen —');
     ph.disabled = true;
     sel.appendChild(ph);
     const countries = [...new Set(rows.map(r=>r.country).filter(Boolean))].sort();
@@ -13183,9 +13185,10 @@ function marketBucket(rows, vars, test){
     : NaN;
 
   const coverageLine = isFinite(coveragePct)
-    ? `<span style="opacity:0.75">
+    ? `<span style="opacity:0.75">` + bevTr(`
          (worldwide ~${(WORLD_2025_REF / 1e6).toFixed(1)}M in 2025 –
-          model reflects ~${coveragePct.toFixed(1)}% of the market)
+          model reflects ~${coveragePct.toFixed(1)}% of the market)`,
+         `(weltweit ~${(WORLD_2025_REF / 1e6).toFixed(1)} Mio. in 2025, die Auswahl deckt ~${coveragePct.toFixed(1)}% des Markts ab)`) + `
        </span>`
     : '';
 
@@ -13199,7 +13202,7 @@ function marketBucket(rows, vars, test){
       ${lines.map(l => `<div>${l}</div>`).join('')}
     </div>
 
-    <strong>Total:</strong> ${fmtInt(total)}
+    <strong>${bevTr('Total', 'Gesamt')}:</strong> ${fmtInt(total)}
     <br>
     ${coverageLine}
     ${evLabelNote(evMarked, 'BEV')}
@@ -13292,7 +13295,7 @@ const traces = [{
   legendgroup: 'BEV',
   customdata: grid.labels,
   text: bandOn ? band.text : undefined,
-  hovertemplate: bandOn ? '%{y:.1f}% fitted<br>%{text}<extra></extra>' : '%{y:.1f}% fitted<extra></extra>'
+  hovertemplate: bandOn ? '%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<br>%{text}<extra></extra>' : '%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<extra></extra>'
 }, {
   x: xs,
   y: sumICE,
@@ -13301,7 +13304,7 @@ const traces = [{
   name: 'ICE',
   legendgroup: 'ICE',
   customdata: grid.labels,
-  hovertemplate: '%{y:.1f}% fitted<extra></extra>'
+  hovertemplate: '%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<extra></extra>'
 }, {
   x: xs,
   y: sumPHEV,
@@ -13310,13 +13313,13 @@ const traces = [{
   name: 'PHEV',
   legendgroup: 'PHEV',
   customdata: grid.labels,
-  hovertemplate: '%{y:.1f}% fitted<extra></extra>'
+  hovertemplate: '%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<extra></extra>'
 }];
 
 const where = builderTitleWhere(chosen);
-const vLab = (vSels||[]).map(v => displayVariantLabel(v === 'whole' ? 'Whole' : v.replace(/^\w/, c => c.toUpperCase()))).join(', ');
+const vLab = (vSels||[]).map(v => bevTr(displayVariantLabel(v === 'whole' ? 'Whole' : v.replace(/^\w/, c => c.toUpperCase())), VARIANT_DISPLAY_DE[v])).join(', ');
 const layout = publicationLayout(
-  'BEV, ICE & PHEV share — ' + where + (vLab ? ' · ' + vLab : ''),
+  bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where + (vLab ? ' · ' + vLab : ''),
   { sources: formatSourceLine(rows), dataPer: maxDataPer(rows) }
 );
 if (bandOn) traces.unshift(bandTrace(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
@@ -13415,7 +13418,10 @@ if (stepTraces.length){
   // Display names come from the series files (`label`) and the manifest's
   // `labels` map, so the spotlight-country list lives in exactly one place
   // -- scripts/snapshot_builder.py -- instead of being mirrored here.
-  const tlLabel = key => (TL.manifest && TL.manifest.labels && TL.manifest.labels[key]) || key;
+  // Group names follow the page language; country names stay English like everywhere else.
+  const TL_LABEL_DE = { 'Americas':'Amerika', 'Big markets':'Große Märkte', 'Medium markets':'Mittlere Märkte', 'Small markets':'Kleine Märkte' };
+  const tlLabelDe = en => bevTr(en, REGION_DE[en] || TL_LABEL_DE[en]);
+  const tlLabel = key => tlLabelDe((TL.manifest && TL.manifest.labels && TL.manifest.labels[key]) || key);
 
   const tlEl = id => document.getElementById(id);
 
@@ -13543,15 +13549,15 @@ if (stepTraces.length){
         x: ox, y: oy, mode:'markers', type:'scatter',
         marker:{ size:3, color },
         opacity: 0.9,
-        name: label + ' observed',
-        hovertemplate:'%{y:.1f}% observed<extra>%{x|%Y-%m}</extra>',
+        name: label + bevTr(' observed', ' gemessen'),
+        hovertemplate:'%{y:.1f}% ' + bevTr('observed', 'gemessen') + '<extra>%{x|%Y-%m}</extra>',
       }, {
         // The last observed month for this series, ringed. Without it the eye
         // cannot find where the evidence stopped and the model took over.
         x: [ox[ox.length-1]], y: [oy[oy.length-1]],
         mode:'markers', type:'scatter',
         marker:{ size:10, color:'rgba(0,0,0,0)', line:{ width:2, color } },
-        hovertemplate:`%{y:.1f}% — last observed ${label}<extra>%{x|%Y-%m}</extra>`,
+        hovertemplate:`%{y:.1f}% — ` + bevTr(`last observed ${label}`, `${label}, zuletzt gemessen`) + `<extra>%{x|%Y-%m}</extra>`,
         showlegend: false,
       });
     });
@@ -13562,7 +13568,7 @@ if (stepTraces.length){
       line(cur.phev, COLORS.PHEV, 'PHEV'),
     ]);
 
-    const label = doc.label || tlLabel(doc.group);
+    const label = doc.label ? tlLabelDe(doc.label) : tlLabel(doc.group);
     // A spotlight country is a group of one, where "44-country cohort" would
     // be nonsense.
     const isCountry = String(doc.group).startsWith('country_');
@@ -13570,16 +13576,16 @@ if (stepTraces.length){
     // curve in tlFrameSeries(); label it for what it is rather than passing
     // it off as the cohort.
     const noCohort = set === 'cohort' && !frame.cohort;
-    const setLab = isCountry ? 'single market'
-      : noCohort ? `${frame.n_countries} countries (no cohort frame)`
-      : (set === 'cohort' ? `fixed ${doc.n_cohort}-country cohort`
-                          : `${frame.n_countries} countries`);
+    const setLab = isCountry ? bevTr('single market', 'ein Markt')
+      : noCohort ? bevTr(`${frame.n_countries} countries (no cohort frame)`, `${frame.n_countries} Länder (kein Bild mit fester Auswahl)`)
+      : (set === 'cohort' ? bevTr(`fixed ${doc.n_cohort}-country cohort`, `feste Auswahl aus ${doc.n_cohort} Ländern`)
+                          : bevTr(`${frame.n_countries} countries`, `${frame.n_countries} Länder`));
     // The frame's date is deliberately NOT in the title: it already appears
     // on the scrubber, in the readout below and in the chart's own source
     // line, and a fourth copy is what pushed the title off the right edge on
     // a phone (#240).
     const layout = publicationLayout(
-      `BEV, ICE & PHEV share — ${label}`,
+      bevTr(`BEV, ICE & PHEV share — ${label}`, `Anteil BEV, ICE und PHEV: ${label}`),
       // Country set only. publicationLayout already prints `dataPer` as
       // "Data through <month>", so naming the month here too printed it
       // twice in one caption.
@@ -13632,10 +13638,17 @@ if (stepTraces.length){
 
     Plotly.react('tlPlot', traces, layout, PLOTLY_PUB_CFG);
     tlDrawConvergence();
-    if(doc.caveat) tlEl('tlCaveat').textContent = doc.caveat;
+    // The backtest caveat must travel with the chart (AGENTS.md invariant 7),
+    // so the German page carries a German copy of the known text; an unknown
+    // caveat is shown as written rather than dropped.
+    const TL_CAVEAT_DE = {
+      "Re-fitted from today's revised CSVs truncated to each date. The figures as first published are not recoverable, so the model is handed a corrected past -- read this as an upper bound, not a clean out-of-sample test.":
+        'Neu gerechnet aus den heutigen, überarbeiteten Daten, jeweils bis zum Datum abgeschnitten. Die Zahlen, wie sie damals zuerst erschienen, lassen sich nicht mehr herstellen; das Modell bekommt also eine schon korrigierte Vergangenheit. Lies das als obere Grenze, nicht als sauberen Test mit unbekannten Daten.'
+    };
+    if(doc.caveat) tlEl('tlCaveat').textContent = bevTr(doc.caveat, TL_CAVEAT_DE[doc.caveat]);
 
     tlEl('tlStamp').textContent =
-      `data through ${frame.date}  (${TL.idx+1}/${doc.frames.length})`;
+      `${bevTr('data through', 'Daten bis')} ${frame.date}  (${TL.idx+1}/${doc.frames.length})`;
 
     const n = set === 'cohort' ? (frame.n_cohort ?? doc.n_cohort) : frame.n_countries;
     const w = set === 'cohort' ? (frame.cohort_weight ?? null) : frame.total_weight;
@@ -13645,18 +13658,18 @@ if (stepTraces.length){
     // reached") said the same thing twice.
     const met = (doc.thresholds || [20, 50, 80])
       .filter(t => cross[String(t)] != null)
-      .map(t => `${t}% at <b>${tlYearLabel(cross[String(t)])}</b>`);
+      .map(t => bevTr(`${t}% at <b>${tlYearLabel(cross[String(t)])}</b>`, `${t}%: <b>${tlYearLabel(cross[String(t)])}</b>`));
     const bits = [
       // In a backtest the frame's date and its data cutoff are the same month
       // by construction, so printing both is the same string twice.
       frame.data_per && frame.data_per !== frame.date
-        ? `<b>${frame.date}</b> &middot; data through ${frame.data_per}`
-        : `data through <b>${frame.date}</b>`,
+        ? `<b>${frame.date}</b> &middot; ${bevTr('data through', 'Daten bis')} ${frame.data_per}`
+        : `${bevTr('data through', 'Daten bis')} <b>${frame.date}</b>`,
       // "1 countries" for a single market is noise as well as bad grammar.
-      isCountry ? null : (n != null ? `${n} countries` : null),
-      w != null ? `${fmtInt(Number(w))} vehicles/yr` : null,
+      isCountry ? null : (n != null ? `${n} ${bevTr('countries', 'Länder')}` : null),
+      w != null ? `${fmtInt(Number(w))} ${bevTr('vehicles/yr', 'Fahrzeuge/Jahr')}` : null,
       met.length ? `BEV ${met.join(' &middot; ')}` : null,
-      unmet.length ? `${unmet.join('% / ')}% not reached by ${Math.round(years[years.length-1])}` : null,
+      unmet.length ? bevTr(`${unmet.join('% / ')}% not reached by ${Math.round(years[years.length-1])}`, `${unmet.join('% / ')}% bis ${Math.round(years[years.length-1])} nicht erreicht`) : null,
     ].filter(Boolean);
     tlEl('tlReadout').innerHTML = bits.join(' &middot; ');
 
@@ -13665,21 +13678,24 @@ if (stepTraces.length){
       // Neither country-set note applies: there is one country either way,
       // so nothing here is affected by changing coverage.
       note.className = 'small tl-note';
-      note.innerHTML = `One market, so the Countries selector does not apply — `
-        + `everything that moves here is revised data and newly arrived months.`;
+      note.innerHTML = bevTr(`One market, so the Countries selector does not apply — `
+        + `everything that moves here is revised data and newly arrived months.`,
+        'Ein einzelner Markt, die Länderauswahl spielt also keine Rolle. Was sich hier bewegt, sind überarbeitete Daten und neu dazugekommene Monate.');
     } else if(set === 'all'){
       const lo = doc.frames[0].n_countries, hi = doc.frames.at(-1).n_countries;
       note.className = 'small tl-note' + (lo !== hi ? ' warn' : '');
       note.innerHTML = lo !== hi
-        ? `Coverage grows from <b>${lo}</b> to <b>${hi}</b> countries across these `
+        ? bevTr(`Coverage grows from <b>${lo}</b> to <b>${hi}</b> countries across these `
           + `frames, so part of this movement is the gallery gaining countries, `
-          + `not the market changing. Switch to the fixed cohort to separate the two.`
+          + `not the market changing. Switch to the fixed cohort to separate the two.`,
+          `Über diese Bilder wächst die Abdeckung von <b>${lo}</b> auf <b>${hi}</b> Länder. Ein Teil der Bewegung kommt also daher, dass die Galerie Länder dazubekommt, nicht vom Markt. Mit der festen Auswahl trennst du beides.`)
         : '';
     } else {
       note.className = 'small tl-note';
-      note.innerHTML = `Every frame uses the same <b>${doc.n_cohort}</b> countries — `
+      note.innerHTML = bevTr(`Every frame uses the same <b>${doc.n_cohort}</b> countries — `
         + `the ones present on all ${doc.frames.length} dates — so what moves here `
-        + `is revised data and newly arrived months, not changing coverage.`;
+        + `is revised data and newly arrived months, not changing coverage.`,
+        `Jedes Bild nutzt dieselben <b>${doc.n_cohort}</b> Länder, nämlich die, die es an allen ${doc.frames.length} Daten gab. Was sich hier bewegt, sind also überarbeitete Daten und neue Monate, keine wechselnde Abdeckung.`);
     }
   }
 
@@ -13723,15 +13739,15 @@ if (stepTraces.length){
         line:{ width:2.4, color: TL_THRESH_COLOR[k] || COLORS.BEV, simplify:false },
         connectgaps: false,
         name: `${t}% BEV`,
-        hovertemplate: `predicted ${t}% in %{text}<extra>as of %{x|%Y-%m}</extra>`,
+        hovertemplate: bevTr(`predicted ${t}% in %{text}<extra>as of %{x|%Y-%m}</extra>`, `${t}% erwartet für %{text}<extra>Stand %{x|%Y-%m}</extra>`),
       };
     });
 
     // Where the animation currently sits, so the two charts read as one.
     const here = xs[TL.idx];
     const layout = publicationLayout(
-      'When each threshold was predicted to fall',
-      { sources: 'refitted per month from data available at the time', dataPer: '' }
+      bevTr('When each threshold was predicted to fall', 'Wann jede Marke erwartet wurde'),
+      { sources: bevTr('refitted per month from data available at the time', 'jeden Monat neu gerechnet, mit den Daten, die es damals gab'), dataPer: '' }
     );
     layout.xaxis = Object.assign({}, layout.xaxis, {
       range: [xs[0], xs[xs.length - 1]], dtick: 'M24', title: { text: '' },
@@ -13753,9 +13769,9 @@ if (stepTraces.length){
     const bits = thresholds.map(t => {
       const v = doc.frames.map(f => ((f[key] || f.cross_all || {})[String(t)] ?? null))
                           .filter(x => x != null);
-      if(!v.length) return `${t}%: never reached in range`;
+      if(!v.length) return bevTr(`${t}%: never reached in range`, `${t}%: im Zeitraum nie erreicht`);
       const lo = Math.min(...v), hi = Math.max(...v);
-      return `${t}%: ${tlYearLabel(lo)}–${tlYearLabel(hi)} (${(hi-lo).toFixed(1)} yr of movement)`;
+      return `${t}%: ${tlYearLabel(lo)}–${tlYearLabel(hi)} (${bevTr(`${(hi-lo).toFixed(1)} yr of movement`, `${(hi-lo).toFixed(1)} Jahre Schwankung`)})`;
     });
     tlEl('tlConvNote').innerHTML = bits.join(' &middot; ');
   }
@@ -13818,8 +13834,8 @@ if (stepTraces.length){
     a.setAttribute('download', `bev-timelapse-${bare}.gif`);
     const n = TL.doc && TL.doc.n_cohort;
     a.textContent = String(g).startsWith('country_')
-      ? '↓ Download animation'
-      : (n ? `↓ Download animation (${n}-country cohort)` : '↓ Download animation');
+      ? bevTr('↓ Download animation', '↓ Animation herunterladen')
+      : (n ? bevTr(`↓ Download animation (${n}-country cohort)`, `↓ Animation herunterladen (${n} Länder fest)`) : bevTr('↓ Download animation', '↓ Animation herunterladen'));
     a.hidden = false;
   }
 
@@ -13827,7 +13843,7 @@ if (stepTraces.length){
     tlStop();
     const ok = await tlLoadGroup(g);
     if(!ok){
-      tlEl('tlReadout').textContent = `Could not load the ${g} time-lapse.`;
+      tlEl('tlReadout').textContent = bevTr(`Could not load the ${g} time-lapse.`, `Der Zeitraffer für ${tlLabel(g)} ließ sich nicht laden.`);
       return;
     }
     tlEl('tlSlider').max = String(TL.doc.frames.length - 1);
@@ -13845,7 +13861,7 @@ if (stepTraces.length){
     if(!TL.manifest || !TL.manifest.groups || !TL.manifest.groups.length){
       // No archive published — say so and remove the control rather than
       // leaving dead widgets behind.
-      card.innerHTML = '<p class="small">No snapshot history is published yet.</p>';
+      card.innerHTML = '<p class="small">' + bevTr('No snapshot history is published yet.', 'Noch kein Zeitraffer veröffentlicht.') + '</p>';
       return;
     }
 
@@ -13858,8 +13874,8 @@ if (stepTraces.length){
     const countries = TL.manifest.groups.filter(isC).sort(byLabel);
     const opts = gs => gs.map(g => `<option value="${g}">${tlLabel(g)}</option>`).join('');
     gsel.innerHTML =
-      (regions.length ? `<optgroup label="Regions">${opts(regions)}</optgroup>` : '')
-      + (countries.length ? `<optgroup label="Single markets">${opts(countries)}</optgroup>` : '');
+      (regions.length ? `<optgroup label="${bevTr('Regions', 'Regionen')}">${opts(regions)}</optgroup>` : '')
+      + (countries.length ? `<optgroup label="${bevTr('Single markets', 'Einzelne Märkte')}">${opts(countries)}</optgroup>` : '');
     gsel.value = TL.manifest.groups.includes('world') ? 'world' : TL.manifest.groups[0];
 
     await ensurePlotly();
@@ -14561,7 +14577,7 @@ function fcToggle(bodyId, btnId) {
   const btn  = document.getElementById(btnId);
   if (!body) return;
   const isHidden = body.classList.toggle('fc-body-hidden');
-  if (btn) btn.textContent = isHidden ? '▸ show' : '▾ hide';
+  if (btn) btn.textContent = isHidden ? bevTr('▸ show', '▸ einblenden') : bevTr('▾ hide', '▾ ausblenden');
 }
 
 function readInflowDecay(){
@@ -14878,7 +14894,7 @@ function fleetCalibration(country){
 // it. The Energy view is built for passenger cars (consumption, mileage and
 // efficiency are per-class quantities) and is switched off for the others
 // until those factors are sourced.
-const FLEET_VARIANTS = [['whole', 'Cars'], ['vans', 'Vans'], ['hdv', 'Heavy Trucks'], ['buses', 'Buses']];
+const FLEET_VARIANTS = [['whole', bevTr('Cars', 'Pkw')], ['vans', bevTr('Vans', 'Transporter')], ['hdv', bevTr('Heavy Trucks', 'Schwere Lkw')], ['buses', bevTr('Buses', 'Busse')]];
 function fleetVariantCountries(variant){
   return new Set(fleetState.observedAll.filter(r => r.variant === variant).map(r => r.country));
 }
@@ -14917,13 +14933,13 @@ function syncFleetVariantUI(){
   const energyBtn = document.querySelector('#fleetSubnav .fsub[data-view="energy"]');
   if (energyBtn) {
     energyBtn.disabled = !cars;
-    energyBtn.title = cars ? '' : 'The energy and CO2 view covers passenger cars only for now';
+    energyBtn.title = cars ? '' : bevTr('The energy and CO2 view covers passenger cars only for now', 'Energie und CO2 gibt es bisher nur für Pkw');
     if (!cars && energyBtn.classList.contains('is-on')) document.querySelector('#fleetSubnav .fsub[data-view="vehicles"]')?.click();
   }
   const hint = document.querySelector('#fleetSubnav .fsub-hint');
   if (hint) hint.textContent = cars
-    ? 'Same countries, same projection settings \u2014 counted as cars, or as the energy they need.'
-    : 'Vehicles only: energy and CO\u2082 are calculated for passenger cars so far.';
+    ? bevTr('Same countries, same projection settings \u2014 counted as cars, or as the energy they need.', 'Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.')
+    : bevTr('Vehicles only: energy and CO\u2082 are calculated for passenger cars so far.', 'Nur Fahrzeuge: Energie und CO\u2082 gibt es bisher nur für Pkw.');
 }
 function setFleetVariant(variant){
   applyFleetVariant(variant);
@@ -15633,7 +15649,7 @@ async function loadFleetObserved() {
       debug.style.color = "#ffaaaa";
     }
     const plotArea = document.getElementById("fleetPlot");
-    if (plotArea) plotArea.innerHTML = '<div style="color:#ff9999; padding:30px; text-align:center;">No data - see Debug above</div>';
+    if (plotArea) plotArea.innerHTML = '<div style="color:#ff9999; padding:30px; text-align:center;">' + bevTr('No data - see Debug above', 'Keine Daten, siehe Debug oben') + '</div>';
   }
 }
 
@@ -15649,21 +15665,21 @@ function updateFleetCalibrationStatus(countries, options){
     if (a && isFinite(a.rate)) have.push({ c, a }); else none.push(c);
   });
   if (!options.calibrate) {
-    box.textContent = 'Calibration off: the rates below apply as typed, the same for every country.';
+    box.textContent = bevTr('Calibration off: the rates below apply as typed, the same for every country.', 'Kalibrierung aus: Die Raten unten gelten wie eingetippt, für jedes Land gleich.');
     return;
   }
   const shown = have.slice(0, 6).map(({ c, a }) => {
     const t = fleetTurnover(c, options);
     const used = t && t.usedRate > 0
-      ? ` (modelled as ${pct(t.exitRate)} leaving, ${pct(t.usedRate)} net used imports)` : '';
+      ? bevTr(` (modelled as ${pct(t.exitRate)} leaving, ${pct(t.usedRate)} net used imports)`, ` (gerechnet als ${pct(t.exitRate)} Abgang, ${pct(t.usedRate)} Gebrauchtimporte netto)`) : '';
     return `${fleetDisplayName(c)} ${pct(a.rate)}${used}`;
   });
   const span = have.length ? `${Math.min(...have.map(h => h.a.from))}\u2013${Math.max(...have.map(h => h.a.to))}` : '';
   let txt = have.length
-    ? `Observed net attrition per year, ${span}: ${shown.join(' \u00b7 ')}`
-      + (have.length > 6 ? ` \u00b7 +${have.length - 6} more` : '') + '.'
+    ? bevTr(`Observed net attrition per year, ${span}: `, `Gemessener Netto-Abgang pro Jahr, ${span}: `) + shown.join(' \u00b7 ')
+      + (have.length > 6 ? ` \u00b7 +${have.length - 6} ` + bevTr('more', 'weitere') : '') + '.'
     : '';
-  if (none.length) txt += (txt ? ' ' : '') + `No observed rate for ${none.map(fleetDisplayName).join(', ')}: the typed rates apply.`;
+  if (none.length) txt += (txt ? ' ' : '') + bevTr(`No observed rate for ${none.map(fleetDisplayName).join(', ')}: the typed rates apply.`, `Keine gemessene Rate für ${none.map(fleetDisplayName).join(', ')}: Es gelten die eingetippten Raten.`);
   box.textContent = txt;
 }
 
@@ -15683,7 +15699,7 @@ function populateFleetCountries() {
   sel.innerHTML = "";
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = "— Choose countries —";
+  placeholder.textContent = bevTr("— Choose countries —", "— Länder wählen —");
   placeholder.disabled = true;
   // We do NOT pre-select the placeholder. Norway is auto-selected below
   // as the default, so starting with the placeholder would clash.
@@ -15763,11 +15779,11 @@ const container = document.getElementById('fleetCategoryContainer');
 
   if (hasPhev) categories.push({ id: 'fleetShowPHEV', label: 'PHEV', checked: true });
   if (hasHev) categories.push({ id: 'fleetShowHEV', label: 'HEV', checked: true });
-  if (hasHybrid) categories.push({ id: 'fleetShowHYBRID', label: 'Hybrid (combined PHEV+HEV)', checked: true });
+  if (hasHybrid) categories.push({ id: 'fleetShowHYBRID', label: bevTr('Hybrid (combined PHEV+HEV)', 'Hybrid (PHEV + HEV zusammen)'), checked: true });
   if (hasDiesel) categories.push({ id: 'fleetShowDIESEL', label: 'Diesel', checked: true });
-  if (hasPetrol) categories.push({ id: 'fleetShowPETROL', label: 'Petrol', checked: true });
+  if (hasPetrol) categories.push({ id: 'fleetShowPETROL', label: bevTr('Petrol', 'Benzin'), checked: true });
 
-  categories.push({ id: 'fleetShowOTHERS', label: 'Other', checked: true });
+  categories.push({ id: 'fleetShowOTHERS', label: bevTr('Other', 'Sonstige'), checked: true });
 
   categories.forEach(cat => {
     const label = document.createElement('label');
@@ -15814,9 +15830,9 @@ const FE_KM  = {PETROL:"km_petrol",DIESEL:"km_diesel",HEV:"km_hybrid",PHEV:"km_p
    primary column (oil brown, gas slate, electricity teal). Geometry shared with
    the click-to-scrub handler below so a click maps back to the right year. */
 const FE_CO2_LAYERS = [
- {key:'oil',  lab:'Oil (petrol + diesel)', c:'#9a8574'},
- {key:'gas',  lab:'Gas fuel',              c:'#6f8299'},
- {key:'elec', lab:'Electricity (grid)',    c:'#3a78b5'}
+ {key:'oil',  lab:bevTr('Oil (petrol + diesel)', 'Öl (Benzin + Diesel)'), c:'#9a8574'},
+ {key:'gas',  lab:bevTr('Gas fuel', 'Gas als Kraftstoff'),              c:'#6f8299'},
+ {key:'elec', lab:bevTr('Electricity (grid)', 'Strom (Netz)'),    c:'#3a78b5'}
 ];
 const FE_CO2_W = 760, FE_CO2_H = 190, FE_CO2_PADL = 48, FE_CO2_PADR = 14;
 /* One number format for the whole Energy view (KPIs, Sankey labels, hover
@@ -15849,6 +15865,34 @@ const FE_EXPL = {
  "Auxiliaries":"Lights, electronics, pumps, climate control."
 };
 FE_KEYS.forEach(k => { FE_EXPL[FE_LAB[k]] = "Energy entering cars of this type."; });
+/* German display names and notes for the same nodes (the English names stay the keys). */
+const FE_NODE_DE = {"Crude oil":"Rohöl","Natural gas":"Erdgas","Coal":"Kohle","Gas":"Gas","Nuclear":"Kernkraft","Other":"Sonstige",
+ "Renewables":"Erneuerbare","Petrol":"Benzin","Diesel":"Diesel","Gas fuel":"Gas als Kraftstoff","Electricity":"Strom",
+ "Supply loss":"Bereitstellungsverlust","Petrol car":"Benziner","Diesel car":"Diesel-Auto","LPG/CNG":"LPG/CNG","Hybrid":"Hybrid",
+ "PHEV car":"PHEV","BEV car":"BEV","Work at the wheel":"Arbeit am Rad","Conversion loss":"Umwandlungsverlust",
+ "Air drag":"Luftwiderstand","Rolling resistance":"Rollwiderstand","Braking":"Bremsen","Auxiliaries":"Nebenverbraucher"};
+const FE_EXPL_DE = {
+ "Crude oil":"Öl aus dem Boden, aus dem Benzin und Diesel unten werden, samt dem, was die Raffinerie selbst verbrennt.",
+ "Natural gas":"Gas für LPG/CNG-Autos.",
+ "Coal":"Kohle, die in Kraftwerken für den Strom unten verbrannt wird.",
+ "Gas":"Gas, das in Kraftwerken verbrannt wird.",
+ "Nuclear":"Wärme aus Kernkraft. Nach IEA-Konvention zählt die Wärme, nicht der Strom, also kommt ein Drittel davon im Netz an.",
+ "Other":"Strom aus Öl, Biomasse und Geothermie.",
+ "Renewables":"Wasser, Wind und Sonne. Nach der physikalischen IEA-Methode IST ihre Primärenergie der Strom, den sie erzeugen, hier geht also nichts verloren.",
+ "Petrol":"Benzin im Tank, nach Raffinerie und Verteilung.",
+ "Diesel":"Diesel im Tank.",
+ "Gas fuel":"LPG/CNG im Tank.",
+ "Electricity":"Strom an der Ladesäule, nach den Netzverlusten. Lade- und Akkuverluste passieren im Auto und gehören zu seinem Umwandlungsverlust.",
+ "Supply loss":"Energie, die draufgeht, um den Kraftstoff zum Auto zu BRINGEN: Rohöl raffinieren, Kohle oder Gas im Kraftwerk verbrennen, Strom übertragen, Ladeverluste. Sie ist weg, bevor du den Schlüssel drehst. Bei Strom aus einem fossilen Netz ist das der große Posten: Ein Kohlekraftwerk lässt etwa 62% der Kohle als Abwärme durch den Schornstein.",
+ "Conversion loss":"Energie, die das Auto selbst verliert, wenn es Kraftstoff in Bewegung umsetzt, fast alles als Wärme aus Motor und Kühler. Ein Verbrenner verliert so rund drei Viertel des Kraftstoffs im Tank, ein E-Auto etwa ein Fünftel, Laden eingerechnet. Dieser eine Balken ist der Grund, warum die Elektrifizierung das Bild ändert.",
+ "Work at the wheel":"Was übrig bleibt, um das Auto wirklich zu bewegen: die mechanische Energie, die an den Rädern ankommt.",
+ "Air drag":"Luft zur Seite schieben. Auf der Autobahn der größte Posten, er wächst mit der dritten Potenz des Tempos.",
+ "Rolling resistance":"Reifen, die sich auf der Straße verformen. Pro Kilometer ungefähr gleich.",
+ "Braking":"Bewegungsenergie, die beim Bremsen zu Wärme wird, abzüglich dessen, was die Rekuperation zurückholt.",
+ "Auxiliaries":"Licht, Elektronik, Pumpen, Klimaanlage."
+};
+FE_KEYS.forEach(k => { FE_EXPL_DE[FE_LAB[k]] = "Energie, die in Autos dieser Art fließt."; });
+const feName = n => bevTr(n, FE_NODE_DE[n]);
 
 /* fleet/grid_mix.csv -> country -> [{year, g, mix}] sorted by year.
    g is kgCO2e per kWh generated; mix is shares of generation folded onto the
@@ -16092,8 +16136,9 @@ function feSvg(links, unit, W, H){
  nodes.forEach(n => { const [y,h] = pos[n], x = xs[FE_COLS[n]];
   s += `<rect class="fe-node" x="${x}" y="${y.toFixed(1)}" width="${nw}" height="${Math.max(h,1.2).toFixed(1)}" `
      + `rx="2" fill="${FE_C[n]}" data-n="${n}" data-v="${f(tot[n])}"></rect>`
-     + `<text class="fe-nl" x="${x+nw+6}" y="${(y+h/2+3.5).toFixed(1)}">${n}<tspan class="fe-nv"> ${f(tot[n])}</tspan></text>`; });
- ['primary energy','carrier','powertrain','at the wheel','what moves the car']
+     + `<text class="fe-nl" x="${x+nw+6}" y="${(y+h/2+3.5).toFixed(1)}">${feName(n)}<tspan class="fe-nv"> ${f(tot[n])}</tspan></text>`; });
+ (window.__bevLang() === 'de' ? ['Primärenergie','Energieträger','Antrieb','am Rad','was das Auto bewegt']
+   : ['primary energy','carrier','powertrain','at the wheel','what moves the car'])
    .forEach((t,k) => { s += `<text class="fe-hd" x="${xs[k]}" y="13">${t}</text>`; });
  return s + '</svg>';
 }
@@ -16103,7 +16148,7 @@ function feRender(idx){
  const ch = feChain(r);
  document.getElementById('feYear').textContent = r.year;
  const b = document.getElementById('feBadge');
- b.textContent = r.projected ? 'modelled' : 'observed';
+ b.textContent = r.projected ? bevTr('modelled', 'modelliert') : bevTr('observed', 'gemessen');
  b.className = 'fe-badge' + (r.projected ? ' is-proj' : '');
  let scale = 0;
  feSeries.forEach(x => { const c = feChain(x), by = {};
@@ -16117,20 +16162,22 @@ function feRender(idx){
  document.getElementById('feK3').textContent = f(ch.primary/(ch.cars/1e6)*1000);
  document.getElementById('feK4').textContent = f(ch.cars/1e6);
  const k3s = document.getElementById('feK3s');
- if (k3s) k3s.textContent = 'kWh per car per year' + (ch.cars > 0 ? ' · ' + fmtInt(ch.km/ch.cars) + ' km' : '');
+ if (k3s) k3s.textContent = bevTr('kWh per car per year', 'kWh pro Auto und Jahr') + (ch.cars > 0 ? ' · ' + fmtInt(ch.km/ch.cars) + ' km' : '');
  feWireExpl();
  feRenderCO2(idx);
 }
 function feWireExpl(){
  const box = document.getElementById('feExpl');
- const show = (name, val) => { const t = FE_EXPL[name];
-  box.innerHTML = '<b>' + name + '</b>' + (val ? ' &middot; <span class="fe-val">' + val + ' TWh/yr</span>' : '')
+ const hint = '<span class="fe-hint">' + bevTr('Hover any bar or ribbon for what it means.', 'Fahr über einen Balken oder ein Band, dann steht hier, was es bedeutet.') + '</span>';
+ const show = (name, val) => { const t = bevTr(FE_EXPL[name], FE_EXPL_DE[name]);
+  const label = String(name).split(' \u2192 ').map(feName).join(' \u2192 ');
+  box.innerHTML = '<b>' + label + '</b>' + (val ? ' &middot; <span class="fe-val">' + val + bevTr(' TWh/yr', ' TWh/Jahr') + '</span>' : '')
                 + (t ? '<br>' + t : ''); };
- box.innerHTML = '<span class="fe-hint">Hover any bar or ribbon for what it means.</span>';
+ box.innerHTML = hint;
  document.querySelectorAll('#feSankey .fe-node, #feSankey .fe-rib').forEach(el => {
   el.addEventListener('mouseenter', () => show(el.dataset.n, el.dataset.v));
   el.addEventListener('mouseleave', () => {
-   box.innerHTML = '<span class="fe-hint">Hover any bar or ribbon for what it means.</span>'; });
+   box.innerHTML = hint; });
  });
 }
 /* Stacked-area CO2e over the whole year range (feCo2Data). Observed years drawn
@@ -16169,7 +16216,7 @@ function feCO2Svg(series, curIdx, W, H){
  if (lastObs < n-1){
   const xb = x(lastObs);
   s += `<line class="fe-co2-div" x1="${xb.toFixed(1)}" y1="${padT}" x2="${xb.toFixed(1)}" y2="${H-padB}"></line>`
-     + `<text class="fe-co2-tag" x="${(xb+4).toFixed(1)}" y="${padT+8}">modelled &#8594;</text>`;
+     + `<text class="fe-co2-tag" x="${(xb+4).toFixed(1)}" y="${padT+8}">${bevTr('modelled', 'modelliert')} &#8594;</text>`;
  }
  const cx = x(curIdx), ctot = series[curIdx].co2.total;
  s += `<line class="fe-co2-cur" x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${(H-padB).toFixed(1)}"></line>`
@@ -16192,8 +16239,8 @@ function feRenderCO2(idx){
  const tPerCar = cur.cars > 0 ? cur.co2.total*1e9/cur.cars/1000 : 0; // Mt*1e9 kg / cars / 1000 = t/car
  document.getElementById('feCo2Meta').innerHTML =
   feFmt(tPerCar) +
-  ' t per car &middot; ' + cur.year + (cur.projected ? ' &middot; modelled' : '') +
-  (cur.gridG != null ? ' &middot; grid ' + Math.round(cur.gridG*1000) + ' g/kWh' : '');
+  bevTr(' t per car', ' t pro Auto') + ' &middot; ' + cur.year + (cur.projected ? ' &middot; ' + bevTr('modelled', 'modelliert') : '') +
+  (cur.gridG != null ? ' &middot; ' + bevTr('grid', 'Netz') + ' ' + Math.round(cur.gridG*1000) + ' g/kWh' : '');
 }
 /* Which grid scenario the emissions chart uses for the years after the last
    grid data year - see feGridAt. Default: each country's own trend continues. */
@@ -16206,13 +16253,14 @@ function feBuildCo2(){
  const scen = feGridScenario();
  feCo2Data = feSeries.map(s => { const c = feChain(s, scen);
    return {year: s.year, projected: s.projected, co2: c.co2, cars: c.cars, gridG: c.gridG}; });
- const note = scen === 'trend' ? "each country's own grid, its ten-year trend continued"
-   : scen === 'nze' ? `each country's own grid, to ${Math.round(FE_F.grid_co2_target*1000)} gCO2e/kWh by ${FE_F.grid_co2_target_year} (IEA NZE)`
-   : "each country's own grid, held at its last observed year";
+ const note = scen === 'trend' ? bevTr("each country's own grid, its ten-year trend continued", 'Netz jedes Landes, Zehnjahrestrend fortgeschrieben')
+   : scen === 'nze' ? bevTr(`each country's own grid, to ${Math.round(FE_F.grid_co2_target*1000)} gCO2e/kWh by ${FE_F.grid_co2_target_year} (IEA NZE)`,
+                            `Netz jedes Landes, bis ${FE_F.grid_co2_target_year} auf ${Math.round(FE_F.grid_co2_target*1000)} gCO2e/kWh (IEA NZE)`)
+   : bevTr("each country's own grid, held at its last observed year", 'Netz jedes Landes, auf dem Stand des letzten gemessenen Jahres');
  const leg = document.getElementById('feCo2Legend');
  if (leg) leg.innerHTML = FE_CO2_LAYERS
    .map(l => `<span><i style="background:${l.c}"></i>${l.lab}</span>`).join('')
-   + `<span class="fe-hint">well-to-wheel CO2e &middot; Mt per year &middot; ${note}</span>`;
+   + `<span class="fe-hint">${bevTr('well-to-wheel CO2e &middot; Mt per year', 'Well-to-Wheel CO2e &middot; Mt pro Jahr')} &middot; ${note}</span>`;
 }
 /* Called by buildFleetPlot with the same inputs it used itself. Normalises each
    country's row BEFORE summing, because the OTHERS rule is per country. */
@@ -16257,8 +16305,8 @@ function buildFleetEnergy(countries, commonYears, lastObservedYear, endYear, pro
  const legend = document.getElementById('feLegend');
  legend.innerHTML = ['Petrol car','Diesel car','Hybrid','PHEV car','BEV car','LPG/CNG',
    'Supply loss','Conversion loss','Work at the wheel']
-   .map(n => `<span><i style="background:${FE_C[n]}"></i>${n}</span>`).join('')
-   + '<span class="fe-hint">energy in TWh per year &middot; 1 TWh = 1 billion kWh</span>';
+   .map(n => `<span><i style="background:${FE_C[n]}"></i>${feName(n)}</span>`).join('')
+   + '<span class="fe-hint">' + bevTr('energy in TWh per year &middot; 1 TWh = 1 billion kWh', 'Energie in TWh pro Jahr &middot; 1 TWh = 1 Milliarde kWh') + '</span>';
  feRender(+sl.value);
 }
 document.addEventListener('DOMContentLoaded', () => {
@@ -16309,9 +16357,10 @@ function buildFleetPlot() {
     const plot = document.getElementById("fleetPlot");
     if (plot) {
       plot.innerHTML = '<div style="padding:40px; text-align:center; color:#ff9999; font-size:15px;">'
-        + 'Charting library could not be loaded (likely blocked by the network '
+        + bevTr('Charting library could not be loaded (likely blocked by the network '
         + 'or an ad-blocker). The country list works, but the plot needs '
-        + '<code>cdn.plot.ly</code> to be reachable.</div>';
+        + '<code>cdn.plot.ly</code> to be reachable.',
+        'Die Diagramm-Bibliothek ließ sich nicht laden (vermutlich blockiert das Netz oder ein Werbeblocker). Die Länderliste geht, für das Diagramm muss aber <code>cdn.plot.ly</code> erreichbar sein.') + '</div>';
     }
     return;
   }
@@ -16440,8 +16489,8 @@ function buildFleetPlot() {
     { key:'HEV',    label:'HEV', show:showHEV },
     { key:'HYBRID', label:'Hybrid', show:showHYBRID },
     { key:'DIESEL', label:'Diesel', show:showDIESEL },
-    { key:'PETROL', label:'Petrol', show:showPETROL },
-    { key:'OTHERS', label:'Other', show:showOTHERS }
+    { key:'PETROL', label:bevTr('Petrol', 'Benzin'), show:showPETROL },
+    { key:'OTHERS', label:bevTr('Other', 'Sonstige'), show:showOTHERS }
   ];
 
   const traces = [];
@@ -16460,7 +16509,7 @@ function buildFleetPlot() {
       marker: { color: colorMap[cat.key] },
       legendgroup: cat.key,
       hovertemplate: mode === 'absolute'
-        ? '%{x}<br><b>%{y:,.0f}</b> vehicles<br><extra></extra>'
+        ? '%{x}<br><b>%{y:,.0f}</b> ' + bevTr('vehicles', 'Fahrzeuge') + '<br><extra></extra>'
         : '%{x}<br><b>%{y:.1f}%</b><br><extra></extra>'
     });
 
@@ -16468,7 +16517,7 @@ function buildFleetPlot() {
       traces.push({
         x: projRows.map(r => r.year),
         y: projRows.map(r => getValue(r, cat.key)),
-        name: cat.label + ' (projected)',
+        name: cat.label + bevTr(' (projected)', ' (hochgerechnet)'),
         type: "bar",
         marker: {
           color: colorMap[cat.key],
@@ -16483,8 +16532,8 @@ function buildFleetPlot() {
         legendgroup: cat.key,
         showlegend: false,
         hovertemplate: mode === 'absolute'
-          ? '%{x} (projected)<br><b>%{y:,.0f}</b> vehicles<br><extra></extra>'
-          : '%{x} (projected)<br><b>%{y:.1f}%</b><br><extra></extra>'
+          ? '%{x} ' + bevTr('(projected)', '(hochgerechnet)') + '<br><b>%{y:,.0f}</b> ' + bevTr('vehicles', 'Fahrzeuge') + '<br><extra></extra>'
+          : '%{x} ' + bevTr('(projected)', '(hochgerechnet)') + '<br><b>%{y:.1f}%</b><br><extra></extra>'
       });
     }
   });
@@ -16503,11 +16552,11 @@ function buildFleetPlot() {
     barmode: "stack",
     margin: { t: 30, r: 20, l: 100, b: 110 },
     title: {
-      text: "Fleet",
+      text: bevTr("Fleet", "Bestand"),
       x: 0
     },
     yaxis: {
-      title: mode === 'absolute' ? "Vehicles" : "Share (%)",
+      title: mode === 'absolute' ? bevTr("Vehicles", "Fahrzeuge") : bevTr("Share (%)", "Anteil (%)"),
       range: mode === 'absolute' ? [0, null] : [0, 100],
       tickformat: mode === 'absolute' ? ',.0f' : '.0f',
       ticksuffix: mode === 'absolute' ? '' : '%',
@@ -16518,7 +16567,7 @@ function buildFleetPlot() {
       tickfont: { size: 12 }
     },
     xaxis: {
-      title: "Year",
+      title: bevTr("Year", "Jahr"),
       gridcolor: tok('--line-2','#e8e6e1'),
       zeroline: false
     },
@@ -16546,7 +16595,7 @@ function buildFleetPlot() {
         x: lastObservedYear + 0.5,
         y: 1.04,
         yref: 'paper',
-        text: 'projection starts',
+        text: bevTr('projection starts', 'ab hier hochgerechnet'),
         showarrow: false,
         font: { size: 12, color: tok('--muted','#55534c') }
       }] : []),
@@ -16555,7 +16604,7 @@ function buildFleetPlot() {
         y: -0.24,
         xref: 'paper',
         yref: 'paper',
-        text: 'Countries: ' + countryLabel,
+        text: bevTr('Countries: ', 'Länder: ') + countryLabel,
         showarrow: false,
         align: 'center',
         font: { size: 12, color: tok('--muted','#55534c') }
@@ -16607,8 +16656,8 @@ function showFleetNoDataFrom(startYear, lastYear) {
   if (window.Plotly) { try { Plotly.purge(el); } catch (e) {} }
   el.innerHTML = `
     <div class="fleet-note" style="padding: 40px; text-align:center; color:#ffaaaa;">
-      No fleet data from ${startYear}: the chart ends in ${lastYear}.
-      Pick an earlier start year, or clear the field to show every year.
+      ${bevTr(`No fleet data from ${startYear}: the chart ends in ${lastYear}.
+      Pick an earlier start year, or clear the field to show every year.`, `Ab ${startYear} gibt es keine Bestandsdaten: Das Diagramm endet ${lastYear}. Nimm ein früheres Startjahr oder lass das Feld leer, dann siehst du alle Jahre.`)}
     </div>`;
 }
 const FLEET_COMPARE_COLORS = ['#1d4f91','#d85a1a','#1e7a45','#c44c6a','#c9a227',
@@ -16642,11 +16691,11 @@ function buildFleetCompareLines(countries, cfg) {
       if (rows.length) {
         traces.push({
           x: rows.map(r => r.year), y: rows.map(share),
-          name: country + ' (projected)', type: 'scatter', mode: rows.length > 1 ? 'lines' : 'markers',
+          name: country + bevTr(' (projected)', ' (hochgerechnet)'), type: 'scatter', mode: rows.length > 1 ? 'lines' : 'markers',
           marker: { color, size: 6 },
           line: { color, width: 2, dash: 'dash' },
           legendgroup: country, showlegend: false,
-          hovertemplate: country + ' %{x} (projected)<br><b>%{y:.1f}%</b> BEV<extra></extra>'
+          hovertemplate: country + ' %{x} ' + bevTr('(projected)', '(hochgerechnet)') + '<br><b>%{y:.1f}%</b> BEV<extra></extra>'
         });
       }
     }
@@ -16654,7 +16703,7 @@ function buildFleetCompareLines(countries, cfg) {
   if (!traces.length) {
     document.getElementById('fleetPlot').innerHTML = `
       <div style="padding: 40px; text-align:center; color:#ffaaaa;">
-        No observed fleet data for the selected countries.
+        ${bevTr('No observed fleet data for the selected countries.', 'Für die gewählten Länder gibt es keinen gemessenen Bestand.')}
       </div>`;
     return;
   }
@@ -16665,13 +16714,13 @@ function buildFleetCompareLines(countries, cfg) {
   const layout = {
     hovermode: 'closest',
     margin: { t: 30, r: 20, l: 100, b: 110 },
-    title: { text: 'Fleet · BEV share by country', x: 0 },
+    title: { text: bevTr('Fleet · BEV share by country', 'Bestand · BEV-Anteil nach Land'), x: 0 },
     yaxis: {
-      title: 'BEV share of fleet (%)', rangemode: 'tozero', ticksuffix: '%',
+      title: bevTr('BEV share of fleet (%)', 'BEV-Anteil am Bestand (%)'), rangemode: 'tozero', ticksuffix: '%',
       gridcolor: tok('--line-2','#e8e6e1'), zerolinecolor: tok('--line','#e4e2dd'),
       automargin: true, tickfont: { size: 12 }
     },
-    xaxis: { title: 'Year', gridcolor: tok('--line-2','#e8e6e1'), zeroline: false },
+    xaxis: { title: bevTr('Year', 'Jahr'), gridcolor: tok('--line-2','#e8e6e1'), zeroline: false },
     legend: {
       orientation: 'h', y: -0.3, x: 0.5, xanchor: 'center',
       bgcolor: 'rgba(255,255,255,0.9)', bordercolor: tok('--line-2','#e8e6e1'),
@@ -16680,8 +16729,8 @@ function buildFleetCompareLines(countries, cfg) {
     annotations: [
       {
         x: 0.5, y: -0.24, xref: 'paper', yref: 'paper',
-        text: 'Solid = observed · dashed = projected (each country from its own last observed year)'
-          + (skipped.length ? ' · no fleet data: ' + skipped.join(', ') : ''),
+        text: bevTr('Solid = observed · dashed = projected (each country from its own last observed year)', 'Durchgezogen = gemessen · gestrichelt = hochgerechnet (jedes Land ab seinem letzten gemessenen Jahr)')
+          + (skipped.length ? bevTr(' · no fleet data: ', ' · keine Bestandsdaten: ') + skipped.join(', ') : ''),
         showarrow: false, align: 'center',
         font: { size: 12, color: tok('--muted','#55534c') }
       },
@@ -16724,7 +16773,7 @@ function syncFleetSubStates(){
     decay.classList.toggle('is-inactive', !decayActive);
   }
   if (decayStatus) {
-    decayStatus.textContent = decayActive ? 'active' : 'off — floor = 1';
+    decayStatus.textContent = decayActive ? bevTr('active', 'aktiv') : bevTr('off — floor = 1', 'aus, Boden = 1');
   }
 
   const mode = document.querySelector('input[name="hazardMode"]:checked')?.value || 'weibull';
@@ -16738,14 +16787,14 @@ function syncFleetSubStates(){
     weib.classList.toggle('is-inactive', !weibActive);
   }
   if (weibStatus) {
-    weibStatus.textContent = weibActive ? 'active' : 'off (Constant rate mode)';
+    weibStatus.textContent = weibActive ? bevTr('active', 'aktiv') : bevTr('off (Constant rate mode)', 'aus (feste Rate)');
   }
   if (lin) {
     lin.classList.toggle('is-active', !weibActive);
     lin.classList.toggle('is-inactive', weibActive);
   }
   if (linStatus) {
-    linStatus.textContent = weibActive ? 'off (Weibull mode)' : 'active';
+    linStatus.textContent = weibActive ? bevTr('off (Weibull mode)', 'aus (Weibull)') : bevTr('active', 'aktiv');
   }
 }
 
@@ -17210,16 +17259,18 @@ const WM_PALETTES = {
     pioneer: '#c2701a',
     stalled: '#6e6258',
     withheld: '#cbc3b6',   // volatile curve / unreliable fit: data, but no year
-    names: { pioneer: 'Amber', stalled: 'Dark grey', withheld: 'Pale grey' },
-    scaleNote: 'The scale runs <b>light&nbsp;→&nbsp;dark</b> in a single hue, so it stays readable with any form of colour blindness — dark always means further along.',
+    names: { pioneer: bevTr('Amber', 'Bernstein'), stalled: bevTr('Dark grey', 'Dunkelgrau'), withheld: bevTr('Pale grey', 'Hellgrau') },
+    scaleNote: bevTr('The scale runs <b>light&nbsp;→&nbsp;dark</b> in a single hue, so it stays readable with any form of colour blindness — dark always means further along.',
+                     'Die Skala läuft in einem einzigen Farbton von <b>hell&nbsp;→&nbsp;dunkel</b> und bleibt so bei jeder Farbsehschwäche lesbar: Dunkel heißt immer weiter vorne.'),
   },
   classic: {
     ramp: ['#b5451b', '#a65832', '#9a7b22', '#72bf6a', '#1a9641'],
     pioneer: '#0096c7',
     stalled: '#d65aff',
     withheld: '#f0b3e8',
-    names: { pioneer: 'Cyan-blue', stalled: 'Pink', withheld: 'Light orchid' },
-    scaleNote: 'The scale runs <b>orange&nbsp;→&nbsp;green</b>: green means further along. This palette is not safe for colour blindness — switch to <b>Blue</b> for that.',
+    names: { pioneer: bevTr('Cyan-blue', 'Cyanblau'), stalled: bevTr('Pink', 'Pink'), withheld: bevTr('Light orchid', 'Hellviolett') },
+    scaleNote: bevTr('The scale runs <b>orange&nbsp;→&nbsp;green</b>: green means further along. This palette is not safe for colour blindness — switch to <b>Blue</b> for that.',
+                     'Die Skala läuft von <b>Orange&nbsp;→&nbsp;Grün</b>: Grün heißt weiter vorne. Bei Farbsehschwäche ist diese Palette nicht sicher; nimm dafür <b>Blau</b>.'),
   },
 };
 let wmPaletteKey = 'blue';
@@ -17319,7 +17370,9 @@ function wmLoadData(){
           const allow = ['whole','vans','hdv','buses','used'];
           // Short forms of VARIANT_DISPLAY: the full names wrap to three lines
           // in the segmented control on a phone.
-          const labels = { whole:'Cars', vans:'Vans', hdv:'Heavy Trucks', buses:'Buses', used:'Used Cars' };
+          const labels = window.__bevLang() === 'de'
+            ? { whole:'Pkw', vans:'Transporter', hdv:'Schwere Lkw', buses:'Busse', used:'Gebrauchte' }
+            : { whole:'Cars', vans:'Vans', hdv:'Heavy Trucks', buses:'Buses', used:'Used Cars' };
           if (sel){
             const counts = new Map();
             rows.forEach(r => {
@@ -17340,7 +17393,7 @@ function wmLoadData(){
                 b.type = 'button';
                 b.className = 'wm-var' + (k==='whole' ? ' is-on' : '');
                 b.textContent = chip;
-                b.title = displayVariantLabel(k);
+                b.title = variantUiLabel(k);
                 b.dataset.variant = k;
                 b.addEventListener('click', () => {
                   sel.value = k;
@@ -17533,9 +17586,10 @@ function wmDurationFmt(years){
   const y = Math.floor(totalM / 12);
   const m = totalM % 12;
   const sign = years < 0 ? '-' : '';
-  if (y && m) return `${sign}${y}y ${m}m`;
-  if (y)      return `${sign}${y}y`;
-  return `${sign}${m}m`;
+  const Y = bevTr('y', '\u00A0J.'), M = bevTr('m', '\u00A0M.');
+  if (y && m) return `${sign}${y}${Y} ${m}${M}`;
+  if (y)      return `${sign}${y}${Y}`;
+  return `${sign}${m}${M}`;
 }
 
 // Percentile clip for the color scale — one or two outliers (Norway
@@ -17590,10 +17644,10 @@ let wmCurrentScale = 1;
 /* ── Build hover text for a row ── */
 function wmHover(row, mode, pct, pct2, value){
   if (row.noTrans && mode !== 'share'){
-    return `<b>${row.country}</b><br><b>Shows no transition</b> — no crossing year.<br>` +
+    return `<b>${row.country}</b><br>` + bevTr('<b>Shows no transition</b> — no crossing year.', '<b>Kein Umstieg</b>: kein Jahr, in dem die Marke erreicht wird.') + `<br>` +
       `<span style="opacity:0.75">` +
-      (isFinite(row.obs) ? `${(row.obs * 100).toFixed(1)}% BEV in the last 12 months` : '') +
-      (row.dataPer ? `<br>data per: ${row.dataPer}` : '') + `</span><extra></extra>`;
+      (isFinite(row.obs) ? `${(row.obs * 100).toFixed(1)}% ` + bevTr('BEV in the last 12 months', 'BEV in den letzten 12 Monaten') : '') +
+      (row.dataPer ? `<br>${bevTr('data per', 'Daten bis')}: ${row.dataPer}` : '') + `</span><extra></extra>`;
   }
   const y20  = wmYearAt(row, 0.20);
   const y50  = wmYearAt(row, 0.50);
@@ -17601,10 +17655,10 @@ function wmHover(row, mode, pct, pct2, value){
   const d2080 = (isFinite(y20) && isFinite(y80)) ? y80 - y20 : NaN;
   let label, mainVal;
   if (mode === 'year'){
-    label = `Year reaching ${pct}%`;
+    label = bevTr(`Year reaching ${pct}%`, `${pct}% erreicht`);
     mainVal = wmFmt('year', value);
   } else {
-    label = `${pct}% → ${pct2}% transition`;
+    label = bevTr(`${pct}% → ${pct2}% transition`, `Von ${pct}% auf ${pct2}%`);
     mainVal = wmFmt('duration', value);
   }
   return `<b>${row.country}</b><br>` +
@@ -17612,7 +17666,7 @@ function wmHover(row, mode, pct, pct2, value){
     `<span style="opacity:0.75">` +
     `20%: ${wmFmt('year', y20)} · 50%: ${wmFmt('year', y50)} · 80%: ${wmFmt('year', y80)}<br>` +
     `20→80%: ${wmFmt('duration', d2080)}` +
-    (row.dataPer ? `<br>data per: ${row.dataPer}` : '') +
+    (row.dataPer ? `<br>${bevTr('data per', 'Daten bis')}: ${row.dataPer}` : '') +
     `</span><extra></extra>`;
 }
 
@@ -17695,25 +17749,29 @@ function wmRender(){
 
   const shareYr = mode === 'share' ? (document.getElementById('wmShareYear')?.value || '2026') : '';
   const colorbarTitle = mode === 'year'
-    ? `Year → ${pct}%`
+    ? bevTr(`Year → ${pct}%`, `Jahr → ${pct}%`)
     : mode === 'duration'
-    ? `${pct}→${pct2}% (years)`
+    ? bevTr(`${pct}→${pct2}% (years)`, `${pct}→${pct2}% (Jahre)`)
     : `BEV % (${shareYr})`;
 
   const figureTitle = mode === 'year'
-    ? `Year each market reaches ${pct}% BEV`
+    ? bevTr(`Year each market reaches ${pct}% BEV`, `Wann jeder Markt ${pct}% BEV erreicht`)
     : mode === 'duration'
-    ? `Years from ${pct}% to ${pct2}% BEV`
-    : `BEV share of new vehicles, ${shareYr}`;
+    ? bevTr(`Years from ${pct}% to ${pct2}% BEV`, `Jahre von ${pct}% auf ${pct2}% BEV`)
+    : bevTr(`BEV share of new vehicles, ${shareYr}`, `BEV-Anteil an den Neufahrzeugen, ${shareYr}`);
   const figureSub = mode === 'year'
-    ? `When the fitted S-curve of new-vehicle BEV share crosses ${pct}%. Dark grey: no transition.`
+    ? bevTr(`When the fitted S-curve of new-vehicle BEV share crosses ${pct}%. Dark grey: no transition.`,
+            `Wann die S-Kurve des BEV-Anteils an den Neuzulassungen ${pct}% erreicht. Dunkelgrau: kein Umstieg.`)
     : mode === 'duration'
-    ? `How long the fitted S-curve takes to move from ${pct}% to ${pct2}% BEV.`
-    : `Fitted BEV share of new vehicles in ${shareYr}.`;
-  const figureNote = 'Smoothed model · National statistical offices';
-  const varLabel = { whole: 'New Cars', hdv: 'New Heavy Trucks', buses: 'New Buses', vans: 'New Vans', used: 'Used Cars (imports)' };
+    ? bevTr(`How long the fitted S-curve takes to move from ${pct}% to ${pct2}% BEV.`, `Wie lange die S-Kurve von ${pct}% auf ${pct2}% BEV braucht.`)
+    : bevTr(`Fitted BEV share of new vehicles in ${shareYr}.`, `BEV-Anteil an den Neufahrzeugen ${shareYr} laut Kurve.`);
+  const figureNote = bevTr('Smoothed model · National statistical offices', 'Geglättetes Modell · nationale Statistikämter');
+  const varLabel = window.__bevLang() === 'de'
+    ? { whole: 'Neue Pkw', hdv: 'Neue schwere Lkw', buses: 'Neue Busse', vans: 'Neue Transporter', used: 'Gebrauchte Pkw (Importe)' }
+    : { whole: 'New Cars', hdv: 'New Heavy Trucks', buses: 'New Buses', vans: 'New Vans', used: 'Used Cars (imports)' };
   const scaleNote = (!isRef && mode !== 'share')
-    ? ` Colour scale fixed to ${varLabel[WM_REFERENCE_VARIANT]}, so ${varLabel[WORLDMAP_STATE.variant] || 'this variant'} compares directly.` : '';
+    ? bevTr(` Colour scale fixed to ${varLabel[WM_REFERENCE_VARIANT]}, so ${varLabel[WORLDMAP_STATE.variant] || 'this variant'} compares directly.`,
+            ` Die Farbskala ist an ${varLabel[WM_REFERENCE_VARIANT]} gebunden, damit sich ${varLabel[WORLDMAP_STATE.variant] || 'diese Klasse'} direkt vergleichen lässt.`) : '';
 
   const traceNormal = {
     type: 'choropleth', locationmode: 'country names',
@@ -17817,14 +17875,14 @@ function wmRender(){
   // step and darker than land, so it reads neither as a value nor as "no data".
   const hidden = rows.hidden || [];
   const wmHiddenWhy = h => h.volatile
-    ? 'Too volatile to show: the projected year still moves a lot with each new month'
-    : 'Not shown: the fit is not reliable (' + h.reasons.join(', ') + ')';
+    ? bevTr('Too volatile to show: the projected year still moves a lot with each new month', 'Zu unruhig zum Zeigen: Das Jahr laut Kurve bewegt sich mit jedem neuen Monat noch stark')
+    : bevTr('Not shown: the fit is not reliable (', 'Nicht gezeigt: Die Kurve ist nicht verlässlich (') + h.reasons.join(', ') + ')';
   const traceHidden = {
     type: 'choropleth', locationmode: 'country names',
     locations: hidden.map(h => h.country),
     z: hidden.map(() => 1),
     text: hidden.map(h => `<b>${h.country}</b><br>${wmHiddenWhy(h)}` +
-      (isFinite(h.obs) ? `<br>${(h.obs * 100).toFixed(1)}% BEV in the last 12 months` : '') +
+      (isFinite(h.obs) ? `<br>${(h.obs * 100).toFixed(1)}% ` + bevTr('BEV in the last 12 months', 'BEV in den letzten 12 Monaten') : '') +
       ''),
     hovertemplate: '%{text}<extra></extra>',
     colorscale: [[0, WM_COLORS.withheld], [1, WM_COLORS.withheld]],
@@ -17846,10 +17904,10 @@ function wmRender(){
   const expl = document.getElementById('wmExplainer');
   if (expl){
       expl.textContent = mode === 'year'
-        ? `Smoothed model · year each market reaches ${pct}% BEV.`
+        ? bevTr(`Smoothed model · year each market reaches ${pct}% BEV.`, `Geglättetes Modell · Jahr, in dem jeder Markt ${pct}% BEV erreicht.`)
         : mode === 'duration'
-          ? `Smoothed model · years from ${pct}% to ${pct2}% BEV.`
-          : `Smoothed model · BEV share in ${document.getElementById('wmShareYear')?.value || ''}.`;
+          ? bevTr(`Smoothed model · years from ${pct}% to ${pct2}% BEV.`, `Geglättetes Modell · Jahre von ${pct}% auf ${pct2}% BEV.`)
+          : bevTr(`Smoothed model · BEV share in ${document.getElementById('wmShareYear')?.value || ''}.`, `Geglättetes Modell · BEV-Anteil ${document.getElementById('wmShareYear')?.value || ''}.`);
   }
 
   // Leaders + Laggards (normal countries only, sorted by metric value)
@@ -17872,17 +17930,17 @@ function wmRender(){
   const pioneerList = document.getElementById('wmPioneerList');
   const stalledList = document.getElementById('wmStalledList');
   if (pioneerList) pioneerList.innerHTML = pioneer.length
-    ? pioneer.map(d => `<li><b>${d.r.country}</b> — fitted curve already past ${pct}% (${wmFmt('year', d.v)})</li>`).join('')
-    : '<li style="opacity:0.6">None at this threshold</li>';
+    ? pioneer.map(d => `<li><b>${d.r.country}</b> — ${bevTr(`fitted curve already past ${pct}%`, `Kurve schon über ${pct}%`)} (${wmFmt('year', d.v)})</li>`).join('')
+    : '<li style="opacity:0.6">' + bevTr('None at this threshold', 'Keiner bei dieser Marke') + '</li>';
   if (stalledList) stalledList.innerHTML = stalled.length
     ? stalled.map(d => `<li><b>${d.r.country}</b>${d.r.noTrans && isFinite(d.r.obs) ? ` — ${(d.r.obs * 100).toFixed(1)}% BEV` : ''}</li>`).join('')
-    : `<li style="opacity:0.6">${mode === 'share' ? 'Not used in this mode' : 'None at this threshold'}</li>`;
+    : `<li style="opacity:0.6">${mode === 'share' ? bevTr('Not used in this mode', 'In dieser Ansicht nicht genutzt') : bevTr('None at this threshold', 'Keiner bei dieser Marke')}</li>`;
   const hiddenList = document.getElementById('wmHiddenList');
   if (hiddenList) hiddenList.innerHTML = hidden.length
     ? hidden.slice().sort((a, b) => a.country.localeCompare(b.country)).map(h =>
-        `<li><b>${h.country}</b>${h.volatile ? '' : ' — unreliable fit'}` +
+        `<li><b>${h.country}</b>${h.volatile ? '' : bevTr(' — unreliable fit', ' — Kurve unsicher')}` +
         `${isFinite(h.obs) ? `${h.volatile ? ' — ' : ', '}${(h.obs * 100).toFixed(1)}% BEV` : ''}</li>`).join('')
-    : '<li style="opacity:0.6">None</li>';
+    : '<li style="opacity:0.6">' + bevTr('None', 'Keine') + '</li>';
 }
 
 /* ── Animated GIF of the Share mode, year by year ──────────────────────────
@@ -17906,7 +17964,7 @@ async function wmDownloadGif(){
   const before = { mode: wmReadMode(), year: slider.value, text: btn.textContent };
   const setBtn = t => { btn.textContent = t; };
   try {
-    setBtn('Preparing GIF…');
+    setBtn(bevTr('Preparing GIF…', 'GIF wird vorbereitet…'));
     const { GIFEncoder, quantize, applyPalette } = await import(WM_GIF_LIB);
     if (!shareRadio.checked) { shareRadio.checked = true; wmRender(); }
 
@@ -17921,7 +17979,7 @@ async function wmDownloadGif(){
     const gif = GIFEncoder();
     const y0 = parseInt(slider.min, 10), y1 = parseInt(slider.max, 10);
     for (let y = y0; y <= y1; y++) {
-      setBtn(`Building GIF… ${y}`);
+      setBtn(bevTr(`Building GIF… ${y}`, `GIF wird gebaut… ${y}`));
       slider.value = String(y);
       if (label) label.textContent = String(y);
       wmRender();
@@ -17952,7 +18010,7 @@ async function wmDownloadGif(){
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } catch (err) {
     console.error('GIF export failed', err);
-    alert('Sorry — the GIF could not be built here (' + (err && err.message || err) + ').');
+    alert(bevTr('Sorry — the GIF could not be built here (', 'Das GIF ließ sich hier leider nicht bauen (') + (err && err.message || err) + ').');
   } finally {
     slider.value = before.year;
     if (label) label.textContent = before.year;

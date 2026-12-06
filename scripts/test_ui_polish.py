@@ -83,12 +83,12 @@ check("Compare Pin 1 placeholder is not Choose region",
 
 # --- 15. Fleet category capitalization ---
 check("Fleet checkbox labels use title case Diesel/Petrol/Hybrid/Other",
-      "label: 'Diesel'" in H and "label: 'Petrol'" in H
-      and "label: 'Hybrid (combined PHEV+HEV)'" in H
-      and "label: 'Other'" in H)
+      "label: 'Diesel'" in H and "label: bevTr('Petrol', 'Benzin')" in H
+      and "label: bevTr('Hybrid (combined PHEV+HEV)'" in H
+      and "label: bevTr('Other', 'Sonstige')" in H)
 check("Fleet plot labels are not ALL CAPS for those categories",
-      "label:'Diesel'" in H and "label:'Petrol'" in H
-      and "label:'Hybrid'" in H and "label:'Other'" in H)
+      "label:'Diesel'" in H and "label:bevTr('Petrol', 'Benzin')" in H
+      and "label:'Hybrid'" in H and "label:bevTr('Other', 'Sonstige')" in H)
 check("Fleet data keys stay uppercase (DIESEL/PETROL/HYBRID/OTHERS)",
       "key:'DIESEL'" in H and "key:'PETROL'" in H
       and "key:'HYBRID'" in H and "key:'OTHERS'" in H)
