@@ -228,6 +228,9 @@ processing:
     - when: no (same year, both figures exact)
       then: rewrite last month as this year to date − this month − the year to date before it, and note it
       note: 2026-08 release — YTD 154,073 − 20,161 = 133,912; July becomes 133,912 − 115,916 = 17,996 (was 21,781)
+    - when: the rewrite would give zero or a negative month, or the year to date is below the month it contains
+      then: keep last month as stored, warn ("VinFast revision refused"), and check which figure was read as the year to date
+      note: 2026-10 release — the model line "VF MPV 7 … lũy kế 10 tháng đạt 13.297 xe" was read as VinFast's year to date (the brand's is 200,593), which would have made September −163,672. The parser now reads the brand sentence ("đưa tổng lượng xe bán ra … lên 200.593 chiếc"), drops any candidate that names a model, and never takes a year to date below the month.
 - title: History 2021-01 … 2024-08
   text:
   - "Assembled once from the same three publishers' archives (VAMA's cover letters back to 2021, VinFast's releases on vinfastauto.com, TC Group's releases and their media copies) plus VinFast's SEC filings for the months VinFast published nothing. The rows sit in the same components file with a URL per figure; the monthly fetch never rewrites them."
@@ -443,6 +446,7 @@ it closes once nothing is due. It is the first workflow here with `issues: write
 | month stays incomplete after the 20th | a release not found (new URL pattern or wording) | dispatch with `vinfast_url` / `tc_url`; if a parser fails, fix it with a test |
 | VinFast release never appears | vingroup.net changed its news pages | enter `vinfast`, `vinfast_ytd`, `vinfast_kind=manual` in the components file and dispatch with `rebuild` |
 | notice "VinFast revision" | next month's YTD implies another figure | expected; the row is rewritten and noted |
+| warning "VinFast revision refused" | the YTD read would make last month zero or negative | nothing was rewritten; check the release's brand-level YTD sentence and, if the parser misread it, fix the pattern (never enter a negative month) |
 | vama.org.vn unreachable | the site is http-only and slow | the run retries; dispatch later |
 
 Reachability from GitHub's runners (2026-10 probe): vama.org.vn, thanhcong.vn,
