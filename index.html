@@ -1140,8 +1140,8 @@ dialog#feedbackModal::backdrop{background:rgba(0,0,0,.65)}
 /* Contextual icon cluster — drop this anywhere near a data row/chart to
    offer "report this specific item". Markup pattern:
      <span class="fb-ctx-cluster" data-fb-context='{"...":"..."}'>
-       <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-       <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
+       <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+       <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
      </span>
    The JS layer reads data-fb-context and prefills the modal. */
 .fb-ctx-cluster{display:inline-flex;gap:2px;align-items:center;vertical-align:middle}
@@ -4374,8 +4374,8 @@ const VIEW_START_YEAR = 2015;
 
   <!-- Visible only when DEV_SAMPLE fallback kicks in (manifest/params missing). -->
   <div id="sampleDataBanner" hidden role="status" aria-live="polite">
-    <span class="tag">SAMPLE DATA</span>
-    <span>This page is showing bundled placeholder data.</span>
+    <span class="tag" data-de="BEISPIELDATEN">SAMPLE DATA</span>
+    <span data-de="Die Seite zeigt gerade mitgelieferte Platzhalter-Daten.">This page is showing bundled placeholder data.</span>
     <span class="why" id="sampleDataBannerWhy"></span>
   </div>
 
@@ -4383,8 +4383,8 @@ const VIEW_START_YEAR = 2015;
        clean up (D3). The page still works — this is a nudge to go fix
        the source CSV, not a fatal error. -->
   <div id="legacyDataBanner" hidden role="status" aria-live="polite">
-    <span class="tag">LEGACY DATA</span>
-    <span>Found legacy data — please clean source data.</span>
+    <span class="tag" data-de="ALTDATEN">LEGACY DATA</span>
+    <span data-de="Alte Datenzeilen gefunden – bitte die Quelldaten aufräumen.">Found legacy data — please clean source data.</span>
     <span class="detail" id="legacyDataBannerDetail"></span>
   </div>
 
@@ -4520,124 +4520,124 @@ const VIEW_START_YEAR = 2015;
           <button type="button" class="upd-more" id="updSiteMore" hidden data-de="Mehr anzeigen">Show more</button>
         </div>
       </div>
-      <p class="upd-foot" id="updFoot">Built automatically from the data files’ history and the release notes. When each country’s next figures are due: <a href="#schedule">Data freshness</a>.</p>
+      <p class="upd-foot" id="updFoot" data-de-html="Wird automatisch aus der Geschichte der Datendateien und den Release-Notes gebaut. Wann die nächsten Zahlen je Land fällig sind: <a href='#schedule'>Datenstand</a>.">Built automatically from the data files’ history and the release notes. When each country’s next figures are due: <a href="#schedule">Data freshness</a>.</p>
     </section>
 
 
     <div class="about-section-label" data-de="Was du hier machen kannst">What you can do here</div>
     <div class="about-grid">
       <a class="about-card about-card--link" href="#gallery">
-        <div class="about-card-group">Browse</div>
-        <h3>Charts <span class="about-card-arrow">→</span></h3>
-        <p>Filter charts by country, date, and type. Click any chart to zoom. "Latest only" shows the current state of each market without historical clutter.</p>
+        <div class="about-card-group" data-de="Stöbern">Browse</div>
+        <h3 data-de-html="Diagramme <span class='about-card-arrow'>→</span>">Charts <span class="about-card-arrow">→</span></h3>
+        <p data-de="Filter die Diagramme nach Land, Datum und Art. Ein Klick vergrößert jedes Diagramm. „Nur neueste“ zeigt den aktuellen Stand jedes Markts ohne den ganzen Verlauf.">Filter charts by country, date, and type. Click any chart to zoom. "Latest only" shows the current state of each market without historical clutter.</p>
       </a>
       <a class="about-card about-card--link" href="#worldmap">
-        <div class="about-card-group">Browse</div>
-        <h3>World Map <span class="about-card-arrow">→</span></h3>
-        <p>See BEV share geographically. Color-coded by transition stage — useful for spotting regional patterns at a glance.</p>
+        <div class="about-card-group" data-de="Stöbern">Browse</div>
+        <h3 data-de-html="Weltkarte <span class='about-card-arrow'>→</span>">World Map <span class="about-card-arrow">→</span></h3>
+        <p data-de="Der BEV-Anteil auf der Karte, eingefärbt nach Stand des Umstiegs – so siehst du regionale Muster auf einen Blick.">See BEV share geographically. Color-coded by transition stage — useful for spotting regional patterns at a glance.</p>
       </a>
       <a class="about-card about-card--link" href="#shares">
-        <div class="about-card-group">Rankings</div>
-        <h3>Shares <span class="about-card-arrow">→</span></h3>
-        <p>Battery-electric share of new cars, trailing 12 months, every country in one table. A Modelled view extrapolates the fitted curve — not a forecast.</p>
+        <div class="about-card-group" data-de="Ranglisten">Rankings</div>
+        <h3 data-de-html="Marktanteile <span class='about-card-arrow'>→</span>">Shares <span class="about-card-arrow">→</span></h3>
+        <p data-de="Der Anteil reiner E-Autos an den Neuwagen der letzten zwölf Monate, alle Länder in einer Tabelle. Die Ansicht „Modelled“ denkt die Kurve weiter – keine Prognose.">Battery-electric share of new cars, trailing 12 months, every country in one table. A Modelled view extrapolates the fitted curve — not a forecast.</p>
       </a>
       <a class="about-card about-card--link" href="#thresholds">
-        <div class="about-card-group">Rankings</div>
-        <h3>Thresholds <span class="about-card-arrow">→</span></h3>
-        <p>When does a market cross 20%, 50%, or 80% BEV share? Computed from the fitted curve, sortable and exportable.</p>
+        <div class="about-card-group" data-de="Ranglisten">Rankings</div>
+        <h3 data-de-html="Meilensteine <span class='about-card-arrow'>→</span>">Thresholds <span class="about-card-arrow">→</span></h3>
+        <p data-de="Wann knackt ein Markt 20, 50 oder 80% BEV-Anteil? Aus der Kurve berechnet, sortier- und exportierbar.">When does a market cross 20%, 50%, or 80% BEV share? Computed from the fitted curve, sortable and exportable.</p>
       </a>
       <a class="about-card about-card--link" href="#durations">
-        <div class="about-card-group">Rankings</div>
-        <h3>Durations <span class="about-card-arrow">→</span></h3>
-        <p>How long does it take to move from one share level to another — e.g. 20% → 80%? Comparable across all markets.</p>
+        <div class="about-card-group" data-de="Ranglisten">Rankings</div>
+        <h3 data-de-html="Zeitspannen <span class='about-card-arrow'>→</span>">Durations <span class="about-card-arrow">→</span></h3>
+        <p data-de="Wie lange dauert es von einem Anteil zum nächsten, etwa von 20 auf 80%? Über alle Märkte vergleichbar.">How long does it take to move from one share level to another — e.g. 20% → 80%? Comparable across all markets.</p>
       </a>
       <a class="about-card about-card--link" href="#builder">
-        <div class="about-card-group">DIY Curves</div>
-        <h3>Builder <span class="about-card-arrow">→</span></h3>
-        <p>Aggregate curves for custom country groups — by region, weight class, or any selection. The global bottom-up trajectory lives here.</p>
+        <div class="about-card-group" data-de="Eigene Kurven">DIY Curves</div>
+        <h3 data-de-html="Baukasten <span class='about-card-arrow'>→</span>">Builder <span class="about-card-arrow">→</span></h3>
+        <p data-de="Kurven für eigene Ländergruppen – nach Region, Fahrzeugklasse oder beliebiger Auswahl. Hier wohnt auch die weltweite Kurve, von unten aus den Ländern gebaut.">Aggregate curves for custom country groups — by region, weight class, or any selection. The global bottom-up trajectory lives here.</p>
       </a>
       <a class="about-card about-card--link" href="#compare">
-        <div class="about-card-group">DIY Curves</div>
-        <h3>Compare <span class="about-card-arrow">→</span></h3>
-        <p>Put multiple countries side by side on the same chart. Useful for spotting which markets lead, lag, or have stalled.</p>
+        <div class="about-card-group" data-de="Eigene Kurven">DIY Curves</div>
+        <h3 data-de-html="Vergleich <span class='about-card-arrow'>→</span>">Compare <span class="about-card-arrow">→</span></h3>
+        <p data-de="Mehrere Länder nebeneinander im selben Diagramm. So siehst du, wer vorne liegt, wer hinterherhinkt und wo es stockt.">Put multiple countries side by side on the same chart. Useful for spotting which markets lead, lag, or have stalled.</p>
       </a>
       <a class="about-card about-card--link" href="sources/">
-        <div class="about-card-group">Browse</div>
-        <h3>Data sources <span class="about-card-arrow">↗</span></h3>
-        <p>Where each country's numbers come from — the upstream registry or portal, what they count, and the caveats to watch. One page per country.</p>
+        <div class="about-card-group" data-de="Stöbern">Browse</div>
+        <h3 data-de-html="Datenquellen <span class='about-card-arrow'>↗</span>">Data sources <span class="about-card-arrow">↗</span></h3>
+        <p data-de="Woher die Zahlen jedes Landes kommen – das Register oder Portal dahinter, was es zählt und worauf du achten solltest. Eine Seite pro Land.">Where each country's numbers come from — the upstream registry or portal, what they count, and the caveats to watch. One page per country.</p>
       </a>
     </div>
 
-    <div class="about-section-label">The model</div>
+    <div class="about-section-label" data-de="Das Modell">The model</div>
     <div class="about-model">
       <div class="about-model-item">
-        <div class="about-model-head">S-curves, not noise</div>
-        <p>BEV adoption follows a structured transition: slow start, acceleration once a tipping point is passed, then gradual stabilisation toward 100%. An S-shape fits this pattern consistently — and breaks visibly when the data doesn't support a transition.</p>
+        <div class="about-model-head" data-de="S-Kurven statt Rauschen">S-curves, not noise</div>
+        <p data-de="Der Umstieg aufs E-Auto folgt einem festen Muster: langsamer Start, dann geht es schnell, sobald ein Kipppunkt überschritten ist, und am Ende flacht es Richtung 100% ab. Eine S-Kurve beschreibt das zuverlässig – und passt sichtbar nicht, wenn die Daten keinen Umstieg hergeben.">BEV adoption follows a structured transition: slow start, acceleration once a tipping point is passed, then gradual stabilisation toward 100%. An S-shape fits this pattern consistently — and breaks visibly when the data doesn't support a transition.</p>
       </div>
       <div class="about-model-item">
-        <div class="about-model-head">Weibull formulation</div>
-        <p>The model uses a generalized Weibull-style logistic curve with two free shape parameters (plus a time shift) — enough flexibility to capture asymmetric transitions (early-heavy vs. late-heavy) without overfitting. Market size is used as a weight so large-volume months aren't dominated by small-market outliers.</p>
+        <div class="about-model-head" data-de="Weibull-Form">Weibull formulation</div>
+        <p data-de="Das Modell nutzt eine verallgemeinerte logistische Kurve im Weibull-Stil mit zwei freien Formparametern (plus einer Zeitverschiebung). Das ist beweglich genug für ungleichmäßige Verläufe – mal geht es früh schnell, mal spät –, ohne die Daten zu überanpassen. Die Marktgröße dient als Gewicht, damit Monate mit vielen Zulassungen nicht von Ausreißern kleiner Märkte überstimmt werden.">The model uses a generalized Weibull-style logistic curve with two free shape parameters (plus a time shift) — enough flexibility to capture asymmetric transitions (early-heavy vs. late-heavy) without overfitting. Market size is used as a weight so large-volume months aren't dominated by small-market outliers.</p>
       </div>
       <div class="about-model-item">
-        <div class="about-model-head">Not a forecast</div>
-        <p>The curve represents the best fit to today's data. When new registrations arrive, the curve updates. This is a description of what has happened so far — "if things simply continued from here" — not a statement about the future.</p>
+        <div class="about-model-head" data-de="Keine Prognose">Not a forecast</div>
+        <p data-de="Die Kurve passt am besten zu den Daten von heute. Kommen neue Zulassungszahlen, passt sie sich an. Sie beschreibt, was bisher passiert ist – „wenn es einfach so weitergeht“ –, und sagt nichts über die Zukunft voraus.">The curve represents the best fit to today's data. When new registrations arrive, the curve updates. This is a description of what has happened so far — "if things simply continued from here" — not a statement about the future.</p>
       </div>
     </div>
 
-    <div class="about-section-label">Articles</div>
+    <div class="about-section-label" data-de="Artikel">Articles</div>
     <a href="articles/phev-utility-factor-freeze.html" class="about-article-card">
-      <div class="article-label">Analysis · December 2026 · EU</div>
+      <div class="article-label" data-de="Analyse · Dezember 2026 · EU">Analysis · December 2026 · EU</div>
       <h3>Good on Paper: The Utility Factor</h3>
-      <p>One day before Europe's plug-in hybrids were due to count a little closer to reality, the Commission proposed to freeze the maths until 2030. On paper a 2024 plug-in hybrid emits 24&nbsp;g/km, on the road 145. What the utility factor actually is, why the 80&nbsp;km cut-off fixes nothing, and why the vote that decides it happens in the TCMV on 8&nbsp;December.</p>
-      <div class="article-arrow">Read article →</div>
+      <p data-de-html="Einen Tag bevor Europas Plug-in-Hybride ein Stück näher an der Wirklichkeit zählen sollten, schlug die Kommission vor, die Rechnung bis 2030 einzufrieren. Auf dem Papier stößt ein Plug-in-Hybrid von 2024 24&amp;nbsp;g/km aus, auf der Straße 145. Was der Utility Factor eigentlich ist, warum die 80-km-Grenze nichts löst und warum die Entscheidung am 8.&amp;nbsp;Dezember im TCMV fällt.">One day before Europe's plug-in hybrids were due to count a little closer to reality, the Commission proposed to freeze the maths until 2030. On paper a 2024 plug-in hybrid emits 24&nbsp;g/km, on the road 145. What the utility factor actually is, why the 80&nbsp;km cut-off fixes nothing, and why the vote that decides it happens in the TCMV on 8&nbsp;December.</p>
+      <div class="article-arrow" data-de="Artikel lesen (auf Englisch) →">Read article →</div>
     </a>
     <a href="articles/incentives-speed-not-destination.html" class="about-article-card">
-      <div class="article-label">Analysis · July 2026 · Twelve markets</div>
+      <div class="article-label" data-de="Analyse · Juli 2026 · Zwölf Märkte">Analysis · July 2026 · Twelve markets</div>
       <h3>Incentives Buy Speed, Not the Destination</h3>
-      <p>The search for a third country to split like Italy and Spain turned into something bigger: Denmark's private market at 92% BEV, Finland's leader flipping the year a subsidy died, and four countries that cut incentives and cratered on cue. The pattern that falls out — removal damage shrinks as the transition matures, and no market stays down — gets its final test in Hong Kong, live, right now.</p>
-      <div class="article-arrow">Read article →</div>
+      <p data-de="Die Suche nach einem dritten Land, das sich wie Italien und Spanien aufteilen lässt, wurde zu etwas Größerem: Dänemarks Privatmarkt bei 92% BEV, Finnlands Spitzenreiter, der im Jahr des Förderendes kippt, und vier Länder, die Förderungen strichen und prompt einbrachen. Das Muster: Der Schaden durch das Streichen wird kleiner, je weiter der Umstieg ist, und kein Markt bleibt unten. Den letzten Test liefert gerade Hongkong, live.">The search for a third country to split like Italy and Spain turned into something bigger: Denmark's private market at 92% BEV, Finland's leader flipping the year a subsidy died, and four countries that cut incentives and cratered on cue. The pattern that falls out — removal damage shrinks as the transition matures, and no market stays down — gets its final test in Hong Kong, live, right now.</p>
+      <div class="article-arrow" data-de="Artikel lesen (auf Englisch) →">Read article →</div>
     </a>
     <a href="articles/spain-bev-split.html" class="about-article-card">
-      <div class="article-label">Analysis · July 2026 · Spain</div>
+      <div class="article-label" data-de="Analyse · Juli 2026 · Spanien">Analysis · July 2026 · Spain</div>
       <h3>Spain's BEV Transition Is Two Stories — and the Gap Is Wider Than Italy's</h3>
-      <p>The promised sequel. Split Spain's DGT registrations by channel and the mid-table headline number falls apart: non-rental buyers run a ~11.5-year transition — outpacing all of South Korea — while the rental third of the market sits frozen on a fifty-year curve, buying hybrids for the tourist season. Plus: the diesel-to-hybrid migration, the two charging networks, and the solar card nobody plays.</p>
-      <div class="article-arrow">Read article →</div>
+      <p data-de="Die versprochene Fortsetzung. Teilt man Spaniens DGT-Zulassungen nach Kanal auf, zerfällt die Zahl aus dem Mittelfeld: Käufer außerhalb der Vermietung schaffen den Umstieg in rund 11,5 Jahren – schneller als ganz Südkorea –, während das Mietwagen-Drittel des Markts auf einer Fünfzig-Jahres-Kurve feststeckt und für die Urlaubssaison Hybride kauft. Dazu: der Wechsel von Diesel zu Hybrid, die zwei Ladenetze und die Solar-Karte.">The promised sequel. Split Spain's DGT registrations by channel and the mid-table headline number falls apart: non-rental buyers run a ~11.5-year transition — outpacing all of South Korea — while the rental third of the market sits frozen on a fifty-year curve, buying hybrids for the tourist season. Plus: the diesel-to-hybrid migration, the two charging networks, and the solar card nobody plays.</p>
+      <div class="article-arrow" data-de="Artikel lesen (auf Englisch) →">Read article →</div>
     </a>
     <a href="articles/italy-bev-split.html" class="about-article-card">
-      <div class="article-label">Analysis · June 2026 · Italy</div>
+      <div class="article-label" data-de="Analyse · Juni 2026 · Italien">Analysis · June 2026 · Italy</div>
       <h3>Italy's Slow BEV Transition Is Really Two Stories</h3>
-      <p>Split the data and you see it's not the people of Italy. Strip out the rental fleets and the transition time drops from ~25 years to ~17 — Spain/Korea territory. The rental market is effectively frozen, and the reason is infrastructure tourists can't work around.</p>
-      <div class="article-arrow">Read article →</div>
+      <p data-de="Teil die Daten auf und du siehst: An den Menschen in Italien liegt es nicht. Ohne die Mietwagenflotten sinkt die Umstiegszeit von etwa 25 auf etwa 17 Jahre – das Niveau von Spanien und Korea. Der Mietwagenmarkt steht praktisch still, und der Grund ist eine Infrastruktur, an der Touristen nicht vorbeikommen.">Split the data and you see it's not the people of Italy. Strip out the rental fleets and the transition time drops from ~25 years to ~17 — Spain/Korea territory. The rental market is effectively frozen, and the reason is infrastructure tourists can't work around.</p>
+      <div class="article-arrow" data-de="Artikel lesen (auf Englisch) →">Read article →</div>
     </a>
 
-    <div class="about-section-label">Published elsewhere</div>
+    <div class="about-section-label" data-de="Anderswo erschienen">Published elsewhere</div>
     <a href="https://cleantechnica.com/2026/11/25/hybrids-are-a-waypoint-not-the-destination/" class="about-article-card about-article-card--ext" target="_blank" rel="noopener">
-      <div class="article-label"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · November 2026</div>
+      <div class="article-label" data-de-html="<span class='article-pub'>CleanTechnica ↗</span> · Gastbeitrag · November 2026"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · November 2026</div>
       <h3>Hybrids Are a Waypoint, Not the Destination</h3>
-      <p>In leading markets, hybrid share has not settled into a plateau: it rises, peaks, and then retreats. Norway's new cars were 98.8% BEV in October 2026, with petrol PHEVs and full hybrids at 0.2% and 0.3%; Singapore and Denmark show the same shape. In Australia, BEVs overtook hybrids on a trailing-twelve-month basis for the first time in October (18.5% vs 17.6%). With Ray Wills and Peter Newman.</p>
-      <div class="article-arrow">Read on CleanTechnica ↗</div>
+      <p data-de="In den führenden Märkten pendelt sich der Hybrid-Anteil nicht auf einem Plateau ein: Er steigt, erreicht einen Gipfel und geht wieder zurück. Norwegens Neuwagen waren im Oktober 2026 zu 98,8% BEV, Benzin-Plug-ins und Vollhybride lagen bei 0,2 und 0,3%; Singapur und Dänemark zeigen dieselbe Form. In Australien haben BEV die Hybride im Oktober erstmals über zwölf Monate überholt (18,5 gegen 17,6%). Mit Ray Wills und Peter Newman.">In leading markets, hybrid share has not settled into a plateau: it rises, peaks, and then retreats. Norway's new cars were 98.8% BEV in October 2026, with petrol PHEVs and full hybrids at 0.2% and 0.3%; Singapore and Denmark show the same shape. In Australia, BEVs overtook hybrids on a trailing-twelve-month basis for the first time in October (18.5% vs 17.6%). With Ray Wills and Peter Newman.</p>
+      <div class="article-arrow" data-de="Bei CleanTechnica lesen (auf Englisch) ↗">Read on CleanTechnica ↗</div>
     </a>
     <a href="https://cleantechnica.com/2026/08/08/one-in-five-isnt-ev-leadership/" class="about-article-card about-article-card--ext" target="_blank" rel="noopener">
-      <div class="article-label"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · August 2026</div>
+      <div class="article-label" data-de-html="<span class='article-pub'>CleanTechnica ↗</span> · Gastbeitrag · August 2026"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · August 2026</div>
       <h3>One in Five Isn't EV Leadership</h3>
-      <p>Europe posted record H1 BEV numbers — 20.7% of EU registrations — yet sits mid-pack, behind China (~43% domestic BEV) and Thailand, ahead of Japan and the US. The argument: domestic BEV share is an industrial KPI, and leaning on hybrids and "technology openness" buys time, not a strategy. With Ray Wills and Peter Newman.</p>
-      <div class="article-arrow">Read on CleanTechnica ↗</div>
+      <p data-de="Europa meldet Rekordzahlen fürs erste Halbjahr – 20,7% der EU-Zulassungen sind BEV – und liegt trotzdem nur im Mittelfeld: hinter China (rund 43% BEV im Inland) und Thailand, vor Japan und den USA. Die These: Der BEV-Anteil im eigenen Land ist eine Kennzahl der Industrie, und wer auf Hybride und „Technologieoffenheit“ setzt, kauft Zeit, aber keine Strategie. Mit Ray Wills und Peter Newman.">Europe posted record H1 BEV numbers — 20.7% of EU registrations — yet sits mid-pack, behind China (~43% domestic BEV) and Thailand, ahead of Japan and the US. The argument: domestic BEV share is an industrial KPI, and leaning on hybrids and "technology openness" buys time, not a strategy. With Ray Wills and Peter Newman.</p>
+      <div class="article-arrow" data-de="Bei CleanTechnica lesen (auf Englisch) ↗">Read on CleanTechnica ↗</div>
     </a>
     <a href="https://cleantechnica.com/2026/07/26/domestic-ev-policy-decides-the-global-car-hierarchy-why-china-thailand-are-pulling-ahead/" class="about-article-card about-article-card--ext" target="_blank" rel="noopener">
-      <div class="article-label"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · July 2026</div>
+      <div class="article-label" data-de-html="<span class='article-pub'>CleanTechnica ↗</span> · Gastbeitrag · Juli 2026"><span class="article-pub">CleanTechnica ↗</span> · Op-ed · July 2026</div>
       <h3>Domestic EV Policy Decides the Global Car Hierarchy</h3>
-      <p>Two clubs of carmakers, split by home-market BEV share. China's fleet-wide 30%-by-2030 NEV target and Thailand's export pivot put both on a steep trajectory, while Japan and the US stay stuck near the bottom. The case that whoever electrifies at home fastest sets the export hierarchy — China's NEV exports have already overtaken its combustion exports. With Ray Wills and Peter Newman.</p>
-      <div class="article-arrow">Read on CleanTechnica ↗</div>
+      <p data-de="Zwei Klubs von Autobauern, getrennt nach dem BEV-Anteil im Heimatmarkt. Chinas Ziel von 30% NEV im gesamten Bestand bis 2030 und Thailands Kurswechsel beim Export bringen beide auf eine steile Kurve, während Japan und die USA unten festhängen. Die These: Wer zu Hause am schnellsten elektrifiziert, bestimmt die Rangordnung im Export – Chinas NEV-Exporte haben die Verbrenner-Exporte schon überholt. Mit Ray Wills und Peter Newman.">Two clubs of carmakers, split by home-market BEV share. China's fleet-wide 30%-by-2030 NEV target and Thailand's export pivot put both on a steep trajectory, while Japan and the US stay stuck near the bottom. The case that whoever electrifies at home fastest sets the export hierarchy — China's NEV exports have already overtaken its combustion exports. With Ray Wills and Peter Newman.</p>
+      <div class="article-arrow" data-de="Bei CleanTechnica lesen (auf Englisch) ↗">Read on CleanTechnica ↗</div>
     </a>
     <a href="https://thedriven.io/2026/07/29/global-ev-leaders-domestic-laggards-what-china-and-thailand-tell-australia-about-its-future-car-market/" class="about-article-card about-article-card--ext" target="_blank" rel="noopener">
-      <div class="article-label"><span class="article-pub">The Driven ↗</span> · Op-ed · July 2026</div>
+      <div class="article-label" data-de-html="<span class='article-pub'>The Driven ↗</span> · Gastbeitrag · Juli 2026"><span class="article-pub">The Driven ↗</span> · Op-ed · July 2026</div>
       <h3>Global EV Leaders, Domestic Laggards</h3>
-      <p>The Australian read on the same data: as a vehicle taker, not maker, Australia imports whatever its suppliers choose to build — and China has just overtaken Japan as its top source, with 80%+ of its EVs China-made. Singapore as the clean-policy example, and why the NVES is Australia's real signal to global manufacturers. With Ray Wills and Peter Newman.</p>
-      <div class="article-arrow">Read on The Driven ↗</div>
+      <p data-de="Dieselben Daten aus australischer Sicht: Als Land, das Autos nimmt statt baut, importiert Australien, was die Lieferländer bauen – und China hat Japan gerade als wichtigste Quelle überholt, über 80% der E-Autos kommen von dort. Singapur als Beispiel für klare Politik, und warum der NVES Australiens eigentliches Signal an die Hersteller ist. Mit Ray Wills und Peter Newman.">The Australian read on the same data: as a vehicle taker, not maker, Australia imports whatever its suppliers choose to build — and China has just overtaken Japan as its top source, with 80%+ of its EVs China-made. Singapore as the clean-policy example, and why the NVES is Australia's real signal to global manufacturers. With Ray Wills and Peter Newman.</p>
+      <div class="article-arrow" data-de="Bei The Driven lesen (auf Englisch) ↗">Read on The Driven ↗</div>
     </a>
 
     <div class="about-footer">
-      <span>By <strong>Raphael Wellmann</strong> (@LeRaffl). Take the charts, the fits, the parameters — for a model, a check, a paper. The code is MIT. The charts and the fits are CC BY 4.0, so name the Gallery when you use them. The registration numbers stay with their sources. I'm still curious what you do with it.</span>
+      <span data-de-html="Von <strong>Raphael Wellmann</strong> (@LeRaffl). Nimm dir die Diagramme, die Kurven, die Parameter – für ein Modell, einen Faktencheck, eine Arbeit. Der Code steht unter MIT. Diagramme und Kurven stehen unter CC BY 4.0, also nenn die Gallery, wenn du sie verwendest. Die Zulassungszahlen gehören weiter ihren Quellen. Ich bin gespannt, was du daraus machst.">By <strong>Raphael Wellmann</strong> (@LeRaffl). Take the charts, the fits, the parameters — for a model, a check, a paper. The code is MIT. The charts and the fits are CC BY 4.0, so name the Gallery when you use them. The registration numbers stay with their sources. I'm still curious what you do with it.</span>
       <div style="display:flex;gap:8px;flex-shrink:0">
         <a href="https://x.com/leRaffl" class="btn about-gh" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@LeRaffl</a>
         <a href="https://bsky.app/profile/leraffl.bsky.social" class="btn about-gh" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 600 530" fill="currentColor"><path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0173-2.9357-1.1937.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.109 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/></svg>@leraffl.bsky.social</a>
@@ -4646,9 +4646,9 @@ const VIEW_START_YEAR = 2015;
       <div class="about-legal" style="margin-top:14px;font-size:12px;opacity:.75">
         <a href="#faq" style="color:inherit;text-decoration:underline">FAQ</a>
         <span aria-hidden="true"> · </span>
-        <a href="docs/legal/privacy.html" style="color:inherit;text-decoration:underline">Privacy</a>
+        <a href="docs/legal/privacy.html" style="color:inherit;text-decoration:underline" data-de="Datenschutz">Privacy</a>
         <span aria-hidden="true"> · </span>
-        <a href="docs/legal/terms.html" style="color:inherit;text-decoration:underline">Terms</a>
+        <a href="docs/legal/terms.html" style="color:inherit;text-decoration:underline" data-de="Nutzungsbedingungen">Terms</a>
       </div>
     </div>
 
@@ -4660,12 +4660,38 @@ const VIEW_START_YEAR = 2015;
    updates only, never renders. A missing feed hides the section. */
 (function(){
   var SHOW = (window.matchMedia && matchMedia('(max-width:820px)').matches) ? 3 : 5, MORE = 15;
-  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var KIND = { country:'New country', series:'New series', revised:'Revised', fields:'New column' };
+  var MON = window.__bevMonths();
+  var KIND = { country: bevTr('New country', 'Neues Land'), series: bevTr('New series', 'Neue Reihe'),
+               revised: bevTr('Revised', 'Korrigiert'), fields: bevTr('New column', 'Neue Spalte') };
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  // German for the phrases scripts/build_updates.py writes in English
+  // ("Nov 2026 data", "4 earlier periods revised", "Cars, Vans, Trucks").
+  // A phrase it does not know stays English.
+  var MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var VAR_DE = { 'Cars':'Pkw', 'Private':'Privat', 'Industry':'Firmen', 'Used':'Gebraucht', 'Rental':'Miete',
+    'Non-rental':'ohne Miete', 'Resale':'Wiederverkauf', 'Wholesale':'Großhandel', 'Vans':'Transporter',
+    'Pickups':'Pick-ups', 'Trucks':'Lkw', 'Buses':'Busse', 'Two-wheelers':'Zweiräder', 'Four-wheelers':'Vierräder',
+    '2-Wheelers':'Zweiräder', '3-Wheelers':'Dreiräder' };
+  function listDe(s){ return s.split(', ').map(function(x){ return VAR_DE[x] || x; }).join(', '); }
+  function updDe(s){
+    if (!s || window.__bevLang() !== 'de') return s;
+    s = s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?= \d{4})/g, function(m){ return MON[MON_EN.indexOf(m)]; });
+    var m;
+    if (s === 'New country') return 'Neues Land';
+    if (s === 'Figures revised') return 'Zahlen korrigiert';
+    if ((m = /^New series: (.+)$/.exec(s))) return 'Neue Reihe: ' + listDe(m[1]);
+    if ((m = /^history back to (.+)$/.exec(s))) return 'Verlauf zurück bis ' + m[1];
+    if ((m = /^(\d+) earlier periods? revised$/.exec(s))) return m[1] + (m[1] === '1' ? ' früherer Zeitraum korrigiert' : ' frühere Zeiträume korrigiert');
+    if ((m = /^(\d+) periods?$/.exec(s))) return m[1] + (m[1] === '1' ? ' Zeitraum' : ' Zeiträume');
+    if ((m = /^(.+) data$/.exec(s))) return 'Zahlen für ' + m[1];
+    if ((m = /^(.+) added$/.exec(s))) return m[1].replace(/ and /g, ' und ') + ' ergänzt';
+    if ((m = /^(.+) to (.+)$/.exec(s))) return m[1] + ' bis ' + m[2];
+    if (s.split(', ').every(function(x){ return VAR_DE[x]; })) return listDe(s);
+    return s;
+  }
   function day(iso, refYear){
     var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||''); if(!m) return '';
-    return (+m[3])+' '+MON[+m[2]-1]+(+m[1]!==refYear?' '+m[1]:'');
+    return (+m[3])+(window.__bevLang()==='de'?'. ':' ')+MON[+m[2]-1]+(+m[1]!==refYear?' '+m[1]:'');
   }
   // Same two-candidate dance as loadSchedule(): the page carries a <base>
   // pointing at the published site, so resolve against location.href first.
@@ -4679,12 +4705,12 @@ const VIEW_START_YEAR = 2015;
   function dataRow(e, ref){
     var kind = e.kind && KIND[e.kind] && e.kind!=='fields'
       ? ' <span class="upd-kind upd-kind--'+esc(e.kind)+'">'+esc(KIND[e.kind])+'</span>' : '';
-    var what = e.kind==='country' ? '' : '<span class="upd-what">'+esc(e.headline)+'</span>';
+    var what = e.kind==='country' ? '' : '<span class="upd-what">'+esc(updDe(e.headline))+'</span>';
     var meta = [];
-    if(e.detail) meta.push(esc(e.detail));
-    if(e.source) meta.push('via '+esc(e.source));
-    meta.push('<a href="#rawdata?c='+encodeURIComponent(e.country)+'">Numbers</a>');
-    if(e.slug) meta.push('<a href="sources/'+encodeURIComponent(e.slug)+'.html">Source</a>');
+    if(e.detail) meta.push(esc(String(e.detail).split(' · ').map(updDe).join(' · ')));
+    if(e.source) meta.push(bevTr('via ', 'über ')+esc(e.source));
+    meta.push('<a href="#rawdata?c='+encodeURIComponent(e.country)+'">'+bevTr('Numbers', 'Zahlen')+'</a>');
+    if(e.slug) meta.push('<a href="sources/'+encodeURIComponent(e.slug)+'.html">'+bevTr('Source', 'Quelle')+'</a>');
     return '<li class="upd-row"><time class="upd-date" datetime="'+esc(e.date)+'">'+esc(day(e.date,ref))+'</time>'+
       '<div class="upd-body"><div class="upd-line">'+(e.flag?'<span class="upd-flag" aria-hidden="true">'+esc(e.flag)+'</span>':'')+
       '<a class="upd-country" href="#rawdata?c='+encodeURIComponent(e.country)+'">'+esc(e.country)+'</a>'+what+kind+'</div>'+
@@ -4702,23 +4728,23 @@ const VIEW_START_YEAR = 2015;
   function fill(listId, moreId, countId, items, row, ref){
     var ul=document.getElementById(listId), more=document.getElementById(moreId), cnt=document.getElementById(countId);
     if(!ul) return;
-    if(!items.length){ ul.innerHTML='<li class="upd-empty">Nothing in the last weeks.</li>'; return; }
+    if(!items.length){ ul.innerHTML='<li class="upd-empty">'+bevTr('Nothing in the last weeks.', 'In den letzten Wochen nichts.')+'</li>'; return; }
     items=items.slice(0, SHOW+MORE);
     ul.innerHTML=items.map(function(e){ return row(e, ref); }).join('');
     var lis=ul.children;
     for(var i=SHOW;i<lis.length;i++) lis[i].hidden=true;
     if(cnt){
       var days=items.map(function(e){return e.date;}).filter(Boolean).sort();
-      cnt.textContent = days.length ? 'since '+day(days[0], ref) : '';
+      cnt.textContent = days.length ? bevTr('since ', 'seit ')+day(days[0], ref) : '';
     }
     if(more && lis.length>SHOW){
       more.hidden=false;
-      more.textContent='Show '+(lis.length-SHOW)+' more';
+      more.textContent=bevTr('Show '+(lis.length-SHOW)+' more', (lis.length-SHOW)+' weitere anzeigen');
       more.addEventListener('click', function(){
         var open=more.getAttribute('aria-expanded')==='true';
         for(var i=SHOW;i<lis.length;i++) lis[i].hidden=open;
         more.setAttribute('aria-expanded', open?'false':'true');
-        more.textContent= open ? 'Show '+(lis.length-SHOW)+' more' : 'Show less';
+        more.textContent= open ? bevTr('Show '+(lis.length-SHOW)+' more', (lis.length-SHOW)+' weitere anzeigen') : bevTr('Show less', 'Weniger anzeigen');
       });
     }
   }
@@ -4740,11 +4766,11 @@ const VIEW_START_YEAR = 2015;
   <div class="container">
     <h2><span data-de="FAQ">FAQ</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"faq"}'>
-        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-        <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+        <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
     <input id="faqSearch" placeholder="Search FAQ..." data-de-placeholder="FAQ durchsuchen…" style="width:100%;padding:8px;margin-bottom:14px">
@@ -4947,13 +4973,13 @@ const VIEW_START_YEAR = 2015;
     <div class="page">
       <aside class="side" data-collapsed="true">
         <h2 class="side-toggle">
-          <span class="side-toggle-label">Filters</span>
+          <span class="side-toggle-label" data-de="Filter">Filters</span>
           <span class="fb-ctx-cluster" data-fb-context='{"section":"gallery"}'>
-            <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-            <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-            <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-            <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-            <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+            <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+            <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+            <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+            <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+            <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
           </span>
           <span class="side-chevron" aria-hidden="true">▾</span>
         </h2>
@@ -4970,91 +4996,91 @@ const VIEW_START_YEAR = 2015;
         <div class="fx-search">
           <input id="search" type="search" autocomplete="off"
                  aria-label="Search charts by country, type or filename"
-                 placeholder="Search country, type or file…" />
+                 placeholder="Search country, type or file…"  data-de-placeholder="Land, Art oder Datei suchen…" data-de-aria="Diagramme nach Land, Art oder Dateiname durchsuchen"/>
         </div>
 
         <div class="fx-row">
-          <label class="fx-lab" for="regionGal">Region</label>
-          <select id="regionGal" class="rank-region country-field" aria-label="Filter charts by region" title="Show only charts of one continent or European group. Combines with Country, Types and Tags."><option value="">All regions</option></select>
+          <label class="fx-lab" for="regionGal" data-de="Region">Region</label>
+          <select id="regionGal" class="rank-region country-field" aria-label="Filter charts by region" title="Show only charts of one continent or European group. Combines with Country, Types and Tags." data-de-title="Nur Diagramme eines Kontinents oder einer europäischen Gruppe. Lässt sich mit Land, Art und Tags kombinieren." data-de-aria="Diagramme nach Region filtern"><option value="">All regions</option></select>
         </div>
 
         <div class="fx-row">
-          <label class="fx-lab" for="countryPickSum">Country</label>
+          <label class="fx-lab" for="countryPickSum" data-de="Land">Country</label>
           <div class="fx-country" id="galCountryPicker">
             <button type="button" id="countryPickSum" class="country-field gal-cpick-sum"
                     aria-haspopup="listbox" aria-expanded="false" aria-controls="countryPickBox"
                     title="Filter charts to one country. Search and browse by continent; variants sit under their base country."
-                    data-fb-skip>All countries</button>
-            <button type="button" id="countryClear" class="fx-x" hidden aria-label="Clear country">×</button>
+                    data-fb-skip data-de="Alle Länder" data-de-title="Diagramme auf ein Land eingrenzen. Suchen oder nach Kontinent stöbern; Varianten stehen unter ihrem Land.">All countries</button>
+            <button type="button" id="countryClear" class="fx-x" hidden aria-label="Clear country" data-de-aria="Land zurücksetzen">×</button>
             <!-- Ported to document.body when opened so sidebar overflow cannot clip it. -->
             <div id="countryPickBox" class="gal-cpick-box" hidden>
               <input type="search" id="countryPickQ" placeholder="Search countries…"
-                     aria-label="Search countries" autocomplete="off" data-fb-skip/>
-              <div id="countryPickList" role="listbox" aria-label="Countries"></div>
+                     aria-label="Search countries" autocomplete="off" data-fb-skip data-de-placeholder="Länder suchen…" data-de-aria="Länder suchen"/>
+              <div id="countryPickList" role="listbox" aria-label="Countries" data-de-aria="Länder"></div>
             </div>
           </div>
           <!-- original single-select, kept as the source of truth (hidden) -->
-          <select id="countrySelect" hidden><option value="">All countries</option></select>
+          <select id="countrySelect" hidden><option value="" data-de="Alle Länder">All countries</option></select>
         </div>
 
         <div class="fx-row">
-          <span class="fx-lab">Types</span>
-          <div class="chips fx-pills" role="group" aria-label="Chart types" data-fb-group="types">
-            <label class="chip" title="BEV share trajectory: fitted S-curve of the battery-electric share of new registrations"><input type="checkbox" value="share" checked/> BEV</label>
-            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations"><input type="checkbox" value="ICE_BEV"/> ICE↔BEV</label>
-            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain"><input type="checkbox" value="ttm_shares"/> TTM split</label>
-            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share"><input type="checkbox" value="time"/> Transition time</label>
+          <span class="fx-lab" data-de="Arten">Types</span>
+          <div class="chips fx-pills" role="group" aria-label="Chart types" data-fb-group="types" data-de-aria="Diagrammarten">
+            <label class="chip" title="BEV share trajectory: fitted S-curve of the battery-electric share of new registrations" data-de-title="BEV-Verlauf: die S-Kurve des Anteils reiner E-Autos an den Neuzulassungen"><input type="checkbox" value="share" checked/> BEV</label>
+            <label class="chip" title="Internal-combustion-engine (ICE) share vs. BEV share of new registrations" data-de-title="Verbrenner-Anteil (ICE) gegen BEV-Anteil an den Neuzulassungen"><input type="checkbox" value="ICE_BEV"/> ICE↔BEV</label>
+            <label class="chip" title="Trailing 12 months (TTM) market split by powertrain" data-de-title="Marktanteile nach Antrieb in den letzten 12 Monaten"><input type="checkbox" value="ttm_shares"/> <span data-de="12-Monats-Mix">TTM split</span></label>
+            <label class="chip" title="How long the fitted curve takes to go from a low to a high BEV share" data-de-title="Wie lange die Kurve von einem niedrigen zu einem hohen BEV-Anteil braucht"><input type="checkbox" value="time"/> <span data-de="Umstiegsdauer">Transition time</span></label>
           </div>
         </div>
 
 
         <div class="fx-row fx-tagsec" id="tagFilters">
-          <span class="fx-lab">Tags <a href="sources/tags.html" id="tagsHowLink" class="fx-how">How the tags work →</a></span>
-          <div class="fx-tgroup"><span class="fx-glabel" id="tg-fit">Fit</span>
-          <div class="chips tag-filter fx-tags" data-tag-cat="fit" data-group-label="Fit" role="group" aria-labelledby="tg-fit" data-fb-group="tag_fit">
-            <label class="chip tag-chip fx-tag" data-tone="green"><input type="checkbox" value="reliable" data-tag-value="reliable"/><span class="fx-tl">Reliable</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="warn"><input type="checkbox" value="unreliable" data-tag-value="unreliable"/><span class="fx-tl">Volatile / unreliable</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="grey"><input type="checkbox" value="notrans" data-tag-value="notrans"/><span class="fx-tl">No transition</span><span class="fx-n" data-n aria-live="off"></span></label>
+          <span class="fx-lab">Tags <a href="sources/tags.html" id="tagsHowLink" class="fx-how" data-de="So funktionieren die Tags →">How the tags work →</a></span>
+          <div class="fx-tgroup"><span class="fx-glabel" id="tg-fit" data-de="Kurve">Fit</span>
+          <div class="chips tag-filter fx-tags" data-tag-cat="fit" data-group-label="Fit" data-group-label-de="Kurve" role="group" aria-labelledby="tg-fit" data-fb-group="tag_fit">
+            <label class="chip tag-chip fx-tag" data-tone="green"><input type="checkbox" value="reliable" data-tag-value="reliable"/><span class="fx-tl" data-de="Verlässlich">Reliable</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="warn"><input type="checkbox" value="unreliable" data-tag-value="unreliable"/><span class="fx-tl" data-de="Schwankend / unsicher">Volatile / unreliable</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="grey"><input type="checkbox" value="notrans" data-tag-value="notrans"/><span class="fx-tl" data-de="Kein Umstieg">No transition</span><span class="fx-n" data-n aria-live="off"></span></label>
           </div></div>
-          <div class="fx-tgroup"><span class="fx-glabel" id="tg-status">Status</span>
+          <div class="fx-tgroup"><span class="fx-glabel" id="tg-status" data-de="Status">Status</span>
           <div class="chips tag-filter fx-tags" data-tag-cat="status" data-group-label="Status" role="group" aria-labelledby="tg-status" data-fb-group="tag_status">
-            <label class="chip tag-chip fx-tag" data-tone="green"><input type="checkbox" value="past" data-tag-value="past"/><span class="fx-tl">Done</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="blue"><input type="checkbox" value="ontrack" data-tag-value="ontrack"/><span class="fx-tl">On track</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="red"><input type="checkbox" value="late" data-tag-value="late"/><span class="fx-tl">Behind</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="green"><input type="checkbox" value="past" data-tag-value="past"/><span class="fx-tl" data-de="Geschafft">Done</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="blue"><input type="checkbox" value="ontrack" data-tag-value="ontrack"/><span class="fx-tl" data-de="Auf Kurs">On track</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="red"><input type="checkbox" value="late" data-tag-value="late"/><span class="fx-tl" data-de="Hinterher">Behind</span><span class="fx-n" data-n aria-live="off"></span></label>
           </div></div>
-          <div class="fx-tgroup"><span class="fx-glabel" id="tg-speed">Speed</span>
-          <div class="chips tag-filter fx-tags" data-tag-cat="speed" data-group-label="Speed" role="group" aria-labelledby="tg-speed" data-fb-group="tag_speed">
-            <label class="chip tag-chip fx-tag" data-tone="accent"><input type="checkbox" value="fast" data-tag-value="fast"/><span class="fx-tl">Fast</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="neutral"><input type="checkbox" value="avg" data-tag-value="avg"/><span class="fx-tl">Avg</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="warn"><input type="checkbox" value="slow" data-tag-value="slow"/><span class="fx-tl">Slow</span><span class="fx-n" data-n aria-live="off"></span></label>
+          <div class="fx-tgroup"><span class="fx-glabel" id="tg-speed" data-de="Tempo">Speed</span>
+          <div class="chips tag-filter fx-tags" data-tag-cat="speed" data-group-label="Speed" data-group-label-de="Tempo" role="group" aria-labelledby="tg-speed" data-fb-group="tag_speed">
+            <label class="chip tag-chip fx-tag" data-tone="accent"><input type="checkbox" value="fast" data-tag-value="fast"/><span class="fx-tl" data-de="Schnell">Fast</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="neutral"><input type="checkbox" value="avg" data-tag-value="avg"/><span class="fx-tl" data-de="Mittel">Avg</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="warn"><input type="checkbox" value="slow" data-tag-value="slow"/><span class="fx-tl" data-de="Langsam">Slow</span><span class="fx-n" data-n aria-live="off"></span></label>
           </div></div>
-          <div class="fx-tgroup"><span class="fx-glabel" id="tg-timing">Start</span>
+          <div class="fx-tgroup"><span class="fx-glabel" id="tg-timing" data-de="Start">Start</span>
           <div class="chips tag-filter fx-tags" data-tag-cat="timing" data-group-label="Start" role="group" aria-labelledby="tg-timing" data-fb-group="tag_timing">
-            <label class="chip tag-chip fx-tag" data-tone="blue2"><input type="checkbox" value="early" data-tag-value="early"/><span class="fx-tl">Early</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="neutral"><input type="checkbox" value="mid" data-tag-value="mid"/><span class="fx-tl">Mid</span><span class="fx-n" data-n aria-live="off"></span></label>
-            <label class="chip tag-chip fx-tag" data-tone="orange"><input type="checkbox" value="late_start" data-tag-value="late_start"/><span class="fx-tl">Late</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="blue2"><input type="checkbox" value="early" data-tag-value="early"/><span class="fx-tl" data-de="Früh">Early</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="neutral"><input type="checkbox" value="mid" data-tag-value="mid"/><span class="fx-tl" data-de="Mittel">Mid</span><span class="fx-n" data-n aria-live="off"></span></label>
+            <label class="chip tag-chip fx-tag" data-tone="orange"><input type="checkbox" value="late_start" data-tag-value="late_start"/><span class="fx-tl" data-de="Spät">Late</span><span class="fx-n" data-n aria-live="off"></span></label>
           </div></div>
         </div>
 
         <details class="side-more fx-more" id="moreFilters">
-          <summary>More filters <span id="moreBadge" class="fx-badge" hidden>0</span>
-            <button type="button" id="moreReset" class="fx-reset" hidden>Clear</button></summary>
-          <label class="small" for="periodSelect">Month</label>
-          <select id="periodSelect" hidden><option value="">All months</option></select>
-          <label class="fx-toggle" title="Newest chart per country and type, unless a month is picked"><input type="checkbox" id="latestOnly" checked/> Latest only</label>
-          <label class="fx-toggle" title="Hide vans, trucks, buses and other sub-series. Ignored when you pick a variant country."><input type="checkbox" id="newCarsOnly" checked/> New Cars only</label>
+          <summary><span data-de="Weitere Filter">More filters</span> <span id="moreBadge" class="fx-badge" hidden>0</span>
+            <button type="button" id="moreReset" class="fx-reset" hidden data-de="Zurücksetzen">Clear</button></summary>
+          <label class="small" for="periodSelect" data-de="Monat">Month</label>
+          <select id="periodSelect" hidden><option value="" data-de="Alle Monate">All months</option></select>
+          <label class="fx-toggle" title="Newest chart per country and type, unless a month is picked" data-de-title="Das neueste Diagramm je Land und Art, solange kein Monat gewählt ist"><input type="checkbox" id="latestOnly" checked/> <span data-de="Nur neueste">Latest only</span></label>
+          <label class="fx-toggle" title="Hide vans, trucks, buses and other sub-series. Ignored when you pick a variant country." data-de-title="Blendet Transporter, Lkw, Busse und andere Teilreihen aus. Gilt nicht, wenn du eine Variante als Land wählst."><input type="checkbox" id="newCarsOnly" checked/> <span data-de="Nur neue Pkw">New Cars only</span></label>
         </details>
         </div><!-- /.side-body -->
       </aside>
 
       <main>
-        <div id="appliedBar" class="fx-applied" role="region" aria-label="Applied filters" hidden></div>
+        <div id="appliedBar" class="fx-applied" role="region" aria-label="Applied filters" hidden data-de-aria="Aktive Filter"></div>
         <!-- Country brief + sources, filled by renderCountryHub() from sources/briefs.json -->
-        <section id="galCountryHub" class="ghub" aria-label="Country brief and data sources" hidden></section>
+        <section id="galCountryHub" class="ghub" aria-label="Country brief and data sources" hidden data-de-aria="Länder-Steckbrief und Datenquellen"></section>
         <div id="cols" class="cols"></div>
-        <div id="empty" class="empty" hidden>No matches. Relax filters. <button type="button" id="emptyClear" class="fx-clear">Clear all</button></div>
+        <div id="empty" class="empty" hidden><span data-de="Nichts gefunden. Lockere die Filter.">No matches. Relax filters.</span> <button type="button" id="emptyClear" class="fx-clear" data-de="Alle zurücksetzen">Clear all</button></div>
         <div id="pager" class="pager" hidden>
-          <button id="loadMore" class="btn" type="button">Show more</button>
+          <button id="loadMore" class="btn" type="button" data-de="Mehr anzeigen">Show more</button>
           <button id="showAll" class="btn btn--ghost" type="button">Show all</button>
         </div>
         <p class="cite-line" data-cite hidden></p>
@@ -5064,8 +5090,8 @@ const VIEW_START_YEAR = 2015;
     <dialog id="lightbox">
       <div class="lb">
         <div class="lbbox">
-          <button class="btn x" onclick="lb.close()" aria-label="Close preview">✕</button>
-          <a id="lbDownload" class="btn lb-dl" download aria-label="Download image">↓</a>
+          <button class="btn x" onclick="lb.close()" aria-label="Close preview" data-de-aria="Vorschau schließen">✕</button>
+          <a id="lbDownload" class="btn lb-dl" download aria-label="Download image" data-de-aria="Bild herunterladen">↓</a>
           <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""/>
         </div>
       </div>
@@ -5079,11 +5105,11 @@ const VIEW_START_YEAR = 2015;
   <div class="container">
     <h2>Sources
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-        <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+        <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
     <p class="rank-lede">Where each country's figures come from, when they arrive, and how they are counted.</p>
@@ -5114,11 +5140,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2><span data-de="Marktanteile">Shares</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
         <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline" data-de="Die Kurve weitergedacht, keine Prognose">Extrapolation, not a forecast</span></span>
       </h2>
@@ -5191,11 +5217,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2><span data-de="Meilensteine">Thresholds</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
       <p class="rank-lede">
@@ -5252,11 +5278,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2>Data freshness
         <span class="fb-ctx-cluster" data-fb-context='{"section":"schedule"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
       <p class="small" style="max-width:820px">
@@ -5322,11 +5348,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2><span data-de="Zeitspannen">Durations</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
       <p class="rank-lede">
@@ -5385,11 +5411,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2><span data-de="Time Interval">Time Interval</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
       <p class="rank-sub" data-de="Jahre von 20 auf 80%">Years from 20% to 80%</p>
@@ -5448,11 +5474,11 @@ const VIEW_START_YEAR = 2015;
     <div class="container">
       <h2>Builder
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-          <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+          <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+          <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+          <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+          <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+          <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
       <p class="rank-lede">
@@ -5756,11 +5782,11 @@ const VIEW_START_YEAR = 2015;
   <div class="container">
     <h2>Fleet
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-        <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+        <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
     <p class="small" id="fleetHowLine" style="margin:-4px 0 12px;">
@@ -6225,11 +6251,11 @@ const VIEW_START_YEAR = 2015;
   <div class="container">
     <h2>World Map
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
-        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error">⚠️</button>
-        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug">🐛</button>
-        <button class="fb-ctx-btn" data-cat="question" title="Ask a question">❓</button>
-        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea">💡</button>
-        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment">💬</button>
+        <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
+        <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
+        <button class="fb-ctx-btn" data-cat="question" title="Ask a question" data-de-title="Frage stellen">❓</button>
+        <button class="fb-ctx-btn" data-cat="idea"     title="Suggest an idea" data-de-title="Idee vorschlagen">💡</button>
+        <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
     <p class="wm-lede">BEV transition by country, based on the smoothed model.</p>
@@ -9023,9 +9049,10 @@ const showAllBtn    = document.getElementById('showAll');
 // INITIAL_ROWS cards per type section on first paint; each "Show more" adds
 // about GALLERY_STEP cards (one screenful).
 const INITIAL_ROWS = 6, GALLERY_STEP = 24; let rowsShown = {};
-const TYPE_LABEL = { share:'BEV trajectory', ICE_BEV:'ICE↔BEV trajectory', ttm_shares:'Trailing 12 months (TTM) market split', time:'Transition time curve' };
+const TYPE_LABEL = { share:bevTr('BEV trajectory', 'BEV-Verlauf'), ICE_BEV:bevTr('ICE↔BEV trajectory', 'Verlauf ICE↔BEV'),
+  ttm_shares:bevTr('Trailing 12 months (TTM) market split', 'Marktanteile der letzten 12 Monate'), time:bevTr('Transition time curve', 'Umstiegsdauer') };
 const TYPE_ORDER = ['share','ICE_BEV','ttm_shares','time'];
-function prettyPeriod(p){ if(!/^[0-9]{4}-[0-9]{2}$/.test(p)) return p; const [y,m]=p.split('-').map(Number); return new Date(y,m-1,1).toLocaleDateString('en-US',{month:'short',year:'numeric'}); }
+function prettyPeriod(p){ if(!/^[0-9]{4}-[0-9]{2}$/.test(p)) return p; const [y,m]=p.split('-').map(Number); return window.__bevMonthLabel(p); }
 async function loadManifest(){
   const candidates=['manifest.json','./manifest.json','/manifest.json','images/manifest.json','./images/manifest.json'];
   for(const url of candidates){
@@ -9046,7 +9073,7 @@ function compareItems(a,b,field,dir){ const sgn=dir==='asc'?1:-1; if(field==='cr
 // inserted into the upper sections pushed everything down and the view
 // appeared to jump. Paging state is reset by every filter/sort change.
 function buildCard(it){
-  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.addEventListener('click',()=>{ lbImg.src=it.url; lbImg.alt=img.alt; lbDl.href=it.url; lbDl.download=it.filename||'chart.png'; lb.showModal(); }); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const right=[it.period||'', it.date||''].filter(Boolean).join(' • '); meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?`Copy trailing-12-months (TTM) market split post text for ${it.country}`:`Copy social-media post text for ${it.country}`; const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcLink=srcSlug?`<a class="btn btn--source" href="sources/${srcSlug}.html" target="_blank" rel="noopener" title="Where ${baseCountry}'s data comes from">ⓘ Source</a>`:''; const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.">Brief</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>Download</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">Copy post</button>${srcLink}${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,footer); return card; }
+  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.addEventListener('click',()=>{ lbImg.src=it.url; lbImg.alt=img.alt; lbDl.href=it.url; lbDl.download=it.filename||'chart.png'; lb.showModal(); }); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const right=[it.period||'', it.date||''].filter(Boolean).join(' • '); meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcLink=srcSlug?`<a class="btn btn--source" href="sources/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`Where ${baseCountry}'s data comes from`, `Woher die Daten für ${baseCountry} kommen`)}">ⓘ ${bevTr('Source', 'Quelle')}</a>`:''; const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${srcLink}${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,footer); return card; }
 let galleryView = null;   // { byType, sections: {type: {col, more, list}} }
 function galleryStepRows(){
   // About one screenful (~GALLERY_STEP cards) per click, spread over the visible sections.
@@ -9093,14 +9120,14 @@ function updatePager(){
     const left = sec.list.length - sec.shown;
     sec.more.hidden = left <= 0;
     const n = galleryNextRows(sec.shown, sec.list.length, GALLERY_STEP) - sec.shown;
-    sec.more.textContent = `Show ${n} more`;
-    sec.more.setAttribute('aria-label', `Show ${n} more ${TYPE_LABEL[t] || t} charts (${left} not shown)`);
+    sec.more.textContent = bevTr(`Show ${n} more`, `${n} weitere anzeigen`);
+    sec.more.setAttribute('aria-label', bevTr(`Show ${n} more ${TYPE_LABEL[t] || t} charts (${left} not shown)`, `${n} weitere Diagramme „${TYPE_LABEL[t] || t}“ anzeigen (${left} ausgeblendet)`));
   }
-  stats.innerHTML=`<span class="badge">Showing ${shown} of ${total} charts</span>`;
+  stats.innerHTML=`<span class="badge">${bevTr(`Showing ${shown} of ${total} charts`, `${shown} von ${total} Diagrammen`)}</span>`;
   if (typeof syncChartStats === 'function') syncChartStats();
   const left = total - shown; pager.hidden = left <= 0;
-  loadMoreBtn.textContent = 'Show more';
-  if (showAllBtn) { showAllBtn.textContent = `Show all (${left} more)`; }
+  loadMoreBtn.textContent = bevTr('Show more', 'Mehr anzeigen');
+  if (showAllBtn) { showAllBtn.textContent = bevTr(`Show all (${left} more)`, `Alle anzeigen (${left} weitere)`); }
 }
 // Grow the given sections, keep the view still and move focus to the first
 // new card. `from` is the button that was clicked: the first new card is
@@ -9211,7 +9238,7 @@ loadManifest().then(({images})=>{
     if(isHiddenLeftoverSeries(c)) return;
     const o=document.createElement('option'); o.value=c; o.textContent=c; countrySelect.append(o);
   });
-  if(regionGal){ fillRankRegionSelect(regionGal, imgs); regionGal.options[0].textContent='All regions'; }
+  if(regionGal){ fillRankRegionSelect(regionGal, imgs); regionGal.options[0].textContent=bevTr('All regions', 'Alle Regionen'); }
   const periods=uniq(imgs.map(x=>x.period).filter(Boolean)).sort(); if(periods.length){ periodSelect.hidden=false; periods.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=prettyPeriod(p); periodSelect.append(o);}); }
   const update=()=>{ const list=applyFilters(imgs); renderColumns(list); renderCountryHub(list.length>0); if(window.__fxTagUi) window.__fxTagUi(imgs, list.length);}; window.__fxRefresh=update; const reset=()=>{ rowsShown={}; update(); };
   // Search input is debounced by ~150 ms so rapid typing does not
@@ -9372,9 +9399,10 @@ function renderCountryHub(hasCharts){
   if (!slug){
     hub.className = 'ghub ghub--strip';
     hub.innerHTML = `<span class="ghub-ico" aria-hidden="true">📄</span>`
-      + `<span class="ghub-tip"><b>Country briefs</b>: every country on one page, ready to save as PDF. Pick a country to see its brief and sources here.</span>`
-      + `<a href="sources/flyer/" target="_blank" rel="noopener">All ${nPages} briefs →</a>`
-      + `<a href="sources/" target="_blank" rel="noopener">All data sources →</a>`;
+      + bevTr(`<span class="ghub-tip"><b>Country briefs</b>: every country on one page, ready to save as PDF. Pick a country to see its brief and sources here.</span>`,
+              `<span class="ghub-tip"><b>Länder-Steckbriefe</b>: jedes Land auf einer Seite, fertig zum Speichern als PDF. Wähl ein Land, dann siehst du hier seinen Steckbrief und die Quellen.</span>`)
+      + `<a href="sources/flyer/" target="_blank" rel="noopener">${bevTr(`All ${nPages} briefs →`, `Alle ${nPages} Steckbriefe →`)}</a>`
+      + `<a href="sources/" target="_blank" rel="noopener">${bevTr('All data sources →', 'Alle Datenquellen →')}</a>`;
     return;
   }
   const b = COUNTRY_BRIEFS[base] || {};
@@ -9383,33 +9411,33 @@ function renderCountryHub(hasCharts){
   const share = typeof b.share === 'number' ? b.share : null;
   const delta = typeof b.delta === 'number' ? b.delta : null;
   const stats = share == null ? '' : `<div class="ghub-stats"><span class="ghub-share">${fmt(share)}%</span>`
-    + `<span>battery electric, last 12 months</span>`
-    + (delta == null ? '' : `<span class="ghub-delta${delta < 0 ? ' is-down' : ''}">${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))} pts vs the 12 months before</span>`)
+    + `<span>${bevTr('battery electric, last 12 months', 'rein elektrisch, letzte 12 Monate')}</span>`
+    + (delta == null ? '' : `<span class="ghub-delta${delta < 0 ? ' is-down' : ''}">${delta >= 0 ? '+' : '−'}${fmt(Math.abs(delta))} ${bevTr('pts vs the 12 months before', 'Punkte gegenüber den 12 Monaten davor')}</span>`)
     + `</div>`;
-  const srcLine = b.source ? `<div class="ghub-src">Data: ${b.source_url
+  const srcLine = b.source ? `<div class="ghub-src">${bevTr('Data', 'Daten')}: ${b.source_url
       ? `<a href="${esc(b.source_url)}" target="_blank" rel="noopener">${esc(b.source)} ↗</a>` : esc(b.source)}</div>` : '';
-  const csv = b.data_file ? `<a class="ghub-act" href="${esc(b.data_file)}" download><span class="ghub-i" aria-hidden="true">↓</span>Raw data (CSV)</a>` : '';
+  const csv = b.data_file ? `<a class="ghub-act" href="${esc(b.data_file)}" download><span class="ghub-i" aria-hidden="true">↓</span>${bevTr('Raw data (CSV)', 'Rohdaten (CSV)')}</a>` : '';
   const variantNote = `<p class="ghub-note" data-ghub-variant hidden></p>`;
   hub.className = 'ghub ghub--full';
   hub.innerHTML = `<div class="ghub-thumbs">`
-      + `<a class="ghub-thumb" href="${brief}" target="_blank" rel="noopener" aria-label="Open the ${esc(base)} country brief (one A4 page, saves as PDF)">`
-      +   `<span class="ghub-frame ghub-frame--a4"><iframe src="${brief}" title="Preview: ${esc(base)} country brief" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>`
-      +   `<span>Country brief<small>A4 · saves as PDF</small></span></a>`
-      + `<a class="ghub-thumb" href="${card}" target="_blank" rel="noopener" aria-label="Open the ${esc(base)} social card (1080×1350)">`
-      +   `<span class="ghub-frame ghub-frame--card"><iframe src="${card}" title="Preview: ${esc(base)} social card" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>`
-      +   `<span>Social card<small>1080×1350 · 4:5</small></span></a>`
+      + `<a class="ghub-thumb" href="${brief}" target="_blank" rel="noopener" aria-label="${bevTr(`Open the ${esc(base)} country brief (one A4 page, saves as PDF)`, `Steckbrief ${esc(base)} öffnen (eine A4-Seite, als PDF speicherbar)`)}">`
+      +   `<span class="ghub-frame ghub-frame--a4"><iframe src="${brief}" title="${bevTr('Preview', 'Vorschau')}: ${esc(base)}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>`
+      +   `<span>${bevTr('Country brief', 'Steckbrief')}<small>${bevTr('A4 · saves as PDF', 'A4 · als PDF speicherbar')}</small></span></a>`
+      + `<a class="ghub-thumb" href="${card}" target="_blank" rel="noopener" aria-label="${bevTr(`Open the ${esc(base)} social card (1080×1350)`, `Social-Card ${esc(base)} öffnen (1080×1350)`)}">`
+      +   `<span class="ghub-frame ghub-frame--card"><iframe src="${card}" title="${bevTr('Preview', 'Vorschau')}: ${esc(base)} social card" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>`
+      +   `<span>${bevTr('Social card', 'Social-Card')}<small>1080×1350 · 4:5</small></span></a>`
     + `</div>`
     + `<div class="ghub-body">`
     +   `<div class="ghub-head"><img class="ghub-flag" src="assets/flags/${esc(slug)}.png" alt="" onerror="this.remove()">`
-    +     `<h2 class="ghub-title"><span class="ghub-kicker">Country brief &amp; sources</span>${esc(base)}</h2>`
-    +     (b.through ? `<span class="ghub-through">Data through <b>${esc(b.through)}</b></span>` : '')
+    +     `<h2 class="ghub-title"><span class="ghub-kicker">${bevTr('Country brief &amp; sources', 'Steckbrief &amp; Quellen')}</span>${esc(base)}</h2>`
+    +     (b.through ? `<span class="ghub-through">${bevTr('Data through', 'Daten bis')} <b>${esc(b.through)}</b></span>` : '')
     +   `</div>`
     +   (b.head ? `<p class="ghub-verdict">${esc(b.head)}</p>` : '')
     +   stats + srcLine
     +   `<div class="ghub-actions">`
-    +     `<a class="ghub-act ghub-act--primary" href="${brief}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">📄</span>Open brief (PDF)</a>`
-    +     `<a class="ghub-act" href="${card}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">▣</span>Social card</a>`
-    +     `<a class="ghub-act" href="${src}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">ⓘ</span>Sources &amp; method</a>`
+    +     `<a class="ghub-act ghub-act--primary" href="${brief}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">📄</span>${bevTr('Open brief (PDF)', 'Steckbrief öffnen (PDF)')}</a>`
+    +     `<a class="ghub-act" href="${card}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">▣</span>${bevTr('Social card', 'Social-Card')}</a>`
+    +     `<a class="ghub-act" href="${src}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">ⓘ</span>${bevTr('Sources &amp; method', 'Quellen &amp; Methode')}</a>`
     +     csv
     +   `</div>`
     +   variantNote
@@ -9429,14 +9457,14 @@ function renderCountryHubVariant(hub, picked, base){
   const m = picked && picked !== base ? picked.match(/\(([^()]+)\)\s*$/) : null;
   if (!m){ el.hidden = true; el.textContent = ''; return; }
   const variant = m[1];
-  el.innerHTML = `Brief and card cover ${esc(base)}'s new cars; the charts below show ${esc(picked)}.`;
+  el.innerHTML = bevTr(`Brief and card cover ${esc(base)}'s new cars; the charts below show ${esc(picked)}.`, `Steckbrief und Card zeigen die neuen Pkw in ${esc(base)}; die Diagramme darunter ${esc(picked)}.`);
   el.hidden = false;
   const b = COUNTRY_BRIEFS[base] || {};
   if (!b.data_file) return;
   const file = b.data_file.replace(/\.csv$/, '_' + variant + '.csv');
   fetch(file, { method: 'HEAD', cache: 'no-store' }).then(r => {
     if (!r.ok || el.dataset.for !== picked) return;
-    el.insertAdjacentHTML('beforeend', ` <a href="${esc(file)}" download>${esc(variant)} raw data (CSV) ↓</a>`);
+    el.insertAdjacentHTML('beforeend', ` <a href="${esc(file)}" download>${bevTr(`${esc(variant)} raw data (CSV) ↓`, `Rohdaten ${esc(variant)} (CSV) ↓`)}</a>`);
   }).catch(() => {});
 }
 
@@ -9597,6 +9625,20 @@ function displayLabelFromBase(base){
     .replace(/(^|\s)\S/g, c => c.toUpperCase());
 }
   
+// German UI names for the variants. The English labels above stay what data,
+// chart exports and social cards use; selectors and table cells go through
+// variantUiLabel().
+const VARIANT_DISPLAY_DE = {
+  whole: 'Neue Pkw', used: 'Gebrauchte Pkw (Importe)', 'used imports': 'Gebrauchte Pkw (Importe)',
+  resale: 'Gebrauchte Pkw (alle Zulassungen)', private: 'Neue Pkw, privat', industry: 'Neue Firmenwagen',
+  rental: 'Neue Mietwagen', nonrental: 'Neue Pkw ohne Mietwagen', vans: 'Neue Transporter',
+  hdv: 'Neue schwere Lkw', buses: 'Neue Busse', bus: 'Neue Busse', pickups: 'Neue Pick-ups',
+  '2-wheelers': 'Neue Zweiräder', '3-wheelers': 'Neue Dreiräder', '4-wheelers': 'Vierräder (altes Modell)'
+};
+function variantUiLabel(v){
+  const en = displayLabelFromBase(v);
+  return bevTr(en, VARIANT_DISPLAY_DE[normalizeBase(v)] || VARIANT_DISPLAY_DE[String(v == null ? '' : v).toLowerCase()]);
+}
 function displayVariantLabel(v){
   return VARIANT_DISPLAY[String(v == null ? '' : v).toLowerCase()] || v;
 }
@@ -9615,7 +9657,7 @@ function variantEmoji(v){
 // Label with its pictogram in front — for table cells and selectors, not for
 // chart titles or exports.
 function displayVariantChip(v){
-  const e = variantEmoji(v), l = displayVariantLabel(v);
+  const e = variantEmoji(v), l = bevTr(displayVariantLabel(v), VARIANT_DISPLAY_DE[String(v == null ? '' : v).toLowerCase()]);
   return e ? e + '\u00A0' + l : l;
 }
 // Compact labels for filter chips and table cells. A lone default of a
@@ -9627,6 +9669,13 @@ const VARIANT_COMPACT_PREFIX = {
   vans:'New', hdv:'New', buses:'New', bus:'New', pickups:'New',
   '2-wheelers':'New', '3-wheelers':'New', '4-wheelers':'4-Wheelers',
   wholesale:'Wholesale'
+};
+const VARIANT_COMPACT_PREFIX_DE = {
+  whole:'Neu', used:'Gebraucht', 'used imports':'Gebraucht', resale:'Wiederverkauf',
+  private:'Privat', industry:'Firma', rental:'Miete', nonrental:'ohne Miete',
+  vans:'Neu', hdv:'Neu', buses:'Neu', bus:'Neu', pickups:'Neu',
+  '2-wheelers':'Neu', '3-wheelers':'Neu', '4-wheelers':'Vierräder',
+  wholesale:'Großhandel'
 };
 function variantFamilyKey(v){
   const k = normalizeBase(v);
@@ -9649,10 +9698,10 @@ function compactVariantLabel(v, selectedCanons){
   const siblings = sel.filter(s => variantFamilyKey(s) === variantFamilyKey(k));
   const isHead = ['whole','vans','hdv','buses','pickups','2-wheelers','3-wheelers'].includes(k);
   if (siblings.length <= 1 && isHead && e) return e;
-  const prefix = VARIANT_COMPACT_PREFIX[k];
+  const prefix = bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
   if (e && prefix) return prefix + '\u00A0' + e;
   if (e) return e;
-  return displayLabelFromBase(v);
+  return variantUiLabel(v);
 }
 function rankNbsp(text){
   return String(text == null ? '' : text).replace(/ /g, '\u00A0');
@@ -9810,6 +9859,11 @@ function renderHiddenFitsNote(el, rows, keep){
 // defined further down the page. Filtering happens before numbering, so the
 // "#" column re-ranks within the chosen region.
 const RANK_REGION_CONTINENTS = ['Europe','North America','South America','Asia','Oceania','Africa','Other'];
+// Display names; the English names stay the keys (COUNTRY_REGION, option values).
+const REGION_DE = { 'Europe':'Europa', 'North America':'Nordamerika', 'South America':'Südamerika', 'Asia':'Asien',
+  'Oceania':'Ozeanien', 'Africa':'Afrika', 'Other':'Sonstige', 'EU':'EU', 'Western Europe':'Westeuropa',
+  'Northern Europe':'Nordeuropa', 'Southern Europe':'Südeuropa', 'Eastern Europe':'Osteuropa', 'World':'Welt' };
+function regionLabel(name){ return bevTr(name, REGION_DE[name]); }
 const RANK_REGION_GROUPS = [
   ['eu','EU'], ['western_europe','Western Europe'], ['northern_europe','Northern Europe'],
   ['southern_europe','Southern Europe'], ['eastern_europe','Eastern Europe']
@@ -9859,11 +9913,11 @@ function fillRankRegionSelect(sel, rows){
   const keep = sel.value;
   const present = new Set((rows || []).filter(r => !isHiddenLeftoverSeries(r.country, r.variant)).map(r => rankRegionOf(r.country)));
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  let html = '<option value="">All regions</option><optgroup label="Continents">';
+  let html = '<option value="">' + bevTr('All regions', 'Alle Regionen') + '</option><optgroup label="' + bevTr('Continents', 'Kontinente') + '">';
   RANK_REGION_CONTINENTS.filter(c => present.has(c))
-    .forEach(c => { html += `<option value="cont:${esc(c)}">${esc(c)}</option>`; });
-  html += '</optgroup><optgroup label="Europe">';
-  RANK_REGION_GROUPS.forEach(([k, label]) => { html += `<option value="grp:${k}">${esc(label)}</option>`; });
+    .forEach(c => { html += `<option value="cont:${esc(c)}">${esc(regionLabel(c))}</option>`; });
+  html += '</optgroup><optgroup label="' + regionLabel('Europe') + '">';
+  RANK_REGION_GROUPS.forEach(([k, label]) => { html += `<option value="grp:${k}">${esc(regionLabel(label))}</option>`; });
   html += '</optgroup>';
   sel.innerHTML = html;
   if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
@@ -13827,7 +13881,7 @@ if (stepTraces.length){
     const fillRegion = document.getElementById('compareFillRegion');
     if(fillRegion && !fillRegion.options.length){
       fillRankRegionSelect(fillRegion, PARAM_ROWS);
-      fillRegion.options[0].textContent = 'All regions';
+      fillRegion.options[0].textContent = bevTr('All regions', 'Alle Regionen');
       fillRegion.value = 'cont:Europe';
     }
     // Sensible defaults so the first paint shows something.
@@ -18977,19 +19031,23 @@ document.addEventListener('click', (e) => {
 
   if (typeof ClipboardItem !== 'undefined' && navigator.clipboard && navigator.clipboard.write) {
     navigator.clipboard.write([new ClipboardItem({ 'text/plain': blobPromise })])
-      .then(() => restore('✓ Copied'))
-      .catch(err => restore('⚠ ' + ((err && err.message) || 'Failed')));
+      .then(() => restore(bevTr('✓ Copied', '✓ Kopiert')))
+      .catch(err => restore('⚠ ' + ((err && err.message) || bevTr('Failed', 'Fehlgeschlagen'))));
   } else {
     blobPromise.then(b => b.text())
       .then(text => navigator.clipboard.writeText(text))
-      .then(() => restore('✓ Copied'))
-      .catch(err => restore('⚠ ' + ((err && err.message) || 'Failed')));
+      .then(() => restore(bevTr('✓ Copied', '✓ Kopiert')))
+      .catch(err => restore('⚠ ' + ((err && err.message) || bevTr('Failed', 'Fehlgeschlagen'))));
   }
 });
 </script>
 
 <!-- ─── proposed: gallery status pills (Done / On track / Behind) ─── -->
 <script>
+// German pill names by tag value; assets/tag_system.js keeps the English ones.
+const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher', fast: 'Schnell', avg: 'Mittleres Tempo',
+  slow: 'Langsam', early: 'Früh gestartet', mid: 'Mittel', late_start: 'Spät gestartet', volatile: 'Kurve schwankt',
+  unsettled: 'Kurve unsicher', notrans: 'Kein Umstieg', reliable: 'Verlässlich', unreliable: 'Schwankend / unsicher' };
 (function(){
   const PAST_THRESHOLD = TAG_PAST_THRESHOLD; // assets/tag_system.js
   // Speed and timing cut-offs are per vehicle group — see tagGroupCutoffs().
@@ -19072,7 +19130,7 @@ document.addEventListener('click', (e) => {
       if (!tags) { el.innerHTML = ''; return; }
       el.innerHTML = order
         .filter(k => tags[k])
-        .map(k => `<span class="status-pill" data-tag="${k}" data-value="${tags[k].v}"${tags[k].prov ? ' data-provisional="true"' : ''}>${tags[k].label}</span>`)
+        .map(k => `<span class="status-pill" data-tag="${k}" data-value="${tags[k].v}"${tags[k].prov ? ' data-provisional="true"' : ''}>${bevTr(tags[k].label, TAG_LABEL_DE[tags[k].v])}</span>`)
         .join('');
     });
   }
@@ -19099,7 +19157,7 @@ document.addEventListener('click', (e) => {
   // group from tagGroupCutoffs(), filled in at hover time by groupView())
   // and the "What do the small tags on gallery cards mean?" FAQ entry — keep
   // the three in sync when a threshold moves.
-  const CATS = {
+  const CATS_EN = {
     status: {
       name: 'Status',
       order: ['past', 'ontrack', 'late'],
@@ -19165,6 +19223,77 @@ document.addEventListener('click', (e) => {
       }
     }
   };
+  // The same glossary in German (du-form, everyday words). Keys and order match CATS_EN.
+  const CATS_DE = {
+    status: {
+      name: 'Status',
+      order: ['past', 'ontrack', 'late'],
+      ticks: ['heute', '2035'],
+      note: '80% ist ein Anteil an den Neuzulassungen, den die Daten wirklich erreichen können. 2035 ist ein festes Datum. <b>Wann die Kurve die 80% schafft, sagt das Modell</b>, nicht die Statistik.',
+      values: {
+        past:    { label: 'Geschafft', def: 'Die S-Kurve hat die 80% BEV schon vor heute überschritten. Das ist kein einzelner Monatswert.' },
+        ontrack: { label: 'Auf Kurs',  def: 'Die S-Kurve erreicht 80% BEV bis Ende 2035.' },
+        late:    { label: 'Hinterher', def: 'Die S-Kurve erreicht 80% BEV erst nach 2035.' }
+      }
+    },
+    speed: {
+      name: 'Tempo',
+      order: ['slow', 'avg', 'fast'],
+      ticks: ['25%-Grenze', '75%-Grenze'],
+      note: 'Tempo ist die Steigung der Kurve an ihrem Wendepunkt, <b>also durchgehend ein Wert aus dem Modell</b>. Die Grenzen kommen aus der <b>Vergleichsgruppe</b>: Pkw und alle Pkw-Teilreihen (privat, Firma, Miete, gebraucht …) messen sich an den Neuwagen-Kurven, Transporter, Lkw und Busse jeweils untereinander. Lkw treten also nur gegen Lkw an. Gruppen mit weniger als 4 Märkten bekommen kein Tempo und fallen raus, sobald du einen Tempo-Wert wählst.',
+      values: {
+        slow: { label: 'Langsam',         def: 'Im langsamsten Viertel seiner Fahrzeuggruppe, gemessen an der Steigung am Wendepunkt.' },
+        avg:  { label: 'Mittleres Tempo', def: 'In der mittleren Hälfte seiner Fahrzeuggruppe, also ein übliches Tempo.' },
+        fast: { label: 'Schnell',         def: 'Im schnellsten Viertel seiner Fahrzeuggruppe, gemessen an der Steigung am Wendepunkt.' }
+      }
+    },
+    timing: {
+      name: 'Start',
+      order: ['early', 'mid', 'late_start'],
+      ticks: ['25%-Grenze', '75%-Grenze'],
+      note: '10% ist ein Anteil an den Neuzulassungen. <b>Das Jahr, in dem die Kurve ihn erreicht, kommt aus dem Modell</b>. Bei Märkten, die noch darunter liegen, ist es hochgerechnet, und auch die zählen mit. Die Grenzjahre sind die Viertel dieses Jahres in der <b>Vergleichsgruppe</b> (Pkw für alle Pkw-Reihen; Transporter, Lkw und Busse jeweils für sich), also Lkw gegen Lkw. Für die mittlere Hälfte gibt es auf den Karten kein Etikett, im Filter heißt sie <em>Mittel</em>. Gruppen mit weniger als 4 Märkten bekommen gar keinen Start und fallen raus, sobald du einen Start-Wert wählst.',
+      values: {
+        early:      { label: 'Früh gestartet', def: 'Gehört zum ersten Viertel seiner Fahrzeuggruppe, das 10% BEV-Anteil erreicht.' },
+        mid:        { label: 'Mittel',         def: 'Erreicht 10% BEV-Anteil zusammen mit der mittleren Hälfte seiner Fahrzeuggruppe.' },
+        late_start: { label: 'Spät gestartet', def: 'Gehört zum letzten Viertel seiner Fahrzeuggruppe, das 10% BEV-Anteil erreicht.' }
+      }
+    },
+    unsettled: {
+      name: 'Kurve schwankt / unsicher',
+      order: [],
+      ticks: [],
+      note: 'Status, Tempo und Start werden alle von dieser einen Kurve abgelesen. Deshalb lassen wir sie weg, statt Rauschen zu zeigen. Der Markt fehlt auch bei Meilensteine, Zeitspannen, Time Interval und auf der Weltkarte. Das Diagramm selbst bleibt in der Galerie.',
+      values: {
+        volatile:  { label: 'Kurve schwankt', def: 'Die Kurve hebt ab, ändert sich aber mit jedem neuen Monat noch stark: Über die letzten zwölf Neuberechnungen ist ihr 80%-Jahr um mehr als 25 Jahre gewandert. Mit den Daten ist alles in Ordnung, die Kurve steht nur noch nicht fest. Mit jedem weiteren Monat wird sie ruhiger.' },
+        unsettled: { label: 'Kurve unsicher', def: 'Der Kurve kann man noch nicht trauen: Sie ist zu einer fast senkrechten Stufe zusammengefallen oder stützt sich auf Daten, die nicht mehr aktualisiert werden (und schwankt womöglich zusätzlich mit jedem neuen Monat).' }
+      }
+    },
+    fit: {
+      name: 'Kurve',
+      order: [],
+      ticks: [],
+      note: 'Jedes Diagramm hat genau einen Wert. Wähl einen oder mehrere, dann siehst du nur diese Diagramme. Status, Tempo und Start gibt es nur bei <em>verlässlichen</em> Kurven. Schwankende und unsichere Kurven und Märkte ohne Umstieg fehlen immer bei Meilensteine, Zeitspannen, Time Interval und auf der Weltkarte.',
+      values: {
+        reliable:   { label: 'Verlässlich',           def: 'Die Kurve hebt ab, steht fest, hat eine glaubwürdige S-Form und beruht auf aktuellen Daten. Nur diese bekommen Status, Tempo und Start.' },
+        unreliable: { label: 'Schwankend / unsicher', def: 'Die Kurve hebt ab, aber sie schwankt (ihr 80%-Jahr ist über die Neuberechnungen des letzten Jahres um mehr als 25 Jahre gewandert), ist zusammengefallen (von 10 auf 80% in weniger als 3 Jahren, obwohl der gemessene Anteil unter 80% liegt, oder gar keine S-Form) oder ist veraltet (seit über 12 Monaten keine Daten).' },
+        notrans:    { label: 'Kein Umstieg',          def: 'Nichts hebt ab: Der BEV-Anteil der letzten 12 Monate liegt unter 1%, oder (zwischen 1 und 5%) die Kurve wird nie steiler als 1 Prozentpunkt pro Jahr.' }
+      }
+    },
+    notrans: {
+      name: 'Kein Umstieg',
+      order: [],
+      ticks: [],
+      note: 'Status, Tempo und Start fehlen hier, weil sie bei einer Kurve, die nie abhebt, nichts bedeuten.',
+      values: {
+        notrans: { label: 'Kein Umstieg', def: 'Die Kurve bildet nie eine S-Form, oder ihr stärkstes Wachstum bleibt verschwindend klein.' }
+      }
+    }
+  };
+  const IS_DE = window.__bevLang && window.__bevLang() === 'de';
+  const CATS = IS_DE ? CATS_DE : CATS_EN;
+  // Vehicle-group names from tagGroupLabel() (assets/tag_system.js stays English).
+  const GROUP_DE = { 'Cars (Whole)': 'Pkw', 'Vans': 'Transporter', 'HDV': 'schwere Lkw', 'Buses': 'Busse' };
+  const groupName = l => (IS_DE && GROUP_DE[l]) || l;
 
   const tip = document.createElement('div');
   tip.className = 'tag-tip';
@@ -19206,12 +19335,16 @@ document.addEventListener('click', (e) => {
     let text;
     if (cat === 'speed') {
       text = observed
-        ? `<b>Observed</b> — the steepest stretch (around ${pct(t.level)} share) is already in the data.`
-        : `<b>Projected</b> — the steepest stretch (around ${pct(t.level)} share) is still ahead; registrations are at ${pct(t.obs)}.`;
+        ? bevTr(`<b>Observed</b> — the steepest stretch (around ${pct(t.level)} share) is already in the data.`,
+                `<b>Gemessen</b>: Die steilste Strecke (bei etwa ${pct(t.level)} Anteil) steckt schon in den Daten.`)
+        : bevTr(`<b>Projected</b> — the steepest stretch (around ${pct(t.level)} share) is still ahead; registrations are at ${pct(t.obs)}.`,
+                `<b>Hochgerechnet</b>: Die steilste Strecke (bei etwa ${pct(t.level)} Anteil) kommt erst noch; die Zulassungen liegen bei ${pct(t.obs)}.`);
     } else {
       text = observed
-        ? `<b>Observed</b> — registrations are at ${pct(t.obs)}, past the ${pct(t.level)} line. The fit dates the crossing to ${yr(t.year)}.`
-        : `<b>Projected</b> — registrations are at ${pct(t.obs)}. The ${pct(t.level)} crossing is extrapolated to ${yr(t.year)}.`;
+        ? bevTr(`<b>Observed</b> — registrations are at ${pct(t.obs)}, past the ${pct(t.level)} line. The fit dates the crossing to ${yr(t.year)}.`,
+                `<b>Gemessen</b>: Die Zulassungen liegen bei ${pct(t.obs)}, also schon über ${pct(t.level)}. Laut Kurve war das ${yr(t.year)} so weit.`)
+        : bevTr(`<b>Projected</b> — registrations are at ${pct(t.obs)}. The ${pct(t.level)} crossing is extrapolated to ${yr(t.year)}.`,
+                `<b>Hochgerechnet</b>: Die Zulassungen liegen bei ${pct(t.obs)}. Die ${pct(t.level)} erreicht die Kurve voraussichtlich ${yr(t.year)}.`);
     }
     return `<p class="tag-tip-basis" data-basis="${observed ? 'observed' : 'projected'}">${text}</p>`;
   }
@@ -19226,21 +19359,25 @@ document.addEventListener('click', (e) => {
     if (!t || (cat !== 'unsettled' && !t.prov)) return '';
     const s = t.swing;
     const moved = !isFinite(s)
-      ? 'recent re-fits stopped putting the 80\u202f% crossing anywhere at all'
-      : `the projected 80\u202f% crossing moved <b>${Math.round(s)} years</b> across the last re-fits`;
-    if (cat !== 'unsettled') return `<p class="tag-tip-stab"><b>Provisional</b> \u2014 ${moved}.</p>`;
+      ? bevTr('recent re-fits stopped putting the 80\u202f% crossing anywhere at all', 'bei den letzten Neuberechnungen erreicht die Kurve die 80\u202f% gar nicht mehr')
+      : bevTr(`the projected 80\u202f% crossing moved <b>${Math.round(s)} years</b> across the last re-fits`,
+              `das 80\u202f%-Jahr ist über die letzten Neuberechnungen um <b>${Math.round(s)} Jahre</b> gewandert`);
+    if (cat !== 'unsettled') return `<p class="tag-tip-stab"><b>${bevTr('Provisional', 'Vorläufig')}</b> \u2014 ${moved}.</p>`;
     // One line per failed test — a fit can fail several at once.
     const reasons = t.reasons || ['unsettled'];
     const lines = reasons.map(r => {
-      if (r === 'unsettled') return `<b>Volatile</b> \u2014 ${moved}.`;
+      if (r === 'unsettled') return `<b>${bevTr('Volatile', 'Schwankt')}</b> \u2014 ${moved}.`;
       if (r === 'collapsed') {
+        const dur = t.span < 1 ? Math.round(t.span * 12) + bevTr(' months', ' Monaten') : t.span.toFixed(1) + bevTr(' years', ' Jahren');
         const span = isFinite(t.span)
-          ? `claims 10\u202f%\u202f\u2192\u202f80\u202f% in <b>${t.span < 1 ? Math.round(t.span * 12) + ' months' : t.span.toFixed(1) + ' years'}</b>`
-          : 'has no usable S-shape';
-        const at = isFinite(t.obs) ? `, with registrations at ${pct(t.obs)}` : '';
-        return `<b>Collapsed</b> \u2014 the curve ${span}${at}: a near-vertical step, not a trend the data supports.`;
+          ? bevTr(`claims 10\u202f%\u202f\u2192\u202f80\u202f% in <b>${dur}</b>`, `will in <b>${dur}</b> von 10\u202f% auf 80\u202f%`)
+          : bevTr('has no usable S-shape', 'hat keine brauchbare S-Form');
+        const at = isFinite(t.obs) ? bevTr(`, with registrations at ${pct(t.obs)}`, `, bei Zulassungen von ${pct(t.obs)}`) : '';
+        return bevTr(`<b>Collapsed</b> \u2014 the curve ${span}${at}: a near-vertical step, not a trend the data supports.`,
+                     `<b>Zusammengefallen</b> \u2014 die Kurve ${span}${at}: eine fast senkrechte Stufe, kein Trend, den die Daten hergeben.`);
       }
-      if (r === 'stale') return `<b>Stale</b> \u2014 the newest data point is ${t.dataPer || 'too old'}; the source has not been updated for over a year.`;
+      if (r === 'stale') return bevTr(`<b>Stale</b> \u2014 the newest data point is ${t.dataPer || 'too old'}; the source has not been updated for over a year.`,
+        `<b>Veraltet</b> \u2014 ${t.dataPer ? 'der neueste Datenpunkt ist von ' + t.dataPer : 'der neueste Datenpunkt ist zu alt'}; die Quelle wurde seit über einem Jahr nicht aktualisiert.`);
       return '';
     }).filter(Boolean);
     return lines.map(l => `<p class="tag-tip-stab">${l}</p>`).join('');
@@ -19256,19 +19393,22 @@ document.addEventListener('click', (e) => {
     if (!cuts) return base;
     const all = window.__bevTagsByCountry;
     const t = country && all && all[country] && all[country][cat];
-    const fmt = x => !isFinite(x) ? '—' : cat === 'timing' ? tagFmtYearMonth(x) : (x * 100).toFixed(1) + ' pp/yr';
+    const ymDe = x => { const y = Math.floor(x + 1e-9); const m = Math.min(11, Math.max(0, Math.floor((x - y) * 12 + 1e-9))); return window.__bevMonths()[m] + ' ' + y; };
+    const fmt = x => !isFinite(x) ? '—' : cat === 'timing' ? (IS_DE ? ymDe(x) : tagFmtYearMonth(x)) : (x * 100).toFixed(1) + bevTr(' pp/yr', ' Pp./Jahr');
     if (t && t.group && cuts[t.group] && cuts[t.group][cat].ok){
       const g = cuts[t.group], d = g[cat];
       const c = Object.assign({}, base, { ticks: [fmt(d.lo), fmt(d.hi)], values: Object.assign({}, base.values) });
-      const who = `${g.label} (${d.n} markets)` + (t.ref ? '' : ' — this subset is compared against that reference');
+      const who = bevTr(`${g.label} (${d.n} markets)` + (t.ref ? '' : ' — this subset is compared against that reference'),
+                        `${groupName(g.label)} (${d.n} Märkte)` + (t.ref ? '' : '; diese Teilreihe wird mit dieser Gruppe verglichen'));
+      const L = k => base.values[k].label;
       if (cat === 'timing'){
-        c.values.early      = { label: 'Early starter', def: `Crosses 10% BEV share by ${fmt(d.lo)} — earliest quarter of ${who}.` };
-        c.values.mid        = { label: 'Mid',           def: `Crosses 10% BEV share between ${fmt(d.lo)} and ${fmt(d.hi)} — middle half of ${who}.` };
-        c.values.late_start = { label: 'Late starter',  def: `Crosses 10% BEV share in ${fmt(d.hi)} or later — latest quarter of ${who}.` };
+        c.values.early      = { label: L('early'),      def: bevTr(`Crosses 10% BEV share by ${fmt(d.lo)} — earliest quarter of ${who}.`, `Erreicht 10% BEV-Anteil bis ${fmt(d.lo)}: das erste Viertel von ${who}.`) };
+        c.values.mid        = { label: L('mid'),        def: bevTr(`Crosses 10% BEV share between ${fmt(d.lo)} and ${fmt(d.hi)} — middle half of ${who}.`, `Erreicht 10% BEV-Anteil zwischen ${fmt(d.lo)} und ${fmt(d.hi)}: die mittlere Hälfte von ${who}.`) };
+        c.values.late_start = { label: L('late_start'), def: bevTr(`Crosses 10% BEV share in ${fmt(d.hi)} or later — latest quarter of ${who}.`, `Erreicht 10% BEV-Anteil erst ${fmt(d.hi)} oder später: das letzte Viertel von ${who}.`) };
       } else {
-        c.values.slow = { label: 'Slow',      def: `Inflection speed at or below ${fmt(d.lo)} — bottom quarter of ${who}.` };
-        c.values.avg  = { label: 'Avg speed', def: `Between ${fmt(d.lo)} and ${fmt(d.hi)} — middle half of ${who}.` };
-        c.values.fast = { label: 'Fast',      def: `Inflection speed at or above ${fmt(d.hi)} — top quarter of ${who}.` };
+        c.values.slow = { label: L('slow'), def: bevTr(`Inflection speed at or below ${fmt(d.lo)} — bottom quarter of ${who}.`, `Steigung am Wendepunkt höchstens ${fmt(d.lo)}: das langsamste Viertel von ${who}.`) };
+        c.values.avg  = { label: L('avg'),  def: bevTr(`Between ${fmt(d.lo)} and ${fmt(d.hi)} — middle half of ${who}.`, `Zwischen ${fmt(d.lo)} und ${fmt(d.hi)}: die mittlere Hälfte von ${who}.`) };
+        c.values.fast = { label: L('fast'), def: bevTr(`Inflection speed at or above ${fmt(d.hi)} — top quarter of ${who}.`, `Steigung am Wendepunkt mindestens ${fmt(d.hi)}: das schnellste Viertel von ${who}.`) };
       }
       return c;
     }
@@ -19276,9 +19416,10 @@ document.addEventListener('click', (e) => {
     const rows = Object.values(cuts)
       .sort((a, b) => (b[cat].n - a[cat].n))
       .map(g => g[cat].ok
-        ? `${g.label}: ${fmt(g[cat].lo)} / ${fmt(g[cat].hi)} (${g[cat].n})`
-        : `${g.label}: no tag (${g[cat].n} market${g[cat].n === 1 ? '' : 's'})`);
-    return Object.assign({}, base, { note: base.note + '<br><b>Cut-offs per group</b> (25th / 75th pct, markets): ' + rows.join(' · ') });
+        ? `${groupName(g.label)}: ${fmt(g[cat].lo)} / ${fmt(g[cat].hi)} (${g[cat].n})`
+        : bevTr(`${g.label}: no tag (${g[cat].n} market${g[cat].n === 1 ? '' : 's'})`,
+                `${groupName(g.label)}: kein Etikett (${g[cat].n} ${g[cat].n === 1 ? 'Markt' : 'Märkte'})`));
+    return Object.assign({}, base, { note: base.note + bevTr('<br><b>Cut-offs per group</b> (25th / 75th pct, markets): ', '<br><b>Grenzen je Gruppe</b> (25% / 75%, Märkte): ') + rows.join(' · ') });
   }
 
   // The market's own position on its reference group's boxplot (live, same
@@ -19311,7 +19452,8 @@ document.addEventListener('click', (e) => {
       basisRow(cat, country) +
       stabilityRow(cat, country) +
       `<p class="tag-tip-note">${c.note}</p>` +
-      `<p class="tag-tip-note">Full explanation, decision diagram and live boxplots of every group: <em>How the tags work</em> (sidebar, next to <em>Tags</em>).</p>`;
+      bevTr(`<p class="tag-tip-note">Full explanation, decision diagram and live boxplots of every group: <em>How the tags work</em> (sidebar, next to <em>Tags</em>).</p>`,
+            `<p class="tag-tip-note">Die ganze Erklärung mit Entscheidungsbaum und Live-Boxplots aller Gruppen: <em>So funktionieren die Tags</em> (Seitenleiste, neben <em>Tags</em>).</p>`);
     return true;
   }
 
@@ -19492,12 +19634,12 @@ document.addEventListener('click', (e) => {
   function monthName(p){
     var m=/^(\d{4})-(\d{2})$/.exec(p||'');
     if(!m) return p||'';
-    return new Date(+m[1], +m[2]-1, 1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    return new Date(+m[1], +m[2]-1, 1).toLocaleDateString(bevTr('en-US', 'de-DE'),{month:'long',year:'numeric'});
   }
   function monthShort(p){
     var m=/^(\d{4})-(\d{2})$/.exec(p||'');
     if(!m) return p||'';
-    return new Date(+m[1], +m[2]-1, 1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+    return window.__bevMonthLabel(p);
   }
 
   function shareAt(row, x){
@@ -19545,10 +19687,10 @@ document.addEventListener('click', (e) => {
       var names=rows.map(function(r){return r.country;})
         .filter(function(c,i,a){return c && a.indexOf(c)===i;}).sort();
       var cur = info.source==='none' ? NONE : (info.source==='user' ? info.country : '');
-      var opts='<option value="">Automatic (from my time zone)</option>'+
-               '<option value="'+NONE+'">No highlight</option>'+
+      var opts='<option value="">'+bevTr('Automatic (from my time zone)', 'Automatisch (aus meiner Zeitzone)')+'</option>'+
+               '<option value="'+NONE+'">'+bevTr('No highlight', 'Nichts hervorheben')+'</option>'+
                names.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join('');
-      el.innerHTML='<label>Highlight my market: <select id="galHeroHomeSel" aria-label="Choose the market to highlight">'+opts+'</select></label>';
+      el.innerHTML='<label>'+bevTr('Highlight my market: ', 'Meinen Markt hervorheben: ')+'<select id="galHeroHomeSel" aria-label="'+bevTr('Choose the market to highlight', 'Markt zum Hervorheben wählen')+'">'+opts+'</select></label>';
       var sel=document.getElementById('galHeroHomeSel');
       sel.value=cur;
       sel.addEventListener('change',function(){ commit(sel.value); });
@@ -19558,12 +19700,12 @@ document.addEventListener('click', (e) => {
       return;
     }
     var txt;
-    if(info.source==='tz') txt='Highlighted: '+esc(info.country)+' (guessed from your browser’s time zone).';
-    else if(info.source==='user') txt='Highlighted: '+esc(info.country)+' (your selection).';
-    else if(info.source==='none') txt='No market highlighted.';
-    else if(info.source==='missing') txt='Your country isn’t in the data; Germany is shown for comparison.';
-    else txt='We couldn’t guess your country from the time zone; Germany is shown for comparison.';
-    el.innerHTML=txt+' <button type="button" id="galHeroHomeBtn">change</button>';
+    if(info.source==='tz') txt=bevTr('Highlighted: '+esc(info.country)+' (guessed from your browser’s time zone).', 'Hervorgehoben: '+esc(info.country)+' (aus der Zeitzone deines Browsers geraten).');
+    else if(info.source==='user') txt=bevTr('Highlighted: '+esc(info.country)+' (your selection).', 'Hervorgehoben: '+esc(info.country)+' (deine Wahl).');
+    else if(info.source==='none') txt=bevTr('No market highlighted.', 'Kein Markt hervorgehoben.');
+    else if(info.source==='missing') txt=bevTr('Your country isn’t in the data; Germany is shown for comparison.', 'Dein Land ist nicht in den Daten; zum Vergleich siehst du Deutschland.');
+    else txt=bevTr('We couldn’t guess your country from the time zone; Germany is shown for comparison.', 'Aus deiner Zeitzone ließ sich kein Land ableiten; zum Vergleich siehst du Deutschland.');
+    el.innerHTML=txt+' <button type="button" id="galHeroHomeBtn">'+bevTr('change', 'ändern')+'</button>';
     document.getElementById('galHeroHomeBtn').addEventListener('click',function(){ homeEditing=true; draw(null); });
   }
 
@@ -19746,7 +19888,7 @@ document.addEventListener('click', (e) => {
        mehr — 150px Rinne von 340px Gesamtbreite waere fast die halbe Grafik.
        Dort wandern die Namen unter den Chart in eine Legende. */
     var narrow = W < 620;
-    var homeTag = hinfo.source==='user' ? 'your selection' : 'your time zone';
+    var homeTag = hinfo.source==='user' ? bevTr('your selection', 'deine Wahl') : bevTr('your time zone', 'deine Zeitzone');
     var FS_AXIS=12, FS_NAME=13, FS_VAL=12;
     /* MT traegt seit 2026-09-15 die Beschriftung der Datenrand-Linie. Sie
        steht ueber der 100%-Gitterlinie, weil dort garantiert keine Kurve
@@ -19792,7 +19934,7 @@ document.addEventListener('click', (e) => {
 
     var s=[];
     s.push('<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" '+
-           'aria-label="Fitted BEV share of new registrations, 2020 to 2030">');
+           'aria-label="'+bevTr('Fitted BEV share of new registrations, 2020 to 2030', 'BEV-Anteil an den Neuzulassungen laut Kurve, 2020 bis 2030')+'">');
 
     [0,.25,.5,.75,1].forEach(function(g){
       s.push('<line x1="'+ML+'" y1="'+sy(g).toFixed(1)+'" x2="'+(ML+pw)+'" y2="'+sy(g).toFixed(1)+
@@ -19837,7 +19979,7 @@ document.addEventListener('click', (e) => {
       s.push('<line x1="'+ex.toFixed(1)+'" y1="'+MT+'" x2="'+ex.toFixed(1)+'" y2="'+(MT+ph)+
              '" stroke="var(--muted-2)" stroke-width="1" stroke-dasharray="2 3"/>');
       s.push('<text x="'+(ex-6).toFixed(1)+'" y="'+(MT-7)+'" font-size="11" fill="var(--muted)" '+
-             'text-anchor="end" font-family="var(--font-ui)">latest data · '+esc(monthShort(latest))+'</text>');
+             'text-anchor="end" font-family="var(--font-ui)">'+bevTr('latest data', 'neueste Daten')+' · '+esc(monthShort(latest))+'</text>');
     }
 
     var labels=[];
@@ -19927,7 +20069,7 @@ document.addEventListener('click', (e) => {
                esc(l.name)+'</text>');
         if(isFinite(l.val))
           s.push('<text x="'+TX+'" y="'+(l.y+4+FS_VAL+3).toFixed(1)+'" font-size="'+FS_VAL+'" '+
-                 'fill="var(--muted)" font-family="var(--font-ui)">'+(l.val*100).toFixed(1)+'% TTM</text>');
+                 'fill="var(--muted)" font-family="var(--font-ui)">'+(l.val*100).toFixed(1)+bevTr('% TTM', '% (12 M.)')+'</text>');
         if(l.home)
           s.push('<text x="'+TX+'" y="'+(l.y+4+2*(FS_VAL+3)).toFixed(1)+'" font-size="'+(FS_VAL-1)+'" '+
                  'fill="var(--muted)" font-family="var(--font-ui)">('+homeTag+')</text>');
@@ -19956,15 +20098,24 @@ document.addEventListener('click', (e) => {
     });
     ensureHeroBands(picks);
     var hasBand = picks.some(function(r){ return r._agg && HERO_BAND[r.country] && HERO_BAND[r.country].ok; });
-    if(foot) foot.innerHTML=
+    if(foot) foot.innerHTML = bevTr(
       '<b>Steps</b> observed trailing-12-month (TTM) BEV share — the share of new cars registered that are battery-electric — for Norway, China and the highlighted market, each dated at the '+
       '<b>centre</b> of its twelve-month window — which is why they end about half a year before the dotted '+
       '&ldquo;latest data&rdquo; line. <b>Solid</b> fitted trajectory, <b>dashed</b> projection. '+
       (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. range</b> — member-curve uncertainty (90%), plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
       'Sources: '+(srcs.length===1?esc(srcs[0]):'national ministries')+
       (latest?' · Data through '+esc(monthName(latest)):'')+
-      ' · Generalized S-curve fit.';
-    if(title) title.textContent = latest ? ('BEV share of new cars, trailing 12 months (TTM) as of '+monthName(latest)) : 'BEV share of new cars, trailing 12 months (TTM)';
+      ' · Generalized S-curve fit.',
+      '<b>Treppen</b>: der tatsächliche BEV-Anteil der letzten zwölf Monate – also wie viele der neu zugelassenen Autos rein elektrisch fahren – für Norwegen, China und deinen Markt. Jeder Wert steht in der '+
+      '<b>Mitte</b> seines Zwölf-Monats-Fensters; deshalb enden die Treppen etwa ein halbes Jahr vor der gepunkteten Linie „neueste Daten“. '+
+      '<b>Durchgezogen</b>: die Kurve, <b>gestrichelt</b>: die Kurve weitergedacht. '+
+      (hasBand ? 'Das schattierte Band um Welt und EU ist ein <b>ungefährer Bereich</b>: die Unsicherheit der einzelnen Länderkurven (90%), bei der Welt zusätzlich, wie viel des Pkw-Markts von 2025 abgedeckt ist. Kein formales Konfidenzintervall. ' : '')+
+      'Quellen: '+(srcs.length===1?esc(srcs[0]):'nationale Behörden')+
+      (latest?' · Daten bis '+esc(monthName(latest)):'')+
+      ' · Angepasste S-Kurve.');
+    if(title) title.textContent = latest
+      ? bevTr('BEV share of new cars, trailing 12 months (TTM) as of '+monthName(latest), 'BEV-Anteil an den Neuwagen, letzte 12 Monate, Stand '+monthName(latest))
+      : bevTr('BEV share of new cars, trailing 12 months (TTM)', 'BEV-Anteil an den Neuwagen, letzte 12 Monate');
     if(sub){
       var focus={ Norway:1, China:1, World:1, EU:1 };
       if(hc) focus[hc]=1;
@@ -19976,7 +20127,7 @@ document.addEventListener('click', (e) => {
         var pct = t<=1.5 ? t*100 : t;
         bits.push(r.country+' '+pct.toFixed(0)+'%');
       });
-      sub.textContent = bits.length ? ('Battery Electric Vehicles (BEV) as a share of new-car registrations: '+bits.join(' · ')) : '';
+      sub.textContent = bits.length ? (bevTr('Battery Electric Vehicles (BEV) as a share of new-car registrations: ', 'Anteil reiner E-Autos (BEV) an den Pkw-Neuzulassungen: ')+bits.join(' · ')) : '';
     }
   }
 
@@ -20118,7 +20269,7 @@ document.addEventListener('click', (e) => {
 
     const paintSum = () => {
       const v = sel.value;
-      sum.textContent = v || 'All countries';
+      sum.textContent = v || bevTr('All countries', 'Alle Länder');
       clr.hidden = !v;
       wrap.classList.toggle('has-value', !!v);
     };
@@ -20180,10 +20331,10 @@ document.addEventListener('click', (e) => {
       // to specific hits (then only matching rows show).
       if (!q) {
         html += `<button type="button" class="gal-cpick-opt${sel.value ? '' : ' is-on'}" role="option"`
-             + ` data-value="" aria-selected="${sel.value ? 'false' : 'true'}">All countries</button>`;
+             + ` data-value="" aria-selected="${sel.value ? 'false' : 'true'}">${bevTr('All countries', 'Alle Länder')}</button>`;
       }
       groups.forEach(([region, arr]) => {
-        html += `<div class="gal-cpick-h">${esc(region)}</div>`;
+        html += `<div class="gal-cpick-h">${esc(regionLabel(region))}</div>`;
         arr.forEach(n => {
           const isVar = n !== countryBase(n);
           const on = n === sel.value;
@@ -20191,7 +20342,7 @@ document.addEventListener('click', (e) => {
                + ` role="option" data-value="${esc(n)}" aria-selected="${on ? 'true' : 'false'}">${esc(n)}</button>`;
         });
       });
-      if (!html) html = '<div class="gal-cpick-empty">No countries match.</div>';
+      if (!html) html = '<div class="gal-cpick-empty">' + bevTr('No countries match.', 'Kein Land passt.') + '</div>';
       listEl.innerHTML = html;
     };
 
@@ -20285,7 +20436,7 @@ document.addEventListener('click', (e) => {
     // group in the applied bar for those; Fit/Status labels stand alone.
     const PREFIXED = new Set(['speed', 'timing']);
     const labelOf = c => { const g = groupOf(c), t = c.parentNode.querySelector('.fx-tl').textContent;
-      return PREFIXED.has(g.dataset.tagCat) ? `${g.dataset.groupLabel}: ${t}` : t; };
+      return PREFIXED.has(g.dataset.tagCat) ? `${bevTr(g.dataset.groupLabel, g.dataset.groupLabelDe)}: ${t}` : t; };
     const clearAll = () => {
       const ps = $('periodSelect'); if (ps.value) ps.value = '';
       if (regionSel && regionSel.value) { regionSel.value = ''; }
@@ -20311,7 +20462,7 @@ document.addEventListener('click', (e) => {
       chips.forEach(c => {
         const cat = groupOf(c).dataset.tagCat, n = counts ? counts[cat][c.dataset.tagValue] : null;
         const lab = c.parentNode, out = lab.querySelector('[data-n]');
-        out.innerHTML = n == null ? '' : `${n}<span class="fx-sr"> charts</span>`;
+        out.innerHTML = n == null ? '' : `${n}<span class="fx-sr"> ${bevTr('charts', 'Diagramme')}</span>`;
         lab.classList.toggle('is-zero', n === 0 && !c.checked);
         lab.classList.toggle('is-on', c.checked);
       });
@@ -20321,7 +20472,7 @@ document.addEventListener('click', (e) => {
       const nco = $('newCarsOnly');
       const hiddenN = (ps.value ? 1 : 0) + (lo.checked ? 0 : 1) + (nco && !nco.checked ? 1 : 0);
       badge.textContent = hiddenN; badge.hidden = !hiddenN; clearBtn.hidden = !hiddenN;
-      badge.setAttribute('aria-label', `${hiddenN} changed`);
+      badge.setAttribute('aria-label', bevTr(`${hiddenN} changed`, `${hiddenN} geändert`));
       const rg = regionSel && regionSel.value;
       const cv = sel.value;
       const searchEl = $('search');
@@ -20334,29 +20485,29 @@ document.addEventListener('click', (e) => {
         + (searchQ ? 1 : 0) + (typesDiffer ? 1 : 0) + (loOff ? 1 : 0) + (ncoOff ? 1 : 0);
       bar.replaceChildren();
       if (rg) bar.append(mk('Region: ' + regionSel.options[regionSel.selectedIndex].textContent, () => { regionSel.value = ''; fire(regionSel); }));
-      if (cv) bar.append(mk('Country: ' + cv, () => { setCountry(''); }));
-      if (searchQ) bar.append(mk('Search: ' + searchQ, () => { searchEl.value = ''; fire(ps); }));
+      if (cv) bar.append(mk(bevTr('Country: ', 'Land: ') + cv, () => { setCountry(''); }));
+      if (searchQ) bar.append(mk(bevTr('Search: ', 'Suche: ') + searchQ, () => { searchEl.value = ''; fire(ps); }));
       if (typesDiffer) {
         const onTypes = typeBoxes.filter(c => c.checked);
         const lab = onTypes.length
-          ? ('Types: ' + onTypes.map(c => c.parentNode.textContent.trim()).join(', '))
-          : 'Types: none';
+          ? (bevTr('Types: ', 'Arten: ') + onTypes.map(c => c.parentNode.textContent.trim()).join(', '))
+          : bevTr('Types: none', 'Arten: keine');
         bar.append(mk(lab, () => { typeBoxes.forEach(c => { c.checked = GALLERY_TYPE_DEFAULT.includes(c.value); }); fire(ps); }));
       }
-      if (loOff) bar.append(mk('Latest only: off', () => { lo.checked = true; fire(lo); }));
-      if (ncoOff) bar.append(mk('New Cars only: off', () => { nco.checked = true; fire(nco); }));
-      if (ps.value) bar.append(mk('Month: ' + ps.options[ps.selectedIndex].textContent, () => { ps.value = ''; fire(ps); }));
+      if (loOff) bar.append(mk(bevTr('Latest only: off', 'Nur neueste: aus'), () => { lo.checked = true; fire(lo); }));
+      if (ncoOff) bar.append(mk(bevTr('New Cars only: off', 'Nur neue Pkw: aus'), () => { nco.checked = true; fire(nco); }));
+      if (ps.value) bar.append(mk(bevTr('Month: ', 'Monat: ') + ps.options[ps.selectedIndex].textContent, () => { ps.value = ''; fire(ps); }));
       on.forEach(c => { const b = mk(labelOf(c), () => { c.checked = false; fire(c); c.focus({ preventScroll: true }); });
         b.dataset.tone = c.parentNode.dataset.tone; bar.append(b); });
       if (n) { const x = document.createElement('button'); x.type = 'button'; x.className = 'fx-clear';
-        x.textContent = 'Clear all'; x.addEventListener('click', clearAll); bar.append(x); }
+        x.textContent = bevTr('Clear all', 'Alle zurücksetzen'); x.addEventListener('click', clearAll); bar.append(x); }
       bar.hidden = !n;
     };
     function mk(text, onRemove){
       const b = document.createElement('button'); b.type = 'button'; b.className = 'fx-achip';
       const t = document.createElement('span'); t.textContent = text;
       const x = document.createElement('span'); x.textContent = '×'; x.setAttribute('aria-hidden', 'true');
-      b.append(t, x); b.setAttribute('aria-label', 'Remove filter ' + text); b.addEventListener('click', onRemove); return b;
+      b.append(t, x); b.setAttribute('aria-label', bevTr('Remove filter ', 'Filter entfernen: ') + text); b.addEventListener('click', onRemove); return b;
     }
     clearBtn.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation();
