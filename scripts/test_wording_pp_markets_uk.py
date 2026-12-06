@@ -12,7 +12,7 @@ checks = [
     ("no '%/year' / '%/yr' left", not re.search(r"%/(year|yr)", HTML)),
     ("durations cells use pp/year", "' pp/year'" in HTML),
     ("tag tooltip uses pp/yr", "' pp/yr'" in HTML),
-    ("Numerical speed header explains pp", 'data-k="_speed" title="Steepest slope' in HTML),
+    ("Numerical speed header explains pp", 'data-k="_speed" title="${bevTr(\'Steepest slope' in HTML),
     ("hero lede does not claim open data",
      "Updated as new figures land. Not every market counts the same thing." in HTML
      and "Open data." not in HTML and "40+ markets" not in HTML),

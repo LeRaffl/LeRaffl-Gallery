@@ -9,7 +9,7 @@ checks = {
     "sync helper": "function syncChartStats",
     "hidden unless gallery": "el.hidden = (id !== 'gallery')",
     "activate calls sync": "if (typeof syncChartStats === 'function') syncChartStats();",
-    "pager calls sync": "stats.innerHTML=`<span class=\"badge\">Showing ${shown} of ${total} charts</span>`;\n  if (typeof syncChartStats === 'function') syncChartStats();",
+    "pager calls sync": "stats.innerHTML=`<span class=\"badge\">${bevTr(`Showing ${shown} of ${total} charts`, `${shown} von ${total} Diagrammen`)}</span>`;\n  if (typeof syncChartStats === 'function') syncChartStats();",
     "stats hidden rule": "#stats[hidden]{display:none !important}",
     "calmer tablecard": ".tablecard{\n  border:0;",
     "no zebra": ".tablecard tbody tr:nth-child(even){\n  background:transparent;",

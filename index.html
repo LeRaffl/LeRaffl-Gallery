@@ -5152,7 +5152,7 @@ const VIEW_START_YEAR = 2015;
         Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
         The Modelled view is an extrapolation of that curve, not a forecast.
       </p>
-      <p class="rank-legend" id="sharesLegend" aria-label="Colour key">
+      <p class="rank-legend" id="sharesLegend" aria-label="Colour key" data-de-aria="Farblegende">
         <span><i class="sw sh-bev"></i>Battery electric</span>
         <span><i class="sw sh-phev"></i>Plug-in hybrid</span>
         <span><i class="sw sh-rest"></i>The rest</span>
@@ -5183,7 +5183,7 @@ const VIEW_START_YEAR = 2015;
           </div>
         </div>
         <div class="shares-scrub">
-          <label for="sharesMonth" id="sharesMonthLab">Month</label>
+          <label for="sharesMonth" id="sharesMonthLab" data-de="Monat">Month</label>
           <input id="sharesMonth" type="range" min="0" max="0" value="0" aria-labelledby="sharesMonthLab">
           <div class="shares-axis" id="sharesAxis"></div>
         </div>
@@ -5204,7 +5204,7 @@ const VIEW_START_YEAR = 2015;
         </details>
     </div>
     <div class="container tablepad">
-      <div id="sharesMount" class="tablecard"><div style="padding:14px">Loading shares…</div></div>
+      <div id="sharesMount" class="tablecard"><div style="padding:14px" data-de="Lade Marktanteile…">Loading shares…</div></div>
       <p id="sharesNote" class="rank-hidden-note"></p>
       <p id="sharesUsedNote" class="rank-hidden-note" hidden></p>
       <p class="rank-hidden-note" id="sharesPolicyNote" data-de="Zur Politik verlinken wir offizielle Quellen, soweit wir welche haben. Fehlt ein Eintrag, wissen wir es nicht – das heißt nicht „gibt es nicht“. Zahlen zur Ladeinfrastruktur fehlen hier noch.">Policy notes cite official public sources where we have them. Empty means unknown, not “none”. Charging figures are not in this layer yet.</p>
@@ -5224,18 +5224,18 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
-      <p class="rank-lede">
+      <p class="rank-lede" data-de="Geglättetes Modell: wann die S-Kurve des BEV-Anteils an den Neuzulassungen die jeweilige Marke erreicht. Keine rohen Monatswerte.">
         Smoothed model. Dates are when the fitted S-curve of new-vehicle BEV share crosses each level — not raw monthly data.
       </p>
-      <p class="rank-legend" aria-label="Colour key">
-        <span class="is-past"><b>Green</b> — fitted curve already crossed</span>
-        <span class="is-late"><b>Red</b> — fitted 80% after January 2035</span>
+      <p class="rank-legend" aria-label="Colour key" data-de-aria="Farblegende">
+        <span class="is-past" data-de-html="<b>Grün</b>: Die Kurve hat die Marke schon erreicht"><b>Green</b> — fitted curve already crossed</span>
+        <span class="is-late" data-de-html="<b>Rot</b>: 80% laut Kurve erst nach Januar 2035"><b>Red</b> — fitted 80% after January 2035</span>
       </p>
       <details class="rank-filters">
         <summary data-de="Filter">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
-          <label for="variantMulti">Variant</label>
+          <label for="variantMulti" data-de="Fahrzeugklasse">Variant</label>
           <select id="variantMulti" multiple size="4"></select>
         </div>
         <div class="field">
@@ -5243,12 +5243,12 @@ const VIEW_START_YEAR = 2015;
           <select id="regionThr" class="rank-region country-field"></select>
         </div>
         <div class="field">
-          <label for="customPct">Custom %</label>
+          <label for="customPct" data-de="Eigener Wert %">Custom %</label>
           <input id="customPct" class="rank-num" type="number" min="1" max="99" value="90">
         </div>
         <div class="field">
           <label for="applyBtn">&nbsp;</label>
-          <button id="applyBtn" class="btn">Recalculate</button>
+          <button id="applyBtn" class="btn" data-de="Neu berechnen">Recalculate</button>
         </div>
         <div class="export-box">
           <details>
@@ -5256,7 +5256,7 @@ const VIEW_START_YEAR = 2015;
             <div class="export-actions">
               <button id="exportCsv" class="btn">CSV</button>
               <button id="exportCsvEU" class="btn">CSV (EU)</button>
-              <button id="copyCsv" class="btn">Copy CSV</button>
+              <button id="copyCsv" class="btn" data-de="CSV kopieren">Copy CSV</button>
               <button id="exportThresholdsPng" class="btn">PNG</button>
             </div>
           </details>
@@ -5266,7 +5266,7 @@ const VIEW_START_YEAR = 2015;
 
     </div>
     <div class="container tablepad">
-      <div id="thresholdsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
+      <div id="thresholdsMount" class="tablecard"><div style="padding:14px" data-de-html="Lade <code>params.csv</code>…">Loading <code>params.csv</code>…</div></div>
       <p id="thresholdsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="thresholdsUsedNote" class="rank-hidden-note" hidden></p>
       <p class="cite-line" data-cite hidden></p>
@@ -5302,7 +5302,7 @@ const VIEW_START_YEAR = 2015;
           <input id="schedSearch" type="search" placeholder="e.g. Norway">
         </div>
         <div class="field">
-          <label for="schedSort">Sort by</label>
+          <label for="schedSort" data-de="Sortieren nach">Sort by</label>
           <select id="schedSort">
             <option value="status">Needs attention first</option>
             <option value="country">Country A–Z</option>
@@ -5355,17 +5355,17 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
-      <p class="rank-lede">
+      <p class="rank-lede" data-de="Geglättetes Modell: wie lange die S-Kurve von einer Marke zur nächsten braucht. Keine rohen Monatswerte.">
         Smoothed model. How long the fitted S-curve takes to move between share levels — not raw monthly data.
       </p>
-      <p class="rank-legend" aria-label="Notes">
-        <span>No-transition rows: BEV share (trailing 12 months, TTM) below 1%, or the fit never really takes off.</span>
+      <p class="rank-legend" aria-label="Notes" data-de-aria="Hinweise">
+        <span data-de="„Kein Umstieg“ heißt: BEV-Anteil der letzten 12 Monate unter 1%, oder die Kurve hebt nie richtig ab.">No-transition rows: BEV share (trailing 12 months, TTM) below 1%, or the fit never really takes off.</span>
       </p>
       <details class="rank-filters">
         <summary data-de="Filter">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
-          <label for="variantMultiD">Variant</label>
+          <label for="variantMultiD" data-de="Fahrzeugklasse">Variant</label>
           <select id="variantMultiD" multiple size="4"></select>
         </div>
         <div class="field">
@@ -5373,16 +5373,16 @@ const VIEW_START_YEAR = 2015;
           <select id="regionDur" class="rank-region country-field"></select>
         </div>
         <div class="field">
-          <label for="customFrom">From %</label>
+          <label for="customFrom" data-de="Von %">From %</label>
           <input id="customFrom" class="rank-num" type="number" min="1" max="98" step="1" value="25" />
         </div>
         <div class="field">
-          <label for="customTo">To %</label>
+          <label for="customTo" data-de="Bis %">To %</label>
           <input id="customTo" class="rank-num" type="number" min="2" max="99" step="1" value="75" />
         </div>
         <div class="field">
           <label for="applyDurBtn">&nbsp;</label>
-          <button id="applyDurBtn" class="btn">Recalculate</button>
+          <button id="applyDurBtn" class="btn" data-de="Neu berechnen">Recalculate</button>
         </div>
         <div class="export-box">
           <details>
@@ -5390,7 +5390,7 @@ const VIEW_START_YEAR = 2015;
             <div class="export-actions">
               <button id="exportDurCsv" class="btn">CSV</button>
               <button id="exportDurCsvEU" class="btn">CSV (EU)</button>
-              <button id="copyDurCsv" class="btn">Copy CSV</button>
+              <button id="copyDurCsv" class="btn" data-de="CSV kopieren">Copy CSV</button>
               <button id="exportDurPng" class="btn">PNG</button>
             </div>
           </details>
@@ -5399,7 +5399,7 @@ const VIEW_START_YEAR = 2015;
         </details>
     </div>
     <div class="container tablepad">
-      <div id="durationsMount" class="tablecard"><div style="padding:14px">Loading <code>params.csv</code>…</div></div>
+      <div id="durationsMount" class="tablecard"><div style="padding:14px" data-de-html="Lade <code>params.csv</code>…">Loading <code>params.csv</code>…</div></div>
       <p id="durationsHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="durationsUsedNote" class="rank-hidden-note" hidden></p>
       <p class="cite-line" data-cite hidden></p>
@@ -5419,34 +5419,34 @@ const VIEW_START_YEAR = 2015;
         </span>
       </h2>
       <p class="rank-sub" data-de="Jahre von 20 auf 80%">Years from 20% to 80%</p>
-      <p class="rank-lede">
+      <p class="rank-lede" data-de-html="Jede Zeile zeigt laut Modell die Spanne von <em>Von%</em> bis <em>Bis%</em> BEV-Anteil; der Punkt ist die mittlere Marke. Ist ein Balken rechts abgeschnitten (➜), läuft er über den sichtbaren Bereich hinaus. Standard: 20 / 50 / 80%.">
         Each row is the modelled span from <em>From%</em> to <em>To%</em> BEV share; the dot is the mid threshold. A bar truncated at the right edge (➜) continues past the visible window. Defaults 20 / 50 / 80%.
       </p>
       <details class="rank-filters">
         <summary data-de="Filter">Filters</summary>
         <div class="toolbar">
         <div class="field rank-variant">
-          <label for="speedVariantMulti">Variant</label>
+          <label for="speedVariantMulti" data-de="Fahrzeugklasse">Variant</label>
           <select id="speedVariantMulti" multiple size="4"></select>
         </div>
         <div class="field">
           <label for="speedRegion">Region</label>
           <select id="speedRegion" class="rank-region country-field"></select>
         </div>
-        <div class="field"><label for="speedFrom">From %</label><input id="speedFrom" class="rank-num" type="number" min="0.1" max="49.9" step="0.5" value="20"></div>
-        <div class="field"><label for="speedMid">Mid %</label><input id="speedMid" class="rank-num" type="number" min="1" max="99" step="0.5" value="50"></div>
-        <div class="field"><label for="speedTo">To %</label><input id="speedTo" class="rank-num" type="number" min="50.1" max="99.9" step="0.5" value="80"></div>
+        <div class="field"><label for="speedFrom" data-de="Von %">From %</label><input id="speedFrom" class="rank-num" type="number" min="0.1" max="49.9" step="0.5" value="20"></div>
+        <div class="field"><label for="speedMid" data-de="Mitte %">Mid %</label><input id="speedMid" class="rank-num" type="number" min="1" max="99" step="0.5" value="50"></div>
+        <div class="field"><label for="speedTo" data-de="Bis %">To %</label><input id="speedTo" class="rank-num" type="number" min="50.1" max="99.9" step="0.5" value="80"></div>
         <div class="field">
-          <label for="speedSort">Sort by</label>
+          <label for="speedSort" data-de="Sortieren nach">Sort by</label>
           <select id="speedSort">
-            <option value="start" selected>Start (From%)</option>
-            <option value="mid">Mid dot</option>
-            <option value="end">End (To%)</option>
-            <option value="duration">Duration</option>
-            <option value="country">Country (A–Z)</option>
+            <option value="start" selected data-de="Start (Von%)">Start (From%)</option>
+            <option value="mid" data-de="Mittelpunkt">Mid dot</option>
+            <option value="end" data-de="Ende (Bis%)">End (To%)</option>
+            <option value="duration" data-de="Dauer">Duration</option>
+            <option value="country" data-de="Land (A–Z)">Country (A–Z)</option>
           </select>
         </div>
-        <div class="field"><label for="speedApplyBtn">&nbsp;</label><button id="speedApplyBtn" class="btn">Recalculate</button></div>
+        <div class="field"><label for="speedApplyBtn">&nbsp;</label><button id="speedApplyBtn" class="btn" data-de="Neu berechnen">Recalculate</button></div>
         <div class="export-box">
           <details>
             <summary data-de="Exportieren">Export</summary>
@@ -5461,7 +5461,7 @@ const VIEW_START_YEAR = 2015;
     </div>
     <div class="container tablepad">
       <div id="speedMount" data-theme="light" class="tablecard" style="padding:0">
-        <div style="padding:14px">Loading <code>params.csv</code>…</div>
+        <div style="padding:14px" data-de-html="Lade <code>params.csv</code>…">Loading <code>params.csv</code>…</div>
       </div>
       <p id="speedHiddenNote" class="rank-hidden-note" hidden></p>
       <p id="speedUsedNote" class="rank-hidden-note" hidden></p>
@@ -7029,7 +7029,7 @@ function regionPresets(sel, container, opts = {}){
   const bar = document.createElement('div');
   bar.className = 'region-presets';
   bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Region presets');
+  bar.setAttribute('aria-label', bevTr('Region presets', 'Regionen'));
   container.appendChild(bar);
 
   const options = () => [...sel.options].filter(o => !o.disabled);
@@ -7061,14 +7061,15 @@ function regionPresets(sel, container, opts = {}){
     bar.hidden = false;
     const lab = document.createElement('span');
     lab.className = 'region-presets__label';
-    lab.textContent = 'Regions';
+    lab.textContent = bevTr('Regions', 'Regionen');
     bar.appendChild(lab);
     chips.forEach(c => {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.region = c.key;
-      b.textContent = `${c.label} (${c.names.length})`;
-      b.title = `Select ${c.label} (${c.names.length} here). Ctrl/Cmd/Shift+click adds to the selection.`;
+      b.textContent = `${regionLabel(c.label)} (${c.names.length})`;
+      b.title = bevTr(`Select ${c.label} (${c.names.length} here). Ctrl/Cmd/Shift+click adds to the selection.`,
+                      `${regionLabel(c.label)} auswählen (${c.names.length} hier). Mit Strg/Cmd/Shift+Klick kommt es zur Auswahl dazu.`);
       b.addEventListener('click', e => apply(c.names, e.ctrlKey || e.metaKey || e.shiftKey));
       bar.appendChild(b);
     });
@@ -7097,9 +7098,9 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
 
   const search = document.createElement('input');
   search.type = 'search';
-  search.placeholder = opts.placeholder || 'Search countries';
+  search.placeholder = opts.placeholder || bevTr('Search countries', 'Länder suchen');
   search.autocomplete = 'off';
-  search.setAttribute('aria-label', opts.searchLabel || opts.placeholder || 'Search countries');
+  search.setAttribute('aria-label', opts.searchLabel || opts.placeholder || bevTr('Search countries', 'Länder suchen'));
 
   const count = document.createElement('span');
   count.className = 'country-picker__count';
@@ -7108,7 +7109,7 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
   // invisible, and shift+click for a block is worth one line of text.
   const hint = document.createElement('span');
   hint.className = 'country-picker__hint';
-  hint.textContent = 'click to toggle · shift+click for a range';
+  hint.textContent = bevTr('click to toggle · shift+click for a range', 'Klick wählt an oder ab · Shift+Klick für einen Bereich');
 
   /* VISUAL REDESIGN (2026-09), Phase 6 (Vorarbeit) — compact.
      Die Variantenfilter (Thresholds, Durations, Time Interval, Builder-
@@ -7159,9 +7160,9 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
   };
 
   if(!opts.compact) actions.append(
-    makeBtn('All', () => { visibleOptions().forEach(o => o.selected = true); dispatch(); }),
-    makeBtn('None', () => { allOptions().forEach(o => o.selected = false); dispatch(); }),
-    makeBtn('Invert', () => { visibleOptions().forEach(o => o.selected = !o.selected); dispatch(); })
+    makeBtn(bevTr('All', 'Alle'), () => { visibleOptions().forEach(o => o.selected = true); dispatch(); }),
+    makeBtn(bevTr('None', 'Keine'), () => { allOptions().forEach(o => o.selected = false); dispatch(); }),
+    makeBtn(bevTr('Invert', 'Umkehren'), () => { visibleOptions().forEach(o => o.selected = !o.selected); dispatch(); })
   );
 
   const applySearchFilter = () => {
@@ -9264,23 +9265,33 @@ loadManifest().then(({images})=>{
 const SCOPE_BADGES = {
   USA: {
     label: 'Sales · cars + light trucks incl. pickups',
-    tip: 'USA = new light-vehicle SALES, not registrations: passenger cars AND light trucks (pickups, SUVs, vans) up to 10,000 lb GVWR, compiled by Argonne National Laboratory (ANL) from Wards Auto. Not comparable 1:1 with passenger-car (EU M1) registration series.'
+    tip: 'USA = new light-vehicle SALES, not registrations: passenger cars AND light trucks (pickups, SUVs, vans) up to 10,000 lb GVWR, compiled by Argonne National Laboratory (ANL) from Wards Auto. Not comparable 1:1 with passenger-car (EU M1) registration series.',
+    labelDe: 'Verkäufe · Pkw + leichte Nutzfahrzeuge inkl. Pick-ups',
+    tipDe: 'USA = Neuverkäufe leichter Fahrzeuge, keine Zulassungen: Pkw UND Light Trucks (Pick-ups, SUVs, Vans) bis 10.000 lb Gesamtgewicht, zusammengestellt vom Argonne National Laboratory (ANL) aus Wards-Auto-Daten. Nicht 1:1 vergleichbar mit Pkw-Zulassungen (EU-Klasse M1).'
   },
   Vietnam: {
     label: 'Sales · BEV incl. est. for other brands',
-    tip: 'Vietnam = new passenger-car SALES (VAMA + VinFast + Hyundai), not registrations. From Jul 2023 BEV includes an ESTIMATE for brands that publish no monthly figures (BYD, Geely, GAC Aion, Wuling): about 2% of BEV, ±30%, from published year figures. Each such month says "BEV incl. est." in the CSV notes; method on the source page.'
+    tip: 'Vietnam = new passenger-car SALES (VAMA + VinFast + Hyundai), not registrations. From Jul 2023 BEV includes an ESTIMATE for brands that publish no monthly figures (BYD, Geely, GAC Aion, Wuling): about 2% of BEV, ±30%, from published year figures. Each such month says "BEV incl. est." in the CSV notes; method on the source page.',
+    labelDe: 'Verkäufe · BEV inkl. Schätzung für weitere Marken',
+    tipDe: 'Vietnam = Neuwagenverkäufe (VAMA + VinFast + Hyundai), keine Zulassungen. Ab Juli 2023 enthält BEV eine SCHÄTZUNG für Marken ohne Monatszahlen (BYD, Geely, GAC Aion, Wuling): etwa 2% der BEV, ±30%, aus veröffentlichten Jahreszahlen. Jeder solche Monat trägt in der CSV den Hinweis „BEV incl. est.“; die Methode steht auf der Quellenseite.'
   },
   Georgia: {
     label: 'First registrations · all vehicles incl. used imports',
-    tip: 'Georgia = first registrations of every vehicle category, including used imports (79% over 2 years old in Q3 2026). Not comparable 1:1 with new passenger-car registration series.'
+    tip: 'Georgia = first registrations of every vehicle category, including used imports (79% over 2 years old in Q3 2026). Not comparable 1:1 with new passenger-car registration series.',
+    labelDe: 'Erstzulassungen · alle Fahrzeuge inkl. Gebrauchtimporte',
+    tipDe: 'Georgien = Erstzulassungen aller Fahrzeugklassen, einschließlich Gebrauchtimporten (im 3. Quartal 2026 waren 79% älter als 2 Jahre). Nicht 1:1 vergleichbar mit Reihen, die nur neue Pkw zählen.'
   },
   Malaysia: {
     label: 'Registrations incl. recon (used) imports',
-    tip: 'Malaysia = JPJ first registrations of passenger cars, including reconditioned (used) imports, mostly from Japan. The recon share is not published; charts keep the new-registrations wording because recons are a minority.'
+    tip: 'Malaysia = JPJ first registrations of passenger cars, including reconditioned (used) imports, mostly from Japan. The recon share is not published; charts keep the new-registrations wording because recons are a minority.',
+    labelDe: 'Zulassungen inkl. Gebrauchtimporte (Recons)',
+    tipDe: 'Malaysia = JPJ-Erstzulassungen von Pkw, einschließlich aufbereiteter Gebrauchtimporte (Recons), meist aus Japan. Deren Anteil wird nicht veröffentlicht; die Diagramme sprechen trotzdem von Neuzulassungen, weil Recons eine Minderheit sind.'
   },
   Albania: {
     label: 'First registrations · incl. used imports',
-    tip: 'Albania = first registrations of passenger cars (Whole) and of heavy trucks, buses and two-wheelers, including imported used vehicles. The source has no new/used split. Not comparable 1:1 with new-vehicle registration series.'
+    tip: 'Albania = first registrations of passenger cars (Whole) and of heavy trucks, buses and two-wheelers, including imported used vehicles. The source has no new/used split. Not comparable 1:1 with new-vehicle registration series.',
+    labelDe: 'Erstzulassungen · inkl. Gebrauchtimporte',
+    tipDe: 'Albanien = Erstzulassungen von Pkw (Whole) sowie von schweren Lkw, Bussen und Zweirädern, einschließlich importierter Gebrauchtfahrzeuge. Die Quelle trennt nicht nach neu und gebraucht. Nicht 1:1 vergleichbar mit Reihen, die nur Neufahrzeuge zählen.'
   }
 };
 function scopeBadgeFor(country){
@@ -9288,7 +9299,7 @@ function scopeBadgeFor(country){
   const b = SCOPE_BADGES[base];
   if (!b) return '';
   const esc = v => String(v).replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
-  return `<div class="scope-badge" title="${esc(b.tip)}" style="font-size:.72em;line-height:1.25;margin-top:2px;opacity:.85">ⓘ ${esc(b.label)}</div>`;
+  return `<div class="scope-badge" title="${esc(bevTr(b.tip, b.tipDe))}" style="font-size:.72em;line-height:1.25;margin-top:2px;opacity:.85">ⓘ ${esc(bevTr(b.label, b.labelDe))}</div>`;
 }
 
 /* Countries whose Whole series includes used imports and should be marked
@@ -9302,17 +9313,20 @@ const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
     shortLabel: 'First registrations',
-    brief: 'first registrations of all vehicle categories, including used imports (79% over 2 years old in Q3 2026)'
+    brief: 'first registrations of all vehicle categories, including used imports (79% over 2 years old in Q3 2026)',
+    briefDe: 'Erstzulassungen aller Fahrzeugklassen, einschließlich gebraucht importierter Fahrzeuge (im 3. Quartal 2026 waren 79% älter als 2 Jahre)'
   },
   Malaysia: {
     variants: ['whole'],
     shortLabel: 'Cars incl. recon imports',
-    brief: 'passenger-car registrations including recon (used) imports; the recon share is not published'
+    brief: 'passenger-car registrations including recon (used) imports; the recon share is not published',
+    briefDe: 'Pkw-Zulassungen einschließlich aufbereiteter Gebrauchtimporte (Recons); deren Anteil wird nicht veröffentlicht'
   },
   Albania: {
     variants: 'all',
     shortLabel: 'First registrations',
-    brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published'
+    brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published',
+    briefDe: 'Erstzulassungen einschließlich importierter Gebrauchtwagen, also keine reinen Neuwagen; eine Aufteilung nach neu und gebraucht gibt es nicht'
   }
 };
 function usedInWholeScope(country, variantCanon){
@@ -9338,13 +9352,13 @@ function usedInWholeNote(names){
   const bits = unique.map(c => {
     const rec = USED_IN_WHOLE[String(c || '').replace(/\s*\(.*\)\s*$/, '').trim()];
     if (!rec) return '';
-    return `<strong>${escapeHtml(c)}</strong>: ${escapeHtml(rec.brief)}`;
+    return `<strong>${escapeHtml(c)}</strong>: ${escapeHtml(bevTr(rec.brief, rec.briefDe))}`;
   }).filter(Boolean);
   if (!bits.length) return '';
   const pageWord = bits.length === 1 ? "the country's source page" : "the countries' source pages";
   return `<div class="used-in-whole-note" style="margin-top:8px;opacity:.75">
-      † These series are not new vehicles only. ${bits.join('. ')}.
-      See ${pageWord}.
+      ${bevTr(`† These series are not new vehicles only. ${bits.join('. ')}.
+      See ${pageWord}.`, `† Diese Reihen zählen nicht nur Neufahrzeuge. ${bits.join('. ')}. Mehr dazu auf ${bits.length === 1 ? 'der Quellenseite des Landes' : 'den Quellenseiten der Länder'}.`)}
     </div>`;
 }
 function renderUsedInWholeNote(el, rows, keep){
@@ -9633,7 +9647,8 @@ const VARIANT_DISPLAY_DE = {
   resale: 'Gebrauchte Pkw (alle Zulassungen)', private: 'Neue Pkw, privat', industry: 'Neue Firmenwagen',
   rental: 'Neue Mietwagen', nonrental: 'Neue Pkw ohne Mietwagen', vans: 'Neue Transporter',
   hdv: 'Neue schwere Lkw', buses: 'Neue Busse', bus: 'Neue Busse', pickups: 'Neue Pick-ups',
-  '2-wheelers': 'Neue Zweiräder', '3-wheelers': 'Neue Dreiräder', '4-wheelers': 'Vierräder (altes Modell)'
+  '2-wheelers': 'Neue Zweiräder', '3-wheelers': 'Neue Dreiräder', '4-wheelers': 'Vierräder (altes Modell)',
+  wholesale: 'Großhandel'
 };
 function variantUiLabel(v){
   const en = displayLabelFromBase(v);
@@ -9847,9 +9862,10 @@ function renderHiddenFitsNote(el, rows, keep){
   const hidden = rows.filter(r => (!keep || keep(r)) && rowIsUnreliableFit(r)).map(fitRowKey).sort();
   if (!hidden.length) { el.hidden = true; el.textContent = ''; return; }
   el.hidden = false;
-  el.innerHTML = `<b>Left out — volatile curve or unreliable fit (${hidden.length}):</b> ` +
+  el.innerHTML = bevTr(`<b>Left out — volatile curve or unreliable fit (${hidden.length}):</b> `, `<b>Nicht dabei, weil die Kurve schwankt oder unsicher ist (${hidden.length}):</b> `) +
     hidden.map(k => k.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join(', ') +
-    '. Their charts stay in the gallery; see the FAQ on the <em>Volatile curve / Unreliable fit</em> tags for the criteria.';
+    bevTr('. Their charts stay in the gallery; see the FAQ on the <em>Volatile curve / Unreliable fit</em> tags for the criteria.',
+          '. Ihre Diagramme bleiben in der Galerie; die Kriterien stehen im FAQ unter <em>Kurve schwankt / Kurve unsicher</em>.');
 }
 
 // Region filter for the three ranking tabs (#336). No new taxonomy: the
@@ -9877,6 +9893,13 @@ function rankRegionOf(country){
   return map[c] || map[rankRegionBase(c)] || 'Other';
 }
 
+// Display-only German for ranking cells ("shows no transition", "6y 3m",
+// "1.23 pp/year"); CSV exports keep the English text.
+function rankCellText(t){
+  if (!t || !(window.__bevLang && window.__bevLang() === 'de')) return t;
+  if (t === 'shows no transition') return 'kein Umstieg';
+  return String(t).replace(/\b(\d+)y\b/, '$1\u00A0J.').replace(/\b(\d+)m\b/, '$1\u00A0M.').replace(' pp/year', ' Pp./Jahr');
+}
 function rankMonthLabel(key){
   if (typeof window.__bevMonthLabel === 'function') {
     const label = window.__bevMonthLabel(key);
@@ -10747,7 +10770,7 @@ function enhanceMultiSelect(sel){
   function variantLabelOf(c){
     if (!c) return 'New Cars';
     if (c.variant_label) return c.variant_label;
-    if (typeof displayLabelFromBase === 'function') return displayLabelFromBase(c.variant || 'Whole');
+    if (typeof variantUiLabel === 'function') return variantUiLabel(c.variant || 'Whole');
     return c.variant || 'New Cars';
   }
   function tagCountryOf(c){
@@ -10947,10 +10970,10 @@ function enhanceMultiSelect(sel){
       const unit = selectedVariants().size === 1 && selectedVariants().has('whole') ? 'countr' : 'series';
       note.textContent = nLag
         ? (unit === 'countr'
-            ? (nLag + (nLag === 1 ? ' country uses an earlier full window, shown with its date.'
-                                  : ' countries use an earlier full window, shown with their date.'))
-            : (nLag + (nLag === 1 ? ' series uses an earlier full window, shown with its date.'
-                                  : ' series use an earlier full window, shown with their date.')))
+            ? (nLag + (nLag === 1 ? bevTr(' country uses an earlier full window, shown with its date.', ' Land hat noch keine vollen zwölf Monate bis hierhin; es zeigt das letzte volle Fenster mit Datum.')
+                                  : bevTr(' countries use an earlier full window, shown with their date.', ' Länder haben noch keine vollen zwölf Monate bis hierhin; sie zeigen das letzte volle Fenster mit Datum.')))
+            : (nLag + (nLag === 1 ? bevTr(' series uses an earlier full window, shown with its date.', ' Reihe hat noch keine vollen zwölf Monate bis hierhin; sie zeigt das letzte volle Fenster mit Datum.')
+                                  : bevTr(' series use an earlier full window, shown with their date.', ' Reihen haben noch keine vollen zwölf Monate bis hierhin; sie zeigen das letzte volle Fenster mit Datum.'))))
         : '';
     }
   }
@@ -10982,7 +11005,7 @@ function enhanceMultiSelect(sel){
       body += '<p>' + escPolicy(incentive);
       if (rec.url && rec.source) body += ' <a href="' + escPolicy(rec.url) + '" target="_blank" rel="noopener">' + escPolicy(rec.source) + '</a>';
       else if (rec.source) body += ' (' + escPolicy(rec.source) + ')';
-      if (rec.as_of) body += ' <span class="sh-policy-asof">As of ' + escPolicy(rec.as_of) + '</span>';
+      if (rec.as_of) body += ' <span class="sh-policy-asof">' + bevTr('As of ', 'Stand ') + escPolicy(rec.as_of) + '</span>';
       body += '</p>';
     } else {
       body += '<p>' + bevTr('Incentives: unknown.', 'Förderung: noch unbekannt.') + '</p>';
@@ -11010,7 +11033,7 @@ function enhanceMultiSelect(sel){
       const compact = (typeof compactVariantLabel === 'function')
         ? compactVariantLabel(vkey, [...selectedVariants()])
         : variantLabelOf(r.c);
-      const more = (asOf ? 'As of ' + asOf : '');
+      const more = (asOf ? bevTr('As of ', 'Stand ') + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
       // "est." when this window's BEV holds an estimated part (shares.json `est`
       // ranges of window ends, from the CSV notes "BEV incl. est. N").
@@ -11051,7 +11074,7 @@ function enhanceMultiSelect(sel){
         if (src && src.ok) aggNote = src.note;
       }
     }
-    const aria = 'Trailing-12-month battery-electric share of ' + classPhrase();
+    const aria = bevTr('Trailing-12-month battery-electric share of ', 'Elektroanteil der letzten 12 Monate: ') + classPhrase();
     mount.innerHTML = '<table class="tablecard__table rank-table" aria-label="' + esc(aria) + '"><thead><tr>'
       + '<th class="rank-num sh-num" scope="col">#</th>'
       + th('country', '', bevTr('Country', 'Land'))
@@ -11126,7 +11149,7 @@ function enhanceMultiSelect(sel){
     }
     if (mode === 'obs'){
       addMark(months[0], months[0].slice(0, 4), 'start');
-      addMark(latest, 'latest', 'latest');
+      addMark(latest, bevTr('latest', 'aktuell'), 'latest');
     } else {
       addMark(months[0], monthLabel(months[0]), 'start');
       addMark('2030-01', '2030', '');
@@ -11197,7 +11220,7 @@ function enhanceMultiSelect(sel){
       if (!k || seen.has(k)) return;
       if (typeof isHiddenLeftoverVariant === 'function' && isHiddenLeftoverVariant(k)) return;
       seen.add(k);
-      items.push({ key: k, label: variantLabelOf(c) });
+      items.push({ key: k, label: bevTr(variantLabelOf(c), VARIANT_DISPLAY_DE[k]) });
     });
     items.sort((a, b) => (a.key === 'whole' ? 0 : 1) - (b.key === 'whole' ? 0 : 1) || a.label.localeCompare(b.label));
     sel.innerHTML = '';
@@ -11465,7 +11488,7 @@ function renderThresholds(csvText){
 
         const opt = document.createElement('option');
         opt.value = canonical;
-        opt.textContent = displayLabelFromBase(base);
+        opt.textContent = variantUiLabel(base);
 
         if(canonical === 'whole') opt.selected = true;
         sel.appendChild(opt);
@@ -11580,13 +11603,13 @@ function renderThresholds(csvText){
 function headerHTML(){
   return `<thead><tr>
     <th class="rank-num num">#</th>
-    <th class="sortable" data-key="country">Country</th>
+    <th class="sortable" data-key="country">${bevTr('Country', 'Land')}</th>
     <th class="sortable rank-col-point" data-key="val20">20%</th>
     <th class="sortable" data-key="val50">50%</th>
     <th class="sortable rank-col-point" data-key="val80">80%</th>
-    <th class="sortable rank-col-secondary" data-key="custom">Custom</th>
-    <th class="sortable rank-col-secondary" data-key="data_per">Data per</th>
-    <th class="sortable rank-col-secondary" data-key="variant">Variant</th>
+    <th class="sortable rank-col-secondary" data-key="custom">${bevTr('Custom', 'Eigener Wert')}</th>
+    <th class="sortable rank-col-secondary" data-key="data_per">${bevTr('Data per', 'Daten bis')}</th>
+    <th class="sortable rank-col-secondary" data-key="variant">${bevTr('Variant', 'Klasse')}</th>
     <th class="col-tags">Tags</th>
   </tr></thead>`;
 }
@@ -11603,7 +11626,7 @@ function tdWithClass(text, ts, is80 = false, extraCls = '', label = ''){
   }
   const cls = bits.filter(Boolean).join(' ');
   const lab = label ? ` data-label="${label}"` : '';
-  const shown = (text && text !== '—' && text !== 'shows no transition') ? rankNbsp(text) : text;
+  const shown = (text && text !== '—' && text !== 'shows no transition') ? rankNbsp(text) : rankCellText(text);
   return `<td${cls ? ` class="${cls}"` : ''}${lab}>${shown}</td>`;
 }
 
@@ -11614,8 +11637,8 @@ function bodyHTML(){
     const v = String(r.variant || '').trim();
     const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
     const more = [
-      r.custom && r.custom !== '—' ? 'Custom · ' + r.custom : '',
-      r.data_per ? 'As of ' + rankMonthLabel(r.data_per) : '',
+      r.custom && r.custom !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.custom) : '',
+      r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : '',
       (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals()) : ''
     ].filter(Boolean).join(' · ');
     return `<tr data-country="${escapeHtml(r.country)}">
@@ -11624,7 +11647,7 @@ function bodyHTML(){
     ${tdWithClass(r.val20, r._v20, false, 'rank-col-point', '20%')}
     ${tdWithClass(r.val50, r._v50, false, '', '50%')}
     ${tdWithClass(r.val80, r._v80, true, 'rank-col-point', '80%')}
-    ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', 'Custom')}
+    ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', bevTr('Custom', 'Eigener Wert'))}
     <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
     <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals())}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
@@ -11715,7 +11738,7 @@ function copyToClipboard(text){
   navigator.clipboard.writeText(text).then(()=>{
     const btn = document.getElementById('copyCsv');
     const old = btn.textContent;
-    btn.textContent = 'Copied ✓';
+    btn.textContent = bevTr('Copied ✓', 'Kopiert ✓');
     setTimeout(()=>btn.textContent = old, 1200);
   });
 }
@@ -11766,7 +11789,7 @@ renderTable();
   }
   function yx(r,y){ const v1=normNumber(r.v1), v2=normNumber(r.v2), t0=getT0Years(r); const res=inv_x_years(y,v1,v2,t0); return (res&&isFinite(res.x))?res.x:NaN; }
   function fmtYearsMonths(dYears){ if(!isFinite(dYears)) return '—'; const totalM=Math.round(Math.abs(dYears)*12); const years=Math.floor(totalM/12); const months=totalM%12; const parts=[]; if(years) parts.push(`${years}y`); if(months||!years) parts.push(`${months}m`); return parts.join(' ');}
-  function makeVariantOptions(rows){ const rawBases=new Set(); rows.forEach(r=>{ const p=extractVariantParts(r.variant||''); if(p.base) rawBases.add(p.base); }); const sel=document.getElementById('variantMultiD'); sel.innerHTML=''; const seen=new Set(); [...rawBases].sort((a,b)=>a.localeCompare(b)).forEach(base=>{ const canon=normalizeBase(base); if(!canon||seen.has(canon)) return; if(isHiddenLeftoverVariant(canon)||isHiddenLeftoverVariant(base)) return; seen.add(canon); const opt=document.createElement('option'); opt.value=canon; opt.textContent=displayLabelFromBase(base); if(canon==='whole') opt.selected=true; sel.appendChild(opt); }); enhanceMultiSelect(sel); }
+  function makeVariantOptions(rows){ const rawBases=new Set(); rows.forEach(r=>{ const p=extractVariantParts(r.variant||''); if(p.base) rawBases.add(p.base); }); const sel=document.getElementById('variantMultiD'); sel.innerHTML=''; const seen=new Set(); [...rawBases].sort((a,b)=>a.localeCompare(b)).forEach(base=>{ const canon=normalizeBase(base); if(!canon||seen.has(canon)) return; if(isHiddenLeftoverVariant(canon)||isHiddenLeftoverVariant(base)) return; seen.add(canon); const opt=document.createElement('option'); opt.value=canon; opt.textContent=variantUiLabel(base); if(canon==='whole') opt.selected=true; sel.appendChild(opt); }); enhanceMultiSelect(sel); }
   function computeDurations(rows){ const fromPct=Math.max(1,Math.min(98,Number(document.getElementById('customFrom').value)||25)); const toPct=Math.max(fromPct+1,Math.min(99,Number(document.getElementById('customTo').value)||75)); function normDur(d){ if(!isFinite(d)) return {text:'—',val:null}; return {text:fmtYearsMonths(d),val:d}; } const NO_TRANS='shows no transition'; return rows.filter(r=>!rowIsUnreliableFit(r)).map(r=>{ const noTransition = rowHasNoTransition(r); const x10=yx(r,0.10), x20=yx(r,0.20), x80=yx(r,0.80), x90=yx(r,0.90); const xf=yx(r,fromPct/100), xt=yx(r,toPct/100); const d2080=normDur(x80-x20); const d1090=normDur(x90-x10); const dC=normDur(xt-xf); const sNum=slopeAtInflection(r.v1,r.v2); const speedText = noTransition ? NO_TRANS : (isFinite(sNum)?((sNum*100).toFixed(2)+' pp/year'):'—'); const speedVal  = (noTransition || !isFinite(sNum)) ? null : sNum; const p=extractVariantParts(r.variant||''); return { country:r.country||'', variant:r.variant||'', variantBaseCanonical:normalizeBase(p.base||''), d2080_text:noTransition?NO_TRANS:d2080.text,_d2080:noTransition?null:d2080.val, d1090_text:noTransition?NO_TRANS:d1090.text,_d1090:noTransition?null:d1090.val, dC_text:noTransition?NO_TRANS:dC.text,_dC:noTransition?null:dC.val, speed_text:speedText, _speed:speedVal, _noTrans:noTransition, data_per:getDataPer(r), _periodSort:Date.parse((getDataPer(r)||'')+'-01')||0 }; }); }
   function renderDurations(rows){
     const mount=document.getElementById('durationsMount'); const sel=document.getElementById('variantMultiD'); makeVariantOptions(rows);
@@ -11777,13 +11800,13 @@ renderTable();
     function sortNow(){ const arr=filtered(); arr.sort((a,b)=>{ const va=a[sortKey], vb=b[sortKey]; const aBad=(va==null||(typeof va==='number'&&!isFinite(va))); const bBad=(vb==null||(typeof vb==='number'&&!isFinite(vb))); if(aBad&&bBad) return 0; if(aBad) return 1; if(bBad) return -1; return va<vb?(sortAsc?-1:1):va>vb?(sortAsc?1:-1):0; }); return arr; }
     function head(){ return `<thead><tr>
       <th class="rank-num num">#</th>
-      <th class="sortable" data-k="country">Country</th>
+      <th class="sortable" data-k="country">${bevTr('Country', 'Land')}</th>
       <th class="sortable" data-k="_d2080">20→80%</th>
       <th class="sortable rank-col-secondary" data-k="_d1090">10→90%</th>
-      <th class="sortable rank-col-secondary" data-k="_dC">Custom</th>
-      <th class="sortable rank-col-secondary" data-k="_speed" title="Steepest slope of the fitted curve, in percentage points (pp) of BEV share per year — the speed at the inflection point.">Numerical speed</th>
-      <th class="sortable rank-col-secondary" data-k="_periodSort">Data per</th>
-      <th class="sortable rank-col-secondary" data-k="variant">Variant</th>
+      <th class="sortable rank-col-secondary" data-k="_dC">${bevTr('Custom', 'Eigener Wert')}</th>
+      <th class="sortable rank-col-secondary" data-k="_speed" title="${bevTr('Steepest slope of the fitted curve, in percentage points (pp) of BEV share per year — the speed at the inflection point.', 'Steilste Stelle der Kurve, in Prozentpunkten (Pp.) BEV-Anteil pro Jahr: das Tempo am Wendepunkt.')}">${bevTr('Numerical speed', 'Tempo')}</th>
+      <th class="sortable rank-col-secondary" data-k="_periodSort">${bevTr('Data per', 'Daten bis')}</th>
+      <th class="sortable rank-col-secondary" data-k="variant">${bevTr('Variant', 'Klasse')}</th>
       <th class="col-tags">Tags</th>
     </tr></thead>`; }
     function body(arr){ 
@@ -11791,18 +11814,18 @@ renderTable();
         const v = String(r.variant || '').trim();
         const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
         const more = [
-          r.d1090_text && r.d1090_text !== '—' ? '10→90% · ' + r.d1090_text : '',
-          r.dC_text && r.dC_text !== '—' ? 'Custom · ' + r.dC_text : '',
-          r.speed_text && r.speed_text !== '—' ? r.speed_text : '',
-          r.data_per ? 'As of ' + rankMonthLabel(r.data_per) : ''
+          r.d1090_text && r.d1090_text !== '—' ? '10→90% · ' + rankCellText(r.d1090_text) : '',
+          r.dC_text && r.dC_text !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.dC_text) : '',
+          r.speed_text && r.speed_text !== '—' ? rankCellText(r.speed_text) : '',
+          r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : ''
         ].filter(Boolean).join(' · ');
         return `<tr data-country="${escapeHtml(r.country)}">
         <td class="rank-num num">${i+1}</td>
         <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant))}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
-        <td class="rank-date" data-label="20→80%">${rankNbsp(r.d2080_text)}</td>
-        <td class="rank-col-secondary rank-date" data-label="10→90%">${rankNbsp(r.d1090_text)}</td>
-        <td class="rank-col-secondary rank-date" data-label="Custom">${rankNbsp(r.dC_text)}</td>
-        <td class="rank-col-secondary rank-date" data-label="Speed">${rankNbsp(r.speed_text)}</td>
+        <td class="rank-date" data-label="20→80%">${rankNbsp(rankCellText(r.d2080_text))}</td>
+        <td class="rank-col-secondary rank-date" data-label="10→90%">${rankNbsp(rankCellText(r.d1090_text))}</td>
+        <td class="rank-col-secondary rank-date" data-label="${bevTr('Custom', 'Eigener Wert')}">${rankNbsp(rankCellText(r.dC_text))}</td>
+        <td class="rank-col-secondary rank-date" data-label="${bevTr('Speed', 'Tempo')}">${rankNbsp(rankCellText(r.speed_text))}</td>
         <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
         <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()])}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
@@ -11824,7 +11847,7 @@ renderTable();
     function download(filename,text,mime){ const blob=new Blob([text],{type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},0); }
     document.getElementById('exportDurCsv').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),','); download('bev_durations.csv',csv,'text/csv;charset=utf-8'); });
     document.getElementById('exportDurCsvEU').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),';'); download('bev_durations_eu.csv',csv,'text/csv;charset=utf-8'); });
-    document.getElementById('copyDurCsv').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),','); if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(csv).then(()=>{ const btn=document.getElementById('copyDurCsv'); const old=btn.textContent; btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent=old,1200); }); } });
+    document.getElementById('copyDurCsv').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),','); if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(csv).then(()=>{ const btn=document.getElementById('copyDurCsv'); const old=btn.textContent; btn.textContent=bevTr('Copied ✓', 'Kopiert ✓'); setTimeout(()=>btn.textContent=old,1200); }); } });
     draw();
   }
   document.addEventListener('DOMContentLoaded',()=>{ loadParams().then(rows=>renderDurations(rows)).catch(err=>{ const m=document.getElementById('durationsMount'); m.classList.remove('tablecard'); m.innerHTML='<div class="error">'+((err&&err.message)||'Failed to load params.csv')+'</div>'; }); });
@@ -11919,7 +11942,7 @@ renderTable();
       if(isHiddenLeftoverVariant(canon)||isHiddenLeftoverVariant(base)) return;
       seen.add(canon);
       const opt=document.createElement('option');
-      opt.value=canon; opt.textContent=displayLabelFromBase(base);
+      opt.value=canon; opt.textContent=variantUiLabel(base);
       if(canon==='whole') opt.selected=true;
       sel.appendChild(opt);
     });
@@ -11981,8 +12004,8 @@ renderTable();
     const years=Math.floor(totalM/12);
     const months=totalM%12;
     const parts=[];
-    if(years) parts.push(years+'y');
-    if(months||!years) parts.push(months+'m');
+    if(years) parts.push(years+bevTr('y', '\u00A0J.'));
+    if(months||!years) parts.push(months+bevTr('m', '\u00A0M.'));
     return parts.join('\u00A0');
   }
   // Short suffix per variant — avoids the "Finland (New Cars (Private))"
@@ -12086,7 +12109,7 @@ renderTable();
     mount.innerHTML='';
     mount.classList.add('tablecard');
     if(!rows.length){
-      mount.innerHTML='<div style="padding:14px">No rows match — adjust the variant or region filter.</div>';
+      mount.innerHTML='<div style="padding:14px">'+bevTr('No rows match — adjust the variant or region filter.', 'Keine Zeilen. Ändere die Fahrzeugklasse oder die Region.')+'</div>';
       return;
     }
     const sorted=sortRows(rows, opts.sortKey);
@@ -12119,13 +12142,13 @@ renderTable();
     const axisHead = axisHtml(10);
     const head = '<thead><tr>'
       + '<th class="rank-num num">#</th>'
-      + '<th class="sortable" data-k="country">Country</th>'
-      + '<th class="speed-interval">Interval'+axisHead+'</th>'
-      + '<th class="sortable rank-date rank-col-secondary" data-k="start">From</th>'
-      + '<th class="sortable rank-date rank-col-secondary" data-k="mid">Mid</th>'
-      + '<th class="sortable rank-date rank-col-secondary" data-k="end">To</th>'
-      + '<th class="sortable rank-date rank-col-secondary" data-k="duration">Duration</th>'
-      + '<th class="rank-col-secondary">Variant</th>'
+      + '<th class="sortable" data-k="country">'+bevTr('Country', 'Land')+'</th>'
+      + '<th class="speed-interval">'+bevTr('Interval', 'Zeitraum')+axisHead+'</th>'
+      + '<th class="sortable rank-date rank-col-secondary" data-k="start">'+bevTr('From', 'Von')+'</th>'
+      + '<th class="sortable rank-date rank-col-secondary" data-k="mid">'+bevTr('Mid', 'Mitte')+'</th>'
+      + '<th class="sortable rank-date rank-col-secondary" data-k="end">'+bevTr('To', 'Bis')+'</th>'
+      + '<th class="sortable rank-date rank-col-secondary" data-k="duration">'+bevTr('Duration', 'Dauer')+'</th>'
+      + '<th class="rank-col-secondary">'+bevTr('Variant', 'Klasse')+'</th>'
       + '<th class="col-tags">Tags</th>'
       + '</tr></thead>';
     const body = '<tbody>' + sorted.map((d,i) => {
@@ -12143,9 +12166,9 @@ renderTable();
       const tagKey = (!v || v.toLowerCase()==='whole') ? d.country : (d.country+' ('+v+')');
       const compact = compactVariantLabel(d.baseCanon||d.variant, canons);
       const more = [
-        'From '+fmtYearMonth(d.yStart),
-        'mid '+fmtYearMonth(d.yMid),
-        'to '+fmtYearMonth(d.yEnd)+(truncated?' (continues)':''),
+        bevTr('From ', 'Von ')+fmtYearMonth(d.yStart),
+        bevTr('mid ', 'Mitte ')+fmtYearMonth(d.yMid),
+        bevTr('to ', 'bis ')+fmtYearMonth(d.yEnd)+(truncated?bevTr(' (continues)', ' (läuft weiter)'):''),
         fmtDurationYears(d.duration)
       ].join(' · ');
       return '<tr data-country="'+esc(d.country)+'">'
@@ -12153,15 +12176,15 @@ renderTable();
         + '<td>'+rankCountryCell(d.country, usedInWholeMark(d.country, d.baseCanon))
         + '<div class="rank-row-more">'+esc(more)+'</div></td>'
         + '<td class="speed-interval">'+track+'</td>'
-        + '<td class="rank-date rank-col-secondary" data-label="From">'+fmtYearMonth(d.yStart)+'</td>'
-        + '<td class="rank-date rank-col-secondary" data-label="Mid">'+fmtYearMonth(d.yMid)+'</td>'
-        + '<td class="rank-date rank-col-secondary" data-label="To">'+fmtYearMonth(d.yEnd)+(truncated?' ➜':'')+'</td>'
-        + '<td class="rank-date rank-col-secondary" data-label="Duration">'+fmtDurationYears(d.duration)+'</td>'
+        + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('From', 'Von')+'">'+fmtYearMonth(d.yStart)+'</td>'
+        + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('Mid', 'Mitte')+'">'+fmtYearMonth(d.yMid)+'</td>'
+        + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('To', 'Bis')+'">'+fmtYearMonth(d.yEnd)+(truncated?' ➜':'')+'</td>'
+        + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('Duration', 'Dauer')+'">'+fmtDurationYears(d.duration)+'</td>'
         + '<td class="rank-col-secondary rank-variant">'+esc(compact)+'</td>'
         + '<td class="col-tags"><div class="tag-stack" data-tag-country="'+esc(tagKey)+'"></div></td>'
         + '</tr>';
     }).join('') + '</tbody>';
-    mount.innerHTML = '<div class="speed-axis-wrap">'+axis+'</div><table class="tablecard__table rank-table" aria-label="Modelled transition interval from '+esc(String(opts.fromPct))+' to '+esc(String(opts.toPct))+' percent">'+head+body+'</table>';
+    mount.innerHTML = '<div class="speed-axis-wrap">'+axis+'</div><table class="tablecard__table rank-table" aria-label="'+bevTr('Modelled transition interval from '+esc(String(opts.fromPct))+' to '+esc(String(opts.toPct))+' percent', 'Umstiegszeitraum laut Modell von '+esc(String(opts.fromPct))+' bis '+esc(String(opts.toPct))+' Prozent')+'">'+head+body+'</table>';
     if (typeof window.__bevMarkRankHome === 'function') {
       try { window.__bevMarkRankHome(mount); } catch (e) {}
     }
@@ -12848,7 +12871,7 @@ function marketBucket(rows, vars, test){
         o.dataset.search = SEARCH_ALIASES[c];
       sel.appendChild(o);
     });
-    enhanceCountryMultiSelect(sel, { placeholder: 'Search countries', searchLabel: 'Search countries', regions: true });
+    enhanceCountryMultiSelect(sel, { placeholder: bevTr('Search countries', 'Länder suchen'), searchLabel: bevTr('Search countries', 'Länder suchen'), regions: true });
     // Manual country / region-chip edits: drop a Quick group that no longer
     // matches so the dropdown cannot keep advertising World/Europe falsely.
     sel.addEventListener('change', () => {
@@ -15618,7 +15641,7 @@ function populateFleetCountries() {
     sel.appendChild(opt);
   });
 
-  enhanceCountryMultiSelect(sel, { placeholder: 'Search fleet countries', searchLabel: 'Search fleet countries', regions: true });
+  enhanceCountryMultiSelect(sel, { placeholder: bevTr('Search fleet countries', 'Länder im Bestand suchen'), searchLabel: bevTr('Search fleet countries', 'Länder im Bestand suchen'), regions: true });
   syncFleetVariantUI();
   sel.dispatchEvent(new Event('change', { bubbles: true }));
 
@@ -19634,7 +19657,8 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
   function monthName(p){
     var m=/^(\d{4})-(\d{2})$/.exec(p||'');
     if(!m) return p||'';
-    return new Date(+m[1], +m[2]-1, 1).toLocaleDateString(bevTr('en-US', 'de-DE'),{month:'long',year:'numeric'});
+    if (window.__bevLang() === 'de') return ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][+m[2]-1] + ' ' + m[1];
+    return new Date(+m[1], +m[2]-1, 1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
   }
   function monthShort(p){
     var m=/^(\d{4})-(\d{2})$/.exec(p||'');

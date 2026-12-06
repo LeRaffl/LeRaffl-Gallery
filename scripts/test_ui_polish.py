@@ -66,7 +66,7 @@ for rid in ("regionThr", "regionDur", "speedRegion"):
 check("fillRankRegionSelect default is All regions",
       '<option value="">All regions</option>' in H)
 check("Compare fill default option text is All regions",
-      "fillRegion.options[0].textContent = 'All regions'" in H)
+      "fillRegion.options[0].textContent = bevTr('All regions', 'Alle Regionen')" in H)
 check("no region-filter 'All countries' left in fillRankRegionSelect",
       "All countries</option><optgroup label=\"Continents\">" not in H)
 
