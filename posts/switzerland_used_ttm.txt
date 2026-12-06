@@ -1,10 +1,10 @@
 🇨🇭 Switzerland (Used) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+2.4pp  BEV   (7.9% → 10.3%)
-+3.9pp  PHEV  (4.0% → 7.9%)
-+0.7pp  HEV   (25.5% → 26.2%)
-−7.0pp  ICE   (62.6% → 55.6%)
+Dec24–Nov25  vs  Dec25–Nov26
++2.2pp  BEV   (8.3% → 10.5%)
++4.0pp  PHEV  (4.2% → 8.2%)
++1.0pp  HEV   (25.6% → 26.6%)
+−7.2pp  ICE   (61.9% → 54.7%)
 
-If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2031-01.
-If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2033-08.
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2030-08.
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2033-10.

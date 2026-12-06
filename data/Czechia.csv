@@ -189,3 +189,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2026-08,monthly,Whole,ACEA,1497.0,953.0,4762.0,7264.0,2746.0,496.0,17718.0,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf
 2026-09,monthly,Whole,ACEA,2141.0,920.0,4999.0,7466.0,3105.0,464.0,19095.0,https://www.acea.auto/files/Press_release_car_registrations_September_2026.pdf
 2026-10,monthly,Whole,ACEA,1820.0,1006.0,5031.0,7990.0,2987.0,530.0,19364.0,https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf
+2026-11,monthly,Whole,RSV (dataovozidlech.cz),1817.0,989.0,4761.0,7562.0,2827.0,571.0,18527.0,register count (BEV/PHEV/OTHERS/TOTAL); HEV/PETROL/DIESEL estimated from the 2026-10 ACEA split — replaced by ACEA's figures when they are published

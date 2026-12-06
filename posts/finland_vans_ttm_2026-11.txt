@@ -1,0 +1,8 @@
+🇫🇮 Finland (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.7pp  BEV   (17.6% → 18.3%)
++0.3pp  PHEV  (4.0% → 4.2%)
+−1.0pp  ICE   (78.5% → 77.5%)
+
+PHEV peaked at 4.9% in 2026-05 (declining for 6 months).
