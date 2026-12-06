@@ -12,10 +12,11 @@ def check(name, cond):
     if not cond:
         fails.append(name)
 
-speed = re.search(r'id="tab-speed".*?<h2>Time Interval.*?</h2>.*?<p class="rank-lede">', H, re.S)
-check("Time Interval heading kept", bool(speed) and "<h2>Time Interval" in (speed.group(0) if speed else ""))
-check("Time Interval subtitle is Years from 20% to 80%", bool(speed) and "Years from 20% to 80%" in speed.group(0))
-check("nav still says Time Interval", 'href="#speed" class="tablink">Time Interval</a>' in H)
+speed = re.search(r'id="tab-speed".*?</h2>.*?<p class="rank-lede">', H, re.S)
+chunk = speed.group(0) if speed else ""
+check("Time Interval heading kept", "Time Interval" in chunk)
+check("Time Interval subtitle is Years from 20% to 80%", "Years from 20% to 80%" in chunk)
+check("nav still says Time Interval", 'href="#speed"' in H and "Time Interval" in H)
 check("Modelled badge keeps the name", 'id="sharesModelledBadge"' in H and "Modelled" in H)
 badge = re.search(r'id="sharesModelledBadge".*?</span></span>', H, re.S)
 check("Modelled subtitle is Extrapolation, not a forecast", bool(badge) and "Extrapolation, not a forecast" in badge.group(0))

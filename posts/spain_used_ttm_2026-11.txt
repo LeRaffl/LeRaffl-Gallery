@@ -1,0 +1,9 @@
+🇪🇸 Spain (Used) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.8pp  BEV   (3.5% → 2.7%)
+−0.2pp  PHEV  (6.4% → 6.2%)
++0.9pp  HEV   (7.1% → 8.1%)
++0.0pp  ICE   (83.0% → 83.0%)
+
+PHEV peaked at 6.5% in 2026-03 (declining for 8 months).

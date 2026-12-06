@@ -70,6 +70,7 @@ many = {f"S{i}": "2026-11" for i in range(10)}
 check("data half names at most eight series", "and 2 more" in brn.data_half(many))
 cff = brn.citation("v2026.11", "2026-12-01")
 check("citation names the tag", "version: v2026.11" in cff and "not the moving branch" in cff)
+check("citation keeps both licences", "  - MIT\n" in cff and "  - CC-BY-4.0\n" in cff)
 
 bad = [n for n, ok in checks if not ok]
 print(f"{len(checks) - len(bad)}/{len(checks)} passed")
