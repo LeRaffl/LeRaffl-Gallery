@@ -50,6 +50,7 @@ const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Elemen
 let exportedBlob=null,replacedURL='';
 URL.createObjectURL=b=>{exportedBlob=b;return 'blob:test';};URL.revokeObjectURL=()=>{};
 const ctx={console,URL,URLSearchParams,Blob,Date,Math,Set,Map,BigInt,
+ bevTr:en=>en,regionLabel:r=>r,
  tok:(_n,f)=>f,btoa:s=>Buffer.from(s,'binary').toString('base64'),unescape,encodeURIComponent,
  setTimeout:f=>{f();return 0;},clearTimeout:()=>{},
  location:{href:'https://example.test/index.html',hash:'#not-active'},

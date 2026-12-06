@@ -17,7 +17,7 @@ const vm=require('node:vm'),assert=require('node:assert/strict');
 const elements=new Map();function el(id){if(!elements.has(id))elements.set(id,{value:'',children:[],appendChild(x){this.children.push(x)}});return elements.get(id)}
 let responders=[],added=0;
 const ctx={console,document:{getElementById:el,createElement:()=>({dataset:{}})},
- fetch:()=>new Promise(resolve=>responders.push(resolve)),sdMsg(){},sdAddRow(){added++},fmtInt:n=>String(n)};
+ fetch:()=>new Promise(resolve=>responders.push(resolve)),sdMsg(){},sdAddRow(){added++},fmtInt:n=>String(n),bevTr:en=>en};
 vm.createContext(ctx);vm.runInContext(SOURCE,ctx);const f=ctx.fe;
 const plain=x=>JSON.parse(JSON.stringify(x));let count=0;
 const csv='"period",time_interval,variant,source,BEV,FCEV,TOTAL,notes\r\n2026-12,monthly,Whole,"日本, <img src=x>",10,,100,"note, ""quote""\r\nnext"';

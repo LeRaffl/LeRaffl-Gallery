@@ -4785,8 +4785,8 @@ const VIEW_START_YEAR = 2015;
      existing periods (same variant) are corrected by overwrite. -->
 <section id="tab-submit" class="tab">
   <div class="container">
-    <h2>Submit Data</h2>
-    <p class="sd-help">
+    <h2 data-de="Daten beisteuern">Submit Data</h2>
+    <p class="sd-help" data-de="Trag einen neuen Monatswert ein oder korrigier einen bestehenden. Das Formular öffnet einen Pull Request auf die CSV des Landes in diesem Repository. Nach Prüfung und Merge werden die Diagramme neu erstellt, und deine Zahlen stehen ein paar Minuten später auf der Seite. Mehrere Zeilen (mehrere Monate oder Korrekturen) gehen in einer Einsendung.">
       Add a new monthly data point or correct an existing one. The form opens
       a pull request against the country's CSV in this repo, the maintainer
       reviews and merges, then triggers the render Action — your numbers
@@ -4796,16 +4796,16 @@ const VIEW_START_YEAR = 2015;
 
     <div class="sd-grid">
       <div class="sd-field">
-        <label for="sdCountry">Country</label>
+        <label for="sdCountry" data-de="Land">Country</label>
         <select id="sdCountry" class="country-field"></select>
       </div>
       <div class="sd-field">
-        <label for="sdVariant">Variant</label>
+        <label for="sdVariant" data-de="Fahrzeugklasse">Variant</label>
         <select id="sdVariant"></select>
       </div>
       <div class="sd-field">
-        <label for="sdSource">Source (URL or short name)</label>
-        <input id="sdSource" type="text" placeholder="e.g. KBA or kba.de/…" maxlength="200">
+        <label for="sdSource" data-de="Quelle (URL oder kurzer Name)">Source (URL or short name)</label>
+        <input id="sdSource" type="text" placeholder="e.g. KBA or kba.de/…" maxlength="200" data-de-placeholder="z. B. KBA oder kba.de/…">
         <div id="sdSourceHint" class="sd-help" style="margin-top:4px;font-size:.78em" hidden></div>
       </div>
     </div>
@@ -4813,10 +4813,10 @@ const VIEW_START_YEAR = 2015;
     <div class="sd-rows" id="sdRows"></div>
 
     <div class="sd-actions">
-      <button type="button" class="sd-add" id="sdAddRow">+ Add another month</button>
+      <button type="button" class="sd-add" id="sdAddRow" data-de="+ Weiteren Monat hinzufügen">+ Add another month</button>
       <span style="flex:1"></span>
-      <input id="sdAuthor" type="text" placeholder="Your name (optional)" maxlength="40" style="background:var(--bg);color:var(--text);border:1px solid var(--line-2);border-radius:2px;padding:8px 10px">
-      <button type="button" class="sd-submit" id="sdSubmit">Submit for review</button>
+      <input id="sdAuthor" type="text" placeholder="Your name (optional)" maxlength="40" style="background:var(--bg);color:var(--text);border:1px solid var(--line-2);border-radius:2px;padding:8px 10px" data-de-placeholder="Dein Name (optional)">
+      <button type="button" class="sd-submit" id="sdSubmit" data-de="Zur Prüfung einreichen">Submit for review</button>
     </div>
 
     <!-- Honeypot: hidden via inline style so casual scrapers fill it. -->
@@ -4830,8 +4830,8 @@ const VIEW_START_YEAR = 2015;
      Backed by a Cloudflare Worker that proxies the GitHub Issues API. -->
 <section id="tab-feedback" class="tab">
   <div class="container">
-    <h2>Feedback &amp; Questions</h2>
-    <p class="small" style="margin:0 0 14px;max-width:70ch">
+    <h2 data-de="Feedback &amp; Fragen">Feedback &amp; Questions</h2>
+    <p class="small" style="margin:0 0 14px;max-width:70ch" data-de="Einen Fehler gefunden? Eine Frage zu den Daten? Eine Idee, wie man etwas besser zeigen könnte? Schreib’s einfach hier rein, ganz ohne Konto. Antworten erscheinen direkt hier, für alle sichtbar.">
       Found a bug? Question about the data? Idea for how something could be
       shown better? Just let me know — no account required. Replies appear
       right here, visible to everyone.
@@ -4840,33 +4840,33 @@ const VIEW_START_YEAR = 2015;
     <div class="fb-toolbar">
       <button type="button" class="fb-new-btn" id="fbNewBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        New topic
+        <span data-de="Neues Thema">New topic</span>
       </button>
-      <input type="search" id="fbSearch" class="grow" placeholder="Search discussions…">
-      <select id="fbSort" title="Sort">
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-        <option value="most-commented">Most commented</option>
-        <option value="recently-answered">Recently answered</option>
+      <input type="search" id="fbSearch" class="grow" placeholder="Search discussions…" data-de-placeholder="Diskussionen durchsuchen…">
+      <select id="fbSort" title="Sort" data-de-title="Sortierung">
+        <option value="newest" data-de="Neueste zuerst">Newest first</option>
+        <option value="oldest" data-de="Älteste zuerst">Oldest first</option>
+        <option value="most-commented" data-de="Meiste Antworten">Most commented</option>
+        <option value="recently-answered" data-de="Zuletzt beantwortet">Recently answered</option>
       </select>
     </div>
 
     <div class="fb-filterbar" id="fbFilters">
-      <span class="fb-chip active" data-filter="cat"    data-value="all">All categories</span>
-      <span class="fb-chip"        data-filter="cat"    data-value="bug">🐛 Bug</span>
-      <span class="fb-chip"        data-filter="cat"    data-value="question">❓ Question</span>
-      <span class="fb-chip"        data-filter="cat"    data-value="idea">💡 Idea</span>
-      <span class="fb-chip"        data-filter="cat"    data-value="data">⚠️ Data error</span>
-      <span class="fb-chip"        data-filter="cat"    data-value="comment">💬 Comment</span>
+      <span class="fb-chip active" data-filter="cat"    data-value="all" data-de="Alle Kategorien">All categories</span>
+      <span class="fb-chip"        data-filter="cat"    data-value="bug" data-de="🐛 Fehler">🐛 Bug</span>
+      <span class="fb-chip"        data-filter="cat"    data-value="question" data-de="❓ Frage">❓ Question</span>
+      <span class="fb-chip"        data-filter="cat"    data-value="idea" data-de="💡 Idee">💡 Idea</span>
+      <span class="fb-chip"        data-filter="cat"    data-value="data" data-de="⚠️ Datenfehler">⚠️ Data error</span>
+      <span class="fb-chip"        data-filter="cat"    data-value="comment" data-de="💬 Kommentar">💬 Comment</span>
       <span style="width:1px;background:var(--line-3);margin:0 4px"></span>
-      <span class="fb-chip active" data-filter="status" data-value="all">All statuses</span>
-      <span class="fb-chip"        data-filter="status" data-value="open">Open</span>
-      <span class="fb-chip"        data-filter="status" data-value="answered">Answered</span>
-      <span class="fb-chip"        data-filter="status" data-value="resolved">Resolved</span>
+      <span class="fb-chip active" data-filter="status" data-value="all" data-de="Alle">All statuses</span>
+      <span class="fb-chip"        data-filter="status" data-value="open" data-de="Offen">Open</span>
+      <span class="fb-chip"        data-filter="status" data-value="answered" data-de="Beantwortet">Answered</span>
+      <span class="fb-chip"        data-filter="status" data-value="resolved" data-de="Erledigt">Resolved</span>
     </div>
 
     <div id="fbList" class="fb-list" aria-live="polite"></div>
-    <div id="fbEmpty" class="fb-empty" hidden>No discussions match your current filters.</div>
+    <div id="fbEmpty" class="fb-empty" hidden data-de="Keine Diskussion passt zu deinen Filtern.">No discussions match your current filters.</div>
   </div>
 </section>
 
@@ -4876,58 +4876,58 @@ const VIEW_START_YEAR = 2015;
 <dialog id="feedbackModal" aria-labelledby="fbModalTitle">
   <form class="fb-modal" id="fbForm" method="dialog">
     <header>
-      <h2 id="fbModalTitle">New topic</h2>
-      <button type="button" class="close-x" id="fbClose" aria-label="Close">✕</button>
+      <h2 id="fbModalTitle" data-de="Neues Thema">New topic</h2>
+      <button type="button" class="close-x" id="fbClose" aria-label="Close" data-de-aria="Schließen">✕</button>
     </header>
 
     <div class="fb-field">
-      <label>What is this about?</label>
+      <label data-de="Worum geht’s?">What is this about?</label>
       <div class="fb-catpicker" id="fbCatPicker">
-        <label><input type="radio" name="category" value="question" checked><span class="cat-icon">❓</span>Question</label>
-        <label><input type="radio" name="category" value="bug"><span class="cat-icon">🐛</span>Bug</label>
-        <label><input type="radio" name="category" value="data"><span class="cat-icon">⚠️</span>Data error</label>
-        <label><input type="radio" name="category" value="idea"><span class="cat-icon">💡</span>Idea</label>
-        <label><input type="radio" name="category" value="comment"><span class="cat-icon">💬</span>Comment</label>
+        <label><input type="radio" name="category" value="question" checked><span class="cat-icon">❓</span><span data-de="Frage">Question</span></label>
+        <label><input type="radio" name="category" value="bug"><span class="cat-icon">🐛</span><span data-de="Fehler">Bug</span></label>
+        <label><input type="radio" name="category" value="data"><span class="cat-icon">⚠️</span><span data-de="Datenfehler">Data error</span></label>
+        <label><input type="radio" name="category" value="idea"><span class="cat-icon">💡</span><span data-de="Idee">Idea</span></label>
+        <label><input type="radio" name="category" value="comment"><span class="cat-icon">💬</span><span data-de="Kommentar">Comment</span></label>
       </div>
     </div>
 
     <div class="fb-field">
-      <label for="fbTitle">Title</label>
-      <input type="text" id="fbTitle" name="title" maxlength="120" required autocomplete="off" placeholder="Short, descriptive title">
+      <label for="fbTitle" data-de="Titel">Title</label>
+      <input type="text" id="fbTitle" name="title" maxlength="120" required autocomplete="off" placeholder="Short, descriptive title" data-de-placeholder="Kurzer, treffender Titel">
       <div class="fb-similar" id="fbSimilar" hidden>
-        <div class="fb-similar-title">Similar topics — maybe already covered?</div>
+        <div class="fb-similar-title" data-de="Ähnliche Themen – vielleicht schon beantwortet?">Similar topics — maybe already covered?</div>
         <div id="fbSimilarList"></div>
       </div>
     </div>
 
     <div class="fb-field">
-      <label for="fbBody">Description</label>
-      <textarea id="fbBody" name="body" maxlength="4000" required placeholder="What did you see? What did you expect? The more specific, the faster I can help."></textarea>
-      <span class="hint">Markdown supported. Max. 4,000 characters.</span>
+      <label for="fbBody" data-de="Beschreibung">Description</label>
+      <textarea id="fbBody" name="body" maxlength="4000" required placeholder="What did you see? What did you expect? The more specific, the faster I can help." data-de-placeholder="Was hast du gesehen? Was hast du erwartet? Je genauer, desto schneller kann ich helfen."></textarea>
+      <span class="hint" data-de="Markdown geht. Höchstens 4.000 Zeichen.">Markdown supported. Max. 4,000 characters.</span>
     </div>
 
     <div class="fb-field">
-      <label>Screenshot (optional)</label>
+      <label data-de="Screenshot (optional)">Screenshot (optional)</label>
       <div class="fb-image-drop" id="fbImageDrop">
         <input type="file" id="fbImageInput" name="image" accept="image/png,image/jpeg,image/gif,image/webp" tabindex="-1">
-        <div class="fb-image-drop-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Drag &amp; drop or click to attach (PNG, JPG, GIF, WebP · max 2 MB)</div>
+        <div class="fb-image-drop-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-de="Hierher ziehen oder klicken (PNG, JPG, GIF, WebP · max. 2 MB)">Drag &amp; drop or click to attach (PNG, JPG, GIF, WebP · max 2 MB)</span></div>
       </div>
       <div class="fb-image-preview" id="fbImagePreview" hidden>
         <img id="fbImagePreviewImg" alt="">
         <span class="fb-image-preview-name" id="fbImagePreviewName"></span>
-        <button type="button" class="fb-image-remove" id="fbImageRemove" aria-label="Remove image">✕</button>
+        <button type="button" class="fb-image-remove" id="fbImageRemove" aria-label="Remove image" data-de-aria="Bild entfernen">✕</button>
       </div>
     </div>
 
     <div class="fb-field">
-      <label for="fbAuthor">Your name (optional)</label>
-      <input type="text" id="fbAuthor" name="author" maxlength="40" autocomplete="off" placeholder="Leave blank → 'Anonymous'">
+      <label for="fbAuthor" data-de="Dein Name (optional)">Your name (optional)</label>
+      <input type="text" id="fbAuthor" name="author" maxlength="40" autocomplete="off" placeholder="Leave blank → 'Anonymous'" data-de-placeholder="Leer lassen → 'Anonymous'">
     </div>
 
     <div class="fb-field">
-      <label>Captured context</label>
+      <label data-de="Mitgeschickter Kontext">Captured context</label>
       <details class="fb-ctx-preview">
-        <summary id="fbCtxSummary">Tab, filters, current settings… (show)</summary>
+        <summary id="fbCtxSummary" data-de="Tab, Filter, aktuelle Einstellungen… (anzeigen)">Tab, filters, current settings… (show)</summary>
         <pre id="fbCtxJson"></pre>
       </details>
     </div>
@@ -4935,7 +4935,7 @@ const VIEW_START_YEAR = 2015;
     <div class="fb-captcha">
       <label for="fbCaptcha" id="fbCaptchaQuestion">Quick math: … = ?</label>
       <input type="text" id="fbCaptcha" name="captcha" inputmode="numeric" autocomplete="off" required>
-      <span class="hint" style="flex:1">Spam guard, no tracking.</span>
+      <span class="hint" style="flex:1" data-de="Gegen Spam, kein Tracking.">Spam guard, no tracking.</span>
     </div>
 
     <!-- Honeypot: visually hidden via CSS; aria-hidden so screen readers
@@ -4947,23 +4947,23 @@ const VIEW_START_YEAR = 2015;
     </div>
 
     <div class="fb-privacy">
-      <strong>Heads up:</strong> Your submission is displayed <strong>publicly</strong>
+      <span data-de-html="<strong>Achtung:</strong> Dein Beitrag erscheint <strong>öffentlich</strong> auf der Seite und lässt sich danach nicht mehr bearbeiten. Bitte keine persönlichen Daten, E-Mail-Adressen oder Ähnliches."><strong>Heads up:</strong> Your submission is displayed <strong>publicly</strong>
       on the site and cannot be edited after posting. Please do not include
-      personal data, email addresses, or similar.
+      personal data, email addresses, or similar.</span>
     </div>
 
     <div class="fb-error" id="fbError"></div>
 
     <div class="fb-modal-actions">
-      <button type="button" class="btn-cancel" id="fbCancel">Cancel</button>
-      <button type="submit" class="btn-submit" id="fbSubmit">Submit</button>
+      <button type="button" class="btn-cancel" id="fbCancel" data-de="Abbrechen">Cancel</button>
+      <button type="submit" class="btn-submit" id="fbSubmit" data-de="Absenden">Submit</button>
     </div>
   </form>
 </dialog>
 
 <!-- Global entry point. Always visible, opens the modal without any
      pre-captured context (user describes where the issue is in free text). -->
-<button type="button" class="fb-fab" id="fbFab" title="Give feedback">
+<button type="button" class="fb-fab" id="fbFab" title="Give feedback" data-de-title="Feedback geben">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   <span class="fb-fab-label">Feedback</span>
 </button>
@@ -5103,7 +5103,7 @@ const VIEW_START_YEAR = 2015;
 
 <section id="tab-sources" class="tab">
   <div class="container">
-    <h2>Sources
+    <h2><span data-de="Quellen">Sources</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
         <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
         <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
@@ -5112,27 +5112,27 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
-    <p class="rank-lede">Where each country's figures come from, when they arrive, and how they are counted.</p>
+    <p class="rank-lede" data-de="Woher die Zahlen jedes Landes kommen, wann sie eintreffen und wie gezählt wird.">Where each country's figures come from, when they arrive, and how they are counted.</p>
     <div class="toolbar">
       <div class="field">
-        <label for="sourcesSearch">Search</label>
-        <input id="sourcesSearch" type="search" placeholder="Country or source" autocomplete="off">
+        <label for="sourcesSearch" data-de="Suche">Search</label>
+        <input id="sourcesSearch" type="search" placeholder="Country or source" autocomplete="off" data-de-placeholder="Land oder Quelle">
       </div>
       <div class="field">
-        <label for="sourcesSort">Sort</label>
+        <label for="sourcesSort" data-de="Sortierung">Sort</label>
         <select id="sourcesSort">
-          <option value="country">Country A–Z</option>
-          <option value="latest">Newest data first</option>
-          <option value="updated">Most recently fetched</option>
-          <option value="status">Needs attention first</option>
+          <option value="country" data-de="Land A–Z">Country A–Z</option>
+          <option value="latest" data-de="Neueste Daten zuerst">Newest data first</option>
+          <option value="updated" data-de="Zuletzt abgerufen zuerst">Most recently fetched</option>
+          <option value="status" data-de="Auffällige zuerst">Needs attention first</option>
         </select>
       </div>
     </div>
     <p class="src-hub-count" id="sourcesHubCount"></p>
     <div id="sourcesHub" class="src-hub"></div>
     <p class="src-hub-links">
-      <a href="sources/">All source pages</a>
-      <a href="#schedule">Data freshness</a>
+      <a href="sources/" data-de="Alle Quellenseiten (auf Englisch)">All source pages</a>
+      <a href="#schedule" data-de="Datenstand">Data freshness</a>
     </p>
   </div>
 </section>
@@ -5276,7 +5276,7 @@ const VIEW_START_YEAR = 2015;
   <!-- DATA FRESHNESS TAB -->
   <section id="tab-schedule" class="tab">
     <div class="container">
-      <h2>Data freshness
+      <h2><span data-de="Datenstand">Data freshness</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"schedule"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
@@ -5285,7 +5285,7 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
-      <p class="small" style="max-width:820px">
+      <p class="small" style="max-width:820px" data-de-html="Bis zu welchem Monat die Daten jedes Landes reichen, wann zuletzt etwas kam und wann der nächste Wert fällig ist. <strong>Fällig</strong> und <strong>überfällig</strong> richten sich nach dem Zeitfenster, in dem die Quelle selbst veröffentlicht, also den Tagen, an denen unser Abruf nachschaut. Ein Land wird also nie markiert, bevor die Quelle überhaupt etwas herausgegeben hat. Von Hand gepflegte Quellen haben kein solches Fenster; sie stehen als <strong>von Hand</strong> da und werden nicht bewertet.">
         Which month each country's data currently runs to, when it last arrived, and
         when the next point is due. <strong>Due</strong> and <strong>late</strong> are
         measured against the source's own publication window — the days our fetcher
@@ -5298,17 +5298,17 @@ const VIEW_START_YEAR = 2015;
 
       <div class="toolbar">
         <div class="field" style="min-width:240px">
-          <label for="schedSearch">Search country</label>
-          <input id="schedSearch" type="search" placeholder="e.g. Norway">
+          <label for="schedSearch" data-de="Land suchen">Search country</label>
+          <input id="schedSearch" type="search" placeholder="e.g. Norway" data-de-placeholder="z. B. Norwegen">
         </div>
         <div class="field">
           <label for="schedSort" data-de="Sortieren nach">Sort by</label>
           <select id="schedSort">
-            <option value="status">Needs attention first</option>
-            <option value="country">Country A–Z</option>
-            <option value="latest">Newest data first</option>
-            <option value="oldest">Oldest data first</option>
-            <option value="updated">Most recently updated</option>
+            <option value="status" data-de="Auffällige zuerst">Needs attention first</option>
+            <option value="country" data-de="Land A–Z">Country A–Z</option>
+            <option value="latest" data-de="Neueste Daten zuerst">Newest data first</option>
+            <option value="oldest" data-de="Älteste Daten zuerst">Oldest data first</option>
+            <option value="updated" data-de="Zuletzt aktualisiert zuerst">Most recently updated</option>
           </select>
         </div>
         <div class="spacer"></div>
@@ -5316,12 +5316,12 @@ const VIEW_START_YEAR = 2015;
     </div>
 
     <div class="container tablepad">
-      <div id="schedMount" class="tablecard"><div style="padding:14px">Loading <code>sources/schedule.json</code>…</div></div>
+      <div id="schedMount" class="tablecard"><div style="padding:14px" data-de-html="Lade <code>sources/schedule.json</code>…">Loading <code>sources/schedule.json</code>…</div></div>
     </div>
 
     <div class="container">
-      <h3 style="margin-top:26px">Calendar <span id="schedCalMonth" class="small" style="font-weight:400"></span></h3>
-      <p class="small" style="max-width:820px">
+      <h3 style="margin-top:26px"><span data-de="Kalender">Calendar</span> <span id="schedCalMonth" class="small" style="font-weight:400"></span></h3>
+      <p class="small" style="max-width:820px" data-de-html="Was wirklich angekommen ist und was fällig wird. Vergangene Tage zeigen, was tatsächlich kam: eine Flagge pro Land, dessen Diagramme an dem Tag neu erstellt wurden. Künftige Tage zeigen, wann sich das Veröffentlichungsfenster einer Quelle <em>öffnet</em>, also den frühesten Tag, an dem neue Zahlen kommen können. Der Abruf schaut danach weiter nach, das sind also Möglichkeiten, keine Versprechen. Klick auf einen Tag für Details oder auf eine Flagge, um die Diagramme des Landes zu öffnen. Der Länderfilter oben gilt auch hier.">
         What actually landed, and what is due. Past days show the drops that really
         happened — one flag per country whose charts were produced that day. Future
         days mark where each source's publication window <em>opens</em>, the earliest
@@ -5330,15 +5330,15 @@ const VIEW_START_YEAR = 2015;
         open that country's charts. The country filter above narrows this too.
       </p>
       <div class="sched-calbar">
-        <button type="button" class="btn sched-navbtn" id="schedCalPrev" aria-label="Previous month">‹</button>
-        <button type="button" class="btn sched-navbtn" id="schedCalToday">Today</button>
-        <button type="button" class="btn sched-navbtn" id="schedCalNext" aria-label="Next month">›</button>
+        <button type="button" class="btn sched-navbtn" id="schedCalPrev" aria-label="Previous month" data-de-aria="Vorheriger Monat">‹</button>
+        <button type="button" class="btn sched-navbtn" id="schedCalToday" data-de="Heute">Today</button>
+        <button type="button" class="btn sched-navbtn" id="schedCalNext" aria-label="Next month" data-de-aria="Nächster Monat">›</button>
         <span class="sched-callegend">
-          <span class="sched-chipk sched-chipk--done">landed</span>
-          <span class="sched-chipk sched-chipk--due">window opens</span>
+          <span class="sched-chipk sched-chipk--done" data-de="angekommen">landed</span>
+          <span class="sched-chipk sched-chipk--due" data-de="Fenster öffnet">window opens</span>
         </span>
       </div>
-      <div id="schedCalendar" class="sched-cal" role="grid" aria-label="Data arrival calendar"></div>
+      <div id="schedCalendar" class="sched-cal" role="grid" aria-label="Data arrival calendar" data-de-aria="Kalender der Datenlieferungen"></div>
       <div id="schedCalDetail" class="sched-caldetail" hidden></div>
     </div>
   </section>
@@ -5472,7 +5472,7 @@ const VIEW_START_YEAR = 2015;
   <!-- BUILDER TAB -->
 <section id="tab-builder" class="tab">
     <div class="container">
-      <h2>Builder
+      <h2><span data-de="Baukasten">Builder</span>
         <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
           <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
           <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
@@ -5556,7 +5556,7 @@ const VIEW_START_YEAR = 2015;
       </div>
       <div class="card builder-card">
         <div data-theme="light" id="builderPlot"></div>
-        <button class="btn chart-dl" onclick="downloadPlotlyChart('builderPlot','builder_chart.png')">↓ Download PNG</button>
+        <button class="btn chart-dl" onclick="downloadPlotlyChart('builderPlot','builder_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
       </div>
       <div id="builderDebug" class="small" style="margin-top:10px;opacity:.85"></div>
 
@@ -5627,13 +5627,13 @@ const VIEW_START_YEAR = 2015;
   <!-- Compare TAB -->
 <section id="tab-compare" class="tab">
   <div class="container">
-    <h2>Compare</h2>
-    <p class="rank-lede">
+    <h2 data-de="Vergleich">Compare</h2>
+    <p class="rank-lede" data-de="Die drei festen Reihen behalten ihre Beschriftung. Du kannst beliebig viele dazunehmen; ab der vierten gibt es nur noch die Kurven (keine Monatsstufen), und die Namen stehen im Tooltip.">
       Three pinned series keep their labels. Add as many more as you like — past three, only fitted curves (no monthly steps), extras named on hover.
     </p>
     <div class="toolbar settings-strip">
       <div class="field settings-block is-compact">
-        <label id="comparePowertrainLabel">Powertrain</label>
+        <label id="comparePowertrainLabel" data-de="Antrieb">Powertrain</label>
         <div class="settings-actions" role="group" aria-labelledby="comparePowertrainLabel">
           <label class="chip"><input type="radio" name="comparePowertrain" value="BEV" checked> BEV</label>
           <label class="chip"><input type="radio" name="comparePowertrain" value="ICE"> ICE</label>
@@ -5641,54 +5641,54 @@ const VIEW_START_YEAR = 2015;
         </div>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareVariant">Variant <span style="font-size:.85em">(groups)</span></label>
+        <label for="compareVariant" data-de-html="Fahrzeugklasse <span style='font-size:.85em'>(Gruppen)</span>">Variant <span style="font-size:.85em">(groups)</span></label>
         <select id="compareVariant">
-          <option value="whole" selected>&#x1F697;&nbsp;New Cars</option>
-          <option value="hdv">&#x1F69B;&nbsp;New Heavy Trucks</option>
-          <option value="vans">&#x1F690;&nbsp;New Vans</option>
-          <option value="buses">&#x1F68C;&nbsp;New Buses</option>
+          <option value="whole" selected data-de="&#x1F697;&nbsp;Neue Pkw">&#x1F697;&nbsp;New Cars</option>
+          <option value="hdv" data-de="&#x1F69B;&nbsp;Neue schwere Lkw">&#x1F69B;&nbsp;New Heavy Trucks</option>
+          <option value="vans" data-de="&#x1F690;&nbsp;Neue Transporter">&#x1F690;&nbsp;New Vans</option>
+          <option value="buses" data-de="&#x1F68C;&nbsp;Neue Busse">&#x1F68C;&nbsp;New Buses</option>
         </select>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareBand">Uncertainty band <a class="band-info" href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener" title="What the confidence, prediction and tolerance bands mean">ⓘ</a></label>
-        <select id="compareBand" title="Shaded band around the fitted BEV curve">
-          <option value="off">Off</option>
-          <option value="ci" selected>Confidence (CI)</option>
-          <option value="pi">Prediction (PI)</option>
-          <option value="ti">Tolerance (TI)</option>
+        <label for="compareBand"><span data-de="Unsicherheitsband">Uncertainty band</span> <a class="band-info" href="https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md" target="_blank" rel="noopener" title="What the confidence, prediction and tolerance bands mean" data-de-title="Was Konfidenz-, Prognose- und Toleranzband bedeuten (auf Englisch)">ⓘ</a></label>
+        <select id="compareBand" title="Shaded band around the fitted BEV curve" data-de-title="Schattiertes Band um die BEV-Kurve">
+          <option value="off" data-de="Aus">Off</option>
+          <option value="ci" selected data-de="Konfidenz (CI)">Confidence (CI)</option>
+          <option value="pi" data-de="Prognose (PI)">Prediction (PI)</option>
+          <option value="ti" data-de="Toleranz (TI)">Tolerance (TI)</option>
         </select>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareSlot1">Pin 1</label>
+        <label for="compareSlot1" data-de="Fest 1">Pin 1</label>
         <select id="compareSlot1" class="compare-slot country-field"></select>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareSlot2">Pin 2</label>
+        <label for="compareSlot2" data-de="Fest 2">Pin 2</label>
         <select id="compareSlot2" class="compare-slot country-field"></select>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareSlot3">Pin 3</label>
+        <label for="compareSlot3" data-de="Fest 3">Pin 3</label>
         <select id="compareSlot3" class="compare-slot country-field"></select>
       </div>
       <div class="field settings-block is-compact compare-fill" id="compareFill">
-        <label for="compareFillRegion">Fill with region top-N</label>
+        <label for="compareFillRegion" data-de="Mit den Spitzenreitern einer Region füllen">Fill with region top-N</label>
         <div class="compare-fill__row">
-          <select id="compareFillRegion" class="country-field" aria-label="Region to fill from"></select>
-          <select id="compareFillN" class="country-field" aria-label="How many countries">
+          <select id="compareFillRegion" class="country-field" aria-label="Region to fill from" data-de-aria="Region, aus der gefüllt wird"></select>
+          <select id="compareFillN" class="country-field" aria-label="How many countries" data-de-aria="Wie viele Länder">
             <option>3</option><option selected>5</option><option>8</option><option>10</option><option>12</option>
           </select>
           <button type="button" id="compareFillBtn" class="btn"
-                  title="Fills the pins and extra series with the N countries of the chosen region that have the highest latest TTM BEV share (trailing 12 months, params.csv ttm_bev_share; only countries with a series for the chosen Variant). Replaces all current series and runs Compare.">Fill</button>
+                  title="Fills the pins and extra series with the N countries of the chosen region that have the highest latest TTM BEV share (trailing 12 months, params.csv ttm_bev_share; only countries with a series for the chosen Variant). Replaces all current series and runs Compare." data-de-title="Füllt die festen und weiteren Reihen mit den N Ländern der gewählten Region, die zuletzt den höchsten BEV-Anteil der letzten 12 Monate hatten (nur Länder mit einer Reihe für die gewählte Fahrzeugklasse). Ersetzt alle bisherigen Reihen und startet den Vergleich." data-de="Füllen">Fill</button>
         </div>
       </div>
-      <button type="button" id="compareAddSlot" class="btn">Add series</button>
-      <button type="button" id="compareBuild" class="btn primary">Compare</button>
+      <button type="button" id="compareAddSlot" class="btn" data-de="Reihe hinzufügen">Add series</button>
+      <button type="button" id="compareBuild" class="btn primary" data-de="Vergleichen">Compare</button>
     </div>
     <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
     <div id="compareExtras" class="compare-extras" hidden></div>
     <div class="card builder-card">
       <div data-theme="light" id="comparePlot"></div>
-      <button class="btn chart-dl" onclick="downloadPlotlyChart('comparePlot','compare_chart.png')">↓ Download PNG</button>
+      <button class="btn chart-dl" onclick="downloadPlotlyChart('comparePlot','compare_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
     </div>
     <div id="compareDebug" class="small" style="margin-top:10px;opacity:.85"></div>
   </div>
@@ -5697,8 +5697,8 @@ const VIEW_START_YEAR = 2015;
 <!-- RAW DATA TAB -->
 <section id="tab-rawdata" class="tab">
   <div class="container">
-    <h2>Raw Data</h2>
-    <p class="small" style="margin:-4px 0 14px;max-width:74ch">
+    <h2 data-de="Rohdaten">Raw Data</h2>
+    <p class="small" style="margin:-4px 0 14px;max-width:74ch" data-de-html="Die Länder-CSVs als Diagramm. Ein Balken pro Zeitraum, jeweils die Summe der letzten <em>N</em> Monate bis dahin, also rollierend wie in den 12-Monats-Diagrammen. „T12M“ heißt 12 Monate, „T3M“ drei und so weiter. Hier ist nichts modelliert: Jede Zahl steht genau so in <code>data/&amp;lt;Country&amp;gt;.csv</code> oder ist eine Summe solcher Zahlen.">
       The country CSVs, drawn. One bar per period, each summing the trailing
       <em>N</em> months ending there — rolling, the way the trailing-12-months (TTM) charts roll. “T12M” means 12 months, “T3M” three, and so on.
       Nothing here is modelled: every number is a number that is in
@@ -5706,40 +5706,40 @@ const VIEW_START_YEAR = 2015;
     </p>
 
     <div class="rd-toolbar">
-      <div class="rd-field"><label for="rdPickSum">Countries</label>
+      <div class="rd-field"><label for="rdPickSum" data-de="Länder">Countries</label>
         <div class="rd-picker">
           <button type="button" class="rd-picksum" id="rdPickSum" aria-expanded="false"
                   aria-haspopup="listbox" aria-controls="rdPickBox"></button>
           <div class="rd-pickbox" id="rdPickBox">
-            <input type="search" id="rdPickQ" placeholder="Search countries…" aria-label="Search countries">
+            <input type="search" id="rdPickQ" placeholder="Search countries…" aria-label="Search countries" data-de-placeholder="Länder suchen…" data-de-aria="Länder suchen">
             <div class="rd-presets" id="rdPresets"></div>
-            <div id="rdPickList" role="listbox" aria-label="Countries"></div>
+            <div id="rdPickList" role="listbox" aria-label="Countries" data-de-aria="Länder"></div>
           </div>
         </div>
       </div>
-      <div class="rd-field"><label for="rdWin">Trailing window</label>
+      <div class="rd-field"><label for="rdWin" data-de="Zeitfenster">Trailing window</label>
         <div class="rd-win">
-          <input type="range" id="rdWin" min="1" max="24" value="12" aria-label="Months per bar">
+          <input type="range" id="rdWin" min="1" max="24" value="12" aria-label="Months per bar" data-de-aria="Monate pro Balken">
           <span class="rd-winval" id="rdWinVal"></span>
         </div>
       </div>
-      <div class="rd-field"><label id="rdUnitsLab">Units</label>
-        <div class="rd-seg" id="rdUnits" role="group" aria-labelledby="rdUnitsLab"><button data-u="rel" class="on">Share</button><button data-u="abs">Absolute</button></div>
+      <div class="rd-field"><label id="rdUnitsLab" data-de="Einheit">Units</label>
+        <div class="rd-seg" id="rdUnits" role="group" aria-labelledby="rdUnitsLab"><button data-u="rel" class="on" data-de="Anteil">Share</button><button data-u="abs" data-de="Absolut">Absolute</button></div>
       </div>
-      <div class="rd-field"><label id="rdTfLab">Show</label>
-        <div class="rd-seg" id="rdTf" role="group" aria-labelledby="rdTfLab"><button data-t="0" class="on">All</button><button data-t="60">5y</button><button data-t="24">2y</button></div>
+      <div class="rd-field"><label id="rdTfLab" data-de="Zeitraum">Show</label>
+        <div class="rd-seg" id="rdTf" role="group" aria-labelledby="rdTfLab"><button data-t="0" class="on" data-de="Alles">All</button><button data-t="60" data-de="5 J.">5y</button><button data-t="24" data-de="2 J.">2y</button></div>
       </div>
-      <div class="rd-field"><label id="rdQualLab">Combined from</label>
-        <div class="rd-seg" id="rdQual" role="group" aria-labelledby="rdQualLab"><button data-q="1" class="on">Complete data</button><button data-q="0">All selected</button></div>
+      <div class="rd-field"><label id="rdQualLab" data-de="Summe aus">Combined from</label>
+        <div class="rd-seg" id="rdQual" role="group" aria-labelledby="rdQualLab"><button data-q="1" class="on" data-de="vollständigen Daten">Complete data</button><button data-q="0" data-de="allen gewählten">All selected</button></div>
       </div>
-      <div class="rd-field"><label id="rdAxLab">Axes</label>
-        <div class="rd-seg" id="rdAx" role="group" aria-labelledby="rdAxLab"><button data-a="0" class="on">Per chart</button><button data-a="1">Same everywhere</button></div>
+      <div class="rd-field"><label id="rdAxLab" data-de="Achsen">Axes</label>
+        <div class="rd-seg" id="rdAx" role="group" aria-labelledby="rdAxLab"><button data-a="0" class="on" data-de="je Diagramm">Per chart</button><button data-a="1" data-de="überall gleich">Same everywhere</button></div>
       </div>
       <fieldset class="rd-fuels" aria-describedby="rdFuelHint">
-        <legend>Fuel bands</legend>
+        <legend data-de="Antriebe">Fuel bands</legend>
         <div class="rd-fuel-actions">
-          <button type="button" id="rdFuelAll" aria-controls="rdFuelList">All</button>
-          <button type="button" id="rdFuelNone" aria-controls="rdFuelList">None</button>
+          <button type="button" id="rdFuelAll" aria-controls="rdFuelList" data-de="Alle">All</button>
+          <button type="button" id="rdFuelNone" aria-controls="rdFuelList" data-de="Keine">None</button>
           <span class="rd-fuel-hint" id="rdFuelHint" role="status" aria-live="polite"></span>
         </div>
         <div class="rd-fuel-list" id="rdFuelList"></div>
@@ -5757,10 +5757,10 @@ const VIEW_START_YEAR = 2015;
         <button class="btn" id="rdQrBtn">QR: on</button>
         <span style="color:var(--muted-2);font-size:12px;font-family:ui-monospace,monospace" id="rdStamp"></span>
       </div>
-      <p class="rd-foot" id="rdCsvHint">CSV: selected bands as absolute counts for full observed windows, not shares or coarse-window averages. TOTAL is unfiltered.</p>
+      <p class="rd-foot" id="rdCsvHint" data-de="CSV: die gewählten Antriebe als absolute Zahlen für volle beobachtete Zeitfenster, keine Anteile oder Mittelwerte grober Zeitfenster. TOTAL ist ungefiltert.">CSV: selected bands as absolute counts for full observed windows, not shares or coarse-window averages. TOTAL is unfiltered.</p>
     </div>
 
-    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)">
+    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)" data-de-html="<b>Was die Bänder bedeuten.</b> <b>BEV</b> ist rein elektrisch, <b>PHEV</b> Plug-in-Hybrid, <b>HEV</b> ein Vollhybrid ohne Stecker. <b>Hybrid</b> ist ein gemeinsamer Topf, wenn die Quelle die beiden nicht trennt, <b>ICE</b> ein Verbrenner, den die Quelle nicht nach Benzin und Diesel aufteilt, <b>Other</b> eine Kategorie, die die Quelle zwar meldet, aber nicht benennt (LPG, CNG, Brennstoffzelle). Weist eine Quelle eine Kategorie erst ab einem bestimmten Zeitpunkt getrennt aus, wird das spätere Band wieder dort eingerechnet, wo es vorher gezählt wurde. Sonst zeigt das Diagramm einen Absturz, der nur eine geänderte Definition ist und keine Marktbewegung. Wählst du ein zweites Land dazu, werden beide auf das zusammengelegt, was beide liefern können; die Fußnote sagt, was zusammengelegt wurde. Ein Zeitraum erscheint nur, wenn das Fenster ein ganzes Vielfaches der gröbsten Beobachtung darin ist. Eine Strecke mit Quartalszahlen taucht also bei T3M, T6M und T12M auf, aber nicht bei T1M. Was zurückgehalten wird und warum: <a href='https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/35b-raw-data-quality-todo.md'>die Checkliste zur Datenqualität</a> (auf Englisch).">
       <b>What the bands mean.</b> <b>BEV</b> is battery-electric; <b>PHEV</b> plug-in hybrid;
       <b>HEV</b> a full hybrid that does not plug in; <b>Hybrid</b> a combined bucket where the
       source does not separate those two; <b>ICE</b> combustion that the source does not split into
@@ -5780,7 +5780,7 @@ const VIEW_START_YEAR = 2015;
   <!-- Fleet TAB -->
 <section id="tab-fleet" class="tab">
   <div class="container">
-    <h2>Fleet
+    <h2><span data-de="Fahrzeugbestand">Fleet</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
         <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
         <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
@@ -6150,7 +6150,7 @@ const VIEW_START_YEAR = 2015;
 </div>
 <div id="fleetPlotWrap">
   <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
-  <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')">↓ Download PNG</button>
+  <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
 </div>
 <div id="fleetEnergyView" hidden>
   <div class="fe-kpis">
@@ -6249,7 +6249,7 @@ const VIEW_START_YEAR = 2015;
 <!-- WORLD MAP TAB -->
 <section id="tab-worldmap" class="tab">
   <div class="container">
-    <h2>World Map
+    <h2><span data-de="Weltkarte">World Map</span>
       <span class="fb-ctx-cluster" data-fb-context='{"section":"heading"}'>
         <button class="fb-ctx-btn" data-cat="data"     title="Report a data error" data-de-title="Datenfehler melden">⚠️</button>
         <button class="fb-ctx-btn" data-cat="bug"      title="Report a bug" data-de-title="Fehler melden">🐛</button>
@@ -6319,7 +6319,7 @@ const VIEW_START_YEAR = 2015;
         <div data-theme="light" id="worldMapPlot"></div>
         <div class="wm-fig-foot"><span id="wmFigNote"></span><span>@LeRaffl</span></div>
       </div>
-      <button class="btn chart-dl" onclick="downloadPlotlyChart('worldMapPlot','world_map.png')">↓ Download PNG</button>
+      <button class="btn chart-dl" onclick="downloadPlotlyChart('worldMapPlot','world_map.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
       <button class="btn chart-dl" id="wmGifBtn" title="BEV share year by year, as an animated GIF to post">↓ Download GIF</button>
       <p class="small" style="margin:4px 14px 10px; color:var(--muted-2);">
         Color scale is clipped at the 5th and 95th percentile so regular countries get a useful gradient.
@@ -6577,10 +6577,15 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
 // workflows, the data CSVs and manifest.json). Everything shown here is
 // derived — nothing about freshness is hand-maintained anywhere.
 (function(){
-  const MONTHS = ['January','February','March','April','May','June','July',
+  const IS_DE = window.__bevLang() === 'de';
+  const MONTHS = IS_DE
+    ? ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+    : ['January','February','March','April','May','June','July',
                   'August','September','October','November','December'];
   const STATUS_ORDER = { late:0, due:1, unknown:2, manual:3, current:4 };
-  const STATUS_LABEL = { current:'up to date', due:'due', late:'late',
+  const STATUS_LABEL = IS_DE
+    ? { current:'aktuell', due:'fällig', late:'überfällig', manual:'von Hand', unknown:'keine Datei' }
+    : { current:'up to date', due:'due', late:'late',
                          manual:'by hand', unknown:'no data file' };
   let DATA = null, statusFilter = null;
   // Arrival history, fetched separately from sources/runs.json. It is only
@@ -6605,6 +6610,7 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
 
   // Plain-language reason, so the pill is never the only explanation.
   function why(r){
+    if(IS_DE) return whyDe(r);
     if(r.status === 'unknown')
       return 'No data file in the repository for this country.';
     if(r.status === 'manual')
@@ -6621,7 +6627,22 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
          + `${cnt} ${unit}${cnt>1?'s':''} behind.`;
   }
 
+  function whyDe(r){
+    if(r.status === 'unknown') return 'Für dieses Land liegt keine Datendatei im Repository.';
+    if(r.status === 'manual')
+      return r.behind_now > 0
+        ? `Von Hand eingetragen; der neueste Wert liegt ${r.behind_now} ${r.behind_now>1?'Monate':'Monat'} hinter dem gerade beendeten Monat.`
+        : 'Von Hand eingetragen; gerade aktuell.';
+    if(r.status === 'current') return '';
+    const n = r.behind;
+    const q = r.interval === 'quarterly';
+    const cnt = q ? Math.round(n/3) : n;
+    return `${prettyPeriod(r.expected_period)} war erwartet, ist aber noch nicht da; `
+         + `${cnt} ${q ? (cnt>1?'Quartale':'Quartal') : (cnt>1?'Monate':'Monat')} im Rückstand.`;
+  }
+
   function windowText(r){
+    if(IS_DE) return windowTextDe(r);
     const s = r.schedule;
     if(!s) return 'no scheduled fetch';
     if(!s.enabled) return 'automatic fetch disabled';
@@ -6634,6 +6655,17 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
   }
 
   const ord = n => n + (n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+  function windowTextDe(r){
+    const s = r.schedule;
+    if(!s) return 'kein geplanter Abruf';
+    if(!s.enabled) return 'automatischer Abruf ausgeschaltet';
+    const d = s.days, from = d[0], to = d[d.length-1];
+    const span = (from === 1 && to === 31) ? 'jeden Tag'
+               : (to === 31 ? `ab dem ${from}.` : `${from}.–${to}.`);
+    const months = (s.months.length === 12) ? '' :
+      ' im ' + s.months.map(m => MONTHS[m-1].slice(0,3)).join('/');
+    return `${span}${months}, ${s.times.join(' & ')} UTC`;
+  }
 
   function renderSummary(rows){
     const counts = {};
@@ -6659,24 +6691,24 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
       const ago = daysAgo(r.last_render, today);
       const vars = r.variants.filter(v => v.in_repo);
       const extra = vars.length > 1
-        ? `<div class="sched-vars">${vars.length} variants · `
+        ? `<div class="sched-vars">${vars.length} ${bevTr('variants', 'Varianten')} · `
           + vars.map(v => `${esc(v.name)} → ${prettyPeriod(v.latest)}`).join(' · ') + '</div>'
         : '';
       return `<tr>
         <td><a class="sched-country" href="sources/${esc(r.slug)}.html">${esc(r.country)}</a>${extra}</td>
         <td><span class="pill pill--${r.status}">${STATUS_LABEL[r.status]}</span></td>
         <td>${prettyPeriod(r.latest_period)}</td>
-        <td>${ago == null ? '—' : (ago === 0 ? 'today' : `${ago} day${ago>1?'s':''} ago`)}</td>
+        <td>${ago == null ? '—' : (ago === 0 ? bevTr('today', 'heute') : bevTr(`${ago} day${ago>1?'s':''} ago`, `vor ${ago} ${ago>1?'Tagen':'Tag'}`))}</td>
         <td class="sched-why">${esc(why(r))}</td>
         <td class="sched-why">${esc(windowText(r))}</td>
       </tr>`;
     }).join('');
     document.getElementById('schedMount').innerHTML = rows.length ? `<table>
       <thead><tr>
-        <th>Country</th><th>Status</th><th>Data runs to</th>
-        <th>Last arrived</th><th>Detail</th><th>Publication window</th>
+        <th>${bevTr('Country', 'Land')}</th><th>Status</th><th>${bevTr('Data runs to', 'Daten bis')}</th>
+        <th>${bevTr('Last arrived', 'Zuletzt gekommen')}</th><th>${bevTr('Detail', 'Details')}</th><th>${bevTr('Publication window', 'Veröffentlichungsfenster')}</th>
       </tr></thead><tbody>${body}</tbody></table>`
-      : '<div style="padding:14px">No countries match that filter.</div>';
+      : '<div style="padding:14px">' + bevTr('No countries match that filter.', 'Kein Land passt zu diesem Filter.') + '</div>';
   }
 
   /* ---- Month-grid calendar (#235) ---------------------------------------
@@ -6694,7 +6726,7 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
      records why: most fetchers poll daily through a window, so a month of
      ticks is ~460 chips for ~30 real arrivals, and that is what made the
      previous calendar unreadable. */
-  const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const DOW = IS_DE ? ['Mo','Di','Mi','Do','Fr','Sa','So'] : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const MAX_CHIPS = 6;              // beyond this a cell shows "+N" instead
   let calYear = null, calMonth = null, selectedDay = null;
 
@@ -6764,19 +6796,19 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
       });
       const landed = [...byBase].map(([b, rs]) => ({flag: rs[0].flag, label: b,
         extra: rs.map(r => (r.label === b ? '' : r.label.slice(b.length).trim() + ' ')
-                         + 'data through ' + prettyPeriod(r.period)).join('; ')}));
+                         + bevTr('data through ', 'Daten bis ') + prettyPeriod(r.period)).join('; ')}));
       let chips = landed.slice(0, MAX_CHIPS)
         .map(r => chip(r.flag, r.label, 'sched-fl--done', r.extra)).join('');
       let shown = landed.length;
       if(shown < MAX_CHIPS){
         chips += coming.slice(0, MAX_CHIPS - shown)
-          .map(c => chip(c.flag, c.country, 'sched-fl--due', 'window opens')).join('');
+          .map(c => chip(c.flag, c.country, 'sched-fl--due', bevTr('window opens', 'Fenster öffnet'))).join('');
       }
       const total = landed.length + coming.length;
       if(total > MAX_CHIPS) chips += `<span class="sched-fl--more">+${total - MAX_CHIPS}</span>`;
       html += `<button type="button" class="sched-day${isToday?' sched-day--today':''}`
             + `${isPast?' sched-day--past':''}${key===selectedDay?' sched-day--sel':''}"`
-            + ` data-day="${key}" aria-label="${key}, ${total} event${total===1?'':'s'}">`
+            + ` data-day="${key}" aria-label="${key}, ${bevTr(`${total} event${total===1?'':'s'}`, `${total} ${total===1?'Eintrag':'Einträge'}`)}">`
             + `<span class="d">${d}</span><span class="who">${chips}</span></button>`;
     }
     const mount = document.getElementById('schedCalendar');
@@ -6806,20 +6838,21 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
     const { past, due } = dropsByDate(calYear, calMonth, pass);
     const landed = past[selectedDay] || [], coming = due[selectedDay] || [];
     const d = new Date(selectedDay + 'T00:00:00Z');
-    const head = `${DOW[(d.getUTCDay()+6)%7]} ${d.getUTCDate()} ${MONTHS[calMonth]} ${calYear}`;
+    const head = IS_DE ? `${DOW[(d.getUTCDay()+6)%7]}, ${d.getUTCDate()}. ${MONTHS[calMonth]} ${calYear}`
+                       : `${DOW[(d.getUTCDay()+6)%7]} ${d.getUTCDate()} ${MONTHS[calMonth]} ${calYear}`;
     let items = landed.map(r =>
       `<li><span>${r.flag||'🌐'}</span><span class="lbl">${esc(r.label)}</span>`
-      + `<span class="per">data through ${esc(prettyPeriod(r.period))}</span>`
-      + `<a href="sources/${esc(r.slug)}.html">source</a>`
-      + `<a href="#gallery" data-jump="${esc(r.label)}">charts →</a></li>`).join('');
+      + `<span class="per">${bevTr('data through', 'Daten bis')} ${esc(prettyPeriod(r.period))}</span>`
+      + `<a href="sources/${esc(r.slug)}.html">${bevTr('source', 'Quelle')}</a>`
+      + `<a href="#gallery" data-jump="${esc(r.label)}">${bevTr('charts →', 'Diagramme →')}</a></li>`).join('');
     items += coming.map(c =>
       `<li><span>${c.flag||'🌐'}</span><span class="lbl">${esc(c.country)}</span>`
-      + `<span class="per">window opens — expecting ${esc(prettyPeriod(c.expected_period))}</span>`
-      + `<a href="sources/${esc(c.slug)}.html">source</a></li>`).join('');
+      + `<span class="per">${bevTr('window opens — expecting', 'Fenster öffnet, erwartet wird')} ${esc(prettyPeriod(c.expected_period))}</span>`
+      + `<a href="sources/${esc(c.slug)}.html">${bevTr('source', 'Quelle')}</a></li>`).join('');
     box.hidden = false;
     box.innerHTML = `<h4>${esc(head)}</h4>`
       + (items ? `<ul>${items}</ul>`
-               : '<div class="per">Nothing landed and nothing due on this day.</div>');
+               : '<div class="per">' + bevTr('Nothing landed and nothing due on this day.', 'An diesem Tag kam nichts und war nichts fällig.') + '</div>');
     box.querySelectorAll('[data-jump]').forEach(el => {
       el.addEventListener('click', ev => { ev.preventDefault(); jumpToCountry(el.dataset.jump); });
     });
@@ -7754,10 +7787,10 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       input.parentElement.classList.toggle('on', input.checked);
     });
     const absent = (S.f || []).filter(k=>!available.includes(k));
-    $('rdFuelHint').textContent = (S.f === null ? `All ${available.length} available bands`
-      : `${available.filter(isSelected).length} of ${available.length} bands selected`)
-      + (absent.length ? ' · not separately available here: ' + absent.map(k=>LAB[k]||k).join(', ')
-                        + '. Choose an available band or All.' : '');
+    $('rdFuelHint').textContent = (S.f === null ? bevTr(`All ${available.length} available bands`, `Alle ${available.length} verfügbaren Antriebe`)
+      : bevTr(`${available.filter(isSelected).length} of ${available.length} bands selected`, `${available.filter(isSelected).length} von ${available.length} Antrieben gewählt`))
+      + (absent.length ? bevTr(' · not separately available here: ', ' · hier nicht einzeln verfügbar: ') + absent.map(k=>LAB[k]||k).join(', ')
+                        + bevTr('. Choose an available band or All.', '. Wähl einen verfügbaren Antrieb oder Alle.') : '');
   }
   function enableDownloads(enabled){
     $('rdDlPng').disabled = !enabled;
@@ -8164,8 +8197,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       r.addEventListener('mouseenter', ()=>{
         const b = list[+r.dataset.i];
         const head = b.span >= 3
-          ? `${pname(b.from)} … ${pname(b.to)} · ${b.span>=12?'yearly':'quarterly'} figure`
-            + (S.u==='abs' && b.scale!==1 ? ` · shown as a ${S.n}-month average` : '')
+          ? `${pname(b.from)} … ${pname(b.to)} · ${b.span>=12?bevTr('yearly figure', 'Jahreszahl'):bevTr('quarterly figure', 'Quartalszahl')}`
+            + (S.u==='abs' && b.scale!==1 ? bevTr(` · shown as a ${S.n}-month average`, ` · gezeigt als ${S.n}-Monats-Mittel`) : '')
           : (b.from===b.to?pname(b.to):pname(b.from)+' … '+pname(b.to));
         tip.innerHTML = `<div class="h">${o.title} · ${head}</div><table>`
           + keys.filter(k=>S.f !== null || (b.v[k]||0)>0).reverse().map(k=>
@@ -8307,8 +8340,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       paintFuels([], []);
       $('rdLegend').hidden = true;
       plots.innerHTML = `<div class="rd-plot" style="padding:38px 22px;text-align:center;`
-        + `color:var(--muted);font-size:13.5px">No country selected — pick one above, `
-        + `or use a region preset.</div>`;
+        + `color:var(--muted);font-size:13.5px">${bevTr('No country selected — pick one above, or use a region preset.', 'Kein Land gewählt. Wähl oben eins aus oder nimm eine ganze Region.')}</div>`;
       $('rdFoot').innerHTML = '';
       $('rdWinVal').textContent = `T${S.n}M`;
       VIEW = []; SUM = null; CB = null; return;
@@ -8320,7 +8352,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       VIEW = []; SUM = null; CB = null;
       $('rdLegend').hidden = true;
       plots.innerHTML = `<div class="rd-plot" style="padding:38px 22px;text-align:center;`
-        + `color:var(--muted);font-size:13.5px">Loading…</div>`;
+        + `color:var(--muted);font-size:13.5px">${bevTr('Loading…', 'Lädt…')}</div>`;
       return;
     }
 
@@ -8330,9 +8362,9 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     if (S.f !== null && !available.some(isSelected)){
       $('rdLegend').hidden = true;
       plots.innerHTML = `<div class="rd-plot" style="padding:30px;color:${MUT}">${S.f.length
-        ? 'Selected fuel bands are not separately available for these countries. Choose an available band or All.'
-        : 'No fuel selected — choose a fuel band or All above.'}</div>`;
-      $('rdFoot').textContent = 'Shares always use the unfiltered TOTAL; missing fuel splits are never invented.';
+        ? bevTr('Selected fuel bands are not separately available for these countries. Choose an available band or All.', 'Die gewählten Antriebe gibt es für diese Länder nicht einzeln. Wähl einen verfügbaren Antrieb oder Alle.')
+        : bevTr('No fuel selected — choose a fuel band or All above.', 'Kein Antrieb gewählt. Wähl oben einen Antrieb oder Alle.')}</div>`;
+      $('rdFoot').textContent = bevTr('Shares always use the unfiltered TOTAL; missing fuel splits are never invented.', 'Anteile beziehen sich immer auf das ungefilterte TOTAL; fehlende Aufteilungen werden nie erfunden.');
       VIEW = []; SUM = null; CB = null; return;
     }
     // shared right edge, so the timeframe filter cuts every chart at the same month
@@ -8347,7 +8379,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
 
     const unit = ready.every(c=>DATA[c].step===3) ? 'quarter' : 'month';
     $('rdWinVal').textContent =
-      `T${S.n}M` + (S.n===12?'  (TTM)':'') + (unit==='quarter'?`  · ${S.n/3} qtr`:'');
+      `T${S.n}M` + (S.n===12?'  (TTM)':'') + (unit==='quarter'?`  · ${S.n/3} ${bevTr('qtr', 'Quartale')}`:'');
 
     const compact = VIEW.length > 6;
     plots.style.gridTemplateColumns = compact
@@ -8361,15 +8393,16 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     if (SUM && SUM.length){
       const h = document.createElement('div');
       h.className = 'rd-sumhead';
-      h.innerHTML = `<span class="l">${CB.members.length} of ${ready.length} selected, summed`
-        + `${S.q ? ' — complete data only' : ''}</span><span class="r"></span>`;
+      h.innerHTML = `<span class="l">${bevTr(`${CB.members.length} of ${ready.length} selected, summed`, `${CB.members.length} von ${ready.length} gewählten, addiert`)}`
+        + `${S.q ? bevTr(' — complete data only', ', nur vollständige Daten') : ''}</span><span class="r"></span>`;
       sumwrap.appendChild(h);
       const el = document.createElement('div'); el.className = 'rd-plot'; el.dataset.theme = 'light'; sumwrap.appendChild(el);
       const cstep = Math.min(...VIEW.map(v=>v.step));
-      drawPlot(el, {title:`${CB.members.length} countries combined`,
-        sub:`${CB.members.length} countries${CB.skipped?` · ${CB.skipped} left out as incomplete`:''}`
-            + ` · ${S.n===1?'per month':'trailing '+S.n+' months'}`
-            + ` · ${S.u==='rel'?'share of TOTAL':'registrations'}`,
+      drawPlot(el, {title:bevTr(`${CB.members.length} countries combined`, `${CB.members.length} Länder zusammen`),
+        sub:bevTr(`${CB.members.length} countries`, `${CB.members.length} Länder`)
+            + (CB.skipped ? bevTr(` · ${CB.skipped} left out as incomplete`, ` · ${CB.skipped} unvollständig, nicht dabei`) : '')
+            + ` · ${S.n===1?bevTr('per month', 'pro Monat'):bevTr('trailing '+S.n+' months', 'letzte '+S.n+' Monate')}`
+            + ` · ${S.u==='rel'?bevTr('share of TOTAL', 'Anteil an TOTAL'):bevTr('registrations', 'Zulassungen')}`,
         list:SUM, compact:false, step:cstep,
         // the combined chart keeps its own y scale — it is an order of magnitude
         // above any single country and would flatten every one of them
@@ -8391,9 +8424,9 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     VIEW.forEach((v,i)=>{
       const d = DATA[v.c];
       drawPlot(hosts[i], {
-        title: v.c + (compact && d.step===3 ? '  (quarterly)' : ''),
-        sub: `${d.source} · ${S.n===1?'per month':'trailing '+S.n+' months'} · `
-           + (S.u==='rel'?'share of TOTAL':'registrations'),
+        title: v.c + (compact && d.step===3 ? bevTr('  (quarterly)', '  (Quartale)') : ''),
+        sub: `${d.source} · ${S.n===1?bevTr('per month', 'pro Monat'):bevTr('trailing '+S.n+' months', 'letzte '+S.n+' Monate')} · `
+           + (S.u==='rel'?bevTr('share of TOTAL', 'Anteil an TOTAL'):bevTr('registrations', 'Zulassungen')),
         list: v.l, compact, step: v.step,
         dom: S.ax ? gdom : (v.l.length ? doms[i] : gdom),
         ymax: S.ax ? gmax : 0,
@@ -8404,48 +8437,54 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     VIEW.forEach(v=>{
       const d = DATA[v.c];
       if (!v.l.length){
-        notes.push(`<b>${esc(v.c)}</b> has no bar at T${S.n}M — `
-          + ((S.f || []).some(optionalBand) ? 'no complete confirmed selected-fuel window.'
-            : `${d.step===3?'quarterly':'yearly'} source, pick a multiple of ${d.step}.`));
+        notes.push(bevTr(`<b>${esc(v.c)}</b> has no bar at T${S.n}M — `, `<b>${esc(v.c)}</b> hat bei T${S.n}M keinen Balken: `)
+          + ((S.f || []).some(optionalBand) ? bevTr('no complete confirmed selected-fuel window.', 'kein vollständig bestätigtes Fenster für die gewählten Antriebe.')
+            : bevTr(`${d.step===3?'quarterly':'yearly'} source, pick a multiple of ${d.step}.`, `die Quelle liefert ${d.step===3?'Quartals':'Jahres'}zahlen, nimm ein Vielfaches von ${d.step}.`)));
         return;
       }
       if (v.l[0].from > d.m[0] || d.dropped)
-        notes.push(`<b>${esc(v.c)}</b> from ${pname(v.l[0].from)}, CSV holds back to ${esc(d.held_from)}`
-          + (d.dropped?` (${d.dropped} periods unusable)`:'') + '.');
+        notes.push(bevTr(`<b>${esc(v.c)}</b> from ${pname(v.l[0].from)}, CSV holds back to ${esc(d.held_from)}`, `<b>${esc(v.c)}</b> ab ${pname(v.l[0].from)}, die CSV reicht zurück bis ${esc(d.held_from)}`)
+          + (d.dropped?bevTr(` (${d.dropped} periods unusable)`, ` (${d.dropped} Zeiträume unbrauchbar)`):'') + '.');
     });
     const short = notes.length > 4
-      ? notes.slice(0,3).concat(`…and ${notes.length-3} more series with held-back history.`)
+      ? notes.slice(0,3).concat(bevTr(`…and ${notes.length-3} more series with held-back history.`, `…und ${notes.length-3} weitere Reihen mit zurückgehaltener Historie.`))
       : notes;
     const foldNotes = [...new Set(ready.flatMap(c=>(DATA[c].folded||[])
       .map(f=>`${c}: ${f.replace(' into ',' counted inside ')}`)))];
-    if (foldNotes.length) short.push('One band absorbed another where the source only split it out '
-      + 'partway through, so the definition holds for the whole series instead of stepping mid-chart — '
+    if (foldNotes.length) short.push(bevTr('One band absorbed another where the source only split it out '
+      + 'partway through, so the definition holds for the whole series instead of stepping mid-chart — ',
+        'Ein Band hat ein anderes aufgenommen, weil die Quelle es erst ab einem bestimmten Zeitpunkt getrennt ausweist. So gilt dieselbe Definition für die ganze Reihe, statt mitten im Diagramm zu springen: ')
       + esc(foldNotes.slice(0,3).join('; ')) + (foldNotes.length>3?', …':'') + '.');
     if (p.ice && ready.some(c=>DATA[c].ice_split))
-      short.push('Petrol and Diesel merged into <b>ICE</b> — not every selected country splits them.');
+      short.push(bevTr('Petrol and Diesel merged into <b>ICE</b> — not every selected country splits them.', 'Benzin und Diesel sind zu <b>ICE</b> zusammengelegt, weil nicht jedes gewählte Land sie trennt.'));
     if (p.hyb && ready.some(c=>!DATA[c].hybrid_combined))
-      short.push('PHEV and HEV merged into <b>Hybrid</b> — not every selected country splits them.');
+      short.push(bevTr('PHEV and HEV merged into <b>Hybrid</b> — not every selected country splits them.', 'PHEV und HEV sind zu <b>Hybrid</b> zusammengelegt, weil nicht jedes gewählte Land sie trennt.'));
     if (!CB && ready.length > 1){
       const held = ready.filter(c=>DATA[c].dropped);
       short.unshift(S.q && held.length
-        ? `No combined chart: <b>${esc(held.slice(0,3).join(', '))}`
+        ? bevTr(`No combined chart: <b>${esc(held.slice(0,3).join(', '))}`
           + `${held.length>3?', …':''}</b> ${held.length===1?'has':'have'} held-back periods, and `
           + `<em>Combined from: complete data</em> keeps reconstructed series out of the total. `
-          + `Switch to <em>all selected</em> to include ${held.length===1?'it':'them'}.`
-        : `No combined chart: the selected series have too few periods in common at T${S.n}M.`);
+          + `Switch to <em>all selected</em> to include ${held.length===1?'it':'them'}.`,
+            `Keine Summe: <b>${esc(held.slice(0,3).join(', '))}${held.length>3?', …':''}</b> ${held.length===1?'hat':'haben'} zurückgehaltene Zeiträume, `
+          + `und <em>Summe aus: vollständigen Daten</em> lässt rekonstruierte Reihen draußen. Stell auf <em>allen gewählten</em> um, dann ${held.length===1?'ist es':'sind sie'} dabei.`)
+        : bevTr(`No combined chart: the selected series have too few periods in common at T${S.n}M.`, `Keine Summe: Die gewählten Reihen haben bei T${S.n}M zu wenige gemeinsame Zeiträume.`));
     }
     if (CB && CB.excluded.length)
-      short.unshift(`Combined chart sums the <b>${CB.members.length}</b> countries covering `
-        + `${pname(SUM[0].from)} onwards; <b>${CB.excluded.length}</b> left out for shorter history, incompatible windows or selected-fuel coverage `
+      short.unshift(bevTr(`Combined chart sums the <b>${CB.members.length}</b> countries covering `
+        + `${pname(SUM[0].from)} onwards; <b>${CB.excluded.length}</b> left out for shorter history, incompatible windows or selected-fuel coverage `,
+          `Die Summe addiert die <b>${CB.members.length}</b> Länder, die ab ${pname(SUM[0].from)} Daten haben; <b>${CB.excluded.length}</b> fehlen wegen kürzerer Historie, unpassender Zeitfenster oder fehlender Antriebe `)
         + `(${esc(CB.excluded.slice(0,4).join(', '))}` + (CB.excluded.length>4?', …':'') + '). '
-        + 'Membership is constant, so the total never jumps.');
-    if (S.ax) short.push('<b>Same axes everywhere</b>: shared time range and, in absolute units, '
-      + 'one shared scale. The combined chart keeps its own.');
-    if (S.f !== null) short.push('Only selected fuel bands are drawn. Shares remain fractions of the '
-      + 'unfiltered <b>TOTAL</b>, not of the selected sum; Absolute axes follow the selected stack.');
-    if (ready.some(c=>DATA[c].breakdown)) short.push('FCEV / H₂ means confirmed fuel-cell vehicles, not hydrogen combustion. '
+        + bevTr('Membership is constant, so the total never jumps.', 'Die Auswahl bleibt über die ganze Zeit gleich, deshalb springt die Summe nie.'));
+    if (S.ax) short.push(bevTr('<b>Same axes everywhere</b>: shared time range and, in absolute units, '
+      + 'one shared scale. The combined chart keeps its own.', '<b>Überall gleiche Achsen</b>: derselbe Zeitraum und bei absoluten Zahlen dieselbe Skala. Die Summe behält ihre eigene.'));
+    if (S.f !== null) short.push(bevTr('Only selected fuel bands are drawn. Shares remain fractions of the '
+      + 'unfiltered <b>TOTAL</b>, not of the selected sum; Absolute axes follow the selected stack.',
+        'Gezeichnet werden nur die gewählten Antriebe. Anteile bleiben Anteile am ungefilterten <b>TOTAL</b>, nicht an der gewählten Summe; absolute Achsen richten sich nach dem gewählten Stapel.'));
+    if (ready.some(c=>DATA[c].breakdown)) short.push(bevTr('FCEV / H₂ means confirmed fuel-cell vehicles, not hydrogen combustion. '
       + 'Only fully reported windows can show FCEV separately; otherwise it stays inside Other. Missing is not zero. '
-      + 'An FCEV-filtered combined chart uses only confirmed reporting members and their full TOTAL.');
+      + 'An FCEV-filtered combined chart uses only confirmed reporting members and their full TOTAL.',
+        'FCEV / H₂ sind bestätigte Brennstoffzellen-Fahrzeuge, keine Wasserstoff-Verbrenner. Nur vollständig gemeldete Zeitfenster können FCEV getrennt zeigen, sonst steckt es in Other. Fehlend heißt nicht null. Eine Summe mit FCEV-Filter nimmt nur Länder, die es bestätigt melden, mit ihrem vollen TOTAL.'));
     $('rdFoot').innerHTML = short.join(' ');
   }
 
@@ -8480,7 +8519,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     const fail = () => {
       failed = true;
       console.error('[rawdata] PNG export failed; no image saved');
-      $('rdFoot').textContent = 'PNG export failed; no image was saved. Please retry.';
+      $('rdFoot').textContent = bevTr('PNG export failed; no image was saved. Please retry.', 'PNG-Export fehlgeschlagen, es wurde kein Bild gespeichert. Versuch es bitte noch mal.');
     };
     const ys = boxes.map(b=>{ const cur = y; y += b[3]+8; return cur; });
     svgs.forEach((s,i)=>{
@@ -8542,13 +8581,13 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   }
   function paintPicker(){
     const sum = $('rdPickSum');
-    sum.innerHTML = `<span>${!S.c.length ? 'none selected'
-                      : S.c.length>2 ? S.c.length+' countries' : esc(S.c.join(', '))}</span>`
-                  + `<span class="n">${NAMES.length} available</span>`;
+    sum.innerHTML = `<span>${!S.c.length ? bevTr('none selected', 'keins gewählt')
+                      : S.c.length>2 ? S.c.length+bevTr(' countries', ' Länder') : esc(S.c.join(', '))}</span>`
+                  + `<span class="n">${NAMES.length} ${bevTr('available', 'verfügbar')}</span>`;
     $('rdPresets').innerHTML =
-      `<button type="button" class="pri" data-p="all">All ${NAMES.length}</button>`
-      + `<button type="button" data-p="none">None</button>`
-      + REGION_NAMES.map(r=>`<button type="button" data-p="${esc(r)}">${esc(r)} `
+      `<button type="button" class="pri" data-p="all">${bevTr('All', 'Alle')} ${NAMES.length}</button>`
+      + `<button type="button" data-p="none">${bevTr('None', 'Keine')}</button>`
+      + REGION_NAMES.map(r=>`<button type="button" data-p="${esc(r)}">${esc(regionLabel(r))} `
         + `(${NAMES.filter(n=>REGIONS[n]===r).length})</button>`).join('');
     $('rdPresets').querySelectorAll('button').forEach(b=>b.onclick = ()=>{
       const k = b.dataset.p;
@@ -8580,7 +8619,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
         const row = INDEX.countries.find(x=>x.country===n) || {};
         html += `<label class="rd-opt"><input type="checkbox" value="${esc(n)}" `
              + `${S.c.includes(n)?'checked':''}>${esc(n)}`
-             + `<small>${row.step===3?'quarterly':''}</small></label>`;
+             + `<small>${row.step===3?bevTr('quarterly', 'Quartale'):''}</small></label>`;
       });
     });
     if (!html) html = '<div class="rd-pick-h" style="text-transform:none;letter-spacing:0">No countries match.</div>';
@@ -8655,7 +8694,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     document.querySelectorAll('#rdQual button').forEach(b=>b.classList.toggle('on', +b.dataset.q===S.q));
     document.querySelectorAll('#rdAx button').forEach(b=>b.classList.toggle('on', +b.dataset.a===S.ax));
     $('rdWin').value = S.n;
-    $('rdQrBtn').textContent = 'QR: ' + (S.qr?'on':'off');
+    $('rdQrBtn').textContent = 'QR: ' + (S.qr?bevTr('on', 'an'):bevTr('off', 'aus'));
   }
 
   function wire(){
@@ -8725,7 +8764,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   function init(){
     if (booted) return;
     booted = true;
-    $('rdStamp').textContent = 'generated ' + STAMP;
+    $('rdStamp').textContent = bevTr('generated ', 'erstellt ') + STAMP;
     getJSON('series/index.json')
       .catch(e => {
         booted = false;
@@ -9723,7 +9762,23 @@ function rankNbsp(text){
 }
 // What the abbreviations stand for. One list: the FAQ entry "What do the
 // abbreviations mean?" is rendered from it, and controls use it for tooltips.
-const ABBR_GLOSSARY = {
+const ABBR_GLOSSARY_DE = {
+  BEV:   'Batterieelektrisches Auto \u2014 fährt nur mit seiner Batterie',
+  PHEV:  'Plug-in-Hybrid \u2014 Verbrenner plus eine Batterie, die du an der Steckdose laden kannst',
+  EREV:  'Elektroauto mit Range Extender \u2014 fährt elektrisch, ein kleiner Motor lädt nur die Batterie nach',
+  HEV:   'Hybrid (Vollhybrid) \u2014 Motor plus kleine Batterie, die sich nicht einstecken lässt',
+  MHEV:  'Mildhybrid \u2014 ein Verbrenner mit etwas elektrischer Unterstützung; rein elektrisch fahren kann er nicht',
+  FCEV:  'Brennstoffzellen-Auto \u2014 fährt mit Wasserstoff',
+  ICE:   'Verbrennungsmotor \u2014 Benziner, Diesel und andere Autos, die Kraftstoff verbrennen',
+  EV:    'Elektroauto \u2014 hier BEV und PHEV zusammen, wenn die Quelle sie nicht trennt',
+  HDV:   'Schwere Nutzfahrzeuge \u2014 Lkw über 3,5 t (angezeigt als \u201eschwere Lkw\u201c)',
+  TTM:   'Die letzten zwölf Monate \u2014 zusammengezählt',
+  CI:    'Konfidenzintervall \u2014 wo die Kurve selbst liegen könnte',
+  PI:    'Prognoseintervall \u2014 wo ein weiterer Monat landen könnte',
+  TI:    'Toleranzintervall \u2014 wo 95% aller Monate landen',
+  pp:    'Prozentpunkte \u2014 der Abstand zwischen zwei Prozentwerten'
+};
+const ABBR_GLOSSARY_EN = {
   BEV:   'Battery electric vehicle \u2014 runs on its battery only',
   PHEV:  'Plug-in hybrid \u2014 a combustion engine plus a battery you can charge from a socket',
   EREV:  'Extended-range electric vehicle \u2014 driven electrically, with a small engine that only recharges the battery',
@@ -9739,6 +9794,7 @@ const ABBR_GLOSSARY = {
   TI:    'Tolerance interval \u2014 where 95% of all months land',
   pp:    'Percentage points \u2014 the difference between two percentages'
 };
+const ABBR_GLOSSARY = window.__bevLang() === 'de' ? ABBR_GLOSSARY_DE : ABBR_GLOSSARY_EN;
 window.ABBR_GLOSSARY = ABBR_GLOSSARY;
 function yearsIndexToDate(xYears, baseline_date, baseline_year){ 
   if(!isFinite(xYears)) return ""; 
@@ -10001,7 +10057,9 @@ const BAND_MIN_COVERAGE = 0.8;   // members with a usable band must carry >= 80%
 // rule lives in one place and a reader of bands/ sees it too: too few rows
 // (the CI misses its 95 % badly) or a poor fit (persistence >= 0.9: the data
 // keep deviating from the S-curve in one direction for years).
-const BAND_LABELS = { ci: '95% confidence band', pi: '95% prediction band', ti: '95/95 tolerance band' };
+const BAND_LABELS = window.__bevLang() === 'de'
+  ? { ci: '95%-Konfidenzband', pi: '95%-Prognoseband', ti: '95/95-Toleranzband' }
+  : { ci: '95% confidence band', pi: '95% prediction band', ti: '95/95 tolerance band' };
 const BAND_SHORT  = { ci: 'CI', pi: 'PI', ti: 'TI' };
 const BAND_ALPHA  = { ci: 0.22, pi: 0.16, ti: 0.11 };
 const BAND_DOC_URL = 'https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md';
@@ -10107,24 +10165,34 @@ function bandTrace(xs, band, color, kind, extra){
 function bandNoteHtml(band, kind, prefix){
   if (!kind || kind === 'off') return '';
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const link = ` <a href="${BAND_DOC_URL}" target="_blank" rel="noopener">What the bands mean</a>`;
+  const link = ` <a href="${BAND_DOC_URL}" target="_blank" rel="noopener">${bevTr('What the bands mean', 'Was die Bänder bedeuten (auf Englisch)')}</a>`;
+  const WHY_DE = { 'unreliable fit': 'Kurve unsicher', 'no band yet': 'noch kein Band', 'band out of date': 'Band veraltet',
+                   'poor fit': 'Kurve passt schlecht', 'too few rows': 'zu wenige Daten' };
+  const whyLabel = w => bevTr(w, WHY_DE[w]);
   const list = band && band.excluded && band.excluded.length
-    ? ' Not included: ' + band.excluded.map(e => `${esc(e.label)} (${e.why})`).join(', ') + '.' : '';
+    ? bevTr(' Not included: ', ' Nicht dabei: ') + band.excluded.map(e => `${esc(e.label)} (${whyLabel(e.why)})`).join(', ') + '.' : '';
   const who = prefix ? esc(prefix) + ': ' : '';
   if (band && !band.ok && band.members === 1 && band.excluded.length === 1) {
-    const why = { 'unreliable fit': 'the curve is marked volatile or the fit unreliable', 'no band yet': 'no band has been computed for this series yet',
-                  'band out of date': 'the band belongs to an older fit; it updates with the next render',
-                  'poor fit': 'the S-curve fits this series poorly — its data keep deviating from the curve in one direction for years, so any band would span almost everything',
-                  'too few rows': 'the series is too short for a reliable band (fewer than 48 data points)' }[band.excluded[0].why] || band.excluded[0].why;
-    return `<div class="band-note">${who}no ${BAND_LABELS[kind]} shown: ${why}.${link}</div>`;
+    const WHY = window.__bevLang() === 'de'
+      ? { 'unreliable fit': 'Die Kurve schwankt oder ist unsicher', 'no band yet': 'Für diese Reihe ist noch kein Band berechnet',
+          'band out of date': 'Das Band gehört zu einer älteren Kurve und wird mit der nächsten Berechnung aktualisiert',
+          'poor fit': 'Die S-Kurve passt schlecht zu dieser Reihe: Die Daten weichen seit Jahren in eine Richtung von ihr ab, ein Band würde fast alles abdecken',
+          'too few rows': 'Die Reihe ist für ein verlässliches Band zu kurz (weniger als 48 Datenpunkte)' }
+      : { 'unreliable fit': 'the curve is marked volatile or the fit unreliable', 'no band yet': 'no band has been computed for this series yet',
+          'band out of date': 'the band belongs to an older fit; it updates with the next render',
+          'poor fit': 'the S-curve fits this series poorly — its data keep deviating from the curve in one direction for years, so any band would span almost everything',
+          'too few rows': 'the series is too short for a reliable band (fewer than 48 data points)' };
+    const why = WHY[band.excluded[0].why] || band.excluded[0].why;
+    return `<div class="band-note">${who}${bevTr(`no ${BAND_LABELS[kind]} shown: ${why}.`, `kein ${BAND_LABELS[kind]}. ${why}.`)}${link}</div>`;
   }
   if (!band || !band.ok) {
-    return `<div class="band-note">${who}no ${BAND_LABELS[kind]} shown` +
-      (band && band.members ? ` — series with a usable band carry ${Math.round(100 * (band.coverage || 0))}% of the weight (at least ${Math.round(100 * BAND_MIN_COVERAGE)}% needed).` : '.') +
+    return `<div class="band-note">${who}${bevTr(`no ${BAND_LABELS[kind]} shown`, `kein ${BAND_LABELS[kind]}`)}` +
+      (band && band.members ? bevTr(` — series with a usable band carry ${Math.round(100 * (band.coverage || 0))}% of the weight (at least ${Math.round(100 * BAND_MIN_COVERAGE)}% needed).`,
+                                    `: Reihen mit brauchbarem Band machen nur ${Math.round(100 * (band.coverage || 0))}% des Gewichts aus (nötig sind mindestens ${Math.round(100 * BAND_MIN_COVERAGE)}%).`) : '.') +
       list + link + '</div>';
   }
-  const how = band.single ? '' : ' Combined from the member countries, treated as independent (approximate).';
-  return `<div class="band-note">${who}shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.${how}${list}${link}</div>`;
+  const how = band.single ? '' : bevTr(' Combined from the member countries, treated as independent (approximate).', ' Aus den Ländern der Gruppe zusammengesetzt, als unabhängig behandelt (Näherung).');
+  return `<div class="band-note">${who}${bevTr(`shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.`, `schattiert: ${BAND_LABELS[kind]} um die BEV-Kurve.`)}${how}${list}${link}</div>`;
 }
 /* Approximate range for World / EU aggregates (method unchanged; the
    wording says "approx. range" because part (b) is a bound, not a
@@ -10334,8 +10402,12 @@ function enhanceMultiSelect(sel){
 (function(){
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const STATUS_ORDER = { late:0, due:1, unknown:2, manual:3, current:4 };
-  const STATUS_LABEL = { current:'up to date', due:'due', late:'late', manual:'by hand', unknown:'no data file' };
-  const METHOD_LABEL = { file:'File', pdf:'PDF', api:'API', scrape:'Scrape', manual:'By hand' };
+  const STATUS_LABEL = window.__bevLang() === 'de'
+    ? { current:'aktuell', due:'fällig', late:'überfällig', manual:'von Hand', unknown:'keine Datei' }
+    : { current:'up to date', due:'due', late:'late', manual:'by hand', unknown:'no data file' };
+  const METHOD_LABEL = window.__bevLang() === 'de'
+    ? { file:'Datei', pdf:'PDF', api:'API', scrape:'Webseite', manual:'Von Hand' }
+    : { file:'File', pdf:'PDF', api:'API', scrape:'Scrape', manual:'By hand' };
   const ICO_PAGE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 2.5h5l3 3v8h-8z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M9.5 2.5v3h3"/></svg>';
   const ICO_A4 = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 1.5h7v13h-7z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>';
   const ICO_CARD = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="7" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M4.5 10.5l2.2-2 2 1.4 2.8-2.4"/></svg>';
@@ -10357,6 +10429,7 @@ function enhanceMultiSelect(sel){
   function dayLabel(iso){
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     if (!m) return iso || '—';
+    if (window.__bevLang() === 'de') return (+m[3]) + '.\u00A0' + window.__bevMonths()[+m[2]-1] + '\u00A0' + m[1];
     return (+m[3]) + '\u00A0' + MONTHS[+m[2]-1] + '\u00A0' + m[1];
   }
   function href(path){
@@ -10364,8 +10437,8 @@ function enhanceMultiSelect(sel){
   }
   function cadenceLabel(row){
     const interval = String(row.interval || '').trim().toLowerCase();
-    const cadence = interval === 'quarterly' ? 'Quarterly'
-      : interval === 'monthly' ? 'Monthly'
+    const cadence = interval === 'quarterly' ? bevTr('Quarterly', 'Quartalsweise')
+      : interval === 'monthly' ? bevTr('Monthly', 'Monatlich')
       : interval ? (interval.charAt(0).toUpperCase() + interval.slice(1)) : '';
     const method = METHOD_LABEL[row.method] || '';
     return [cadence, method].filter(Boolean).join(' \u00B7 ') || (row.cadence_text || '—');
@@ -10432,14 +10505,14 @@ function enhanceMultiSelect(sel){
       : ('<span class="rank-country">' + flagHtml(r) + esc(r.country) + status + '</span>');
     return '<tr data-country="' + esc(r.country) + '">'
       + '<td class="src-country"><a href="' + page + '" class="src-name-link">' + country + '</a></td>'
-      + '<td class="src-source" data-label="Source">' + src + '</td>'
-      + '<td class="src-cadence" data-label="Cadence" title="' + esc(r.cadence_text || '') + '">' + esc(cadenceLabel(r)) + '</td>'
-      + '<td class="src-when" data-label="Data through">' + esc(monthLabel(r.latest_period)) + '</td>'
-      + '<td class="src-fetched" data-label="Fetched">' + esc(dayLabel(r.last_render)) + '</td>'
+      + '<td class="src-source" data-label="' + bevTr('Source', 'Quelle') + '">' + src + '</td>'
+      + '<td class="src-cadence" data-label="' + bevTr('Cadence', 'Rhythmus') + '" title="' + esc(r.cadence_text || '') + '">' + esc(cadenceLabel(r)) + '</td>'
+      + '<td class="src-when" data-label="' + bevTr('Data through', 'Daten bis') + '">' + esc(monthLabel(r.latest_period)) + '</td>'
+      + '<td class="src-fetched" data-label="' + bevTr('Fetched', 'Abgerufen') + '">' + esc(dayLabel(r.last_render)) + '</td>'
       + '<td class="src-links">'
-      + ico(page, 'Source page', ICO_PAGE)
-      + ico(flyer, 'A4 brief', ICO_A4)
-      + ico(social, 'Social card', ICO_CARD)
+      + ico(page, bevTr('Source page', 'Quellenseite (auf Englisch)'), ICO_PAGE)
+      + ico(flyer, bevTr('A4 brief', 'Steckbrief (A4)'), ICO_A4)
+      + ico(social, bevTr('Social card', 'Social-Card'), ICO_CARD)
       + '</td>'
       + '</tr>';
   }
@@ -10448,7 +10521,7 @@ function enhanceMultiSelect(sel){
     const count = $('sourcesHubCount');
     if (!mount) return;
     const { rows, sort } = filtered();
-    if (count) count.textContent = rows.length ? (rows.length + (rows.length === 1 ? ' country' : ' countries')) : 'No matching countries';
+    if (count) count.textContent = rows.length ? (rows.length + (rows.length === 1 ? bevTr(' country', ' Land') : bevTr(' countries', ' Länder'))) : bevTr('No matching countries', 'Kein Land passt');
     const grouped = sort === 'country';
     let body = '';
     let lastRegion = null;
@@ -10456,14 +10529,14 @@ function enhanceMultiSelect(sel){
       if (grouped){
         const region = regionOf(r);
         if (region !== lastRegion){
-          body += '<tr class="src-group"><th colspan="6">' + esc(region) + '</th></tr>';
+          body += '<tr class="src-group"><th colspan="6">' + esc(regionLabel(region)) + '</th></tr>';
           lastRegion = region;
         }
       }
       body += rowHtml(r);
     });
-    mount.innerHTML = '<table class="rank-table" aria-label="Data sources by country"><thead><tr>'
-      + '<th>Country</th><th>Source</th><th>Cadence</th><th>Data through</th><th>Fetched</th><th></th>'
+    mount.innerHTML = '<table class="rank-table" aria-label="' + bevTr('Data sources by country', 'Datenquellen nach Land') + '"><thead><tr>'
+      + '<th>' + bevTr('Country', 'Land') + '</th><th>' + bevTr('Source', 'Quelle') + '</th><th>' + bevTr('Cadence', 'Rhythmus') + '</th><th>' + bevTr('Data through', 'Daten bis') + '</th><th>' + bevTr('Fetched', 'Abgerufen') + '</th><th></th>'
       + '</tr></thead><tbody>' + body + '</tbody></table>';
   }
   function load(){
@@ -10476,7 +10549,7 @@ function enhanceMultiSelect(sel){
       })
       .catch(() => {
         const mount = $('sourcesHub');
-        if (mount) mount.innerHTML = '<p class="error">Could not load sources/schedule.json.</p>';
+        if (mount) mount.innerHTML = '<p class="error">' + bevTr('Could not load sources/schedule.json.', 'sources/schedule.json ließ sich nicht laden.') + '</p>';
       });
   }
   document.addEventListener('DOMContentLoaded', () => {
@@ -12669,6 +12742,15 @@ function hasEvLabel(country, variantCanon, powertrain){
    way — so the note would be pure noise there. */
 function evLabelNote(marked, powertrain){
   if (!marked || powertrain === 'ICE') return '';
+  if (window.__bevLang() === 'de') {
+    const was = powertrain === 'PHEV'
+      ? 'stecken ihre Plug-in-Hybride in diesem Topf statt in einer eigenen PHEV-Spalte, die <strong>PHEV</strong>-Kurve ist für sie also zu niedrig'
+      : 'ist die Kurve für sie eigentlich ein <strong>EV</strong>-Anteil (BEV + PHEV), nicht der reine <strong>BEV</strong>-Anteil, den der Schalter oben verspricht';
+    return `<div style="margin-top:8px;opacity:.75">
+      * Ab etwa 2024 meldet diese Quelle für diese Reihen nur noch einen gemeinsamen Topf
+      <em>Electrically Chargeable Vehicles</em>. Deshalb ${was}. Mehr in <code>footnotes.csv</code> und auf der Quellenseite des Landes.
+    </div>`;
+  }
   const what = powertrain === 'PHEV'
     ? `their plug-in hybrids sit inside that bucket instead of a PHEV column,
        leaving the <strong>PHEV</strong> curve understated for them`
@@ -12952,7 +13034,7 @@ function marketBucket(rows, vars, test){
   function formatSourceLine(rows){
     const srcs = [...new Set((rows||[]).map(r => String(r.source||'').trim()).filter(Boolean))];
     if (srcs.length === 1) return srcs[0];
-    return 'national ministries';
+    return bevTr('national ministries', 'nationale Ministerien');
   }
   function maxDataPer(rows){
     return (rows||[]).map(r => String(r.data_per||'').slice(0,7)).filter(p => /^\d{4}-\d{2}$/.test(p)).sort().at(-1) || '';
@@ -12963,12 +13045,12 @@ function marketBucket(rows, vars, test){
     const grid = tok('--line','#e4e2dd');
     const paper= tok('--bg','#fdfdfc');
     const generated = (meta && meta.generated) || new Date().toISOString().slice(0,10);
-    const sources = (meta && meta.sources) || 'national statistical offices';
+    const sources = (meta && meta.sources) || bevTr('national statistical offices', 'nationale Statistikämter');
     const dataPer = meta && meta.dataPer;
     const foot = [
-      dataPer ? ('Data through ' + dataPer) : null,
-      'Sources: ' + sources,
-      'Generated ' + generated,
+      dataPer ? (bevTr('Data through ', 'Daten bis ') + dataPer) : null,
+      bevTr('Sources: ', 'Quellen: ') + sources,
+      bevTr('Generated ', 'Erstellt ') + generated,
       '@LeRaffl'
     ].filter(Boolean).join('  ·  ');
     return {
@@ -12979,7 +13061,7 @@ function marketBucket(rows, vars, test){
       hovermode: 'x unified',
       hoverlabel: { bgcolor: paper, bordercolor: grid, font: { size: 12, family: 'Public Sans, Helvetica Neue, sans-serif' } },
       title: {
-        text: title || 'Registration share',
+        text: title || bevTr('Registration share', 'Anteil an den Zulassungen'),
         x: 0, xanchor: 'left', y: 0.98, yanchor: 'top',
         font: { family: 'Source Serif 4, Georgia, serif', size: 18, color: ink },
         pad: { t: 0, b: 8 }
@@ -13957,10 +14039,12 @@ if (stepTraces.length){
     const variant = document.getElementById('compareVariant').value || 'whole';
     const vc = normalizeBase(variant);
     const top = compareTopNForRegion(regionSel.value, n, vc);
-    const regionName = regionSel.selectedOptions[0]?.textContent || 'region';
+    const regionName = regionSel.selectedOptions[0]?.textContent || bevTr('region', 'Region');
     note.hidden = false;
     if(!top.length){
-      note.textContent = `No countries with a ${document.getElementById('compareVariant').selectedOptions[0]?.textContent || variant} series and a TTM BEV share in ${regionName}.`;
+      const vName = document.getElementById('compareVariant').selectedOptions[0]?.textContent || variant;
+      note.textContent = bevTr(`No countries with a ${vName} series and a TTM BEV share in ${regionName}.`,
+                               `${regionName}: kein Land mit einer Reihe „${vName}“ und einem BEV-Anteil der letzten 12 Monate.`);
       return;
     }
     const pinned = ['compareSlot1','compareSlot2','compareSlot3'].map(id => document.getElementById(id));
@@ -13972,7 +14056,7 @@ if (stepTraces.length){
       const t = top[i];
       sel.value = t ? `country:${t.country}:${t.variant}` : '';
     });
-    note.textContent = `${regionName} · top ${top.length} by latest TTM BEV share: ` +
+    note.textContent = bevTr(`${regionName} · top ${top.length} by latest TTM BEV share: `, `${regionName} · die ${top.length} mit dem höchsten BEV-Anteil der letzten 12 Monate: `) +
       top.map(t => `${t.country} ${(t.ttm * 100).toFixed(1)}%`).join(', ');
     document.getElementById('compareBuild')?.click();
   }
@@ -13985,7 +14069,7 @@ if (stepTraces.length){
     const n = 3 + mount.children.length + 1;
     const lab = document.createElement('label');
     lab.className = 'compare-extra-lab';
-    lab.textContent = 'Series ' + n;
+    lab.textContent = bevTr('Series ', 'Reihe ') + n;
     const sel = document.createElement('select');
     sel.className = 'compare-slot country-field';
     sel.id = 'compareExtra' + n;
@@ -13994,7 +14078,7 @@ if (stepTraces.length){
     const rm = document.createElement('button');
     rm.type = 'button';
     rm.className = 'compare-remove';
-    rm.setAttribute('aria-label', 'Remove series');
+    rm.setAttribute('aria-label', bevTr('Remove series', 'Reihe entfernen'));
     rm.textContent = '×';
     rm.addEventListener('click', () => {
       row.remove();
@@ -14200,7 +14284,7 @@ if (stepTraces.length){
       return `
         <div style="margin-bottom:12px">
           <strong>${escapeHtml(compareLabelFor(sv))}</strong>
-          <span style="opacity:.75">— ${rows.length} ${rows.length === 1 ? 'country' : 'countries'}, total ${fmtInt(total)}</span>
+          <span style="opacity:.75">— ${rows.length} ${rows.length === 1 ? bevTr('country', 'Land') : bevTr('countries', 'Länder')}, ${bevTr('total', 'zusammen')} ${fmtInt(total)}</span>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px;margin-top:6px">
             ${lines.join('')}
           </div>
@@ -14208,10 +14292,9 @@ if (stepTraces.length){
     }).filter(Boolean);
     mount.innerHTML = blocks.length
       ? blocks.join('') + evLabelNote(evMarked, powertrain) + usedInWholeNote(usedMarked)
-      : `<div style="opacity:.75">No fitted series for this combination —
-           none of the selected countries has a
+      : `<div style="opacity:.75">${bevTr('No fitted series for this combination — none of the selected countries has a', 'Für diese Kombination gibt es keine Kurve: Keines der gewählten Länder hat eine Reihe')}
            <strong>${escapeHtml(document.getElementById('compareVariant')
-             ?.selectedOptions[0]?.textContent || variant)}</strong> series.</div>`;
+             ?.selectedOptions[0]?.textContent || variant)}</strong>${bevTr(' series.', '.')}</div>`;
   }
 
   async function runCompare(){
@@ -14243,7 +14326,7 @@ if (stepTraces.length){
     if (debug && bandKind !== 'off') {
       debug.insertAdjacentHTML('beforeend', wantBands
         ? slotValues.map((sv, i) => bandNoteHtml(bandsBySlot[i], bandKind, compareLabelFor(sv))).join('')
-        : `<div class="band-note">Uncertainty bands are shown for BEV with up to three series.</div>`);
+        : `<div class="band-note">${bevTr('Uncertainty bands are shown for BEV with up to three series.', 'Unsicherheitsbänder gibt es nur für BEV und höchstens drei Reihen.')}</div>`);
     }
     slotValues.forEach((sv, i) => {
       const curve = compareCurve(sv, variant, powertrain);
@@ -14264,8 +14347,8 @@ if (stepTraces.length){
         customdata: curve.labels,
         text: bandOn ? band.text : undefined,
         hovertemplate: bandOn
-          ? '<b>%{fullData.name}</b><br>%{y:.1f}% fitted<br>%{text}<extra></extra>'
-          : '<b>%{fullData.name}</b><br>%{y:.1f}% fitted<extra></extra>'
+          ? '<b>%{fullData.name}</b><br>%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<br>%{text}<extra></extra>'
+          : '<b>%{fullData.name}</b><br>%{y:.1f}% ' + bevTr('fitted', 'laut Kurve') + '<extra></extra>'
       });
       if (crowded && pinnedOne) {
         let li = -1;
@@ -14291,7 +14374,7 @@ if (stepTraces.length){
         if (set.has(r.country) && normalizeBase(r.variant) === vc) srcRows.push(r);
       });
     });
-    const layout = publicationLayout(`${powertrain} share`, {
+    const layout = publicationLayout(bevTr(`${powertrain} share`, `${powertrain}-Anteil`), {
       sources: formatSourceLine(srcRows),
       dataPer: maxDataPer(srcRows)
     });
@@ -18056,13 +18139,13 @@ const FB_STATE = {
   image: null   // { base64: string, ext: string, name: string } or null
 };
 const FB_CATS = {
-  bug:      { icon: '🐛', label: 'Bug' },
-  question: { icon: '❓', label: 'Question' },
-  idea:     { icon: '💡', label: 'Idea' },
-  data:     { icon: '⚠️', label: 'Data error' },
-  comment:  { icon: '💬', label: 'Comment' }
+  bug:      { icon: '🐛', label: bevTr('Bug', 'Fehler') },
+  question: { icon: '❓', label: bevTr('Question', 'Frage') },
+  idea:     { icon: '💡', label: bevTr('Idea', 'Idee') },
+  data:     { icon: '⚠️', label: bevTr('Data error', 'Datenfehler') },
+  comment:  { icon: '💬', label: bevTr('Comment', 'Kommentar') }
 };
-const FB_STATUS = { open: 'Open', answered: 'Answered', resolved: 'Resolved' };
+const FB_STATUS = { open: bevTr('Open', 'Offen'), answered: bevTr('Answered', 'Beantwortet'), resolved: bevTr('Resolved', 'Erledigt') };
 
 function fbEscape(s){
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18100,6 +18183,14 @@ function fbMd(s){
 function fbRelTime(iso){
   const t = new Date(iso); if (isNaN(t)) return '';
   const diff = (Date.now() - t.getTime()) / 1000;
+  if (window.__bevLang() === 'de') {
+    if (diff < 60)       return 'gerade eben';
+    if (diff < 3600)     return `vor ${Math.floor(diff/60)} Min.`;
+    if (diff < 86400)    return `vor ${Math.floor(diff/3600)} Std.`;
+    if (diff < 86400*7)  { const d = Math.floor(diff/86400);     return `vor ${d} ${d===1?'Tag':'Tagen'}`; }
+    if (diff < 86400*60) { const w = Math.floor(diff/(86400*7)); return `vor ${w} ${w===1?'Woche':'Wochen'}`; }
+    return `${t.getDate()}. ${window.__bevMonths()[t.getMonth()]} ${t.getFullYear()}`;
+  }
   if (diff < 60)       return 'just now';
   if (diff < 3600)     return `${Math.floor(diff/60)} min ago`;
   if (diff < 86400)    return `${Math.floor(diff/3600)} h ago`;
@@ -18226,12 +18317,12 @@ function fbRenderThread(issue){
   if (ctx.tab)                 ctxParts.push(`Tab: <code>${fbEscape(ctx.tab)}</code>`);
   if (ctx.controls && Object.keys(ctx.controls).length) {
     const n = Object.keys(ctx.controls).length;
-    ctxParts.push(`${n} setting${n===1?'':'s'} captured`);
+    ctxParts.push(bevTr(`${n} setting${n===1?'':'s'} captured`, `${n} ${n===1?'Einstellung':'Einstellungen'} mitgeschickt`));
   }
-  if (issue.version?.data_per) ctxParts.push(`Data as of: <code>${fbEscape(issue.version.data_per)}</code>`);
-  const ctxLink = ctx.hash ? `<a href="${fbEscape(ctx.hash)}">↗ Jump to context</a>` : '';
+  if (issue.version?.data_per) ctxParts.push(`${bevTr('Data as of', 'Datenstand')}: <code>${fbEscape(issue.version.data_per)}</code>`);
+  const ctxLink = ctx.hash ? `<a href="${fbEscape(ctx.hash)}">${bevTr('↗ Jump to context', '↗ Zur Stelle springen')}</a>` : '';
   const ctxDetails = (ctx.controls && Object.keys(ctx.controls).length)
-    ? `<details style="margin:8px 0 0"><summary class="small" style="cursor:pointer;opacity:.8">Show captured settings</summary><pre style="margin:6px 0 0;padding:8px;background:var(--bg);border:1px solid var(--line-3);border-radius:2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-wrap:break-word;color:var(--muted)">${fbEscape(JSON.stringify(ctx.controls, null, 2))}</pre></details>`
+    ? `<details style="margin:8px 0 0"><summary class="small" style="cursor:pointer;opacity:.8">${bevTr('Show captured settings', 'Mitgeschickte Einstellungen zeigen')}</summary><pre style="margin:6px 0 0;padding:8px;background:var(--bg);border:1px solid var(--line-3);border-radius:2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-wrap:break-word;color:var(--muted)">${fbEscape(JSON.stringify(ctx.controls, null, 2))}</pre></details>`
     : '';
 
   const helpful = fbHelpfulGet(issue.number);
@@ -18239,7 +18330,7 @@ function fbRenderThread(issue){
     <div class="fb-comment${c.is_maintainer ? ' maintainer' : ''}">
       <div class="fb-comment-head">
         <span class="fb-comment-author">${fbEscape(c.author||'Anonymous')}</span>
-        ${c.is_maintainer ? '<span class="fb-comment-badge">Author</span>' : ''}
+        ${c.is_maintainer ? '<span class="fb-comment-badge">' + bevTr('Author', 'Autor') + '</span>' : ''}
         <span class="fb-comment-time">${fbEscape(fbRelTime(c.created_at))}</span>
       </div>
       <div class="fb-comment-body">${fbMd(c.body)}</div>
@@ -18249,7 +18340,7 @@ function fbRenderThread(issue){
   const maintainerAnswered = (issue.comments||[]).some(c => c.is_maintainer);
   const helpfulBlock = maintainerAnswered ? `
     <div class="fb-helpful">
-      <span>Was this answer helpful?</span>
+      <span>${bevTr('Was this answer helpful?', 'War die Antwort hilfreich?')}</span>
       <button data-issue="${issue.number}" data-vote="up"   class="${helpful==='up'?'voted':''}">👍 ${fbHelpfulCount(issue.number,'up')}</button>
       <button data-issue="${issue.number}" data-vote="down" class="${helpful==='down'?'voted':''}">👎 ${fbHelpfulCount(issue.number,'down')}</button>
     </div>
@@ -18265,13 +18356,13 @@ function fbRenderThread(issue){
             <span>${fbEscape(issue.title)}</span>
             <span class="fb-pill cat-${fbEscape(issue.category)}">${cat.label}</span>
             <span class="fb-pill status-${fbEscape(issue.status)}">${fbEscape(statusLabel)}</span>
-            ${issue.pinned ? '<span class="fb-pill pinned">Pinned</span>' : ''}
+            ${issue.pinned ? '<span class="fb-pill pinned">' + bevTr('Pinned', 'Angeheftet') + '</span>' : ''}
           </h3>
           <div class="fb-thread-meta">
             <span>#${issue.number}</span>
             <span>${fbEscape(issue.author||'Anonymous')}</span>
             <span>${fbEscape(fbRelTime(issue.created_at))}</span>
-            <span>${nComments} ${nComments===1?'reply':'replies'}</span>
+            <span>${nComments} ${nComments===1?bevTr('reply', 'Antwort'):bevTr('replies', 'Antworten')}</span>
           </div>
         </div>
         <div class="fb-thread-caret">›</div>
@@ -18328,16 +18419,16 @@ function fbOpenModal(prefill){
   if (ctx.tab) summaryBits.push(`tab: ${ctx.tab}`);
   if (ctx.controls) {
     const n = Object.keys(ctx.controls).length;
-    if (n) summaryBits.push(`${n} setting${n===1?'':'s'}`);
+    if (n) summaryBits.push(bevTr(`${n} setting${n===1?'':'s'}`, `${n} ${n===1?'Einstellung':'Einstellungen'}`));
   }
   if (ctx.version) summaryBits.push(`version: ${typeof ctx.version==='object'?JSON.stringify(ctx.version):ctx.version}`);
   document.getElementById('fbCtxSummary').textContent = summaryBits.length
-    ? summaryBits.join(' · ') + '  (show)'
-    : 'No specific context captured  (show)';
+    ? summaryBits.join(' · ') + bevTr('  (show)', '  (anzeigen)')
+    : bevTr('No specific context captured  (show)', 'Kein besonderer Kontext  (anzeigen)');
   const a = Math.floor(Math.random()*8) + 2;
   const b = Math.floor(Math.random()*8) + 2;
   FB_STATE.captchaAnswer = a + b;
-  document.getElementById('fbCaptchaQuestion').textContent = `Quick math: ${a} + ${b} = ?`;
+  document.getElementById('fbCaptchaQuestion').textContent = bevTr(`Quick math: ${a} + ${b} = ?`, `Kurz rechnen: ${a} + ${b} = ?`);
   document.getElementById('fbCaptcha').value = '';
   document.getElementById('fbError').textContent = '';
   if (prefill?.title) document.getElementById('fbTitle').value = prefill.title;
@@ -18490,14 +18581,14 @@ function fbWireEvents(){
     // retry with variations.
     if (payload.website) { fbCloseModal(); e.target.reset(); return; }
     if (parseInt(payload.captcha, 10) !== FB_STATE.captchaAnswer) {
-      err.textContent = 'Math doesn’t add up — please try again.';
+      err.textContent = bevTr('Math doesn’t add up — please try again.', 'Die Rechnung stimmt nicht, versuch es noch mal.');
       return;
     }
     if (!payload.title.trim() || !payload.body.trim()) {
-      err.textContent = 'Title and description can’t be empty.';
+      err.textContent = bevTr('Title and description can’t be empty.', 'Titel und Beschreibung dürfen nicht leer sein.');
       return;
     }
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = 'Submitting…'; }
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = bevTr('Submitting…', 'Wird gesendet…'); }
     try {
       await fbPostIssue(payload);
       e.target.reset();
@@ -18505,9 +18596,9 @@ function fbWireEvents(){
       location.hash = '#feedback';
       setTimeout(() => document.querySelector('#fbList .fb-thread')?.scrollIntoView({behavior:'smooth', block:'center'}), 120);
     } catch (ex) {
-      err.textContent = ex.message || 'Submission failed. Please try again.';
+      err.textContent = ex.message || bevTr('Submission failed. Please try again.', 'Senden fehlgeschlagen. Versuch es bitte noch mal.');
     } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || 'Submit'; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || bevTr('Submit', 'Absenden'); }
     }
   });
 
@@ -18515,7 +18606,7 @@ function fbWireEvents(){
   function fbHandleImageFile(file) {
     if (!file || !file.type.startsWith('image/')) return;
     if (file.size > 2 * 1024 * 1024) {
-      document.getElementById('fbError').textContent = 'Image must be under 2 MB.';
+      document.getElementById('fbError').textContent = bevTr('Image must be under 2 MB.', 'Das Bild muss kleiner als 2 MB sein.');
       return;
     }
     const ext = file.name.split('.').pop().toLowerCase() || 'png';
@@ -18763,7 +18854,7 @@ async function sdOnCountryChange() {
   const hint = sdEl('sdSourceHint');
   if (lastSource) {
     hint.hidden = false;
-    hint.textContent = `Most recent source for ${country}: `;
+    hint.textContent = bevTr(`Most recent source for ${country}: `, `Zuletzt verwendete Quelle für ${country}: `);
     const link = document.createElement('a'); link.href = '#';
     link.dataset.fillSource = ''; link.textContent = lastSource; hint.appendChild(link);
   } else {
@@ -18778,13 +18869,15 @@ async function sdOnCountryChange() {
 
 // English month/quarter labels — keep the picker locale-independent so
 // every visitor sees the same UI regardless of their browser's language.
-const SD_MONTH_NAMES = ['January','February','March','April','May','June',
+const SD_MONTH_NAMES = window.__bevLang() === 'de'
+  ? ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+  : ['January','February','March','April','May','June',
                         'July','August','September','October','November','December'];
 const SD_QUARTERS = [
-  { value: 1, label: 'Q1 (Jan–Mar)', month: 2 },   // mid-quarter month — convention asked for
-  { value: 2, label: 'Q2 (Apr–Jun)', month: 5 },
-  { value: 3, label: 'Q3 (Jul–Sep)', month: 8 },
-  { value: 4, label: 'Q4 (Oct–Dec)', month: 11 },
+  { value: 1, label: bevTr('Q1 (Jan–Mar)', 'Q1 (Jan–Mär)'), month: 2 },   // mid-quarter month — convention asked for
+  { value: 2, label: bevTr('Q2 (Apr–Jun)', 'Q2 (Apr–Jun)'), month: 5 },
+  { value: 3, label: bevTr('Q3 (Jul–Sep)', 'Q3 (Jul–Sep)'), month: 8 },
+  { value: 4, label: bevTr('Q4 (Oct–Dec)', 'Q4 (Okt–Dez)'), month: 11 },
 ];
 const SD_YEAR_MIN = 2010;
 function sdYearMax() { return new Date().getFullYear() + 1; }
@@ -18832,47 +18925,47 @@ function sdAddRow() {
   const fuelCellsHtml = cols.map(c => `
     <div class="sd-cell">
       <label>${c === 'FCEV' ? 'FCEV / H₂' : c}</label>
-      <input type="number" min="0" step="any" data-fuel="${c}" placeholder="${c === 'FCEV' ? 'unknown' : '0'}"
-        ${c === 'FCEV' ? 'title="Blank keeps an existing FCEV value on correction; on a new row it means unknown."' : ''}>
+      <input type="number" min="0" step="any" data-fuel="${c}" placeholder="${c === 'FCEV' ? bevTr('unknown', 'unbekannt') : '0'}"
+        ${c === 'FCEV' ? 'title="' + bevTr('Blank keeps an existing FCEV value on correction; on a new row it means unknown.', 'Leer lässt bei einer Korrektur den bisherigen FCEV-Wert stehen; in einer neuen Zeile heißt leer unbekannt.') + '"' : ''}>
     </div>`).join('');
 
   const html = `
     <div class="sd-row" data-row-idx="${idx}">
       <div class="sd-row-head">
-        <span class="sd-row-title">New entry</span>
-        ${idx > 0 ? '<button type="button" class="sd-row-rm">Remove</button>' : ''}
+        <span class="sd-row-title">${bevTr('New entry', 'Neuer Eintrag')}</span>
+        ${idx > 0 ? '<button type="button" class="sd-row-rm">' + bevTr('Remove', 'Entfernen') + '</button>' : ''}
       </div>
       <div class="sd-row-grid">
         <div class="sd-cell">
-          <label>Time interval</label>
+          <label>${bevTr('Time interval', 'Zeitraum')}</label>
           <select data-field="time_interval">
-            <option value="monthly" selected>Monthly</option>
-            <option value="quarterly">Quarterly</option>
-            <option value="yearly">Yearly</option>
+            <option value="monthly" selected>${bevTr('Monthly', 'Monat')}</option>
+            <option value="quarterly">${bevTr('Quarterly', 'Quartal')}</option>
+            <option value="yearly">${bevTr('Yearly', 'Jahr')}</option>
           </select>
         </div>
         <div class="sd-cell" data-period-cell="month" hidden>
-          <label>Month</label>
+          <label>${bevTr('Month', 'Monat')}</label>
           <select data-field="month">
             ${SD_MONTH_NAMES.map((n, i) =>
               `<option value="${i + 1}"${(i + 1) === defaultMonth ? ' selected' : ''}>${n}</option>`).join('')}
           </select>
         </div>
         <div class="sd-cell" data-period-cell="quarter" hidden>
-          <label>Quarter</label>
+          <label>${bevTr('Quarter', 'Quartal')}</label>
           <select data-field="quarter">
             ${SD_QUARTERS.map(q =>
               `<option value="${q.value}">${q.label}</option>`).join('')}
           </select>
         </div>
         <div class="sd-cell" data-period-cell="year">
-          <label>Year</label>
+          <label>${bevTr('Year', 'Jahr')}</label>
           <select data-field="year">${sdYearOptions(defaultYear)}</select>
         </div>
         ${fuelCellsHtml}
         <div class="sd-cell" style="grid-column:1 / -1">
-          <label>Notes (optional, saved to the CSV's notes column)</label>
-          <input type="text" data-field="notes" maxlength="200" placeholder="e.g. preliminary, methodology change">
+          <label>${bevTr("Notes (optional, saved to the CSV's notes column)", 'Hinweise (optional, landen in der Spalte notes der CSV; am besten auf Englisch)')}</label>
+          <input type="text" data-field="notes" maxlength="200" placeholder="${bevTr('e.g. preliminary, methodology change', 'z. B. preliminary, methodology change')}">
         </div>
       </div>
       <div class="sd-row-sumcheck" data-sumcheck></div>
@@ -18935,16 +19028,18 @@ function sdUpdateSumcheck(node) {
   const diff = sum - total;
   const pct = total ? (Math.abs(diff) / total * 100) : 0;
 
-  if (sum === 0) { el.textContent = 'Categories sum: 0 — only TOTAL set.'; el.className = 'sd-row-sumcheck'; return; }
+  if (sum === 0) { el.textContent = bevTr('Categories sum: 0 — only TOTAL set.', 'Summe der Kategorien: 0, nur TOTAL ist eingetragen.'); el.className = 'sd-row-sumcheck'; return; }
   if (node.querySelector('input[data-fuel="FCEV"]') && fuels.FCEV === undefined) {
-    el.textContent = `Entered categories: ${fmtInt(sum)} / TOTAL ${fmtInt(total)}; FCEV blank (unknown on new rows, retained on corrections).`;
+    el.textContent = bevTr(`Entered categories: ${fmtInt(sum)} / TOTAL ${fmtInt(total)}; FCEV blank (unknown on new rows, retained on corrections).`,
+                           `Eingetragene Kategorien: ${fmtInt(sum)} / TOTAL ${fmtInt(total)}; FCEV leer (in neuen Zeilen unbekannt, bei Korrekturen bleibt der alte Wert).`);
     el.className = 'sd-row-sumcheck'; return;
   }
   if (typeof fuels.FCEV === 'number' ? Math.abs(diff) < 1e-6 : (Math.abs(diff) < 1 || pct < 0.5)) {
-    el.textContent = `Categories sum: ${fmtInt(sum)} ≈ TOTAL (${fmtInt(total)})`;
+    el.textContent = bevTr(`Categories sum: ${fmtInt(sum)} ≈ TOTAL (${fmtInt(total)})`, `Summe der Kategorien: ${fmtInt(sum)} ≈ TOTAL (${fmtInt(total)})`);
     el.className = 'sd-row-sumcheck good';
   } else {
-    el.textContent = `Categories sum: ${fmtInt(sum)} vs TOTAL ${fmtInt(total)} (off by ${fmtInt(diff)}, ${pct.toFixed(1)}%) — please double-check.`;
+    el.textContent = bevTr(`Categories sum: ${fmtInt(sum)} vs TOTAL ${fmtInt(total)} (off by ${fmtInt(diff)}, ${pct.toFixed(1)}%) — please double-check.`,
+                           `Summe der Kategorien: ${fmtInt(sum)}, TOTAL: ${fmtInt(total)} (Abweichung ${fmtInt(diff)}, ${pct.toFixed(1)}%). Schau bitte noch mal drüber.`);
     el.className = 'sd-row-sumcheck bad';
   }
 }
@@ -18967,7 +19062,7 @@ async function sdSubmit() {
   const _hp     = sdEl('sdHp').value;
 
   if (!source) {
-    sdMsg('Source is required (URL or short publisher name).', 'error');
+    sdMsg(bevTr('Source is required (URL or short publisher name).', 'Bitte gib eine Quelle an (URL oder kurzer Name des Herausgebers).'), 'error');
     btn.disabled = false; return;
   }
 
@@ -18975,19 +19070,19 @@ async function sdSubmit() {
   for (const node of document.querySelectorAll('#sdRows .sd-row')) {
     const { interval, period } = sdRowPeriod(node);
     const notes    = node.querySelector('[data-field=notes]').value;
-    if (!period) { sdMsg('Each row needs a period (year/month/quarter).', 'error'); btn.disabled = false; return; }
+    if (!period) { sdMsg(bevTr('Each row needs a period (year/month/quarter).', 'Jede Zeile braucht einen Zeitraum (Jahr/Monat/Quartal).'), 'error'); btn.disabled = false; return; }
     const fuels = {};
     node.querySelectorAll('input[data-fuel]').forEach(inp => {
       const v = inp.value.trim();
       if (v !== '') fuels[inp.dataset.fuel] = Number(v);
     });
     if (fuels.TOTAL === undefined || fuels.BEV === undefined) {
-      sdMsg(`Row ${period}: BEV and TOTAL are required.`, 'error');
+      sdMsg(bevTr(`Row ${period}: BEV and TOTAL are required.`, `Zeile ${period}: BEV und TOTAL sind Pflicht.`), 'error');
       btn.disabled = false; return;
     }
     rows.push({ period, time_interval: interval, fuels, notes });
   }
-  if (!rows.length) { sdMsg('At least one row required.', 'error'); btn.disabled = false; return; }
+  if (!rows.length) { sdMsg(bevTr('At least one row required.', 'Mindestens eine Zeile ist nötig.'), 'error'); btn.disabled = false; return; }
 
   try {
     const res = await fetch(`${FB_API}/submissions`, {
@@ -18997,14 +19092,16 @@ async function sdSubmit() {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      sdMsg(`Submission failed: ${data.error || res.statusText}`, 'error');
+      sdMsg(bevTr('Submission failed: ', 'Einsenden fehlgeschlagen: ') + (data.error || res.statusText), 'error');
       btn.disabled = false; return;
     }
     if (data.pr_url) {
       sdMsg(
-        `Thanks! Submission opened as <a href="${data.pr_url}" target="_blank" rel="noopener">PR #${data.pr_number}</a> — ` +
+        bevTr(`Thanks! Submission opened as <a href="${data.pr_url}" target="_blank" rel="noopener">PR #${data.pr_number}</a> — ` +
         `${data.summary?.added || 0} added, ${data.summary?.replaced || 0} corrected. ` +
         `The maintainer will review and merge.`,
+              `Danke! Deine Einsendung ist jetzt <a href="${data.pr_url}" target="_blank" rel="noopener">PR #${data.pr_number}</a>: ` +
+        `${data.summary?.added || 0} neu, ${data.summary?.replaced || 0} korrigiert. Ich schaue es mir an und merge es dann.`),
         'success'
       );
       // Clear rows so user can submit another batch without restart.
@@ -19012,10 +19109,10 @@ async function sdSubmit() {
       SD_STATE.rowCount = 0;
       sdAddRow();
     } else {
-      sdMsg('Submission accepted (no changes).', 'success');
+      sdMsg(bevTr('Submission accepted (no changes).', 'Angenommen (keine Änderungen).'), 'success');
     }
   } catch (e) {
-    sdMsg(`Network error: ${e.message}`, 'error');
+    sdMsg(bevTr('Network error: ', 'Netzwerkfehler: ') + e.message, 'error');
   } finally {
     btn.disabled = false;
   }
