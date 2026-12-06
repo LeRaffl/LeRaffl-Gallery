@@ -920,6 +920,28 @@ def test_taiwan_all_powertrains():
     assert mt._classes({("BEV", "X", "Y"): 3}, 10, 10, 10).keys() == {"BEV"}
 
 
+def test_opt_in_classes_ice_others():
+    """ICE and OTHERS are ranked only when a fetcher asks (Vietnam), never by default."""
+    units = {("BEV", "VINFAST", "VF 3"): 40, ("ICE", "MAZDA", "CX-5"): 30,
+             ("ICE", "HYUNDAI", "CRETA"): 20, ("ICE", "", ""): 4,
+             ("OTHERS", "OTHER IMPORTS", ""): 6}
+    plain = mt.build_top("X", "S", "2026-08", units, 100, "u")
+    assert list(plain["classes"]) == ["BEV"]
+    top = mt.build_top("X", "S", "2026-08", units, 100, "u", extra=("ICE", "OTHERS"))
+    assert list(top["classes"]) == ["BEV", "ICE", "OTHERS"]
+    ice = top["classes"]["ICE"]
+    assert ice["units"] == 54 and ice["share_of_market"] == 0.54
+    assert [b["brand"] for b in ice["brands"]] == ["MAZDA", "HYUNDAI"]    # the "" rest is never ranked
+    assert [m["model"] for m in ice["models"]] == ["CX-5", "CRETA"]
+    oth = top["classes"]["OTHERS"]
+    assert oth["units"] == 6 and oth["models"] == [] and oth["brands"][0]["share_of_class"] == 1.0
+    one = {("ICE", "MAZDA", "CX-5"): 3}
+    assert "ICE" not in mt.build_top("X", "S", "2026-08", one, 3, "u", extra=("OTHERS",))["classes"]
+    monthly = mt.build_top_monthly("X", "S", "2026-08", {"2026-08": (units, 100)}, "u",
+                                   extra=("ICE", "OTHERS"))
+    assert list(monthly["months"][0]["classes"]) == ["BEV", "ICE", "OTHERS"]
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, fn in tests:

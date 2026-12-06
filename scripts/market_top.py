@@ -31,7 +31,9 @@ Schema (docs/architecture/03-data-objects.md §3.16):
 PETROL and DIESEL are ranked too when a fetcher passes them — only a fetcher
 whose brand counts use the CSV's own petrol / diesel columns does (a source
 with no petrol/diesel split passes neither: empty, never zero). OTHERS and any
-other class only count towards the market total. A source that cannot split
+other class only count towards the market total — unless the fetcher passes
+``extra=("ICE", "OTHERS")`` (OPT_IN: Vietnam, where a source has a
+combustion-only count and a pooled "unclassified" count but no petrol/diesel split). A source that cannot split
 its brand table by fuel at all ranks every powertrain inside ALL. Ties are broken alphabetically so the file is byte-stable whatever order
 the records arrived in — no spurious commits.
 
@@ -61,6 +63,11 @@ COMBUSTION = ("PETROL", "DIESEL")
 # Such a file has no electrified class at all; never mix ALL with them.
 ALL = "ALL"
 RANKED = ELECTRIFIED + COMBUSTION + (ALL,)
+# Classes ranked only when a fetcher asks for them (`extra=`): a source whose
+# brand table has no petrol / diesel split but does have combustion-only and
+# "unclassified" counts (Vietnam: ICE, and the non-member import pool as
+# OTHERS). Every other country's ICE / OTHERS stay unranked, as before.
+OPT_IN = ("ICE", "OTHERS")
 # Brand of a top-N source's own "all others" line (see _classes).
 REST = ""
 TOP_BRANDS = 10
@@ -89,13 +96,16 @@ def ranked(counter: collections.Counter, n: int) -> list:
     return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
 
 
-def _classes(units: dict, total: int, top_brands: int, top_models: int) -> dict:
+def _classes(units: dict, total: int, top_brands: int, top_models: int,
+             extra: tuple = ()) -> dict:
     """Rank one window's `units` ({(class, brand, model): n}) per ranked
     class (RANKED: electrified, PETROL / DIESEL, or ALL — see above). A brand-only source passes model "" — it gets
     brand rankings and an empty model list. Brand "" (REST) is a source's own "all others" line for
-    a top-N table: it counts towards the class, never into a ranking."""
+    a top-N table: it counts towards the class, never into a ranking.
+    `extra` names OPT_IN classes to rank as well."""
+    ranked_here = RANKED + tuple(c for c in OPT_IN if c in extra)
     per_class = {c: {"brands": collections.Counter(),
-                     "models": collections.Counter()} for c in RANKED}
+                     "models": collections.Counter()} for c in ranked_here}
     for (cls, brand, model), n in units.items():
         if cls not in per_class or not n:
             continue
@@ -118,7 +128,7 @@ def _classes(units: dict, total: int, top_brands: int, top_models: int) -> dict:
                        for (b, m), u in ranked(models, top_models)],
         }
     classes = {}
-    for cls in RANKED:
+    for cls in ranked_here:
         if sum(per_class[cls]["brands"].values()):
             classes[cls] = ranking(per_class[cls]["brands"], per_class[cls]["models"])
     # EREV is a kind of plug-in hybrid (the curves count it with PHEV): PHEV
@@ -136,9 +146,11 @@ def _classes(units: dict, total: int, top_brands: int, top_models: int) -> dict:
 def build_top(country: str, source: str, target: str,
               units: dict[tuple[str, str, str], int], total: int,
               unit: str, variant: str = "Whole",
-              top_brands: int = TOP_BRANDS, top_models: int = TOP_MODELS) -> dict:
+              top_brands: int = TOP_BRANDS, top_models: int = TOP_MODELS,
+              extra: tuple = ()) -> dict:
     """`units` maps (class, brand, model) -> registrations inside the window
-    ending at `target`; `total` is the whole market in that window."""
+    ending at `target`; `total` is the whole market in that window. `extra`
+    lists OPT_IN classes (ICE, OTHERS) the fetcher wants ranked."""
     window = month_window(target)
     return {
         "schema": SCHEMA,
@@ -147,13 +159,13 @@ def build_top(country: str, source: str, target: str,
                                     "months": len(window)},
         "total_registrations": total,
         "unit": unit,
-        "classes": _classes(units, total, top_brands, top_models),
+        "classes": _classes(units, total, top_brands, top_models, extra),
     }
 
 
 def build_top_monthly(country: str, source: str, target: str,
                       monthly: dict[str, tuple[dict, int]], unit: str,
-                      variant: str = "Whole") -> dict:
+                      variant: str = "Whole", extra: tuple = ()) -> dict:
     """Trailing-twelve-month summary PLUS one ranking per single month.
 
     `monthly` maps "YYYY-MM" -> ({(class, brand, model): n}, whole-market
@@ -182,7 +194,7 @@ def build_top_monthly(country: str, source: str, target: str,
                  if not any(k[0] in COMBUSTION and n for k, n in monthly[p][0].items())]
     if uncounted:
         units = collections.Counter({k: n for k, n in units.items() if k[0] not in COMBUSTION})
-    top = build_top(country, source, target, units, total, unit, variant)
+    top = build_top(country, source, target, units, total, unit, variant, extra=extra)
     top["window"] = {"from": have[0], "to": have[-1], "months": len(have)}
     missing = [p for p in window if p not in monthly and p > have[0]]
     if missing:
@@ -190,7 +202,7 @@ def build_top_monthly(country: str, source: str, target: str,
     top["months"] = [
         {"period": p, "total_registrations": monthly[p][1],
          "classes": _classes(monthly[p][0], monthly[p][1],
-                             TOP_BRANDS_MONTH, TOP_MODELS_MONTH)}
+                             TOP_BRANDS_MONTH, TOP_MODELS_MONTH, extra)}
         for p in reversed(have)]
     return top
 

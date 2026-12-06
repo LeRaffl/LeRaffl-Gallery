@@ -1,0 +1,9 @@
+🇮🇹 Italy - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++2.2pp  BEV   (5.8% → 8.0%)
++4.2pp  PHEV  (6.1% → 10.2%)
++4.5pp  HEV   (44.2% → 48.7%)
+−10.8pp  ICE   (43.9% → 33.1%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2030-04.

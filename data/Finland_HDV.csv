@@ -153,3 +153,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-08,monthly,HDV,pxdata.stat.fi (StatFin 121d),8.0,3.0,,2.0,175.0,,12.0,200.0,
 2026-09,monthly,HDV,pxdata.stat.fi (StatFin 121d),8.0,3.0,,1.0,232.0,,15.0,259.0,
 2026-10,monthly,HDV,pxdata.stat.fi (StatFin 121d),9.0,2.0,,1.0,214.0,,24.0,250.0,
+2026-11,monthly,HDV,pxdata.stat.fi (StatFin 121d),7.0,1.0,,0.0,200.0,,20.0,228.0,
