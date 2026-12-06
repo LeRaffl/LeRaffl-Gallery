@@ -4,7 +4,8 @@ from pathlib import Path
 import sys, re
 
 ROOT = Path(__file__).resolve().parent.parent
-H = (ROOT / "index.html").read_text(encoding="utf-8")
+# data-de* attributes (German UI) are not part of what these checks pin.
+H = re.sub(r'\s+data-de(?:-[a-z]+)?="[^"]*"', "", (ROOT / "index.html").read_text(encoding="utf-8"))
 fails = []
 
 def check(name, cond):
