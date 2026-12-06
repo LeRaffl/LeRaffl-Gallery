@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ranking tables share typography, flags and mobile column disclosure."""
+"""Ranking tables share typography, flags, wrapping and compact variants."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,14 +18,27 @@ checks = {
     "thresholds month-year dates": "text: rankMonthLabel(dstr)",
     "no decimal-year fallback in thresholds": "return { text: '—', val: null };",
     "data per labelled": "rankMonthLabel(r.data_per)",
-    "mobile hides secondary": ".rank-col-secondary,",
-    "mobile hides tags": "#sharesMount .col-tags,",
-    "mobile hides threshold points": "rank-col-point",
+    "compact variant helper": "function compactVariantLabel",
+    "new used resold prefixes": "resale:'Resold'",
+    "non-breaking space helper": "function rankNbsp",
+    # Site style is "62.4%" with no space (test_percent_spacing.py); the
+    # earlier NBSP form was reverted in the stack review fix.
+    "percent has no space": "n.toFixed(1) + '%'",
+    "country names nowrap": "white-space:nowrap",
+    "mobile keeps tags on a wrap line": "grid-column:1 / -1",
+    "mobile does not hide 20/50/80": "#tab-thresholds .rank-col-point{display:none !important}",
+    "time interval is a table": "function renderSpeedTable",
+    "speed table flags": "rankCountryCell(d.country",
+    "speed month-year": "fmtYearMonth(d.yStart)",
 }
 failed = [name for name, needle in checks.items() if needle not in html]
+# 20/50/80 must remain visible on a narrow screen (the old hide rule is gone).
+if "mobile does not hide 20/50/80" in failed:
+    failed.remove("mobile does not hide 20/50/80")
+elif "#tab-thresholds .rank-col-point{display:none !important}" in html:
+    failed.append("mobile still hides 20/50/80")
 if failed:
     raise SystemExit("missing: " + ", ".join(failed))
-# Must not reintroduce a decimal-year display in the threshold formatter.
 fmt_block = html.split("function fmt(res){")[1].split("const f20")[0]
 assert "toFixed(2)" not in fmt_block, "threshold fmt still prints a decimal year"
 print("ok  ranking table shared style")

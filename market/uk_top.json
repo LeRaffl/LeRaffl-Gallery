@@ -3,135 +3,259 @@
  "country": "UK",
  "variant": "Whole",
  "source": "SMMT",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
   "from": "2026-01",
-  "to": "2026-10",
-  "months": 10
+  "to": "2026-11",
+  "months": 11
  },
- "total_registrations": 1892000,
+ "total_registrations": 2051681,
  "unit": "new car registrations by marque as SMMT publishes them — every powertrain, as SMMT's brand table has no fuel split; models are SMMT's top 10, the rest of the market is unranked",
  "classes": {
   "ALL": {
-   "units": 1892000,
+   "units": 2051681,
    "share_of_market": 1.0,
    "brands": [
     {
      "brand": "VOLKSWAGEN",
-     "units": 151489,
-     "share_of_class": 0.0801
+     "units": 165424,
+     "share_of_class": 0.0806
     },
     {
      "brand": "KIA",
-     "units": 103068,
-     "share_of_class": 0.0545
+     "units": 110861,
+     "share_of_class": 0.054
     },
     {
      "brand": "BMW",
-     "units": 100256,
-     "share_of_class": 0.053
+     "units": 109970,
+     "share_of_class": 0.0536
     },
     {
      "brand": "AUDI",
-     "units": 96751,
+     "units": 104834,
      "share_of_class": 0.0511
     },
     {
-     "brand": "FORD",
-     "units": 88818,
-     "share_of_class": 0.0469
+     "brand": "MG",
+     "units": 95102,
+     "share_of_class": 0.0464
     },
     {
-     "brand": "MG",
-     "units": 86767,
-     "share_of_class": 0.0459
+     "brand": "FORD",
+     "units": 94643,
+     "share_of_class": 0.0461
     },
     {
      "brand": "MERCEDES",
-     "units": 83453,
-     "share_of_class": 0.0441
-    },
-    {
-     "brand": "SKODA",
-     "units": 78345,
-     "share_of_class": 0.0414
+     "units": 89518,
+     "share_of_class": 0.0436
     },
     {
      "brand": "TOYOTA",
-     "units": 76491,
-     "share_of_class": 0.0404
+     "units": 84063,
+     "share_of_class": 0.041
+    },
+    {
+     "brand": "SKODA",
+     "units": 83697,
+     "share_of_class": 0.0408
     },
     {
      "brand": "VAUXHALL",
-     "units": 75624,
-     "share_of_class": 0.04
+     "units": 81395,
+     "share_of_class": 0.0397
     }
    ],
    "models": [
     {
      "brand": "FORD",
      "model": "PUMA",
-     "units": 46295,
-     "share_of_class": 0.0245
+     "units": 49368,
+     "share_of_class": 0.0241
     },
     {
      "brand": "JAECOO",
      "model": "7",
-     "units": 42885,
-     "share_of_class": 0.0227
+     "units": 46379,
+     "share_of_class": 0.0226
     },
     {
      "brand": "KIA",
      "model": "SPORTAGE",
-     "units": 39523,
-     "share_of_class": 0.0209
+     "units": 41406,
+     "share_of_class": 0.0202
     },
     {
      "brand": "NISSAN",
      "model": "QASHQAI",
-     "units": 35502,
-     "share_of_class": 0.0188
-    },
-    {
-     "brand": "VOLKSWAGEN",
-     "model": "GOLF",
-     "units": 29344,
-     "share_of_class": 0.0155
-    },
-    {
-     "brand": "VAUXHALL",
-     "model": "CORSA",
-     "units": 29057,
-     "share_of_class": 0.0154
+     "units": 37544,
+     "share_of_class": 0.0183
     },
     {
      "brand": "MG",
      "model": "HS",
-     "units": 29046,
+     "units": 31566,
      "share_of_class": 0.0154
+    },
+    {
+     "brand": "VAUXHALL",
+     "model": "CORSA",
+     "units": 31378,
+     "share_of_class": 0.0153
+    },
+    {
+     "brand": "VOLKSWAGEN",
+     "model": "GOLF",
+     "units": 31296,
+     "share_of_class": 0.0153
     },
     {
      "brand": "MINI",
      "model": "COOPER",
-     "units": 26156,
-     "share_of_class": 0.0138
+     "units": 27970,
+     "share_of_class": 0.0136
+    },
+    {
+     "brand": "TESLA",
+     "model": "MODEL 3",
+     "units": 27266,
+     "share_of_class": 0.0133
     },
     {
      "brand": "VOLVO",
      "model": "XC40",
-     "units": 25260,
-     "share_of_class": 0.0134
-    },
-    {
-     "brand": "VOLKSWAGEN",
-     "model": "POLO",
-     "units": 24644,
-     "share_of_class": 0.013
+     "units": 26810,
+     "share_of_class": 0.0131
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 159681,
+   "classes": {
+    "ALL": {
+     "units": 159681,
+     "share_of_market": 1.0,
+     "brands": [
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 13935,
+       "share_of_class": 0.0873
+      },
+      {
+       "brand": "BMW",
+       "units": 9714,
+       "share_of_class": 0.0608
+      },
+      {
+       "brand": "MG",
+       "units": 8335,
+       "share_of_class": 0.0522
+      },
+      {
+       "brand": "AUDI",
+       "units": 8083,
+       "share_of_class": 0.0506
+      },
+      {
+       "brand": "KIA",
+       "units": 7793,
+       "share_of_class": 0.0488
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 7572,
+       "share_of_class": 0.0474
+      },
+      {
+       "brand": "MERCEDES",
+       "units": 6065,
+       "share_of_class": 0.038
+      },
+      {
+       "brand": "BYD",
+       "units": 6049,
+       "share_of_class": 0.0379
+      },
+      {
+       "brand": "JAECOO",
+       "units": 6004,
+       "share_of_class": 0.0376
+      },
+      {
+       "brand": "FORD",
+       "units": 5825,
+       "share_of_class": 0.0365
+      }
+     ],
+     "models": [
+      {
+       "brand": "TESLA",
+       "model": "MODEL 3",
+       "units": 3503,
+       "share_of_class": 0.0219
+      },
+      {
+       "brand": "JAECOO",
+       "model": "7",
+       "units": 3494,
+       "share_of_class": 0.0219
+      },
+      {
+       "brand": "FORD",
+       "model": "PUMA",
+       "units": 3073,
+       "share_of_class": 0.0192
+      },
+      {
+       "brand": "MG",
+       "model": "HS",
+       "units": 2520,
+       "share_of_class": 0.0158
+      },
+      {
+       "brand": "AUDI",
+       "model": "A3",
+       "units": 2375,
+       "share_of_class": 0.0149
+      },
+      {
+       "brand": "VAUXHALL",
+       "model": "CORSA",
+       "units": 2321,
+       "share_of_class": 0.0145
+      },
+      {
+       "brand": "OMODA",
+       "model": "5",
+       "units": 2177,
+       "share_of_class": 0.0136
+      },
+      {
+       "brand": "VAUXHALL",
+       "model": "FRONTERA",
+       "units": 2045,
+       "share_of_class": 0.0128
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "POLO",
+       "units": 2044,
+       "share_of_class": 0.0128
+      },
+      {
+       "brand": "NISSAN",
+       "model": "QASHQAI",
+       "units": 2042,
+       "share_of_class": 0.0128
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 152730,

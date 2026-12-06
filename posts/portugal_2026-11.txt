@@ -1,0 +1,9 @@
+🇵🇹 Portugal - November 26 - BEV Trajectory
+45.2% BEV
+15.5% PHEV
+39.4% ICE (of which 17.9%p were HEV)
+
+Trailing 12 months are:
+31.0% BEV
+15.0% PHEV
+54.0% ICE (of which 24.3%p were HEV)
