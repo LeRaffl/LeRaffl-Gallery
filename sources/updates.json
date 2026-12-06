@@ -4,6 +4,19 @@
  "entries": [
   {
    "date": "2026-12-06",
+   "time": "2026-12-06T21:09:36Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Added a German interface, chosen from the browser language.",
+   "title": "Make the German interface natural and complete",
+   "pr": 543,
+   "prs": [
+    543,
+    558
+   ]
+  },
+  {
+   "date": "2026-12-06",
    "time": "2026-12-06T19:05:36Z",
    "type": "site",
    "kind": "site",
@@ -221,18 +234,6 @@
    "pr": 541,
    "prs": [
     541
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:54:55Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a German interface, chosen from the browser language.",
-   "title": "Add an EN/DE language toggle for the site chrome",
-   "pr": 543,
-   "prs": [
-    543
    ]
   },
   {
