@@ -31,6 +31,8 @@ on:
       - 'footnotes.csv'              # chart footnote repeated under Caveats
       - 'scripts/build_schedule.py'
       - 'scripts/build_updates.py'   # sources/updates.json (home "Latest updates")
+      - 'scripts/build_shares.py'    # sources/shares.json (Rankings Shares tab)
+      - 'data/*.csv'
       - 'scripts/build_theme.py'
       - 'index.html'                 # the palette's source of truth (#221)
       - 'params.csv'
@@ -65,6 +67,9 @@ on:
       - 'scripts/build_schedule.py'
       - 'scripts/build_updates.py'
       - 'scripts/test_build_updates.py'
+      - 'scripts/build_shares.py'
+      - 'scripts/test_build_shares.py'
+      - 'data/*.csv'
       - 'scripts/build_theme.py'
       - 'index.html'
       - 'classification/**'
@@ -137,6 +142,10 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python3 scripts/build_theme.py --check
 
+      - name: Check Shares table is in sync with the CSVs
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build_shares.py --check
+
       - name: Build theme
         if: github.event_name != 'pull_request'
         run: python3 scripts/build_theme.py
@@ -161,6 +170,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/build_updates.py || echo "::warning::build_updates.py failed; the home page keeps the previous feed."
 
+      - name: Build Shares table
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/build_shares.py
+
       - name: Commit regenerated pages
         if: github.event_name != 'pull_request'
         uses: EndBug/add-and-commit@v10
@@ -168,6 +181,7 @@ jobs:
           add: |
             sources
             assets/theme.css
+            data/derived
           message: 'chore: rebuild source pages (CI)'
           default_author: github_actions
           # Rebase over anything (manifest/source-page CI, another fetcher, a

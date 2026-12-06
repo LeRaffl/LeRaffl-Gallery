@@ -19,6 +19,7 @@ flowchart LR
         D12["builder_history/&lt;date&gt;.csv<br/>(monthly aggregate snapshots)"]
         D13["backtest/params|weights/&lt;YYYY-MM&gt;.csv<br/>(monthly refits from 2015)"]
         D14["backtest/series/&lt;group&gt;.json + .gif<br/>(pivoted for the Time-lapse UI)"]
+        D15["data/derived/shares.json<br/>.csv .md (observed TTM catalog)"]
     end
 
     subgraph Independent["Independent datasets"]
@@ -32,7 +33,7 @@ flowchart LR
         D11[("GitHub PRs<br/>(submissions)")]
     end
 
-    D1 --> D2 & D3 & D4 & D5
+    D1 --> D2 & D3 & D4 & D5 & D15
     D4 --> D6
     D2 & D3 --> D12 --> D13
 ```
@@ -984,7 +985,101 @@ so a re-render of unchanged data produces an identical file.
 Schema, maths, validation and how to quote the numbers:
 [44-uncertainty-bands.md](44-uncertainty-bands.md) — the canonical page.
 
+## 3.18 Observed TTM share catalog (`data/derived/shares.*`)
+
+The Rankings Shares tab and anyone preparing a post need the same observed
+trailing-12-month battery-electric shares, every country, by vehicle class.
+`scripts/build_shares.py` writes both surfaces from the country CSVs in
+one run:
+
+- `sources/shares.json` — compact feed for the tab (windows plus the fit
+  coefficients the in-browser Modelled slider uses). The slider
+  extrapolates the fitted curve; it is not a forecast. Each country
+  object has `variant`, `variant_key` and `variant_label`. The file also
+  has `latest` (the New Cars / Whole modal last-window month) and
+  `latest_by_variant`. Leftover Custom and Non-Passenger series are
+  omitted. The tab defaults to New Cars.
+- `data/derived/shares.json`, `shares.csv`, `shares.md` — the catalog for
+  a post-prep LLM. **Observed shares only.** There are no modelled or
+  forecast rows and no fit coefficients in these three files.
+
+`schema_version` is 2. Version 1 was one row per country for New Cars
+(Whole) only. Version 2 is one row per `(country, variant)`: New Cars,
+New Vans, New Heavy Trucks, New Buses, Private, Industry, and the other
+classes that exist in the CSVs. Rank and `laggard` are computed within
+that variant, against that variant's modal last-window month (also in
+`latest_by_variant`), not against the New Cars latest. The top-level
+`latest` / `latest_label` remain the New Cars modal month, so a New Cars
+read still has a single "as of" date. `segment` on each row is the
+display label of that variant (`New Cars`, `New Vans`, …). The default
+catalog header `segment` is still `New Cars`.
+
+A month is kept only when a full window exists (12 months or 4 quarters;
+an empty BEV or TOTAL cell drops the window, never as 0). The latest
+common month of a variant is the modal last-window month, so a series
+that is a month ahead does not make everyone else in that class a
+laggard. A laggard keeps its last full window, is ranked by that share,
+and is flagged (`laggard: true`, `window_end` earlier than that
+variant's latest).
+
+`ttm_bev_share` and the two deltas are fractions in 0–1. A delta is
+`null` / empty when the earlier window does not exist (for example a
+quarterly series has no previous-month window). `window_end_label` is a
+month-year such as `Oct 2026`, never a decimal year. `iso` is ISO 3166-1
+alpha-2 (`UK` is `GB`). `generated_at` is UTC; `--check` ignores clock
+drift on that one field.
+
+Each catalog row also has `includes_used_imports` (bool) and
+`scope_note`. They mark a series whose total also counts used imports or
+resales (Albania and Georgia in every variant, Malaysia in Whole; the
+list is `USED_IMPORTS_IN_WHOLE` in `build_shares.py`, mirrored from the
+`†` markers in `index.html`) and series named Used, Used imports or
+Resale. Such a row is not a new-car share; `shares.md` marks it `†`.
+Both fields are additive, so `schema_version` stays 2.
+
+`includes_estimates` (bool) and `estimate_note` mark a row whose latest
+window contains estimated BEV figures: a row whose `notes` start a clause
+with `BEV incl. est. N` (03 §3.1, "A partly estimated BEV column"; Vietnam's
+non-VinFast estimate) or a `monthly_est` row. The note gives the estimated
+units and their share of the window's BEV. In `sources/shares.json` a
+country object carries `est` (ranges `[from, to]` of window ends that hold
+an estimate) and `est_note`; the Shares table marks those windows *est.*
+(DE *gesch.*) with the explanation as a tooltip. `shares.md` adds `est.`
+after the country. Additive as well.
+
+Do not hand-edit these files. Tests: `scripts/test_build_shares.py`.
+
+**`--check` in pull requests.** `build-source-pages.yml` runs
+`build_shares.py --check` on every PR that touches `data/*.csv`,
+`index.html` or the script. A hand-made data PR therefore fails until it
+also commits the regenerated `sources/shares.json` and
+`data/derived/shares.*` (run `python3 scripts/build_shares.py` and commit
+the result). The fetch bots push straight to master, where the job
+rebuilds the files, so they are not affected.
+
+## 3.19 Policy context (`sources/policy-context.json`)
+
+Short, cited policy notes shown in a Shares row's *Policy* disclosure.
+Hand-kept, read by the browser only.
+
+```json
+{ "updated": "2026-11", "note": "...",
+  "countries": { "Germany": { "incentives": "...", "source": "BAFA",
+                              "url": "https://...", "as_of": "May 2026" } } }
+```
+
+- Keys are the country names used in `SD_COUNTRIES`.
+- `incentives`, `source`, `url` (https) and `as_of` (month-year of the
+  state described) are required for every entry. A country without an
+  entry shows *Incentives: unknown.*; that means unknown, not "no policy".
+- Official public sources only (government, agency, statute). No IEA
+  Global EV Outlook figures (Non-CC) and no charging numbers until a
+  documented source is in the repo.
+- `updated` is the month the file was last reviewed.
+- Tests: `scripts/test_policy_context.py`. Maintenance rule: AGENTS.md.
+
 ## See also
+
 
 - [04-interfaces.md](04-interfaces.md) — exactly how the Worker reads/writes these
 - [05-flows.md](05-flows.md) — when each object is created/updated in the user journeys

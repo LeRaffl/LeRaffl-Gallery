@@ -142,12 +142,14 @@ A **variant** is a within-country slice rendered as its own gallery entry (own C
 > [52-source-georgia.md](52-source-georgia.md) §4).
 >
 > **Gallery and cross-country views.** The variant dropdown still says
-> "New Cars" because that is the default for most countries. Georgia and
-> Malaysia are marked on the gallery card (scope badge) and with a † in
-> Compare, Rankings, Fleet and the Builder country list, plus a short note
+> "New Cars" because that is the default for most countries. Georgia,
+> Malaysia and Albania are marked on the gallery card (scope badge) and
+> with a † in Compare, Rankings (Shares, Thresholds, Durations, Time
+> Interval), Fleet and the Builder country list, plus a short note
 > (`SCOPE_BADGES` / `USED_IN_WHOLE` in `index.html`). Albania's chart
-> titles already drop "New"; its gallery and cross-country labels stay as
-> they are until the source can be split ([#342](https://github.com/LeRaffl/LeRaffl-Gallery/issues/342)).
+> titles already drop "New". The † is the interim mark until a source
+> split can produce a new-only `Whole` and an `Albania_Used` series
+> ([#342](https://github.com/LeRaffl/LeRaffl-Gallery/issues/342)).
 > Peru's "may include near-new used imports" stays in the footnote only.
 >
 > **South Africa** is wide in a different direction: new vehicles only, but
@@ -293,7 +295,7 @@ The HDV intent is "heavy goods vehicles > 3.5 t = N2 + N3". Most sources expose 
 | **ice_v1, ice_v2, ice_t0** | Same shape, fit independently on the ICE share. |
 | **verschiebung** | Internal R variable for `t0`. In R-internal space equals `floor(min(year_R)) = t0_calendar − 1` (because `period_to_year` subtracts one). R re-adds +1 when printing axis labels (`plots.R`: `labels = "Jan " + (x+1)`). Historical name kept because the math comes from a German R script and renaming it would obscure the byte-for-byte invariant. |
 | **extrapol** | The integer year the regression extrapolates to. Currently 2200, far enough that all countries cross every meaningful threshold. |
-| **no transition** | A curve is flagged "no transition" when `v2 ≤ 1` (no inflection point — not a structural S-curve) **or** the slope at the inflection point is below 1 percentage-point/year (`MIN_TRANSITION_SLOPE = 0.01` in `assets/fit_core.js`). At 1 pp/yr the 25→75 % segment alone takes >50 years. Such rows show a single "No transition" pill instead of Status/Speed/Timing tags, sort to the bottom of ranking tables, and are excluded from the Time Interval chart. The threshold constant is the single tunable. |
+| **no transition** | A curve is flagged "no transition" when `v2 ≤ 1` (no inflection point — not a structural S-curve) **or** the slope at the inflection point is below 1 percentage-point/year (`MIN_TRANSITION_SLOPE = 0.01` in `assets/fit_core.js`). At 1 pp/yr the 25→75 % segment alone takes >50 years. Such rows show a single "No transition" pill instead of Status/Speed/Timing tags, sort to the bottom of ranking tables, and are excluded from the Time Interval table. The threshold constant is the single tunable. |
 | **confidence_level** | `0.999` — used to derive the grey/coloured ribbon around each fitted curve. **This is not a true statistical confidence interval.** It is a visual band derived from the fit's standard error scaled by the z-quantile at this level. Useful as a "the curve could plausibly sit anywhere in here" hint, not for rigorous inference. A real 95 % CI (plus PI and TI) now exists as frontend data in `bands/<slug>.json` — see **CI** below; the PNG ribbon is unchanged. |
 | **CI (confidence interval / band)** | Where the **true curve** is. 95 % CI: in 95 of 100 hypothetical re-runs of the same transition, the band from that re-run contains the true curve at that date. Pointwise. Computed by profile likelihood calibrated to the inverse Hessian with prewhitened scores, and published in `bands/<slug>.json` together with CI ranges for the 10/20/50/80/90 % crossing years. The only band that gives meaningful **years**. Not the ribbon on the PNGs (see `confidence_level`). Full explanation: [44-uncertainty-bands.md](44-uncertainty-bands.md). |
 | **PI (prediction interval)** | Where **one more month** lands: the CI's uncertainty for the line plus the real month-to-month scatter. 95 %, for one row of the series' cadence (one month for monthly data, not a TTM total). Describes data points, so it has no meaningful crossing years. |
