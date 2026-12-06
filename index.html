@@ -61,9 +61,12 @@
 /* EN/DE UI chrome. English is the page as written; the German sits right
    next to it, so whoever edits one sees the other:
      static markup     data-de="…" (text), data-de-html, data-de-title,
-                       data-de-placeholder, data-de-aria (aria-label)
+                       data-de-placeholder, data-de-aria (aria-label),
+                       data-de-label (optgroup), data-de-tip (info bubble)
      script-built text bevTr('English', 'Deutsch')
      FAQ entries       q / answers next to qDe / answersDe
+   Text a script fills, or that stays English on purpose: data-i18n-skip.
+   scripts/test_german_ui.py fails on visible English without German.
    German is everyday German that speaks to the reader with "du", never a
    word-for-word translation. Data, numbers, country names and exported PNG
    cards stay English. Language order: ?lang=, then localStorage bev-lang,
@@ -4346,7 +4349,7 @@ const VIEW_START_YEAR = 2015;
       </a>
       <div id="stats" aria-live="polite" class="small"></div>
       <div class="header-actions">
-      <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Language: English. Switch to German.">EN</button>
+      <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Language: English. Switch to German." data-i18n-skip>EN</button>
       <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark" data-de-title="Darstellung: Auto / Hell / Dunkel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
         <span id="themeToggleLabel">Auto</span>
@@ -4935,7 +4938,7 @@ const VIEW_START_YEAR = 2015;
     </div>
 
     <div class="fb-captcha">
-      <label for="fbCaptcha" id="fbCaptchaQuestion">Quick math: … = ?</label>
+      <label for="fbCaptcha" id="fbCaptchaQuestion" data-de="Kurz rechnen: … = ?">Quick math: … = ?</label>
       <input type="text" id="fbCaptcha" name="captcha" inputmode="numeric" autocomplete="off" required>
       <span class="hint" style="flex:1" data-de="Gegen Spam, kein Tracking.">Spam guard, no tracking.</span>
     </div>
@@ -4943,7 +4946,7 @@ const VIEW_START_YEAR = 2015;
     <!-- Honeypot: visually hidden via CSS; aria-hidden so screen readers
          skip it. Humans leave this empty. Bots that auto-fill every field
          get silently dropped at submit time. -->
-    <div class="fb-honeypot" aria-hidden="true">
+    <div class="fb-honeypot" aria-hidden="true" data-i18n-skip>
       <label>Website (leave blank)</label>
       <input type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
@@ -5003,7 +5006,7 @@ const VIEW_START_YEAR = 2015;
 
         <div class="fx-row">
           <label class="fx-lab" for="regionGal" data-de="Region">Region</label>
-          <select id="regionGal" class="rank-region country-field" aria-label="Filter charts by region" title="Show only charts of one continent or European group. Combines with Country, Types and Tags." data-de-title="Nur Diagramme eines Kontinents oder einer europäischen Gruppe. Lässt sich mit Land, Art und Tags kombinieren." data-de-aria="Diagramme nach Region filtern"><option value="">All regions</option></select>
+          <select id="regionGal" class="rank-region country-field" aria-label="Filter charts by region" title="Show only charts of one continent or European group. Combines with Country, Types and Tags." data-de-title="Nur Diagramme eines Kontinents oder einer europäischen Gruppe. Lässt sich mit Land, Art und Tags kombinieren." data-de-aria="Diagramme nach Region filtern"><option value="" data-de="Alle Regionen">All regions</option></select>
         </div>
 
         <div class="fx-row">
@@ -5083,7 +5086,7 @@ const VIEW_START_YEAR = 2015;
         <div id="empty" class="empty" hidden><span data-de="Nichts gefunden. Lockere die Filter.">No matches. Relax filters.</span> <button type="button" id="emptyClear" class="fx-clear" data-de="Alle zurücksetzen">Clear all</button></div>
         <div id="pager" class="pager" hidden>
           <button id="loadMore" class="btn" type="button" data-de="Mehr anzeigen">Show more</button>
-          <button id="showAll" class="btn btn--ghost" type="button">Show all</button>
+          <button id="showAll" class="btn btn--ghost" type="button" data-de="Alle anzeigen">Show all</button>
         </div>
         <p class="cite-line" data-cite hidden></p>
       </main>
@@ -5150,11 +5153,11 @@ const VIEW_START_YEAR = 2015;
         </span>
         <span class="sh-proj" id="sharesModelledBadge" hidden>Modelled <span class="rank-sub-inline" data-de="Die Kurve weitergedacht, keine Prognose">Extrapolation, not a forecast</span></span>
       </h2>
-      <p class="rank-lede" id="sharesLede">
+      <p class="rank-lede" id="sharesLede" data-i18n-skip>
         Observed trailing-12-month share of new cars that are battery-electric. Not the fitted curve.
         The Modelled view is an extrapolation of that curve, not a forecast.
       </p>
-      <p class="rank-legend" id="sharesLegend" aria-label="Colour key" data-de-aria="Farblegende">
+      <p class="rank-legend" id="sharesLegend" aria-label="Colour key" data-de-aria="Farblegende" data-i18n-skip>
         <span><i class="sw sh-bev"></i>Battery electric</span>
         <span><i class="sw sh-phev"></i>Plug-in hybrid</span>
         <span><i class="sw sh-rest"></i>The rest</span>
@@ -5241,7 +5244,7 @@ const VIEW_START_YEAR = 2015;
           <select id="variantMulti" multiple size="4"></select>
         </div>
         <div class="field">
-          <label for="regionThr">Region</label>
+          <label for="regionThr" data-de="Region">Region</label>
           <select id="regionThr" class="rank-region country-field"></select>
         </div>
         <div class="field">
@@ -5371,7 +5374,7 @@ const VIEW_START_YEAR = 2015;
           <select id="variantMultiD" multiple size="4"></select>
         </div>
         <div class="field">
-          <label for="regionDur">Region</label>
+          <label for="regionDur" data-de="Region">Region</label>
           <select id="regionDur" class="rank-region country-field"></select>
         </div>
         <div class="field">
@@ -5432,7 +5435,7 @@ const VIEW_START_YEAR = 2015;
           <select id="speedVariantMulti" multiple size="4"></select>
         </div>
         <div class="field">
-          <label for="speedRegion">Region</label>
+          <label for="speedRegion" data-de="Region">Region</label>
           <select id="speedRegion" class="rank-region country-field"></select>
         </div>
         <div class="field"><label for="speedFrom" data-de="Von %">From %</label><input id="speedFrom" class="rank-num" type="number" min="0.1" max="49.9" step="0.5" value="20"></div>
@@ -6241,7 +6244,7 @@ const VIEW_START_YEAR = 2015;
 </p>
 </div>
 
-<div id="fleetDebugBox" hidden>
+<div id="fleetDebugBox" hidden data-i18n-skip>
   Fleet-Debug (Loading-Status):
   → waiting for Tab-Activation ...
 </div>
@@ -6325,12 +6328,12 @@ const VIEW_START_YEAR = 2015;
       <button class="btn chart-dl" id="wmGifBtn" title="BEV share year by year, as an animated GIF to post" data-de="↓ GIF herunterladen" data-de-title="BEV-Anteil Jahr für Jahr als animiertes GIF zum Posten (Beschriftung auf Englisch)">↓ Download GIF</button>
       <p class="small" style="margin:4px 14px 10px; color:var(--muted-2);">
         <span data-de="Die Farbskala ist beim 5. und 95. Perzentil abgeschnitten, damit die normalen Länder einen brauchbaren Verlauf bekommen.">Color scale is clipped at the 5th and 95th percentile so regular countries get a useful gradient.</span>
-        <span id="wmScaleNote">The scale runs <b>light&nbsp;→&nbsp;dark</b> in a single hue, so it stays readable with any form of
+        <span id="wmScaleNote" data-i18n-skip>The scale runs <b>light&nbsp;→&nbsp;dark</b> in a single hue, so it stays readable with any form of
         colour blindness — dark always means further along.</span>
-        <span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span><b data-wm-name="pioneer">Amber</b> <span data-de="= Vorreiter, die die Marke schon erreicht haben.">= pioneers that have already reached the threshold.</span>
-        <span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span><b data-wm-name="stalled">Dark grey</b> <span data-de="= kein Umstieg: dieselben Märkte, die in den Tabellen „kein Umstieg“ stehen (unter 1% BEV oder kaum Wachstum), plus Kurven, die die Marke in absehbarer Zeit nicht erreichen. Beide liegen außerhalb der Skala und haben einen kräftigeren Rand, damit sie nie wie eine weitere Stufe aussehen.">= no transition: the same markets the tables list as "shows no transition" (under 1&nbsp;% BEV, or a negligible adoption rate), plus fits that do not reach the threshold within a reasonable horizon.
+        <span class="wm-sw wm-sw--x" data-wm-sw="pioneer" style="background:#c2701a"></span><b data-wm-name="pioneer" data-i18n-skip>Amber</b> <span data-de="= Vorreiter, die die Marke schon erreicht haben.">= pioneers that have already reached the threshold.</span>
+        <span class="wm-sw wm-sw--x" data-wm-sw="stalled" style="background:#6e6258"></span><b data-wm-name="stalled" data-i18n-skip>Dark grey</b> <span data-de="= kein Umstieg: dieselben Märkte, die in den Tabellen „kein Umstieg“ stehen (unter 1% BEV oder kaum Wachstum), plus Kurven, die die Marke in absehbarer Zeit nicht erreichen. Beide liegen außerhalb der Skala und haben einen kräftigeren Rand, damit sie nie wie eine weitere Stufe aussehen.">= no transition: the same markets the tables list as "shows no transition" (under 1&nbsp;% BEV, or a negligible adoption rate), plus fits that do not reach the threshold within a reasonable horizon.
         Both sit outside the scale and carry a heavier outline, so they never read as just another step.</span>
-        <span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span><b data-wm-name="withheld">Pale grey</b> <span data-de-html="= zu unruhig zum Zeigen: Daten gibt es, aber die Kurve kann noch kein Jahr nennen; die Länder stehen unter der Karte. Schwere Lkw, Busse und die anderen Klassen nutzen die Farbskala der <b>Pkw</b>, dieselbe Farbe heißt also überall dasselbe Jahr. Die genauen Werte stehen immer im Tooltip.">= too volatile to show: we have data, but the curve can't give a year yet; listed under the map.
+        <span class="wm-sw" data-wm-sw="withheld" style="background:#cbc3b6"></span><b data-wm-name="withheld" data-i18n-skip>Pale grey</b> <span data-de-html="= zu unruhig zum Zeigen: Daten gibt es, aber die Kurve kann noch kein Jahr nennen; die Länder stehen unter der Karte. Schwere Lkw, Busse und die anderen Klassen nutzen die Farbskala der <b>Pkw</b>, dieselbe Farbe heißt also überall dasselbe Jahr. Die genauen Werte stehen immer im Tooltip.">= too volatile to show: we have data, but the curve can't give a year yet; listed under the map.
         HDV (heavy-duty vehicles), Buses and the other variants use the <b>Cars</b> colour scale, so the same colour means the same year on every variant.
         Exact values always live in the hover tooltip.</span>
       </p>
@@ -16900,16 +16903,16 @@ const FAQ_DATA = [
       '<b>Volatile curve / Unreliable fit</b> \u2014 a market whose fitted curve can\'t give a reliable year yet. It replaces status, speed and timing with a single pill, and the market is left out of Thresholds, Durations, Time interval and the colour scale of the World Map (a note under each table, and the <em>Too volatile to show</em> list under the map, name what was left out). The chart itself stays in the gallery. Three tests, any one is enough. When only the first fails, the pill says <b>Volatile curve</b>: nothing is wrong, the curve just isn\'t pinned down yet. Otherwise it says <b>Unreliable fit</b>.<br>&nbsp;&nbsp;<b>Volatile</b> = every time new data arrives the curve is refitted, and we track how far the projected 80% crossing moves across the last twelve of those re-fits (<code>refit_swing</code> in <code>params.csv</code>). More than 25 years \u2014 or no crossing at all in a quarter of them. Between 5 and 25 years the tags are still shown but drawn hollow (provisional); under 5 years they are solid.<br>&nbsp;&nbsp;<b>Collapsed</b> = the curve goes from 10% to 80% in under 3 years while observed BEV share has not reached 80% yet (or the curve has no valid S-shape at all). That is a near-vertical step no market has come close to (Norway took about 8 years, Denmark about 5), and the claimed rise is not backed by the data. A collapse can repeat identically on every refit, so it is not caught by the swing test.<br>&nbsp;&nbsp;<b>Stale</b> = the newest data point is more than 12 months old.',
       'All thresholds (80%, 2035, 10%) are constants of the script that renders the tags; the quartiles (25 / 75%) and the 4-market minimum per group are the <code>TAG_*</code> constants next to <code>tagGroupCutoffs()</code>; the reliability cut-offs (25 / 5 years swing, 3 years and 10% for a collapse, 12 months for staleness) are the <code>FIT_*</code> constants shared by every tab. Sub-segments such as <code>(HDV)</code> or <code>(Used)</code> use their own row in <code>params.csv</code>, so they can carry a different set of tags from the main country curve.'
     ],
-    qDe: 'Was bedeuten die kleinen Schilder auf den Galeriekarten?',
+    qDe: 'Was bedeuten die kleinen Tags auf den Galeriekarten?',
     answersDe: [
-      'Jede Karte in der Galerie trägt bis zu drei gestapelte Schilder, die die Kurve des Landes auf einen Blick zusammenfassen. Alle drei kommen aus derselben Weibull-Kurve, die du unter <em>Meilensteine</em> und <em>Zeitspannen</em> siehst.',
+      'Jede Karte in der Galerie trägt bis zu drei gestapelte Tags, die die Kurve des Landes auf einen Blick zusammenfassen. Alle drei kommen aus derselben Weibull-Kurve, die du unter <em>Meilensteine</em> und <em>Zeitspannen</em> siehst.',
       '<b>Status</b>: wo das Land steht, gemessen an der Linie <b>80%</b> BEV-Anteil an den Neuzulassungen und am Bezugsjahr <b>2035</b>:<br>&nbsp;&nbsp;<b>Geschafft</b> = das Jahr, in dem die Kurve 80% erreicht, liegt schon hinter uns.<br>&nbsp;&nbsp;<b>Auf Kurs</b> = die Kurve erreicht 80% bis Ende 2035.<br>&nbsp;&nbsp;<b>Hinterher</b> = die Kurve erreicht 80% erst nach 2035.',
-      '<b>Vergleichsgruppen</b>: Tempo und Start vergleichen einen Markt nur mit der <b>Vergleichsgruppe</b> seiner Fahrzeugart. Bei Pkw ist das die Hauptkurve für Neuwagen (<em>Whole</em>) jedes Markts, eine pro Land. Teilreihen (privat, Firmenwagen, Mietwagen, Gebrauchtimporte, …) prägen die Skala nicht, sie werden auf die Skala von Whole gelegt. Transporter, Lkw (HDV), Busse, Zweiräder und so weiter sind eigene Vergleichsgruppen. Elektro-Lkw kamen Jahre nach den E-Autos auf den Markt; mit einem gemeinsamen Maßstab wäre ein Lkw-Markt nie früh gestartet. Eine Vergleichsgruppe braucht mindestens <b>4 Märkte</b>; kleinere Gruppen (und ihre Teilreihen) bekommen kein Schild für Tempo oder Start. Fahr über ein Schild, dann siehst du die echten Grenzen seiner Gruppe, oder lies <a href="sources/tags.html">How the tags work</a> (auf Englisch) mit dem ganzen Entscheidungsdiagramm.',
+      '<b>Vergleichsgruppen</b>: Tempo und Start vergleichen einen Markt nur mit der <b>Vergleichsgruppe</b> seiner Fahrzeugart. Bei Pkw ist das die Hauptkurve für Neuwagen (<em>Whole</em>) jedes Markts, eine pro Land. Teilreihen (privat, Firmenwagen, Mietwagen, Gebrauchtimporte, …) prägen die Skala nicht, sie werden auf die Skala von Whole gelegt. Transporter, Lkw (HDV), Busse, Zweiräder und so weiter sind eigene Vergleichsgruppen. Elektro-Lkw kamen Jahre nach den E-Autos auf den Markt; mit einem gemeinsamen Maßstab wäre ein Lkw-Markt nie früh gestartet. Eine Vergleichsgruppe braucht mindestens <b>4 Märkte</b>; kleinere Gruppen (und ihre Teilreihen) bekommen keine Tags für Tempo oder Start. Fahr über ein Tag, dann siehst du die echten Grenzen seiner Gruppe, oder lies <a href="sources/tags.html">How the tags work</a> (auf Englisch) mit dem ganzen Entscheidungsdiagramm.',
       '<b>Tempo</b>: das Viertel, in das die <em>Geschwindigkeit am Wendepunkt</em> (dieselbe Kennzahl wie unter <em>Zeitspannen</em>) innerhalb der Vergleichsgruppe fällt:<br>&nbsp;&nbsp;<b>Schnell</b> = die schnellsten 25% der Gruppe.<br>&nbsp;&nbsp;<b>Mittleres Tempo</b> = die mittleren 50%.<br>&nbsp;&nbsp;<b>Langsam</b> = die langsamsten 25%.',
-      '<b>Start</b>: wann der Markt <b>10%</b> BEV-Anteil erreicht hat (oder laut Kurve erreichen wird), verglichen mit seiner Vergleichsgruppe. Märkte, die noch darunter liegen, zählen mit dem Jahr laut Kurve:<br>&nbsp;&nbsp;<b>Früh gestartet</b> = die frühesten 25% der Gruppe.<br>&nbsp;&nbsp;<b>Spät gestartet</b> = die spätesten 25%.<br>&nbsp;&nbsp;Die mittlere Hälfte bekommt kein Start-Schild.',
-      '<b>Daten oder Modell?</b> 80% und 10% sind Anteile an den Neuzulassungen, ein Markt hat sie also erreicht oder nicht. 2035 ist ein festes Datum; die Grenzen für Start und Tempo sind Viertel der Kurven in der Gruppe. <em>Wann die Kurve diese Werte erreicht, sagt immer die Kurve</em>, nie eine Beobachtung, und Tempo ist durchweg ein Wert aus dem Modell. Fahr über ein Schild: Das Popup sagt dir, worauf es sich bei diesem Markt stützt und wie weit die Kurve dafür über die Daten hinausreichen muss.',
-      '<b>Kurve schwankt / Kurve unsicher</b>: ein Markt, dessen Kurve noch kein verlässliches Jahr nennen kann. Statt Status, Tempo und Start bekommt er ein einziges Schild, und er fehlt unter Meilensteine, Zeitspannen, Time Interval und in der Farbskala der Weltkarte (eine Notiz unter jeder Tabelle und die Liste <em>Zu unruhig zum Zeigen</em> unter der Karte sagen, was fehlt). Das Diagramm selbst bleibt in der Galerie. Es gibt drei Tests, einer reicht. Scheitert nur der erste, steht auf dem Schild <b>Kurve schwankt</b>: Nichts ist falsch, die Kurve steht nur noch nicht fest. Sonst steht dort <b>Kurve unsicher</b>.<br>&nbsp;&nbsp;<b>Schwankt</b> = jedes Mal, wenn neue Daten kommen, wird die Kurve neu berechnet, und wir schauen, wie weit das Jahr für 80% über die letzten zwölf Berechnungen springt (<code>refit_swing</code> in <code>params.csv</code>). Mehr als 25 Jahre, oder in einem Viertel davon gar kein Jahr. Zwischen 5 und 25 Jahren gibt es die Schilder noch, aber hohl (vorläufig); unter 5 Jahren sind sie ausgefüllt.<br>&nbsp;&nbsp;<b>Zusammengefallen</b> = die Kurve geht in weniger als 3 Jahren von 10% auf 80%, obwohl der gemessene BEV-Anteil 80% noch nicht erreicht hat (oder die Kurve hat gar keine gültige S-Form). Das wäre eine fast senkrechte Stufe, der kein Markt auch nur nahe kam (Norwegen brauchte etwa 8 Jahre, Dänemark etwa 5), und die Daten tragen den Anstieg nicht. So ein Zusammenfallen kann sich bei jeder Berechnung genau gleich wiederholen, der Schwankungstest erwischt es also nicht.<br>&nbsp;&nbsp;<b>Veraltet</b> = der neueste Datenpunkt ist älter als 12 Monate.',
-      'Alle Schwellen (80%, 2035, 10%) sind Konstanten des Skripts, das die Schilder zeichnet; die Viertel (25 / 75%) und das Minimum von 4 Märkten pro Gruppe sind die Konstanten <code>TAG_*</code> neben <code>tagGroupCutoffs()</code>; die Grenzen für die Verlässlichkeit (25 / 5 Jahre Schwankung, 3 Jahre und 10% fürs Zusammenfallen, 12 Monate für veraltet) sind die Konstanten <code>FIT_*</code>, die jeder Tab nutzt. Teilreihen wie <code>(HDV)</code> oder <code>(Used)</code> haben eine eigene Zeile in <code>params.csv</code> und können deshalb andere Schilder tragen als die Hauptkurve des Landes.'
+      '<b>Start</b>: wann der Markt <b>10%</b> BEV-Anteil erreicht hat (oder laut Kurve erreichen wird), verglichen mit seiner Vergleichsgruppe. Märkte, die noch darunter liegen, zählen mit dem Jahr laut Kurve:<br>&nbsp;&nbsp;<b>Früh gestartet</b> = die frühesten 25% der Gruppe.<br>&nbsp;&nbsp;<b>Spät gestartet</b> = die spätesten 25%.<br>&nbsp;&nbsp;Die mittlere Hälfte bekommt hier kein Tag.',
+      '<b>Daten oder Modell?</b> 80% und 10% sind Anteile an den Neuzulassungen, ein Markt hat sie also erreicht oder nicht. 2035 ist ein festes Datum; die Grenzen für Start und Tempo sind Viertel der Kurven in der Gruppe. <em>Wann die Kurve diese Werte erreicht, sagt immer die Kurve</em>, nie eine Beobachtung, und Tempo ist durchweg ein Wert aus dem Modell. Fahr über ein Tag: Das Popup sagt dir, worauf es sich bei diesem Markt stützt und wie weit die Kurve dafür über die Daten hinausreichen muss.',
+      '<b>Kurve schwankt / Kurve unsicher</b>: ein Markt, dessen Kurve noch kein verlässliches Jahr nennen kann. Statt Status, Tempo und Start bekommt er ein einziges Tag, und er fehlt unter Meilensteine, Zeitspannen, Time Interval und in der Farbskala der Weltkarte (eine Notiz unter jeder Tabelle und die Liste <em>Zu unruhig zum Zeigen</em> unter der Karte sagen, was fehlt). Das Diagramm selbst bleibt in der Galerie. Es gibt drei Tests, einer reicht. Scheitert nur der erste, steht auf dem Tag <b>Kurve schwankt</b>: Nichts ist falsch, die Kurve steht nur noch nicht fest. Sonst steht dort <b>Kurve unsicher</b>.<br>&nbsp;&nbsp;<b>Schwankt</b> = jedes Mal, wenn neue Daten kommen, wird die Kurve neu berechnet, und wir schauen, wie weit das Jahr für 80% über die letzten zwölf Berechnungen springt (<code>refit_swing</code> in <code>params.csv</code>). Mehr als 25 Jahre, oder in einem Viertel davon gar kein Jahr. Zwischen 5 und 25 Jahren gibt es die Tags noch, aber hohl (vorläufig); unter 5 Jahren sind sie ausgefüllt.<br>&nbsp;&nbsp;<b>Zusammengefallen</b> = die Kurve geht in weniger als 3 Jahren von 10% auf 80%, obwohl der gemessene BEV-Anteil 80% noch nicht erreicht hat (oder die Kurve hat gar keine gültige S-Form). Das wäre eine fast senkrechte Stufe, der kein Markt auch nur nahe kam (Norwegen brauchte etwa 8 Jahre, Dänemark etwa 5), und die Daten tragen den Anstieg nicht. So ein Zusammenfallen kann sich bei jeder Berechnung genau gleich wiederholen, der Schwankungstest erwischt es also nicht.<br>&nbsp;&nbsp;<b>Veraltet</b> = der neueste Datenpunkt ist älter als 12 Monate.',
+      'Alle Schwellen (80%, 2035, 10%) sind Konstanten des Skripts, das die Tags zeichnet; die Viertel (25 / 75%) und das Minimum von 4 Märkten pro Gruppe sind die Konstanten <code>TAG_*</code> neben <code>tagGroupCutoffs()</code>; die Grenzen für die Verlässlichkeit (25 / 5 Jahre Schwankung, 3 Jahre und 10% fürs Zusammenfallen, 12 Monate für veraltet) sind die Konstanten <code>FIT_*</code>, die jeder Tab nutzt. Teilreihen wie <code>(HDV)</code> oder <code>(Used)</code> haben eine eigene Zeile in <code>params.csv</code> und können deshalb andere Tags tragen als die Hauptkurve des Landes.'
     ] },
   { tag: 'general', label: 'General', q: 'What is the shaded band around the curve in Builder and Compare?',
     answers: [

@@ -64,7 +64,8 @@ for rid in ("regionThr", "regionDur", "speedRegion"):
     tag = re.search(r'<select[^>]*id="%s"[^>]*>' % rid, H)
     check(f"#{rid} carries country-field", bool(tag and "country-field" in tag.group(0)))
 check("fillRankRegionSelect default is All regions",
-      '<option value="">All regions</option>' in H)
+      "'<option value=\"\">' + bevTr('All regions', 'Alle Regionen')" in H
+      and '<option value="" data-de="Alle Regionen">All regions</option>' in H)
 check("Compare fill default option text is All regions",
       "fillRegion.options[0].textContent = bevTr('All regions', 'Alle Regionen')" in H)
 check("no region-filter 'All countries' left in fillRankRegionSelect",

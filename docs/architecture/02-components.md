@@ -195,16 +195,44 @@ not quote either row until it is resolved.
 
 ### EN/DE interface
 
-The first inline script in `index.html` holds two dictionaries, `EN` and
-`DE`, for the UI chrome only. Data, numbers and country names are not
-translated, and exported PNG cards stay English (their citation line
-comes from `window.__bevCiteEn()`). The language is chosen from
-`?lang=`, then localStorage `bev-lang`, then `navigator.language`
-(`de*` → German), and switched by the toggle in the header. Static
-markup carries `data-i18n` (text), `data-i18n-html`, `data-i18n-title`,
-`data-i18n-aria` and `data-i18n-placeholder`. Script-built text calls
-`window.__bevT(key)` and repaints on the `bev-lang` window event. A new
-string needs an EN and a DE entry.
+The whole interface exists in English and German. English is the page as
+written; the German sits right next to it, so whoever edits one sees the
+other:
+
+| Where the text is | How the German is written |
+|---|---|
+| Static markup | `data-de` (text), `data-de-html`, `data-de-title`, `data-de-placeholder`, `data-de-aria` (aria-label), `data-de-label` (optgroup), `data-de-tip` (info bubbles) on the same element |
+| Text built by a script | `bevTr('English', 'Deutsch')` |
+| Larger blocks (FAQ, glossaries) | `qDe` / `answersDe` next to `q` / `answers`, or an `X_EN` / `X_DE` pair picked with `window.__bevLang()` |
+
+The first inline script resolves the language from `?lang=`, then
+localStorage `bev-lang`, then `navigator.language` (`de*` → German). On
+DOMContentLoaded it swaps every `data-de*` attribute in (`applyDe`;
+`window.__bevApplyDe(root)` does the same for markup inserted later) and
+fires a `bev-lang` window event. The toggle in the header stores the choice
+and reloads the page, so script-built text only has to call `bevTr` when it
+renders. Months come from `window.__bevMonthLabel` (`Okt`, `Mär`, …); there
+is no `de-DE` number format, numbers keep the page-wide English format.
+
+**Tone.** The German is everyday German that addresses the reader with
+*du*, never *Sie*, and reads as if it had been written in German. It is not
+a word-for-word translation: shorter sentences are fine, and a label may say
+what the thing does rather than repeat the English noun.
+
+**What stays English.** Data, numbers, country names, the gallery's chart
+images (rendered in R), CSV exports, the PNG social cards (their citation line comes from
+`window.__bevCiteEn()`), the World Map GIF, article titles, source pages,
+release notes and source names. The names *Time Interval* and *Modelled*
+are kept on purpose. Plotly chart titles and footers follow the page
+language, and so does a PNG downloaded from those charts.
+
+**Guard.** `scripts/test_german_ui.py` parses the markup and fails on any
+visible English text, `title`, `placeholder`, `aria-label`, `label` or
+info-bubble text without German next to it. Text that a script fills, or
+that stays English on purpose, carries `data-i18n-skip`; a short list of
+words that read the same in both languages (BEV, PNG, Play, Region, …) is
+allowed. It also checks that every FAQ entry has its German, and that the
+German never addresses the reader as *Sie*.
 
 ### Why a single file with no build?
 
