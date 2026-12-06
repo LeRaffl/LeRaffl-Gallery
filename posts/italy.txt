@@ -1,9 +1,9 @@
-🇮🇹 Italy - October 26 - BEV Trajectory
-6.1% BEV
-12.7% PHEV
-81.2% ICE (of which 49.0%p were HEV)
+🇮🇹 Italy - November 26 - BEV Trajectory
+7.4% BEV
+12.6% PHEV
+80.0% ICE (of which 47.9%p were HEV)
 
 Trailing 12 months are:
-8.3% BEV
-9.8% PHEV
-81.8% ICE (of which 48.3%p were HEV)
+8.0% BEV
+10.2% PHEV
+81.8% ICE (of which 48.7%p were HEV)

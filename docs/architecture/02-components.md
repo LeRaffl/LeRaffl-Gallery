@@ -59,14 +59,15 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
-| Charts (`charts`) | `#gallery` | — (the landing surface; the page *is* the gallery) |
-| Map (`map`) | `#worldmap` | — |
-| Rankings (`rankings`) | `#thresholds` | Thresholds, Durations, Time Interval |
-| Tools (`tools`) | `#builder` | Builder, Compare, Raw Data, Fleet, Data freshness, Submit Data, Data sources |
+| Trends (`trends`) | `#about` | The start page (hero chart). No sub-bar. |
+| Charts (`charts`) | `#gallery` | The country-chart gallery. No sub-bar. |
+| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A slim `#standingsHero` sits above every Standings tab as one compact row (You / World / EU, grouped left, not a stretched grid) with the observed data month as a small caption. It shows only what the table does not: the visitor's country with rank and TTM share of New Cars, and live World / EU aggregates. Those aggregates are the same live volume-weighted TTM the Trends hero already uses (`window.__bevWeightedTtm` over `__bevWorldMembers` / `__bevEuMembers`). They are not baked into `sources/shares.json`, so the number stays live. No top-N list, no modelled figures. |
+| Sources (`sources`) | `#sources` | Dense per-country list in the shared ranking-table style, from `sources/schedule.json`: flag + name, source, short cadence (Monthly/Quarterly · method; full fetch window in the tooltip), last data month, last fetch date, and compact icon links to `sources/{slug}.html`, the A4 brief and the social card. Search and sort remain. When sorted by country, rows are grouped by region. Rows are dense, with compact columns and small-caps region labels. On a narrow screen each country uses two compact lines. Wholesale and 4-Wheelers stay out of the labels. |
+| More (`more`) | `#rawdata` | Raw Data, Compare, Map, Builder, Fleet, Data freshness, Submit Data, Feedback |
 
-`.nav-sub` blocks are `hidden` and revealed only for the active family. FAQ and Feedback are deliberately **not** in the bar — FAQ is reached from About, Feedback via the FAB and the emoji cluster (both capture tab context).
+`.nav-sub` blocks are `hidden` and revealed only for the active family (Standings and More). Trends, Charts and Sources have no sub-bar. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under More; the FAB and the emoji cluster only open the form (both capture tab context). Map lives under More so Trends stays a single start page.
 
-**All 14 sections and every `#hash` are unchanged.** That is the reason old links, bookmarks and the `context.hash` recorded in feedback issues still resolve after the redesign — treat it as an invariant, not an accident. The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`.
+**Existing `#hash` values stay valid.** `#about` is still the default home, and old links, bookmarks and the `context.hash` recorded in feedback issues still resolve. The one addition is `#sources` (`tab-sources`). The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-shares`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`, `tab-sources`.
 
 A small inline script measures the header and the (now wrapping, not scrolling) tab bar into `--header-h` / `--tabs-h`, so `--chrome-h` and the sticky offsets stay correct at every width.
 
@@ -77,7 +78,7 @@ A small inline script measures the header and the (now wrapping, not scrolling) 
 | Gallery | `manifest.json` + `images/<period>/<slug>_*.png` | Grid of all PNGs filterable by country, type, period |
 | Thresholds | `params.csv` | When each country reaches 20%/50%/80% BEV under the current model. **Region** filter (#336): All / a `COUNTRY_REGION` continent / a Builder quick group (EU, Western/Northern/Southern/Eastern Europe); hides the other countries and re-ranks `#` within the region (CSV/PNG export and the "Left out" note follow it; with a region set, the PNG/SVG title gets ` · <Region>` and the filename `_<Region>`, e.g. `bev_thresholds_EU_….png`; *All* keeps the old title and filename). Same control on Durations and Time Interval. |
 | Durations | `params.csv` | How many years each country needs to traverse 20→80% |
-| Time Interval | `params.csv` | Interval chart: horizontal bar per country from From%→To% BEV share, dot at Mid%; sortable by start/mid/end/duration, region encoded by color, variant (Whole / Private / Industry / HDV / Used / …) encoded by bar shape (solid / diagonal / cross-hatch / thick stripes / outline). Custom From/Mid/To inputs default to 20/50/80. PNG and SVG export with `@LeRaffl` tag, created timestamp (incl. time, UTC) and `data per <oldest> (<country>) – <newest>` footer. Region filter like Thresholds/Durations. |
+| Time Interval | `params.csv` | The Speed ranking: one HTML table row per country, in the shared ranking style. The Interval column is a horizontal bar from From%→To% BEV share with a dot at Mid%; From / Mid / To use month-year labels (e.g. Oct 2026) and Duration is `6y 1m`. Sortable by start/mid/end/duration. Custom From/Mid/To inputs default to 20/50/80. Region filter like Thresholds/Durations. PNG and SVG export still render the poster-style interval chart with `@LeRaffl` tag, created timestamp (incl. time, UTC) and `data per <oldest> (<country>) – <newest>` footer. |
 | Builder | `params.csv` + `weights.csv` (+ `bands/<slug>.json` for the uncertainty band) | Weighted aggregate BEV/ICE/PHEV curves for arbitrary country sets or predefined groups (EU, World, …). Plots **real monthly dates** (`monthGrid(2015, 2050)`), not index time. ICE and PHEV always draw — the old "Show ICE & PHEV" toggle is gone (`showICE` is a `const true`). |
 | Compare | `params.csv` + `weights.csv` + `data/<Country>.csv` (+ `bands/<slug>.json` for the uncertainty band) | Overlay of **any number** of curves (same powertrain, same variant) for individual countries or aggregated regions. The first three are pinned and keep their labels; past three only fitted curves draw (no monthly steps) and the extras are named on hover. Overlays observed annual data points (volume-weighted share from raw CSVs, summed across member countries for aggregates) — it reads `data/*.csv` directly, *not* `series/`. |
 | Raw Data | `series/index.json` + `series/<slug>.json` | The country CSVs as stacked bars, one bar per rolling trailing window. Hand-drawn SVG, not Plotly — it renders up to 51 charts at once, and the bar geometry is the feature. Build-time half is `scripts/build_series.py`; spec in [35-proposal-raw-data-tab.md](35-proposal-raw-data-tab.md). |
@@ -191,6 +192,19 @@ ones. Two consequences follow:
 
 Not fixed here because it is a data question rather than a frontend one, but do
 not quote either row until it is resolved.
+
+### EN/DE interface
+
+The first inline script in `index.html` holds two dictionaries, `EN` and
+`DE`, for the UI chrome only. Data, numbers and country names are not
+translated, and exported PNG cards stay English (their citation line
+comes from `window.__bevCiteEn()`). The language is chosen from
+`?lang=`, then localStorage `bev-lang`, then `navigator.language`
+(`de*` → German), and switched by the toggle in the header. Static
+markup carries `data-i18n` (text), `data-i18n-html`, `data-i18n-title`,
+`data-i18n-aria` and `data-i18n-placeholder`. Script-built text calls
+`window.__bevT(key)` and repaints on the `bev-lang` window event. A new
+string needs an EN and a DE entry.
 
 ### Why a single file with no build?
 

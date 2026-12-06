@@ -1,0 +1,10 @@
+🇪🇨 Ecuador - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++7.8pp  BEV   (4.8% → 12.6%)
++3.5pp  PHEV  (2.4% → 5.9%)
++1.9pp  HEV   (18.7% → 20.7%)
+−13.2pp  ICE   (74.1% → 60.9%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake HEV in 2027-12.
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2028-08.

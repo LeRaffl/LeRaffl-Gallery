@@ -1,0 +1,9 @@
+🇳🇿 New Zealand (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.3pp  BEV   (1.5% → 1.9%)
++2.3pp  PHEV  (6.0% → 8.2%)
++0.5pp  HEV   (15.2% → 15.7%)
+−3.2pp  ICE   (77.3% → 74.2%)
+
+HEV peaked at 16.1% in 2025-05 (declining for 18 months).

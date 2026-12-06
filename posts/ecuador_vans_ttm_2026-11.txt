@@ -1,0 +1,7 @@
+🇪🇨 Ecuador (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.1pp  BEV   (0.3% → 0.4%)
++1.1pp  PHEV  (0.6% → 1.8%)
++0.6pp  HEV   (2.7% → 3.3%)
+−1.9pp  ICE   (96.4% → 94.5%)
