@@ -1,0 +1,10 @@
+🇬🇧 UK - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++4.2pp  BEV   (23.3% → 27.6%)
++3.1pp  PHEV  (11.0% → 14.1%)
+−0.4pp  HEV   (13.9% → 13.5%)
+−6.9pp  ICE   (51.8% → 44.9%)
+
+HEV peaked at 14.1% in 2025-05 (declining for 18 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2028-02.
