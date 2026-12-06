@@ -1,7 +1,447 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-12-06",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:40:14Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam's BEV figures now include a flagged estimate for brands other than VinFast.",
+   "title": "data(vietnam): estimate non-VinFast BEV (BYD, Geely, Aion, Wuling), flagged",
+   "pr": 546,
+   "prs": [
+    546
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:35:15Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam's VinFast figures read the brand's year-to-date total again, and a misread total can no longer turn a month negative.",
+   "title": "fix(vietnam): read VinFast's brand YTD, refuse a negative revised month",
+   "pr": 544,
+   "prs": [
+    544
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:34:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Brazil's 2025 figures are restated from ANFAVEA, including the ethanol counts that were missing.",
+   "title": "fix(brazil): restate 2025 from ANFAVEA; never blank a stored number (re-cut of #498)",
+   "pr": 547,
+   "prs": [
+    547
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "2026-12-06T18:34:01Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The monthly release now comes out on the 1st of the following month.",
+   "title": "fix(release): publish the previous month on the 1st, not on the last evening",
+   "pr": 549,
+   "prs": [
+    549
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "2026-12-05T16:41:13Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Added an article on the EU's plan to freeze the plug-in hybrid utility factor ahead of the TCMV vote on 8 December.",
+   "title": "Add article: Good on Paper: The Utility Factor",
+   "pr": 554,
+   "prs": [
+    554
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "2026-12-05T13:45:41Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Finland",
+   "flag": "🇫🇮",
+   "slug": "finland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "pxdata.stat.fi (StatFin 121d)",
+   "commit": "7d9aa93b41ac"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "2026-12-04T23:20:14Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Czechia",
+   "flag": "🇨🇿",
+   "slug": "czechia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "RSV (dataovozidlech.cz)",
+   "commit": "b828036f35a7"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "2026-12-04T19:19:05Z",
+   "type": "data",
+   "kind": "data",
+   "country": "UK",
+   "flag": "🇬🇧",
+   "slug": "uk",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "SMMT",
+   "commit": "91aee6e2ec7b"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "2026-12-04T16:37:35Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "slug": "japan",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · FCEV added",
+   "variants": [
+    "Whole"
+   ],
+   "source": "JADA",
+   "commit": "e782aabb3854"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T21:22:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "New Zealand",
+   "flag": "🇳🇿",
+   "slug": "new-zealand",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV"
+   ],
+   "source": "NZTA Motor Vehicle Register",
+   "commit": "e4d42a5726cc"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T20:36:05Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Social cards now share one x-axis (2018–2040), so countries read side by side.",
+   "title": "Social cards: one fixed x-axis (2018–2040)",
+   "pr": 553,
+   "prs": [
+    553
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T20:30:33+01:00",
+   "type": "data",
+   "kind": "data",
+   "country": "Australia",
+   "flag": "🇦🇺",
+   "slug": "australia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "34e6b008168f",
+   "pr": 552
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T18:47:33Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Belgium",
+   "flag": "🇧🇪",
+   "slug": "belgium",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "DIV",
+   "commit": "451b3c34a2ae"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T18:36:26Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Paraguay",
+   "flag": "🇵🇾",
+   "slug": "paraguay",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used",
+   "variants": [
+    "Whole",
+    "Used"
+   ],
+   "source": "DNIT customs import declarations",
+   "commit": "52312c399c20"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T16:29:26Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ecuador",
+   "flag": "🇪🇨",
+   "slug": "ecuador",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans · 18 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans"
+   ],
+   "source": "SRI new-vehicle register (open data)",
+   "commit": "d53d05f82f1c"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T12:18:58Z",
+   "type": "data",
+   "kind": "data",
+   "country": "France",
+   "flag": "🇫🇷",
+   "slug": "france",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "SDES (motorisations série VP)",
+   "commit": "4894f04cb30d"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T12:13:57Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Germany",
+   "flag": "🇩🇪",
+   "slug": "germany",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "KBA",
+   "commit": "f60f2c492ecc"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "2026-12-03T08:13:44Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Colombia",
+   "flag": "🇨🇴",
+   "slug": "colombia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANDI/FENALCO (datos RUNT)",
+   "commit": "1201779baa11"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "2026-12-02T07:31:21Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Sweden",
+   "flag": "🇸🇪",
+   "slug": "sweden",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "statistikdatabasen.scb.se",
+   "commit": "760f14e20065"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "2026-12-02T07:08:33Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Switzerland",
+   "flag": "🇨🇭",
+   "slug": "switzerland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans, Trucks, Buses, Two-wheelers",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses",
+    "2-Wheelers"
+   ],
+   "source": "ASTRA",
+   "commit": "16c6496362ed"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "2026-12-02T04:21:12Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Norway",
+   "flag": "🇳🇴",
+   "slug": "norway",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "OFV",
+   "commit": "ead32006b5cd"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "2026-12-02T01:29:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Italy",
+   "flag": "🇮🇹",
+   "slug": "italy",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Rental, Non-rental",
+   "variants": [
+    "Whole",
+    "Rental",
+    "NonRental"
+   ],
+   "source": "UNRAE",
+   "commit": "01fc1c979120"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "2026-12-01T12:21:17Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ireland",
+   "flag": "🇮🇪",
+   "slug": "ireland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses · 6 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "stats.simi.ie",
+   "commit": "354b32ce5ccc"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "2026-12-01T12:18:50Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Ireland fetcher now commits a new month even when that month's make ranking does not add up and cannot be derived.",
+   "title": "fix: commit Ireland CSVs even before ireland_months.json exists",
+   "pr": 550,
+   "prs": [
+    550
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "time": "2026-12-01T10:09:28Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Spain",
+   "flag": "🇪🇸",
+   "slug": "spain",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Rental, Non-rental, Vans, Trucks, Buses, Two-wheelers",
+   "variants": [
+    "Whole",
+    "Used",
+    "Rental",
+    "NonRental",
+    "Vans",
+    "HDV",
+    "Buses",
+    "2-Wheelers"
+   ],
+   "source": "DGT",
+   "commit": "9e05ac963816"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "2026-12-01T08:36:55Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Portugal",
+   "flag": "🇵🇹",
+   "slug": "portugal",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses · 3 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "ACAP (motordata.pt)",
+   "commit": "943fb3f8484b"
+  },
+  {
+   "date": "2026-11-29",
+   "time": "2026-11-29T17:06:18Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam brand tables now also rank combustion models and the pooled import estimate.",
+   "title": "feat(vietnam): rank ICE and OTHERS in the brand and model tables (#367)",
+   "pr": 518,
+   "prs": [
+    518
+   ]
+  },
   {
    "date": "2026-11-28",
    "time": "2026-11-28T22:11:56Z",
@@ -824,460 +1264,6 @@
    ],
    "source": "dpshtrr.al",
    "commit": "c2afaa26fcab"
-  },
-  {
-   "date": "2026-11-13",
-   "time": "2026-11-13T14:53:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Lithuania",
-   "flag": "🇱🇹",
-   "slug": "lithuania",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used",
-   "variants": [
-    "Whole",
-    "Used"
-   ],
-   "source": "Regitra",
-   "commit": "6d307f6c7b90"
-  },
-  {
-   "date": "2026-11-13",
-   "time": "2026-11-13T13:08:53Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks · 19 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV"
-   ],
-   "source": "api.statbank.dk (BIL53)",
-   "commit": "2bcac54a7006"
-  },
-  {
-   "date": "2026-11-12",
-   "time": "2026-11-12T20:07:45Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "South Africa",
-   "flag": "🇿🇦",
-   "slug": "south_africa",
-   "headline": "Figures revised",
-   "detail": "2 periods",
-   "variants": [],
-   "source": "naamsa quarterly review",
-   "commit": "11903412b46c"
-  },
-  {
-   "date": "2026-11-12",
-   "time": "2026-11-12T17:55:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Italy",
-   "flag": "🇮🇹",
-   "slug": "italy",
-   "headline": "Oct 2026 data",
-   "detail": "Vans",
-   "variants": [
-    "Vans"
-   ],
-   "source": "UNRAE",
-   "commit": "b454d23795f6"
-  },
-  {
-   "date": "2026-11-11",
-   "time": "2026-11-11T14:43:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Luxembourg",
-   "flag": "🇱🇺",
-   "slug": "luxembourg",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "lustat.statec.lu",
-   "commit": "b8f521d1576c"
-  },
-  {
-   "date": "2026-11-11",
-   "time": "2026-11-11T14:39:56Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Netherlands",
-   "flag": "🇳🇱",
-   "slug": "netherlands",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Trucks · 41 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Used",
-    "HDV"
-   ],
-   "source": "duurzamemobiliteit.databank.nl",
-   "commit": "8b7cbf086728"
-  },
-  {
-   "date": "2026-11-10",
-   "time": "2026-11-10T17:12:37Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Poland",
-   "flag": "🇵🇱",
-   "slug": "poland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "PZPM (eRegistrations)",
-   "commit": "8b64e65fde3a"
-  },
-  {
-   "date": "2026-11-10",
-   "time": "2026-11-10T16:19:05Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Austria",
-   "flag": "🇦🇹",
-   "slug": "austria",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "Statistik Austria (DE2/DE3/GE2)",
-   "commit": "9a025e57ae1a"
-  },
-  {
-   "date": "2026-11-09",
-   "time": "2026-11-09T20:39:12Z",
-   "type": "data",
-   "kind": "data",
-   "country": "China",
-   "flag": "🇨🇳",
-   "slug": "china",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Wholesale",
-   "variants": [
-    "Whole",
-    "Wholesale"
-   ],
-   "source": "CPCA",
-   "commit": "8b4c999bcc81"
-  },
-  {
-   "date": "2026-11-09",
-   "time": "2026-11-09T20:35:26Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Belgium",
-   "flag": "🇧🇪",
-   "slug": "belgium",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "DIV",
-   "commit": "d44c7f8f005f"
-  },
-  {
-   "date": "2026-11-09",
-   "time": "2026-11-09T13:29:05Z",
-   "type": "data",
-   "kind": "data",
-   "country": "New Zealand",
-   "flag": "🇳🇿",
-   "slug": "new-zealand",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV"
-   ],
-   "source": "NZTA Motor Vehicle Register",
-   "commit": "fa9c7f0698bd"
-  },
-  {
-   "date": "2026-11-08",
-   "time": "2026-11-08T13:32:22Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Portugal's petrol, diesel and other counts for 2018 to July 2022 are now scaled to monthly totals.",
-   "title": "fix(portugal): scale pasted combustion split onto the monthly residual",
-   "pr": 411,
-   "prs": [
-    411
-   ]
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T19:02:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Raw Data now has a fuel selector, and Japan and South Korea log monthly hydrogen cars as FCEV.",
-   "title": "feat: future-only Japan and Korea FCEV activation (step 4)",
-   "pr": 407,
-   "prs": [
-    407,
-    408,
-    409
-   ]
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T14:53:07Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Uruguay",
-   "flag": "🇺🇾",
-   "slug": "uruguay",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "ACAU",
-   "commit": "655b258fc4da"
-  },
-  {
-   "date": "2026-11-07",
-   "time": "2026-11-07T13:46:35Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Estonia",
-   "flag": "🇪🇪",
-   "slug": "estonia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "Transpordiamet",
-   "commit": "ac0ce307be6a"
-  },
-  {
-   "date": "2026-11-06",
-   "time": "2026-11-06T20:15:09Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Gallery country picker now has the same search and continent groups as Raw Data.",
-   "title": "fix(gallery): Raw-Data-style country picker",
-   "pr": 400,
-   "prs": [
-    400
-   ]
-  },
-  {
-   "date": "2026-11-06",
-   "time": "2026-11-06T10:16:29Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Japan",
-   "flag": "🇯🇵",
-   "slug": "japan",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "JADA",
-   "commit": "07157b32eeaa"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T16:11:59+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "UK",
-   "flag": "🇬🇧",
-   "slug": "uk",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 3 earlier periods revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "8be7054c39d5",
-   "pr": 396
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T15:45:20Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Colombia",
-   "flag": "🇨🇴",
-   "slug": "colombia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANDI/FENALCO (datos RUNT)",
-   "commit": "71cbbbbb5696"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T14:58:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Removed the Buy Me a Coffee icon from chart captions.",
-   "title": "Remove Buy Me a Coffee icon from R PNG captions",
-   "pr": 395,
-   "prs": [
-    395
-   ]
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T12:44:41Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Finland",
-   "flag": "🇫🇮",
-   "slug": "finland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks, Buses · 2 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "pxdata.stat.fi (StatFin 121d)",
-   "commit": "8ad62060aeca"
-  },
-  {
-   "date": "2026-11-05",
-   "time": "2026-11-05T08:50:52+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "Australia",
-   "flag": "🇦🇺",
-   "slug": "australia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "682f241171ae",
-   "pr": 394
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T13:24:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Germany",
-   "flag": "🇩🇪",
-   "slug": "germany",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "KBA",
-   "commit": "185ec7f2cd56"
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T11:45:13Z",
-   "type": "data",
-   "kind": "data",
-   "country": "France",
-   "flag": "🇫🇷",
-   "slug": "france",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SDES (motorisations série VP)",
-   "commit": "fa6bc455ba85"
-  },
-  {
-   "date": "2026-11-04",
-   "time": "2026-11-04T10:46:44Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Ecuador",
-   "flag": "🇪🇨",
-   "slug": "ecuador",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans · 17 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans"
-   ],
-   "source": "SRI new-vehicle register (open data)",
-   "commit": "6c3ba51e698b"
-  },
-  {
-   "date": "2026-11-03",
-   "time": "2026-11-03T17:31:42Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Switzerland",
-   "flag": "🇨🇭",
-   "slug": "switzerland",
-   "headline": "Oct 2026 data",
-   "detail": "Used",
-   "variants": [
-    "Used"
-   ],
-   "source": "ASTRA",
-   "commit": "aa00343941c4"
-  },
-  {
-   "date": "2026-11-03",
-   "time": "2026-11-03T12:54:39Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Sweden",
-   "flag": "🇸🇪",
-   "slug": "sweden",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "statistikdatabasen.scb.se",
-   "commit": "7e4977a68dc8"
   }
  ]
 }

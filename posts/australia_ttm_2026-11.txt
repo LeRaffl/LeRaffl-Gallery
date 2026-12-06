@@ -1,0 +1,9 @@
+🇦🇺 Australia - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++11.3pp  BEV   (8.5% → 19.8%)
++5.1pp  PHEV  (4.2% → 9.3%)
++1.3pp  HEV   (16.3% → 17.6%)
+−17.7pp  ICE   (71.0% → 53.3%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-10.

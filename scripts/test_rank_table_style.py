@@ -21,7 +21,9 @@ checks = {
     "compact variant helper": "function compactVariantLabel",
     "new used resold prefixes": "resale:'Resold'",
     "non-breaking space helper": "function rankNbsp",
-    "percent uses nbsp": "n.toFixed(1) + '\\u00A0%'",
+    # Site style is "62.4%" with no space (test_percent_spacing.py); the
+    # earlier NBSP form was reverted in the stack review fix.
+    "percent has no space": "n.toFixed(1) + '%'",
     "country names nowrap": "white-space:nowrap",
     "mobile keeps tags on a wrap line": "grid-column:1 / -1",
     "mobile does not hide 20/50/80": "#tab-thresholds .rank-col-point{display:none !important}",

@@ -1,0 +1,10 @@
+🇧🇪 Belgium (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.9pp  BEV   (5.8% → 7.7%)
++1.9pp  PHEV  (0.8% → 2.7%)
++0.2pp  HEV   (5.0% → 5.2%)
+−4.0pp  ICE   (88.5% → 84.5%)
+
+HEV peaked at 5.6% in 2026-05 (declining for 6 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2035-07.

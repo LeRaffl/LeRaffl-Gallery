@@ -3,165 +3,289 @@
  "country": "Norway",
  "variant": "Whole",
  "source": "OFV",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
   "from": "2026-09",
-  "to": "2026-10",
-  "months": 2
+  "to": "2026-11",
+  "months": 3
  },
- "total_registrations": 34458,
+ "total_registrations": 55127,
  "unit": "new passenger cars by brand as OFV publishes them — every powertrain (OFV's brand table has no fuel split; Norway's market is ~98 % battery-electric); brands and models are OFV's monthly top 30, the rest of the market is unranked",
  "classes": {
   "ALL": {
-   "units": 34458,
+   "units": 55127,
    "share_of_market": 1.0,
    "brands": [
     {
      "brand": "TESLA",
-     "units": 6483,
-     "share_of_class": 0.1881
+     "units": 10858,
+     "share_of_class": 0.197
     },
     {
      "brand": "TOYOTA",
-     "units": 2826,
-     "share_of_class": 0.082
+     "units": 5083,
+     "share_of_class": 0.0922
     },
     {
      "brand": "VOLKSWAGEN",
-     "units": 2490,
-     "share_of_class": 0.0723
+     "units": 4174,
+     "share_of_class": 0.0757
     },
     {
      "brand": "VOLVO",
-     "units": 1939,
-     "share_of_class": 0.0563
+     "units": 3051,
+     "share_of_class": 0.0553
     },
     {
      "brand": "BMW",
-     "units": 1881,
-     "share_of_class": 0.0546
-    },
-    {
-     "brand": "MERCEDES-BENZ",
-     "units": 1606,
-     "share_of_class": 0.0466
+     "units": 2816,
+     "share_of_class": 0.0511
     },
     {
      "brand": "BYD",
-     "units": 1574,
-     "share_of_class": 0.0457
+     "units": 2541,
+     "share_of_class": 0.0461
+    },
+    {
+     "brand": "MERCEDES-BENZ",
+     "units": 2463,
+     "share_of_class": 0.0447
     },
     {
      "brand": "XPENG",
-     "units": 1496,
-     "share_of_class": 0.0434
-    },
-    {
-     "brand": "SKODA",
-     "units": 1371,
-     "share_of_class": 0.0398
+     "units": 2326,
+     "share_of_class": 0.0422
     },
     {
      "brand": "AUDI",
-     "units": 1349,
-     "share_of_class": 0.0391
+     "units": 2260,
+     "share_of_class": 0.041
+    },
+    {
+     "brand": "SKODA",
+     "units": 1792,
+     "share_of_class": 0.0325
     }
    ],
    "models": [
     {
      "brand": "TESLA",
      "model": "MODEL Y",
-     "units": 6239,
-     "share_of_class": 0.1811
+     "units": 9614,
+     "share_of_class": 0.1744
     },
     {
      "brand": "TOYOTA",
      "model": "BZ4X",
-     "units": 1292,
-     "share_of_class": 0.0375
-    },
-    {
-     "brand": "MERCEDES-BENZ",
-     "model": "GLC",
-     "units": 1076,
-     "share_of_class": 0.0312
+     "units": 2311,
+     "share_of_class": 0.0419
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "ID.4",
-     "units": 1069,
-     "share_of_class": 0.031
+     "units": 1687,
+     "share_of_class": 0.0306
     },
     {
-     "brand": "VOLVO",
-     "model": "EX30",
-     "units": 916,
-     "share_of_class": 0.0266
+     "brand": "MERCEDES-BENZ",
+     "model": "GLC",
+     "units": 1629,
+     "share_of_class": 0.0295
     },
     {
      "brand": "AUDI",
      "model": "Q4 E-TRON",
-     "units": 913,
-     "share_of_class": 0.0265
+     "units": 1534,
+     "share_of_class": 0.0278
     },
     {
      "brand": "BYD",
      "model": "EVO 4X4",
-     "units": 842,
-     "share_of_class": 0.0244
-    },
-    {
-     "brand": "BMW",
-     "model": "IX3",
-     "units": 798,
-     "share_of_class": 0.0232
-    },
-    {
-     "brand": "XPENG",
-     "model": "G6",
-     "units": 767,
-     "share_of_class": 0.0223
+     "units": 1366,
+     "share_of_class": 0.0248
     },
     {
      "brand": "TOYOTA",
      "model": "URBAN CRUISER",
-     "units": 749,
-     "share_of_class": 0.0217
+     "units": 1312,
+     "share_of_class": 0.0238
+    },
+    {
+     "brand": "VOLVO",
+     "model": "EX30",
+     "units": 1185,
+     "share_of_class": 0.0215
+    },
+    {
+     "brand": "BMW",
+     "model": "IX3",
+     "units": 1177,
+     "share_of_class": 0.0214
     },
     {
      "brand": "VOLVO",
      "model": "EX40",
-     "units": 637,
-     "share_of_class": 0.0185
+     "units": 1050,
+     "share_of_class": 0.019
     },
     {
-     "brand": "SKODA",
-     "model": "ELROQ",
-     "units": 629,
-     "share_of_class": 0.0183
+     "brand": "XPENG",
+     "model": "G6",
+     "units": 1012,
+     "share_of_class": 0.0184
+    },
+    {
+     "brand": "TESLA",
+     "model": "MODEL 3",
+     "units": 1000,
+     "share_of_class": 0.0181
     },
     {
      "brand": "TOYOTA",
      "model": "C-HR+",
-     "units": 628,
-     "share_of_class": 0.0182
+     "units": 981,
+     "share_of_class": 0.0178
     },
     {
      "brand": "BYD",
      "model": "SEALION 7",
-     "units": 614,
-     "share_of_class": 0.0178
+     "units": 961,
+     "share_of_class": 0.0174
     },
     {
-     "brand": "SKODA",
-     "model": "ENYAQ",
-     "units": 605,
-     "share_of_class": 0.0176
+     "brand": "VOLKSWAGEN",
+     "model": "ID.7",
+     "units": 860,
+     "share_of_class": 0.0156
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 20669,
+   "classes": {
+    "ALL": {
+     "units": 20669,
+     "share_of_market": 1.0,
+     "brands": [
+      {
+       "brand": "TESLA",
+       "units": 4375,
+       "share_of_class": 0.2117
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 2257,
+       "share_of_class": 0.1092
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 1684,
+       "share_of_class": 0.0815
+      },
+      {
+       "brand": "VOLVO",
+       "units": 1112,
+       "share_of_class": 0.0538
+      },
+      {
+       "brand": "BYD",
+       "units": 967,
+       "share_of_class": 0.0468
+      },
+      {
+       "brand": "BMW",
+       "units": 935,
+       "share_of_class": 0.0452
+      },
+      {
+       "brand": "AUDI",
+       "units": 911,
+       "share_of_class": 0.0441
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 857,
+       "share_of_class": 0.0415
+      },
+      {
+       "brand": "XPENG",
+       "units": 830,
+       "share_of_class": 0.0402
+      },
+      {
+       "brand": "MG",
+       "units": 595,
+       "share_of_class": 0.0288
+      }
+     ],
+     "models": [
+      {
+       "brand": "TESLA",
+       "model": "MODEL Y",
+       "units": 3375,
+       "share_of_class": 0.1633
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "BZ4X",
+       "units": 1019,
+       "share_of_class": 0.0493
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL 3",
+       "units": 1000,
+       "share_of_class": 0.0484
+      },
+      {
+       "brand": "AUDI",
+       "model": "Q4 E-TRON",
+       "units": 621,
+       "share_of_class": 0.03
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "ID.4",
+       "units": 618,
+       "share_of_class": 0.0299
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "URBAN CRUISER",
+       "units": 563,
+       "share_of_class": 0.0272
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "model": "GLC",
+       "units": 553,
+       "share_of_class": 0.0268
+      },
+      {
+       "brand": "BYD",
+       "model": "EVO 4X4",
+       "units": 524,
+       "share_of_class": 0.0254
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "ID. POLO",
+       "units": 521,
+       "share_of_class": 0.0252
+      },
+      {
+       "brand": "VOLVO",
+       "model": "EX40",
+       "units": 413,
+       "share_of_class": 0.02
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 15725,
