@@ -1,0 +1,9 @@
+🇫🇷 France - November 26 - BEV Trajectory
+46.4% BEV
+6.4% PHEV
+47.2% ICE (of which 33.0%p were HEV)
+
+Trailing 12 months are:
+32.6% BEV
+6.4% PHEV
+61.0% ICE (of which 40.9%p were HEV)

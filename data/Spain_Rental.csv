@@ -132,3 +132,4 @@ period,time_interval,variant,source,BEV,PHEV,EREV,HEV,PETROL,DIESEL,OTHERS,TOTAL
 2026-08,monthly,Rental,DGT,904.0,1937.0,2.0,9087.0,3808.0,1221.0,119.0,17078.0,https://www.dgt.es/microdatos/salida/2026/8/vehiculos/matriculaciones/export_mensual_mat_202608.zip
 2026-09,monthly,Rental,DGT,1335.0,3093.0,27.0,12112.0,4808.0,1948.0,192.0,23515.0,https://www.dgt.es/microdatos/salida/2026/9/vehiculos/matriculaciones/export_mensual_mat_202609.zip
 2026-10,monthly,Rental,DGT,1301.0,4113.0,34.0,14844.0,6920.0,1863.0,209.0,29284.0,https://www.dgt.es/microdatos/salida/2026/10/vehiculos/matriculaciones/export_mensual_mat_202610.zip
+2026-11,monthly,Rental,DGT (daily),1223.0,2783.0,21.0,15339.0,9831.0,1471.0,228.0,30896.0,provisional: sum of 22 DGT daily files export_mat_20261102..20261130; replaced by the monthly file (published around the 15th)

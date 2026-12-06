@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  Cite this release, not the moving branch. Cite the original source for a
+  number, and the Gallery for a fit or a chart. The code is under the MIT
+  License (LICENSE); charts, fitted parameters, footnotes and methodology
+  text are under CC BY 4.0 (LICENSE-CONTENT). Registration figures in data/
+  are not covered by either licence; they remain under the terms of their
+  original sources.
+title: BEV Trajectory Gallery
+version: v2026-11
+date-released: 2026-11-30
+url: https://github.com/LeRaffl/LeRaffl-Gallery/releases/tag/v2026-11
+repository-code: https://github.com/LeRaffl/LeRaffl-Gallery
+authors:
+  - family-names: Wellmann
+    given-names: Raphael
+    alias: "@LeRaffl"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - battery-electric vehicles
+  - market share
+  - S-curve
+  - trailing twelve months

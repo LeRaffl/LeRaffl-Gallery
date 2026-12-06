@@ -2,15 +2,18 @@ name: Monthly release stand
 
 # A push to master refreshes the draft release for the current Vienna month.
 # The draft is what you read under Releases. It is not a DOI.
-# Last evening, 21:00 UTC, publishes that draft. Cron cannot name the last
-# day, so it wakes on the 28th–31st and publishes only when tomorrow is the
-# 1st in Europe/Vienna. Zenodo archives the published release, not the draft.
+# On the 1st the previous month's draft is published. GitHub starts scheduled
+# runs hours late or drops them, so the job also wakes on the 2nd and 3rd;
+# a release that is already out is left alone. The month comes from the date
+# in Europe/Vienna, never from "is tomorrow the 1st", so a late start can only
+# publish later, never a day early. Zenodo archives the published release,
+# not the draft.
 
 on:
   push:
     branches: [master]
   schedule:
-    - cron: '0 21 28-31 * *'
+    - cron: '0 3 1-3 * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -48,19 +51,17 @@ jobs:
         run: |
           set -euo pipefail
           MONTH="${{ inputs.month }}"
-          if [ "$(TZ=Europe/Vienna date -d 'tomorrow' +%d)" = "01" ]; then
-            echo "last_day=1" >> "$GITHUB_OUTPUT"
-          else
-            echo "last_day=0" >> "$GITHUB_OUTPUT"
-          fi
-          if [ -z "$MONTH" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # The previous month in Vienna: step back from its 1st.
+            FIRST=$(TZ=Europe/Vienna date +%Y-%m-01)
+            MONTH=$(date -d "$FIRST -1 day" +%Y-%m)
+          elif [ -z "$MONTH" ]; then
             MONTH=$(TZ=Europe/Vienna date +%Y-%m)
           fi
           echo "month=$MONTH" >> "$GITHUB_OUTPUT"
           echo "tag=v$MONTH" >> "$GITHUB_OUTPUT"
 
       - name: Build the note
-        if: github.event_name != 'schedule' || steps.month.outputs.last_day == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -102,7 +103,7 @@ jobs:
           fi
 
       - name: Publish
-        if: (github.event_name == 'schedule' && steps.month.outputs.last_day == '1') || inputs.publish
+        if: github.event_name == 'schedule' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

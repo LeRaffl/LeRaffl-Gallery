@@ -1,0 +1,9 @@
+🇪🇨 Ecuador (Vans) - November 26 - BEV Trajectory
+0.4% BEV
+3.5% PHEV (of which 0.2%p were EREV)
+96.1% ICE (of which 5.2%p were HEV)
+
+Trailing 12 months are:
+0.4% BEV
+1.8% PHEV (of which 0.3%p were EREV)
+97.8% ICE (of which 3.3%p were HEV)
