@@ -9,3 +9,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-08,monthly,Buses,ACAP,45.0,0.0,0.0,0.0,28.0,,0.0,73.0,
 2026-09,monthly,Buses,ACAP,1.0,0.0,0.0,0.0,27.0,,10.0,38.0,
 2026-10,monthly,Buses,ACAP,3.0,0.0,0.0,0.0,34.0,,0.0,37.0,
+2026-11,monthly,Buses,ACAP,14.0,0.0,0.0,0.0,18.0,,8.0,40.0,
