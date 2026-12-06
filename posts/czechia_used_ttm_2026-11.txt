@@ -1,0 +1,6 @@
+🇨🇿 Czechia (Used) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++2.7pp  BEV   (5.7% → 8.4%)
++0.1pp  PHEV  (1.7% → 1.9%)
+−2.9pp  ICE   (92.6% → 89.7%)

@@ -3,6 +3,8 @@
 
 ## Test plan
 
+<!-- Changed a data/*.csv by hand? Run python3 scripts/build_shares.py and commit
+sources/shares.json and data/derived/shares.*, or the PR check fails. -->
 
 <!--
 Release note: fill the two lines below for every PR that touches data, fetcher

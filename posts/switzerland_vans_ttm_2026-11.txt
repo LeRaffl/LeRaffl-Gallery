@@ -1,0 +1,7 @@
+🇨🇭 Switzerland (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++3.2pp  BEV   (14.1% → 17.4%)
++2.0pp  PHEV  (1.6% → 3.6%)
++0.6pp  HEV   (0.2% → 0.8%)
+−5.8pp  ICE   (84.0% → 78.2%)

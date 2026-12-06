@@ -8,4 +8,5 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-07,monthly,HDV,ACAP,12.0,0.0,0.0,0.0,989.0,,0.0,1001.0,
 2026-08,monthly,HDV,ACAP,5.0,0.0,0.0,0.0,593.0,,3.0,601.0,
 2026-09,monthly,HDV,ACAP,3.0,0.0,0.0,0.0,830.0,,0.0,833.0,
-2026-10,monthly,HDV,ACAP,8.0,0.0,0.0,0.0,526.0,,0.0,534.0,
+2026-10,monthly,HDV,ACAP,10.0,0.0,0.0,0.0,543.0,,0.0,553.0,
+2026-11,monthly,HDV,ACAP,9.0,0.0,0.0,0.0,516.0,,0.0,525.0,
