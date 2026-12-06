@@ -59,12 +59,13 @@ The flat tab strip was replaced by **four primary entries with a sub-nav**, each
 
 | Primary (`data-nav`) | Target | Sub-nav |
 |---|---|---|
-| Trends (`trends`) | `#about` | Overview, Map |
-| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A slim `#standingsHero` sits above every Standings tab and shows only what the table does not: the observed data month, the visitor's country with rank and TTM share of New Cars, and World / EU tiles. Those aggregates are the same live volume-weighted TTM the Trends hero already uses (`window.__bevWeightedTtm` over `__bevWorldMembers` / `__bevEuMembers`). They are not baked into `sources/shares.json`, so the number stays live. No top-N list, no modelled figures. |
-| Sources (`sources`) | `#sources` | Per-country hub from `sources/schedule.json`: source, cadence, last data month (e.g. Oct 2026), last fetch date, links to `sources/{slug}.html`, the A4 brief and the social card. Search and sort. Wholesale and 4-Wheelers stay out of the labels. |
-| Tools (`tools`) | `#gallery` | Charts, Compare, Raw Data, Builder, Fleet, Data freshness, Submit Data, Feedback |
+| Trends (`trends`) | `#about` | The start page (hero chart). No sub-bar. |
+| Charts (`charts`) | `#gallery` | The country-chart gallery. No sub-bar. |
+| Standings (`standings`) | `#shares` | Shares, Thresholds, Durations, Time Interval. A slim `#standingsHero` sits above every Standings tab as one compact row (You / World / EU, grouped left, not a stretched grid) with the observed data month as a small caption. It shows only what the table does not: the visitor's country with rank and TTM share of New Cars, and live World / EU aggregates. Those aggregates are the same live volume-weighted TTM the Trends hero already uses (`window.__bevWeightedTtm` over `__bevWorldMembers` / `__bevEuMembers`). They are not baked into `sources/shares.json`, so the number stays live. No top-N list, no modelled figures. |
+| Sources (`sources`) | `#sources` | Dense per-country list in the shared ranking-table style, from `sources/schedule.json`: flag + name, source, short cadence (Monthly/Quarterly · method; full fetch window in the tooltip), last data month, last fetch date, and compact icon links to `sources/{slug}.html`, the A4 brief and the social card. Search and sort remain. When sorted by country, rows are grouped by region. Rows are dense, with compact columns and small-caps region labels. On a narrow screen each country uses two compact lines. Wholesale and 4-Wheelers stay out of the labels. |
+| More (`more`) | `#rawdata` | Raw Data, Compare, Map, Builder, Fleet, Data freshness, Submit Data, Feedback |
 
-`.nav-sub` blocks are `hidden` and revealed only for the active family. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under Tools; the FAB and the emoji cluster only open the form (both capture tab context).
+`.nav-sub` blocks are `hidden` and revealed only for the active family (Standings and More). Trends, Charts and Sources have no sub-bar. FAQ is deliberately **not** a primary item — it is reached from Trends / About. Feedback stays under More; the FAB and the emoji cluster only open the form (both capture tab context). Map lives under More so Trends stays a single start page.
 
 **Existing `#hash` values stay valid.** `#about` is still the default home, and old links, bookmarks and the `context.hash` recorded in feedback issues still resolve. The one addition is `#sources` (`tab-sources`). The sections are `tab-about`, `tab-faq`, `tab-submit`, `tab-feedback`, `tab-gallery`, `tab-shares`, `tab-thresholds`, `tab-schedule`, `tab-durations`, `tab-speed`, `tab-builder`, `tab-compare`, `tab-rawdata`, `tab-fleet`, `tab-worldmap`, `tab-sources`.
 
@@ -191,6 +192,19 @@ ones. Two consequences follow:
 
 Not fixed here because it is a data question rather than a frontend one, but do
 not quote either row until it is resolved.
+
+### EN/DE interface
+
+The first inline script in `index.html` holds two dictionaries, `EN` and
+`DE`, for the UI chrome only. Data, numbers and country names are not
+translated, and exported PNG cards stay English (their citation line
+comes from `window.__bevCiteEn()`). The language is chosen from
+`?lang=`, then localStorage `bev-lang`, then `navigator.language`
+(`de*` → German), and switched by the toggle in the header. Static
+markup carries `data-i18n` (text), `data-i18n-html`, `data-i18n-title`,
+`data-i18n-aria` and `data-i18n-placeholder`. Script-built text calls
+`window.__bevT(key)` and repaints on the `bev-lang` window event. A new
+string needs an EN and a DE entry.
 
 ### Why a single file with no build?
 
