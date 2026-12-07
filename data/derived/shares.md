@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-07T13:38:12Z
+generated_at: 2026-12-07T13:54:58Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -45,7 +45,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 29 | Türkiye | TR | 0.1828 | Oct 2026 |  | 0.0071 | 0.0162 | TÜİK — Turkish Statistical Institute |
 | 30 | New Zealand | NZ | 0.1602 | Nov 2026 |  | 0.0063 | 0.0881 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 31 | Colombia | CO | 0.1513 | Nov 2026 |  | 0.0023 | 0.0774 | RUNT — official Colombian vehicle registry (via ANDI/FENALCO) |
-| 32 | Israel | IL | 0.1357 | Oct 2026 |  | 0.0018 | -0.0751 | Ministry of Transport and Road Safety — vehicle licensing database |
+| 32 | Israel | IL | 0.1391 | Nov 2026 |  | 0.0032 | -0.0665 | Ministry of Transport and Road Safety — vehicle licensing database |
 | 33 | Ecuador | EC | 0.1259 | Nov 2026 |  | 0.0079 | 0.0781 | SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration) |
 | 34 | Albania † | AL | 0.1240 | Oct 2026 |  | 0.0063 | 0.0644 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 35 | Spain | ES | 0.1208 | Nov 2026 |  | 0.0068 | 0.0342 | DGT — Dirección General de Tráfico |
@@ -248,8 +248,8 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 16 | Czechia | CZ | 0.0967 | Nov 2026 |  | 0.0030 | 0.0326 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 17 | Luxembourg | LU | 0.0873 | Oct 2026 |  | 0.0063 | 0.0006 | STATEC / SNCA |
 | 18 | Belgium | BE | 0.0765 | Nov 2026 |  | 0.0007 | 0.0188 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
-| 19 | Romania | RO | 0.0650 | Aug 2026 |  |  | -0.0305 | National registrations, aggregated by ACEA |
-| 20 | Israel | IL | 0.0643 | Oct 2026 |  | -0.0043 | 0.0171 | Ministry of Transport and Road Safety — vehicle licensing database |
+| 19 | Israel | IL | 0.0696 | Nov 2026 |  | 0.0057 | 0.0233 | Ministry of Transport and Road Safety — vehicle licensing database |
+| 20 | Romania | RO | 0.0650 | Aug 2026 |  |  | -0.0305 | National registrations, aggregated by ACEA |
 | 21 | Spain | ES | 0.0629 | Nov 2026 |  | -0.0001 | 0.0067 | DGT — Dirección General de Tráfico |
 | 22 | Ireland | IE | 0.0614 | Nov 2026 |  | -0.0035 | 0.0017 | SIMI — Society of the Irish Motor Industry |
 | 23 | Estonia | EE | 0.0573 | Oct 2026 |  | -0.0034 | 0.0192 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |

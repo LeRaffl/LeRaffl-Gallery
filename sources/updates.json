@@ -3,6 +3,23 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-07",
+   "time": "2026-12-07T13:49:09Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Israel",
+   "flag": "🇮🇱",
+   "slug": "israel",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans"
+   ],
+   "source": "data.gov.il",
+   "commit": "157b06152c69"
+  },
+  {
    "date": "2026-12-06",
    "time": "2026-12-06T21:09:36Z",
    "type": "site",
@@ -1190,20 +1207,6 @@
    "country": "Finland",
    "flag": "🇫🇮",
    "slug": "finland",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Greece",
-   "flag": "🇬🇷",
-   "slug": "greece",
    "headline": "Figures revised",
    "detail": "1 period",
    "variants": [],

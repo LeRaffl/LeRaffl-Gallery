@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T13:37:30Z",
+ "generated": "2026-12-07T13:54:17Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8952,6 +8952,22 @@
    "slug": "finland_vans",
    "period": "2026-11",
    "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Israel",
+   "base": "Israel",
+   "slug": "israel",
+   "period": "2026-11",
+   "flag": "🇮🇱"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Israel (Vans)",
+   "base": "Israel",
+   "slug": "israel_vans",
+   "period": "2026-11",
+   "flag": "🇮🇱"
   }
  ]
 }

@@ -309,14 +309,14 @@
  },
  "Israel": {
   "data_file": "data/Israel.csv",
-  "delta": -7.5,
+  "delta": -6.7,
   "head": "About 1 in 7 new cars is battery electric.",
   "is_stub": false,
-  "share": 13.6,
+  "share": 13.9,
   "slug": "israel",
   "source": "Ministry of Transport and Road Safety — vehicle licensing database",
   "source_url": "https://data.gov.il/dataset/private-and-commercial-vehicles",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Italy": {
   "data_file": "data/Italy.csv",
