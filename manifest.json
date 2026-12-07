@@ -82,6 +82,136 @@
       "country_slug": "israel_vans"
     },
     {
+      "country": "Poland",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_ICE_BEV_20261207.png",
+      "url": "images/2026-11/poland_ICE_BEV_20261207.png",
+      "alt": "Poland ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_20261207.png",
+      "url": "images/2026-11/poland_20261207.png",
+      "alt": "Poland BEV trajectory",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_time_20261207.png",
+      "url": "images/2026-11/poland_time_20261207.png",
+      "alt": "Poland Transition time curve",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_ttm_shares_20261207.png",
+      "url": "images/2026-11/poland_ttm_shares_20261207.png",
+      "alt": "Poland TTM market split graph",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_buses_ICE_BEV_20261207.png",
+      "url": "images/2026-11/poland_buses_ICE_BEV_20261207.png",
+      "alt": "Poland (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_buses_20261207.png",
+      "url": "images/2026-11/poland_buses_20261207.png",
+      "alt": "Poland (Buses) BEV trajectory",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_buses_time_20261207.png",
+      "url": "images/2026-11/poland_buses_time_20261207.png",
+      "alt": "Poland (Buses) Transition time curve",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_hdv_ICE_BEV_20261207.png",
+      "url": "images/2026-11/poland_hdv_ICE_BEV_20261207.png",
+      "alt": "Poland (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_hdv_20261207.png",
+      "url": "images/2026-11/poland_hdv_20261207.png",
+      "alt": "Poland (HDV) BEV trajectory",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_hdv_time_20261207.png",
+      "url": "images/2026-11/poland_hdv_time_20261207.png",
+      "alt": "Poland (HDV) Transition time curve",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_vans_ICE_BEV_20261207.png",
+      "url": "images/2026-11/poland_vans_ICE_BEV_20261207.png",
+      "alt": "Poland (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_vans"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_vans_20261207.png",
+      "url": "images/2026-11/poland_vans_20261207.png",
+      "alt": "Poland (Vans) BEV trajectory",
+      "country_slug": "poland_vans"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-07",
+      "filename": "poland_vans_time_20261207.png",
+      "url": "images/2026-11/poland_vans_time_20261207.png",
+      "alt": "Poland (Vans) Transition time curve",
+      "country_slug": "poland_vans"
+    },
+    {
       "country": "Finland",
       "type": "ICE_BEV",
       "period": "2026-11",
