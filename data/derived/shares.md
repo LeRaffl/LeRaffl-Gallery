@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-07T16:12:56Z
+generated_at: 2026-12-07T16:43:02Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -65,7 +65,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 49 | Georgia † | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |
 | 50 | Slovakia | SK | 0.0711 | Oct 2026 |  | 0.0053 | 0.0311 | National registrations, aggregated by ACEA |
 | 51 | Brazil | BR | 0.0711 | Oct 2026 |  | 0.0046 | 0.0431 | Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores |
-| 52 | Poland | PL | 0.0631 | Oct 2026 |  | -0.0025 | 0.0058 | PZPM — Polish Automotive Industry Association (CEP register) |
+| 52 | Poland | PL | 0.0597 | Nov 2026 |  | -0.0034 | -0.0042 | PZPM — Polish Automotive Industry Association (CEP register) |
 | 53 | USA | US | 0.0596 | Oct 2026 |  | -0.0002 | -0.0233 | Wards Auto (Wards Intelligence) monthly US light-vehicle sales, compiled by Argonne's Systems Assessment Center for DOE's Vehicle Technologies Office; before Oct-2019 EDTA, Hybrid Dashboard, InsideEVs and Green Car Congress |
 | 54 | India | IN | 0.0585 | Sep 2026 | yes | 0.0022 | 0.0192 | VAHAN — Ministry of Road Transport & Highways (national register) |
 | 55 | Japan | JP | 0.0435 | Nov 2026 |  | 0.0033 | 0.0280 | JADA — Japan Automobile Dealers Association |

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T16:12:01Z",
+ "generated": "2026-12-07T16:42:35Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -8968,6 +8968,38 @@
    "slug": "israel_vans",
    "period": "2026-11",
    "flag": "🇮🇱"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Poland",
+   "base": "Poland",
+   "slug": "poland",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Poland (Buses)",
+   "base": "Poland",
+   "slug": "poland_buses",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Poland (HDV)",
+   "base": "Poland",
+   "slug": "poland_hdv",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Poland (Vans)",
+   "base": "Poland",
+   "slug": "poland_vans",
+   "period": "2026-11",
+   "flag": "🇵🇱"
   }
  ]
 }

@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-07",
+   "time": "2026-12-07T16:35:56Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Poland",
+   "flag": "🇵🇱",
+   "slug": "poland",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "PZPM (eRegistrations)",
+   "commit": "a2785dfc1eb2"
+  },
+  {
+   "date": "2026-12-07",
    "time": "2026-12-07T13:49:09Z",
    "type": "data",
    "kind": "data",
@@ -1193,20 +1212,6 @@
    "country": "Denmark",
    "flag": "🇩🇰",
    "slug": "denmark",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Finland",
-   "flag": "🇫🇮",
-   "slug": "finland",
    "headline": "Figures revised",
    "detail": "1 period",
    "variants": [],

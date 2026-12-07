@@ -50,7 +50,7 @@ Czechia,CZ,Whole,whole,New Cars,New Cars,48,0.075761,2026-11,Nov 2026,false,0.00
 Georgia,GE,Whole,whole,New Cars,New Cars,49,0.075129,2026-08,Aug 2026,true,,0.032538,true,"first registrations of all vehicle categories, including used imports",false,,"Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia)"
 Slovakia,SK,Whole,whole,New Cars,New Cars,50,0.07108,2026-10,Oct 2026,false,0.005317,0.031098,false,,false,,"National registrations, aggregated by ACEA"
 Brazil,BR,Whole,whole,New Cars,New Cars,51,0.071059,2026-10,Oct 2026,false,0.004612,0.043107,false,,false,,"Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores"
-Poland,PL,Whole,whole,New Cars,New Cars,52,0.063113,2026-10,Oct 2026,false,-0.002453,0.00579,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
+Poland,PL,Whole,whole,New Cars,New Cars,52,0.059682,2026-11,Nov 2026,false,-0.003431,-0.004154,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
 USA,US,Whole,whole,New Cars,New Cars,53,0.05963,2026-10,Oct 2026,false,-0.000188,-0.023308,false,,false,,"Wards Auto (Wards Intelligence) monthly US light-vehicle sales, compiled by Argonne's Systems Assessment Center for DOE's Vehicle Technologies Office; before Oct-2019 EDTA, Hybrid Dashboard, InsideEVs and Green Car Congress"
 India,IN,Whole,whole,New Cars,New Cars,54,0.058541,2026-09,Sep 2026,true,0.002225,0.019198,false,,false,,VAHAN — Ministry of Road Transport & Highways (national register)
 Japan,JP,Whole,whole,New Cars,New Cars,55,0.043483,2026-11,Nov 2026,false,0.003323,0.028013,false,,false,,JADA — Japan Automobile Dealers Association
