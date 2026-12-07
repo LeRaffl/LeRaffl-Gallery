@@ -1,0 +1,7 @@
+🇵🇱 Poland - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.4pp  BEV   (6.4% → 6.0%)
++3.6pp  PHEV  (5.2% → 8.8%)
++1.4pp  HEV   (46.6% → 48.0%)
+−4.6pp  ICE   (41.9% → 37.2%)
