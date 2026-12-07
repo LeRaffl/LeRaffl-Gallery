@@ -1,9 +1,9 @@
-🇮🇱 Israel - October 26 - BEV Trajectory
-18.2% BEV
-24.2% PHEV
-57.6% ICE (of which 33.5%p were HEV)
+🇮🇱 Israel - November 26 - BEV Trajectory
+17.8% BEV
+22.6% PHEV
+59.7% ICE (of which 39.5%p were HEV)
 
 Trailing 12 months are:
-13.6% BEV
-24.3% PHEV
-62.1% ICE (of which 33.6%p were HEV)
+13.9% BEV
+24.9% PHEV
+61.2% ICE (of which 34.1%p were HEV)

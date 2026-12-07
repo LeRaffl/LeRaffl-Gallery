@@ -1,9 +1,9 @@
 🇮🇱 Israel (Vans) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+1.7pp  BEV   (4.7% → 6.4%)
-+0.2pp  PHEV  (0.0% → 0.3%)
-−0.2pp  HEV   (0.9% → 0.7%)
-−1.7pp  ICE   (94.3% → 92.6%)
+Dec24–Nov25  vs  Dec25–Nov26
++2.3pp  BEV   (4.6% → 7.0%)
++0.3pp  PHEV  (0.0% → 0.3%)
+−0.2pp  HEV   (1.0% → 0.8%)
+−2.4pp  ICE   (94.4% → 92.0%)
 
-HEV peaked at 1.0% in 2026-01 (declining for 9 months).
+HEV peaked at 1.0% in 2026-01 (declining for 10 months).

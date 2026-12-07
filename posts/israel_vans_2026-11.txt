@@ -1,0 +1,9 @@
+🇮🇱 Israel (Vans) - November 26 - BEV Trajectory
+11.6% BEV
+0.7% PHEV
+87.7% ICE (of which 1.5%p were HEV)
+
+Trailing 12 months are:
+7.0% BEV
+0.3% PHEV
+92.7% ICE (of which 0.8%p were HEV)
