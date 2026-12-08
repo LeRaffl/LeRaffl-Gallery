@@ -1,0 +1,8 @@
+🇨🇳 China - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++7.7pp  BEV   (32.7% → 40.4%)
+−0.3pp  PHEV  (20.3% → 20.0%)
+−7.4pp  ICE   (47.0% → 39.7%)
+
+PHEV peaked at 20.9% in 2025-06 (declining for 17 months).

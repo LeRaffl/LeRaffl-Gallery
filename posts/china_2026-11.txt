@@ -1,0 +1,9 @@
+🇨🇳 China - November 26 - BEV Trajectory
+52.4% BEV
+19.9% PHEV (of which 7.5%p were EREV)
+27.8% ICE
+
+Trailing 12 months are:
+40.4% BEV
+20.0% PHEV (of which 5.8%p were EREV)
+39.7% ICE

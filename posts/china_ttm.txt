@@ -1,9 +1,8 @@
 🇨🇳 China - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+6.8pp  BEV   (32.1% → 39.0%)
-+0.0pp  PHEV  (20.2% → 20.2%)
-−6.9pp  ICE   (47.7% → 40.8%)
+Dec24–Nov25  vs  Dec25–Nov26
++7.7pp  BEV   (32.7% → 40.4%)
+−0.3pp  PHEV  (20.3% → 20.0%)
+−7.4pp  ICE   (47.0% → 39.7%)
 
-PHEV peaked at 20.9% in 2025-06 (declining for 16 months).
-If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2026-12.
+PHEV peaked at 20.9% in 2025-06 (declining for 17 months).
