@@ -1,0 +1,76 @@
+name: Fetch periodic fleet stock (KBA, DST, Statistik Austria)
+
+# Passenger-car STOCK by drivetrain at a finer grain than the annual
+# fleet/fleet_initial.csv, upserted into:
+#
+#   fleet/fleet_stock_periodic.csv
+#     Germany   KBA FZ 27.2        quarterly (stock 1 Jan / 1 Apr / 1 Jul / 1 Oct)
+#     Denmark   Statbank BIL52     monthly
+#     Austria   Statistik Austria  monthly, provisional
+#     Finland   Traficom PxWeb     quarterly (vehicles in traffic)
+#
+# See scripts/fetch_fleet_periodic.py and docs/architecture/37-fleet-data-harmonization.md
+# (section 4d). Fleet-side fetcher: it does NOT trigger a render, nothing reads
+# the file yet. Idempotent: an unchanged source gives an unchanged file, no
+# commit. One source being down does not block the others; the run is marked
+# failed after the commit.
+#
+# Release days: Statbank and Statistik Austria publish around the 10th-15th of
+# the following month, KBA about a month after quarter end. A daily poll from
+# the 10th to the 25th catches each of them without anyone remembering dates.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma list of sources: DE, DK, AT, FI (default: all)'
+        required: false
+        default: 'DE,DK,AT,FI'
+        type: string
+  schedule:
+    - cron: '40 7 10-25 * *'   # 07:40 UTC, clear of fetch-denmark (07:20) and fetch-germany
+
+concurrency:
+  group: fetch-fleet-periodic
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install requests openpyxl
+
+      - name: Fetch & update periodic fleet stock
+        id: fetch
+        continue-on-error: true
+        run: python scripts/fetch_fleet_periodic.py --only "${ONLY:-DE,DK,AT,FI}"
+        env:
+          ONLY: ${{ inputs.only }}
+          KBA_FETCH_RELAY: ${{ secrets.KBA_FETCH_RELAY }}
+          KBA_RELAY_TOKEN: ${{ secrets.KBA_RELAY_TOKEN }}
+          KBA_PROXY: ${{ secrets.KBA_PROXY }}
+
+      - name: Commit if changed
+        uses: EndBug/add-and-commit@v10
+        with:
+          add: 'fleet/fleet_stock_periodic.csv'
+          message: 'chore: update periodic fleet stock (CI)'
+          default_author: github_actions
+          # Rebase over anything that landed on the branch while this job ran.
+          pull: '--rebase --autostash'
+
+      - name: Fail the run if a source could not be fetched
+        if: ${{ steps.fetch.outcome == 'failure' }}
+        run: |
+          echo "::error::at least one periodic fleet source could not be fetched, see the fetch step"
+          exit 1
