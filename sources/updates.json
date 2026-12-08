@@ -3,6 +3,23 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-08",
+   "time": "2026-12-08T18:56:57Z",
+   "type": "data",
+   "kind": "data",
+   "country": "China",
+   "flag": "🇨🇳",
+   "slug": "china",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Wholesale",
+   "variants": [
+    "Whole",
+    "Wholesale"
+   ],
+   "source": "CPCA",
+   "commit": "768714e94a01"
+  },
+  {
    "date": "2026-12-07",
    "time": "2026-12-07T16:35:56Z",
    "type": "data",
@@ -1201,20 +1218,6 @@
    "variants": [
     "Whole"
    ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
    "source": "",
    "commit": "174f82362cff"
   }

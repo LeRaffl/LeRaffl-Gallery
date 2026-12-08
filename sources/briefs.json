@@ -100,14 +100,14 @@
  },
  "China": {
   "data_file": "data/China.csv",
-  "delta": 6.8,
+  "delta": 7.7,
   "head": "About 2 in 5 new cars are battery electric.",
   "is_stub": false,
-  "share": 39.0,
+  "share": 40.4,
   "slug": "china",
   "source": "全国乘用车市场信息联席会 (China Passenger Car Association)",
   "source_url": "https://www.cpcaauto.com/news.php?types=csjd&anid=129&nid=24",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Colombia": {
   "data_file": "data/Colombia.csv",

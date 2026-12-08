@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:53:23Z",
+ "generated": "2026-12-08T19:02:13Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9000,6 +9000,14 @@
    "slug": "poland_vans",
    "period": "2026-11",
    "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-08",
+   "label": "China",
+   "base": "China",
+   "slug": "china",
+   "period": "2026-11",
+   "flag": "🇨🇳"
   }
  ]
 }

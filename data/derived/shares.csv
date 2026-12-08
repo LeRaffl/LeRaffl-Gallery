@@ -11,7 +11,7 @@ Netherlands,NL,Whole,whole,New Cars,New Cars,9,0.464572,2026-10,Oct 2026,false,0
 Vietnam,VN,Whole,whole,New Cars,New Cars,10,0.444595,2026-09,Sep 2026,true,0.007845,0.11459,false,,true,"Window includes 4,821 estimated BEV units (1.9% of the window's BEV) in 12 of 12 months. See the CSV notes and the source page.",VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records
 Sweden,SE,Whole,whole,New Cars,New Cars,11,0.429928,2026-11,Nov 2026,false,0.010473,0.076905,false,,false,,SCB — Statistics Sweden
 Belgium,BE,Whole,whole,New Cars,New Cars,12,0.40598,2026-11,Nov 2026,false,0.006715,0.065231,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
-China,CN,Whole,whole,New Cars,New Cars,13,0.389502,2026-10,Oct 2026,false,0.009532,0.068141,false,,false,,全国乘用车市场信息联席会 (China Passenger Car Association)
+China,CN,Whole,whole,New Cars,New Cars,13,0.403734,2026-11,Nov 2026,false,0.014232,0.076859,false,,false,,全国乘用车市场信息联席会 (China Passenger Car Association)
 Malta,MT,Whole,whole,New Cars,New Cars,14,0.337675,2026-06,Jun 2026,true,0.004533,-0.04461,false,,false,,"National registrations, aggregated by ACEA"
 France,FR,Whole,whole,New Cars,New Cars,15,0.326325,2026-11,Nov 2026,false,0.018126,0.136079,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
 Luxembourg,LU,Whole,whole,New Cars,New Cars,16,0.322778,2026-10,Oct 2026,false,0.013818,0.064322,false,,false,,STATEC / SNCA
@@ -191,4 +191,4 @@ Uruguay,UY,Vans,vans,New Vans,New Vans,33,0.017597,2024-12,Dec 2024,true,,,false
 Taiwan,TW,Vans,vans,New Vans,New Vans,34,0.006697,2026-10,Oct 2026,false,0.000285,-0.00283,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Ecuador,EC,Vans,vans,New Vans,New Vans,35,0.004266,2026-11,Nov 2026,false,0.000117,0.001339,false,,false,,SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration)
 Peru,PE,Vans,vans,New Vans,New Vans,36,0.003271,2026-10,Oct 2026,false,0.00074,0.000569,false,,false,,"SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP"
-China,CN,Wholesale,wholesale,Wholesale,Wholesale,1,0.375209,2026-10,Oct 2026,false,0.009999,0.065939,false,,false,,全国乘用车市场信息联席会 (China Passenger Car Association)
+China,CN,Wholesale,wholesale,Wholesale,Wholesale,1,0.389494,2026-11,Nov 2026,false,0.014285,0.073904,false,,false,,全国乘用车市场信息联席会 (China Passenger Car Association)

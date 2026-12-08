@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-08T15:53:54Z
+generated_at: 2026-12-08T19:02:47Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -26,7 +26,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 10 | Vietnam est. | VN | 0.4446 | Sep 2026 | yes | 0.0078 | 0.1146 | VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records |
 | 11 | Sweden | SE | 0.4299 | Nov 2026 |  | 0.0105 | 0.0769 | SCB — Statistics Sweden |
 | 12 | Belgium | BE | 0.4060 | Nov 2026 |  | 0.0067 | 0.0652 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
-| 13 | China | CN | 0.3895 | Oct 2026 |  | 0.0095 | 0.0681 | 全国乘用车市场信息联席会 (China Passenger Car Association) |
+| 13 | China | CN | 0.4037 | Nov 2026 |  | 0.0142 | 0.0769 | 全国乘用车市场信息联席会 (China Passenger Car Association) |
 | 14 | Malta | MT | 0.3377 | Jun 2026 | yes | 0.0045 | -0.0446 | National registrations, aggregated by ACEA |
 | 15 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
 | 16 | Luxembourg | LU | 0.3228 | Oct 2026 |  | 0.0138 | 0.0643 | STATEC / SNCA |
@@ -271,4 +271,4 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | China | CN | 0.3752 | Oct 2026 |  | 0.0100 | 0.0659 | 全国乘用车市场信息联席会 (China Passenger Car Association) |
+| 1 | China | CN | 0.3895 | Nov 2026 |  | 0.0143 | 0.0739 | 全国乘用车市场信息联席会 (China Passenger Car Association) |
