@@ -3,467 +3,467 @@
  "country": "Hong Kong",
  "variant": "Whole",
  "source": "Transport Department (data.gov.hk)",
- "as_of": "2026-09",
+ "as_of": "2026-10",
  "window": {
-  "from": "2025-10",
-  "to": "2026-09",
+  "from": "2025-11",
+  "to": "2026-10",
   "months": 12
  },
- "total_registrations": 54588,
+ "total_registrations": 52132,
  "unit": "first registrations (brand = TD 'Vehicle Make', aliases merged; model = TD 'Vehicle Model' with the brand prefix, chassis codes and trim words removed — see MODEL_TRIM in scripts/fetch_hong_kong.py)",
  "classes": {
   "BEV": {
-   "units": 48488,
-   "share_of_market": 0.88825,
+   "units": 45783,
+   "share_of_market": 0.87821,
    "brands": [
     {
-     "brand": "BYD",
-     "units": 9467,
-     "share_of_class": 0.1952
+     "brand": "TESLA",
+     "units": 9142,
+     "share_of_class": 0.1997
     },
     {
-     "brand": "TESLA",
-     "units": 9311,
-     "share_of_class": 0.192
+     "brand": "BYD",
+     "units": 8621,
+     "share_of_class": 0.1883
     },
     {
      "brand": "ZEEKR",
-     "units": 4665,
-     "share_of_class": 0.0962
+     "units": 4156,
+     "share_of_class": 0.0908
     },
     {
      "brand": "GAC AION",
-     "units": 4214,
-     "share_of_class": 0.0869
+     "units": 3904,
+     "share_of_class": 0.0853
     },
     {
      "brand": "XPENG",
-     "units": 2872,
-     "share_of_class": 0.0592
+     "units": 2816,
+     "share_of_class": 0.0615
     },
     {
      "brand": "DONGFENG",
      "units": 2209,
-     "share_of_class": 0.0456
+     "share_of_class": 0.0482
     },
     {
      "brand": "TOYOTA",
-     "units": 1776,
-     "share_of_class": 0.0366
-    },
-    {
-     "brand": "SMART",
-     "units": 1697,
-     "share_of_class": 0.035
+     "units": 1735,
+     "share_of_class": 0.0379
     },
     {
      "brand": "BMW",
-     "units": 1567,
-     "share_of_class": 0.0323
+     "units": 1464,
+     "share_of_class": 0.032
+    },
+    {
+     "brand": "SMART",
+     "units": 1403,
+     "share_of_class": 0.0306
     },
     {
      "brand": "DENZA",
-     "units": 1300,
-     "share_of_class": 0.0268
+     "units": 1278,
+     "share_of_class": 0.0279
     }
    ],
    "models": [
     {
      "brand": "TESLA",
      "model": "MODEL Y",
-     "units": 4653,
-     "share_of_class": 0.096
+     "units": 4612,
+     "share_of_class": 0.1007
     },
     {
      "brand": "BYD",
      "model": "ATTO 2",
-     "units": 4194,
-     "share_of_class": 0.0865
+     "units": 3704,
+     "share_of_class": 0.0809
     },
     {
      "brand": "TESLA",
      "model": "MODEL 3",
-     "units": 3999,
-     "share_of_class": 0.0825
-    },
-    {
-     "brand": "ZEEKR",
-     "model": "7X",
-     "units": 3493,
-     "share_of_class": 0.072
+     "units": 3659,
+     "share_of_class": 0.0799
     },
     {
      "brand": "BYD",
      "model": "SEALION 7",
-     "units": 3426,
-     "share_of_class": 0.0707
+     "units": 3160,
+     "share_of_class": 0.069
+    },
+    {
+     "brand": "ZEEKR",
+     "model": "7X",
+     "units": 3078,
+     "share_of_class": 0.0672
     },
     {
      "brand": "XPENG",
      "model": "G6",
-     "units": 2210,
-     "share_of_class": 0.0456
+     "units": 2224,
+     "share_of_class": 0.0486
+    },
+    {
+     "brand": "DONGFENG",
+     "model": "NAMMI VIGO",
+     "units": 1758,
+     "share_of_class": 0.0384
     },
     {
      "brand": "TOYOTA",
      "model": "BZ3X",
      "units": 1701,
-     "share_of_class": 0.0351
-    },
-    {
-     "brand": "DONGFENG",
-     "model": "NAMMI VIGO",
-     "units": 1681,
-     "share_of_class": 0.0347
-    },
-    {
-     "brand": "GAC AION",
-     "model": "AION ES",
-     "units": 1400,
-     "share_of_class": 0.0289
+     "share_of_class": 0.0372
     },
     {
      "brand": "DENZA",
      "model": "D9",
-     "units": 1300,
-     "share_of_class": 0.0268
+     "units": 1276,
+     "share_of_class": 0.0279
     },
     {
      "brand": "GAC AION",
      "model": "AION UT",
-     "units": 1254,
-     "share_of_class": 0.0259
+     "units": 1273,
+     "share_of_class": 0.0278
     },
     {
-     "brand": "SMART",
-     "model": "#5",
-     "units": 1037,
-     "share_of_class": 0.0214
+     "brand": "GAC AION",
+     "model": "AION ES",
+     "units": 1151,
+     "share_of_class": 0.0251
     },
     {
      "brand": "ZEEKR",
      "model": "009",
-     "units": 995,
-     "share_of_class": 0.0205
-    },
-    {
-     "brand": "GAC AION",
-     "model": "AION V",
-     "units": 944,
-     "share_of_class": 0.0195
+     "units": 936,
+     "share_of_class": 0.0204
     },
     {
      "brand": "MAXUS",
      "model": "MIFA 7",
-     "units": 932,
+     "units": 904,
+     "share_of_class": 0.0197
+    },
+    {
+     "brand": "GAC AION",
+     "model": "AION V",
+     "units": 879,
      "share_of_class": 0.0192
+    },
+    {
+     "brand": "ICAUR",
+     "model": "V23",
+     "units": 841,
+     "share_of_class": 0.0184
     }
    ]
   },
   "PHEV": {
-   "units": 722,
-   "share_of_market": 0.01323,
+   "units": 912,
+   "share_of_market": 0.01749,
    "brands": [
     {
      "brand": "GAC",
-     "units": 444,
-     "share_of_class": 0.615
+     "units": 504,
+     "share_of_class": 0.5526
     },
     {
      "brand": "BYD",
-     "units": 101,
-     "share_of_class": 0.1399
+     "units": 188,
+     "share_of_class": 0.2061
     },
     {
      "brand": "DENZA",
-     "units": 68,
-     "share_of_class": 0.0942
-    },
-    {
-     "brand": "MG",
-     "units": 28,
-     "share_of_class": 0.0388
+     "units": 79,
+     "share_of_class": 0.0866
     },
     {
      "brand": "JAECOO",
-     "units": 24,
-     "share_of_class": 0.0332
+     "units": 51,
+     "share_of_class": 0.0559
+    },
+    {
+     "brand": "MG",
+     "units": 36,
+     "share_of_class": 0.0395
     },
     {
      "brand": "LAMBORGHINI",
      "units": 18,
-     "share_of_class": 0.0249
+     "share_of_class": 0.0197
     },
     {
      "brand": "MERCEDES-BENZ",
-     "units": 16,
-     "share_of_class": 0.0222
+     "units": 14,
+     "share_of_class": 0.0154
     },
     {
      "brand": "FERRARI",
      "units": 11,
-     "share_of_class": 0.0152
+     "share_of_class": 0.0121
     },
     {
      "brand": "MCLAREN",
      "units": 5,
-     "share_of_class": 0.0069
+     "share_of_class": 0.0055
     },
     {
      "brand": "LAND ROVER",
-     "units": 4,
-     "share_of_class": 0.0055
+     "units": 3,
+     "share_of_class": 0.0033
     }
    ],
    "models": [
     {
      "brand": "GAC",
      "model": "E9",
-     "units": 444,
-     "share_of_class": 0.615
-    },
-    {
-     "brand": "BYD",
-     "model": "SEALION 6",
-     "units": 80,
-     "share_of_class": 0.1108
-    },
-    {
-     "brand": "DENZA",
-     "model": "B5",
-     "units": 68,
-     "share_of_class": 0.0942
-    },
-    {
-     "brand": "MG",
-     "model": "S9",
-     "units": 28,
-     "share_of_class": 0.0388
+     "units": 504,
+     "share_of_class": 0.5526
     },
     {
      "brand": "BYD",
      "model": "M9",
-     "units": 19,
-     "share_of_class": 0.0263
+     "units": 97,
+     "share_of_class": 0.1064
+    },
+    {
+     "brand": "BYD",
+     "model": "SEALION 6",
+     "units": 89,
+     "share_of_class": 0.0976
+    },
+    {
+     "brand": "DENZA",
+     "model": "B5",
+     "units": 75,
+     "share_of_class": 0.0822
+    },
+    {
+     "brand": "MG",
+     "model": "S9",
+     "units": 36,
+     "share_of_class": 0.0395
+    },
+    {
+     "brand": "JAECOO",
+     "model": "JAECOO7",
+     "units": 35,
+     "share_of_class": 0.0384
+    },
+    {
+     "brand": "JAECOO",
+     "model": "JAECOO8",
+     "units": 16,
+     "share_of_class": 0.0175
     },
     {
      "brand": "LAMBORGHINI",
      "model": "URUS",
      "units": 14,
-     "share_of_class": 0.0194
+     "share_of_class": 0.0154
     },
     {
      "brand": "MERCEDES-BENZ",
      "model": "AMG E 53 HYBRID",
-     "units": 14,
-     "share_of_class": 0.0194
-    },
-    {
-     "brand": "JAECOO",
-     "model": "JAECOO7",
-     "units": 13,
-     "share_of_class": 0.018
-    },
-    {
-     "brand": "JAECOO",
-     "model": "JAECOO8",
-     "units": 11,
-     "share_of_class": 0.0152
+     "units": 12,
+     "share_of_class": 0.0132
     },
     {
      "brand": "FERRARI",
      "model": "296 GTS",
      "units": 8,
-     "share_of_class": 0.0111
+     "share_of_class": 0.0088
     },
     {
      "brand": "MCLAREN",
      "model": "ARTURA COUPE",
      "units": 5,
-     "share_of_class": 0.0069
+     "share_of_class": 0.0055
+    },
+    {
+     "brand": "DENZA",
+     "model": "B8",
+     "units": 4,
+     "share_of_class": 0.0044
+    },
+    {
+     "brand": "FERRARI",
+     "model": "296 SPECIALE",
+     "units": 2,
+     "share_of_class": 0.0022
     },
     {
      "brand": "LAMBORGHINI",
      "model": "REVUELTO",
      "units": 2,
-     "share_of_class": 0.0028
+     "share_of_class": 0.0022
     },
     {
      "brand": "LAMBORGHINI",
      "model": "TEMERARIO",
      "units": 2,
-     "share_of_class": 0.0028
-    },
-    {
-     "brand": "LAND ROVER",
-     "model": "RR EVOQUE",
-     "units": 2,
-     "share_of_class": 0.0028
-    },
-    {
-     "brand": "PORSCHE",
-     "model": "CAYENNE E-HYBRID COUPE",
-     "units": 2,
-     "share_of_class": 0.0028
+     "share_of_class": 0.0022
     }
    ],
    "incl_erev": {
-    "units": 736,
-    "share_of_market": 0.01348,
+    "units": 929,
+    "share_of_market": 0.01782,
     "brands": [
      {
       "brand": "GAC",
-      "units": 444,
-      "share_of_class": 0.6033
+      "units": 504,
+      "share_of_class": 0.5425
      },
      {
       "brand": "BYD",
-      "units": 101,
-      "share_of_class": 0.1372
+      "units": 188,
+      "share_of_class": 0.2024
      },
      {
       "brand": "DENZA",
-      "units": 68,
-      "share_of_class": 0.0924
-     },
-     {
-      "brand": "MG",
-      "units": 28,
-      "share_of_class": 0.038
+      "units": 79,
+      "share_of_class": 0.085
      },
      {
       "brand": "JAECOO",
-      "units": 24,
-      "share_of_class": 0.0326
+      "units": 51,
+      "share_of_class": 0.0549
+     },
+     {
+      "brand": "MG",
+      "units": 36,
+      "share_of_class": 0.0388
      },
      {
       "brand": "LAMBORGHINI",
       "units": 18,
-      "share_of_class": 0.0245
-     },
-     {
-      "brand": "MERCEDES-BENZ",
-      "units": 16,
-      "share_of_class": 0.0217
+      "share_of_class": 0.0194
      },
      {
       "brand": "FORTHING",
+      "units": 17,
+      "share_of_class": 0.0183
+     },
+     {
+      "brand": "MERCEDES-BENZ",
       "units": 14,
-      "share_of_class": 0.019
+      "share_of_class": 0.0151
      },
      {
       "brand": "FERRARI",
       "units": 11,
-      "share_of_class": 0.0149
+      "share_of_class": 0.0118
      },
      {
       "brand": "MCLAREN",
       "units": 5,
-      "share_of_class": 0.0068
+      "share_of_class": 0.0054
      }
     ],
     "models": [
      {
       "brand": "GAC",
       "model": "E9",
-      "units": 444,
-      "share_of_class": 0.6033
-     },
-     {
-      "brand": "BYD",
-      "model": "SEALION 6",
-      "units": 80,
-      "share_of_class": 0.1087
-     },
-     {
-      "brand": "DENZA",
-      "model": "B5",
-      "units": 68,
-      "share_of_class": 0.0924
-     },
-     {
-      "brand": "MG",
-      "model": "S9",
-      "units": 28,
-      "share_of_class": 0.038
+      "units": 504,
+      "share_of_class": 0.5425
      },
      {
       "brand": "BYD",
       "model": "M9",
-      "units": 19,
-      "share_of_class": 0.0258
+      "units": 97,
+      "share_of_class": 0.1044
+     },
+     {
+      "brand": "BYD",
+      "model": "SEALION 6",
+      "units": 89,
+      "share_of_class": 0.0958
+     },
+     {
+      "brand": "DENZA",
+      "model": "B5",
+      "units": 75,
+      "share_of_class": 0.0807
+     },
+     {
+      "brand": "MG",
+      "model": "S9",
+      "units": 36,
+      "share_of_class": 0.0388
+     },
+     {
+      "brand": "JAECOO",
+      "model": "JAECOO7",
+      "units": 35,
+      "share_of_class": 0.0377
      },
      {
       "brand": "FORTHING",
       "model": "FRIDAY",
-      "units": 14,
-      "share_of_class": 0.019,
+      "units": 17,
+      "share_of_class": 0.0183,
       "erev": true
+     },
+     {
+      "brand": "JAECOO",
+      "model": "JAECOO8",
+      "units": 16,
+      "share_of_class": 0.0172
      },
      {
       "brand": "LAMBORGHINI",
       "model": "URUS",
       "units": 14,
-      "share_of_class": 0.019
+      "share_of_class": 0.0151
      },
      {
       "brand": "MERCEDES-BENZ",
       "model": "AMG E 53 HYBRID",
-      "units": 14,
-      "share_of_class": 0.019
-     },
-     {
-      "brand": "JAECOO",
-      "model": "JAECOO7",
-      "units": 13,
-      "share_of_class": 0.0177
-     },
-     {
-      "brand": "JAECOO",
-      "model": "JAECOO8",
-      "units": 11,
-      "share_of_class": 0.0149
+      "units": 12,
+      "share_of_class": 0.0129
      },
      {
       "brand": "FERRARI",
       "model": "296 GTS",
       "units": 8,
-      "share_of_class": 0.0109
+      "share_of_class": 0.0086
      },
      {
       "brand": "MCLAREN",
       "model": "ARTURA COUPE",
       "units": 5,
-      "share_of_class": 0.0068
+      "share_of_class": 0.0054
+     },
+     {
+      "brand": "DENZA",
+      "model": "B8",
+      "units": 4,
+      "share_of_class": 0.0043
+     },
+     {
+      "brand": "FERRARI",
+      "model": "296 SPECIALE",
+      "units": 2,
+      "share_of_class": 0.0022
      },
      {
       "brand": "LAMBORGHINI",
       "model": "REVUELTO",
       "units": 2,
-      "share_of_class": 0.0027
-     },
-     {
-      "brand": "LAMBORGHINI",
-      "model": "TEMERARIO",
-      "units": 2,
-      "share_of_class": 0.0027
-     },
-     {
-      "brand": "LAND ROVER",
-      "model": "RR EVOQUE",
-      "units": 2,
-      "share_of_class": 0.0027
+      "share_of_class": 0.0022
      }
     ]
    }
   },
   "EREV": {
-   "units": 14,
-   "share_of_market": 0.00026,
+   "units": 17,
+   "share_of_market": 0.00033,
    "brands": [
     {
      "brand": "FORTHING",
-     "units": 14,
+     "units": 17,
      "share_of_class": 1.0
     }
    ],
@@ -471,161 +471,634 @@
     {
      "brand": "FORTHING",
      "model": "FRIDAY",
-     "units": 14,
+     "units": 17,
      "share_of_class": 1.0
     }
    ]
   },
   "PETROL": {
-   "units": 5364,
-   "share_of_market": 0.09826,
+   "units": 5420,
+   "share_of_market": 0.10397,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 1290,
-     "share_of_class": 0.2405
+     "units": 1348,
+     "share_of_class": 0.2487
     },
     {
      "brand": "HONDA",
      "units": 1041,
-     "share_of_class": 0.1941
+     "share_of_class": 0.1921
     },
     {
      "brand": "MERCEDES-BENZ",
-     "units": 565,
-     "share_of_class": 0.1053
+     "units": 542,
+     "share_of_class": 0.1
     },
     {
      "brand": "BMW",
-     "units": 383,
-     "share_of_class": 0.0714
+     "units": 392,
+     "share_of_class": 0.0723
     },
     {
      "brand": "SUBARU",
-     "units": 356,
-     "share_of_class": 0.0664
+     "units": 358,
+     "share_of_class": 0.0661
     },
     {
      "brand": "LEXUS",
-     "units": 339,
-     "share_of_class": 0.0632
+     "units": 357,
+     "share_of_class": 0.0659
     },
     {
      "brand": "NISSAN",
-     "units": 338,
-     "share_of_class": 0.063
+     "units": 355,
+     "share_of_class": 0.0655
     },
     {
      "brand": "SUZUKI",
-     "units": 337,
-     "share_of_class": 0.0628
+     "units": 335,
+     "share_of_class": 0.0618
     },
     {
      "brand": "PORSCHE",
-     "units": 151,
-     "share_of_class": 0.0282
+     "units": 143,
+     "share_of_class": 0.0264
     },
     {
      "brand": "MG",
-     "units": 127,
-     "share_of_class": 0.0237
+     "units": 126,
+     "share_of_class": 0.0232
     }
    ],
    "models": [
     {
      "brand": "TOYOTA",
-     "model": "ALPHARD",
-     "units": 490,
-     "share_of_class": 0.0913
+     "model": "NOAH",
+     "units": 505,
+     "share_of_class": 0.0932
     },
     {
      "brand": "TOYOTA",
-     "model": "NOAH",
-     "units": 438,
-     "share_of_class": 0.0817
+     "model": "ALPHARD",
+     "units": 489,
+     "share_of_class": 0.0902
     },
     {
      "brand": "HONDA",
      "model": "FREED",
-     "units": 404,
-     "share_of_class": 0.0753
+     "units": 388,
+     "share_of_class": 0.0716
     },
     {
      "brand": "HONDA",
      "model": "STEPWGN",
-     "units": 282,
-     "share_of_class": 0.0526
+     "units": 297,
+     "share_of_class": 0.0548
     },
     {
      "brand": "HONDA",
      "model": "JAZZ",
-     "units": 275,
-     "share_of_class": 0.0513
+     "units": 273,
+     "share_of_class": 0.0504
     },
     {
      "brand": "NISSAN",
      "model": "SERENA E-POWER HWS",
-     "units": 240,
-     "share_of_class": 0.0447
-    },
-    {
-     "brand": "BMW",
-     "model": "X3 20",
-     "units": 160,
-     "share_of_class": 0.0298
+     "units": 203,
+     "share_of_class": 0.0375
     },
     {
      "brand": "LEXUS",
      "model": "NX350H",
-     "units": 144,
-     "share_of_class": 0.0268
+     "units": 167,
+     "share_of_class": 0.0308
+    },
+    {
+     "brand": "BMW",
+     "model": "X3 20",
+     "units": 154,
+     "share_of_class": 0.0284
     },
     {
      "brand": "SUBARU",
      "model": "FORESTER 2.5I-S HYBRID",
-     "units": 137,
-     "share_of_class": 0.0255
+     "units": 146,
+     "share_of_class": 0.0269
     },
     {
      "brand": "SUBARU",
      "model": "CROSSTREK 2.0I-S EYESIGHT",
-     "units": 124,
-     "share_of_class": 0.0231
+     "units": 129,
+     "share_of_class": 0.0238
     },
     {
      "brand": "MG",
      "model": "MG3 HYBRID+",
-     "units": 117,
-     "share_of_class": 0.0218
+     "units": 116,
+     "share_of_class": 0.0214
     },
     {
      "brand": "SUZUKI",
      "model": "HUSTLER",
-     "units": 100,
-     "share_of_class": 0.0186
+     "units": 103,
+     "share_of_class": 0.019
     },
     {
      "brand": "TOYOTA",
      "model": "RAV4",
-     "units": 97,
-     "share_of_class": 0.0181
+     "units": 99,
+     "share_of_class": 0.0183
     },
     {
-     "brand": "TOYOTA",
-     "model": "SIENTA",
-     "units": 92,
-     "share_of_class": 0.0172
+     "brand": "NISSAN",
+     "model": "SERENA E-POWER HSG",
+     "units": 96,
+     "share_of_class": 0.0177
     },
     {
      "brand": "TOYOTA",
      "model": "VELLFIRE",
-     "units": 88,
-     "share_of_class": 0.0164
+     "units": 94,
+     "share_of_class": 0.0173
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-10",
+   "total_registrations": 2017,
+   "classes": {
+    "BEV": {
+     "units": 1264,
+     "share_of_market": 0.62667,
+     "brands": [
+      {
+       "brand": "TESLA",
+       "units": 217,
+       "share_of_class": 0.1717
+      },
+      {
+       "brand": "ICAUR",
+       "units": 154,
+       "share_of_class": 0.1218
+      },
+      {
+       "brand": "ZEEKR",
+       "units": 104,
+       "share_of_class": 0.0823
+      },
+      {
+       "brand": "BYD",
+       "units": 88,
+       "share_of_class": 0.0696
+      },
+      {
+       "brand": "XPENG",
+       "units": 88,
+       "share_of_class": 0.0696
+      },
+      {
+       "brand": "DONGFENG",
+       "units": 82,
+       "share_of_class": 0.0649
+      },
+      {
+       "brand": "WULING",
+       "units": 72,
+       "share_of_class": 0.057
+      },
+      {
+       "brand": "MG",
+       "units": 71,
+       "share_of_class": 0.0562
+      },
+      {
+       "brand": "BMW",
+       "units": 62,
+       "share_of_class": 0.0491
+      },
+      {
+       "brand": "GAC AION",
+       "units": 59,
+       "share_of_class": 0.0467
+      }
+     ],
+     "models": [
+      {
+       "brand": "TESLA",
+       "model": "MODEL Y L",
+       "units": 160,
+       "share_of_class": 0.1266
+      },
+      {
+       "brand": "ICAUR",
+       "model": "V23",
+       "units": 154,
+       "share_of_class": 0.1218
+      },
+      {
+       "brand": "DONGFENG",
+       "model": "NAMMI VIGO",
+       "units": 77,
+       "share_of_class": 0.0609
+      },
+      {
+       "brand": "XPENG",
+       "model": "G6",
+       "units": 70,
+       "share_of_class": 0.0554
+      },
+      {
+       "brand": "WULING",
+       "model": "DARION",
+       "units": 59,
+       "share_of_class": 0.0467
+      },
+      {
+       "brand": "MG",
+       "model": "MG4 URBAN TROPHY",
+       "units": 49,
+       "share_of_class": 0.0388
+      },
+      {
+       "brand": "ZEEKR",
+       "model": "7X",
+       "units": 47,
+       "share_of_class": 0.0372
+      },
+      {
+       "brand": "BYD",
+       "model": "ATTO 2",
+       "units": 45,
+       "share_of_class": 0.0356
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL Y REAR-WHEEL DRIVE",
+       "units": 40,
+       "share_of_class": 0.0316
+      },
+      {
+       "brand": "BMW",
+       "model": "IX1 EDRIVE20L",
+       "units": 38,
+       "share_of_class": 0.0301
+      }
+     ]
+    },
+    "PHEV": {
+     "units": 203,
+     "share_of_market": 0.10064,
+     "brands": [
+      {
+       "brand": "BYD",
+       "units": 87,
+       "share_of_class": 0.4286
+      },
+      {
+       "brand": "GAC",
+       "units": 66,
+       "share_of_class": 0.3251
+      },
+      {
+       "brand": "JAECOO",
+       "units": 27,
+       "share_of_class": 0.133
+      },
+      {
+       "brand": "DENZA",
+       "units": 11,
+       "share_of_class": 0.0542
+      },
+      {
+       "brand": "MG",
+       "units": 8,
+       "share_of_class": 0.0394
+      },
+      {
+       "brand": "LAMBORGHINI",
+       "units": 3,
+       "share_of_class": 0.0148
+      },
+      {
+       "brand": "FERRARI",
+       "units": 1,
+       "share_of_class": 0.0049
+      }
+     ],
+     "models": [
+      {
+       "brand": "BYD",
+       "model": "M9",
+       "units": 78,
+       "share_of_class": 0.3842
+      },
+      {
+       "brand": "GAC",
+       "model": "E9",
+       "units": 66,
+       "share_of_class": 0.3251
+      },
+      {
+       "brand": "JAECOO",
+       "model": "JAECOO7",
+       "units": 22,
+       "share_of_class": 0.1084
+      },
+      {
+       "brand": "BYD",
+       "model": "SEALION 6",
+       "units": 9,
+       "share_of_class": 0.0443
+      },
+      {
+       "brand": "MG",
+       "model": "S9",
+       "units": 8,
+       "share_of_class": 0.0394
+      },
+      {
+       "brand": "DENZA",
+       "model": "B5",
+       "units": 7,
+       "share_of_class": 0.0345
+      },
+      {
+       "brand": "JAECOO",
+       "model": "JAECOO8",
+       "units": 5,
+       "share_of_class": 0.0246
+      },
+      {
+       "brand": "DENZA",
+       "model": "B8",
+       "units": 4,
+       "share_of_class": 0.0197
+      },
+      {
+       "brand": "LAMBORGHINI",
+       "model": "URUS",
+       "units": 3,
+       "share_of_class": 0.0148
+      },
+      {
+       "brand": "FERRARI",
+       "model": "296 SPECIALE",
+       "units": 1,
+       "share_of_class": 0.0049
+      }
+     ],
+     "incl_erev": {
+      "units": 206,
+      "share_of_market": 0.10213,
+      "brands": [
+       {
+        "brand": "BYD",
+        "units": 87,
+        "share_of_class": 0.4223
+       },
+       {
+        "brand": "GAC",
+        "units": 66,
+        "share_of_class": 0.3204
+       },
+       {
+        "brand": "JAECOO",
+        "units": 27,
+        "share_of_class": 0.1311
+       },
+       {
+        "brand": "DENZA",
+        "units": 11,
+        "share_of_class": 0.0534
+       },
+       {
+        "brand": "MG",
+        "units": 8,
+        "share_of_class": 0.0388
+       },
+       {
+        "brand": "FORTHING",
+        "units": 3,
+        "share_of_class": 0.0146
+       },
+       {
+        "brand": "LAMBORGHINI",
+        "units": 3,
+        "share_of_class": 0.0146
+       },
+       {
+        "brand": "FERRARI",
+        "units": 1,
+        "share_of_class": 0.0049
+       }
+      ],
+      "models": [
+       {
+        "brand": "BYD",
+        "model": "M9",
+        "units": 78,
+        "share_of_class": 0.3786
+       },
+       {
+        "brand": "GAC",
+        "model": "E9",
+        "units": 66,
+        "share_of_class": 0.3204
+       },
+       {
+        "brand": "JAECOO",
+        "model": "JAECOO7",
+        "units": 22,
+        "share_of_class": 0.1068
+       },
+       {
+        "brand": "BYD",
+        "model": "SEALION 6",
+        "units": 9,
+        "share_of_class": 0.0437
+       },
+       {
+        "brand": "MG",
+        "model": "S9",
+        "units": 8,
+        "share_of_class": 0.0388
+       },
+       {
+        "brand": "DENZA",
+        "model": "B5",
+        "units": 7,
+        "share_of_class": 0.034
+       },
+       {
+        "brand": "JAECOO",
+        "model": "JAECOO8",
+        "units": 5,
+        "share_of_class": 0.0243
+       },
+       {
+        "brand": "DENZA",
+        "model": "B8",
+        "units": 4,
+        "share_of_class": 0.0194
+       },
+       {
+        "brand": "FORTHING",
+        "model": "FRIDAY",
+        "units": 3,
+        "share_of_class": 0.0146,
+        "erev": true
+       },
+       {
+        "brand": "LAMBORGHINI",
+        "model": "URUS",
+        "units": 3,
+        "share_of_class": 0.0146
+       }
+      ]
+     }
+    },
+    "EREV": {
+     "units": 3,
+     "share_of_market": 0.00149,
+     "brands": [
+      {
+       "brand": "FORTHING",
+       "units": 3,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "FORTHING",
+       "model": "FRIDAY",
+       "units": 3,
+       "share_of_class": 1.0
+      }
+     ]
+    },
+    "PETROL": {
+     "units": 547,
+     "share_of_market": 0.27119,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 164,
+       "share_of_class": 0.2998
+      },
+      {
+       "brand": "HONDA",
+       "units": 106,
+       "share_of_class": 0.1938
+      },
+      {
+       "brand": "NISSAN",
+       "units": 60,
+       "share_of_class": 0.1097
+      },
+      {
+       "brand": "LEXUS",
+       "units": 47,
+       "share_of_class": 0.0859
+      },
+      {
+       "brand": "BMW",
+       "units": 40,
+       "share_of_class": 0.0731
+      },
+      {
+       "brand": "SUBARU",
+       "units": 33,
+       "share_of_class": 0.0603
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 33,
+       "share_of_class": 0.0603
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 25,
+       "share_of_class": 0.0457
+      },
+      {
+       "brand": "MAZDA",
+       "units": 7,
+       "share_of_class": 0.0128
+      },
+      {
+       "brand": "MINI",
+       "units": 6,
+       "share_of_class": 0.011
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "NOAH",
+       "units": 86,
+       "share_of_class": 0.1572
+      },
+      {
+       "brand": "NISSAN",
+       "model": "SERENA E-POWER HSG",
+       "units": 54,
+       "share_of_class": 0.0987
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "ALPHARD",
+       "units": 46,
+       "share_of_class": 0.0841
+      },
+      {
+       "brand": "HONDA",
+       "model": "STEPWGN",
+       "units": 43,
+       "share_of_class": 0.0786
+      },
+      {
+       "brand": "LEXUS",
+       "model": "NX350H",
+       "units": 29,
+       "share_of_class": 0.053
+      },
+      {
+       "brand": "HONDA",
+       "model": "FREED",
+       "units": 27,
+       "share_of_class": 0.0494
+      },
+      {
+       "brand": "HONDA",
+       "model": "JAZZ",
+       "units": 22,
+       "share_of_class": 0.0402
+      },
+      {
+       "brand": "SUBARU",
+       "model": "CROSSTREK 2.0I-S EYESIGHT",
+       "units": 16,
+       "share_of_class": 0.0293
+      },
+      {
+       "brand": "SUBARU",
+       "model": "FORESTER 2.5I-S HYBRID",
+       "units": 12,
+       "share_of_class": 0.0219
+      },
+      {
+       "brand": "SUZUKI",
+       "model": "JIMNY 5D 1.5 4AT",
+       "units": 12,
+       "share_of_class": 0.0219
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-09",
    "total_registrations": 2030,
@@ -4606,311 +5079,6 @@
        "model": "VELLFIRE",
        "units": 9,
        "share_of_class": 0.0203
-      }
-     ]
-    }
-   }
-  },
-  {
-   "period": "2025-10",
-   "total_registrations": 4473,
-   "classes": {
-    "BEV": {
-     "units": 3969,
-     "share_of_market": 0.88732,
-     "brands": [
-      {
-       "brand": "BYD",
-       "units": 934,
-       "share_of_class": 0.2353
-      },
-      {
-       "brand": "ZEEKR",
-       "units": 613,
-       "share_of_class": 0.1544
-      },
-      {
-       "brand": "TESLA",
-       "units": 386,
-       "share_of_class": 0.0973
-      },
-      {
-       "brand": "GAC AION",
-       "units": 369,
-       "share_of_class": 0.093
-      },
-      {
-       "brand": "SMART",
-       "units": 310,
-       "share_of_class": 0.0781
-      },
-      {
-       "brand": "MG",
-       "units": 181,
-       "share_of_class": 0.0456
-      },
-      {
-       "brand": "BMW",
-       "units": 165,
-       "share_of_class": 0.0416
-      },
-      {
-       "brand": "XPENG",
-       "units": 144,
-       "share_of_class": 0.0363
-      },
-      {
-       "brand": "IM MOTORS",
-       "units": 134,
-       "share_of_class": 0.0338
-      },
-      {
-       "brand": "MINI",
-       "units": 122,
-       "share_of_class": 0.0307
-      }
-     ],
-     "models": [
-      {
-       "brand": "BYD",
-       "model": "ATTO 2",
-       "units": 535,
-       "share_of_class": 0.1348
-      },
-      {
-       "brand": "ZEEKR",
-       "model": "7X",
-       "units": 462,
-       "share_of_class": 0.1164
-      },
-      {
-       "brand": "TESLA",
-       "model": "MODEL 3",
-       "units": 341,
-       "share_of_class": 0.0859
-      },
-      {
-       "brand": "BYD",
-       "model": "SEALION 7",
-       "units": 275,
-       "share_of_class": 0.0693
-      },
-      {
-       "brand": "GAC AION",
-       "model": "AION ES",
-       "units": 256,
-       "share_of_class": 0.0645
-      },
-      {
-       "brand": "SMART",
-       "model": "#5",
-       "units": 203,
-       "share_of_class": 0.0511
-      },
-      {
-       "brand": "MG",
-       "model": "ZS",
-       "units": 112,
-       "share_of_class": 0.0282
-      },
-      {
-       "brand": "IM MOTORS",
-       "model": "IM6",
-       "units": 99,
-       "share_of_class": 0.0249
-      },
-      {
-       "brand": "GAC AION",
-       "model": "AION V",
-       "units": 96,
-       "share_of_class": 0.0242
-      },
-      {
-       "brand": "ZEEKR",
-       "model": "009",
-       "units": 93,
-       "share_of_class": 0.0234
-      }
-     ]
-    },
-    "PHEV": {
-     "units": 13,
-     "share_of_market": 0.00291,
-     "brands": [
-      {
-       "brand": "GAC",
-       "units": 6,
-       "share_of_class": 0.4615
-      },
-      {
-       "brand": "LAMBORGHINI",
-       "units": 3,
-       "share_of_class": 0.2308
-      },
-      {
-       "brand": "MERCEDES-BENZ",
-       "units": 2,
-       "share_of_class": 0.1538
-      },
-      {
-       "brand": "FERRARI",
-       "units": 1,
-       "share_of_class": 0.0769
-      },
-      {
-       "brand": "LAND ROVER",
-       "units": 1,
-       "share_of_class": 0.0769
-      }
-     ],
-     "models": [
-      {
-       "brand": "GAC",
-       "model": "E9",
-       "units": 6,
-       "share_of_class": 0.4615
-      },
-      {
-       "brand": "LAMBORGHINI",
-       "model": "URUS",
-       "units": 3,
-       "share_of_class": 0.2308
-      },
-      {
-       "brand": "MERCEDES-BENZ",
-       "model": "AMG E 53 HYBRID",
-       "units": 2,
-       "share_of_class": 0.1538
-      },
-      {
-       "brand": "FERRARI",
-       "model": "296 GTB",
-       "units": 1,
-       "share_of_class": 0.0769
-      },
-      {
-       "brand": "LAND ROVER",
-       "model": "DEFENDER P300E X-",
-       "units": 1,
-       "share_of_class": 0.0769
-      }
-     ]
-    },
-    "PETROL": {
-     "units": 491,
-     "share_of_market": 0.10977,
-     "brands": [
-      {
-       "brand": "HONDA",
-       "units": 106,
-       "share_of_class": 0.2159
-      },
-      {
-       "brand": "TOYOTA",
-       "units": 106,
-       "share_of_class": 0.2159
-      },
-      {
-       "brand": "MERCEDES-BENZ",
-       "units": 48,
-       "share_of_class": 0.0978
-      },
-      {
-       "brand": "NISSAN",
-       "units": 43,
-       "share_of_class": 0.0876
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 35,
-       "share_of_class": 0.0713
-      },
-      {
-       "brand": "BMW",
-       "units": 31,
-       "share_of_class": 0.0631
-      },
-      {
-       "brand": "SUBARU",
-       "units": 31,
-       "share_of_class": 0.0631
-      },
-      {
-       "brand": "LEXUS",
-       "units": 29,
-       "share_of_class": 0.0591
-      },
-      {
-       "brand": "MAZDA",
-       "units": 15,
-       "share_of_class": 0.0305
-      },
-      {
-       "brand": "PORSCHE",
-       "units": 13,
-       "share_of_class": 0.0265
-      }
-     ],
-     "models": [
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD",
-       "units": 47,
-       "share_of_class": 0.0957
-      },
-      {
-       "brand": "HONDA",
-       "model": "FREED",
-       "units": 43,
-       "share_of_class": 0.0876
-      },
-      {
-       "brand": "NISSAN",
-       "model": "SERENA E-POWER HWS",
-       "units": 38,
-       "share_of_class": 0.0774
-      },
-      {
-       "brand": "HONDA",
-       "model": "STEPWGN",
-       "units": 28,
-       "share_of_class": 0.057
-      },
-      {
-       "brand": "HONDA",
-       "model": "JAZZ",
-       "units": 24,
-       "share_of_class": 0.0489
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "NOAH",
-       "units": 19,
-       "share_of_class": 0.0387
-      },
-      {
-       "brand": "BMW",
-       "model": "X3 20",
-       "units": 15,
-       "share_of_class": 0.0305
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA CROSS",
-       "units": 14,
-       "share_of_class": 0.0285
-      },
-      {
-       "brand": "SUBARU",
-       "model": "CROSSTREK 2.0I-S EYESIGHT",
-       "units": 11,
-       "share_of_class": 0.0224
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "SIENTA",
-       "units": 11,
-       "share_of_class": 0.0224
       }
      ]
     }
