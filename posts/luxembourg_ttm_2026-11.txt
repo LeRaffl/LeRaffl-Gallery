@@ -1,0 +1,9 @@
+🇱🇺 Luxembourg - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++6.8pp  BEV   (26.3% → 33.1%)
+−2.0pp  PHEV  (8.1% → 6.1%)
++2.0pp  HEV   (29.2% → 31.2%)
+−6.8pp  ICE   (36.4% → 29.6%)
+
+PHEV peaked at 8.4% in 2025-07 (declining for 16 months).

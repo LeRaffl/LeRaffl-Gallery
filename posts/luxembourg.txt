@@ -1,9 +1,9 @@
-🇱🇺 Luxembourg - October 26 - BEV Trajectory
-40.4% BEV
-5.9% PHEV
-53.7% ICE (of which 28.5%p were HEV)
+🇱🇺 Luxembourg - November 26 - BEV Trajectory
+43.6% BEV
+6.0% PHEV
+50.4% ICE (of which 27.6%p were HEV)
 
 Trailing 12 months are:
-32.3% BEV
+33.1% BEV
 6.1% PHEV
-61.6% ICE (of which 31.0%p were HEV)
+60.8% ICE (of which 31.2%p were HEV)

@@ -1,0 +1,10 @@
+🇱🇺 Luxembourg (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.0pp  BEV   (12.0% → 12.0%)
++0.0pp  PHEV  (0.0% → 0.0%)
+−0.8pp  HEV   (0.8% → 0.0%)
++0.7pp  ICE   (87.3% → 88.0%)
+
+HEV peaked at 0.9% in 2025-07 (declining for 16 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2030-08.

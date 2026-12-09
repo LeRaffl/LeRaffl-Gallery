@@ -1,0 +1,9 @@
+🇱🇺 Luxembourg (Vans) - November 26 - BEV Trajectory
+11.3% BEV
+1.3% PHEV
+87.4% ICE (of which 1.1%p were HEV)
+
+Trailing 12 months are:
+9.2% BEV
+1.0% PHEV
+89.8% ICE (of which 0.7%p were HEV)

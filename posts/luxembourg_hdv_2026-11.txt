@@ -1,0 +1,9 @@
+🇱🇺 Luxembourg (HDV) - November 26 - BEV Trajectory
+14.7% BEV
+0.0% PHEV
+85.3% ICE
+
+Trailing 12 months are:
+12.0% BEV
+0.0% PHEV
+88.0% ICE
