@@ -1,0 +1,7 @@
+🇭🇰 Hong Kong (Vans) - TTM Market Split
+
+Nov24–Oct25  vs  Nov25–Oct26
++15.6pp  BEV  (31.6% → 47.3%)
+−15.6pp  ICE  (68.4% → 52.7%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2026-12.

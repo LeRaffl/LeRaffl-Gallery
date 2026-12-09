@@ -1,0 +1,9 @@
+🇭🇰 Hong Kong - October 26 - BEV Trajectory
+62.7% BEV
+10.2% PHEV (of which 0.1%p were EREV)
+27.1% ICE
+
+Trailing 12 months are:
+87.8% BEV
+1.8% PHEV (of which 0.0%p were EREV)
+10.4% ICE

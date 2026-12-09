@@ -134,7 +134,7 @@ Ukraine,Private,2026-08,BEV,false,false,,false,false
 Ukraine,Industry,2026-08,BEV,false,false,,false,false
 Ukraine,Used,2026-08,BEV,false,false,,false,false
 Ukraine,Vans,2026-08,BEV,false,false,,false,false
-Hong Kong,Whole,2026-08,BEV,false,false,,true,true
+Hong Kong,Whole,2026-10,BEV,false,false,,true,true
 Peru,Whole,2026-10,BEV,false,false,,true,true
 Peru,Vans,2026-10,BEV,false,false,,true,true
 Switzerland,Vans,2026-11,BEV,false,false,,true,true
@@ -149,8 +149,8 @@ Taiwan,Whole,2026-10,BEV,false,false,,true,true
 Taiwan,Vans,2026-10,BEV,false,false,,true,true
 Taiwan,HDV,2026-10,BEV,false,false,,true,true
 Taiwan,Buses,2026-10,BEV,false,false,,true,true
-Hong Kong,Used,2026-08,BEV,false,false,,true,true
-Hong Kong,Vans,2026-08,BEV,false,false,,true,true
+Hong Kong,Used,2026-10,BEV,false,false,,true,true
+Hong Kong,Vans,2026-10,BEV,false,false,,true,true
 Czechia,Used,2026-11,BEV,false,false,,true,true
 Czechia,Vans,2026-11,BEV,false,false,,true,true
 New Zealand,Vans,2026-11,BEV,false,false,,true,true

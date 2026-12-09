@@ -1,0 +1,9 @@
+🇭🇰 Hong Kong (Vans) - October 26 - BEV Trajectory
+67.8% BEV
+0.0% PHEV
+32.2% ICE
+
+Trailing 12 months are:
+47.3% BEV
+0.0% PHEV
+52.7% ICE
