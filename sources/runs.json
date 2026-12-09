@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T19:19:53Z",
+ "generated": "2026-12-09T21:51:20Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9040,6 +9040,30 @@
    "slug": "hong_kong_vans",
    "period": "2026-10",
    "flag": "🇭🇰"
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Luxembourg",
+   "base": "Luxembourg",
+   "slug": "luxembourg",
+   "period": "2026-11",
+   "flag": "🇱🇺"
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Luxembourg (HDV)",
+   "base": "Luxembourg",
+   "slug": "luxembourg_hdv",
+   "period": "2026-11",
+   "flag": "🇱🇺"
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Luxembourg (Vans)",
+   "base": "Luxembourg",
+   "slug": "luxembourg_vans",
+   "period": "2026-11",
+   "flag": "🇱🇺"
   }
  ]
 }

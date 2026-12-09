@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-09T19:20:23Z
+generated_at: 2026-12-09T21:52:01Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -28,8 +28,8 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 12 | Belgium | BE | 0.4060 | Nov 2026 |  | 0.0067 | 0.0652 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 13 | China | CN | 0.4037 | Nov 2026 |  | 0.0142 | 0.0769 | 全国乘用车市场信息联席会 (China Passenger Car Association) |
 | 14 | Malta | MT | 0.3377 | Jun 2026 | yes | 0.0045 | -0.0446 | National registrations, aggregated by ACEA |
-| 15 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
-| 16 | Luxembourg | LU | 0.3228 | Oct 2026 |  | 0.0138 | 0.0643 | STATEC / SNCA |
+| 15 | Luxembourg | LU | 0.3313 | Nov 2026 |  | 0.0085 | 0.0684 | STATEC / SNCA |
+| 16 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
 | 17 | Portugal | PT | 0.3098 | Nov 2026 |  | 0.0088 | 0.0789 | ACAP — Associação Automóvel de Portugal |
 | 18 | Thailand | TH | 0.3027 | Oct 2026 |  | 0.0081 | 0.1217 | Thailand Automotive Institute (thaiauto) |
 | 19 | Germany | DE | 0.2856 | Nov 2026 |  | 0.0136 | 0.1008 | KBA — Germany's federal motor-transport authority (the registry) |
@@ -134,7 +134,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 5 | Sweden | SE | 0.1848 | Aug 2026 |  |  | 0.0391 | SCB — Statistics Sweden |
 | 6 | Greece | GR | 0.1755 | Aug 2026 |  |  | 0.0791 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
 | 7 | Netherlands | NL | 0.1268 | Oct 2026 |  | 0.0081 | 0.0666 | RDW — Rijksdienst voor het Wegverkeer |
-| 8 | Luxembourg | LU | 0.1182 | Oct 2026 |  | 0.0148 | -0.0088 | STATEC / SNCA |
+| 8 | Luxembourg | LU | 0.1201 | Nov 2026 |  | 0.0019 | 0.0004 | STATEC / SNCA |
 | 9 | Germany | DE | 0.0914 | Aug 2026 |  |  | 0.0359 | KBA — Germany's federal motor-transport authority (the registry) |
 | 10 | Austria | AT | 0.0798 | Oct 2026 |  | -0.0041 |  | Statistik Austria |
 | 11 | France | FR | 0.0520 | Aug 2026 |  |  | 0.0180 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
@@ -246,7 +246,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 14 | Lithuania | LT | 0.1115 | Aug 2026 |  |  | 0.0559 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 15 | Slovakia | SK | 0.1049 | Aug 2026 |  |  | 0.0488 | National registrations, aggregated by ACEA |
 | 16 | Czechia | CZ | 0.0967 | Nov 2026 |  | 0.0030 | 0.0326 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
-| 17 | Luxembourg | LU | 0.0873 | Oct 2026 |  | 0.0063 | 0.0006 | STATEC / SNCA |
+| 17 | Luxembourg | LU | 0.0916 | Nov 2026 |  | 0.0043 | 0.0076 | STATEC / SNCA |
 | 18 | Belgium | BE | 0.0765 | Nov 2026 |  | 0.0007 | 0.0188 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 19 | Israel | IL | 0.0696 | Nov 2026 |  | 0.0057 | 0.0233 | Ministry of Transport and Road Safety — vehicle licensing database |
 | 20 | Romania | RO | 0.0650 | Aug 2026 |  |  | -0.0305 | National registrations, aggregated by ACEA |

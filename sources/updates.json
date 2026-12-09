@@ -4,6 +4,24 @@
  "entries": [
   {
    "date": "2026-12-09",
+   "time": "2026-12-09T21:43:19Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Luxembourg",
+   "flag": "🇱🇺",
+   "slug": "luxembourg",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV"
+   ],
+   "source": "lustat.statec.lu",
+   "commit": "5bdcc59f6657"
+  },
+  {
+   "date": "2026-12-09",
    "time": "2026-12-09T19:14:09Z",
    "type": "data",
    "kind": "data",
@@ -1201,22 +1219,6 @@
    "slug": "malta",
    "headline": "Oct 2026 data",
    "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Romania",
-   "flag": "🇷🇴",
-   "slug": "romania",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
    "variants": [
     "Whole"
    ],

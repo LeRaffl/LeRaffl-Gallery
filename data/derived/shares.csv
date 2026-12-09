@@ -13,8 +13,8 @@ Sweden,SE,Whole,whole,New Cars,New Cars,11,0.429928,2026-11,Nov 2026,false,0.010
 Belgium,BE,Whole,whole,New Cars,New Cars,12,0.40598,2026-11,Nov 2026,false,0.006715,0.065231,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 China,CN,Whole,whole,New Cars,New Cars,13,0.403734,2026-11,Nov 2026,false,0.014232,0.076859,false,,false,,全国乘用车市场信息联席会 (China Passenger Car Association)
 Malta,MT,Whole,whole,New Cars,New Cars,14,0.337675,2026-06,Jun 2026,true,0.004533,-0.04461,false,,false,,"National registrations, aggregated by ACEA"
-France,FR,Whole,whole,New Cars,New Cars,15,0.326325,2026-11,Nov 2026,false,0.018126,0.136079,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
-Luxembourg,LU,Whole,whole,New Cars,New Cars,16,0.322778,2026-10,Oct 2026,false,0.013818,0.064322,false,,false,,STATEC / SNCA
+Luxembourg,LU,Whole,whole,New Cars,New Cars,15,0.33131,2026-11,Nov 2026,false,0.008532,0.068359,false,,false,,STATEC / SNCA
+France,FR,Whole,whole,New Cars,New Cars,16,0.326325,2026-11,Nov 2026,false,0.018126,0.136079,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
 Portugal,PT,Whole,whole,New Cars,New Cars,17,0.3098,2026-11,Nov 2026,false,0.008757,0.078867,false,,false,,ACAP — Associação Automóvel de Portugal
 Thailand,TH,Whole,whole,New Cars,New Cars,18,0.302681,2026-10,Oct 2026,false,0.008095,0.121686,false,,false,,Thailand Automotive Institute (thaiauto)
 Germany,DE,Whole,whole,New Cars,New Cars,19,0.28559,2026-11,Nov 2026,false,0.013619,0.100816,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
@@ -99,7 +99,7 @@ Norway,NO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,4,0.242635,2026-08,Aug 2026,
 Sweden,SE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,5,0.184844,2026-08,Aug 2026,false,,0.039081,false,,false,,SCB — Statistics Sweden
 Greece,GR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,6,0.17551,2026-08,Aug 2026,false,,0.079105,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
 Netherlands,NL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,7,0.126829,2026-10,Oct 2026,false,0.008085,0.066573,false,,false,,RDW — Rijksdienst voor het Wegverkeer
-Luxembourg,LU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,8,0.118195,2026-10,Oct 2026,false,0.014847,-0.008816,false,,false,,STATEC / SNCA
+Luxembourg,LU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,8,0.120114,2026-11,Nov 2026,false,0.001919,0.000449,false,,false,,STATEC / SNCA
 Germany,DE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,9,0.091361,2026-08,Aug 2026,false,,0.035926,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Austria,AT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,10,0.079823,2026-10,Oct 2026,false,-0.004061,,false,,false,,Statistik Austria
 France,FR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,11,0.052009,2026-08,Aug 2026,false,,0.018046,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
@@ -171,7 +171,7 @@ Hungary,HU,Vans,vans,New Vans,New Vans,13,0.131638,2026-08,Aug 2026,false,,0.054
 Lithuania,LT,Vans,vans,New Vans,New Vans,14,0.111467,2026-08,Aug 2026,false,,0.055867,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 Slovakia,SK,Vans,vans,New Vans,New Vans,15,0.104885,2026-08,Aug 2026,false,,0.048785,false,,false,,"National registrations, aggregated by ACEA"
 Czechia,CZ,Vans,vans,New Vans,New Vans,16,0.096733,2026-11,Nov 2026,false,0.003021,0.032648,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Luxembourg,LU,Vans,vans,New Vans,New Vans,17,0.087252,2026-10,Oct 2026,false,0.006342,0.000578,false,,false,,STATEC / SNCA
+Luxembourg,LU,Vans,vans,New Vans,New Vans,17,0.09157,2026-11,Nov 2026,false,0.004318,0.007579,false,,false,,STATEC / SNCA
 Belgium,BE,Vans,vans,New Vans,New Vans,18,0.076512,2026-11,Nov 2026,false,0.000724,0.018834,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Israel,IL,Vans,vans,New Vans,New Vans,19,0.069642,2026-11,Nov 2026,false,0.005718,0.023282,false,,false,,Ministry of Transport and Road Safety — vehicle licensing database
 Romania,RO,Vans,vans,New Vans,New Vans,20,0.06503,2026-08,Aug 2026,false,,-0.030541,false,,false,,"National registrations, aggregated by ACEA"
