@@ -1,6 +1,6 @@
 country,iso,variant,variant_key,variant_label,segment,rank,ttm_bev_share,window_end,window_end_label,laggard,delta_vs_previous_month,delta_vs_12_months_ago,includes_used_imports,scope_note,includes_estimates,estimate_note,source_note
 Norway,NO,Whole,whole,New Cars,New Cars,1,0.979254,2026-11,Nov 2026,false,7.6e-05,0.033764,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Hong Kong,HK,Whole,whole,New Cars,New Cars,2,0.888254,2026-09,Sep 2026,true,-0.008753,0.054361,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Whole,whole,New Cars,New Cars,2,0.878213,2026-10,Oct 2026,false,-0.010041,0.034689,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Denmark,DK,Whole,whole,New Cars,New Cars,3,0.812593,2026-10,Oct 2026,false,0.015077,0.16213,false,,false,,Danmarks Statistik / Motorregistret
 Nepal,NP,Whole,whole,New Cars,New Cars,4,0.756632,2026-11,Nov 2026,false,0.014616,0.064033,false,,false,,"Department of Customs, ASYCUDA World customs records"
 Singapore,SG,Whole,whole,New Cars,New Cars,5,0.60179,2026-10,Oct 2026,false,0.004934,0.17616,false,,false,,LTA — Land Transport Authority
@@ -146,18 +146,18 @@ Italy,IT,Rental,rental,New Rental Cars,New Rental Cars,1,0.057962,2026-11,Nov 20
 Spain,ES,Rental,rental,New Rental Cars,New Rental Cars,2,0.038827,2026-11,Nov 2026,false,-0.000919,-0.005482,false,,false,,DGT — Dirección General de Tráfico
 Austria,AT,Resale,resale,Used Cars (all registrations),Used Cars (all registrations),1,0.058675,2026-10,Oct 2026,false,0.002113,0.01777,false,,false,,Statistik Austria
 Ukraine,UA,Used,used,Used Cars (imports),Used Cars (imports),1,0.239182,2026-08,Aug 2026,true,-0.006676,0.020419,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
-Estonia,EE,Used,used,Used Cars (imports),Used Cars (imports),2,0.110735,2026-10,Oct 2026,true,0.002155,0.012312,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
+Estonia,EE,Used,used,Used Cars (imports),Used Cars (imports),2,0.110735,2026-10,Oct 2026,false,0.002155,0.012312,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Switzerland,CH,Used,used,Used Cars (imports),Used Cars (imports),3,0.105362,2026-11,Nov 2026,false,0.002371,0.022102,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
-Latvia,LV,Used,used,Used Cars (imports),Used Cars (imports),4,0.098981,2026-10,Oct 2026,true,0.006981,0.020515,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
+Latvia,LV,Used,used,Used Cars (imports),Used Cars (imports),4,0.098981,2026-10,Oct 2026,false,0.006981,0.020515,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
 Czechia,CZ,Used,used,Used Cars (imports),Used Cars (imports),5,0.083902,2026-11,Nov 2026,false,0.002406,0.027362,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Netherlands,NL,Used,used,Used Cars (imports),Used Cars (imports),6,0.079228,2026-10,Oct 2026,true,0.006948,0.038823,false,,false,,RDW — Rijksdienst voor het Wegverkeer
-Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.042171,2026-10,Oct 2026,true,0.0012,0.012747,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Netherlands,NL,Used,used,Used Cars (imports),Used Cars (imports),6,0.079228,2026-10,Oct 2026,false,0.006948,0.038823,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.042171,2026-10,Oct 2026,false,0.0012,0.012747,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 New Zealand,NZ,Used,used,Used Cars (imports),Used Cars (imports),8,0.041896,2026-11,Nov 2026,false,0.001312,0.022069,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Spain,ES,Used,used,Used Cars (imports),Used Cars (imports),9,0.026532,2026-11,Nov 2026,false,-0.001431,-0.008137,false,,false,,DGT — Dirección General de Tráfico
-Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.01012,2026-09,Sep 2026,true,3.7e-05,0.004532,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.010319,2026-10,Oct 2026,false,0.000199,0.004609,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Norway,NO,Vans,vans,New Vans,New Vans,1,0.536423,2026-08,Aug 2026,false,,0.113395,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Denmark,DK,Vans,vans,New Vans,New Vans,2,0.433168,2026-10,Oct 2026,false,0.016719,0.149131,false,,false,,Danmarks Statistik / Motorregistret
-Hong Kong,HK,Vans,vans,New Vans,New Vans,3,0.430511,2026-09,Sep 2026,false,0.01932,0.136715,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Vans,vans,New Vans,New Vans,2,0.472664,2026-10,Oct 2026,false,0.042153,0.156337,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Denmark,DK,Vans,vans,New Vans,New Vans,3,0.433168,2026-10,Oct 2026,false,0.016719,0.149131,false,,false,,Danmarks Statistik / Motorregistret
 Sweden,SE,Vans,vans,New Vans,New Vans,4,0.323512,2026-08,Aug 2026,false,,0.064031,false,,false,,SCB — Statistics Sweden
 Iceland,IS,Vans,vans,New Vans,New Vans,5,0.236322,2026-08,Aug 2026,false,,0.058708,false,,false,,"National registrations, aggregated by ACEA"
 Malta,MT,Vans,vans,New Vans,New Vans,6,0.186178,2026-08,Aug 2026,false,,-0.050795,false,,false,,"National registrations, aggregated by ACEA"

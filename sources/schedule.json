@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08T19:02:13Z",
- "today": "2026-12-08",
+ "generated": "2026-12-09T06:33:33Z",
+ "today": "2026-12-09",
  "countries": [
   {
    "country": "Albania",
@@ -1706,11 +1706,11 @@
    "source_url": "https://data.gov.hk/en-data/dataset/hk-td-wcms_11-first-reg-vehicle",
    "cadence_text": "twice daily, 03:20 and 11:20 UTC — TD uploads month M between the 13th and the 28th of M+1",
    "interval": "monthly",
-   "latest_period": "2026-09",
+   "latest_period": "2026-10",
    "expected_period": "2026-10",
-   "behind": 1,
-   "behind_now": 2,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 1,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1757,30 +1757,30 @@
     ],
     "workflow": ".github/workflows/fetch-hong-kong.yml"
    },
-   "last_render": "2026-10-30",
+   "last_render": "2026-12-09",
    "flag": "🇭🇰",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2019-11",
-     "rows": 83,
+     "rows": 84,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2019-11",
-     "rows": 83,
+     "rows": 84,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-09",
+     "latest": "2026-10",
      "first": "2019-11",
-     "rows": 83,
+     "rows": 84,
      "cadence": "monthly",
      "in_repo": true
     }
