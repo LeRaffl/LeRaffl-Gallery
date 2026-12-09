@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-09",
+   "time": "2026-12-09T19:14:09Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Brazil",
+   "flag": "🇧🇷",
+   "slug": "brazil",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANFAVEA",
+   "commit": "aaae319bd81b"
+  },
+  {
+   "date": "2026-12-09",
    "time": "2026-12-09T06:27:15Z",
    "type": "data",
    "kind": "data",
@@ -1199,22 +1215,6 @@
    "country": "Romania",
    "flag": "🇷🇴",
    "slug": "romania",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Slovakia",
-   "flag": "🇸🇰",
-   "slug": "slovakia",
    "headline": "Oct 2026 data",
    "detail": "Cars",
    "variants": [

@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-09T18:23:34Z
+generated_at: 2026-12-09T19:20:23Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -62,9 +62,9 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 46 | Italy | IT | 0.0798 | Nov 2026 |  | -0.0037 | 0.0220 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
 | 47 | Estonia | EE | 0.0788 | Oct 2026 |  | 0.0047 | 0.0265 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 48 | Czechia | CZ | 0.0758 | Nov 2026 |  | 0.0036 | 0.0204 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
-| 49 | Georgia † | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |
-| 50 | Slovakia | SK | 0.0711 | Oct 2026 |  | 0.0053 | 0.0311 | National registrations, aggregated by ACEA |
-| 51 | Brazil | BR | 0.0711 | Oct 2026 |  | 0.0046 | 0.0431 | Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores |
+| 49 | Brazil | BR | 0.0755 | Nov 2026 |  | 0.0044 | 0.0466 | Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores |
+| 50 | Georgia † | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |
+| 51 | Slovakia | SK | 0.0711 | Oct 2026 |  | 0.0053 | 0.0311 | National registrations, aggregated by ACEA |
 | 52 | Poland | PL | 0.0597 | Nov 2026 |  | -0.0034 | -0.0042 | PZPM — Polish Automotive Industry Association (CEP register) |
 | 53 | USA | US | 0.0596 | Oct 2026 |  | -0.0002 | -0.0233 | Wards Auto (Wards Intelligence) monthly US light-vehicle sales, compiled by Argonne's Systems Assessment Center for DOE's Vehicle Technologies Office; before Oct-2019 EDTA, Hybrid Dashboard, InsideEVs and Green Car Congress |
 | 54 | India | IN | 0.0585 | Sep 2026 | yes | 0.0022 | 0.0192 | VAHAN — Ministry of Road Transport & Highways (national register) |
