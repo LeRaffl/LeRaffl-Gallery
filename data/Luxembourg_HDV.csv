@@ -201,3 +201,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2026-08,monthly,HDV,lustat.statec.lu,27.0,0.0,0.0,0.0,83.0,0.0,110.0,DF_D6122 OPERATION=N
 2026-09,monthly,HDV,lustat.statec.lu,11.0,0.0,0.0,0.0,154.0,0.0,165.0,DF_D6122 OPERATION=N
 2026-10,monthly,HDV,lustat.statec.lu,29.0,0.0,0.0,0.0,90.0,0.0,119.0,DF_D6122 OPERATION=N
+2026-11,monthly,HDV,lustat.statec.lu,16.0,0.0,0.0,0.0,93.0,0.0,109.0,DF_D6122 OPERATION=N
