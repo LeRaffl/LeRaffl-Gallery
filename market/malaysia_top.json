@@ -38,8 +38,8 @@
     },
     {
      "brand": "CHERY",
-     "units": 4293,
-     "share_of_class": 0.0599
+     "units": 4732,
+     "share_of_class": 0.066
     },
     {
      "brand": "LEAPMOTOR",
@@ -111,6 +111,12 @@
      "share_of_class": 0.042
     },
     {
+     "brand": "CHERY",
+     "model": "ICAUR V23",
+     "units": 2507,
+     "share_of_class": 0.035
+    },
+    {
      "brand": "BYD",
      "model": "SEAL 6",
      "units": 2273,
@@ -118,21 +124,15 @@
     },
     {
      "brand": "CHERY",
-     "model": "ICAUR V23",
-     "units": 1878,
-     "share_of_class": 0.0262
+     "model": "ICAUR 03",
+     "units": 1988,
+     "share_of_class": 0.0277
     },
     {
      "brand": "BYD",
      "model": "ATTO 2",
      "units": 1722,
      "share_of_class": 0.024
-    },
-    {
-     "brand": "CHERY",
-     "model": "ICAUR 03",
-     "units": 1201,
-     "share_of_class": 0.0168
     },
     {
      "brand": "LEAPMOTOR",
@@ -630,9 +630,9 @@
        "share_of_class": 0.0719
       },
       {
-       "brand": "ICAUR",
-       "units": 257,
-       "share_of_class": 0.056
+       "brand": "CHERY",
+       "units": 274,
+       "share_of_class": 0.0597
       },
       {
        "brand": "LEAPMOTOR",
@@ -685,16 +685,22 @@
        "share_of_class": 0.0586
       },
       {
-       "brand": "ICAUR",
-       "model": "3",
-       "units": 257,
-       "share_of_class": 0.056
-      },
-      {
        "brand": "BYD",
        "model": "ATTO 3",
        "units": 161,
        "share_of_class": 0.0351
+      },
+      {
+       "brand": "CHERY",
+       "model": "ICAUR V23",
+       "units": 152,
+       "share_of_class": 0.0331
+      },
+      {
+       "brand": "CHERY",
+       "model": "ICAUR 03",
+       "units": 113,
+       "share_of_class": 0.0246
       },
       {
        "brand": "LEAPMOTOR",
@@ -719,12 +725,6 @@
        "model": "BINGO",
        "units": 74,
        "share_of_class": 0.0161
-      },
-      {
-       "brand": "TESLA",
-       "model": "MODEL 3",
-       "units": 64,
-       "share_of_class": 0.0139
       }
      ]
     },
@@ -1113,19 +1113,14 @@
        "share_of_class": 0.0738
       },
       {
-       "brand": "ICAUR",
-       "units": 181,
-       "share_of_class": 0.03
+       "brand": "CHERY",
+       "units": 339,
+       "share_of_class": 0.0562
       },
       {
        "brand": "LEAPMOTOR",
        "units": 167,
        "share_of_class": 0.0277
-      },
-      {
-       "brand": "CHERY",
-       "units": 158,
-       "share_of_class": 0.0262
       },
       {
        "brand": "XPENG",
@@ -1141,6 +1136,11 @@
        "brand": "PERODUA",
        "units": 86,
        "share_of_class": 0.0143
+      },
+      {
+       "brand": "TQ WULING",
+       "units": 74,
+       "share_of_class": 0.0123
       }
      ],
      "models": [
@@ -1181,8 +1181,8 @@
        "share_of_class": 0.0345
       },
       {
-       "brand": "ICAUR",
-       "model": "3",
+       "brand": "CHERY",
+       "model": "ICAUR V23",
        "units": 181,
        "share_of_class": 0.03
       },
@@ -1193,16 +1193,16 @@
        "share_of_class": 0.0255
       },
       {
+       "brand": "CHERY",
+       "model": "ICAUR 03",
+       "units": 129,
+       "share_of_class": 0.0214
+      },
+      {
        "brand": "LEAPMOTOR",
        "model": "C10",
        "units": 124,
        "share_of_class": 0.0206
-      },
-      {
-       "brand": "BYD",
-       "model": "M6",
-       "units": 90,
-       "share_of_class": 0.0149
       }
      ]
     },
@@ -1660,15 +1660,15 @@
       },
       {
        "brand": "CHERY",
-       "model": "V23",
-       "units": 202,
-       "share_of_class": 0.0229
+       "model": "ICAUR V23",
+       "units": 224,
+       "share_of_class": 0.0254
       },
       {
        "brand": "CHERY",
-       "model": "ICAUR 03 IWD",
-       "units": 140,
-       "share_of_class": 0.0158
+       "model": "ICAUR 03",
+       "units": 142,
+       "share_of_class": 0.0161
       },
       {
        "brand": "LEAPMOTOR",
@@ -2070,8 +2070,8 @@
       },
       {
        "brand": "CHERY",
-       "units": 460,
-       "share_of_class": 0.0663
+       "units": 461,
+       "share_of_class": 0.0665
       },
       {
        "brand": "LEAPMOTOR",
@@ -2131,6 +2131,12 @@
        "share_of_class": 0.06
       },
       {
+       "brand": "CHERY",
+       "model": "ICAUR V23",
+       "units": 258,
+       "share_of_class": 0.0372
+      },
+      {
        "brand": "BYD",
        "model": "SEALION",
        "units": 251,
@@ -2150,15 +2156,9 @@
       },
       {
        "brand": "CHERY",
-       "model": "ICAUR 03 IWD",
-       "units": 183,
-       "share_of_class": 0.0264
-      },
-      {
-       "brand": "CHERY",
-       "model": "ICAUR V23",
-       "units": 139,
-       "share_of_class": 0.02
+       "model": "ICAUR 03",
+       "units": 191,
+       "share_of_class": 0.0275
       }
      ]
     },
@@ -2627,16 +2627,16 @@
        "share_of_class": 0.0407
       },
       {
+       "brand": "CHERY",
+       "model": "ICAUR 03",
+       "units": 220,
+       "share_of_class": 0.0354
+      },
+      {
        "brand": "BYD",
        "model": "SEAL 6",
        "units": 213,
        "share_of_class": 0.0343
-      },
-      {
-       "brand": "CHERY",
-       "model": "ICAUR 03 IWD",
-       "units": 197,
-       "share_of_class": 0.0317
       }
      ]
     },
@@ -3111,10 +3111,10 @@
        "share_of_class": 0.0286
       },
       {
-       "brand": "TESLA",
-       "model": "MODEL Y",
-       "units": 104,
-       "share_of_class": 0.0206
+       "brand": "CHERY",
+       "model": "ICAUR 03",
+       "units": 125,
+       "share_of_class": 0.0248
       }
      ]
     },
