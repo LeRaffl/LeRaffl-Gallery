@@ -219,6 +219,7 @@ Bulgaria,Whole,2021,Eurostat road_eqs_carpda (31 Dec),3369,,,19813,,1083479,1353
 Bulgaria,Whole,2022,Eurostat road_eqs_carpda (31 Dec),6293,,,30765,,1066060,1399938,,4248,348366,,,41107,2896777,HEV = combined PHEV+HEV (source did not split); some cells imputed by Eurostat
 Bulgaria,Whole,2023,Eurostat road_eqs_carpda (31 Dec),11472,3232,,44085,,1071600,1456845,,4354,374686,,,40138,3006215,some cells imputed by Eurostat
 Bulgaria,Whole,2024,Eurostat road_eqs_carpda (31 Dec),17826,6026,,68039,,1077343,1516294,,4490,389462,,,38231,3116742,some cells imputed by Eurostat
+Bulgaria,Whole,2025,Eurostat road_eqs_carpda (31 Dec),25587,6813,,97577,,1093248,1587802,,32117,397010,,,14171,3254325,some cells imputed by Eurostat
 Croatia,Whole,2013,Eurostat road_eqs_carpda (31 Dec),0,,,,,834000,563000,,0,,,,51000,1448300,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
 Croatia,Whole,2014,Eurostat road_eqs_carpda (31 Dec),39,,,,,814000,607000,,,,,,52961,1474495,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
 Croatia,Whole,2015,Eurostat road_eqs_carpda (31 Dec),163,,,,,793531,650007,,0,31,,,56070,1499802,no hybrid figure (hybrids sit in another column); some cells imputed by Eurostat
@@ -246,7 +247,7 @@ Cyprus,Whole,2023,Eurostat road_eqs_carpda (31 Dec),1800,803,,30027,,460362,1320
 Cyprus,Whole,2024,Eurostat road_eqs_carpda (31 Dec),3317,1561,,43161,,464971,133723,,0,0,,,594,647327,
 Cyprus,Whole,2025,Eurostat road_eqs_carpda (31 Dec),5244,2498,,59700,,465414,134442,,0,0,,,543,667841,
 Czechia,Whole,2013,Eurostat road_eqs_carpda (31 Dec),237,,,,,3196233,1525690,,,41,,,6984,4729185,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
-Czechia,Whole,2014,Eurostat road_eqs_carpda (31 Dec),417,,,,,3189890,1631014,,,51,,,12014,4833386,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
+Czechia,Whole,2014,Eurostat road_eqs_carpda (31 Dec),417,,,,,3189890,1631014,,,51,,,12014,4833386,hybrids not split out are in PETROL/DIESEL
 Czechia,Whole,2015,Eurostat road_eqs_carpda (31 Dec),713,,,,,3292863,1807953,,,56,,,13731,5115316,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
 Czechia,Whole,2016,Eurostat road_eqs_carpda (31 Dec),974,,,,,3337837,1954086,,,47,,,14864,5307808,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
 Czechia,Whole,2017,Eurostat road_eqs_carpda (31 Dec),1525,,,,,3422845,2097056,,,47,,,16749,5538222,hybrids not split out are in PETROL/DIESEL; some cells imputed by Eurostat
@@ -279,10 +280,11 @@ France,Whole,2017,Eurostat road_eqs_carpda (31 Dec),82481,54115,,292041,,1374334
 France,Whole,2018,Eurostat road_eqs_carpda (31 Dec),106489,67776,,379875,,14289523,23199412,,342,284,,,185604,38229305,
 France,Whole,2019,Eurostat road_eqs_carpda (31 Dec),141353,84630,,480393,,14915413,22611758,,573,211,,,189225,38423556,
 France,Whole,2020,Eurostat road_eqs_carpda (31 Dec),245112,157475,,646902,,15189888,22025189,,890,178,,,204488,38470122,
-France,Whole,2021,Eurostat road_eqs_carpda (31 Dec),403329,299504,,949250,,15482449,21417978,,1070,168,,,265166,38818914,
-France,Whole,2022,Eurostat road_eqs_carpda (31 Dec),595858,424007,,1259731,,15631315,20666465,,1199,158,,,394606,38973339,
-France,Whole,2023,Eurostat road_eqs_carpda (31 Dec),868138,576366,,1644273,,15821379,19941790,,1337,134,,,505004,39358421,
-France,Whole,2024,Eurostat road_eqs_carpda (31 Dec),1132210,710305,,2196854,,15919234,19201010,,1347,122,,,577851,39738933,
+France,Whole,2021,Eurostat road_eqs_carpda (31 Dec),403415,299504,,949250,,15482449,21417978,,1070,168,,,265080,38820387,
+France,Whole,2022,Eurostat road_eqs_carpda (31 Dec),595947,424007,,1259731,,15631315,20666465,,1199,158,,,394517,38975150,
+France,Whole,2023,Eurostat road_eqs_carpda (31 Dec),868216,576366,,1644273,,15821379,19941790,,1337,134,,,504926,39360740,
+France,Whole,2024,Eurostat road_eqs_carpda (31 Dec),1132089,710305,,2196854,,15919234,19201010,,1347,122,,,577972,39793312,
+France,Whole,2025,Eurostat road_eqs_carpda (31 Dec),1445374,794986,,3024336,,14803869,18322693,,4635,374015,,,2491,38772399,
 Hungary,Whole,2013,Eurostat road_eqs_carpda (31 Dec),110,0,,0,,2272281,740114,,440,10,,,27777,3040732,hybrids counted in OTHERS by the source
 Hungary,Whole,2014,Eurostat road_eqs_carpda (31 Dec),175,0,,0,,2266199,809523,,696,12,,,31090,3107695,hybrids counted in OTHERS by the source
 Hungary,Whole,2015,Eurostat road_eqs_carpda (31 Dec),342,0,,0,,2272447,888874,,834,17,,,34342,3196856,hybrids counted in OTHERS by the source
@@ -346,7 +348,7 @@ Lithuania,Whole,2021,Eurostat road_eqs_carpda (31 Dec),4831,,,39056,,368594,1088
 Lithuania,Whole,2022,Eurostat road_eqs_carpda (31 Dec),7305,,,52902,,378504,1101970,,88,72,,,109542,1650384,HEV = combined PHEV+HEV (source did not split); some cells imputed by Eurostat
 Lithuania,Whole,2023,Eurostat road_eqs_carpda (31 Dec),11424,7530,,61575,,388289,1121492,,118,96,,,110000,1700524,some cells imputed by Eurostat
 Lithuania,Whole,2024,Eurostat road_eqs_carpda (31 Dec),15741,12291,,78791,,391294,1122031,,142,117,,,109306,1729713,some cells imputed by Eurostat
-Lithuania,Whole,2025,Eurostat road_eqs_carpda (31 Dec),23148,21021,,104960,,407042,1149671,,184,150,,,110680,1816856,
+Lithuania,Whole,2025,Eurostat road_eqs_carpda (31 Dec),23163,21051,,105029,,408428,1158133,,187,153,,,111060,1827204,
 Luxembourg,Whole,2013,Eurostat road_eqs_carpda (31 Dec),263,0,,1845,,122019,238608,,109,289,,,114,363247,some cells imputed by Eurostat
 Luxembourg,Whole,2014,Eurostat road_eqs_carpda (31 Dec),524,0,,2291,,124916,244530,,135,308,,,407,372827,some cells imputed by Eurostat
 Luxembourg,Whole,2015,Eurostat road_eqs_carpda (31 Dec),580,0,,2617,,128546,248770,,144,326,,,120,381103,some cells imputed by Eurostat
@@ -359,7 +361,7 @@ Luxembourg,Whole,2021,Eurostat road_eqs_carpda (31 Dec),8528,8771,,16876,,191335
 Luxembourg,Whole,2022,Eurostat road_eqs_carpda (31 Dec),13909,11891,,24353,,193871,200332,,79,0,,,374,444818,some cells imputed by Eurostat
 Luxembourg,Whole,2023,Eurostat road_eqs_carpda (31 Dec),23267,15345,,32472,,197241,184850,,63,0,,,409,453659,
 Luxembourg,Whole,2024,Eurostat road_eqs_carpda (31 Dec),32618,17172,,41194,,197547,168206,,2,0,,,496,457231,
-Luxembourg,Whole,2025,Eurostat road_eqs_carpda (31 Dec),39986,18307,,53031,,197236,152743,,96,339,,,24,461762,
+Luxembourg,Whole,2025,Eurostat road_eqs_carpda (31 Dec),39986,18307,,53031,,197266,152744,,96,339,,,24,461794,
 Malta,Whole,2013,Eurostat road_eqs_carpda (31 Dec),59,,,316,,178144,77379,,2,1,,,195,256096,HEV = combined PHEV+HEV (source did not split)
 Malta,Whole,2014,Eurostat road_eqs_carpda (31 Dec),87,,,351,,183447,81616,,0,2,,,447,265950,HEV = combined PHEV+HEV (source did not split)
 Malta,Whole,2015,Eurostat road_eqs_carpda (31 Dec),136,,,432,,188922,85169,,1,2,,,718,275380,HEV = combined PHEV+HEV (source did not split)
@@ -385,7 +387,7 @@ Portugal,Whole,2021,Eurostat road_eqs_carpda (31 Dec),43309,47748,,81675,,221966
 Portugal,Whole,2022,Eurostat road_eqs_carpda (31 Dec),67347,65769,,105979,,2239757,3231829,,176,66957,,,770,5778584,
 Portugal,Whole,2023,Eurostat road_eqs_carpda (31 Dec),110649,96957,,136359,,2213914,3213105,,236,75505,,,885,5847610,
 Portugal,Whole,2024,Eurostat road_eqs_carpda (31 Dec),165316,133834,,173569,,2293156,3277095,,261,91024,,,1262,6135517,
-Portugal,Whole,2025,Eurostat road_eqs_carpda (31 Dec),241819,181772,,226906,,2342548,3305514,,287,110507,,,1402,6410754,provisional
+Portugal,Whole,2025,Eurostat road_eqs_carpda (31 Dec),240384,181149,,225957,,2292923,3284347,,274,109094,,,1388,6335516,
 Romania,Whole,2018,Eurostat road_eqs_carpda (31 Dec),1103,,,15433,,3535317,2891140,,167,16,,,9360,6452536,HEV = combined PHEV+HEV (source did not split); some cells imputed by Eurostat
 Romania,Whole,2019,Eurostat road_eqs_carpda (31 Dec),2798,,,26446,,3630529,3230617,,213,17,,,12364,6902984,HEV = combined PHEV+HEV (source did not split); some cells imputed by Eurostat
 Romania,Whole,2020,Eurostat road_eqs_carpda (31 Dec),5803,,,44988,,3687912,3512622,,251,19,,,23133,7274728,HEV = combined PHEV+HEV (source did not split); some cells imputed by Eurostat
@@ -406,7 +408,7 @@ Slovenia,Whole,2021,Eurostat road_eqs_carpda (31 Dec),5413,,,,,556424,601917,,34
 Slovenia,Whole,2022,Eurostat road_eqs_carpda (31 Dec),7977,1546,,0,,559802,605424,,387,9332,,,24833,1207755,some cells imputed by Eurostat
 Slovenia,Whole,2023,Eurostat road_eqs_carpda (31 Dec),12743,2523,,34755,,563481,607546,,443,9007,,,67,1230565,some cells imputed by Eurostat
 Slovenia,Whole,2024,Eurostat road_eqs_carpda (31 Dec),16944,3223,,50299,,568483,602520,,470,8491,,,78,1250508,some cells imputed by Eurostat
-Slovenia,Whole,2025,Eurostat road_eqs_carpda (31 Dec),24548,5213,,68650,,573881,605585,,460,8176,,,75,1286588,some cells imputed by Eurostat
+Slovenia,Whole,2025,Eurostat road_eqs_carpda (31 Dec),24548,,,73863,,573881,605585,,460,8176,,,75,1286588,HEV = combined PHEV+HEV (source did not split)
 Spain,Whole,2014,Eurostat road_eqs_carpda (31 Dec),2832,377,,55415,,9663658,12302003,,176,1971,,,3080,22029512,
 Spain,Whole,2015,Eurostat road_eqs_carpda (31 Dec),5243,424,,61972,,9635303,12644560,,398,4792,,,2857,22355549,
 Spain,Whole,2016,Eurostat road_eqs_carpda (31 Dec),5756,454,,106776,,9854718,12880656,,612,8371,,,19487,22876830,some cells imputed by Eurostat
