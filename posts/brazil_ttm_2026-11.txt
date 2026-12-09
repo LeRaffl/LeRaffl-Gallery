@@ -1,0 +1,9 @@
+🇧🇷 Brazil - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++4.7pp  BEV   (2.9% → 7.5%)
++2.9pp  PHEV  (3.7% → 6.6%)
++2.3pp  HEV   (4.0% → 6.2%)
+−9.8pp  ICE   (89.4% → 79.6%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2030-09.
