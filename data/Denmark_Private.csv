@@ -104,4 +104,5 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-07,monthly,Private,api.statbank.dk (BIL53),9131.0,15.0,,255.0,137.0,,0.0,9538.0,
 2026-08,monthly,Private,api.statbank.dk (BIL53),10383.0,8.0,,318.0,98.0,,0.0,10807.0,
 2026-09,monthly,Private,api.statbank.dk (BIL53),13288.0,8.0,,275.0,83.0,,0.0,13654.0,
-2026-10,monthly,Private,api.statbank.dk (BIL53),12484.0,3.0,,256.0,69.0,,0.0,12812.0,
+2026-10,monthly,Private,api.statbank.dk (BIL53),12483.0,3.0,,256.0,69.0,,0.0,12811.0,
+2026-11,monthly,Private,api.statbank.dk (BIL53),15021.0,4.0,,224.0,80.0,,0.0,15329.0,

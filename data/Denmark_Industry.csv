@@ -91,7 +91,7 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2025-06,monthly,Industry,api.statbank.dk (BIL53),2822.0,263.0,,4397.0,743.0,,15.0,8240.0,
 2025-07,monthly,Industry,api.statbank.dk (BIL53),1947.0,173.0,,2660.0,665.0,,13.0,5458.0,
 2025-08,monthly,Industry,api.statbank.dk (BIL53),2347.0,111.0,,2049.0,775.0,,0.0,5282.0,
-2025-09,monthly,Industry,api.statbank.dk (BIL53),3056.0,145.0,,2496.0,1084.0,,0.0,6781.0,
+2025-09,monthly,Industry,api.statbank.dk (BIL53),3055.0,145.0,,2496.0,1084.0,,0.0,6780.0,
 2025-10,monthly,Industry,api.statbank.dk (BIL53),2567.0,90.0,,2673.0,909.0,,0.0,6239.0,
 2025-11,monthly,Industry,api.statbank.dk (BIL53),2533.0,86.0,,2451.0,759.0,,0.0,5829.0,
 2025-12,monthly,Industry,api.statbank.dk (BIL53),3829.0,251.0,,1871.0,595.0,,0.0,6546.0,
@@ -105,3 +105,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-08,monthly,Industry,api.statbank.dk (BIL53),3492.0,10.0,,1275.0,633.0,,0.0,5410.0,
 2026-09,monthly,Industry,api.statbank.dk (BIL53),4489.0,14.0,,1390.0,516.0,,0.0,6409.0,
 2026-10,monthly,Industry,api.statbank.dk (BIL53),4189.0,23.0,,1489.0,388.0,,0.0,6089.0,
+2026-11,monthly,Industry,api.statbank.dk (BIL53),4609.0,9.0,,1395.0,414.0,,0.0,6427.0,
