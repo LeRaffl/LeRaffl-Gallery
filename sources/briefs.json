@@ -155,14 +155,14 @@
  },
  "Denmark": {
   "data_file": "data/Denmark.csv",
-  "delta": 16.2,
-  "head": "Almost every new car is battery electric: 81 in 100.",
+  "delta": 16.5,
+  "head": "Almost every new car is battery electric: 83 in 100.",
   "is_stub": false,
-  "share": 81.3,
+  "share": 82.8,
   "slug": "denmark",
   "source": "Danmarks Statistik / Motorregistret",
   "source_url": "https://www.statbank.dk/BIL53",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Ecuador": {
   "data_file": "data/Ecuador.csv",

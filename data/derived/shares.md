@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-09T21:52:01Z
+generated_at: 2026-12-10T08:10:35Z
 latest (New Cars): Oct 2026 (2026-10)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -16,7 +16,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Norway | NO | 0.9793 | Nov 2026 |  | 0.0001 | 0.0338 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 2 | Hong Kong | HK | 0.8782 | Oct 2026 |  | -0.0100 | 0.0347 | Transport Department, HKSAR Government — vehicle registration and licensing records |
-| 3 | Denmark | DK | 0.8126 | Oct 2026 |  | 0.0151 | 0.1621 | Danmarks Statistik / Motorregistret |
+| 3 | Denmark | DK | 0.8276 | Nov 2026 |  | 0.0150 | 0.1645 | Danmarks Statistik / Motorregistret |
 | 4 | Nepal | NP | 0.7566 | Nov 2026 |  | 0.0146 | 0.0640 | Department of Customs, ASYCUDA World customs records |
 | 5 | Singapore | SG | 0.6018 | Oct 2026 |  | 0.0049 | 0.1762 | LTA — Land Transport Authority |
 | 6 | Iceland | IS | 0.5548 | Oct 2026 |  | 0.0359 | 0.1872 | National registrations, aggregated by ACEA |
@@ -127,7 +127,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Denmark | DK | 0.3220 | Oct 2026 |  | 0.0077 | 0.0735 | Danmarks Statistik / Motorregistret |
+| 1 | Denmark | DK | 0.3235 | Nov 2026 |  | 0.0014 | 0.0621 | Danmarks Statistik / Motorregistret |
 | 2 | Iceland | IS | 0.3125 | Aug 2026 |  |  | 0.2466 | National registrations, aggregated by ACEA |
 | 3 | Switzerland | CH | 0.2954 | Nov 2026 |  | 0.0019 | 0.0851 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
 | 4 | Norway | NO | 0.2426 | Aug 2026 |  |  | 0.1108 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
@@ -166,12 +166,12 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Belgium | BE | 0.6225 | Nov 2026 |  | 0.0083 | 0.0863 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
-| 2 | Denmark | DK | 0.5566 | Oct 2026 |  | 0.0235 | 0.1683 | Danmarks Statistik / Motorregistret |
+| 2 | Denmark | DK | 0.5805 | Nov 2026 |  | 0.0239 | 0.1856 | Danmarks Statistik / Motorregistret |
 | 3 | Finland | FI | 0.5305 | Nov 2026 |  | 0.0088 | 0.1402 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
-| 4 | Latvia | LV | 0.0901 | Oct 2026 |  | 0.0064 | 0.0235 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 4 | Latvia | LV | 0.0901 | Oct 2026 | yes | 0.0064 | 0.0235 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Ukraine | UA | 0.0833 | Aug 2026 | yes | 0.0004 | 0.0274 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
 | 6 | Estonia | EE | 0.0699 | Sep 2026 | yes | 0.0046 | 0.0166 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 7 | Argentina | AR | 0.0263 | Oct 2026 |  | 0.0023 | 0.0202 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
+| 7 | Argentina | AR | 0.0263 | Oct 2026 | yes | 0.0023 | 0.0202 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
 
 ## New Non-rental Cars
 
@@ -190,13 +190,13 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Denmark | DK | 0.9514 | Oct 2026 |  | 0.0070 | 0.1231 | Danmarks Statistik / Motorregistret |
+| 1 | Denmark | DK | 0.9577 | Nov 2026 |  | 0.0062 | 0.1159 | Danmarks Statistik / Motorregistret |
 | 2 | Finland | FI | 0.5089 | Nov 2026 |  | 0.0224 | 0.1776 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
 | 3 | Ukraine | UA | 0.2892 | Aug 2026 | yes | -0.0166 | 0.0476 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
-| 4 | Latvia | LV | 0.1405 | Oct 2026 |  | 0.0218 | 0.0586 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 4 | Latvia | LV | 0.1405 | Oct 2026 | yes | 0.0218 | 0.0586 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Belgium | BE | 0.1270 | Nov 2026 |  | 0.0053 | 0.0371 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 6 | Estonia | EE | 0.0829 | Sep 2026 | yes | 0.0043 | 0.0371 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 7 | Argentina | AR | 0.0180 | Oct 2026 |  | 0.0015 | 0.0165 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
+| 7 | Argentina | AR | 0.0180 | Oct 2026 | yes | 0.0015 | 0.0165 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
 
 ## New Rental Cars
 
@@ -232,7 +232,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Norway | NO | 0.5364 | Aug 2026 |  |  | 0.1134 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 2 | Hong Kong | HK | 0.4727 | Oct 2026 |  | 0.0422 | 0.1563 | Transport Department, HKSAR Government — vehicle registration and licensing records |
-| 3 | Denmark | DK | 0.4332 | Oct 2026 |  | 0.0167 | 0.1491 | Danmarks Statistik / Motorregistret |
+| 3 | Denmark | DK | 0.4462 | Nov 2026 |  | 0.0130 | 0.1515 | Danmarks Statistik / Motorregistret |
 | 4 | Sweden | SE | 0.3235 | Aug 2026 |  |  | 0.0640 | SCB — Statistics Sweden |
 | 5 | Iceland | IS | 0.2363 | Aug 2026 |  |  | 0.0587 | National registrations, aggregated by ACEA |
 | 6 | Malta | MT | 0.1862 | Aug 2026 |  |  | -0.0508 | National registrations, aggregated by ACEA |

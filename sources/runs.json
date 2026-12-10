@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T21:51:20Z",
+ "generated": "2026-12-10T08:10:09Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9064,6 +9064,46 @@
    "slug": "luxembourg_vans",
    "period": "2026-11",
    "flag": "🇱🇺"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Denmark",
+   "base": "Denmark",
+   "slug": "denmark",
+   "period": "2026-11",
+   "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Denmark (HDV)",
+   "base": "Denmark",
+   "slug": "denmark_hdv",
+   "period": "2026-11",
+   "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Denmark (Industry)",
+   "base": "Denmark",
+   "slug": "denmark_industry",
+   "period": "2026-11",
+   "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Denmark (Private)",
+   "base": "Denmark",
+   "slug": "denmark_private",
+   "period": "2026-11",
+   "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Denmark (Vans)",
+   "base": "Denmark",
+   "slug": "denmark_vans",
+   "period": "2026-11",
+   "flag": "🇩🇰"
   }
  ]
 }

@@ -1,7 +1,27 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-10",
+   "time": "2026-12-10T08:03:00Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Denmark",
+   "flag": "🇩🇰",
+   "slug": "denmark",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Vans, Trucks · 6 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Vans",
+    "HDV"
+   ],
+   "source": "api.statbank.dk (BIL53)",
+   "commit": "64b25dbfb379"
+  },
   {
    "date": "2026-12-09",
    "time": "2026-12-09T21:43:19Z",
@@ -1203,22 +1223,6 @@
    "slug": "latvia",
    "headline": "Oct 2026 data",
    "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Malta",
-   "flag": "🇲🇹",
-   "slug": "malta",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
    "variants": [
     "Whole"
    ],
