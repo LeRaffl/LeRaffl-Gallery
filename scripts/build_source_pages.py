@@ -2645,6 +2645,7 @@ INDEX_TEMPLATE = """<!doctype html>
 <div class="wrap">
   <a class="back" href="../">← Back to gallery</a>
   <h1>Data sources</h1>
+  <p class="lead"><a href="../#sources"><strong>Live table with data freshness →</strong></a> official source link, latest month, last fetch and release window for every country.</p>
   <p class="lead"><a href="flyer/"><strong>Country briefs →</strong></a> one page per country
      on how far the shift to battery-electric cars has come, ready to save as PDF.</p>
   <p class="lead">Where each country's numbers come from, how they're acquired,

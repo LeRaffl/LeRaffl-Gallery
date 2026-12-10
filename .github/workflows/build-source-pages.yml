@@ -154,7 +154,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python3 scripts/build_source_pages.py
 
-      # Freshness data for the gallery's "Data freshness" tab. Depends on the
+      # Freshness data for the gallery's Sources tab (table + release calendar). Depends on the
       # fetch workflows' crons and on manifest.json, hence the extra triggers.
       - name: Build schedule data
         if: github.event_name != 'pull_request'
