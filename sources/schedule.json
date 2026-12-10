@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T20:09:11Z",
+ "generated": "2026-12-10T23:50:41Z",
  "today": "2026-12-10",
  "countries": [
   {
@@ -10,11 +10,11 @@
    "source_url": "https://lookerstudio.google.com/reporting/233df2cc-6bd4-45fc-bf9b-e8ee4f83293e/page/VPWqB",
    "cadence_text": "daily 07:00 UTC, 10th–28th, commit-gated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -58,38 +58,38 @@
     ],
     "workflow": ".github/workflows/fetch-albania.yml"
    },
-   "last_render": "2026-11-13",
+   "last_render": "2026-12-10",
    "flag": "🇦🇱",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "2-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }

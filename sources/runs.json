@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T20:09:11Z",
+ "generated": "2026-12-10T23:50:41Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9064,6 +9064,38 @@
    "slug": "luxembourg_vans",
    "period": "2026-11",
    "flag": "🇱🇺"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
   },
   {
    "date": "2026-12-10",

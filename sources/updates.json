@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "time": "2026-12-10T23:44:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Trucks, Buses, Two-wheelers",
+   "variants": [
+    "Whole",
+    "HDV",
+    "Buses",
+    "2-Wheelers"
+   ],
+   "source": "dpshtrr.al",
+   "commit": "d03f9bbfecf6"
+  },
+  {
+   "date": "2026-12-10",
    "time": "2026-12-10T12:27:12Z",
    "type": "data",
    "kind": "data",
@@ -1209,22 +1228,6 @@
    "slug": "hungary",
    "headline": "Oct 2026 data",
    "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Iceland",
-   "flag": "🇮🇸",
-   "slug": "iceland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
    "variants": [
     "Whole"
    ],

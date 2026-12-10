@@ -1,14 +1,14 @@
 {
  "Albania": {
   "data_file": "data/Albania.csv",
-  "delta": 6.4,
+  "delta": 6.6,
   "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 12.4,
+  "share": 13.0,
   "slug": "albania",
   "source": "DPSHTRR — Albanian General Directorate of Road Transport Services",
   "source_url": "https://lookerstudio.google.com/reporting/233df2cc-6bd4-45fc-bf9b-e8ee4f83293e/page/VPWqB",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Argentina": {
   "data_file": "data/Argentina.csv",
