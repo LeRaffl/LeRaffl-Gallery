@@ -1,0 +1,9 @@
+🇩🇰 Denmark (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++15.1pp  BEV   (29.5% → 44.6%)
+−1.2pp  PHEV  (2.1% → 0.9%)
+−13.9pp  ICE   (68.4% → 54.5%)
+
+PHEV peaked at 3.0% in 2025-08 (declining for 15 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-03.

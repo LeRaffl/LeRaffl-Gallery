@@ -1,0 +1,9 @@
+🇩🇰 Denmark - November 26 - BEV Trajectory
+90.2% BEV
+0.1% PHEV
+9.7% ICE
+
+Trailing 12 months are:
+82.8% BEV
+0.6% PHEV
+16.6% ICE

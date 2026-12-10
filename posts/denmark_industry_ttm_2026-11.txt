@@ -1,0 +1,8 @@
+🇩🇰 Denmark (Industry) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++18.6pp  BEV   (39.5% → 58.0%)
+−1.9pp  PHEV  (2.8% → 0.9%)
+−16.7pp  ICE   (57.7% → 41.0%)
+
+PHEV peaked at 5.3% in 2024-12 (declining for 23 months).
