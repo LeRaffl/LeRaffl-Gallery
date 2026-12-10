@@ -1,0 +1,9 @@
+🇦🇹 Austria - November 26 - BEV Trajectory
+37.0% BEV
+11.0% PHEV
+52.1% ICE (of which 27.9%p were HEV)
+
+Trailing 12 months are:
+27.4% BEV
+11.6% PHEV
+61.1% ICE (of which 29.2%p were HEV)
