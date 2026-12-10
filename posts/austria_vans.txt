@@ -1,9 +1,9 @@
-🇦🇹 Austria (Vans) - October 26 - BEV Trajectory
-19.1% BEV
-5.5% Hybrid
-75.5% ICE
+🇦🇹 Austria (Vans) - November 26 - BEV Trajectory
+19.0% BEV
+4.6% Hybrid
+76.4% ICE
 
 Trailing 12 months are:
-14.2% BEV
-3.6% Hybrid
-82.1% ICE
+14.7% BEV
+3.8% Hybrid
+81.5% ICE

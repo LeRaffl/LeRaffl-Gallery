@@ -3,135 +3,259 @@
  "country": "Austria",
  "variant": "Whole",
  "source": "Statistik Austria",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
   "from": "2026-01",
-  "to": "2026-10",
-  "months": 10
+  "to": "2026-11",
+  "months": 11
  },
- "total_registrations": 265282,
+ "total_registrations": 290951,
  "unit": "registrations (Statistik Austria top-10 BEV makes and types; the rest is counted, not ranked)",
  "classes": {
   "BEV": {
-   "units": 71606,
-   "share_of_market": 0.26992,
+   "units": 81091,
+   "share_of_market": 0.27871,
    "brands": [
     {
      "brand": "BMW",
-     "units": 7296,
-     "share_of_class": 0.1019
-    },
-    {
-     "brand": "SKODA",
-     "units": 6779,
-     "share_of_class": 0.0947
+     "units": 8353,
+     "share_of_class": 0.103
     },
     {
      "brand": "BYD",
-     "units": 6573,
-     "share_of_class": 0.0918
+     "units": 7533,
+     "share_of_class": 0.0929
     },
     {
-     "brand": "TESLA",
-     "units": 6111,
-     "share_of_class": 0.0853
+     "brand": "SKODA",
+     "units": 7104,
+     "share_of_class": 0.0876
     },
     {
      "brand": "VW",
-     "units": 5875,
-     "share_of_class": 0.082
+     "units": 6904,
+     "share_of_class": 0.0851
+    },
+    {
+     "brand": "TESLA",
+     "units": 6828,
+     "share_of_class": 0.0842
     },
     {
      "brand": "CUPRA",
-     "units": 3531,
-     "share_of_class": 0.0493
-    },
-    {
-     "brand": "KIA",
-     "units": 3482,
-     "share_of_class": 0.0486
+     "units": 4306,
+     "share_of_class": 0.0531
     },
     {
      "brand": "MERCEDES",
-     "units": 3430,
-     "share_of_class": 0.0479
+     "units": 3894,
+     "share_of_class": 0.048
+    },
+    {
+     "brand": "KIA",
+     "units": 3722,
+     "share_of_class": 0.0459
     },
     {
      "brand": "AUDI",
-     "units": 3019,
-     "share_of_class": 0.0422
+     "units": 3365,
+     "share_of_class": 0.0415
     },
     {
      "brand": "LEAPMOTOR",
-     "units": 2643,
-     "share_of_class": 0.0369
+     "units": 3210,
+     "share_of_class": 0.0396
     }
    ],
    "models": [
     {
      "brand": "TESLA",
      "model": "MODEL Y",
-     "units": 4255,
-     "share_of_class": 0.0594
+     "units": 4676,
+     "share_of_class": 0.0577
     },
     {
      "brand": "SKODA",
      "model": "ENYAQ",
-     "units": 3422,
-     "share_of_class": 0.0478
+     "units": 3540,
+     "share_of_class": 0.0437
     },
     {
      "brand": "SKODA",
      "model": "ELROQ",
-     "units": 3086,
-     "share_of_class": 0.0431
+     "units": 3131,
+     "share_of_class": 0.0386
     },
     {
      "brand": "BMW",
      "model": "X3",
-     "units": 2504,
-     "share_of_class": 0.035
+     "units": 2984,
+     "share_of_class": 0.0368
     },
     {
      "brand": "BYD",
      "model": "ATTO",
-     "units": 2340,
-     "share_of_class": 0.0327
+     "units": 2810,
+     "share_of_class": 0.0347
     },
     {
      "brand": "BMW",
      "model": "X1",
-     "units": 2126,
-     "share_of_class": 0.0297
+     "units": 2323,
+     "share_of_class": 0.0286
     },
     {
      "brand": "BYD",
      "model": "SEALION",
-     "units": 2020,
-     "share_of_class": 0.0282
+     "units": 2234,
+     "share_of_class": 0.0275
     },
     {
      "brand": "CUPRA",
      "model": "BORN",
-     "units": 1955,
-     "share_of_class": 0.0273
-    },
-    {
-     "brand": "VW",
-     "model": "ID.7",
-     "units": 1883,
-     "share_of_class": 0.0263
+     "units": 2208,
+     "share_of_class": 0.0272
     },
     {
      "brand": "TESLA",
      "model": "MODEL 3",
-     "units": 1806,
-     "share_of_class": 0.0252
+     "units": 2102,
+     "share_of_class": 0.0259
+    },
+    {
+     "brand": "VW",
+     "model": "ID.7",
+     "units": 2080,
+     "share_of_class": 0.0257
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 25669,
+   "classes": {
+    "BEV": {
+     "units": 9485,
+     "share_of_market": 0.36951,
+     "brands": [
+      {
+       "brand": "BMW",
+       "units": 1057,
+       "share_of_class": 0.1114
+      },
+      {
+       "brand": "VW",
+       "units": 1029,
+       "share_of_class": 0.1085
+      },
+      {
+       "brand": "BYD",
+       "units": 960,
+       "share_of_class": 0.1012
+      },
+      {
+       "brand": "CUPRA",
+       "units": 775,
+       "share_of_class": 0.0817
+      },
+      {
+       "brand": "TESLA",
+       "units": 717,
+       "share_of_class": 0.0756
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "units": 567,
+       "share_of_class": 0.0598
+      },
+      {
+       "brand": "MERCEDES",
+       "units": 464,
+       "share_of_class": 0.0489
+      },
+      {
+       "brand": "OPEL",
+       "units": 418,
+       "share_of_class": 0.0441
+      },
+      {
+       "brand": "AUDI",
+       "units": 346,
+       "share_of_class": 0.0365
+      },
+      {
+       "brand": "SKODA",
+       "units": 325,
+       "share_of_class": 0.0343
+      }
+     ],
+     "models": [
+      {
+       "brand": "BMW",
+       "model": "X3",
+       "units": 480,
+       "share_of_class": 0.0506
+      },
+      {
+       "brand": "BYD",
+       "model": "ATTO",
+       "units": 470,
+       "share_of_class": 0.0496
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL Y",
+       "units": 421,
+       "share_of_class": 0.0444
+      },
+      {
+       "brand": "OPEL",
+       "model": "FRONTERA",
+       "units": 400,
+       "share_of_class": 0.0422
+      },
+      {
+       "brand": "CUPRA",
+       "model": "RAVAL",
+       "units": 388,
+       "share_of_class": 0.0409
+      },
+      {
+       "brand": "VW",
+       "model": "ID.4",
+       "units": 306,
+       "share_of_class": 0.0323
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL 3",
+       "units": 296,
+       "share_of_class": 0.0312
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "model": "B10",
+       "units": 283,
+       "share_of_class": 0.0298
+      },
+      {
+       "brand": "CUPRA",
+       "model": "BORN",
+       "units": 253,
+       "share_of_class": 0.0267
+      },
+      {
+       "brand": "BYD",
+       "model": "SEALION",
+       "units": 214,
+       "share_of_class": 0.0226
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 24174,

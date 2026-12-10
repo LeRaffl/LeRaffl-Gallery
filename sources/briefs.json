@@ -34,14 +34,14 @@
  },
  "Austria": {
   "data_file": "data/Austria.csv",
-  "delta": 4.9,
+  "delta": 6.1,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 26.1,
+  "share": 27.4,
   "slug": "austria",
   "source": "Statistik Austria",
   "source_url": "https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Belgium": {
   "data_file": "data/Belgium.csv",
@@ -155,14 +155,14 @@
  },
  "Denmark": {
   "data_file": "data/Denmark.csv",
-  "delta": 16.2,
-  "head": "Almost every new car is battery electric: 81 in 100.",
+  "delta": 16.5,
+  "head": "Almost every new car is battery electric: 83 in 100.",
   "is_stub": false,
-  "share": 81.3,
+  "share": 82.8,
   "slug": "denmark",
   "source": "Danmarks Statistik / Motorregistret",
   "source_url": "https://www.statbank.dk/BIL53",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Ecuador": {
   "data_file": "data/Ecuador.csv",
