@@ -38,10 +38,15 @@ if failed:
     raise SystemExit("missing: " + ", ".join(failed))
 # existing hashes still have their sections
 for hid in ("about", "gallery", "shares", "thresholds", "durations", "speed",
-            "worldmap", "builder", "compare", "rawdata", "fleet", "schedule",
+            "worldmap", "builder", "compare", "rawdata", "fleet",
             "submit", "feedback", "faq", "sources"):
     if f'id="tab-{hid}"' not in html:
         raise SystemExit(f"missing section tab-{hid}")
+# Data freshness is part of Sources now: no tab, no nav entry, old hash redirects
+if 'id="tab-schedule"' in html or 'href="#schedule"' in html:
+    raise SystemExit("Data freshness tab leftover: it lives in Sources now")
+if "=== '#schedule'" not in html or "u.hash = '#sources'" not in html:
+    raise SystemExit("#schedule no longer redirects to #sources")
 if 'data-nav="tools"' in html or 'data-for="tools"' in html:
     raise SystemExit("Tools family leftover in the nav")
 if 'data-for="trends"' in html:

@@ -30,7 +30,7 @@ def test_panel_links_brief_card_source_and_csv():
     body = H.split("function renderCountryHub(")[1].split("\n}\n")[0]
     for needle in ("sources/flyer/${slug}.html", "sources/flyer/${slug}_social.html",
                    "sources/${slug}.html", "b.data_file", 'href="sources/flyer/"',
-                   'href="sources/"'):
+                   'href="#sources"'):
         assert needle in body, needle
     # variants ("Austria (Vans)") resolve to the base country's brief
     assert "replace(/\\s*\\(.*\\)\\s*$/, '')" in body
@@ -48,7 +48,10 @@ def test_variant_switch_updates_note_and_offers_variant_csv():
 
 def test_every_card_links_its_brief():
     assert 'class="btn btn--brief" href="sources/flyer/${srcSlug}.html"' in H
-    assert "${srcLink}${briefLink}" in H
+    assert "${briefLink}<span class=\"filename\">" in H
+    # ...and shows one inline source line, linking to its row in the Sources tab
+    assert "sourceInlineLine(baseCountry,it.country===baseCountry)" in H
+    assert "'#sources?c=' + encodeURIComponent(country)" in H
 
 
 def test_generator_writes_one_entry_per_country_page():
