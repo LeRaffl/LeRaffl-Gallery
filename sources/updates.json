@@ -4,6 +4,24 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "time": "2026-12-10T12:27:12Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Austria",
+   "flag": "🇦🇹",
+   "slug": "austria",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV"
+   ],
+   "source": "Statistik Austria (DE2/DE3/GE2)",
+   "commit": "00865c09f872"
+  },
+  {
+   "date": "2026-12-10",
    "time": "2026-12-10T08:03:00Z",
    "type": "data",
    "kind": "data",
@@ -1207,22 +1225,6 @@
    "slug": "iceland",
    "headline": "Oct 2026 data",
    "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Latvia",
-   "flag": "🇱🇻",
-   "slug": "latvia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
    "variants": [
     "Whole"
    ],

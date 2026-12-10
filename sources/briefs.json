@@ -34,14 +34,14 @@
  },
  "Austria": {
   "data_file": "data/Austria.csv",
-  "delta": 4.9,
+  "delta": 6.1,
   "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 26.1,
+  "share": 27.4,
   "slug": "austria",
   "source": "Statistik Austria",
   "source_url": "https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Belgium": {
   "data_file": "data/Belgium.csv",

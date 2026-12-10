@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T08:10:09Z",
+ "generated": "2026-12-10T12:33:21Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9064,6 +9064,30 @@
    "slug": "luxembourg_vans",
    "period": "2026-11",
    "flag": "🇱🇺"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Austria",
+   "base": "Austria",
+   "slug": "austria",
+   "period": "2026-11",
+   "flag": "🇦🇹"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Austria (HDV)",
+   "base": "Austria",
+   "slug": "austria_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇹"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Austria (Vans)",
+   "base": "Austria",
+   "slug": "austria_vans",
+   "period": "2026-11",
+   "flag": "🇦🇹"
   },
   {
    "date": "2026-12-10",
