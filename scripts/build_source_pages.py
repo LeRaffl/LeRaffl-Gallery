@@ -2989,8 +2989,12 @@ def build_regions(peers: list, peer_years: list | None = None,
             continue
         (OUT_DIR / "flyer" / f"{slug}_social.html").write_text(social, encoding="utf-8")
         ttm = info["figures"].get("ttm") or {}
+        latest = info["figures"].get("latest") or {}
+        last = ([(latest.get("row") or {}).get("period") or info["t"], latest["share"]]
+                if latest.get("share") is not None else None)
         items.append({"html": brief, "country": info["label"], "slug": slug,
                       "share": ttm.get("share"), "delta": ttm.get("delta"),
+                      "last": last, "model": region_card.group_curve_members(slug),
                       "head": flyer.verdict(info["label"], info["figures"], info["shift"])[0],
                       "through": mc.period_label(info["t"])})
     # Written once every region brief exists: each one links its neighbours.
@@ -3020,7 +3024,13 @@ def overview_payload(region_items: list[dict], candidates: list[dict]) -> dict:
     regions = [{"country": r.get("country", ""), "slug": r.get("slug", ""),
                 "share": None if r.get("share") is None else round(r["share"], 1),
                 "delta": None if r.get("delta") is None else round(r["delta"], 1),
-                "head": r.get("head", ""), "through": r.get("through", "")}
+                "head": r.get("head", ""), "through": r.get("through", ""),
+                # newest single month of the same member set as the 12-month figure
+                "last": None if not r.get("last") else
+                        [r["last"][0], round(r["last"][1], 1)],
+                # [weight, v1, v2, t0] of every member fit behind the group
+                # S-curve; the page evaluates it at schedule.today
+                "model": [list(m) for m in (r.get("model") or [])]}
                for r in flyer.index_order(list(region_items))]
     cands = [{"country": c.get("country", ""), "slug": c.get("slug", ""),
               "verdict": c.get("verdict", ""),

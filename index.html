@@ -3958,19 +3958,33 @@ select.country-field,
   padding:8px 8px 2px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);font-weight:600;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));text-align:left;
 }
-/* Region briefs: one compact row each, same pills as the table. */
-.src-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.src-region{display:grid;grid-template-columns:minmax(0,9rem) 4.2rem 3.4rem minmax(0,1fr) auto;align-items:center;
-  column-gap:10px;padding:7px 2px;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));font-size:13px}
-.src-region-name{font-weight:600;color:var(--text);text-decoration:none}
-.src-region-name:hover{color:var(--accent)}
-.src-region-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
-.src-d{justify-self:start;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
-.src-d.up{background:var(--ok-wash);color:var(--thr-past-txt)}
-.src-d.down{background:var(--danger-wash);color:var(--thr-late-txt)}
-.src-d.flat{background:var(--surface-2);color:var(--muted)}
-.src-region-head{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.src-region-links{white-space:nowrap}
+/* Region briefs: same three numbers as the country table (modelled now,
+   12 months, latest month), sortable, then the one-line verdict and links. */
+#sourcesRegions .src-table{width:100%;table-layout:fixed}
+#sourcesRegions thead th{white-space:nowrap;padding:6px 8px;font-size:11px;vertical-align:bottom}
+#sourcesRegions thead th.num{text-align:right}
+#sourcesRegions .src-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+#sourcesRegions .src-sort:hover{color:var(--accent-deep)}
+#sourcesRegions .src-sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sourcesRegions .src-arrow{font-size:9px;color:var(--muted-2)}
+#sourcesRegions th.is-sorted{color:var(--text)}
+#sourcesRegions th.is-sorted .src-arrow{color:var(--accent-deep);font-size:10px}
+#sourcesRegions th:nth-child(1){width:17%}
+#sourcesRegions th:nth-child(2),#sourcesRegions th:nth-child(3),#sourcesRegions th:nth-child(4){width:10%}
+#sourcesRegions th:nth-child(5){width:auto}
+#sourcesRegions th:nth-child(6){width:128px}
+#sourcesRegions td{vertical-align:middle;padding:7px 8px;font-size:13px;line-height:1.3}
+#sourcesRegions .src-name-link{color:var(--text);text-decoration:none;font-weight:600}
+#sourcesRegions .src-name-link:hover{color:var(--accent)}
+#sourcesRegions .src-num{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;white-space:nowrap}
+#sourcesRegions .src-sub{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.4;white-space:nowrap}
+#sourcesRegions .src-d{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+#sourcesRegions .src-d.up{background:var(--ok-wash);color:var(--thr-past-txt)}
+#sourcesRegions .src-d.down{background:var(--danger-wash);color:var(--thr-late-txt)}
+#sourcesRegions .src-d.flat{background:var(--surface-2);color:var(--muted)}
+#sourcesRegions .src-region-head{color:var(--muted);font-size:12px}
+#sourcesRegions .src-links{white-space:nowrap;text-align:right}
 /* Checked candidates: collapsed by default. */
 .src-cands{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:10px}
 .src-cands summary{cursor:pointer;font-weight:600;font-size:15px}
@@ -3983,7 +3997,8 @@ select.country-field,
 .src-verdict{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:2px;background:var(--surface-2);color:var(--muted)}
 .src-verdict.is-viable{background:var(--ok-wash);color:var(--thr-past-txt)}
 @media (max-width:900px){
-  .src-regions,.src-cand-list{grid-template-columns:1fr}
+  .src-cand-list{grid-template-columns:1fr}
+  #sourcesRegions .src-region-head{display:none}
 }
 @media (max-width:700px){
   #tab-sources .container > h2{font-size:22px}
@@ -4004,6 +4019,7 @@ select.country-field,
     column-gap:6px;row-gap:3px;
     padding:9px 2px;
   }
+  #sourcesHub tbody tr:not(.src-group) td.src-num{align-self:stretch}
   #sourcesHub tbody tr.src-group{display:block;padding:0}
   #sourcesHub tbody tr:not(.src-group) td{width:auto;min-width:0;max-width:none;padding:0 4px}
   #sourcesHub td.src-country{grid-area:country}
@@ -4019,8 +4035,25 @@ select.country-field,
   #sourcesHub td.src-source .src-sub{display:none}
   #sourcesHub td.src-links{grid-area:links;text-align:left}
   #sourcesHub td.src-links .src-lnk{margin:0 6px 0 0;padding:4px 10px}
-  .src-region{grid-template-columns:minmax(0,1fr) 4rem 3.4rem auto}
-  .src-region-head{grid-column:1 / -1;grid-row:2;white-space:normal}
+  #sourcesRegions .src-table,#sourcesRegions tbody{display:block}
+  #sourcesRegions thead{display:none}
+  #sourcesRegions tbody tr{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"name name name" "model ttm last" "head head head" "links links links";
+    column-gap:6px;row-gap:3px;padding:9px 2px;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));
+  }
+  #sourcesRegions td{display:block;width:auto;min-width:0;padding:0 4px}
+  #sourcesRegions td.src-country{grid-area:name;font-size:15px}
+  #sourcesRegions td.src-model{grid-area:model}
+  #sourcesRegions td.src-ttm{grid-area:ttm}
+  #sourcesRegions td.src-last{grid-area:last}
+  #sourcesRegions td.src-num{align-self:stretch;text-align:left;background:var(--surface-2, rgba(26,26,24,.04));padding:4px 6px;border-radius:2px}
+  #sourcesRegions td.src-num::before{content:attr(data-label);display:block;font-size:10px;font-weight:600;color:var(--muted);
+    letter-spacing:.04em;text-transform:uppercase}
+  #sourcesRegions td.src-head{grid-area:head;display:block}
+  #sourcesRegions .src-region-head{display:block;white-space:normal}
+  #sourcesRegions td.src-links{grid-area:links;text-align:left}
+  #sourcesRegions td.src-links .src-lnk{margin:0 6px 0 0;padding:4px 10px}
 }
 
 /* Inline source line on every chart card: "Source: KBA · data through Nov
@@ -5181,7 +5214,7 @@ const VIEW_START_YEAR = 2015;
     <div id="sourcesHub" class="src-hub"><div style="padding:14px" data-de-html="Lade <code>sources/schedule.json</code>…">Loading <code>sources/schedule.json</code>…</div></div>
     <section class="src-regions-wrap" aria-labelledby="srcRegionsH">
       <h3 class="src-cal-h" id="srcRegionsH" data-de="Regionen">Region briefs</h3>
-      <p class="small src-note" data-de="Derselbe Steckbrief für Ländergruppen, gewichtet aus den Quellen der Mitglieder über ein gemeinsames 12-Monats-Fenster.">The same brief for groups of countries, weighted from the member sources over one common 12-month window.</p>
+      <p class="small src-note" data-de="Derselbe Steckbrief für Ländergruppen, mit denselben drei Zahlen wie oben. 12 Monate und neuester Monat sind aus den Quellen der Mitglieder gewichtet, über ein gemeinsames Fenster. Modell jetzt ist die Gruppenkurve (gewichtet aus den angepassten Kurven der Mitglieder) am heutigen Tag.">The same brief for groups of countries, with the same three numbers as above. 12 months and latest month are weighted from the member sources over one common window; modelled now is the group curve (weighted from the members’ fitted curves) at today’s date.</p>
       <div id="sourcesRegions" class="src-regions"></div>
     </section>
 
@@ -6895,27 +6928,86 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
     applyFocus();
   }
 
+  // Group S-curve at decimal year t: the weight-averaged sum of the member
+  // fits [w, v1, v2, t0] (same rule as the Builder and the region brief).
+  function groupModelNow(members, t){
+    let ys = 0, ws = 0;
+    (members || []).forEach(m => {
+      const w = m[0], v1 = m[1], v2 = m[2], t0 = m[3], z = t - t0;
+      const y = z <= 0 ? 0 : 1 - Math.exp(v1 * Math.pow(z, v2));
+      if(isFinite(y) && isFinite(w)){ ys += w * y; ws += w; }
+    });
+    return ws > 0 ? 100 * ys / ws : null;
+  }
+
+  let REGIONS = [], regKey = 'ttm', regDir = 'desc';
+  const REG_COLS = [
+    ['name', () => bevTr('Region', 'Region'), ''],
+    ['model', () => bevTr('Modelled now', 'Modell jetzt'), 'num'],
+    ['ttm', () => bevTr('12 months', '12 Monate'), 'num'],
+    ['last', () => bevTr('Latest month', 'Neuester Monat'), 'num'],
+  ];
+  const REG_DIR = { name:'asc', model:'desc', ttm:'desc', last:'desc' };
+
   function renderRegions(list){
     const mount = document.getElementById('sourcesRegions');
     if(!mount) return;
     const wrap = mount.closest('.src-regions-wrap');
     if(!list || !list.length){ if(wrap) wrap.hidden = true; return; }
-    const one = x => (x == null ? '—' : (Math.round(x*10)/10).toFixed(1));
-    mount.innerHTML = list.map(r => {
+    if(list !== REGIONS){
+      const t = decimalYear(DATA && DATA.today);
+      REGIONS = list;
+      list.forEach(r => {
+        r._model = groupModelNow(r.model, t);
+        r._last = r.last ? r.last[1] : null;
+        r._lastPer = r.last ? r.last[0] : '';
+      });
+    }
+    const pc = x => (x == null || !isFinite(x)) ? '—' : (Math.round(x*10)/10).toFixed(1) + '%';
+    const val = (r, k) => k === 'name' ? ((typeof regionLabel === 'function') ? regionLabel(r.country) : r.country)
+      : k === 'model' ? r._model : k === 'last' ? r._last : r.share;
+    const rows = list.slice().sort((a, b) => {
+      const x = val(a, regKey), y = val(b, regKey);
+      if(x == null && y == null) return 0;
+      if(x == null) return 1;
+      if(y == null) return -1;
+      const c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+      return regDir === 'asc' ? c : -c;
+    });
+    const body = rows.map(r => {
       const d = r.delta;
       const cls = d == null ? '' : (d >= 0.05 ? 'up' : d <= -0.05 ? 'down' : 'flat');
-      const dTxt = d == null ? '<span></span>' : `<span class="src-d ${cls}" title="${bevTr('Points vs the 12 months before', 'Punkte gegenüber den 12 Monaten davor')}">${d >= 0 ? '+' : '−'}${one(Math.abs(d))}</span>`;
+      const dTxt = d == null ? '' : `<small class="src-sub"><span class="src-d ${cls}" title="${bevTr('Points vs the 12 months before', 'Punkte gegenüber den 12 Monaten davor')}">${d >= 0 ? '+' : '−'}${(Math.round(Math.abs(d)*10)/10).toFixed(1)}</span></small>`;
       const flyer = href('sources/flyer/' + r.slug + '.html'), social = href('sources/flyer/' + r.slug + '_social.html');
-      const name = (typeof regionLabel === 'function') ? regionLabel(r.country) : r.country;
-      return `<div class="src-region">`
-        + `<a class="src-region-name" href="${flyer}">${esc(name)}</a>`
-        + `<span class="src-region-num">${r.share == null ? '—' : one(r.share) + '%'}</span>${dTxt}`
-        + `<span class="src-region-head">${esc(r.head)}</span>`
-        + `<span class="src-region-links">`
+      const name = val(r, 'name');
+      const modelTitle = r._model == null
+        ? bevTr('No fitted curve for this group', 'Für diese Gruppe gibt es keine Kurve')
+        : bevTr('Group S-curve (weighted from the members’ fitted curves) at today’s date', 'Gruppenkurve (gewichtet aus den angepassten Kurven der Mitglieder) am heutigen Tag');
+      return `<tr data-region="${esc(r.slug)}">`
+        + `<td class="src-country"><a class="src-name-link" href="${flyer}">${esc(name)}</a></td>`
+        + `<td class="src-num src-model" data-label="${bevTr('Modelled', 'Modell')}" title="${esc(modelTitle)}">${pc(r._model)}</td>`
+        + `<td class="src-num src-ttm" data-label="${bevTr('12 months', '12 Monate')}">${pc(r.share)}${dTxt}</td>`
+        + `<td class="src-num src-last" data-label="${bevTr('Latest', 'Neuester')}">${pc(r._last)}<small class="src-sub">${esc(monthLabel(r._lastPer || ''))}</small></td>`
+        + `<td class="src-head"><span class="src-region-head">${esc(r.head)}</span></td>`
+        + `<td class="src-links">`
         +   linkPill(flyer, bevTr('Brief', 'Steckbrief'), bevTr(`${r.country}: A4 region brief`, `${name}: Steckbrief (A4)`), 'src-lnk--brief')
         +   linkPill(social, 'Card', bevTr(`${r.country}: social card`, `${name}: Social-Card`), 'src-lnk--card')
-        + `</span></div>`;
+        + `</td></tr>`;
     }).join('');
+    const head = REG_COLS.map(([k, lab, cls]) => {
+      const on = regKey === k;
+      const arrow = on ? (regDir === 'asc' ? '▲' : '▼') : '↕';
+      return `<th class="${cls}${on ? ' is-sorted' : ''}" aria-sort="${on ? (regDir === 'asc' ? 'ascending' : 'descending') : 'none'}">`
+        + `<button type="button" class="src-sort" data-sort="${k}">${lab()}<span class="src-arrow" aria-hidden="true">${arrow}</span></button></th>`;
+    }).join('');
+    mount.innerHTML = `<table class="rank-table src-table" aria-label="${bevTr('Region briefs: modelled, 12-month and latest-month share', 'Regionen: Anteil laut Modell, über 12 Monate und im neuesten Monat')}"><thead><tr>`
+      + head + `<th>${bevTr('Summary', 'Kurzfassung')}</th><th class="src-links-h">${bevTr('Briefs', 'Steckbriefe')}</th></tr></thead><tbody>${body}</tbody></table>`;
+    mount.querySelectorAll('.src-sort').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.dataset.sort;
+      if(regKey === k) regDir = regDir === 'asc' ? 'desc' : 'asc';
+      else { regKey = k; regDir = REG_DIR[k] || 'asc'; }
+      renderRegions(REGIONS);
+    }));
   }
 
   function renderCandidates(list){

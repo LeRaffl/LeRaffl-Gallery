@@ -25,6 +25,9 @@ checks = {
     "all chip": "chip('', rows.length",
     "calendar in the same tab": 'id="schedCalendar"',
     "region briefs": 'id="sourcesRegions"',
+    "region modelled now": "groupModelNow(r.model, t)",
+    "region sort": "REG_COLS",
+    "region latest month": "r.last ? r.last[1] : null",
     "candidates collapsible": '<details id="sourcesCandidates"',
     "fetch schedule against location": "new URL('sources/schedule.json', location.href)",
     "shares feed": "loadJson('sources/shares.json'",
@@ -79,6 +82,13 @@ if not ov.get("regions") or "candidates" not in ov:
 for r in ov["regions"]:
     if not (ROOT / "sources" / "flyer" / f"{r['slug']}.html").is_file():
         raise SystemExit(f"region brief missing: {r['slug']}")
+    # all three numbers for every region: 12-month share, latest month, member fits
+    if r.get("share") is None or not r.get("last") or not r.get("model"):
+        raise SystemExit(f"region {r['slug']} lacks share / last / model in overview.json")
+    if not (isinstance(r["last"][0], str) and 0 <= r["last"][1] <= 100):
+        raise SystemExit(f"region {r['slug']}: bad last {r['last']}")
+    if any(len(m) != 4 for m in r["model"]):
+        raise SystemExit(f"region {r['slug']}: model rows must be [w, v1, v2, t0]")
 
 # the old index pages only forward to #sources; target pages stay
 for path, target in (("sources/index.html", "../#sources"),
@@ -98,9 +108,12 @@ import build_source_pages as bsp
 stub = bsp.redirect_stub("../#sources", "Data sources")
 assert 'content="0; url=../#sources"' in stub and 'location.replace("../#sources")' in stub
 payload = bsp.overview_payload([{"country": "EU", "slug": "eu", "share": 23.21, "delta": 6.94,
-                                 "head": "h", "through": "Nov 2026"}],
+                                 "head": "h", "through": "Nov 2026",
+                                 "last": ["2026-10", 29.84], "model": [(2.0, -0.5, 1.2, 2015.0)]}],
                                [{"country": "X", "slug": "x", "verdict": "lead",
                                  "summary": "s", "checked": "2026-07"}])
+assert payload["regions"][0]["last"] == ["2026-10", 29.8]
+assert payload["regions"][0]["model"] == [[2.0, -0.5, 1.2, 2015.0]]
 assert payload["regions"][0]["share"] == 23.2 and payload["candidates"][0]["verdict_label"] == "Lead"
 wf = (ROOT / ".github" / "workflows" / "build-manifest.yml").read_text(encoding="utf-8")
 if "render_schedule.R'); build_schedule()" in wf or "schedule.ics" in wf.split("Commit manifest", 1)[-1][:400]:
