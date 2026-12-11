@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""One Sources view: origin, status, freshness, window, links and the calendar.
+"""One Sources overview: every country, its shares, freshness, source and briefs.
 
-The Sources tab replaced the separate "Data freshness" tab. Both read
-sources/schedule.json, so there is one table (source link, status pill, data
-month, fetch date, publication window, source page / A4 brief / social card)
-and one release calendar below it. Chart cards carry an inline source line
-that points at the country's row (#sources?c=<Country>).
+The Sources tab (#sources) is the single overview. It replaced the Data
+freshness tab, sources/index.html, sources/flyer/index.html and the
+schedule*.html / schedule.ics pages; those index pages are redirect stubs now.
+One sortable table (modelled share now, 12-month share, latest month, status,
+source, Brief / Card / Details), region briefs, the release calendar, and the
+checked candidates in a <details>.
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 
 checks = {
@@ -19,47 +22,87 @@ checks = {
     "search": 'id="sourcesSearch"',
     "sort": 'id="sourcesSort"',
     "status chips": 'id="sourcesSummary"',
+    "all chip": "chip('', rows.length",
     "calendar in the same tab": 'id="schedCalendar"',
+    "region briefs": 'id="sourcesRegions"',
+    "candidates collapsible": '<details id="sourcesCandidates"',
     "fetch schedule against location": "new URL('sources/schedule.json', location.href)",
+    "shares feed": "loadJson('sources/shares.json'",
+    "overview feed": "loadJson('sources/overview.json'",
+    "modelled now from the fit": "1 - Math.exp(v1 * Math.pow(d, v2))",
+    "ttm from obs": "r._ttm = obs ? obs[1] : null",
+    "latest month from last": "r._last = c && c.last ? c.last[1] : null",
+    "sortable headers": 'class="src-sort" data-sort=',
+    "sort direction": "aria-sort=",
+    "default sort ttm desc": "let sortKey = 'ttm', sortDir = 'desc';",
+    "sort options": '<option value="model"',
     "source page path": "sources/' + r.slug + '.html'",
     "flyer path": "sources/flyer/' + r.slug + '.html'",
     "social path": "sources/flyer/' + r.slug + '_social.html'",
     "official source link": 'target="_blank" rel="noopener" title="${esc(srcName)}"',
     "status pill": 'class="pill pill--${esc(r.status)}"',
-    "month-year data": "monthLabel(r.latest_period)",
-    "fetch date": "dayLabel(r.last_render)",
-    "publication window": "windowText(r)",
-    "behind text": "function behindText(r)",
-    "rank table": 'class="rank-table"',
     "region grouping": 'class="src-group"',
-    "short cadence from interval": "interval === 'monthly'",
     "focus from card link": "/[?&]c=([^&]*)/",
-    "source page icon": "Source page",
-    "A4 icon": "A4 brief",
-    "social icon": "Social card",
-    "static directory link": 'href="sources/"',
-    "briefs link": 'href="sources/flyer/"',
     "inline source line": "function sourceInlineLine(",
 }
 failed = [name for name, needle in checks.items() if needle not in html]
 if failed:
     raise SystemExit("missing: " + ", ".join(failed))
 
-# the old second view must be gone, not just hidden
-for gone in ('id="tab-schedule"', 'id="schedMount"', 'id="schedSearch"', 'href="#schedule"', "btn--source"):
+# the old views must be gone, not just hidden
+for gone in ('id="tab-schedule"', 'id="schedMount"', 'href="#schedule"', "btn--source",
+             'class="src-hub-links"', 'href="sources/flyer/"'):
     if gone in html:
-        raise SystemExit("leftover of the old freshness view: " + gone)
+        raise SystemExit("leftover of an old overview: " + gone)
 
 # every status schedule.json can emit has a pill style and a label
 sched = json.loads((ROOT / "sources" / "schedule.json").read_text(encoding="utf-8"))
 for status in {c["status"] for c in sched["countries"]}:
-    if f".pill--{status}" not in html:
-        raise SystemExit(f"no .pill--{status} style")
-    if f"{status}:'" not in html:
-        raise SystemExit(f"no label for status {status}")
+    if f".pill--{status}" not in html or f"{status}:'" not in html:
+        raise SystemExit(f"status {status}: no pill style or label")
 
-# Wholesale and 4-Wheelers stay out of hard-coded labels
-tab = html.split('id="tab-sources"', 1)[1].split('id="tab-shares"', 1)[0]
-if ">Wholesale<" in tab or "textContent = 'Wholesale'" in html:
-    raise SystemExit("Sources view hardcodes a Wholesale label")
-print("ok  sources view")
+# shares.json carries the newest single period for every Whole series
+shares = json.loads((ROOT / "sources" / "shares.json").read_text(encoding="utf-8"))
+whole = [c for c in shares["countries"] if c["variant"] == "Whole"]
+missing_last = [c["country"] for c in whole if not c.get("last")]
+if missing_last:
+    raise SystemExit("no `last` in shares.json for: " + ", ".join(missing_last))
+for c in whole:
+    period, share, interval = c["last"]
+    if not (0 <= share <= 1) or interval not in ("monthly", "quarterly"):
+        raise SystemExit(f"bad last for {c['country']}: {c['last']}")
+
+# overview.json: region briefs and candidates
+ov = json.loads((ROOT / "sources" / "overview.json").read_text(encoding="utf-8"))
+if not ov.get("regions") or "candidates" not in ov:
+    raise SystemExit("overview.json lacks regions/candidates")
+for r in ov["regions"]:
+    if not (ROOT / "sources" / "flyer" / f"{r['slug']}.html").is_file():
+        raise SystemExit(f"region brief missing: {r['slug']}")
+
+# the old index pages only forward to #sources; target pages stay
+for path, target in (("sources/index.html", "../#sources"),
+                     ("sources/flyer/index.html", "../../#sources"),
+                     ("schedule.html", "./#sources")):
+    page = (ROOT / path).read_text(encoding="utf-8")
+    if f'url={target}"' not in page or "location.replace" not in page or len(page) > 2000:
+        raise SystemExit(f"{path} is not a redirect stub to {target}")
+if list(ROOT.glob("schedule-*.html")) or (ROOT / "schedule.ics").exists():
+    raise SystemExit("schedule-YYYY-MM.html / schedule.ics should be gone")
+for keep in ("sources/germany.html", "sources/fleet.html", "sources/tags.html",
+             "sources/flyer/germany.html", "sources/flyer/germany_social.html"):
+    if not (ROOT / keep).is_file():
+        raise SystemExit("target page missing: " + keep)
+
+import build_source_pages as bsp
+stub = bsp.redirect_stub("../#sources", "Data sources")
+assert 'content="0; url=../#sources"' in stub and 'location.replace("../#sources")' in stub
+payload = bsp.overview_payload([{"country": "EU", "slug": "eu", "share": 23.21, "delta": 6.94,
+                                 "head": "h", "through": "Nov 2026"}],
+                               [{"country": "X", "slug": "x", "verdict": "lead",
+                                 "summary": "s", "checked": "2026-07"}])
+assert payload["regions"][0]["share"] == 23.2 and payload["candidates"][0]["verdict_label"] == "Lead"
+wf = (ROOT / ".github" / "workflows" / "build-manifest.yml").read_text(encoding="utf-8")
+if "render_schedule.R'); build_schedule()" in wf or "schedule.ics" in wf.split("Commit manifest", 1)[-1][:400]:
+    raise SystemExit("build-manifest.yml still renders schedule*.html / schedule.ics")
+print("ok  sources overview")

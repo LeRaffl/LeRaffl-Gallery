@@ -3898,102 +3898,129 @@ select.country-field,
 }
 .rank-variant{white-space:nowrap;font-size:13px}
 
-.src-hub-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-size:13px}
-.src-hub-links a{color:var(--accent);font-weight:600;text-decoration:none}
-.src-hub-links a:hover{text-decoration:underline}
 
-/* One Sources view: status chips, search/sort, one table (source, status,
-   data-through, fetched, publication window, links), then the release
-   calendar. The old separate "Data freshness" tab is folded in here. */
+/* One Sources view: status chips, search/sort, one sortable table (country,
+   modelled now, 12-month and latest-month BEV share, status, source, links),
+   then region briefs, the release calendar and the checked candidates. It
+   replaces the Data freshness tab, sources/index.html, sources/flyer/index.html
+   and schedule*.html, which now only redirect here. */
 #tab-sources .container > h2{margin:0;font-size:24px}
-#tab-sources .rank-lede{margin:2px 0 8px;font-size:14px;line-height:1.4;min-height:0;max-width:74ch}
+#tab-sources .rank-lede{margin:2px 0 8px;font-size:14px;line-height:1.45;min-height:0;max-width:80ch}
 #tab-sources .sched-summary{margin:0 0 8px}
 #tab-sources .sched-chip{padding:6px 12px}
 #tab-sources .sched-chip .n{font-size:17px}
 #tab-sources .toolbar{margin:0 0 4px;gap:8px 12px}
 #tab-sources .toolbar .field{min-width:0}
 #tab-sources h3.src-cal-h{margin:28px 0 4px;font-size:18px}
+#tab-sources .src-note{margin:0 0 8px;color:var(--muted);max-width:80ch}
 .src-hub-count{margin:0 0 2px;font-size:12px;color:var(--muted)}
-.src-hub{margin:0 0 8px;overflow-x:auto}
-#sourcesHub .rank-table{width:100%}
-#sourcesHub .rank-table thead th{white-space:nowrap;padding:5px 8px;font-size:11px}
-#sourcesHub .rank-table td,
-#sourcesHub td{vertical-align:middle;padding:4px 8px;font-size:13px;line-height:1.25}
-#sourcesHub .src-name-link{color:inherit;text-decoration:none}
+.src-hub{margin:0 0 8px}
+#sourcesHub .src-table{width:100%;table-layout:fixed}
+#sourcesHub .src-table thead th{white-space:nowrap;padding:6px 8px;font-size:11px;vertical-align:bottom}
+#sourcesHub .src-table thead th.num{text-align:right}
+#sourcesHub .src-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+#sourcesHub .src-sort:hover{color:var(--accent-deep)}
+#sourcesHub .src-sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sourcesHub .src-arrow{font-size:9px;color:var(--muted-2)}
+#sourcesHub th.is-sorted{color:var(--text)}
+#sourcesHub th.is-sorted .src-arrow{color:var(--accent-deep);font-size:10px}
+#sourcesHub td{vertical-align:middle;padding:6px 8px;font-size:13px;line-height:1.3}
+#sourcesHub th:nth-child(1){width:15%}
+#sourcesHub th:nth-child(2),#sourcesHub th:nth-child(3),#sourcesHub th:nth-child(4){width:9.5%}
+#sourcesHub th:nth-child(5){width:15%}
+#sourcesHub th:nth-child(6){width:auto}
+#sourcesHub th:nth-child(7){width:178px}
+#sourcesHub .src-name-link{color:inherit;text-decoration:none;font-weight:600}
 #sourcesHub .src-name-link:hover{color:var(--accent)}
-#sourcesHub .src-country{white-space:nowrap;width:11.5rem}
-#sourcesHub .src-vars{display:block;margin:1px 0 0 26px;font-size:11px;color:var(--muted);white-space:normal;line-height:1.3}
-#sourcesHub .src-source,
-#sourcesHub .src-cadence{
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-#sourcesHub .src-source{max-width:20rem}
-#sourcesHub .src-source a{color:var(--text);text-decoration:none}
-#sourcesHub .src-source a::after{content:" \2197";color:var(--muted-2);font-size:11px}
-#sourcesHub .src-source a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-#sourcesHub .src-status{white-space:nowrap;width:5.6rem}
+#sourcesHub .src-country{overflow:hidden}
+#sourcesHub .src-vars{display:block;margin:1px 0 0 26px;font-size:11px;color:var(--muted);line-height:1.3}
+#sourcesHub .src-num{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;white-space:nowrap}
+#sourcesHub .src-model.is-prov{color:var(--muted)}
+#sourcesHub .src-sub{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sourcesHub .src-sub.is-due{color:var(--warn-txt)}
+#sourcesHub .src-sub.is-late{color:var(--thr-late-txt)}
 #sourcesHub .src-status .pill{font-size:11px;padding:1px 7px}
-#sourcesHub .src-cadence{width:8.4rem;max-width:8.4rem;color:var(--muted);font-size:12px}
-#sourcesHub .src-when,
-#sourcesHub .src-fetched{white-space:nowrap;font-variant-numeric:tabular-nums;width:6.6rem;font-size:12px}
-#sourcesHub .src-fetched{color:var(--muted)}
-#sourcesHub .src-next{font-size:12px;color:var(--muted);min-width:11rem;line-height:1.3}
-#sourcesHub .src-next small{display:block;font-size:11px;color:var(--warn-txt)}
-#sourcesHub .src-next small.is-late{color:var(--thr-late-txt)}
-#sourcesHub .src-links{white-space:nowrap;text-align:right;padding:4px 2px 4px 4px;width:4.6rem}
-#sourcesHub .src-links .src-ico{display:inline-flex}
-#sourcesHub .src-ico{
-  align-items:center;justify-content:center;
-  width:20px;height:20px;margin:0;border-radius:2px;
-  color:var(--muted);text-decoration:none;
-}
-#sourcesHub .src-ico:hover{color:var(--accent);background:var(--surface-2, rgba(26,26,24,.04))}
-#sourcesHub .src-ico svg{display:block;width:14px;height:14px}
+#sourcesHub .src-source{overflow:hidden}
+#sourcesHub .src-source > a,#sourcesHub .src-source > span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);text-decoration:none}
+#sourcesHub .src-source > a::after{content:" \2197";color:var(--muted-2);font-size:11px}
+#sourcesHub .src-source > a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+#sourcesHub .src-links{white-space:nowrap;text-align:right}
+#sourcesHub th.src-links-h{text-align:right}
+.src-lnk{display:inline-block;margin-left:4px;padding:2px 7px;border:1px solid var(--line);border-radius:2px;
+  font-size:11px;font-weight:600;line-height:1.5;color:var(--text);text-decoration:none;background:var(--surface)}
+.src-lnk:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-wash);text-decoration:none}
+.src-lnk--brief{border-color:var(--accent);color:var(--accent-deep)}
 #sourcesHub tr.src-focus td{background:var(--accent-wash)}
 #sourcesHub .src-group th{
-  position:static;
-  box-shadow:none;
-  background:transparent;
-  padding:6px 8px 2px 8px;
-  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);font-weight:600;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));
-  text-align:left;
+  position:static;box-shadow:none;background:transparent;
+  padding:8px 8px 2px 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));text-align:left;
+}
+/* Region briefs: one compact row each, same pills as the table. */
+.src-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.src-region{display:grid;grid-template-columns:minmax(0,9rem) 4.2rem 3.4rem minmax(0,1fr) auto;align-items:center;
+  column-gap:10px;padding:7px 2px;border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));font-size:13px}
+.src-region-name{font-weight:600;color:var(--text);text-decoration:none}
+.src-region-name:hover{color:var(--accent)}
+.src-region-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+.src-d{justify-self:start;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+.src-d.up{background:var(--ok-wash);color:var(--thr-past-txt)}
+.src-d.down{background:var(--danger-wash);color:var(--thr-late-txt)}
+.src-d.flat{background:var(--surface-2);color:var(--muted)}
+.src-region-head{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-region-links{white-space:nowrap}
+/* Checked candidates: collapsed by default. */
+.src-cands{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:10px}
+.src-cands summary{cursor:pointer;font-weight:600;font-size:15px}
+.src-cand-list{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.src-cand-list li{font-size:13px}
+.src-cand-list a{color:var(--text);text-decoration:none}
+.src-cand-list a:hover{color:var(--accent)}
+.src-cand-list .src-sub{font-size:11px;color:var(--muted)}
+.src-cand-sum{color:var(--muted);font-size:12px;margin-top:2px}
+.src-verdict{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:2px;background:var(--surface-2);color:var(--muted)}
+.src-verdict.is-viable{background:var(--ok-wash);color:var(--thr-past-txt)}
+@media (max-width:900px){
+  .src-regions,.src-cand-list{grid-template-columns:1fr}
 }
 @media (max-width:700px){
   #tab-sources .container > h2{font-size:22px}
-  #tab-sources .rank-lede{margin:2px 0 4px}
-  #sourcesHub .rank-table thead{display:none}
+  #tab-sources .sched-summary{gap:6px}
+  #tab-sources .sched-summary .sched-chip{flex:0 0 auto;padding:4px 9px;gap:5px}
+  #tab-sources .sched-chip .n{font-size:15px}
+  #sourcesHub .src-table{table-layout:auto}
+  #sourcesHub .src-table thead{display:none}
   #sourcesHub tbody tr:not(.src-group){
     display:grid;
-    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-columns:repeat(3,minmax(0,1fr));
     grid-template-areas:
-      "country status links"
-      "source  source source"
-      "when    fetched fetched"
-      "next    next   next";
-    column-gap:6px;row-gap:1px;
-    padding:6px 0;
+      "country country country"
+      "model   ttm     last"
+      "status  status  status"
+      "source  source  source"
+      "links   links   links";
+    column-gap:6px;row-gap:3px;
+    padding:9px 2px;
   }
   #sourcesHub tbody tr.src-group{display:block;padding:0}
-  #sourcesHub .src-group th{padding:5px 4px 1px}
-  #sourcesHub tbody tr:not(.src-group) td{width:auto;min-width:0;max-width:none;padding:1px 4px}
+  #sourcesHub tbody tr:not(.src-group) td{width:auto;min-width:0;max-width:none;padding:0 4px}
   #sourcesHub td.src-country{grid-area:country}
-  #sourcesHub td.src-status{grid-area:status}
-  #sourcesHub td.src-links{grid-area:links;padding:1px 2px}
+  #sourcesHub td.src-model{grid-area:model}
+  #sourcesHub td.src-ttm{grid-area:ttm}
+  #sourcesHub td.src-last{grid-area:last}
+  #sourcesHub td.src-num{text-align:left;background:var(--surface-2, rgba(26,26,24,.04));padding:4px 6px;border-radius:2px;font-size:15px}
+  #sourcesHub td.src-num::before{content:attr(data-label);display:block;font-size:10px;font-weight:600;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.04em}
+  #sourcesHub td.src-status{grid-area:status;display:flex;align-items:center;gap:8px}
+  #sourcesHub td.src-status .src-sub{display:inline}
   #sourcesHub td.src-source{grid-area:source}
-  #sourcesHub td.src-when{grid-area:when}
-  #sourcesHub td.src-fetched{grid-area:fetched;text-align:right}
-  #sourcesHub td.src-next{grid-area:next}
-  #sourcesHub td.src-cadence{display:none}
-  #sourcesHub .src-ico{width:20px;height:20px}
-  #sourcesHub td[data-label]::before{content:attr(data-label);display:inline;margin:0 5px 0 0;color:var(--muted-2);font-size:11px;
-    text-transform:none;letter-spacing:0;font-weight:400}
-  #sourcesHub td.src-source[data-label]::before,
-  #sourcesHub td.src-status[data-label]::before,
-  #sourcesHub td.src-next[data-label]::before{display:none}
+  #sourcesHub td.src-source .src-sub{display:none}
+  #sourcesHub td.src-links{grid-area:links;text-align:left}
+  #sourcesHub td.src-links .src-lnk{margin:0 6px 0 0;padding:4px 10px}
+  .src-region{grid-template-columns:minmax(0,1fr) 4rem 3.4rem auto}
+  .src-region-head{grid-column:1 / -1;grid-row:2;white-space:normal}
 }
 
 /* Inline source line on every chart card: "Source: KBA · data through Nov
@@ -4581,7 +4608,7 @@ const VIEW_START_YEAR = 2015;
       <a class="about-card about-card--link" href="#sources">
         <div class="about-card-group" data-de="Stöbern">Browse</div>
         <h3 data-de-html="Datenquellen <span class='about-card-arrow'>→</span>">Data sources <span class="about-card-arrow">→</span></h3>
-        <p data-de="Woher die Zahlen jedes Landes kommen – das Register oder Portal dahinter, was es zählt und worauf du achten solltest. Eine Seite pro Land.">Where each country's numbers come from — the upstream registry or portal, what they count, and the caveats to watch. One page per country.</p>
+        <p data-de="Alle Länder in einer sortierbaren Tabelle: Anteil laut Modell, über 12 Monate und im neuesten Monat, Datenstand, Quelle, Steckbrief und Social-Card.">Every country in one sortable table: modelled, 12-month and latest-month share, freshness, source, brief and social card.</p>
       </a>
     </div>
 
@@ -5129,7 +5156,7 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
-    <p class="rank-lede" data-de-html="Woher die Zahlen jedes Landes kommen, bis zu welchem Monat sie reichen und wann der nächste Wert fällig ist. <strong>Fällig</strong> und <strong>überfällig</strong> richten sich nach dem Zeitfenster, in dem die Quelle selbst veröffentlicht, ein Land wird also nie markiert, bevor die Quelle etwas herausgegeben hat. Von Hand gepflegte Quellen haben kein Fenster und stehen als <strong>von Hand</strong> da.">Where each country's figures come from, which month they run to, and when the next value is due. <strong>Due</strong> and <strong>late</strong> are measured against the source's own publication window (the days our fetcher checks), so a country is never flagged before its publisher has released anything. Hand-maintained sources have no window and show as <strong>by hand</strong>.</p>
+    <p class="rank-lede" data-de-html="Alle Länder auf einer Seite: Anteil reiner E-Autos laut Modell heute, über die letzten 12 Monate und im neuesten Monat, dazu Datenstand, Quelle, Steckbrief und Social-Card. Klick auf eine Spaltenüberschrift zum Sortieren. <strong>Fällig</strong> und <strong>überfällig</strong> richten sich nach dem Veröffentlichungsfenster der Quelle.">Every country on one page: battery-electric share of new cars as modelled today, over the last 12 months and in the latest month, plus freshness, source, brief and social card. Click a column header to sort. <strong>Due</strong> and <strong>late</strong> are measured against the source's own publication window.</p>
     <div id="sourcesSummary" class="sched-summary"></div>
     <div class="toolbar">
       <div class="field">
@@ -5139,6 +5166,9 @@ const VIEW_START_YEAR = 2015;
       <div class="field">
         <label for="sourcesSort" data-de="Sortierung">Sort</label>
         <select id="sourcesSort">
+          <option value="ttm" selected data-de="12-Monats-Anteil, höchster zuerst">12-month share, highest first</option>
+          <option value="model" data-de="Modell jetzt, höchster zuerst">Modelled now, highest first</option>
+          <option value="last" data-de="Neuester Monat, höchster zuerst">Latest month, highest first</option>
           <option value="country" data-de="Land A–Z, nach Region">Country A–Z, by region</option>
           <option value="status" data-de="Auffällige zuerst">Needs attention first</option>
           <option value="latest" data-de="Neueste Daten zuerst">Newest data first</option>
@@ -5149,10 +5179,11 @@ const VIEW_START_YEAR = 2015;
     </div>
     <p class="src-hub-count" id="sourcesHubCount"></p>
     <div id="sourcesHub" class="src-hub"><div style="padding:14px" data-de-html="Lade <code>sources/schedule.json</code>…">Loading <code>sources/schedule.json</code>…</div></div>
-    <p class="src-hub-links">
-      <a href="sources/" data-de="Alle Quellenseiten (auf Englisch)">All source pages</a>
-      <a href="sources/flyer/" data-de="Alle Steckbriefe (A4, als PDF speicherbar)">All country briefs (A4, saves as PDF)</a>
-    </p>
+    <section class="src-regions-wrap" aria-labelledby="srcRegionsH">
+      <h3 class="src-cal-h" id="srcRegionsH" data-de="Regionen">Region briefs</h3>
+      <p class="small src-note" data-de="Derselbe Steckbrief für Ländergruppen, gewichtet aus den Quellen der Mitglieder über ein gemeinsames 12-Monats-Fenster.">The same brief for groups of countries, weighted from the member sources over one common 12-month window.</p>
+      <div id="sourcesRegions" class="src-regions"></div>
+    </section>
 
     <h3 class="src-cal-h"><span data-de="Kalender">Calendar</span> <span id="schedCalMonth" class="small" style="font-weight:400"></span></h3>
     <p class="small" style="max-width:820px" data-de-html="Was wirklich angekommen ist und was fällig wird. Vergangene Tage zeigen, was tatsächlich kam: eine Flagge pro Land, dessen Diagramme an dem Tag neu erstellt wurden. Künftige Tage zeigen, wann sich das Veröffentlichungsfenster einer Quelle <em>öffnet</em>, also den frühesten Tag, an dem neue Zahlen kommen können. Der Abruf schaut danach weiter nach, das sind also Möglichkeiten und keine Zusagen. Klick auf einen Tag für die Details, auf eine Flagge für die Diagramme des Landes. Die Suche oben grenzt auch den Kalender ein.">
@@ -5174,6 +5205,11 @@ const VIEW_START_YEAR = 2015;
     </div>
     <div id="schedCalendar" class="sched-cal" role="grid" aria-label="Data arrival calendar" data-de-aria="Kalender der Datenlieferungen"></div>
     <div id="schedCalDetail" class="sched-caldetail" hidden></div>
+    <details id="sourcesCandidates" class="src-cands" hidden>
+      <summary><span data-de="Geprüft, noch nicht in der Galerie">Checked, not on the gallery yet</span> (<span id="sourcesCandN"></span>)</summary>
+      <p class="small src-note" data-de="Länder, die wir uns angesehen haben, deren Daten aber (noch) nicht in der Galerie sind: die beste gefundene Quelle, was wir beim Prüfen fanden und was sich ändern müsste. Diese Seiten haben keine eigenen Diagramme oder Zahlen.">Countries we looked into whose data is not (yet) in the gallery: the best source we found, what we found when we checked it, and what would have to change. These pages have no charts or numbers of their own.</p>
+      <ul id="sourcesCandList" class="src-cand-list"></ul>
+    </details>
   </div>
 </section>
   <section id="tab-shares" class="tab">
@@ -6683,22 +6719,60 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
     const counts = {};
     rows.forEach(r => counts[r.status] = (counts[r.status]||0)+1);
     const el = document.getElementById('sourcesSummary');
-    el.innerHTML = Object.keys(STATUS_ORDER)
-      .filter(k => counts[k])
-      .sort((a,b) => STATUS_ORDER[a]-STATUS_ORDER[b])
-      .map(k => `<button class="sched-chip" data-status="${k}" aria-pressed="${statusFilter===k}">`
-              + `<span class="n">${counts[k]}</span><span class="l">${STATUS_LABEL[k]}</span></button>`)
-      .join('');
+    const chip = (k, n, label) => `<button type="button" class="sched-chip${k ? ' sched-chip--' + k : ''}" data-status="${k}" aria-pressed="${(statusFilter || '') === k}">`
+      + `<span class="n">${n}</span><span class="l">${label}</span></button>`;
+    el.innerHTML = chip('', rows.length, bevTr('all', 'alle'))
+      + Object.keys(STATUS_ORDER)
+        .filter(k => counts[k])
+        .sort((a,b) => STATUS_ORDER[a]-STATUS_ORDER[b])
+        .map(k => chip(k, counts[k], STATUS_LABEL[k])).join('');
     el.querySelectorAll('.sched-chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        statusFilter = (statusFilter === btn.dataset.status) ? null : btn.dataset.status;
+        const k = btn.dataset.status || null;
+        statusFilter = (statusFilter === k) ? null : k;
         render();
       });
     });
   }
 
-  // Short, visible reason under the publication window: only for rows that
-  // are not current, so 40+ up-to-date rows stay quiet.
+  // ---- Shares for the overview (sources/shares.json, Whole rows) ----
+  // modelled: the fitted S-curve 1 - exp(v1 * (t - t0)^v2) at today's date,
+  // the same curve as the charts and the Shares tab's Modelled mode;
+  // ttm: the newest observed trailing-12-month window (obs[-1]);
+  // last: the newest single month (or quarter) BEV / TOTAL (`last`).
+  let SHARES = {};
+  function decimalYear(iso){
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    if(!m) return NaN;
+    return +m[1] + (+m[2]-1)/12 + (+m[3]-1)/365.25;
+  }
+  function modelNow(c, t){
+    if(!c || c.fit === 'excluded') return null;
+    const v1 = c.v1, v2 = c.v2, t0 = c.t0;
+    if(!(v1 < 0) || !isFinite(v2) || v2 <= 0 || !isFinite(t0) || !isFinite(t)) return null;
+    const d = t - t0;
+    if(d <= 0) return 0;
+    const y = 1 - Math.exp(v1 * Math.pow(d, v2));
+    return (isFinite(y) && y >= 0 && y <= 1) ? y : null;
+  }
+  function attachShares(rows){
+    const t = decimalYear(DATA.today);
+    rows.forEach(r => {
+      const c = SHARES[r.country];
+      const obs = c && c.obs && c.obs.length ? c.obs[c.obs.length-1] : null;
+      r._model = modelNow(c, t);
+      r._fit = c ? c.fit : '';
+      r._ttm = obs ? obs[1] : null;
+      r._ttmPer = obs ? obs[0] : '';
+      r._last = c && c.last ? c.last[1] : null;
+      r._lastPer = c && c.last ? c.last[0] : '';
+      r._lastQ = !!(c && c.last && c.last[2] === 'quarterly');
+    });
+  }
+  const pct = x => (x == null || !isFinite(x)) ? '—'
+    : (x*100 >= 99.95 ? '100%' : (x*100 < 0.05 ? '0%' : (x*100).toFixed(1) + '%'));
+
+  // Short, visible reason for rows that are not current.
   function behindText(r){
     if(r.status !== 'due' && r.status !== 'late') return '';
     const q = r.interval === 'quarterly';
@@ -6709,44 +6783,10 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
                  `erwartet: ${prettyPeriod(r.expected_period)} · ${cnt} ${unit} im Rückstand`);
   }
 
-  // Variants (vans, used, ...) that run behind the headline series. Variants
-  // that are level with it are not worth a line on 60 rows.
+  // Variants (vans, used, ...) that run behind the headline series.
   function lagVars(r){
     return (r.variants || []).filter(v => v.in_repo && v.latest && r.latest_period && v.latest < r.latest_period)
       .map(v => `${esc(v.name)} → ${prettyPeriod(v.latest)}`);
-  }
-
-  function rowHtml(r){
-    const page = href('sources/' + r.slug + '.html');
-    const flyer = href('sources/flyer/' + r.slug + '.html');
-    const social = href('sources/flyer/' + r.slug + '_social.html');
-    const srcName = r.source_name || bevTr('Source', 'Quelle');
-    const src = r.source_url
-      ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener" title="${esc(srcName)}">${esc(srcName)}</a>`
-      : `<span title="${esc(srcName)}">${esc(srcName)}</span>`;
-    const flagImg = (typeof rankFlagHtml === 'function') ? rankFlagHtml(r.country) : '';
-    const country = (typeof rankCountryCell === 'function')
-      ? rankCountryCell(r.country, '')
-      : `<span class="rank-country">${flagImg}${esc(r.country)}</span>`;
-    const lag = lagVars(r);
-    const behind = behindText(r);
-    const win = r.schedule ? windowText(r) : (r.status === 'manual' ? bevTr('entered by hand', 'von Hand eingetragen') : '—');
-    const cad = cadenceLabel(r);
-    return `<tr data-country="${esc(r.country)}">`
-      + `<td class="src-country"><a href="${page}" class="src-name-link">${country}</a>`
-      +   (lag.length ? `<span class="src-vars" title="${esc(bevTr('Variants behind the headline series: ', 'Varianten hinter der Hauptreihe: ') + lag.join(', '))}">${lag.slice(0,2).join(' · ')}${lag.length > 2 ? ' · +' + (lag.length - 2) : ''}</span>` : '') + `</td>`
-      + `<td class="src-status" data-label="Status"><span class="pill pill--${esc(r.status)}" title="${esc(why(r) || STATUS_LABEL[r.status])}">${STATUS_LABEL[r.status]}</span></td>`
-      + `<td class="src-source" data-label="${bevTr('Source', 'Quelle')}">${src}</td>`
-      + `<td class="src-cadence" data-label="${bevTr('Cadence', 'Rhythmus')}" title="${esc(r.cadence_text || '')}">${esc(cad)}</td>`
-      + `<td class="src-when" data-label="${bevTr('Data through', 'Daten bis')}">${esc(monthLabel(r.latest_period))}</td>`
-      + `<td class="src-fetched" data-label="${bevTr('Fetched', 'Abgerufen')}">${esc(dayLabel(r.last_render))}</td>`
-      + `<td class="src-next" data-label="${bevTr('Publication window', 'Veröffentlichungsfenster')}">${esc(win)}`
-      +   (behind ? `<small class="is-${esc(r.status)}">${esc(behind)}</small>` : '') + `</td>`
-      + `<td class="src-links">`
-      +   ico(page, bevTr('Source page', 'Quellenseite (auf Englisch)'), ICO_PAGE)
-      +   ico(flyer, bevTr('A4 brief', 'Steckbrief (A4)'), ICO_A4)
-      +   ico(social, bevTr('Social card', 'Social-Card'), ICO_CARD)
-      + `</td></tr>`;
   }
 
   function cadenceLabel(row){
@@ -6757,6 +6797,59 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
     const method = METHOD_LABEL[row.method] || '';
     return [cadence, method].filter(Boolean).join(' \u00B7 ') || (row.cadence_text || '—');
   }
+
+  function linkPill(h, label, title, cls){
+    return `<a class="src-lnk ${cls}" href="${h}" title="${esc(title)}" aria-label="${esc(title)}">${label}</a>`;
+  }
+
+  function rowHtml(r){
+    const page = href('sources/' + r.slug + '.html');
+    const flyer = href('sources/flyer/' + r.slug + '.html');
+    const social = href('sources/flyer/' + r.slug + '_social.html');
+    const srcName = r.source_name || bevTr('Source', 'Quelle');
+    const src = r.source_url
+      ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener" title="${esc(srcName)}">${esc(srcName)}</a>`
+      : `<span title="${esc(srcName)}">${esc(srcName)}</span>`;
+    const country = (typeof rankCountryCell === 'function')
+      ? rankCountryCell(r.country, '')
+      : `<span class="rank-country">${esc(r.country)}</span>`;
+    const lag = lagVars(r);
+    const behind = behindText(r);
+    const win = r.schedule ? windowText(r) : (r.status === 'manual' ? bevTr('entered by hand', 'von Hand eingetragen') : '');
+    const statusTitle = [why(r) || STATUS_LABEL[r.status], win ? bevTr('Publication window: ', 'Veröffentlichungsfenster: ') + win : ''].filter(Boolean).join(' · ');
+    const sub = behind
+      ? `<small class="src-sub is-${esc(r.status)}" title="${esc(behind)}">${bevTr('expecting', 'erwartet:')} ${esc(prettyPeriod(r.expected_period))}</small>`
+      : `<small class="src-sub">${bevTr('fetched', 'abgerufen')} ${esc(dayLabel(r.last_render))}</small>`;
+    const modelTitle = r._model == null
+      ? bevTr('No reliable fit for this series', 'Für diese Reihe gibt es keine verlässliche Kurve')
+      : bevTr(`Fitted S-curve at today's date${r._fit === 'provisional' ? ' (provisional fit)' : ''}`, `Angepasste S-Kurve am heutigen Tag${r._fit === 'provisional' ? ' (vorläufige Kurve)' : ''}`);
+    const ttmNote = (r._ttmPer && r._ttmPer !== r._lastPer) ? `<small class="src-sub">${bevTr('to', 'bis')} ${esc(monthLabel(r._ttmPer))}</small>` : '';
+    return `<tr data-country="${esc(r.country)}">`
+      + `<td class="src-country"><a href="${page}" class="src-name-link">${country}</a>`
+      +   (lag.length ? `<span class="src-vars" title="${esc(bevTr('Variants behind the headline series: ', 'Varianten hinter der Hauptreihe: ') + lag.join(', '))}">${lag.slice(0,2).join(' · ')}${lag.length > 2 ? ' · +' + (lag.length - 2) : ''}</span>` : '') + `</td>`
+      + `<td class="src-num src-model${r._fit === 'provisional' ? ' is-prov' : ''}" data-label="${bevTr('Modelled', 'Modell')}" title="${esc(modelTitle)}">${pct(r._model)}</td>`
+      + `<td class="src-num src-ttm" data-label="${bevTr('12 months', '12 Monate')}">${pct(r._ttm)}${ttmNote}</td>`
+      + `<td class="src-num src-last" data-label="${bevTr('Latest', 'Neuester')}${r._lastQ ? bevTr(' quarter', ' Quartal') : ''}">${pct(r._last)}<small class="src-sub">${esc(monthLabel(r._lastPer || r.latest_period))}</small></td>`
+      + `<td class="src-status" title="${esc(statusTitle)}"><span class="pill pill--${esc(r.status)}">${STATUS_LABEL[r.status]}</span>${sub}</td>`
+      + `<td class="src-source">${src}<small class="src-sub">${esc(cadenceLabel(r))}</small></td>`
+      + `<td class="src-links">`
+      +   linkPill(flyer, bevTr('Brief', 'Steckbrief'), bevTr(`${r.country}: A4 country brief, saves as PDF`, `${r.country}: Steckbrief (A4, als PDF speicherbar)`), 'src-lnk--brief')
+      +   linkPill(social, 'Card', bevTr(`${r.country}: social card 1080×1350`, `${r.country}: Social-Card 1080×1350`), 'src-lnk--card')
+      +   linkPill(page, 'Details', bevTr(`${r.country}: source page, how the data is counted`, `${r.country}: Quellenseite, wie gezählt wird (auf Englisch)`), 'src-lnk--page')
+      + `</td></tr>`;
+  }
+
+  // Column headers sort too; the arrow shows the active key and direction.
+  const SORT_COLS = [
+    ['country', () => bevTr('Country', 'Land'), ''],
+    ['model', () => bevTr('Modelled now', 'Modell jetzt'), 'num'],
+    ['ttm', () => bevTr('12 months', '12 Monate'), 'num'],
+    ['last', () => bevTr('Latest month', 'Neuester Monat'), 'num'],
+    ['status', () => 'Status', ''],
+    ['source', () => bevTr('Source', 'Quelle'), ''],
+  ];
+  const DEFAULT_DIR = { country:'asc', model:'desc', ttm:'desc', last:'desc', status:'asc', source:'asc', latest:'desc', oldest:'asc', updated:'desc' };
+  let sortKey = 'ttm', sortDir = 'desc';
 
   function renderTable(rows, grouped){
     const mount = document.getElementById('sourcesHub');
@@ -6776,17 +6869,66 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
         const region = regionOf(r);
         if(region !== lastRegion){
           const lab = (typeof regionLabel === 'function') ? regionLabel(region) : region;
-          body += `<tr class="src-group"><th colspan="8">${esc(lab)}</th></tr>`;
+          body += `<tr class="src-group"><th colspan="7">${esc(lab)}</th></tr>`;
           lastRegion = region;
         }
       }
       body += rowHtml(r);
     });
-    mount.innerHTML = `<table class="rank-table" aria-label="${bevTr('Data sources and freshness by country', 'Datenquellen und Datenstand nach Land')}"><thead><tr>`
-      + `<th>${bevTr('Country', 'Land')}</th><th>Status</th><th>${bevTr('Source', 'Quelle')}</th><th>${bevTr('Cadence', 'Rhythmus')}</th>`
-      + `<th>${bevTr('Data through', 'Daten bis')}</th><th>${bevTr('Fetched', 'Abgerufen')}</th><th>${bevTr('Publication window', 'Veröffentlichungsfenster')}</th><th></th>`
+    const head = SORT_COLS.map(([k, lab, cls]) => {
+      const on = sortKey === k;
+      const arrow = on ? (sortDir === 'asc' ? '▲' : '▼') : '↕';
+      return `<th class="${cls}${on ? ' is-sorted' : ''}" aria-sort="${on ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}">`
+        + `<button type="button" class="src-sort" data-sort="${k}">${lab()}<span class="src-arrow" aria-hidden="true">${arrow}</span></button></th>`;
+    }).join('');
+    mount.innerHTML = `<table class="rank-table src-table" aria-label="${bevTr('Every country: shares, freshness, source and briefs', 'Alle Länder: Anteile, Datenstand, Quelle und Steckbriefe')}"><thead><tr>`
+      + head + `<th class="src-links-h">${bevTr('Briefs &amp; details', 'Steckbrief &amp; Details')}</th>`
       + `</tr></thead><tbody>${body}</tbody></table>`;
+    mount.querySelectorAll('.src-sort').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.dataset.sort;
+      if(sortKey === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortKey = k; sortDir = DEFAULT_DIR[k] || 'asc'; }
+      const sel = document.getElementById('sourcesSort');
+      if(sel && [...sel.options].some(o => o.value === k)) sel.value = k;
+      render();
+    }));
     applyFocus();
+  }
+
+  function renderRegions(list){
+    const mount = document.getElementById('sourcesRegions');
+    if(!mount) return;
+    const wrap = mount.closest('.src-regions-wrap');
+    if(!list || !list.length){ if(wrap) wrap.hidden = true; return; }
+    const one = x => (x == null ? '—' : (Math.round(x*10)/10).toFixed(1));
+    mount.innerHTML = list.map(r => {
+      const d = r.delta;
+      const cls = d == null ? '' : (d >= 0.05 ? 'up' : d <= -0.05 ? 'down' : 'flat');
+      const dTxt = d == null ? '<span></span>' : `<span class="src-d ${cls}" title="${bevTr('Points vs the 12 months before', 'Punkte gegenüber den 12 Monaten davor')}">${d >= 0 ? '+' : '−'}${one(Math.abs(d))}</span>`;
+      const flyer = href('sources/flyer/' + r.slug + '.html'), social = href('sources/flyer/' + r.slug + '_social.html');
+      const name = (typeof regionLabel === 'function') ? regionLabel(r.country) : r.country;
+      return `<div class="src-region">`
+        + `<a class="src-region-name" href="${flyer}">${esc(name)}</a>`
+        + `<span class="src-region-num">${r.share == null ? '—' : one(r.share) + '%'}</span>${dTxt}`
+        + `<span class="src-region-head">${esc(r.head)}</span>`
+        + `<span class="src-region-links">`
+        +   linkPill(flyer, bevTr('Brief', 'Steckbrief'), bevTr(`${r.country}: A4 region brief`, `${name}: Steckbrief (A4)`), 'src-lnk--brief')
+        +   linkPill(social, 'Card', bevTr(`${r.country}: social card`, `${name}: Social-Card`), 'src-lnk--card')
+        + `</span></div>`;
+    }).join('');
+  }
+
+  function renderCandidates(list){
+    const box = document.getElementById('sourcesCandidates');
+    if(!box) return;
+    if(!list || !list.length){ box.hidden = true; return; }
+    box.hidden = false;
+    document.getElementById('sourcesCandN').textContent = list.length;
+    document.getElementById('sourcesCandList').innerHTML = list.map(c =>
+      `<li><a href="${href('sources/' + c.slug + '.html')}"><b>${esc(c.country)}</b></a>`
+      + ` <span class="src-verdict is-${esc(c.verdict)}">${esc(c.verdict_label)}</span>`
+      + ` <span class="src-sub">${bevTr('checked', 'geprüft')} ${esc(monthLabel(c.checked))}</span>`
+      + `<div class="src-cand-sum">${esc(c.summary)}</div></li>`).join('');
   }
 
   let focusDone = '';
@@ -6976,23 +7118,41 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
   function render(){
     if(!DATA) return;
     const q = (document.getElementById('sourcesSearch').value || '').toLowerCase().trim();
-    const sort = document.getElementById('sourcesSort').value;
     let rows = DATA.countries.slice();
     if(statusFilter) rows = rows.filter(r => r.status === statusFilter);
-    if(q) rows = rows.filter(r => [r.country, r.slug, r.source_name, r.cadence_text, r.method, r.interval, regionOf(r)]
+    if(q) rows = rows.filter(r => [r.country, r.slug, r.source_name, r.cadence_text, r.method, r.interval, regionOf(r), regionLabel(regionOf(r))]
       .join(' ').toLowerCase().includes(q));
     const order = regionOrder();
     const regionIdx = r => { const i = order.indexOf(regionOf(r)); return i === -1 ? 99 : i; };
+    const byName = (a,b) => a.country.localeCompare(b.country);
+    // Numbers: missing values always sink to the bottom, whatever the direction.
+    const num = f => (a,b) => {
+      const x = a[f], y = b[f];
+      if(x == null && y == null) return byName(a,b);
+      if(x == null) return 1;
+      if(y == null) return -1;
+      return (sortDir === 'asc' ? x - y : y - x) || byName(a,b);
+    };
+    const dir = c => (a,b) => (sortDir === 'asc' ? c(a,b) : c(b,a));
     const cmp = {
-      country:(a,b) => (regionIdx(a)-regionIdx(b)) || a.country.localeCompare(b.country),
-      status: (a,b) => (STATUS_ORDER[a.status]-STATUS_ORDER[b.status]) || a.country.localeCompare(b.country),
-      latest: (a,b) => String(b.latest_period||'').localeCompare(String(a.latest_period||'')) || a.country.localeCompare(b.country),
-      oldest: (a,b) => String(a.latest_period||'~').localeCompare(String(b.latest_period||'~')) || a.country.localeCompare(b.country),
-      updated:(a,b) => String(b.last_render||'').localeCompare(String(a.last_render||'')) || a.country.localeCompare(b.country)
-    }[sort];
+      country: dir((a,b) => (regionIdx(a)-regionIdx(b)) || byName(a,b)),
+      model: num('_model'), ttm: num('_ttm'), last: num('_last'),
+      status: dir((a,b) => (STATUS_ORDER[a.status]-STATUS_ORDER[b.status]) || String(a.latest_period||'').localeCompare(String(b.latest_period||'')) || byName(a,b)),
+      source: dir((a,b) => String(a.source_name||'').localeCompare(String(b.source_name||'')) || byName(a,b)),
+      latest: (a,b) => String(b.latest_period||'').localeCompare(String(a.latest_period||'')) || byName(a,b),
+      oldest: (a,b) => String(a.latest_period||'~').localeCompare(String(b.latest_period||'~')) || byName(a,b),
+      updated:(a,b) => String(b.last_render||'').localeCompare(String(a.last_render||'')) || byName(a,b)
+    }[sortKey] || num('_ttm');
     rows.sort(cmp);
     renderSummary(DATA.countries);
-    renderTable(rows, sort === 'country');
+    renderTable(rows, sortKey === 'country' && sortDir === 'asc' && !q);
+  }
+
+  async function loadJson(path, fallback){
+    for(const url of [new URL(path, location.href).href, path]){
+      try{ const r = await fetch(url, {cache:'no-store'}); if(r.ok) return await r.json(); }catch{ /* next */ }
+    }
+    return fallback;
   }
 
   // The page carries <base href="https://leraffl.github.io/LeRaffl-Gallery/">,
@@ -7032,16 +7192,23 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
 
   function init(){
     if(DATA) return;
-    loadSchedule()
-      .then(j => {
+    Promise.all([loadSchedule(), loadJson('sources/shares.json', {countries:[]}), loadJson('sources/overview.json', {})])
+      .then(([j, sh, ov]) => {
         DATA = j;
+        SHARES = {};
+        ((sh && sh.countries) || []).forEach(c => { if(c.variant === 'Whole') SHARES[c.country] = c; });
+        attachShares(DATA.countries);
+        renderRegions((ov && ov.regions) || []);
+        renderCandidates((ov && ov.candidates) || []);
         // The search box filters the table and the calendar together — they
         // are two views of the same question, so one narrowing them both is
         // less surprising than two independent filters.
         document.getElementById('sourcesSearch').addEventListener('input', () => {
           render(); renderCalendar();
         });
-        document.getElementById('sourcesSort').addEventListener('change', render);
+        document.getElementById('sourcesSort').addEventListener('change', e => {
+          sortKey = e.target.value; sortDir = DEFAULT_DIR[sortKey] || 'asc'; render();
+        });
         const on = (id, fn) => {
           const el = document.getElementById(id);
           if(el) el.addEventListener('click', fn);
@@ -9571,7 +9738,7 @@ function renderCountryHub(hasCharts){
     hub.innerHTML = `<span class="ghub-ico" aria-hidden="true">📄</span>`
       + bevTr(`<span class="ghub-tip"><b>Country briefs</b>: every country on one page, ready to save as PDF. Pick a country to see its brief and sources here.</span>`,
               `<span class="ghub-tip"><b>Länder-Steckbriefe</b>: jedes Land auf einer Seite, fertig zum Speichern als PDF. Wähl ein Land, dann siehst du hier seinen Steckbrief und die Quellen.</span>`)
-      + `<a href="sources/flyer/" target="_blank" rel="noopener">${bevTr(`All ${nPages} briefs →`, `Alle ${nPages} Steckbriefe →`)}</a>`
+      + `<a href="#sources">${bevTr(`All ${nPages} briefs →`, `Alle ${nPages} Steckbriefe →`)}</a>`
       + `<a href="#sources">${bevTr('All data sources →', 'Alle Datenquellen →')}</a>`;
     return;
   }

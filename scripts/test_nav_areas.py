@@ -24,7 +24,8 @@ checks = {
     "family worldmap more": "worldmap:'more'",
     "family rawdata more": "rawdata:'more'",
     "sources tab": 'id="tab-sources"',
-    "sources link out": 'href="sources/"',
+    # the Sources tab IS the overview now; sources/index.html only redirects
+    "about card to sources": 'class="about-card about-card--link" href="#sources"',
     "wordmark home": '<a class="wordmark" href="#about">',
     "no shares table on about": True,
 }

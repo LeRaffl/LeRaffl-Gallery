@@ -3001,6 +3001,35 @@ def build_regions(peers: list, peer_years: list | None = None,
     return items
 
 
+def redirect_stub(target: str, title: str) -> str:
+    """A tiny page that forwards to the gallery's Sources tab (#sources)."""
+    t = esc(target)
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+            f"<title>{esc(title)} · BEV Trajectories</title>\n"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={t}\">\n"
+            f"<link rel=\"canonical\" href=\"{t}\">\n"
+            "<meta name=\"robots\" content=\"noindex\">\n"
+            f"<script>location.replace({json.dumps(target)});</script>\n"
+            "</head>\n<body>\n"
+            f"<p>This overview moved to the gallery: <a href=\"{t}\">Sources</a>.</p>\n"
+            "</body>\n</html>\n")
+
+
+def overview_payload(region_items: list[dict], candidates: list[dict]) -> dict:
+    """sources/overview.json: region briefs and checked candidates for #sources."""
+    regions = [{"country": r.get("country", ""), "slug": r.get("slug", ""),
+                "share": None if r.get("share") is None else round(r["share"], 1),
+                "delta": None if r.get("delta") is None else round(r["delta"], 1),
+                "head": r.get("head", ""), "through": r.get("through", "")}
+               for r in flyer.index_order(list(region_items))]
+    cands = [{"country": c.get("country", ""), "slug": c.get("slug", ""),
+              "verdict": c.get("verdict", ""),
+              "verdict_label": VERDICT_LABELS.get(c.get("verdict", ""), c.get("verdict", "")),
+              "summary": c.get("summary", ""), "checked": str(c.get("checked", ""))}
+             for c in sorted(candidates, key=lambda x: x.get("country", ""))]
+    return {"regions": regions, "candidates": cands}
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     params = load_params()
@@ -3065,9 +3094,10 @@ def main() -> int:
     for slug, html in flyer_html.items():
         (OUT_DIR / "flyer" / f"{slug}.html").write_text(
             flyer.with_nav(html, nav.get(slug, "")), encoding="utf-8")
+    # The brief directory lives in the gallery's Sources tab now (#sources);
+    # sources/flyer/index.html only forwards there, so old links keep working.
     (OUT_DIR / "flyer" / "index.html").write_text(
-        flyer.build_index(brief_items, "../../assets/theme.css", regions=region_items),
-        encoding="utf-8")
+        redirect_stub("../../#sources", "Country briefs"), encoding="utf-8")
     # The gallery's country panel (index.html, #galCountryHub) reads this to
     # put each country's brief and source up front, without loading the pages.
     (OUT_DIR / "briefs.json").write_text(
@@ -3083,8 +3113,16 @@ def main() -> int:
         (OUT_DIR / f"{fm['slug']}.html").write_text(build_explainer_page(fm, doc_name),
                                                    encoding="utf-8")
 
-    (OUT_DIR / "index.html").write_text(build_index(built, candidates),
-                                        encoding="utf-8")
+    # sources/index.html forwards to the Sources tab, which shows every
+    # country, the region briefs and the checked candidates in one place.
+    (OUT_DIR / "index.html").write_text(
+        redirect_stub("../#sources", "Data sources"), encoding="utf-8")
+    # What the Sources tab needs that no other feed has: the region briefs
+    # (same fields as the old brief directory) and the checked candidates.
+    (OUT_DIR / "overview.json").write_text(
+        json.dumps(overview_payload(region_items, candidates), ensure_ascii=False,
+                   indent=1, sort_keys=True),
+        encoding="utf-8")
 
     # Candidates are deliberately NOT in this map: the gallery has no card for
     # them, and a link from a card must always lead to data we hold.
@@ -3101,7 +3139,7 @@ def main() -> int:
           f"+ {len(region_items)} region briefs "
           f"+ {len(built) + len(region_items)} social cards "
           f"+ {len(candidates)} candidate pages "
-          f"+ sources/index.html + sources/sources.json + sources/briefs.json")
+          f"+ redirect stubs + sources/overview.json + sources/sources.json + sources/briefs.json")
     return 0
 
 

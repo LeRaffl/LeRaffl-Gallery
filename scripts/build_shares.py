@@ -258,6 +258,16 @@ def window_at(rows: list[dict], end_row: dict) -> tuple[float, float | None] | N
     return bev_share, phev_share
 
 
+def latest_period_share(rows: list[dict]) -> list | None:
+    """[period, BEV / TOTAL, interval] of the newest row with both present."""
+    for row in sorted(rows, key=lambda r: r.get("period") or "", reverse=True):
+        total, bev = _finite(row.get("TOTAL")), _finite(row.get("BEV"))
+        if total is None or bev is None or total <= 0:
+            continue
+        return [row.get("period") or "", round(bev / total, 6), mc.interval_of(row)]
+    return None
+
+
 def all_windows(rows: list[dict]) -> list[list]:
     """[[period, bev, phev_or_null], ...] in period order, one row per end."""
     seen: dict[str, list] = {}
@@ -311,6 +321,11 @@ def payload() -> dict:
             "flag": mc.flag_filename(country=country) or "",
             "obs": obs,
         }
+        last = latest_period_share(rows)
+        if last:
+            # The most recent single month (or quarter), for the Sources
+            # overview's "Latest month" column: [period, bev_share, interval].
+            rec["last"] = last
         est = estimate_windows(rows, [o[0] for o in obs])
         if est:
             # windows whose BEV holds an estimate (the table marks them "est.")

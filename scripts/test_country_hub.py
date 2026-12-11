@@ -29,8 +29,7 @@ def test_panel_is_repainted_with_every_filter_change():
 def test_panel_links_brief_card_source_and_csv():
     body = H.split("function renderCountryHub(")[1].split("\n}\n")[0]
     for needle in ("sources/flyer/${slug}.html", "sources/flyer/${slug}_social.html",
-                   "sources/${slug}.html", "b.data_file", 'href="sources/flyer/"',
-                   'href="#sources"'):
+                   "sources/${slug}.html", "b.data_file", 'href="#sources"'):
         assert needle in body, needle
     # variants ("Austria (Vans)") resolve to the base country's brief
     assert "replace(/\\s*\\(.*\\)\\s*$/, '')" in body
