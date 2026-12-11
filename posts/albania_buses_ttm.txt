@@ -1,9 +1,9 @@
 🇦🇱 Albania (Buses) - TTM Market Split
 
-Nov23–Oct24  vs  Nov24–Oct26
-+2.3pp  BEV     (0.7% → 3.0%)
-−2.2pp  Hybrid  (2.2% → 0.0%)
-−0.1pp  ICE     (97.1% → 97.0%)
+Dec23–Nov24  vs  Dec24–Nov26
++2.2pp  BEV     (0.7% → 2.9%)
+−2.3pp  Hybrid  (2.3% → 0.0%)
++0.1pp  ICE     (97.0% → 97.1%)
 
-Hybrid peaked at 2.4% in 2024-12 (declining for 10 months).
-If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2035-04.
+Hybrid peaked at 2.4% in 2024-12 (declining for 11 months).
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2034-08.
