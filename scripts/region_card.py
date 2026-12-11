@@ -307,6 +307,45 @@ def live_group_curve(slug: str) -> dict | None:
             "data_per": data_per, "countries": countries}
 
 
+def group_curve_members(slug: str) -> list[list[float]]:
+    """The member fits behind the group S-curve, as [weight, v1, v2, t0] rows.
+
+    Same members, weights and gate as live_group_curve / snapshot_builder.
+    compute_group_curve (Whole fits with finite v1, v2 and t0), so the
+    group's share at any date is group_share_at(rows, decimal_year). Shipped
+    in sources/overview.json so the Sources tab can evaluate every region at
+    the schedule's own "today", exactly as it does for the countries."""
+    params = sb.load_params(REPO / "params.csv")
+    weights = sb.load_weights(REPO / "weights.csv")
+    countries = sb.resolve_groups(params, weights).get(slug) or []
+    keep = set(countries)
+    out = []
+    for r in params:
+        if r.get("country") not in keep:
+            continue
+        if sb.normalize_base(r.get("variant") or "") != sb.DEFAULT_VARIANT:
+            continue
+        v1, v2 = sb.norm_number(r.get("v1")), sb.norm_number(r.get("v2"))
+        t0 = sb.get_t0_years(r, "t0")
+        w = sb.weight_for_row(r, weights)
+        if any(not math.isfinite(x) for x in (v1, v2, t0)) or not math.isfinite(w):
+            continue
+        out.append([w, v1, v2, t0])
+    return out
+
+
+def group_share_at(members: list[list[float]], x: float) -> float | None:
+    """Weighted BEV share (0-100) of the member curves at decimal year x;
+    None when no member curve is defined there. Mirrors compute_group_curve."""
+    y_sum = w_sum = 0.0
+    for w, v1, v2, t0 in members:
+        y = sb.bev_share_index(x, v1, v2, t0)
+        if math.isfinite(y):
+            y_sum += w * y
+            w_sum += w
+    return 100.0 * y_sum / w_sum if w_sum > 0 else None
+
+
 REST_WITHOUT_HEV = "Petrol, diesel & other"
 
 

@@ -51,7 +51,7 @@
   - Compare (beliebig viele Kurven; die ersten drei bleiben beschriftet, weitere nur als gefittete Kurve mit Namen im Hover)
   - Raw Data (die Messreihen hinter einem Land als Tabelle)
   - Fleet (Bestand-Extrapolationen, eigener CSV-Datensatz unter `fleet/`)
-  - Data freshness (In-Page-Ansicht des Fetch-Zeitplans)
+  - (Data freshness ist seit Dezember 2026 Teil des Quellen-Tabs `#sources`; `#schedule` leitet dorthin um.)
   - World Map (Choroplethe nach BEV-Anteil, **mit Variantenauswahl** — nicht mehr nur Whole-Market-Pkw)
   - About (Landing-Section, Default-Tab)
   - FAQ

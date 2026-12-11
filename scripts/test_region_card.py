@@ -851,6 +851,25 @@ def test_acea_series_joins_members_only_on_consecutive_full_months():
     assert rows[-1]["source"] == "ACEA"
 
 
+def test_group_share_at_matches_the_builder_curve():
+    """The overview's "modelled now" is the Builder's group curve, evaluated
+    at an arbitrary date from the shipped [w, v1, v2, t0] rows."""
+    import snapshot_builder as sb
+    params = sb.load_params(rc.REPO / "params.csv")
+    weights = sb.load_weights(rc.REPO / "weights.csv")
+    groups = sb.resolve_groups(params, weights)
+    for slug in ("world", "eu", "northern_europe", "oceania"):
+        xs, bev, *_ = sb.compute_group_curve(groups[slug], params, weights)
+        members = rc.group_curve_members(slug)
+        assert members, slug
+        for x in (2020.0, 2026.0, 2030.0):
+            got = rc.group_share_at(members, x)
+            assert math.isclose(got, bev[xs.index(x)], rel_tol=1e-9), (slug, x)
+    assert rc.group_share_at([], 2026.0) is None
+    # before every member's t0 the share is 0, not missing
+    assert rc.group_share_at([[1.0, -1.0, 1.0, 2030.0]], 2026.0) == 0.0
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, fn in tests:
