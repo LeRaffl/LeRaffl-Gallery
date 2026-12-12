@@ -13,6 +13,7 @@ And the two legs added when the September 2026 PDF was nowhere to be found:
 ANDI press-note discovery and the FENALCO press-text fallback, both against
 real pages saved in scripts/fixtures/colombia/.
 """
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -581,6 +582,243 @@ def test_monthly_url_candidates_try_both_september_spellings():
     assert "09. INFORME SECTOR AUTOMOTOR SEPT2026_PRENSA.pdf" in names
     assert "09. INFORME SECTOR AUTOMOTOR SET2026_PRENSA.pdf" in names
     assert not any("SEPT" in fc._basename(u) for u in fc.monthly_url_candidates(2026, 8))
+
+
+# --- EV & hybrid bulletin: brand / model tables (market/colombia_top.json) ----
+
+import contextlib
+import io
+import json
+import tempfile
+
+EH_FIX = {p: _fix(f"eh_bulletin_{p}.txt") for p in ("2026-01", "2026-02", "2026-10")}
+
+
+def _eh_table(text, kind, cls, scope):
+    return next(t for t in fc.eh_tables(text) if (t["kind"], t["cls"], t["scope"]) == (kind, cls, scope))
+
+
+def test_eh_october_tables():
+    text = EH_FIX["2026-10"]
+    assert fc.eh_period(text) == "2026-10"
+    tabs = fc.eh_tables(text)
+    assert len(tabs) == 8
+    assert {(t["kind"], t["cls"], t["scope"]) for t in tabs} == {
+        (k, c, s) for k in ("brands", "models") for c in ("BEV", "HEV") for s in ("month", "ytd")}
+    bm = _eh_table(text, "brands", "BEV", "month")
+    assert len(bm["rows"]) == 20 and bm["rows"][:3] == [("TESLA", 955), ("BYD", 750), ("CHERY", 717)]
+    assert bm["total"] == 4603
+    # The bulletin's own OTRAS MARCAS (220) disagrees with total − ranked (156):
+    # the rest is what the total leaves.
+    assert bm["otras"] == 220 and bm["rest"] == 156
+    by = _eh_table(text, "brands", "BEV", "ytd")
+    assert (by["period"], by["months"], by["total"]) == ("2026-10", 10, 44387)
+    assert by["rows"][:2] == [("TESLA", 17497), ("BYD", 8969)] and by["otras"] == by["rest"]
+    mm = _eh_table(text, "models", "BEV", "month")
+    assert mm["rows"][:4] == [("TESLA MODEL Y", 884), ("CHERY E5", 592),
+                              ("GREAT WALL ORA 5", 299), ("BYD YUAN UP", 280)]
+    hm = _eh_table(text, "brands", "HEV", "month")
+    assert hm["total"] == 10610 and hm["rows"][0] == ("SUZUKI", 1817)
+    assert hm["otras"] == 919 and hm["rest"] == 618
+
+
+def test_eh_january_has_no_ytd_tables_and_counts_as_ytd():
+    text = EH_FIX["2026-01"]
+    assert fc.eh_period(text) == "2026-01"
+    assert {t["scope"] for t in fc.eh_tables(text)} == {"month"}
+    b = fc.eh_bulletin(text)
+    assert b["months"] == 1 and b["ytd"] == b["month"]
+    assert b["totals"]["ytd"] == {"BEV": 1758, "HEV": 5437}
+
+
+def test_eh_february_ytd_year_comes_from_the_title():
+    # Column heads say "Ene-feb 2025 / Ene-feb 2024" over 2026 figures.
+    text = EH_FIX["2026-02"]
+    by = _eh_table(text, "brands", "BEV", "ytd")
+    assert (by["period"], by["months"], by["total"]) == ("2026-02", 2, 4266)
+    # Hidden slide text inside the row: "BYD  Modelo  1.774 Clase  923 País  41,6%"
+    assert by["rows"][0] == ("BYD", 1774)
+    hy = _eh_table(text, "brands", "HEV", "ytd")
+    assert hy["rows"][0] == ("TOYOTA", 1971)          # "1.599País"
+    b = fc.eh_bulletin(text)
+    bu, mu = b["month"]
+    # February lists "DONG FENG" (32) and "DONGFENG" (13) as two rows: merged.
+    assert bu[("BEV", "DONGFENG", "")] == 45
+    assert mu[("BEV", "DONGFENG", "DFM")] == 32
+    assert not any(k[1] == "DONG FENG" for k in list(bu) + list(mu))
+
+
+def test_eh_bulletin_units_and_rest():
+    b = fc.eh_bulletin(EH_FIX["2026-10"])
+    bu, mu = b["month"]
+    assert bu[("BEV", "TESLA", "")] == 955
+    assert bu[("BEV", fc.market_top.REST, "")] == 156
+    assert sum(n for (c, _, _), n in bu.items() if c == "BEV") == 4603
+    assert mu[("BEV", "TESLA", "MODEL Y")] == 884
+    assert mu[("BEV", "GREAT WALL", "ORA 5")] == 299
+    assert all(k[2] for k in mu)                       # model rest is derived later
+    models = fc._model_units(mu, bu)
+    assert sum(n for (c, _, _), n in models.items() if c == "HEV") == 10610
+    yb, ym = b["ytd"]
+    assert yb[("BEV", "TESLA", "")] == 17497 and ym[("BEV", "BYD", "YUAN UP")] == 4188
+
+
+def test_eh_row_parsing_edge_cases():
+    assert fc._eh_row("   10      MG 4                 5        1          0,2%   -") == ("10:MG 4", 5)
+    assert fc._eh_row("    1       TESLA      Modelo     14.107 Clase        9 País      41,6%   -") \
+        == ("1:TESLA", 14107)
+    assert fc._eh_row("            OTRAS MARCAS      111      83          2,4%   33,7%")[0] == ""
+    assert fc._eh_row("         Total matrículas    4.542    1.647      100%    176%") == ("#", 4542)
+    assert fc._eh_row("        Las cinco marcas con mayor número de matrículas") is None
+    assert fc._eh_row("Bogotá, D. C.   2.238   722   210,0%") is None
+
+
+def test_eh_missing_row_is_detected():
+    text = EH_FIX["2026-10"]
+    broken = "\n".join(l for l in text.splitlines() if not re.match(r"\s*7\s+GAC\s+200\s", l))
+    try:
+        fc.eh_tables(broken)
+    except RuntimeError as e:
+        assert "positions" in str(e)
+    else:
+        raise AssertionError("a missing ranked row went unnoticed")
+
+
+def test_eh_split_model():
+    brands = ["TESLA", "GREAT WALL", "MERCEDES BENZ", "MG"]
+    assert fc.split_model("TESLA MODEL Y", brands) == ("TESLA", "MODEL Y")
+    assert fc.split_model("GREAT WALL ORA 5", brands) == ("GREAT WALL", "ORA 5")
+    assert fc.split_model("MERCEDES BENZ GLC", brands) == ("MERCEDES BENZ", "GLC")
+    assert fc.split_model("MG 4", brands) == ("MG", "4")
+    assert fc.split_model("XPENG G6", brands) == ("XPENG", "G6")
+    assert fc.EH_MODEL_ALIASES[("TESLA", "MODELO Y")] == "MODEL Y"
+
+
+def test_eh_bulletin_urls_and_fenalco_posts():
+    urls = fc.eh_bulletin_urls(2026, 8)
+    assert urls == ["https://www.andi.com.co/Uploads/08.%20INFORME%20MENSUAL%20"
+                    "VEH%C3%8DCULOS%20E&H%20AGO2026%20(Prensa).pdf"]
+    assert len(fc.eh_bulletin_urls(2026, 9)) == 2
+    idx = _fix("fenalco_blog_gremial-4.html")
+    assert fc.fenalco_eh_post_urls(idx, 2026, 8) == [
+        "https://www.fenalco.com.co/blog/gremial-4/informe-vehiculos-electricos-e-hibridos-a-agosto-2026-9110"]
+    assert fc.fenalco_eh_post_urls(idx, 2026, 7) == [
+        "https://www.fenalco.com.co/blog/gremial-4/informe-vehiculos-electricos-e-hibridos-julio-2026-9071"]
+    assert fc.fenalco_eh_post_urls(idx, 2026, 3) == []
+    # The car report posts ("informe-del-sector-automotor-…") never match.
+    assert not any("sector-automotor" in u for y in (2025, 2026) for m in range(1, 13)
+                   for u in fc.fenalco_eh_post_urls(idx, y, m))
+
+
+def test_eh_fenalco_post_drive_link():
+    post = _fix("fenalco_eh_post_octubre-2026-9253.html")
+    assert fc.drive_download_urls(post) == [
+        "https://drive.google.com/uc?export=download&id=1sdv7cjI5Giz6nMHQf9DFOUrG6H1Av6aO"]
+
+
+class _PdfSession:
+    """Serves bytes per URL; unknown URLs are 404."""
+
+    def __init__(self, served):
+        self.served, self.calls = served, []
+
+    def get(self, url, timeout=None):
+        self.calls.append(url)
+        return self.served.get(url, _Resp(404, "<html>not found</html>"))
+
+
+def test_eh_find_falls_back_to_fenalco_drive_and_checks_the_month():
+    orig = fc.pdf_to_text
+    texts = {b"OCT": EH_FIX["2026-10"], b"FEB": EH_FIX["2026-02"]}
+    fc.pdf_to_text = lambda pdf: texts[pdf[4:7]]
+    try:
+        oct_andi = fc.eh_bulletin_urls(2026, 10)[0]
+        search = fc.FENALCO_EH_SEARCH.format(month="octubre", year=2026)
+        post = "https://www.fenalco.com.co/blog/gremial-4/informe-vehiculos-electricos-e-hibridos-a-octubre-2026-9253"
+        drive = "https://drive.google.com/uc?export=download&id=1sdv7cjI5Giz6nMHQf9DFOUrG6H1Av6aO"
+        s = _PdfSession({
+            oct_andi: _Resp(200, b"%PDFFEBxxxx"),       # wrong month: ignored
+            search: _Resp(200, f'<a href="{post.replace("https://www.fenalco.com.co", "")}">x</a>'),
+            post: _Resp(200, _fix("fenalco_eh_post_octubre-2026-9253.html")),
+            drive: _Resp(200, b"%PDFOCTxxxx"),
+        })
+        assert fc.find_eh_bulletin(s, 2026, 10) == (drive, EH_FIX["2026-10"])
+        # February is still on ANDI's /Uploads/.
+        feb = fc.eh_bulletin_urls(2026, 2)[0]
+        s2 = _PdfSession({feb: _Resp(200, b"%PDFFEBxxxx")})
+        assert fc.find_eh_bulletin(s2, 2026, 2) == (feb, EH_FIX["2026-02"])
+        assert fc.find_eh_bulletin(_PdfSession({}), 2026, 11) is None
+    finally:
+        fc.pdf_to_text = orig
+
+
+def _csv_rows():
+    return {p: row for (p, v), row in fc.read_csv("data/Colombia.csv").items() if v == fc.VARIANT}
+
+
+def test_eh_check_against_csv():
+    rows = _csv_rows()
+    with contextlib.redirect_stdout(io.StringIO()):
+        fc.check_against_csv(fc.eh_bulletin(EH_FIX["2026-10"]), rows)
+        fc.check_against_csv(fc.eh_bulletin(EH_FIX["2026-01"]), rows)
+        bad = dict(rows)
+        bad["2026-10"] = {**rows["2026-10"], "BEV": "4000"}
+        try:
+            fc.check_against_csv(fc.eh_bulletin(EH_FIX["2026-10"]), bad)
+        except RuntimeError as e:
+            assert "would not describe the chart" in str(e)
+        else:
+            raise AssertionError("a bulletin total far from the CSV passed")
+
+
+def test_eh_refresh_top_builds_files_and_is_idempotent():
+    texts = dict(EH_FIX)
+    calls = []
+
+    def fake(session, y, m, indexes):
+        p = f"{y}-{m:02d}"
+        calls.append(p)
+        return (p, texts[p]) if p in texts else None
+
+    with tempfile.TemporaryDirectory() as d:
+        top_path, store_path = Path(d) / "top.json", Path(d) / "months.json"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            top = fc.refresh_top(None, target="2026-10", fetch=fake,
+                                 top_path=top_path, store_path=store_path)
+        assert top["schema"] == 3 and top["as_of"] == "2026-10"
+        assert top["window"] == {"from": "2026-01", "to": "2026-10", "months": 10}
+        assert list(top["classes"]) == ["BEV", "HEV"]
+        bev = top["classes"]["BEV"]
+        assert bev["units"] == 44387 and bev["brands"][0]["brand"] == "TESLA"
+        assert bev["brands"][0]["units"] == 17497
+        assert (bev["models"][0]["brand"], bev["models"][0]["model"]) == ("TESLA", "MODEL Y")
+        rows = _csv_rows()
+        assert top["total_registrations"] == sum(
+            int(float(rows[f"2026-{m:02d}"]["TOTAL"])) for m in range(1, 11))
+        assert [m["period"] for m in top["months"]] == ["2026-10", "2026-02", "2026-01"]
+        oct_ = top["months"][0]
+        assert oct_["total_registrations"] == int(float(rows["2026-10"]["TOTAL"]))
+        assert oct_["classes"]["HEV"]["units"] == 10610
+        store = json.loads(store_path.read_text(encoding="utf-8"))
+        assert sorted(store["months"]) == ["2026-01", "2026-02", "2026-10"]
+        before = top_path.read_text(encoding="utf-8")
+        # Current for 2026-10 and 2026-11 has no bulletin: nothing changes.
+        calls.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert fc.refresh_top(None, target="2026-11", fetch=fake,
+                                  top_path=top_path, store_path=store_path) is None
+        assert top_path.read_text(encoding="utf-8") == before
+        assert "2026-11" in calls
+
+
+def test_eh_refresh_top_waits_when_no_bulletin_is_out():
+    with tempfile.TemporaryDirectory() as d:
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert fc.refresh_top(None, target="2026-10", fetch=lambda *a: None,
+                                  top_path=Path(d) / "top.json",
+                                  store_path=Path(d) / "months.json") is None
+        assert not (Path(d) / "top.json").exists()
 
 
 def main() -> None:
