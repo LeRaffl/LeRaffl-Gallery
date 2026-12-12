@@ -549,7 +549,10 @@ def is_pydio_public(url: str) -> bool:
 
 
 def pydio_hash(url: str) -> str:
-    match = re.search(r"/public/([0-9a-fA-F]+)", urlparse(url).path)
+    """The public link's id, sent as X-Pydio-Minisite: the random hex hash
+    (/public/799e257d5c70) or, since December 2026, a custom link label
+    (/public/vieglieautomobilim1). Pydio Cells accepts either."""
+    match = re.search(r"/public/([0-9A-Za-z_-]+)/?$", urlparse(url).path)
     if not match:
         raise SystemExit(f"Pydio link has no public hash: {url}")
     return match.group(1)
