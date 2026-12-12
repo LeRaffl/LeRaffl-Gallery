@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:24:03Z",
+ "generated": "2026-12-12T19:31:25Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -1225,11 +1225,11 @@
    "source_url": "https://www.transpordiamet.ee/soidukitega-tehtud-toimingute-statistika",
    "cadence_text": "twice daily (07:05 and 13:05 UTC) on the 1st–15th; the month's workbook is posted in the first days of the next month and never restated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1270,62 +1270,62 @@
     ],
     "workflow": ".github/workflows/fetch-estonia.yml"
    },
-   "last_render": "2026-11-07",
+   "last_render": "2026-12-12",
    "flag": "🇪🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-09",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 69,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-09",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 69,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2360,11 +2360,11 @@
    "source_url": "https://www.csdd.lv/transportlidzekli/transportlidzeklu-ikmenesa-dati",
    "cadence_text": "twice daily (06:20 and 12:20 UTC) on the 8th–25th; CSDD replaces the files about ten working days after month end",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2413,57 +2413,57 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-01",
-     "rows": 142,
+     "rows": 143,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3725,11 +3725,11 @@
    "source_url": "https://naamsa.net/",
    "cadence_text": "daily on the 10th–31st of February, May, August and November, 12:25 UTC — naamsa publishes the review 7–8 weeks after the quarter ends (2024–2026 between the 15th and the 27th)",
    "interval": "quarterly",
-   "latest_period": "2026-05",
+   "latest_period": "2026-08",
    "expected_period": "2026-08",
-   "behind": 3,
-   "behind_now": 6,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 3,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3773,9 +3773,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2021-06",
-     "rows": 16,
+     "rows": 17,
      "cadence": "quarterly",
      "in_repo": true
     }

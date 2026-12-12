@@ -11,7 +11,7 @@ investigated and *rejected*). Same bar applies: **(a) direct from the original
 registry/agency or the de-facto complete industry body, (b) reasonably complete
 for the market, (c) machine-accessible without paywalls or identity checks.**
 
-> **Where things stand (2026-10-09).**
+> **Where things stand (2026-10-09; leads added 2026-12-12).**
 >
 > | Country | Status | Where |
 > |---|---|---|
@@ -25,7 +25,8 @@ for the market, (c) machine-accessible without paywalls or identity checks.**
 > | 🇷🇸 Serbia | **data model confirmed, build deferred** | § Serbia |
 > | 🇧🇦 Bosnia | lead, fuel granularity unverified | § Western Balkans |
 > | 🇲🇦 Morocco | shelved — energy split login-walled | § Morocco |
-> | 🇲🇽 🇷🇺 🇨🇷 🇵🇭 🇰🇿 🇪🇬 🇹🇯 | shelved / no source | tables below, [14](14-data-source-gaps.md) |
+> | 🇲🇽 🇷🇺 🇵🇭 🇰🇿 🇪🇬 🇹🇯 | shelved / no source | tables below, [14](14-data-source-gaps.md) |
+> | 🇧🇬 🇬🇹 🇨🇷 | new leads (2026-12-12), not yet probed from a runner | § Leads re-checked 2026-12 |
 >
 > The original 2026-07 write-up was web research only; most entries have
 > since been probed from GitHub runners (each says which). Older text below
@@ -424,7 +425,7 @@ networks, or a data agreement.
 > | 🇱🇻 Latvia | `data.gov.lv` (CSDD) | stock snapshots only, the newest 2025-02 — but CSDD's own statistics page has monthly first-registration records: **built 2026-10**, see below |
 > | 🇪🇪 Estonia | `avaandmed.eesti.ee` (Transpordiamet "Infoleht") | a monthly XLSX of first and new registrations exists (to 2025-12); **built 2026-10** — see the section below |
 > | 🇮🇸 Iceland | `bifreidatolur.samgongustofa.is` | timed out from runners |
-> | 🇧🇬 Bulgaria | `data.egov.bg` | 403 |
+> | 🇧🇬 Bulgaria | `data.egov.bg` | 403 (**2026-12 update:** a lead after all, see § Leads re-checked 2026-12) |
 > | 🇸🇰 Slovakia | `data.gov.sk` | the CKAN API answered an HTML page |
 
 ## Automated, not new — 🇱🇻 Latvia (2026-10)
@@ -447,7 +448,7 @@ Re-check of the remaining ACEA-primary countries in the same round (2026-10-15):
 > | 🇭🇷 Croatia | `data.gov.hr` (CVH), `cvh.hr` | new/used M1 and the electric/hybrid tables are yearly to 2022; CVH posts yearly PDFs and half-year press figures |
 > | 🇷🇴 Romania | `data.gov.ro`, DGPCI portal, APIA | only the yearly fleet ("parc auto", to 2025-12); DGPCI's portal is an app with no statistics files; APIA's monthly releases are PDFs (detail in its paid CarS platform) |
 > | 🇸🇰 Slovakia | `data.slovensko.sk`, ZAP SR | the open-data portal is a script app (no API answer); ZAP's monthly releases are PDFs |
-> | 🇧🇬 Bulgaria | `data.egov.bg`, `testdata.egov.bg`, MVR | `data.egov.bg` timed out / 403 from the sandbox; the MVR monthly datasets visible on the test portal stop in 2022; MVR's monthly bulletins are PDFs |
+> | 🇧🇬 Bulgaria | `data.egov.bg`, `testdata.egov.bg`, MVR | `data.egov.bg` timed out / 403 from the sandbox; the MVR monthly datasets visible on the test portal stop in 2022; MVR's monthly bulletins are PDFs. **Superseded 2026-12-12:** the production portal carries current MVR monthly datasets, see § Leads re-checked 2026-12 |
 > | 🇨🇾 Cyprus | CYSTAT PxWeb API, `data.gov.cy` | monthly registrations as machine-readable PxWeb tables, but only by category and new/used — the energy type is in the monthly PDF release only (and annual tables). The closest miss. |
 > | 🇲🇹 Malta | NSO, Transport Malta | NSO publishes quarterly "Motor Vehicles" releases; both sites refuse the sandbox (403 / TLS) |
 > | 🇮🇸 Iceland | `bifreidatolur.samgongustofa.is`, Statistics Iceland PxWeb | Samgöngustofa's dashboard still fails TLS from the sandbox (and timed out from runners earlier); Statistics Iceland has only yearly vehicle tables |
@@ -494,13 +495,13 @@ before settling; probes ran from GitHub runners, "desk" is web research only.
 | Market (new cars/yr) | Best source | Finding | Verdict |
 |---|---|---|---|
 | 🇲🇽 Mexico (~1.5M) | INEGI RAIAVL | re-checked: the roster grew to "22 AMIA + 8 non-affiliated companies, 44 brands" (2026 bulletins), but BYD still does not report — the press quotes BYD as an estimate (desk) | shelved, unchanged ([14](14-data-source-gaps.md)) |
-| 🇨🇷 Costa Rica (~70k, BEV ≈ 20% in 2026) | Registro Nacional (registrations), MINAE (EV statistics) | the press quotes monthly BEV units and shares from Registro Nacional data, but nothing structured is published: the Registro Nacional's statistics compendium (2025) has only yearly EV plate counts; MINAE's energy site (`energia.minae.go.cr`) does not resolve from runners and `minae.go.cr` answers 403; `registronacional.go.cr` fails TLS; the national portal `datos.go.cr` answers runners but its catalogue was not searched in depth | **no source** — a strong curve, worth a re-check if MINAE or the Registro publish a monthly table ([14](14-data-source-gaps.md)) |
+| 🇨🇷 Costa Rica (~70k, BEV ≈ 20% in 2026) | Registro Nacional (registrations), MINAE (EV statistics) | the press quotes monthly BEV units and shares from Registro Nacional data, but nothing structured is published: the Registro Nacional's statistics compendium (2025) has only yearly EV plate counts; MINAE's energy site (`energia.minae.go.cr`) does not resolve from runners and `minae.go.cr` answers 403; `registronacional.go.cr` fails TLS; the national portal `datos.go.cr` answers runners but its catalogue was not searched in depth | **no source** — a strong curve, worth a re-check if MINAE or the Registro publish a monthly table ([14](14-data-source-gaps.md)). *2026-12-12: MINAE's PDF now has monthly BEV counts and share (BEV only) — § Leads re-checked 2026-12* |
 | 🇵🇭 Philippines (~0.5M) | CAMPI + TMA | the electrified split (HEV / BEV / PHEV) is published monthly, but for member brands only — the press adds "including brands not affiliated with CAMPI" as an estimate (desk) | shelved — completeness |
 | 🇰🇿 Kazakhstan (~0.2M) | AKAB / KAU (dealer sales), stat.gov.kz | NEV counts from "official dealers" only, no full fuel split; `data.egov.kz`'s API answers 403 to runners | shelved |
 | 🇺🇿 Uzbekistan (~0.4M) | Statistics Agency (stat.uz) | quarterly EV **fleet** totals (122.7k on 2026-07-01), no new-registration flow by fuel (desk) | shelved |
 | 🇹🇯 Tajikistan (~64k imported cars in 2025, EV ≈ 22% of H1 2026 imports) | Customs Service (customs.tj), Ministry of Transport | added 2026-11-01 (desk, plus plain requests from the dev box): only press relays of customs import counts — H1 2026 31,900 passenger cars, ≥7,069 electric; no monthly series, no registrations, no new/used split (pre-2013 cars banned only since 2023-10), no hybrid figure, no brand or model data; UN Comtrade empty; figures inconsistent between sources. Details in [14](14-data-source-gaps.md#-tajikistan--customs-import-counts-only-from-the-press-checked-2026-11) | not viable — no monthly series, wrong population |
-| 🇬🇹 Guatemala / 🇩🇴 Dominican Republic | SAT / DGII | yearly fleet reports and ad-hoc import figures; no monthly first-registration series by fuel (desk) | shelved |
-| 🇲🇩 Moldova (small) | Public Services Agency open data | the portal's CKAN endpoints guessed (`date.gov.md`, `dataset.gov.md`) answer 404 — not pursued further (a small, used-import market) | not pursued |
+| 🇬🇹 Guatemala / 🇩🇴 Dominican Republic | SAT / DGII | yearly fleet reports and ad-hoc import figures; no monthly first-registration series by fuel (desk) | shelved. *Guatemala 2026-12-12: SAT now lists monthly import files with fuel type — § Leads re-checked 2026-12* |
+| 🇲🇩 Moldova (small) | Public Services Agency open data | the portal's CKAN endpoints guessed (`date.gov.md`, `dataset.gov.md`) answered 404 in 2026-10 — not pursued further (a small, used-import market). Re-checked 2026-12-12: `dataset.gov.md` now answers (HTTP 200); no registration dataset by fuel was looked for, and the stock composition published by the agency is not a new-registration flow | not pursued |
 | 🇿🇦 South Africa (~0.5M) | naamsa quarterly NEV table | unchanged (above): quarterly, all-vehicle NEV table, no brand or model by drivetrain | **built 2026-10-14** ([60](60-source-south-africa.md)) |
 
 ## Investigated 2026-09 — large markets still missing
@@ -707,17 +708,50 @@ deferred until a published monthly table (BAA or GAI) turns up.
 
 ## Alternative axis — variant leads for countries already on the gallery
 
-Unverified leads (training-knowledge level, no fetch performed — confirm the
-publication + fuel split before building):
+Leads from the 2026-07 list (originally unverified, training-knowledge level).
+Status checked against `data/` on 2026-12-12: the Germany, France, Sweden and
+Norway variants have since been built; `UK_Vans` and the Indian two- and
+three-wheelers are still open. Confirm the publication + fuel split before
+building any of the open ones.
 
-| Variant | Source lead | Note |
+| Variant | Source lead | Status / note |
 |---|---|---|
-| `Germany_Vans` / `Germany_HDV` / `Germany_Buses` | KBA monthly FZ-series (e.g. FZ 28 / monthly Fahrzeugzulassungen tables) | KBA publishes N1/N2-N3/bus new registrations by Kraftstoffart monthly; Germany currently has no variants at all |
-| `UK_Vans` | SMMT monthly LCV registrations | Monthly, free, BEV split published; HGV/bus only quarterly |
-| `France_Vans` / `France_HDV` | SDES / data.gouv.fr (RSVERO-based immatriculations by energy) | Registry-direct, structured downloads |
-| `Sweden_Vans` / `Sweden_HDV` / `Sweden_Buses` | Mobility Sweden monthly press stats | Complements the existing SCB PxWeb source |
-| `Norway_Vans` | OFV monthly varebil registrations | Norway is the most-watched market on the gallery; vans curve lags cars interestingly |
-| `India_2-Wheelers` / `India_3-Wheelers` | Vahan (see above) | Same hand-pulled export with a different vehicle-class filter |
+| `Germany_Vans` / `Germany_HDV` / `Germany_Buses` | KBA monthly FZ-series | **Built** — `data/Germany_Vans.csv`, `Germany_HDV.csv`, `Germany_Buses.csv` exist. (The earlier claim here that Germany "has no variants at all" is obsolete.) |
+| `UK_Vans` | SMMT monthly LCV registrations | **Open.** Monthly, free; BEV split in prose only, HTML tables are by weight class and top models (checked 2026-12-04 release); HGV/bus only quarterly |
+| `France_Vans` / `France_HDV` | SDES / data.gouv.fr (RSVERO-based immatriculations by energy) | **Built** — `data/France_Vans.csv`, `France_HDV.csv` (and `France_Buses.csv`) exist |
+| `Sweden_Vans` / `Sweden_HDV` / `Sweden_Buses` | Mobility Sweden monthly press stats | **Built** — `data/Sweden_Vans.csv`, `Sweden_HDV.csv`, `Sweden_Buses.csv` exist |
+| `Norway_Vans` | OFV monthly varebil registrations | **Built** — `data/Norway_Vans.csv` exists (with `Norway_HDV.csv`, `Norway_Buses.csv`) |
+| `India_2-Wheelers` / `India_3-Wheelers` | Vahan (see above) | **Open.** Same hand-pulled export with a different vehicle-class filter |
+
+## Leads re-checked 2026-12 — Bulgaria, Guatemala, Costa Rica
+
+Desk re-check from the dev box on 2026-12-12 (the Bulgarian and Guatemalan
+files themselves could not be downloaded from there — both answered 403 — so
+the next step for each is a one-off runner probe). Nothing is built and no
+verdict is changed; these are the three entries whose old "no source" reason
+no longer holds.
+
+- **🇧🇬 Bulgaria — MVR monthly datasets on `data.egov.bg`.** The aggregator
+  registri.bg ([data page](https://registri.bg/en/data/),
+  [vehicles page](https://registri.bg/en/registered-vehicles/)) states that it
+  builds on МВР's monthly «Регистрирани ППС» datasets on `data.egov.bg`
+  (CC BY 4.0): up to 13 tables a month since June 2016, with fleet by category,
+  make, model, fuel, age and Euro class plus first registrations (new and
+  used, year-to-date in the source) and terminated registrations. This
+  replaces the 2026-10 reading that MVR's monthly datasets stop in 2022. Open
+  before any build: whether first registrations are cross-tabbed by fuel (or
+  only the fleet is), and the new/used flag. Today Bulgaria runs on ACEA.
+- **🇬🇹 Guatemala — SAT import files.** The tax authority's page
+  [Alza e Importación de Vehículos](https://portal.sat.gob.gt/portal/alza-e-importacion-vehiculos/)
+  lists one file per month, `importación_de_vehiculos_YYYY_mes`, from
+  2025-01; the newest, November 2026, was added on 2026-12-08. Secondary
+  sources describe record-level rows with fuel type, brand, model and model
+  year, which would make it a Paraguay-style import series (imports, not
+  registrations; no explicit new/used flag, so at best derivable from the model
+  year in a used-heavy market). Columns unverified until a file is opened.
+- **🇨🇷 Costa Rica — MINAE PDF.** Monthly new electric cars and their share of
+  registrations to October 2026, but BEV only and with an unclear denominator;
+  details in [14](14-data-source-gaps.md) (Costa Rica section).
 
 ## Suggested order of attack
 
@@ -729,6 +763,8 @@ order of value per effort:
 2. **Serbia** — solve article discovery on `uvoznicivozila.rs`, then a
    quarterly parser (§ Serbia).
 3. **Bosnia** — only if the BHAS monthly table has an electric line.
-4. Re-checks when something changes: Morocco (portal credentials), Mexico
-   (BYD reporting to INEGI), Costa Rica (a MINAE / Registro Nacional table),
-   Russia (a free Autostat table).
+4. Runner probes of the 2026-12 leads: Bulgaria (`data.egov.bg` MVR tables)
+   and Guatemala (one SAT monthly file) — § Leads re-checked 2026-12.
+5. Re-checks when something changes: Morocco (portal credentials), Mexico
+   (BYD reporting to INEGI), Costa Rica (a MINAE / Registro Nacional table
+   with more than BEV), Russia (a free Autostat table).

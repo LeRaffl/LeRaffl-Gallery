@@ -177,14 +177,14 @@
  },
  "Estonia": {
   "data_file": "data/Estonia.csv",
-  "delta": 2.6,
-  "head": "About 1 in 13 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 12 new cars is battery electric.",
   "is_stub": false,
-  "share": 7.9,
+  "share": 8.5,
   "slug": "estonia",
   "source": "Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)",
   "source_url": "https://www.transpordiamet.ee/soidukitega-tehtud-toimingute-statistika",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Finland": {
   "data_file": "data/Finland.csv",
@@ -342,14 +342,14 @@
  },
  "Latvia": {
   "data_file": "data/Latvia.csv",
-  "delta": 3.8,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 5.3,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.0,
+  "share": 12.3,
   "slug": "latvia",
   "source": "Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)",
   "source_url": "https://www.csdd.lv/transportlidzekli/transportlidzeklu-ikmenesa-dati",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Lithuania": {
   "data_file": "data/Lithuania.csv",
@@ -529,14 +529,14 @@
  },
  "South Africa": {
   "data_file": "data/South Africa.csv",
-  "delta": 0.2,
+  "delta": 0.4,
   "head": "Fewer than 1 in 100 new cars is battery electric.",
   "is_stub": false,
-  "share": 0.4,
+  "share": 0.5,
   "slug": "south_africa",
   "source": "naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto",
   "source_url": "https://naamsa.net/",
-  "through": "May 2026"
+  "through": "Aug 2026"
  },
  "South Korea": {
   "data_file": "data/South Korea.csv",

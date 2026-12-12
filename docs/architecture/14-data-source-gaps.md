@@ -58,13 +58,17 @@ completeness of whatever it scraped and adds its own lag/discrepancies.
 
 We have direct, working fetchers for Brazil (ANFAVEA), Chile (ANAC) and
 Uruguay (ACAU). The rest of the region was investigated in May 2026 and
-shelved; Colombia (ANDI/FENALCO, 2026) and Argentina (DNRPA open microdata,
-2026-09) have since been solved — their sections below say how.
+shelved; Colombia (ANDI/FENALCO, 2026), Argentina (DNRPA open microdata,
+2026-09), Paraguay (customs imports, 2026-10) and Ecuador (SRI invoice
+register, 2026-10) have since been solved — their sections below say how.
+(Peru was built from AAP's public Power BI report, see
+[45-source-peru.md](45-source-peru.md); Costa Rica and Mexico remain open.)
 
 ### The zemo-la.com dashboard (regional aggregator) — not used
 
-[zemo-la.com/data-dashboard_en](https://zemo-la.com/data-dashboard_en) is a
-pan-Latin-American zero-emission-mobility observatory. Tempting as a one-stop
+[zemo-la.com/data/](https://zemo-la.com/data/) is a
+pan-Latin-American zero-emission-mobility observatory (the earlier
+`/data-dashboard_en` address now answers 404; re-checked 2026-12-12). Tempting as a one-stop
 shop, but:
 
 - It's an **embedded Power BI "publish to web" report**
@@ -161,6 +165,15 @@ of secondary series the bar excludes. Details: [33](33-expansion-candidates.md)
 monthly inscriptions of new vehicles by fuel (a table, an open dataset, or a
 public dashboard whose query API can be read, as for Peru).
 
+**Update 2026-12-12 (partial lead, still not a series by fuel):** MINAE's
+main site now serves a PDF, «Vehículos eléctricos 2026»
+([minae.go.cr/energia/movilidad sostenible/Datos TOTALES-VEs 41126.pdf](https://www.minae.go.cr/energia/movilidad%20sostenible/Datos%20TOTALES-VEs%2041126.pdf),
+HTTP 200 from the dev box), with monthly new electric cars and their share of
+registrations from 2023 to October 2026 (October 2026: 864 units, 24.46 %).
+It has **no** PHEV, hybrid, petrol or diesel counts, and the denominator of
+the «% REG.» column is not stated (all vehicle classes or cars only), so it
+could carry at most a BEV-versus-rest curve. Not built; a maintainer decision.
+
 ### 🇲🇽 Mexico — the official monthly registry omits BYD
 
 - **The structured source:** INEGI's **RAIAVL** (Registro Administrativo de la
@@ -236,9 +249,10 @@ The previous shelving rationale, kept for the record:
 
 ## Africa (used-import markets)
 
-No sub-Saharan African country is on the gallery yet, and the reasons are
-structural, not incidental. Three features recur across the region and each
-one collides with a different gallery assumption:
+South Africa (built 2026-10, see below) is the only sub-Saharan country on
+the gallery; for the rest of the region the reasons are structural, not
+incidental. Three features recur and each one collides with a different
+gallery assumption:
 
 - **Used-import dominance.** Most African car markets are 70–90% *used*
   imports (Ethiopia ~85%, ~90% of those Toyotas). The gallery models the
@@ -254,8 +268,8 @@ one collides with a different gallery assumption:
   multiples between the national ministry and outside trackers, so even when
   a number exists it often can't be trusted as ground truth.
 
-The realistic near-term candidates are the two markets that *do* have an
-industry-association monthly series: **South Africa** (naamsa — **built 2026-10**,
+The two markets that *did* have an industry-association series were
+**South Africa** (naamsa — **built 2026-10**,
 [60](60-source-south-africa.md); correction to the earlier note here: the
 drivetrain split is *quarterly* and for the *whole* new-vehicle market, not
 monthly and not passenger cars — the monthly releases carry totals only) and **Morocco** (AIVAM — a monthly series exists, but the
