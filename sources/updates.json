@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T20:12:09Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Sources, data freshness and the release calendar are now one view.",
+   "title": "feat(sources): one Sources view for sources, freshness and release calendar",
+   "pr": 560,
+   "prs": [
+    560
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:42:43Z",
    "type": "site",
    "kind": "site",
@@ -1169,24 +1181,6 @@
    "pr": 510,
    "prs": [
     510
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T20:34:31Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Values a source does not report are no longer shown as zero: UK 2015–2017, Iceland 2018, USA Other, Uruguay and Indonesia. Singapore and Malaysia show a current 12-month BEV share again.",
-   "title": "fix(china): leave OTHERS empty; CPCA does not report Other",
-   "pr": 448,
-   "prs": [
-    448,
-    473,
-    475,
-    499,
-    500,
-    501,
-    509
    ]
   }
  ]
