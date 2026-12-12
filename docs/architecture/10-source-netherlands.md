@@ -41,14 +41,14 @@ fragility_doc: docs/architecture/10-source-netherlands.md
 data_file: data/Netherlands.csv
 market_breakdown: market/netherlands_top.json
 market_designation_note: a "designation" is RDW's trade name with the brand prefix and the engine, power and trim codes removed, so the versions of one model rank together (ID.4 PRO 210KW and ID.4 GTX → ID.4).
-market_powertrain_note: Powertrain from RDW's fuel table — BEV is electricity as the only fuel, PHEV an externally chargeable hybrid, HEV a non-plug-in hybrid (NOVC-HEV, full or mild), petrol the only combustion fuel with no hybrid class — the same split as the chart's Whole. Diesel is not ranked — the register's diesel new cars are mostly motorhomes the chart's diesel does not count. Counted from the register record by record, so a month can differ from the chart's total by about 1–3%.
+market_powertrain_note: Powertrain from RDW's fuel table — BEV is electricity as the only fuel, PHEV an externally chargeable hybrid, HEV a non-plug-in hybrid (NOVC-HEV, full or mild), petrol the only combustion fuel with no hybrid class — the same split as the chart's Whole. New means first admitted on the day of the first Dutch registration, as in the chart, and cars exported since still count, as they did in the chart's month. Diesel is not ranked — the register's diesel new cars are mostly motorhomes the chart's diesel does not count. Counted from the register record by record, so a month can differ from the chart's total by about 1–3%; hybrids and petrol match the chart's petrol within about 1%, the plug-ins run about 1–2% above it.
 market_breakdown_extra:
 - path: market/netherlands_used_top.json
   id: market-used
   heading: Who sells the imported used electrified cars
   class_labels:
     PETROL: Petrol, hybrids included (the Used chart does not split them)
-  note: "Imported used passenger cars at their first Dutch registration (the Used variant): cars that were admitted, and usually driven, abroad before they were registered here. Counted from the register as first registration in the month with an earlier first admission; about 1–3% above the Used chart's total."
+  note: "Imported used passenger cars at their first Dutch registration (the Used variant): cars that were admitted, and usually driven, abroad before they were registered here. Counted from the register as first registration in the month with a first admission before that day; about 1–3% above the Used chart's total, each class within about 1%."
 ---
 
 # 10 · Source: Netherlands (duurzamemobiliteit.databank.nl / RDW)
@@ -643,16 +643,58 @@ a second section on the page — see "Used" below).
 | Gekentekende voertuigen (`m9d7-ebf2`) | one row per plate | scope filter, `merk` (brand), `handelsbenaming` (trade name) |
 | …brandstof (`8ys7-d773`) | one row per plate × fuel | class: `brandstof_omschrijving`, `klasse_hybride_elektrisch_voertuig` |
 
-**Scope — rebuilding the Swing "Personenauto Nieuw" instroom.**
+**Scope — rebuilding the Swing "Personenauto Nieuw" instroom** (`TOP_SCOPE`,
+since 2026-12, issue #417).
 `voertuigsoort = Personenauto`, first registration in NL inside the month
-(`datum_eerste_tenaamstelling_in_nederland_dt`) **and** first admission in the
-same month (`datum_eerste_toelating_dt`; an earlier admission means a used
-import), `export_indicator = Nee`. Tested against the CSV on 2026-09-28: every
-month of 2025-07 → 2026-06 within −0.8% … +1.9% of `data/Netherlands.csv`
-(RDW is a live register, Swing a fetch-time snapshot), the window as a whole
-+0.3% (BEV +0.1%, PHEV +2.2%). Looser scopes miss by 3–60% (first
-admission alone: +6%; first registration alone: +70%, it contains every used
-import). `market_top.check_scope` logs every month and stops the refresh if the
+(`datum_eerste_tenaamstelling_in_nederland_dt`) **and** first admission on that
+same day (`datum_eerste_toelating_dt = datum_eerste_tenaamstelling_in_nederland_dt`,
+compared server-side), plates exported since **included**. Looser scopes miss
+by 3–60% (first admission alone: +6%; first registration alone: +70%, it
+contains every used import).
+
+Why those two choices — both read off Swing itself:
+
+- **The day, not the month.** Swing's Aanvoertype splits Nieuw from
+  "Occasion import <= 90 dgn" and "> 90 dgn". The <= 90 bucket starts at one
+  day: the register's plates admitted 1–90 days before their first Dutch
+  registration match Swing's <= 90 column for HEV + petrol within 0.6% over
+  2025-11 → 2026-10 (1,760 vs 1,770). The old month line counted a car
+  admitted abroad on the 3rd and registered here on the 20th as new — about
+  120 cars a month, two thirds of them PHEV (October 2026: 67 PHEV, 23 BEV,
+  35 HEV + petrol).
+- **Exports kept.** The measure is "Mutatie van de voorraad: instroom"
+  (Swing metadata): a car in the stock at the end of its month counts there,
+  whatever happens to it later. RDW's `export_indicator` marks every plate
+  exported *since*, and new-car re-exports are lopsided: 3.0% of HEV +
+  petrol, 0.9% of BEV, 1.0% of PHEV. Dropping them (the scope until 2026-12)
+  cost the brand tables 2.9% of HEV + petrol against the chart and inflated
+  the plug-in shares.
+
+**Class totals against the chart** (2025-11 → 2026-10, market store vs
+`data/Netherlands.csv`, counted 2026-12-12; HP = HEV + petrol):
+
+| Scope | TOTAL | BEV | PHEV | HEV + petrol | share gap BEV / PHEV / HP |
+|---|---|---|---|---|---|
+| month line, exports dropped (before) | +0.5% | +0.6% | +2.1% | **−2.8%** | +0.41 / +0.46 / −0.87 pp |
+| same day, exports kept (now) | +1.9% | +1.4% | +2.2% | **−0.0%** | +0.16 / +0.22 / −0.38 pp |
+
+October 2026: PHEV 5,320 (chart) vs 5,461 before / 5,433 now; HEV + petrol
+8,871 vs 8,447 before / 8,885 now. The total runs higher than before only
+because the register's ~260 diesel motorhomes a month (Swing's diesel: ~15)
+are in it; they were hiding the petrol gap.
+
+**What is left.** The plug-ins sit 1–2% above the chart in every month
+(PHEV −1% … +5%, BEV +0.7% … +2.3%), petrol does not. The same excess shows
+in the recent used imports (Swing <= 90 dgn: PHEV +3.4%, BEV +10% on small
+numbers) but not in the older ones (> 90 dgn: PHEV −0.3%). Nothing in the
+register isolates it: `taxi_indicator` (1.4% of new BEVs, 0.1% of PHEVs),
+`wam_verzekerd`, `tenaamstellen_mogelijk`, the WLTP electric range / consumption
+fields, the fuel-row combinations (99.96% of PHEVs are Benzine + Elektriciteit
+OVC-HEV), the body type and the EU category were all tried. The likeliest
+cause is snapshot timing that the live register cannot replay — a quickly
+re-exported plug-in that left the stock before the month end, or a fuel
+record completed after Swing's cut — so it stays a documented residual. The
+source page's powertrain note says plug-ins run about 1–2% above the chart. `market_top.check_scope` logs every month and stops the refresh if the
 window drifts more than 10% — a changed scope must not publish tables that no
 longer describe the charts.
 
@@ -663,7 +705,10 @@ splits out of petrol ("HEV from the register"); Used keeps them in petrol,
 as its CSV does (`market_class`). Fuel-cell cars are OTHERS in the CSV and not ranked. A plate
 without a fuel row counts in the total only.
 
-**Cost and store.** The fuel table cannot be joined server-side (Socrata
+**Cost and store.** The month stores carry the scope they were counted under
+(`scope`, `market_top.store_scope`); a store of another scope is read again in
+full on the next run, so a scope change never mixes two definitions in one
+window. The fuel table cannot be joined server-side (Socrata
 answers "joins are not supported"), so a month's ~30 000 plates go in as `IN`
 lists of `FUEL_BATCH` = 800 (the URL limit is ~1 000): ~40 queries, about a
 minute. `market/netherlands_months.json` (the month store of
@@ -687,9 +732,13 @@ number; extend `display_model` and re-run with an empty store
 month store, a second section on the source page through front-matter
 `market_breakdown_extra`). The Swing "Personenauto Occasion import" column is
 the register's mirror image of Whole: first registration in NL inside the month
-**and** first admission *before* it (the car had been admitted, and driven,
-abroad first), `export_indicator = Nee` — `fetch_new_cars(..., "Used")`, the
-same class logic as Whole. Tested against `data/Netherlands_Used.csv` on
+**and** first admission *before the registration day* (the car had been
+admitted, and driven, abroad first; since 2026-12, before that before the
+month), `export_indicator = Nee` — `fetch_new_cars(..., "Used", same_day=True)`,
+the same class logic as Whole. Used keeps dropping the since-exported plates:
+with them its classes run 2–3% over the chart (BEV +3.2%, HEV + petrol +1.9%
+for > 90 dgn), without them within about 1% (2025-11 → 2026-10, counted
+2026-12-12: BEV +1.2%, PHEV −0.0%, petrol incl. hybrids +0.4%, TOTAL +2.0%). Tested against `data/Netherlands_Used.csv` on
 2026-09-28: every month of 2025-07 → 2026-06 is +1.3% … +2.4% above the CSV
 (the same live-register-vs-snapshot gap as Whole, but one-sided: the register
 keeps a few plates Swing's instroom does not count). Per class, June 2026 BEV

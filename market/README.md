@@ -22,6 +22,7 @@ PHEV with an EREV tag (`incl_erev`).
 | `hong_kong_used_top.json` | the same script, Used (used imports, TD status C2; same classes and display names) |
 | `peru_top.json` | `scripts/fetch_peru.py` (AAP BI-AAP `Marca` / `Modelo` from SUNARP, Whole; BEV / PHEV / HEV / MHEV) |
 | `paraguay_top.json` + `paraguay_months.json` | `scripts/fetch_paraguay.py` (customs `MARCA ITEM` / designation from the free-text description, new cars imported for consumption; BEV / PHEV / HEV / PETROL / DIESEL from the tariff subheading) |
+| `colombia_top.json` + `colombia_months.json` | `scripts/fetch_colombia.py` (FENALCO/ANDI "Boletín de Vehículos Eléctricos e Híbridos" brand and line tables — top 20 each; BEV + combined Hybrid as in the CSV, every new vehicle except motorcycles; headline = the bulletin's January-to-date tables, single months the bulletin's month tables kept in the month store) |
 | `ecuador_top.json` | `scripts/fetch_ecuador.py` (SRI register `MARCA` / start of the catalogue description `MODELO`, Whole; BEV + combined Hybrid) |
 | `taiwan_top.json` | `scripts/fetch_taiwan.py` (MOTC statistics database, THB brand table — new passenger cars by brand; brands only, **every powertrain in one class `ALL`**: THB has no brand × fuel table) |
 | `uk_top.json` (+ `uk_months.json`) | `scripts/fetch_uk.py` (SMMT vehicle-data page — marque table and top-10 models of new cars; **every powertrain in one class `ALL`**: SMMT's brand table has no fuel split; headline January-to-date from SMMT's own year-to-date tables, single months from the month store) |

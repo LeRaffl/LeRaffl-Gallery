@@ -125,6 +125,7 @@ import html
 import os
 import re
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
@@ -1018,6 +1019,455 @@ def csv_has_final_period(csv_path: str, period: str) -> bool:
     return row is not None and FENALCO_NOTE not in (row.get("notes") or "")
 
 
+# --- Who sells the cars: the EV & hybrid bulletin (market/colombia_top.json) --
+#
+# Next to the "Informe del Sector Automotor" FENALCO and ANDI publish a monthly
+# "Boletín de Vehículos Eléctricos e Híbridos" (same RUNT data). Besides the
+# series it has eight ranking tables: brands ("Marcas de vehículos …") and
+# models ("TOP 20 líneas de vehículos …") of electric and of hybrid vehicles,
+# each for the month and for January to date ("Acumulado"): positions 1–20, an
+# "OTRAS MARCAS" / "OTRAS LÍNEAS" line and "Total matrículas". The totals are
+# the CSV's BEV and HEV ("Hybrid": HEV + PHEV + MHEV in one bucket, as in
+# data/Colombia.csv) over the same scope — every new vehicle except
+# motorcycles. Models carry the brand in front ("TESLA MODEL Y"); it is split
+# off against the brand names of the same bulletin.
+#
+# Headline = the bulletin's own January-to-date tables (exact; a sum of
+# monthly top-20 lists would lose a brand's months outside its top 20), as for
+# Portugal and the UK. Single months go to the month store
+# market/colombia_months.json. A total that disagrees with the CSV stops the
+# refresh (market_top.guarded turns that into a warning; the data still
+# commits).
+#
+# Where the bulletin is: ANDI serves it from /Uploads/ ("08. INFORME MENSUAL
+# VEHÍCULOS E&H AGO2026 (Prensa).pdf"; Dec 2025 and Jan–Aug 2026 answer
+# there), but from September 2026 on only FENALCO's blog post for the month
+# carries it — as an embedded, public Google Drive file (the post's own
+# download wants a login, the Drive file does not).
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import market_top  # noqa: E402
+
+TOP_PATH = market_top.MARKET_DIR / "colombia_top.json"
+STORE_PATH = market_top.MARKET_DIR / "colombia_months.json"
+EH_SOURCE = "FENALCO/ANDI Boletín de Vehículos Eléctricos e Híbridos (datos RUNT)"
+EH_UNIT = ("registrations (brand = the bulletin's MARCAS table, model = its LÍNEAS "
+           "table with the brand in front split off; top 20 each, the rest unranked; "
+           "every new vehicle except motorcycles, as in data/Colombia.csv; hybrids are "
+           "one bucket, HEV + PHEV + MHEV)")
+# The bulletin's class word -> the CSV column its totals equal.
+EH_CLASSES = {"electricos": "BEV", "hibridos": "HEV"}
+# Where FENALCO's post for a month turns up: the blog-wide search for it
+# (finds old months too — the index pages only list the newest posts; the
+# Sep-2026 post sits in noticias-10, the others in gremial-4), then both
+# index pages.
+FENALCO_EH_SEARCH = "https://www.fenalco.com.co/blog?search=electricos+hibridos+{month}+{year}"
+FENALCO_BLOG_INDEXES = (FENALCO_INDEX_URL, "https://www.fenalco.com.co/blog/noticias-10")
+# Spellings the bulletin uses for one brand / model in different months
+# (display only — the counts are the bulletin's).
+EH_BRAND_ALIASES = {"DONG FENG": "DONGFENG"}
+EH_MODEL_ALIASES = {("TESLA", "MODELO Y"): "MODEL Y"}
+# informe-vehiculos-electricos-e-hibridos-a-octubre-2026-9253 (gremial-4),
+# informe-vehiculos-electricos-e-hibridos-julio-2026-9071,
+# informe-vehiculos-electricos-e-hibridos-a-septiembre-2026-9195 (noticias-10)
+FENALCO_EH_POST_RE = re.compile(
+    r'''href\s*=\s*["']((?:https?://[^"'/]*fenalco\.com\.co)?/blog/[a-z0-9-]+/'''
+    r'''informe-vehiculos-electricos-e-hibridos-(?:a-)?([a-z]+)-(\d{4})-(\d+))["']''',
+    re.IGNORECASE,
+)
+DRIVE_FILE_RE = re.compile(r'drive\.google\.com/file/d/([A-Za-z0-9_-]{20,})')
+DRIVE_DOWNLOAD = "https://drive.google.com/uc?export=download&id={}"
+_EH_INT = re.compile(r'^(\d{1,3}(?:\.\d{3})+|\d+)$')
+_EH_SHARE = re.compile(r'^-?\d+(?:,\d+)?%$')
+_EH_YTD_SPAN = re.compile(r'Ene\s*-\s*([a-z]{3})[a-z]*\s+(20\d{2})', re.IGNORECASE)
+_EH_NOISE = re.compile(r'[A-Za-zÀ-ÿ]*[a-zà-ÿ][A-Za-zÀ-ÿ]*')
+_EH_TITLE = re.compile(r'(marcas|lineas)devehiculos(electricos|hibridos)')
+_EH_MONTH = re.compile(r'\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|'
+                       r'setiembre|octubre|noviembre|diciembre)\s+(20\d{2})\b', re.IGNORECASE)
+
+
+def _squash(s: str) -> str:
+    """Lower case, no accents, no spaces — the bulletin's headings are
+    letter-spaced ("Marcas d e v e h í c u l o s e l é c t r i c o s")."""
+    s = s.lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u")):
+        s = s.replace(a, b)
+    return re.sub(r'\s+', '', s)
+
+
+def eh_bulletin_urls(year: int, month: int) -> list[str]:
+    """ANDI /Uploads/ addresses of the EV & hybrid bulletin for (year, month)."""
+    abbrs = [MONTH_ABBR_BY_NUM[month]] + (["SEPT"] if month == 9 else [])
+    return [f"{UPLOADS_BASE}{month:02d}.%20INFORME%20MENSUAL%20VEH%C3%8DCULOS%20E&H%20"
+            f"{a}{year}%20(Prensa).pdf" for a in abbrs]
+
+
+def fenalco_eh_post_urls(index_html: str, year: int, month: int) -> list[str]:
+    """FENALCO blog posts of the (year, month) EV & hybrid bulletin."""
+    want, out = MONTH_FULL_BY_NUM[month].lower(), []
+    for m in FENALCO_EH_POST_RE.finditer(index_html):
+        name = m.group(2).lower()
+        name = "septiembre" if name == "setiembre" else name
+        url = urljoin(FENALCO_INDEX_URL, html.unescape(m.group(1)))
+        if name == want and int(m.group(3)) == year and url not in out:
+            out.append(url)
+    return out
+
+
+def drive_download_urls(post_html: str) -> list[str]:
+    """Direct downloads of the Google Drive files a FENALCO post embeds."""
+    ids = list(dict.fromkeys(DRIVE_FILE_RE.findall(post_html)))
+    return [DRIVE_DOWNLOAD.format(i) for i in ids]
+
+
+def _get_pdf(session: requests.Session, url: str) -> bytes | None:
+    try:
+        r = session.get(url, timeout=60)
+    except requests.RequestException as e:
+        print(f"  {url}: {type(e).__name__}")
+        return None
+    if r.status_code != 200 or not r.content.startswith(b"%PDF"):
+        return None
+    return r.content
+
+
+def find_eh_bulletin(session: requests.Session, year: int, month: int,
+                     indexes: dict | None = None) -> tuple[str, str] | None:
+    """(url, pdftotext text) of the EV & hybrid bulletin for (year, month),
+    or None when neither ANDI's /Uploads/ nor FENALCO's post has it. The text
+    must be that month's bulletin (eh_period), whatever the URL suggested.
+    'indexes' caches the FENALCO index pages across the months of one run."""
+    period = f"{year}-{month:02d}"
+
+    def accept(url: str, pdf: bytes | None) -> tuple[str, str] | None:
+        if pdf is None:
+            return None
+        text = pdf_to_text(pdf)
+        got = eh_period(text)
+        if got != period:
+            print(f"  {url}: bulletin for {got}, not {period} — ignored")
+            return None
+        return url, text
+
+    for url in eh_bulletin_urls(year, month):
+        hit = accept(url, _get_pdf(session, url))
+        if hit:
+            return hit
+    indexes = {} if indexes is None else indexes
+    posts: list[str] = []
+    search = FENALCO_EH_SEARCH.format(month=MONTH_FULL_BY_NUM[month].lower(), year=year)
+    for idx in (search,) + FENALCO_BLOG_INDEXES:
+        if idx not in indexes:
+            try:
+                r = session.get(idx, timeout=60)
+                indexes[idx] = r.text if r.status_code == 200 else ""
+            except requests.RequestException:
+                indexes[idx] = ""
+        posts += [p for p in fenalco_eh_post_urls(indexes[idx], year, month) if p not in posts]
+    for post in posts:
+        try:
+            r = session.get(post, timeout=60)
+        except requests.RequestException:
+            continue
+        for url in drive_download_urls(r.text if r.status_code == 200 else ""):
+            hit = accept(url, _get_pdf(session, url))
+            if hit:
+                return hit
+    return None
+
+
+def _eh_row(line: str) -> tuple[str, int] | None:
+    """('1:TESLA', 2046) from a ranking row (position:name), ('', n) from the
+    OTRAS line, ('#', n) from Total matrículas, else None. The value is the first of the two counts
+    in front of the share ("45,0%"). Words with lower case are noise — the
+    slide's hidden text layer ("TESLA  Modelo  14.107 Clase  9 País  41,6%")
+    or the commentary column — never part of a name; a name may end in a
+    number ("MG 4")."""
+    if re.match(r'^\s*\d{1,2}\s', line):
+        # A ranked row: drop every word with a lower-case letter, also when
+        # glued to a number ("9.778País").
+        line = _EH_NOISE.sub(" ", line)
+    toks = line.split()
+    share = next((i for i, t in enumerate(toks) if _EH_SHARE.match(t)), None)
+    if share is None:
+        return None
+    nums = [i for i in range(share) if _EH_INT.match(toks[i])]
+    if len(nums) < 2:
+        return None
+    cur = nums[-2]
+    head = toks[:cur]
+    if len(head) >= 2 and head[0].isdigit():               # "1  TESLA  2.046 …"
+        return f"{int(head[0])}:{market_top.clean(' '.join(head[1:]))}", parse_value(toks[cur])
+    word = _squash(" ".join(head))
+    if word.startswith("otras"):
+        return "", parse_value(toks[cur])
+    if word.startswith("total"):
+        return "#", parse_value(toks[cur])
+    return None
+
+
+def eh_tables(text: str, strict: bool = True) -> list[dict]:
+    """The bulletin's ranking tables, one dict each: kind (brands | models),
+    cls (BEV | HEV), scope (month | ytd), period ("YYYY-MM", for ytd the last
+    month summed), months (ytd: how many), rows [(name, n)] in the bulletin's
+    order, rest (the OTRAS line), total. With 'strict', a table whose rows do
+    not add up to its own total raises — a row the parser missed would
+    otherwise shift a ranking."""
+    out = []
+    for page in text.split("\f"):
+        lines = page.splitlines()
+        head_end = next((i for i, l in enumerate(lines) if "Posici" in l), None)
+        if head_end is None:
+            continue
+        head_text = " ".join(lines[:head_end + 3])
+        head = _squash(head_text)
+        # The page banner says "vehículos eléctricos e híbridos" too: only
+        # the table title itself names kind and class.
+        title = _EH_TITLE.search(head)
+        if not title:
+            continue
+        kind = "brands" if title.group(1) == "marcas" else "models"
+        cls = EH_CLASSES[title.group(2)]
+        if head[title.end():title.end() + 12].startswith("acumulado"):
+            # The months from the column head ("Ene-ago 2026"), the year from
+            # the title ("Acumulado 2026"): the Feb-2026 bulletin's columns
+            # say "Ene-feb 2025 / Ene-feb 2024" over 2026 figures.
+            spans = sorted(_EH_YTD_SPAN.finditer(head_text), key=lambda s: s.group(2))
+            title_year = re.search(r'Acumulado\s+(20\d{2})', head_text)
+            if not spans:
+                continue
+            n = MONTH_ABBR[spans[-1].group(1).lower()[:3]]
+            year = title_year.group(1) if title_year else spans[-1].group(2)
+            scope, period, months = "ytd", f"{year}-{n:02d}", n
+        else:
+            mm = _EH_MONTH.search(" ".join(lines[:head_end + 1]))
+            if not mm:
+                continue
+            name = mm.group(1).upper().replace("SETIEMBRE", "SEPTIEMBRE")
+            n = next(k for k, v in MONTH_FULL_BY_NUM.items() if v == name)
+            scope, period, months = "month", f"{mm.group(2)}-{n:02d}", 1
+        rows, positions, otras, total = [], [], None, None
+        for l in lines[head_end + 1:]:
+            r = _eh_row(l)
+            if r is None:
+                continue
+            if r[0] == "#":
+                total = r[1]
+                break
+            if r[0] == "":
+                otras = r[1]
+            else:
+                pos, name = r[0].split(":", 1)
+                positions.append(int(pos))
+                rows.append((name, r[1]))
+        what = f"EV & hybrid bulletin {period}: {kind} {cls} {scope} table"
+        listed = sum(n for _, n in rows)
+        if strict:
+            # Positions 1..N without a gap: a row the parser could not read
+            # would otherwise vanish into the unranked rest.
+            if not rows or positions != list(range(1, len(rows) + 1)):
+                raise RuntimeError(f"{what}: positions {positions}, expected 1..{len(rows)}")
+            if total is None or listed > total:
+                raise RuntimeError(f"{what}: ranked rows add up to {listed:,}, total {total}")
+        # The unranked rest is what the total leaves: the bulletin's own OTRAS
+        # line does not always agree (Sep 2026 BEV brands: 20 brands 5,741 +
+        # OTRAS 198 = 5,939 against a total of 5,895, while every share is
+        # the row over 5,895) — the total is the figure the CSV carries.
+        out.append({"kind": kind, "cls": cls, "scope": scope, "period": period,
+                    "months": months, "rows": rows, "total": total,
+                    "rest": (total or 0) - listed, "otras": otras})
+    return out
+
+
+def eh_period(text: str) -> str | None:
+    """"YYYY-MM" of a bulletin — the month heading of its month tables."""
+    for t in eh_tables(text, strict=False):
+        if t["scope"] == "month":
+            return t["period"]
+    return None
+
+
+
+def split_model(label: str, brands) -> tuple[str, str]:
+    """'TESLA MODEL Y' -> ('TESLA', 'MODEL Y') against the bulletin's brand
+    names, longest first ('MERCEDES BENZ GLC', 'GREAT WALL ORA 5'); a line
+    whose brand is not among them keeps its first word as the brand."""
+    for b in sorted(brands, key=len, reverse=True):
+        if label.startswith(b + " "):
+            return b, label[len(b) + 1:]
+    head, _, rest = label.partition(" ")
+    return head, rest or label
+
+
+def eh_bulletin(text: str) -> dict:
+    """One bulletin's rankings in market_top's shape: {period, months (of the
+    year to date), month / ytd: (brand units, model units), totals: {month /
+    ytd: {class: n}}}. Brand units carry the unranked rest as brand REST;
+    model units only the ranked lines (their rest is the class total minus
+    them, see _model_months). The January bulletin has no "Acumulado" tables
+    — its month is the year to date."""
+    tabs = {(t["kind"], t["cls"], t["scope"]): t for t in eh_tables(text)}
+    months = [t for t in tabs.values() if t["scope"] == "month"]
+    if not months:
+        raise RuntimeError("EV & hybrid bulletin: no month table found")
+    period = months[0]["period"]
+    n = int(period[5:])
+    if n == 1:
+        for (kind, cls, scope), t in list(tabs.items()):
+            tabs.setdefault((kind, cls, "ytd"), {**t, "scope": "ytd", "months": 1})
+    brands = {b for (kind, _, _), t in tabs.items() if kind == "brands" for b, _ in t["rows"]}
+    out = {"period": period, "months": n, "totals": {"month": {}, "ytd": {}}}
+    for scope in ("month", "ytd"):
+        bu, mu = {}, {}
+        for cls in EH_CLASSES.values():
+            bt, mt = tabs.get(("brands", cls, scope)), tabs.get(("models", cls, scope))
+            if not bt or not mt:
+                raise RuntimeError(f"EV & hybrid bulletin {period}: no {scope} brand and "
+                                   f"model table for {cls}")
+            for t in (bt, mt):
+                if t["period"] != period or (scope == "ytd" and t["months"] != n):
+                    raise RuntimeError(f"EV & hybrid bulletin {period}: {t['kind']} {cls} "
+                                       f"{scope} table is for {t['period']}")
+            if bt["total"] != mt["total"]:
+                raise RuntimeError(f"EV & hybrid bulletin {period}: {cls} {scope} brand total "
+                                   f"{bt['total']:,} ≠ model total {mt['total']:,}")
+            if bt["otras"] is not None and bt["otras"] != bt["rest"]:
+                print(f"  note: {period} {cls} {scope} brands — the bulletin's OTRAS MARCAS "
+                      f"says {bt['otras']:,}, its total leaves {bt['rest']:,} (used)")
+            for b, u in bt["rows"]:
+                b = EH_BRAND_ALIASES.get(b, b)
+                bu[(cls, b, "")] = bu.get((cls, b, ""), 0) + u
+            bu[(cls, market_top.REST, "")] = bt["rest"]
+            for label, u in mt["rows"]:
+                b, m = split_model(label, brands)
+                b = EH_BRAND_ALIASES.get(b, b)
+                m = EH_MODEL_ALIASES.get((b, m), m)
+                mu[(cls, b, m)] = mu.get((cls, b, m), 0) + u
+            out["totals"][scope][cls] = bt["total"]
+        out[scope] = (bu, mu)
+    return out
+
+
+def _model_units(models: dict, brand_units: dict) -> dict:
+    """Model units plus each class's unranked rest (class total − ranked lines)."""
+    mu = dict(models)
+    for cls in EH_CLASSES.values():
+        cls_total = sum(n for (c, _, _), n in brand_units.items() if c == cls)
+        listed = sum(n for (c, _, _), n in models.items() if c == cls)
+        mu[(cls, market_top.REST, "")] = cls_total - listed
+    return mu
+
+
+def check_against_csv(b: dict, csv_rows: dict) -> None:
+    """The bulletin's month totals must be the CSV's BEV / HEV for that month,
+    and its year-to-date totals the CSV summed from January. Beyond 2 % the
+    tables would not describe the charts: raise."""
+    period, year = b["period"], b["period"][:4]
+    ytd_months = [f"{year}-{m:02d}" for m in range(1, b["months"] + 1)]
+    for cls in EH_CLASSES.values():
+        checks = [("month", period, b["totals"]["month"][cls], csv_rows.get(period, {}).get(cls))]
+        if b["months"] > 1:
+            ref = [csv_rows.get(p, {}).get(cls) for p in ytd_months]
+            checks.append(("ytd", f"{year}-01..{period}", b["totals"]["ytd"][cls],
+                           sum(float(v) for v in ref) if all(ref) else None))
+        for scope, what, got, ref in checks:
+            if not ref:
+                raise RuntimeError(f"data/Colombia.csv has no {cls} for {what}")
+            ref = int(float(ref))
+            dev = (got - ref) / ref
+            print(f"  {cls} {what}: bulletin {got:,} vs CSV {ref:,} ({dev:+.1%})")
+            if abs(dev) > 0.02:
+                raise RuntimeError(f"EV & hybrid bulletin {cls} {what} {got:,} vs CSV {ref:,}: "
+                                   f"the tables would not describe the chart")
+
+
+def build_colombia_top(b: dict, store: dict, csv_rows: dict) -> dict:
+    """market/colombia_top.json: headline = bulletin b's January-to-date
+    tables (exact), single months from the month store (brand rows with
+    model "", model rows with a model — spliced as for the UK)."""
+    target, year = b["period"], b["period"][:4]
+    ytd_total = sum(int(float(csv_rows[f"{year}-{m:02d}"]["TOTAL"]))
+                    for m in range(1, b["months"] + 1))
+    months_b, months_m = {}, {}
+    for p, (u, tot) in store.items():
+        bu = {k: n for k, n in u.items() if not k[2]}
+        months_b[p] = (bu, tot)
+        months_m[p] = (_model_units({k: n for k, n in u.items() if k[2]}, bu), tot)
+    top = market_top.build_top_monthly("Colombia", EH_SOURCE, target, months_b, EH_UNIT)
+    market_top.splice_models(top, market_top.build_top_monthly(
+        "Colombia", EH_SOURCE, target, months_m, EH_UNIT))
+    yb, ym = b["ytd"]
+    head = market_top.build_top("Colombia", EH_SOURCE, target, yb, ytd_total, EH_UNIT)
+    market_top.splice_models(head, market_top.build_top(
+        "Colombia", EH_SOURCE, target, _model_units(ym, yb), ytd_total, EH_UNIT))
+    top["classes"], top["total_registrations"] = head["classes"], ytd_total
+    top["window"] = {"from": f"{year}-01", "to": target, "months": b["months"]}
+    return top
+
+
+def refresh_top(session: requests.Session, csv_path: str = CSV_PATH,
+                target: str | None = None, fetch=None,
+                top_path: Path = TOP_PATH, store_path: Path = STORE_PATH) -> dict | None:
+    """Rebuild market/colombia_top.json for the CSV's newest month (or
+    'target') from that month's EV & hybrid bulletin — or, while that one is
+    not out yet, the newest of the two months before it that has one — and
+    fill the month store with every month of the twelve to it that the store
+    lacks and a bulletin exists for. Does nothing while the top file is
+    current; a bulletin that is not out yet is a notice, not an error (it
+    usually follows the Informe by a few days; the daily runs keep looking)."""
+    fetch = fetch or find_eh_bulletin
+    csv_rows = {p: row for (p, v), row in read_csv(csv_path).items() if v == VARIANT}
+    if not csv_rows:
+        return None
+    newest = target or max(csv_rows)
+    indexes: dict = {}
+    hit = None
+    # The newest month first; while its bulletin is not out, the one before
+    # (up to two back) still moves a file that is older than that.
+    for target in reversed(market_top.month_window(newest, 3)):
+        if market_top.top_is_current(top_path, target):
+            print(f"Top brands: {top_path.name} covers {target}"
+                  + ("." if target == newest else f"; no EV & hybrid bulletin for {newest} yet."))
+            return None
+        if target not in csv_rows:
+            continue
+        hit = fetch(session, int(target[:4]), int(target[5:]), indexes)
+        if hit:
+            break
+        print(f"::notice title=Colombia top brands::No EV & hybrid bulletin for {target} "
+              f"yet (ANDI /Uploads/, FENALCO blog).")
+    if not hit:
+        return None
+    print(f"Top brands: EV & hybrid bulletin {target} -> {hit[0]}")
+    bulletins = {target: eh_bulletin(hit[1])}
+    store = market_top.load_store(store_path)
+    for p in market_top.month_window(target):
+        if p == target or p in store or p not in csv_rows:
+            continue
+        h = fetch(session, int(p[:4]), int(p[5:]), indexes)
+        if h:
+            print(f"Top brands: EV & hybrid bulletin {p} -> {h[0]}")
+            bulletins[p] = eh_bulletin(h[1])
+        else:
+            print(f"Top brands: no EV & hybrid bulletin found for {p} (month left out)")
+    for p, b in sorted(bulletins.items()):
+        check_against_csv(b, csv_rows)
+        bu, mu = b["month"]
+        store[p] = ({**bu, **mu}, int(float(csv_rows[p]["TOTAL"])))
+    market_top.save_store(store_path, store, "Colombia", EH_SOURCE)
+    top = build_colombia_top(bulletins[target], store, csv_rows)
+    market_top.report(top, top_path, market_top.write_top(top, top_path))
+    return top
+
+
+def refresh_market(session: requests.Session, args) -> None:
+    """market/colombia_top.json after the CSV work, behind market_top.guarded
+    (a failure is a warning, the CSV still commits). Not in a dry run."""
+    if args.dry_run or args.no_market:
+        return
+    market_top.guarded(refresh_top, session)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pdf-url", default=None,
@@ -1035,14 +1485,11 @@ def main() -> None:
                     help="Save the downloaded PDF and its pdftotext output into this directory.")
     ap.add_argument("--no-fenalco-fallback", action="store_true",
                     help="Do not fall back to FENALCO's press text when no PDF for the month is reachable.")
+    ap.add_argument("--no-market", action="store_true",
+                    help="Do not refresh market/colombia_top.json (the EV & hybrid bulletin's brand tables).")
+    ap.add_argument("--market-only", action="store_true",
+                    help="Only refresh market/colombia_top.json and its month store; leave the CSV alone.")
     args = ap.parse_args()
-
-    # A month filled from FENALCO's press text is provisional: keep looking
-    # for the boletín until one carries it.
-    if not args.pdf_url and not args.force and not args.dry_run \
-            and csv_has_final_period(CSV_PATH, previous_month_period()):
-        print(f"CSV already has {previous_month_period()}; nothing to do (use --force or --pdf-url).")
-        return
 
     session = requests.Session()
     session.headers.update({"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"})
@@ -1058,6 +1505,20 @@ def main() -> None:
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET"],
     )))
+
+    if args.market_only:
+        refresh_top(session)          # unguarded: a manual run should fail loudly
+        return
+
+    # A month filled from FENALCO's press text is provisional: keep looking
+    # for the boletín until one carries it.
+    if not args.pdf_url and not args.force and not args.dry_run \
+            and csv_has_final_period(CSV_PATH, previous_month_period()):
+        print(f"CSV already has {previous_month_period()}; nothing to do (use --force or --pdf-url).")
+        # The EV & hybrid bulletin often follows the Informe by a few days:
+        # the brand tables catch up on these otherwise idle runs.
+        refresh_market(session, args)
+        return
 
     wanted = previous_month_period()
     guessed_url, pdf = False, None
@@ -1075,6 +1536,7 @@ def main() -> None:
         print(f"Using: {year}-{n:02d} -> {url}")
         if f"{year}-{n:02d}" < wanted and not args.no_fenalco_fallback \
                 and fenalco_fallback(session, wanted, CSV_PATH, write=not args.dry_run):
+            refresh_market(session, args)
             return
         require_target_month(wanted, f"{year}-{n:02d}")
 
@@ -1123,6 +1585,7 @@ def main() -> None:
     verb = "would be" if args.dry_run else ""
     print(f"{added} added, {updated} updated, {skipped} skipped {verb} -> {CSV_PATH}"
           + (" (dry run, nothing written)" if args.dry_run else ""))
+    refresh_market(session, args)
 
 
 if __name__ == "__main__":

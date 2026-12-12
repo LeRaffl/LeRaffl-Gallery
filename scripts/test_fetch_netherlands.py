@@ -602,6 +602,90 @@ def test_rdw_session_falls_back_to_the_socrata_edge_without_dns():
     assert seen == [f"{fn.RDW_EDGE_BASE}{fn.RDW_VEHICLES}.json"]
 
 
+def test_same_day_scope_draws_the_new_used_line_on_the_day():
+    """Issue #417: Swing's Nieuw is first admission on the day of the first
+    Dutch registration; one day earlier is already an Occasion import. The
+    default month line stays for the register HEV share."""
+    w = fn.new_car_where("2026-10", "Whole", None, same_day=True)
+    assert "datum_eerste_toelating_dt = datum_eerste_tenaamstelling_in_nederland_dt" in w
+    assert "datum_eerste_tenaamstelling_in_nederland_dt >= '2026-10-01'" in w
+    assert "datum_eerste_toelating_dt >= '2026-10-01'" not in w
+    assert "export_indicator" not in w                       # exported=None keeps both
+    u = fn.new_car_where("2026-10", "Used", False, same_day=True)
+    assert "datum_eerste_toelating_dt < datum_eerste_tenaamstelling_in_nederland_dt" in u
+    assert "datum_eerste_toelating_dt < '2026-10-01'" not in u
+    assert u.endswith("export_indicator='Nee'")
+    # unchanged default: the month line the CSV's HEV fill was made with
+    d = fn.new_car_where("2026-10")
+    assert ("datum_eerste_toelating_dt >= '2026-10-01' and datum_eerste_toelating_dt < "
+            "'2026-11-01'") in d and "= datum_eerste_tenaamstelling" not in d
+    assert d.endswith("export_indicator='Nee'")
+
+
+def test_brand_tables_count_the_top_scope():
+    """Whole keeps the since-exported plates (Swing's instroom counted them
+    at the month end; they are mostly HEV / petrol), Used does not; both
+    on the day."""
+    assert fn.TOP_SCOPE["Whole"] == {"exported": None, "same_day": True}
+    assert fn.TOP_SCOPE["Used"] == {"exported": False, "same_day": True}
+    wheres = []
+
+    class S:
+        def get(self, url, params=None, timeout=None):
+            if "$where" in params and "kenteken in(" not in params["$where"]:
+                wheres.append(params["$where"])
+                return FakeResp(200, payload=[{"kenteken": "AB1", "merk": "VOLVO",
+                                               "handelsbenaming": "XC60"}])
+            return FakeResp(200, payload=[
+                {"kenteken": "AB1", "brandstof_omschrijving": "Benzine",
+                 "klasse_hybride_elektrisch_voertuig": "OVC-HEV"},
+                {"kenteken": "AB1", "brandstof_omschrijving": "Elektriciteit",
+                 "klasse_hybride_elektrisch_voertuig": "OVC-HEV"}])
+    units, n = fn.aggregate_month(S(), "2026-10", "Whole")
+    assert n == 1 and units == {("PHEV", "VOLVO", "XC60"): 1}
+    assert "= datum_eerste_tenaamstelling" in wheres[0] and "export_indicator" not in wheres[0]
+    fn.aggregate_month(S(), "2026-10", "Used")
+    assert "< datum_eerste_tenaamstelling" in wheres[1] and "export_indicator='Nee'" in wheres[1]
+
+
+def test_refresh_top_reads_a_store_of_another_scope_again():
+    """A month store counted before the scope change is read again in full
+    and stamped; the next run then reads only what is new."""
+    import contextlib
+    import io
+    import tempfile
+    import market_top as mt
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        csv_path = d / "Netherlands.csv"
+        rows = ["period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,TOTAL,notes"]
+        for p in mt.month_window("2026-10"):
+            rows.append(f"{p},monthly,Whole,x,1,1,1,1,0,,0,10,")
+        csv_path.write_text("\n".join(rows) + "\n")
+        old = {p: ({("BEV", "A", "M"): 9, ("HEV", "A", "H"): 1}, 10)
+               for p in mt.month_window("2026-10")}
+        mt.save_store(d / "netherlands_months.json", old, "Netherlands", "RDW open data")
+        read = []
+
+        def agg(session, period, variant="Whole"):
+            read.append(period)
+            return ({("BEV", "A", "M"): 7, ("HEV", "A", "H"): 2, ("PETROL", "A", "P"): 1}, 10)
+        saved = (mt.MARKET_DIR, mt.REPO, fn.CSV_PATHS["Whole"], fn.aggregate_month)
+        try:
+            mt.MARKET_DIR, mt.REPO, fn.CSV_PATHS["Whole"], fn.aggregate_month = d, d, str(csv_path), agg
+            with contextlib.redirect_stdout(io.StringIO()):
+                fn.refresh_top(object(), "Whole")
+            assert read == mt.month_window("2026-10")                 # all twelve again
+            assert mt.store_scope(d / "netherlands_months.json") == fn.TOP_SCOPE_ID["Whole"]
+            assert mt.load_store(d / "netherlands_months.json")["2026-01"][0][("BEV", "A", "M")] == 7
+            read.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                fn.refresh_top(object(), "Whole")
+            assert read == []                                          # current, same scope
+        finally:
+            mt.MARKET_DIR, mt.REPO, fn.CSV_PATHS["Whole"], fn.aggregate_month = saved
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, fn_ in tests:
