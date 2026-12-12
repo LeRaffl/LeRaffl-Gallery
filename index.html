@@ -8868,9 +8868,11 @@ function dataUrlToBlob(dataUrl){
 function saveDataUrlAs(dataUrl, filename){
   saveBlobAs(dataUrlToBlob(dataUrl), filename);
 }
+// Synchronous on purpose: canvas.toBlob() calls back later, and by then a
+// phone browser (iOS Safari above all) may no longer count the click as the
+// user's own and block the download. toDataURL() keeps the save inside it.
 function saveCanvasAs(canvas, filename){
-  canvas.toBlob(b => b ? saveBlobAs(b, filename)
-                       : saveDataUrlAs(canvas.toDataURL('image/png'), filename), 'image/png');
+  saveDataUrlAs(canvas.toDataURL('image/png'), filename);
 }
 
 // -------- Table → PNG export --------
