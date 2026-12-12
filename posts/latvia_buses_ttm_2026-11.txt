@@ -1,0 +1,5 @@
+🇱🇻 Latvia (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−21.0pp  BEV  (38.0% → 17.0%)
++21.0pp  ICE  (62.0% → 83.0%)

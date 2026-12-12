@@ -1,0 +1,8 @@
+🇱🇻 Latvia (Industry) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++3.2pp  BEV   (6.6% → 9.8%)
++2.7pp  PHEV  (7.0% → 9.7%)
+−5.9pp  ICE   (86.5% → 80.5%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2031-08.

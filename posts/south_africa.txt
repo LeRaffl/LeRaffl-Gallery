@@ -1,9 +1,9 @@
-🇿🇦 South Africa - Q2 2026 - BEV Trajectory
-0.9% BEV
-2.2% PHEV
-96.9% ICE (of which 2.6%p were HEV)
+🇿🇦 South Africa - Q3 2026 - BEV Trajectory
+0.7% BEV
+2.0% PHEV
+97.3% ICE (of which 2.5%p were HEV)
 
 Trailing 4 quarters are:
-0.4% BEV
-1.0% PHEV
-98.6% ICE (of which 2.2%p were HEV)
+0.5% BEV
+1.4% PHEV
+98.1% ICE (of which 2.2%p were HEV)
