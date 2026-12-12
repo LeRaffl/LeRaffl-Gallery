@@ -7,6 +7,7 @@ Usage
 -----
     python scripts/fetch_south_africa.py [--backfill] [--force] [--dry-run]
                                          [--from-dir DIR] [--dump-dir DIR]
+                                         [--allow-unparsed]
                                          [--github-output PATH] [--summary PATH]
 
 * (default)    Read the newest naamsa "Quarterly Review of Business Conditions"
@@ -19,6 +20,9 @@ Usage
 * --dry-run    Fetch, validate and print; write nothing.
 * --from-dir   Read PDFs from DIR instead of the network (offline rebuild).
 * --dump-dir   Save every PDF the run downloads (for --from-dir).
+* --allow-unparsed
+               Do not fail when a review of a quarter that is not in the CSV
+               yet cannot be parsed (default: exit 1, so the run turns red).
 
 Invoked by .github/workflows/fetch-south-africa.yml. Full method, governance
 and a debugging runbook: docs/architecture/60-source-south-africa.md.
@@ -63,6 +67,19 @@ hybrid values of its two *quarter* columns in each other's rows (annual
 columns are right). A quarter column is therefore reconciled against
 "annual minus the other three quarters" when those are known; a PHEV/HEV swap
 that reconciles exactly is undone (and reported), anything else aborts.
+
+Known source defect 2: the Q3-2026 review (uploaded 2026-11-12, written by
+macOS Quartz PDFContext) ships wrong /ToUnicode maps for its Identity-H
+(CID) fonts, so pdftotext reads every digit and most words as other letters
+("126,363" -> "vwmfbmb"). The embedded TrueType subsets still carry correct
+cmap tables, so a review that does not parse is re-read once with its
+ToUnicode maps rebuilt from those cmaps (repair_tounicode(); no OCR, no
+guessing — a wrong glyph map cannot pass the NEV column-sum check).
+
+A review of a quarter that is not in the CSV yet and still cannot be parsed
+fails the run (exit 1) after the summary is written, so a new layout turns
+the workflow red instead of leaving the quarter missing until the next
+review. --allow-unparsed downgrades that to a note.
 """
 from __future__ import annotations
 
@@ -135,7 +152,7 @@ def period_of(year: int, q: int) -> str:
 # --------------------------------------------------------------------------
 
 SALES_RE = re.compile(
-    r"(\d{4})\s+(First|Second|Third|Fourth)\s+quarter\s+aggregate\s+industry\s+new\s+"
+    r"(\d{4})\s+(First|Second|Third|Fourth)[\s-]+quarter\s+aggregate\s+industry\s+new\s+"
     r"passenger\s+car\s+sales\s+at\s+([\d,]+)\s+units.*?compared\s+to\s+the\s+([\d,]+)\s+new\s+"
     r"passenger\s+cars.*?Aggregate\s+industry\s+commercial\s+vehicle\s+sales\s+during\s+the\s+"
     r"\S+\s+quarter\s+of\s+\d{4},\s+at\s+([\d,]+)\s+units.*?compared\s+to\s+the\s+([\d,]+)\s+units",
@@ -449,26 +466,125 @@ def pdf_text(data: bytes) -> str:
                               capture_output=True).stdout.decode("utf-8", "replace")
 
 
-def parse_pdf_blob(name: str, data: bytes, log: list[str]) -> dict | None:
-    """Parse one review PDF. On an unknown layout, log a note and return None."""
-    try:
+def _tounicode_cmap(gid_to_uni: dict[int, int]) -> bytes:
+    lines = ["/CIDInit /ProcSet findresource begin", "12 dict begin", "begincmap",
+             "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
+             "/CMapName /Repaired-UCS def", "/CMapType 2 def",
+             "1 begincodespacerange", "<0000> <FFFF>", "endcodespacerange"]
+    items = sorted(gid_to_uni.items())
+    for i in range(0, len(items), 100):  # a bfchar block holds at most 100 entries
+        chunk = items[i:i + 100]
+        lines.append(f"{len(chunk)} beginbfchar")
+        lines += [f"<{g:04X}> <{u:04X}>" for g, u in chunk]
+        lines.append("endbfchar")
+    lines += ["endcmap", "CMapName currentdict /CMap defineresource pop", "end", "end"]
+    return "\n".join(lines).encode("ascii")
+
+
+def repair_tounicode(data: bytes) -> tuple[bytes, int]:
+    """Rebuild the /ToUnicode map of every embedded Identity-H TrueType font
+    from the font's own cmap table (glyph id -> Unicode), ignoring the map the
+    PDF ships. -> (repaired PDF bytes, number of fonts repaired). Fonts without
+    a usable cmap are left alone. Needs pypdf + fontTools (lazy import: the
+    normal path only needs poppler)."""
+    from fontTools import agl
+    from fontTools.ttLib import TTFont
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import DecodedStreamObject, NameObject
+    import logging
+    logging.getLogger("pypdf").setLevel(logging.ERROR)  # naamsa xref noise
+
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(data)))
+    seen: set[int] = set()
+    repaired = 0
+    for page in writer.pages:
+        fonts = page.get("/Resources", {}).get("/Font", {})
+        for ref in fonts.values():
+            font = ref.get_object()
+            if id(font) in seen:
+                continue
+            seen.add(id(font))
+            if font.get("/Subtype") != "/Type0" or font.get("/Encoding") != "/Identity-H":
+                continue
+            desc = font["/DescendantFonts"][0].get_object()
+            if desc.get("/CIDToGIDMap", "/Identity") != "/Identity":
+                continue
+            ff = desc["/FontDescriptor"].get_object().get("/FontFile2")
+            if ff is None:
+                continue
+            tt = TTFont(io.BytesIO(ff.get_object().get_data()))
+            order = {g: i for i, g in enumerate(tt.getGlyphOrder())}
+            gid_to_uni: dict[int, int] = {}
+            if "cmap" in tt:
+                for sub in tt["cmap"].tables:
+                    if sub.platformID == 0 or (sub.platformID == 3 and sub.platEncID in (1, 10)):
+                        for u, g in sorted(sub.cmap.items()):
+                            if u >= 32 and g in order:
+                                gid_to_uni.setdefault(order[g], u)
+            for g, gid in order.items():  # named glyphs the cmap does not list
+                if gid not in gid_to_uni and not g.startswith(("glyph", ".notdef")):
+                    u = agl.toUnicode(g)
+                    if len(u) == 1:
+                        gid_to_uni[gid] = ord(u)
+            if not gid_to_uni:
+                continue
+            stream = DecodedStreamObject()
+            stream.set_data(_tounicode_cmap(gid_to_uni))
+            font[NameObject("/ToUnicode")] = writer._add_object(stream)
+            repaired += 1
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue(), repaired
+
+
+def parse_pdf_blob(name: str, data: bytes, log: list[str],
+                   unparsed: list[str] | None = None) -> dict | None:
+    """Parse one review PDF. When the text layer does not parse, retry once
+    with the ToUnicode maps rebuilt from the embedded fonts (the Q3-2026
+    defect). On an unknown layout, log a note, append the file name to
+    the unparsed list and return None."""
+    def parse(blob: bytes) -> dict:
         try:
-            text = pdf_text(data)
+            text = pdf_text(blob)
         except subprocess.CalledProcessError as e:
             raise ValueError(f"pdftotext failed ({e.returncode})") from e
-        rv = parse_review(text)
-        rv["file"] = name
-        return rv
-    except ValueError as e:
-        log.append(f"{name}: not parsed ({e}) — scanned or new layout")
-        return None
+        return parse_review(text)
+
+    try:
+        rv = parse(data)
+    except ValueError as first:
+        rv = None
+        try:
+            fixed, n = repair_tounicode(data)
+        except ImportError as e:
+            log.append(f"{name}: not parsed ({first}); ToUnicode repair unavailable ({e})")
+        except Exception as e:  # noqa: BLE001 - a broken PDF must not crash the run
+            log.append(f"{name}: not parsed ({first}); ToUnicode repair failed ({e})")
+        else:
+            if n == 0:
+                log.append(f"{name}: not parsed ({first}) — scanned or new layout")
+            else:
+                try:
+                    rv = parse(fixed)
+                except ValueError as second:
+                    log.append(f"{name}: not parsed ({first}; after rebuilding {n} font "
+                               f"ToUnicode map(s): {second}) — scanned or new layout")
+                else:
+                    log.append(f"{name}: text layer unreadable ({first}) — parsed after "
+                               f"rebuilding {n} font ToUnicode map(s) from the embedded fonts")
+        if rv is None:
+            if unparsed is not None:
+                unparsed.append(name)
+            return None
+    rv["file"] = name
+    return rv
 
 
 class SelfThrottle(Exception):
     pass
 
 
-def load_reviews(args, log: list[str]) -> list[dict]:
+def load_reviews(args, log: list[str], unparsed: list[str]) -> list[dict]:
     if args.from_dir:
         files = sorted(Path(args.from_dir).glob("*.pdf"))
         blobs = [(p.name, p.read_bytes()) for p in files]
@@ -497,12 +613,12 @@ def load_reviews(args, log: list[str]) -> list[dict]:
                       f"{q[0]}-Q{q[1]}, already in the CSV — nothing to do")
                 raise SelfThrottle()
             def try_parse(u: str):
-                return parse_pdf_blob(*fetch_blob(u), log)
+                return parse_pdf_blob(*fetch_blob(u), log, unparsed)
             reviews = collect_parsed(candidates, try_parse, REPORTS_PER_RUN)
         else:
             reviews = []
             for u in urls:
-                rv = parse_pdf_blob(*fetch_blob(u), log)
+                rv = parse_pdf_blob(*fetch_blob(u), log, unparsed)
                 if rv is not None:
                     reviews.append(rv)
         if not reviews:
@@ -511,12 +627,28 @@ def load_reviews(args, log: list[str]) -> list[dict]:
 
     reviews = []
     for name, data in sorted(blobs):
-        rv = parse_pdf_blob(name, data, log)
+        rv = parse_pdf_blob(name, data, log, unparsed)
         if rv is not None:
             reviews.append(rv)
     if not reviews:
         raise SystemExit("no review could be parsed")
     return sorted(reviews, key=lambda r: r["quarter"])
+
+
+def lost_quarters(unparsed: list[str], rows: dict) -> list[str]:
+    """Unparsed reviews whose quarter is neither in the CSV (from this source)
+    nor delivered by another review of this run: data the run would silently
+    lose. A file name without a readable quarter counts as lost."""
+    lost = []
+    for name in unparsed:
+        q = quarter_from_name(name)
+        if q is None:
+            lost.append(f"{name} (quarter unknown)")
+            continue
+        p = period_of(*q)
+        if p not in rows and not already_have(p):
+            lost.append(f"{name} ({q[0]}-Q{q[1]} = {p})")
+    return lost
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -526,19 +658,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--from-dir")
     ap.add_argument("--dump-dir")
+    ap.add_argument("--allow-unparsed", action="store_true")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
     ap.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY"))
     args = ap.parse_args(argv)
 
     log: list[str] = []
+    unparsed: list[str] = []
     try:
-        reviews = load_reviews(args, log)
+        reviews = load_reviews(args, log, unparsed)
     except SelfThrottle:
         if args.github_output:
             with open(args.github_output, "a") as fh:
                 fh.write("changed=false\nchanged_variants=[]\n")
         return 0
     rows = build_rows(reviews, log)
+    lost = lost_quarters(unparsed, rows)
+    for l in lost:
+        log.append(f"new quarter not parsed: {l}"
+                   + (" — ignored (--allow-unparsed)" if args.allow_unparsed else ""))
     newest = max(rows)
     completeness(rows, newest, log, args.force)
     if args.backfill:
@@ -574,6 +712,12 @@ def main(argv: list[str] | None = None) -> int:
                     fh.write(f"- **{k}**: {', '.join(v)}\n")
             for l in log:
                 fh.write(f"- ⚠ {l}\n")
+    if lost and not args.allow_unparsed:
+        print("ERROR: a review of a quarter missing from the CSV could not be parsed: "
+              + "; ".join(lost) + ". Fix the parser (runbook: docs/architecture/"
+              "60-source-south-africa.md §6) or re-run with --allow-unparsed.",
+              file=sys.stderr)
+        return 1
     return 0
 
 
