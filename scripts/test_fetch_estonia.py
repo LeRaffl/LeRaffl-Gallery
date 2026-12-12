@@ -99,7 +99,7 @@ def rec(hdr, **kw):
     ie = next(i for i, c in enumerate(hn) if c.startswith("mootori") and
               ("tüüp" in c or "tyyp" in c))
     ih = next(i for i, c in enumerate(hn) if c.startswith(("hübriid", "hybriid")))
-    ia = next(i for i, c in enumerate(hn) if c in ("arv", "tk") or c.startswith("arv"))
+    ia = next(i for i, c in enumerate(hn) if c in ("arv", "tk") or c.startswith("arvesmaregistreerimise"))
     io = F.owner_col(hn, ia)
     ig = next((i for i, c in enumerate(hn) if "käigukasti" in c or "kaigukasti" in c), None)
     row[ie], row[ih] = kw.get("engine"), kw.get("hybrid")
