@@ -320,6 +320,10 @@ def test_q3_2026_garbled_text_layer_is_repaired():
 
 
 def test_unparsable_review_is_recorded():
+    import shutil
+    if not shutil.which("pdftotext"):  # tests.yml and fetch-south-africa.yml install it
+        print("SKIP test_unparsable_review_is_recorded: missing pdftotext")
+        return
     log, unparsed = [], []
     rv = f.parse_pdf_blob("20270218-naamsa-4th-Quarter-2026-Review.pdf", b"%PDF-1.4 broken",
                           log, unparsed)
