@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T07:43:44Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Argentina",
+   "flag": "🇦🇷",
+   "slug": "argentina",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Pickups · 4 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Pickups"
+   ],
+   "source": "DNRPA",
+   "commit": "fb3e3a21d087"
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T04:38:06Z",
    "type": "data",
    "kind": "data",
@@ -1212,26 +1231,6 @@
     "Whole"
    ],
    "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Czechia",
-   "flag": "🇨🇿",
-   "slug": "czechia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans, Trucks, Buses · 1 earlier period revised",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "RSV (dataovozidlech.cz)",
    "commit": "174f82362cff"
   }
  ]

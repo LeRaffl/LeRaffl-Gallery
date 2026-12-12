@@ -57,7 +57,7 @@ Japan,JP,Whole,whole,New Cars,New Cars,55,0.043483,2026-11,Nov 2026,false,0.0033
 Croatia,HR,Whole,whole,New Cars,New Cars,56,0.041407,2026-10,Oct 2026,true,-0.000232,0.025488,false,,false,,"National registrations, aggregated by ACEA"
 Paraguay,PY,Whole,whole,New Cars,New Cars,57,0.040077,2026-11,Nov 2026,false,0.000756,0.014604,false,,false,,"SOFIA, the customs declaration system of the Dirección Nacional de Ingresos Tributarios (DNIT)"
 Chile,CL,Whole,whole,New Cars,New Cars,58,0.032656,2026-10,Oct 2026,true,0.001479,0.014564,false,,false,,ANAC — Asociación Nacional Automotriz de Chile
-Argentina,AR,Whole,whole,New Cars,New Cars,59,0.019015,2026-10,Oct 2026,true,0.001626,0.01703,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
+Argentina,AR,Whole,whole,New Cars,New Cars,59,0.020037,2026-11,Nov 2026,false,0.001022,0.017599,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 Peru,PE,Whole,whole,New Cars,New Cars,60,0.004544,2026-10,Oct 2026,true,2.9e-05,-1.8e-05,false,,false,,"SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP"
 South Africa,ZA,Whole,whole,New Cars,New Cars,61,0.003815,2026-05,May 2026,true,,0.001853,false,,false,,"naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto"
 Switzerland,CH,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,1,0.056929,2026-11,Nov 2026,false,0.001078,0.007017,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
@@ -131,7 +131,7 @@ Finland,FI,Industry,industry,New Company Cars,New Company Cars,3,0.530543,2026-1
 Latvia,LV,Industry,industry,New Company Cars,New Company Cars,4,0.090079,2026-10,Oct 2026,true,0.006441,0.023486,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
 Ukraine,UA,Industry,industry,New Company Cars,New Company Cars,5,0.08326,2026-08,Aug 2026,true,0.000437,0.027434,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
 Estonia,EE,Industry,industry,New Company Cars,New Company Cars,6,0.069914,2026-09,Sep 2026,true,0.004619,0.016582,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Argentina,AR,Industry,industry,New Company Cars,New Company Cars,7,0.026323,2026-10,Oct 2026,true,0.002282,0.020187,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
+Argentina,AR,Industry,industry,New Company Cars,New Company Cars,7,0.027874,2026-11,Nov 2026,false,0.001551,0.021067,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 Spain,ES,NonRental,nonrental,New Non-rental Cars,New Non-rental Cars,1,0.16704,2026-11,Nov 2026,false,0.01096,0.05641,false,,false,,DGT — Dirección General de Tráfico
 Italy,IT,NonRental,nonrental,New Non-rental Cars,New Non-rental Cars,2,0.089009,2026-11,Nov 2026,false,-0.005808,0.033026,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
 Canada,CA,Pickups,pickups,New Pickups,New Pickups,1,0.025321,2026-05,May 2026,false,,-0.018311,false,,false,,Statistics Canada — cube 20-10-0025
@@ -141,7 +141,7 @@ Ukraine,UA,Private,private,New Private Cars,New Private Cars,3,0.28918,2026-08,A
 Latvia,LV,Private,private,New Private Cars,New Private Cars,4,0.140451,2026-10,Oct 2026,true,0.021795,0.05862,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
 Belgium,BE,Private,private,New Private Cars,New Private Cars,5,0.127012,2026-11,Nov 2026,false,0.005344,0.037087,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Estonia,EE,Private,private,New Private Cars,New Private Cars,6,0.082941,2026-09,Sep 2026,true,0.004332,0.037135,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Argentina,AR,Private,private,New Private Cars,New Private Cars,7,0.017959,2026-10,Oct 2026,true,0.001541,0.016514,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
+Argentina,AR,Private,private,New Private Cars,New Private Cars,7,0.018908,2026-11,Nov 2026,false,0.000949,0.017038,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 Italy,IT,Rental,rental,New Rental Cars,New Rental Cars,1,0.057962,2026-11,Nov 2026,false,0.001378,-0.004122,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
 Spain,ES,Rental,rental,New Rental Cars,New Rental Cars,2,0.038827,2026-11,Nov 2026,false,-0.000919,-0.005482,false,,false,,DGT — Dirección General de Tráfico
 Austria,AT,Resale,resale,Used Cars (all registrations),Used Cars (all registrations),1,0.058675,2026-10,Oct 2026,false,0.002113,0.01777,false,,false,,Statistik Austria

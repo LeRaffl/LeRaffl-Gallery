@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-12T04:45:45Z
+generated_at: 2026-12-12T07:50:14Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -72,7 +72,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 56 | Croatia | HR | 0.0414 | Oct 2026 | yes | -0.0002 | 0.0255 | National registrations, aggregated by ACEA |
 | 57 | Paraguay | PY | 0.0401 | Nov 2026 |  | 0.0008 | 0.0146 | SOFIA, the customs declaration system of the Dirección Nacional de Ingresos Tributarios (DNIT) |
 | 58 | Chile | CL | 0.0327 | Oct 2026 | yes | 0.0015 | 0.0146 | ANAC — Asociación Nacional Automotriz de Chile |
-| 59 | Argentina | AR | 0.0190 | Oct 2026 | yes | 0.0016 | 0.0170 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
+| 59 | Argentina | AR | 0.0200 | Nov 2026 |  | 0.0010 | 0.0176 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
 | 60 | Peru | PE | 0.0045 | Oct 2026 | yes | 0.0000 | -0.0000 | SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP |
 | 61 | South Africa | ZA | 0.0038 | May 2026 | yes |  | 0.0019 | naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto |
 
@@ -171,7 +171,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 4 | Latvia | LV | 0.0901 | Oct 2026 | yes | 0.0064 | 0.0235 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Ukraine | UA | 0.0833 | Aug 2026 | yes | 0.0004 | 0.0274 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
 | 6 | Estonia | EE | 0.0699 | Sep 2026 | yes | 0.0046 | 0.0166 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 7 | Argentina | AR | 0.0263 | Oct 2026 | yes | 0.0023 | 0.0202 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
+| 7 | Argentina | AR | 0.0279 | Nov 2026 |  | 0.0016 | 0.0211 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
 
 ## New Non-rental Cars
 
@@ -196,7 +196,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 4 | Latvia | LV | 0.1405 | Oct 2026 | yes | 0.0218 | 0.0586 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Belgium | BE | 0.1270 | Nov 2026 |  | 0.0053 | 0.0371 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 6 | Estonia | EE | 0.0829 | Sep 2026 | yes | 0.0043 | 0.0371 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 7 | Argentina | AR | 0.0180 | Oct 2026 | yes | 0.0015 | 0.0165 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
+| 7 | Argentina | AR | 0.0189 | Nov 2026 |  | 0.0009 | 0.0170 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
 
 ## New Rental Cars
 
