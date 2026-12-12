@@ -139,6 +139,16 @@ VARIANTS = {
 }
 
 
+# Source note stamped on a row that has no note yet. The Whole variant has
+# always carried it (the 37 StatCan-derived rows in data/Canada.csv); Pickups
+# and Vans rows have never had a note, so they stay empty. A note already in the
+# CSV (e.g. the "passenger cars only" legacy text) is never overwritten.
+DEFAULT_NOTES = {
+    "Whole": "Passenger cars + Multi-purpose vehicles (SUVs/crossovers) = EU M1 "
+             "(StatCan cube 20-10-0025)",
+}
+
+
 def variant_csv_path(variant: str) -> str:
     """Whole lives in data/Canada.csv; other variants in data/Canada_<V>.csv."""
     if variant == "Whole":
@@ -388,7 +398,7 @@ def collect_rows(session: requests.Session, product_id: int,
             "source": SOURCE,
             **{c: cols[c] for c in VALUE_COLUMNS},
             "TOTAL": total,
-            "notes": "",
+            "notes": DEFAULT_NOTES.get(variant, ""),
         }
     return rows
 
@@ -421,8 +431,9 @@ def upsert_csv(csv_path: str, new_rows: dict) -> tuple[int, int]:
                         f"  WARNING {variant} {period} {col}: existing={old_val:.0f}, "
                         f"new={new_val:.0f} — diff >50%, please verify"
                     )
-            if not new_row.get("notes"):
-                new_row["notes"] = old.get("notes", "")
+            # A note already in the CSV always wins over the fetcher's default.
+            if old.get("notes"):
+                new_row["notes"] = old["notes"]
             existing[key] = {**old, **new_row}
             updated += 1
 
