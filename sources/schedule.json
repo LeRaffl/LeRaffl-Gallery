@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:45:29Z",
+ "generated": "2026-12-12T19:57:47Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -2408,7 +2408,7 @@
     ],
     "workflow": ".github/workflows/fetch-latvia.yml"
    },
-   "last_render": "2026-11-25",
+   "last_render": "2026-12-12",
    "flag": "🇱🇻",
    "variants": [
     {
