@@ -21,6 +21,7 @@ here is ever read by a fetcher's scheduled run.
 | `colombia/fenalco_blog_gremial-4.html` | FENALCO gremial-4 blog index (lists the monthly car and motorcycle reports) | `scripts/test_fetch_colombia.py` (`test_fenalco_*`) |
 | `colombia/andi_noticias.html`, `colombia/andi_noticia_18083.html`, `colombia/andi_noticia_18084.html` | ANDI press-note listing; the Aug-2026 car note (boletín embedded as iframe) and the motorcycle note beside it | `scripts/test_fetch_colombia.py` (`test_andi_news_*`, `test_resolve_bulletin_tries_press_notes_before_guessing`) |
 | `vietnam/vama-cover-2026-09.pdf`, `vietnam/vama-detail-2026-09.pdf` | VAMA cover letter (total industry, members' PC / BEV / Hybrid subtotals) and Detail sheet (member models), September 2026 | `scripts/test_fetch_vietnam.py`; [64-source-vietnam.md](../../docs/architecture/64-source-vietnam.md) |
+| `south_africa/20261112-Q3-2026-naamsa-review-pages-6-7.pdf` | pages 6-7 of the naamsa Q3-2026 Quarterly Review (section 7 sales sentence, NEV table), images stripped; its CID fonts ship wrong ToUnicode maps, so the plain text layer is garbled | `scripts/test_fetch_south_africa.py` (`test_q3_2026_garbled_text_layer_is_repaired`); [60-source-south-africa.md](../../docs/architecture/60-source-south-africa.md) §6 |
 
 All were uploaded by the maintainer (`Add files via upload`) while the dev
 sandbox could not reach the source, and moved here from `data/` in 2026-10 (the `greece/` files were mirrored
