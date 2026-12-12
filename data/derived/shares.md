@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-12T19:27:33Z
+generated_at: 2026-12-12T19:29:51Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -48,9 +48,9 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 32 | Israel | IL | 0.1391 | Nov 2026 |  | 0.0032 | -0.0665 | Ministry of Transport and Road Safety — vehicle licensing database |
 | 33 | Albania † | AL | 0.1295 | Nov 2026 |  | 0.0055 | 0.0657 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 34 | Ecuador | EC | 0.1259 | Nov 2026 |  | 0.0079 | 0.0781 | SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration) |
-| 35 | Spain | ES | 0.1208 | Nov 2026 |  | 0.0068 | 0.0342 | DGT — Dirección General de Tráfico |
-| 36 | Taiwan | TW | 0.1152 | Oct 2026 | yes | 0.0037 | 0.0314 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
-| 37 | Latvia | LV | 0.1104 | Oct 2026 | yes | 0.0129 | 0.0380 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 35 | Latvia | LV | 0.1233 | Nov 2026 |  | 0.0130 | 0.0526 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 36 | Spain | ES | 0.1208 | Nov 2026 |  | 0.0068 | 0.0342 | DGT — Dirección General de Tráfico |
+| 37 | Taiwan | TW | 0.1152 | Oct 2026 | yes | 0.0037 | 0.0314 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 38 | Cyprus | CY | 0.1066 | Oct 2026 | yes | -0.0000 | 0.0048 | National registrations, aggregated by ACEA |
 | 39 | Hungary | HU | 0.0955 | Oct 2026 | yes | 0.0010 | 0.0153 | National registrations, aggregated by ACEA |
 | 40 | Lithuania | LT | 0.0917 | Oct 2026 | yes | 0.0047 | 0.0243 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
@@ -108,10 +108,10 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 11 | Estonia | EE | 0.2532 | Nov 2026 |  | -0.0356 | 0.2445 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 12 | Slovenia | SI | 0.2353 | Aug 2026 |  |  | 0.2162 | National registrations, aggregated by ACEA |
 | 13 | Belgium | BE | 0.2313 | Nov 2026 |  | 0.0003 | -0.2707 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
-| 14 | Latvia | LV | 0.2222 | Oct 2026 |  | -0.0217 | -0.0962 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
-| 15 | Greece | GR | 0.2038 | Aug 2026 |  |  | 0.0732 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
-| 16 | Germany | DE | 0.1957 | Aug 2026 |  |  | -0.0576 | KBA — Germany's federal motor-transport authority (the registry) |
-| 17 | Ireland | IE | 0.1771 | Nov 2026 |  | 0.0386 | 0.1169 | SIMI — Society of the Irish Motor Industry |
+| 14 | Greece | GR | 0.2038 | Aug 2026 |  |  | 0.0732 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
+| 15 | Germany | DE | 0.1957 | Aug 2026 |  |  | -0.0576 | KBA — Germany's federal motor-transport authority (the registry) |
+| 16 | Ireland | IE | 0.1771 | Nov 2026 |  | 0.0386 | 0.1169 | SIMI — Society of the Irish Motor Industry |
+| 17 | Latvia | LV | 0.1698 | Nov 2026 |  | -0.0524 | -0.2105 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 18 | Slovakia | SK | 0.1597 | Aug 2026 |  |  | 0.1597 | National registrations, aggregated by ACEA |
 | 19 | Poland | PL | 0.1552 | Feb 2026 | yes |  | 0.0686 | PZPM — Polish Automotive Industry Association (CEP register) |
 | 20 | France | FR | 0.1293 | Aug 2026 |  |  | 0.0225 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
@@ -156,7 +156,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 27 | Taiwan | TW | 0.0021 | Oct 2026 |  | -0.0006 | -0.0006 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 28 | Albania † | AL | 0.0021 | Dec 2024 | yes | -0.0000 | 0.0021 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 29 | Slovenia | SI | 0.0017 | Aug 2026 |  |  | -0.0039 | National registrations, aggregated by ACEA |
-| 30 | Latvia | LV | 0.0014 | Oct 2026 |  | -0.0016 | -0.0020 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 30 | Latvia | LV | 0.0014 | Nov 2026 |  | 0.0000 | -0.0020 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 31 | Bulgaria | BG | 0.0008 | Aug 2026 |  |  | 0.0000 | National registrations, aggregated by ACEA |
 | 32 | Lithuania | LT | 0.0002 | Aug 2026 |  |  | -0.0002 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 33 | Cyprus | CY | 0.0000 | Aug 2026 |  |  | 0.0000 | National registrations, aggregated by ACEA |
@@ -168,7 +168,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 1 | Belgium | BE | 0.6225 | Nov 2026 |  | 0.0083 | 0.0863 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 2 | Denmark | DK | 0.5805 | Nov 2026 |  | 0.0239 | 0.1856 | Danmarks Statistik / Motorregistret |
 | 3 | Finland | FI | 0.5305 | Nov 2026 |  | 0.0088 | 0.1402 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
-| 4 | Latvia | LV | 0.0901 | Oct 2026 | yes | 0.0064 | 0.0235 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 4 | Latvia | LV | 0.0976 | Nov 2026 |  | 0.0075 | 0.0320 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Ukraine | UA | 0.0833 | Aug 2026 | yes | 0.0004 | 0.0274 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
 | 6 | Estonia | EE | 0.0788 | Nov 2026 |  | 0.0046 | 0.0207 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 7 | Argentina | AR | 0.0279 | Nov 2026 |  | 0.0016 | 0.0211 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
@@ -193,7 +193,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 1 | Denmark | DK | 0.9577 | Nov 2026 |  | 0.0062 | 0.1159 | Danmarks Statistik / Motorregistret |
 | 2 | Finland | FI | 0.5089 | Nov 2026 |  | 0.0224 | 0.1776 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
 | 3 | Ukraine | UA | 0.2892 | Aug 2026 | yes | -0.0166 | 0.0476 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
-| 4 | Latvia | LV | 0.1405 | Oct 2026 | yes | 0.0218 | 0.0586 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 4 | Latvia | LV | 0.1593 | Nov 2026 |  | 0.0188 | 0.0802 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Belgium | BE | 0.1270 | Nov 2026 |  | 0.0053 | 0.0371 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 6 | Estonia | EE | 0.0962 | Nov 2026 |  | 0.0080 | 0.0459 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 7 | Argentina | AR | 0.0189 | Nov 2026 |  | 0.0009 | 0.0170 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
@@ -218,7 +218,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 1 | Ukraine | UA | 0.2392 | Aug 2026 | yes | -0.0067 | 0.0204 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
 | 2 | Estonia | EE | 0.1128 | Nov 2026 |  | 0.0020 | 0.0075 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 3 | Switzerland | CH | 0.1054 | Nov 2026 |  | 0.0024 | 0.0221 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
-| 4 | Latvia | LV | 0.0990 | Oct 2026 | yes | 0.0070 | 0.0205 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 4 | Latvia | LV | 0.1048 | Nov 2026 |  | 0.0058 | 0.0268 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Czechia | CZ | 0.0839 | Nov 2026 |  | 0.0024 | 0.0274 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 6 | Netherlands | NL | 0.0792 | Oct 2026 | yes | 0.0069 | 0.0388 | RDW — Rijksdienst voor het Wegverkeer |
 | 7 | Lithuania | LT | 0.0422 | Oct 2026 | yes | 0.0012 | 0.0127 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
@@ -254,7 +254,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 22 | Spain | ES | 0.0629 | Nov 2026 |  | -0.0001 | 0.0067 | DGT — Dirección General de Tráfico |
 | 23 | Ireland | IE | 0.0614 | Nov 2026 |  | -0.0035 | 0.0017 | SIMI — Society of the Irish Motor Industry |
 | 24 | Croatia | HR | 0.0556 | Aug 2026 |  |  | 0.0438 | National registrations, aggregated by ACEA |
-| 25 | Latvia | LV | 0.0533 | Oct 2026 |  | -0.0014 | -0.0020 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
+| 25 | Latvia | LV | 0.0528 | Nov 2026 |  | -0.0005 | -0.0085 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 26 | Bulgaria | BG | 0.0469 | Aug 2026 |  |  | 0.0165 | National registrations, aggregated by ACEA |
 | 27 | Poland | PL | 0.0450 | Feb 2026 | yes |  | 0.0168 | PZPM — Polish Automotive Industry Association (CEP register) |
 | 28 | Canada | CA | 0.0448 | May 2026 | yes |  | 0.0179 | Statistics Canada — cube 20-10-0025 |

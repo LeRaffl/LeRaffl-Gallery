@@ -342,14 +342,14 @@
  },
  "Latvia": {
   "data_file": "data/Latvia.csv",
-  "delta": 3.8,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 5.3,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.0,
+  "share": 12.3,
   "slug": "latvia",
   "source": "Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)",
   "source_url": "https://www.csdd.lv/transportlidzekli/transportlidzeklu-ikmenesa-dati",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Lithuania": {
   "data_file": "data/Lithuania.csv",

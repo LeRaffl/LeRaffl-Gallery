@@ -4,6 +4,28 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:26:19Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Latvia",
+   "flag": "🇱🇻",
+   "slug": "latvia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Used, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "CSDD",
+   "commit": "88ec3e10374c"
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:26:16Z",
    "type": "site",
    "kind": "site",
@@ -1174,18 +1196,6 @@
    ],
    "source": "ANAC",
    "commit": "8023b6c9a43c"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:44:41Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Ukraine fetch now retries portal errors and warns when MIA stops updating, as it has since 1 September.",
-   "title": "fix(ukraine): retry package_show on 403/5xx, warn on a stale MIA source, poll the whole month",
-   "pr": 503,
-   "prs": [
-    503
-   ]
   }
  ]
 }
