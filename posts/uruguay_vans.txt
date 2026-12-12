@@ -1,9 +1,9 @@
-🇺🇾 Uruguay (Vans) - October 26 - BEV Trajectory
-11.6% BEV
+🇺🇾 Uruguay (Vans) - November 26 - BEV Trajectory
+11.4% BEV
 1.0% PHEV
-87.4% ICE (of which 0.7%p were HEV)
+87.6% ICE (of which 1.4%p were HEV)
 
 Trailing 12 months are:
-7.1% BEV
-0.7% PHEV
-92.3% ICE (of which 1.5%p were HEV)
+8.1% BEV
+0.8% PHEV
+91.1% ICE (of which 1.5%p were HEV)

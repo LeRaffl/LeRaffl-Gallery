@@ -181,9 +181,9 @@ would need an invented split — not done. No own classification is applied.
 |---|---|
 | 2021-06, 2022-06 (yearly) | NEV years from the reviews' annual columns; TOTAL 2022 = 529,556 (Flash Report Summary Dec 2023, "Dec 2022 YTD"), TOTAL 2021 = 464,322 (sum of the four segment histories in Flash Report Standard Dec 2025). Written by `--backfill` only (`BOOTSTRAP_ROWS`). |
 | 2023-02 … 2023-11 | year-ago columns of the 2024-Q1 … 2024-Q4 reviews |
-| 2024-02 … 2026-05 | the reviews 2024-Q1 … 2026-Q2 (newest restatement wins) |
+| 2024-02 … 2026-08 | the reviews 2024-Q1 … 2026-Q3 (newest restatement wins; the 2026-Q3 review is read after rebuilding its font ToUnicode maps, §6) |
 
-16 rows — below the 24 rows `R/build_backtest.R` needs, so South Africa is in
+17 rows — below the 24 rows `R/build_backtest.R` needs, so South Africa is in
 no Time-lapse month yet; it will enter by itself once the series is long enough.
 
 ## 5. Governance
@@ -195,7 +195,7 @@ no Time-lapse month yet; it will enter by itself once the series is long enough.
 | Completeness | newest total < 75% of the year-ago quarter aborts (`--force` overrides), < 90% warns |
 | Foreign rows | a row with another `source` is never overwritten without `--force` |
 | Restatements | rows from `naamsa.net` are overwritten by a newer review and listed as `updated` |
-| Unknown layout | a review the parser cannot read is listed in the summary; the run fails only if none can be read |
+| Unknown layout | a review the parser cannot read is first re-read with its font ToUnicode maps rebuilt from the embedded fonts (`repair_tounicode()`); if it still fails it is listed in the summary, and when its quarter is not in the CSV yet the run exits 1 (red) after writing the summary — dispatch with `allow_unparsed` to accept the gap. Older unreadable reviews of quarters already in the CSV are only listed |
 
 Cross-check against naamsa's own sentences: 2026-Q2 NEV share 5.62% (naamsa
 "5,6%"); 2025 NEVs 16,716 = 2.80% of 596,818 (naamsa "2,8%").
@@ -205,7 +205,8 @@ Cross-check against naamsa's own sentences: 2026-Q2 NEV share 5.62% (naamsa
 | Symptom | Likely cause | Action |
 |---|---|---|
 | "naamsa media library lists no quarterly review" | WordPress search changed / blocked | open the media API URL above in a browser; adjust `list_reviews()` search terms |
-| a review "not parsed (section-7 sales sentence not found)" | wording changed | add the new phrasing to `SALES_RE` and a test case |
+| a review "not parsed (section-7 sales sentence not found)" | wording changed, or a broken text layer | the fetcher already retries once with the font ToUnicode maps rebuilt from the embedded fonts (Q3-2026 review: digits read as letters, "126,363" -> "vwmfbmb"). If the note says "after rebuilding … ToUnicode map(s)", the wording changed: add the new phrasing to `SALES_RE` and a test case (Q3-2026 added "third-quarter" with a hyphen) |
+| the fetch step is red: "a review of a quarter missing from the CSV could not be parsed" | a new review the parser cannot read (since 2026-12 this fails the run instead of being skipped) | read the PDF and fix the parser; to accept the gap for now, dispatch with `allow_unparsed` (the quarter stays missing until a later run parses it) |
 | "NEV year header not found" | new header layout | extend the header search in `parse_review()`; add the layout to the tests (two layouts covered: `2020 …`, `FY2020 …`, `Year 2020 …`) |
 | "quarters differ from the annual column … kept as published" | a restated year or a new print error | compare with the PDF; if it is a print error of a new kind, extend `reconcile()` |
 | completeness guard fired | partial or wrong review | read the PDF; re-run with `force` only if the drop is real |

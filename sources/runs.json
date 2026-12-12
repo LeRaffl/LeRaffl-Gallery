@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T07:49:37Z",
+ "generated": "2026-12-12T19:24:03Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9187,11 +9187,67 @@
   },
   {
    "date": "2026-12-12",
+   "label": "Germany",
+   "base": "Germany",
+   "slug": "germany",
+   "period": "2026-11",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-12",
    "label": "Greece",
    "base": "Greece",
    "slug": "greece",
    "period": "2026-11",
    "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Singapore",
+   "base": "Singapore",
+   "slug": "singapore",
+   "period": "2026-10",
+   "flag": "🇸🇬"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Türkiye",
+   "base": "Türkiye",
+   "slug": "tuerkiye",
+   "period": "2026-10",
+   "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay",
+   "base": "Uruguay",
+   "slug": "uruguay",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Buses)",
+   "base": "Uruguay",
+   "slug": "uruguay_buses",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (HDV)",
+   "base": "Uruguay",
+   "slug": "uruguay_hdv",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Vans)",
+   "base": "Uruguay",
+   "slug": "uruguay_vans",
+   "period": "2026-11",
+   "flag": "🇺🇾"
   }
  ]
 }

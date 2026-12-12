@@ -390,6 +390,7 @@ Shell: `git pull` first).
 | `403 host not allowed: datnes.csdd.lv` | the deployed relay predates the Pydio host | add `datnes.csdd.lv` to `ALLOW_HOSTS` and `STREAM_HOSTS`, redeploy Cloud Run, do not rotate `RELAY_TOKEN` |
 | `500` on the cars download | the 70 MB workbook in one response, over Cloud Run's 32 MiB HTTP/1 cap | the fetcher reads it in 8 MiB ranges; the relay must forward `Range` (redeploy, do not rotate the token) |
 | `Pydio page has no PRELOG_USER` / `expected one xlsx` | CSDD changed the public-link page | open the cars link; the boot JSON and the single `.xlsx` in the share are the contract |
+| `Pydio link has no public hash` | CSDD changed the form of the share link | the link id is the single path segment after `/public/`: a hex hash, or since December 2026 a custom label (`/public/vieglieautomobilim1`); `pydio_hash()` takes letters, digits, `_` and `-` and refuses anything with a further path |
 | `not an XLSX` | an HTML error page or a block | rerun; check the URL by hand |
 | `cross-check failed — first-registered passenger cars` | a partial file, or a restatement | compare with the headline table by hand; `force` if the records are right |
 | `::warning New value … fuel X` / `keeper X` / `status X` | a new register value | decide the mapping in `FUEL_CLASS` / `STATUS_*` / `KEEPER_*`, add a test |

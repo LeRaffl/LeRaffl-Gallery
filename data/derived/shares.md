@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-12T07:50:14Z
+generated_at: 2026-12-12T19:24:47Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -21,7 +21,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 5 | Singapore | SG | 0.6018 | Oct 2026 | yes | 0.0049 | 0.1762 | LTA — Land Transport Authority |
 | 6 | Iceland | IS | 0.5548 | Oct 2026 | yes | 0.0359 | 0.1872 | National registrations, aggregated by ACEA |
 | 7 | Finland | FI | 0.5190 | Nov 2026 |  | 0.0161 | 0.1594 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
-| 8 | Uruguay | UY | 0.4689 | Oct 2026 | yes | 0.0199 | 0.2111 | ACAU — Asociación del Comercio Automotor del Uruguay |
+| 8 | Uruguay | UY | 0.4944 | Nov 2026 |  | 0.0255 | 0.2248 | ACAU — Asociación del Comercio Automotor del Uruguay |
 | 9 | Netherlands | NL | 0.4646 | Oct 2026 | yes | 0.0128 | 0.0859 | RDW — Rijksdienst voor het Wegverkeer |
 | 10 | Vietnam est. | VN | 0.4446 | Sep 2026 | yes | 0.0078 | 0.1146 | VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records |
 | 11 | Sweden | SE | 0.4299 | Nov 2026 |  | 0.0105 | 0.0769 | SCB — Statistics Sweden |

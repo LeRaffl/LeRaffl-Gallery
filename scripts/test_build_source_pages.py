@@ -415,7 +415,7 @@ def test_flyer_page_builds_without_data():
 def test_flyer_offers_pdf_and_png_export():
     """The A4 brief can be saved as a PDF (print dialog) or as a PNG of the
     same white sheet. The toolbar is hidden in print; the PNG script lives
-    next to theme.css and is not on the social card."""
+    next to theme.css and also drives the social card's Download PNG."""
     html = flyer.build_flyer({"country": "Nowhere", "slug": "nowhere"}, [], None, {}, None, None, "t.css")
     assert 'onclick="window.print()"' in html and "Save as PDF" in html
     assert "Download PNG" in html and 'class="fl-png"' in html
@@ -442,12 +442,29 @@ def test_flyer_offers_pdf_and_png_export():
     assert "pinCloneOrigins" in js
     assert "onCloneEachNode" in js
     assert "webkitTransformOrigin" in js
-    # social cards are exported as images; a button would be baked in
+    # Mobile-safe save: a Blob (domToBlob, not a multi-MB data: URL), an
+    # attached <a download>, and a late revoke (iOS Safari reads the blob:
+    # URL after click() returns).
+    assert "domToBlob" in js and "domToPng(" not in js.split("/* The A4 brief")[1]
+    assert "document.body.appendChild(a)" in js
+    assert "URL.revokeObjectURL(url); }, 60000)" in js
+    # Social cards: Download PNG and a viewport meta, but the button bar sits
+    # UNDER the card (outside .sc), so neither the in-page capture (.sc only)
+    # nor the headless 1080x1350 export (export_social_cards.py) bakes it in.
     entries, _ = bsp.collect_entries()
     fm = next(fm for fm, _ in entries if fm.get("country") == "Ireland")
     social = bsp.build_social_page(fm, bsp.load_params(), bsp.flyer_peers(entries, bsp.load_params()))
-    assert "Download PNG" not in social and "flyer-png.js" not in social
+    assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in social
+    assert 'class="sc-png">Download PNG</button>' in social
+    assert 'src="../../assets/flyer-png.js"' in social
+    assert social.index('class="sc-bar"') > social.index('<div class="sc-gen">')
+    assert social.index('class="sc-bar"') > social.index("</footer>\n</div></div></div>")
+    assert "@media print{.sc-bar{display:none!important}}" in social
+    assert 'data-slug="ireland"' in social and 'href="ireland.html"' in social
+    # phones scale the wrapper, never .sc, and only below the card's width
+    assert "s=vw>=w-20?1:vw/w" in social and "z.style.transform" in social
     assert "Save as PDF" not in social
+    assert "downloadSocialPng" in js and '".sc-png"' in js and "scale: 1" in js
 
 
 def test_flyer_qr_compare_and_fractions():

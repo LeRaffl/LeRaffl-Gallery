@@ -646,9 +646,12 @@ def test_netherlands_rdw_top():
     assert units == {("BEV", "TESLA", "MODEL Y"): 2, ("PHEV", "VOLVO", "XC60"): 1,
                      ("PETROL", "TOYOTA", "YARIS"): 1, ("HEV", "TOYOTA", "COROLLA"): 1}
     where = seen[0][1]["$where"]
-    assert "2026-06-01" in where and "2026-07-01" in where and "export_indicator='Nee'" in where
-    # Whole: admitted in the month; Used: admitted before it (a used import)
-    assert "datum_eerste_toelating_dt >= '2026-06-01'" in where
+    assert "2026-06-01" in where and "2026-07-01" in where
+    # Whole (issue #417): admitted on the registration day, Swing's Nieuw, and
+    # the since-exported plates kept (Swing counted them at the month end);
+    # Used: admitted before the registration day (a used import), still here
+    assert "datum_eerste_toelating_dt = datum_eerste_tenaamstelling_in_nederland_dt" in where
+    assert "export_indicator" not in where
     seen.clear()
     fn.rdw_get = fake_get
     try:
@@ -656,8 +659,9 @@ def test_netherlands_rdw_top():
     finally:
         fn.rdw_get = real
     used_where = seen[0][1]["$where"]
-    assert "datum_eerste_toelating_dt < '2026-06-01'" in used_where
+    assert "datum_eerste_toelating_dt < datum_eerste_tenaamstelling_in_nederland_dt" in used_where
     assert "datum_eerste_toelating_dt >= '2026-06-01'" not in used_where
+    assert "export_indicator='Nee'" in used_where
     assert "datum_eerste_tenaamstelling_in_nederland_dt >= '2026-06-01'" in used_where
     # Same fake plates; Used keeps the full hybrid inside petrol, like its CSV.
     assert u_total == total and u_units == {
@@ -940,6 +944,36 @@ def test_opt_in_classes_ice_others():
     monthly = mt.build_top_monthly("X", "S", "2026-08", {"2026-08": (units, 100)}, "u",
                                    extra=("ICE", "OTHERS"))
     assert list(monthly["months"][0]["classes"]) == ["BEV", "ICE", "OTHERS"]
+
+
+def test_store_scope_stamp_and_replace():
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "x_months.json"
+        months = {"2026-01": ({("BEV", "A", "M"): 1}, 10)}
+        assert mt.save_store(path, months, "X", "S") is True
+        assert mt.store_scope(path) is None                            # unstamped, as before
+        assert mt.save_store(path, months, "X", "S", "v2") is True
+        assert mt.store_scope(path) == "v2"
+        assert mt.save_store(path, months, "X", "S", "v2") is False    # byte-stable
+        assert mt.load_store(path) == months                           # the stamp is not a month
+    assert mt.store_scope(Path("/nonexistent/x.json")) is None
+    with tempfile.TemporaryDirectory() as d:
+        saved = mt.MARKET_DIR
+        try:
+            mt.MARKET_DIR = Path(d)
+            mt.save_store(Path(d) / "x_months.json",
+                          {"2025-12": ({("BEV", "A", "OLD"): 5}, 10)}, "X", "S")
+            import contextlib
+            import io
+            with contextlib.redirect_stdout(io.StringIO()):
+                mt.refresh_from_store("X", "S", "u", "x",
+                                      {"2026-01": ({("BEV", "A", "M"): 1}, 10)},
+                                      scope="v2", replace=True)
+            back = mt.load_store(Path(d) / "x_months.json")
+            assert sorted(back) == ["2026-01"]                         # the old scope's month is gone
+            assert mt.store_scope(Path(d) / "x_months.json") == "v2"
+        finally:
+            mt.MARKET_DIR = saved
 
 
 if __name__ == "__main__":

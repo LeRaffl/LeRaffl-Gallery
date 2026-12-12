@@ -263,13 +263,19 @@ def parse_new(rows: list[list]) -> list[dict]:
     """"Uued sõidukid" → [{cat, brand, model, engine, hybrid, owner, n}].
 
     Header names moved over the years ("Mootori tüüp" / "MOOTORI_TYYP",
-    "Hübriidi tüüp" / "HYBRIIDI_TYYP", "Arv" / "tk"). Owner type is found by
+    "Hübriidi tüüp" / "HYBRIIDI_TYYP", "Arv" / "tk" / "Arv (esmaregistreerimise
+    hetkeseisuga)"). Owner type is found by
     name ("Tüüp (isik)", "V.KAS/OM TYYP", 2021 bare "Tüüp"); when the column
     is missing (2026-10 Infoleht), owner is None and Private/Industry stay
     empty for that month — gearbox values must never be read as owner."""
     hi = _header(rows, "kategooria")
     h = [norm(c) for c in rows[hi]]
-    counts = [i for i, c in enumerate(h) if c in ("arv", "tk")]
+    # From the 2026-10 Infoleht the count header reads "Arv (esmaregistreerimise
+    # hetkeseisuga)" ("count as at first registration"; norm() makes it
+    # "arvesmaregistreerimisehetkeseisuga"). Matched by that name, not by a
+    # bare "arv" prefix, which would also take e.g. "Arvutuslik …"; a new
+    # rename then stops the run here instead of reading the wrong column.
+    counts = [i for i, c in enumerate(h) if c in ("arv", "tk") or c.startswith("arvesmaregistreerimise")]
     if not counts:
         raise ValueError("'Uued sõidukid': no count column (Arv / tk)")
     ia = counts[-1]

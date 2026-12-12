@@ -63,17 +63,21 @@ run also keeps the trailing-twelve-month top brands and models per electrified
 class (Whole only; BEV and PHEV, the classes the CSV splits) current, in the
 country-neutral schema of scripts/market_top.py; the source page renders it.
 
-* Scope = the Swing "Personenauto Nieuw" instroom, rebuilt from the records:
-  voertuigsoort Personenauto, first registration in NL in the month AND first
-  admission (datum eerste toelating) in the same month, export_indicator Nee.
+* Scope = the Swing "Personenauto Nieuw" instroom, rebuilt from the records
+  (TOP_SCOPE): voertuigsoort Personenauto, first registration in NL in the
+  month AND first admission (datum eerste toelating) on that same day — one
+  day earlier is Swing's "Occasion import <= 90 dgn" — with the since-exported
+  plates kept (Swing's instroom is a month-end stock mutation, it counted
+  them). Used is the mirror image: admitted before the registration day,
+  export_indicator Nee. Issue #417 / docs 10 section 11b have the evidence.
   That lands within about 1-3 % of the CSV per month (RDW is a live register,
   Swing a snapshot), so each month is checked against data/Netherlands.csv and
   a window deviating by more than 10 % aborts the refresh (market_top.check_scope;
   guarded: a warning, the data commit is unaffected).
 * Class = fuel table 8ys7-d773 keyed by kenteken: BEV = Elektriciteit only;
-  PHEV = a row with klasse_hybride_elektrisch_voertuig OVC-HEV. Full hybrids
-  stay unsplit like in the CSV; fuel-cell cars count as OTHERS there and are
-  not ranked.
+  PHEV = a row with klasse_hybride_elektrisch_voertuig OVC-HEV; for Whole HEV
+  = NOVC-HEV (split out of petrol like the CSV), for Used full hybrids stay in
+  petrol; fuel-cell cars count as OTHERS there and are not ranked.
 * The fuel table cannot be joined server-side, so the fuels of a month are read
   in batches of FUEL_BATCH plates (about one minute per month). Months are kept
   in market/netherlands_months.json (the month store of market_top.py), so a
@@ -583,11 +587,30 @@ _TOP_UNIT_TAIL = ("brand = RDW 'merk'; model = RDW 'handelsbenaming' with the "
                   "brand prefix, engine / power / trim codes removed — see "
                   "display_model in scripts/fetch_netherlands.py)")
 TOP_UNITS = {
-    "Whole": "first registrations (" + _TOP_UNIT_TAIL,
+    "Whole": ("first registrations (first admission on the day of the first "
+              "Dutch registration, cars exported since included; " + _TOP_UNIT_TAIL),
     "Used": ("imported used cars at their first Dutch registration (admitted "
-             "before the month it was registered in; " + _TOP_UNIT_TAIL),
+             "before the day it was registered here; " + _TOP_UNIT_TAIL),
 }
 TOP_UNIT = TOP_UNITS["Whole"]
+# Which register plates the brand tables count, per variant (issue #417).
+# Swing's instroom is a stock mutation ("Mutatie van de voorraad: instroom"):
+# a plate in the stock at the end of its month counts, even if it is exported
+# later. New cars re-exported since are 3% of HEV + petrol but under 1% of the
+# plug-ins, so dropping them (export_indicator = Nee) cost petrol 2.9% against
+# the chart and made the plug-ins look bigger. Whole therefore keeps them; Used
+# does not (with them its classes run 2-3% over the chart, without them within
+# about 1%). Both draw the new/used line on the day, as Swing does.
+TOP_SCOPE = {
+    "Whole": {"exported": None, "same_day": True},
+    "Used": {"exported": False, "same_day": True},
+}
+# Stamped into the month stores; a store counted under another scope is read
+# again in full on the next refresh.
+TOP_SCOPE_ID = {
+    "Whole": "same-day admission, since-exported plates included (2026-12)",
+    "Used": "admitted before the first Dutch registration day, still in the country (2026-12)",
+}
 FUEL_BATCH = 800                  # plates per fuel query (URL limit ~ 1000)
 PAGE = 50000                      # Socrata's maximum page size
 RDW_TRIES = 5
@@ -636,16 +659,30 @@ def next_month(period: str) -> str:
 
 
 def new_car_where(period: str, variant: str = "Whole",
-                  exported: bool | None = False) -> str:
+                  exported: bool | None = False, same_day: bool = False) -> str:
     """Socrata filter for one month's plates.
 
     ``exported=False`` is export_indicator=Nee, the live scope. ``True`` is
     the since-exported plates only. ``None`` keeps both, which is the cohort
     a historical fill uses when stay has drifted off Swing.
+
+    ``same_day`` draws the new/used line the way Swing's Aanvoertype does:
+    Nieuw is first admission ON the day of the first Dutch registration,
+    every earlier admission is an Occasion import (Swing's "<= 90 dgn"
+    bucket starts at one day). The default calendar-month line counts a car
+    admitted abroad on the 3rd and registered here on the 20th as new; those
+    are two thirds PHEV (issue #417, docs 10 section 11b). The brand tables use
+    ``same_day``; the CSV's HEV share keeps the month line it was filled with.
     """
     a, b = f"{period}-01", f"{next_month(period)}-01"
-    admitted = (f"datum_eerste_toelating_dt >= '{a}' and datum_eerste_toelating_dt < '{b}'"
-                if variant == "Whole" else f"datum_eerste_toelating_dt < '{a}'")
+    if same_day:
+        # SoQL compares the two date columns server-side.
+        admitted = ("datum_eerste_toelating_dt = datum_eerste_tenaamstelling_in_nederland_dt"
+                    if variant == "Whole" else
+                    "datum_eerste_toelating_dt < datum_eerste_tenaamstelling_in_nederland_dt")
+    else:
+        admitted = (f"datum_eerste_toelating_dt >= '{a}' and datum_eerste_toelating_dt < '{b}'"
+                    if variant == "Whole" else f"datum_eerste_toelating_dt < '{a}'")
     where = ("voertuigsoort='Personenauto' "
              f"and datum_eerste_tenaamstelling_in_nederland_dt >= '{a}' "
              f"and datum_eerste_tenaamstelling_in_nederland_dt < '{b}' "
@@ -659,18 +696,22 @@ def new_car_where(period: str, variant: str = "Whole",
 
 def fetch_new_cars(session: requests.Session, period: str,
                    variant: str = "Whole",
-                   exported: bool | None = False) -> list[dict]:
+                   exported: bool | None = False,
+                   same_day: bool = False) -> list[dict]:
     """The plates counted for `period`: first NL registration in the month,
     and
 
-    * Whole — first admission in the same month (a new car);
+    * Whole — first admission in the same month (a new car); with
+      ``same_day`` on the same day, Swing's Nieuw;
     * Used  — first admission BEFORE the month (a used import: the car had
-      been admitted, and driven, abroad before it was registered here).
+      been admitted, and driven, abroad before it was registered here); with
+      ``same_day`` before the registration day, Swing's Occasion import.
 
-    ``exported`` defaults to Nee so the brand tables and the live shadow keep
-    the scope market_top already validates.
+    ``exported`` defaults to Nee, the scope the register HEV share uses;
+    the brand tables pass their own (TOP_SCOPE). ``same_day``: see
+    new_car_where.
     """
-    where = new_car_where(period, variant, exported)
+    where = new_car_where(period, variant, exported, same_day)
     rows: list[dict] = []
     while True:
         page = rdw_get(session, RDW_VEHICLES, {
@@ -1232,7 +1273,7 @@ def display_model(merk: str, model: str) -> str:
 def aggregate_month(session: requests.Session, period: str,
                     variant: str = "Whole") -> tuple[dict, int]:
     """({(class, brand, model): n} for BEV/PHEV/PETROL, all cars of the month)."""
-    cars = fetch_new_cars(session, period, variant)
+    cars = fetch_new_cars(session, period, variant, **TOP_SCOPE[variant])
     fuels = fetch_fuels(session, [c["kenteken"] for c in cars])
     units: collections.Counter = collections.Counter()
     for c in cars:
@@ -1255,6 +1296,12 @@ def refresh_top(session: requests.Session | None = None,
         return
     target = max(totals)
     stored = market_top.load_store(store_path)
+    rescope = market_top.store_scope(store_path) != TOP_SCOPE_ID[variant]
+    if stored and rescope:
+        # Counted under an older scope (issue #417): read the window again.
+        print(f"{store_path.name}: counted under another scope, reading the "
+              f"window again ({TOP_SCOPE_ID[variant]}).")
+        stored = {}
     # A month stored before petrol / diesel were counted is read again, and
     # so is a Whole month stored before HEV was split out of petrol.
     need = [p for p in market_top.month_window(target)
@@ -1275,7 +1322,8 @@ def refresh_top(session: requests.Session | None = None,
     market_top.check_scope({p: v[1] for p, v in {**stored, **fresh}.items() if p in window},
                            totals)
     market_top.refresh_from_store("Netherlands", TOP_SOURCE, TOP_UNITS[variant],
-                                  slug, fresh, variant)
+                                  slug, fresh, variant, scope=TOP_SCOPE_ID[variant],
+                                  replace=rescope)
 
 
 def refresh_tops(session: requests.Session | None = None) -> None:

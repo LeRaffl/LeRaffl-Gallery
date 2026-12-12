@@ -650,14 +650,14 @@
  },
  "Uruguay": {
   "data_file": "data/Uruguay.csv",
-  "delta": 21.1,
+  "delta": 22.5,
   "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 46.9,
+  "share": 49.4,
   "slug": "uruguay",
   "source": "ACAU — Asociación del Comercio Automotor del Uruguay",
   "source_url": "https://www.acau.com.uy/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Vietnam": {
   "data_file": "data/Vietnam.csv",
