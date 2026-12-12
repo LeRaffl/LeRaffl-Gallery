@@ -1,0 +1,9 @@
+🇺🇾 Uruguay - November 26 - BEV Trajectory
+59.8% BEV
+4.6% PHEV
+35.6% ICE (of which 6.6%p were HEV)
+
+Trailing 12 months are:
+49.4% BEV
+5.2% PHEV
+45.3% ICE (of which 6.5%p were HEV)

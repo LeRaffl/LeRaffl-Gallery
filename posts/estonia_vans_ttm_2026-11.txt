@@ -1,0 +1,7 @@
+🇪🇪 Estonia (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++2.1pp  BEV   (4.3% → 6.5%)
++0.6pp  PHEV  (0.7% → 1.2%)
++2.3pp  HEV   (1.7% → 4.0%)
+−5.0pp  ICE   (93.3% → 88.3%)

@@ -2,7 +2,7 @@
 
 **Generated, not hand-written** — `python3 scripts/build_series.py` rewrites this file on every build. Items disappear when the rows behind them are fixed, so `git diff` on this file is the progress report. Nothing here is a rendering bug: every entry is a statement about what is in `data/<Country>.csv`, phrased so it can be checked against the file.
 
-**Status:** 61 countries · 7,175 periods drawable · 136 held back · **45 of 61 files cost the chart nothing.**
+**Status:** 61 countries · 7,178 periods drawable · 136 held back · **45 of 61 files cost the chart nothing.**
 
 ---
 
@@ -12,13 +12,11 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 
 ### Japan  ·  costs 96 periods
 
-- [ ] `2025-11` — OTHERS drops to 0 between 57 and 31. The row still closes to `TOTAL`, so no sum check sees it.
 - [ ] **94 rows where `OTHERS` carries more than 80% of `TOTAL`** — the source broke out almost nothing, so there is no mix to stack · 2012-01…2019-10
 - [ ] **2 rows with an exactly-zero combustion side** — only the EV columns were filled and `TOTAL` computed from them · 2019-11…2019-12
 
 ### Singapore  ·  costs 23 periods
 
-- [ ] `2022-12` — HEV drops to 0 between 930 and 776. The row still closes to `TOTAL`, so no sum check sees it.
 - [ ] **No rows for 2019-02…2019-12** — 11 periods the CSV says nothing about.
 - [ ] **6 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 12-month cycle (6 of 12 rows present)) · 2022-01…2022-06
 → *Symptom:* 2 visible gaps in the chart, 17 months (worst 2019-02…2020-12).
@@ -109,7 +107,6 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 ### China
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `ICE`, `TOTAL`** — up to 127 rows, 2010-01…2020-09. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **yearly** on 82 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Croatia
 
@@ -118,22 +115,18 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 ### Cyprus
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `PETROL`, `DIESEL`, `TOTAL`** — up to 24 rows, 2020-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 24 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Estonia
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `PETROL`, `DIESEL`, `OTHERS`, `TOTAL`** — up to 36 rows, 2018-01…2024-02. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 36 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Germany
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`** — up to 26 rows, 2012-01…2014-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 36 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Greece
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `PETROL`, `DIESEL`, `OTHERS`, `TOTAL`** — up to 48 rows, 2018-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 48 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Hungary
 
@@ -143,19 +136,13 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `PETROL`, `DIESEL`, `OTHERS`, `TOTAL`** — up to 12 rows, 2021-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
 
-### Italy
-
-- `time_interval` says **quarterly** on 24 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
-
 ### Japan
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`** — up to 96 rows, 2012-01…2019-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 97 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Lithuania
 
 - A coarse figure is written across finer rows in **`BEV`, `HEV`, `PETROL`, `DIESEL`, `OTHERS`, `TOTAL`** — up to 60 rows, 2017-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 60 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Luxembourg
 
@@ -176,7 +163,6 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 ### Poland
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `DIESEL`** — up to 87 rows, 2011-01…2021-06. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 108 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Portugal
 
@@ -185,23 +171,18 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 ### Romania
 
 - A coarse figure is written across finer rows in **`HEV`, `PETROL`, `DIESEL`, `TOTAL`** — up to 45 rows, 2018-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 26 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Singapore
 
 - A coarse figure is written across finer rows in **`BEV`** — up to 66 rows, 2016-01…2022-06. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **yearly** on 36 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
-- `time_interval` says **quarterly** on 12 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Slovakia
 
 - A coarse figure is written across finer rows in **`BEV`, `PHEV`, `HEV`, `PETROL`, `DIESEL`, `OTHERS`, `TOTAL`** — up to 48 rows, 2018-01…2021-12. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **quarterly** on 48 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ### Türkiye
 
 - A coarse figure is written across finer rows in **`BEV`, `HEV`, `TOTAL`** — up to 36 rows, 2016-01…2022-06. Recovered by summing the cycle; the cycle is then the finest resolution the chart can offer for that span.
-- `time_interval` says **yearly** on 36 rows whose spacing is **monthly**. Nothing reads the label except § 3.2b (a row alone in its cycle), but it misleads every future consumer.
 
 ---
 

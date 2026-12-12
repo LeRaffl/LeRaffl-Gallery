@@ -80,7 +80,9 @@ ACAU revised the workbook twice more in 2026: the July revision retitled it
 "Reporte Mensual Ventas Unificada YYYY" (instead of "COMPILADO YYYY") with
 sheet "UTIL" instead of "UTILITARIO", and a later revision dropped the
 "Unificada" ("Reporte Mensual Ventas YYYY") and re-cased the sheet names to
-title case ("Autos", "SUV", "Minibus", …). Columns, month names and fuel codes
+title case ("Autos", "SUV", "Minibus", …). The December 2026 file is titled
+"PLANILLA COMPILADO YYYY" on the AUTOS sheet only; the other sheets start
+with the column header row, so the title is looked up workbook-wide. Columns, month names and fuel codes
 are unchanged throughout. Sheet names are matched case-insensitively (see
 _resolve_sheet) and all three title markers are accepted, so every 2026
 revision is handled.
@@ -237,6 +239,67 @@ def _resolve_sheet(wb, sheet_name: str) -> str:
         "(per-manufacturer) workbook rather than the 'Compilado' — pass the "
         "Compilado xlsx URL, or omit --url to auto-discover it."
     )
+
+
+def _scan_title(ws) -> tuple[bool, int | None]:
+    """Scan the first 10 rows of a sheet for a title marker and a 20xx year."""
+    has_title = False
+    year_cell = None
+    for row in ws.iter_rows(values_only=True, max_row=10):
+        for c in row:
+            if not isinstance(c, str):
+                continue
+            if any(marker in c.upper() for marker in _TITLE_MARKERS):
+                has_title = True
+            if year_cell is None:
+                m = re.search(r"\b(20\d{2})\b", c)
+                if m:
+                    year_cell = int(m.group(1))
+    return has_title, year_cell
+
+
+def _find_title_header(wb, first_sheet: str) -> tuple[bool, int | None]:
+    """Return (has_title, year) from the workbook's title header.
+
+    Tries the variant's own first sheet, then AUTOS, then the workbook's first
+    worksheet, and uses the first one carrying a title marker (year taken
+    from that same sheet). Older revisions repeated the title on every sheet;
+    since December 2026 only AUTOS has it ("PLANILLA COMPILADO 2026").
+    """
+    candidates = [wb[_resolve_sheet(wb, first_sheet)]]
+    by_upper = {name.upper(): name for name in wb.sheetnames}
+    if "AUTOS" in by_upper:
+        candidates.append(wb[by_upper["AUTOS"]])
+    if wb.worksheets:
+        candidates.append(wb.worksheets[0])
+    for ws in candidates:
+        has_title, year_cell = _scan_title(ws)
+        if has_title:
+            return True, year_cell
+    return False, None
+
+
+def _workbook_fuel_presence(wb) -> set[str]:
+    """Fuel columns with at least one Combustible row on any known sheet.
+
+    The Compilado codes every row with its fuel, so a code that appears
+    anywhere in the workbook is part of that year's breakdown: a sheet with
+    no row of that code (no PHEV bus sold, say) reports zero, not "unknown".
+    Only a code missing from the whole workbook (2024/2025 have no "MHEV") is
+    left empty. A sheet that cannot be read here is skipped; the variant
+    that owns it fails loudly in parse_workbook.
+    """
+    import contextlib
+    present: set[str] = set()
+    for cfg in VARIANT_CONFIG.values():
+        for name in cfg["sheets"]:
+            try:
+                # Quiet: the owning variant's own run prints these warnings.
+                with contextlib.redirect_stdout(io.StringIO()):
+                    present |= parse_sheet(wb[_resolve_sheet(wb, name)])[2]
+            except (RuntimeError, KeyError, IndexError, TypeError, ValueError):
+                continue
+    return present
 
 
 def find_compilado_url(year: int) -> str:
@@ -410,23 +473,15 @@ def parse_workbook(wb_bytes: bytes, year: int, variant: str = "Whole") -> dict[s
 
     # Validate the workbook year. Layouts seen so far: "COMPILADO YYYY" in one
     # cell (early 2026), "Informe Compilado" + " Año 2024" split across two rows
-    # (2024), and "Reporte Mensual Ventas Unificada YYYY" (since July 2026).
-    # We therefore scan all cells in the first 10 rows for (a) a cell containing
-    # any known title marker and (b) a cell containing a 4-digit year,
-    # independently — both must be present somewhere in those rows.
-    first_ws = wb[_resolve_sheet(wb, target_sheets[0])]
-    has_title = False
-    year_cell = None
-    for row in first_ws.iter_rows(values_only=True, max_row=10):
-        for c in row:
-            if not isinstance(c, str):
-                continue
-            if any(marker in c.upper() for marker in _TITLE_MARKERS):
-                has_title = True
-            if year_cell is None:
-                m = re.search(r"\b(20\d{2})\b", c)
-                if m:
-                    year_cell = int(m.group(1))
+    # (2024), "Reporte Mensual Ventas Unificada YYYY" (since July 2026) and
+    # "PLANILLA COMPILADO YYYY" (December 2026). We scan all cells in the
+    # first 10 rows for (a) a cell containing any known title marker and
+    # (b) a cell containing a 4-digit year, independently. The title is a
+    # workbook-level header: since the December 2026 revision only the first
+    # sheet (AUTOS) carries it and the other sheets start straight with the
+    # column header row, so the variant's own sheet is checked first and the
+    # workbook's title sheet is the fallback (see _find_title_header).
+    has_title, year_cell = _find_title_header(wb, target_sheets[0])
     if not has_title:
         raise RuntimeError(
             f"Could not find any of {_TITLE_MARKERS} in the first 10 rows — "
@@ -477,9 +532,10 @@ def parse_workbook(wb_bytes: bytes, year: int, variant: str = "Whole") -> dict[s
     # left out of the CSV row entirely (empty cell) rather than written as
     # 0.0 — "not reported this year" and "reported, value zero" are different
     # facts and the CSV must not conflate them. A column that has at least
-    # one row anywhere (even if that row's value for a given month is 0) is
-    # still a reported 0.0 for that month.
-    missing_cols = set(FUEL_MAP.values()) - combined_present
+    # one row anywhere in the workbook, on any sheet (even if that row's
+    # value for a given month is 0), is a reported 0.0 for this variant too:
+    # the OMNIBUS sheet having no PHEV row means no PHEV bus was sold.
+    missing_cols = set(FUEL_MAP.values()) - (combined_present | _workbook_fuel_presence(wb))
 
     # Build per-month CSV rows; skip months where all fuel values are zero
     # (future months — ACAU pre-fills the year with zeros).

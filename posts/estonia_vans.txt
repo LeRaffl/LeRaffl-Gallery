@@ -1,9 +1,9 @@
-🇪🇪 Estonia (Vans) - October 26 - BEV Trajectory
-2.8% BEV
-8.1% Hybrid
-89.1% ICE
+🇪🇪 Estonia (Vans) - November 26 - BEV Trajectory
+14.8% BEV
+1.4% PHEV
+83.8% ICE (of which 6.9%p were HEV)
 
 Trailing 12 months are:
-5.7% BEV
+6.5% BEV
 1.2% PHEV
-93.1% ICE (of which 3.5%p were HEV)
+92.3% ICE (of which 4.0%p were HEV)

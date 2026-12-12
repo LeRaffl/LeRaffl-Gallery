@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T23:50:41Z",
+ "generated": "2026-12-12T19:29:05Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9160,6 +9160,94 @@
    "slug": "denmark_vans",
    "period": "2026-11",
    "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Argentina",
+   "base": "Argentina",
+   "slug": "argentina",
+   "period": "2026-11",
+   "flag": "🇦🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Argentina (Industry)",
+   "base": "Argentina",
+   "slug": "argentina_industry",
+   "period": "2026-11",
+   "flag": "🇦🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Argentina (Private)",
+   "base": "Argentina",
+   "slug": "argentina_private",
+   "period": "2026-11",
+   "flag": "🇦🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Germany",
+   "base": "Germany",
+   "slug": "germany",
+   "period": "2026-11",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Greece",
+   "base": "Greece",
+   "slug": "greece",
+   "period": "2026-11",
+   "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Singapore",
+   "base": "Singapore",
+   "slug": "singapore",
+   "period": "2026-10",
+   "flag": "🇸🇬"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Türkiye",
+   "base": "Türkiye",
+   "slug": "tuerkiye",
+   "period": "2026-10",
+   "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay",
+   "base": "Uruguay",
+   "slug": "uruguay",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Buses)",
+   "base": "Uruguay",
+   "slug": "uruguay_buses",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (HDV)",
+   "base": "Uruguay",
+   "slug": "uruguay_hdv",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Vans)",
+   "base": "Uruguay",
+   "slug": "uruguay_vans",
+   "period": "2026-11",
+   "flag": "🇺🇾"
   }
  ]
 }
