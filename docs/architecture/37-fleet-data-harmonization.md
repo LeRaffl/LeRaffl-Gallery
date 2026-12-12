@@ -492,6 +492,37 @@ a row to the table above.
 
 ---
 
+## 4d · Sub-annual stock — BUILT for DE, DK, AT, FI (`fleet/fleet_stock_periodic.csv`)
+
+Everything above is annual (stock at 31 Dec). Four offices publish the same split
+more often, so "cars on the road now" can be set against this year's registrations
+without waiting for the year-end. `scripts/fetch_fleet_periodic.py`
+(`.github/workflows/fetch-fleet-periodic.yml`, daily poll on the 10th–25th, no
+render) writes them to one separate file; `fleet_initial.csv` and the Fleet tab are
+untouched, and nothing reads the new file yet.
+
+Schema: `country,variant,period,time_interval,source,` the fuel columns of
+`fleet_initial.csv`, `TOTAL,notes`. `period` is YYYY-MM and names the month the stock
+is counted at the **end** of (KBA "1 October" = 2026-09, as KBA "1 Jan 2026" is year
+2025 in `fleet_initial.csv`); `time_interval` is `monthly` or `quarterly`. Whole
+(M1) only. Every row's fuels must add up to `TOTAL`, else the run fails.
+
+| Country | Source | Cadence | Newest (checked 2026-12-08) | Mapping notes |
+|---|---|---|---|---|
+| Germany | KBA FZ 27.2 (`fz27_YYYYMM.xlsx`, overview page `fz27_b_uebersicht.html`) | quarterly | 1 Oct 2026 | Full split from 2021-07 on; the 2021-01 and 2021-04 workbooks use a wide all-vehicle layout and are skipped. HEV = hybrid minus plug-in (MHEV inside), GAS = LPG + CNG. 1 Jan rows equal FZ 13.2.1. Earlier quarters (2018-07..) exist in FZ 27.9 as BEV/PHEV/HEV/gas only, no petrol/diesel split. |
+| Denmark | Statbank BIL52 (API) | monthly | end of Oct 2026 | "Hybrid/petrol" + "Hybrid/diesel" = plug-in hybrids (within 2 cars of BIL710 "Pluginhybrid"); full hybrids stay in PETROL/DIESEL. From 2011-01. |
+| Austria | Statistik Austria provisional monthly `.ods` (`BestandFahrzeuge<Monat><Jahr>VorlaeufigeDaten.ods`) | monthly | 31 Oct 2026 | From 2024-12. No PHEV split: HEV = both hybrid rows combined. Provisional, a few cars off the final annual figure. |
+| Finland | Traficom PxWeb `040_kanta_tau_104` (trafi2.stat.fi) | quarterly | 30 Sep 2026 | **In traffic** stock, about 3% below the registered stock in `fleet_initial.csv` (StatFin 121d): Dec 2025 BEV 164,705 vs 169,458. Compare within this file only. From 2008Q1. |
+
+Checked and **not** added: Sweden (Trafikanalys: monthly total only, fuel split
+annual), Norway (SSB/OFV annual), Netherlands (CBS annual; RVO dashboard monthly but
+no open file found), New Zealand (MoT monthly fleet is a dashboard behind a bot wall,
+NZTA MVR is a vehicle-level snapshot), Switzerland (BFS annual), France (SDES annual).
+UK DfT VEH0105 is quarterly, newest quarter 2026 Q2; the Q3 2026 release is confirmed
+for 19 January 2027.
+
+---
+
 ## 5 · Status & what's next
 
 **Done (the Germany pilot):**
