@@ -497,10 +497,17 @@ def looks_like_title(text):
     return bool(TITLE_HINT_RE.search(text)) and sum(ch.isdigit() for ch in text) <= 12
 
 
+def mask_figures(text):
+    """Every digit run becomes "#": the public run log may show the shape of
+    a row ("Wholesales ####", "#X# TYPE SALES"), never a figure from the
+    login-protected PDF, not even from a row with few digits."""
+    return re.sub(r"\d+", "#", text)
+
+
 def title_candidates(pdf_bytes, limit=25):
     """Row texts that look like sheet titles (no numbers-only rows), for the
     "no sheet titles found" error: shows what the title line looks like now
-    without dumping the PDF's figures into the log."""
+    without putting any of the PDF's figures into the log (digits masked)."""
     out = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page in pdf.pages:
@@ -508,7 +515,7 @@ def title_candidates(pdf_bytes, limit=25):
             for r in cluster_rows(words):
                 text = r["text"]
                 if looks_like_title(text):
-                    out.append(f"p{page.page_number}: {text[:140]}")
+                    out.append(f"p{page.page_number}: {mask_figures(text)[:140]}")
                     if len(out) >= limit:
                         return out
     return out

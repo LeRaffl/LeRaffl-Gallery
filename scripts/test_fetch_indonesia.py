@@ -239,6 +239,12 @@ def test_looks_like_title_keeps_titles_drops_data_rows():
     assert fi.looks_like_title("MODEL CC FUEL PS/HP SEATER SPEED DOOR WHEELS JAN FEB MAR")
     assert not fi.looks_like_title("AVANZA 1.5 G CVT 1496 G 106 7 5 4 4X2 1 234 1 456 1 789 2 001 1 876")
     assert not fi.looks_like_title("ROW WITHOUT ANY KEYWORD")
+    # A bus row with few sales passes the digit cap, so the printed text is
+    # always masked: the shape stays readable, no figure reaches the log.
+    assert fi.looks_like_title("HINO BUS 5 2 1")
+    assert fi.mask_figures("HINO BUS 5 2 1") == "HINO BUS # # #"
+    assert fi.mask_figures("SEDAN TYPE SALES `JAN-NOV 2026") == "SEDAN TYPE SALES `JAN-NOV #"
+    assert fi.mask_figures("4X2 TYPE SALES") == "#X# TYPE SALES"
 
 
 def main():
@@ -251,4 +257,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
