@@ -1,6 +1,6 @@
 🇱🇻 Latvia (Vans) - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-−0.2pp  BEV   (5.5% → 5.3%)
-+2.3pp  PHEV  (0.2% → 2.5%)
-−2.1pp  ICE   (94.2% → 92.1%)
+Dec24–Nov25  vs  Dec25–Nov26
+−0.8pp  BEV   (6.1% → 5.3%)
++2.0pp  PHEV  (0.5% → 2.5%)
+−1.1pp  ICE   (93.3% → 92.2%)
