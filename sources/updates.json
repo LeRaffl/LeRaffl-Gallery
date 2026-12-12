@@ -4,6 +4,66 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:23:24Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Netherlands brand tables now count new cars the same way as the chart's source.",
+   "title": "fix(netherlands): align brand-table scope with Swing (same-day admission, keep exports)",
+   "pr": 574,
+   "prs": [
+    574
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:23:21Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Vietnam fetcher now retries months that are still incomplete.",
+   "title": "fix(vietnam): retry incomplete earlier months and find TC Group releases via the RSS feed",
+   "pr": 573,
+   "prs": [
+    573
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:23:18Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Colombia's source page now shows the top brands and models of electric and hybrid cars.",
+   "title": "feat(colombia): brand/model tables from the FENALCO/ANDI EV & hybrid bulletin",
+   "pr": 572,
+   "prs": [
+    572
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:22:59Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Latvia source can be read again.",
+   "title": "fix(latvia): accept a custom Pydio link label as the public link id",
+   "pr": 565,
+   "prs": [
+    565
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:22:56Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Estonia source can be read again.",
+   "title": "fix(estonia): accept the renamed count column \"Arv (esmaregistreerimise hetkeseisuga)\"",
+   "pr": 563,
+   "prs": [
+    563
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:08:03Z",
    "type": "data",
    "kind": "data",
@@ -1121,91 +1181,6 @@
    "pr": 502,
    "prs": [
     502
-   ]
-  },
-  {
-   "date": "2026-11-27",
-   "time": "2026-11-27T21:15:40+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "Indonesia",
-   "flag": "🇮🇩",
-   "slug": "indonesia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Pickups, Trucks, Buses · 36 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Pickups",
-    "HDV",
-    "Buses"
-   ],
-   "source": "",
-   "commit": "2b0b6aa8a97d",
-   "pr": 495
-  },
-  {
-   "date": "2026-11-27",
-   "time": "2026-11-27T21:12:10Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Gallery cards now mark countries whose series include used imports, and chart titles name the vehicle class.",
-   "title": "Mark countries whose Whole includes used imports",
-   "pr": 416,
-   "prs": [
-    416,
-    496
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "time": "2026-11-26T14:29:48Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Thailand",
-   "flag": "🇹🇭",
-   "slug": "thailand",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Trucks, Buses, 3-Wheelers",
-   "variants": [
-    "Whole",
-    "HDV",
-    "Buses",
-    "3-Wheelers"
-   ],
-   "source": "aiu.thaiauto.or.th (veh_reg_fuel)",
-   "commit": "30ee0f6a2a84"
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T18:13:41Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Nepal",
-   "flag": "🇳🇵",
-   "slug": "nepal",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, 3-Wheelers",
-   "variants": [
-    "Whole",
-    "3-Wheelers"
-   ],
-   "source": "customs.gov.np (FTS)",
-   "commit": "33fb144f5960"
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T17:40:24Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a one-page A4 brief per country and region, with a ranked list of BEV makers, previous and next buttons and a PNG download.",
-   "title": "feat(briefs): Download PNG of the A4 sheet, next to Save as PDF",
-   "pr": 450,
-   "prs": [
-    450,
-    452,
-    453,
-    478,
-    489
    ]
   }
  ]
