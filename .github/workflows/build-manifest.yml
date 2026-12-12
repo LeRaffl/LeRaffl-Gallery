@@ -2,12 +2,10 @@ name: Build manifest
 
 on:
   push:
-    branches: [master]              # manifest + schedule beschreiben master; kein Bot-Commit auf Feature-Branches (#243)
+    branches: [master]              # manifest beschreibt master; kein Bot-Commit auf Feature-Branches (#243)
     paths:
       - 'images/**'                 # triggert bei neuen/gelöschten/verschobenen Dateien in images/
       - 'build_manifest.R'          # falls du den Builder änderst
-      - 'R/render_schedule.R'       # falls der Schedule-Renderer geändert wird
-      - '.github/workflows/fetch-*.yml'  # cron-Änderungen → Kalender neu bauen
   workflow_dispatch: {}             # optional: manuell auslösbar
   schedule:
     - cron: '17 3 * * *'            # optional: einmal täglich als Fallback (03:17 UTC)

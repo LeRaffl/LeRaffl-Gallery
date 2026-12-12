@@ -187,7 +187,7 @@ A country in no group silently never appears in any regional curve.
 | `market/README.md` | a row if it writes `market/<slug>_top.json` |
 
 Generated — **never hand-edit**, CI rebuilds them after merge: `sources/`,
-`series/`, `schedule*`, `manifest.json`, `params.csv`, `weights.csv`,
+`series/`, `manifest.json`, `params.csv`, `weights.csv`,
 `images/`, `posts/`, `builder_history/`, `backtest/` (Phase 8 writes it
 through CI), `docs/architecture/35b-raw-data-quality-todo.md`. If you run
 `build_source_pages.py` locally to preview, revert `sources/` afterwards.
@@ -241,12 +241,12 @@ python scripts/build_source_pages.py --check && python scripts/build_theme.py --
 python scripts/check_country_integration.py          # must end with 0 error(s)
 ```
 
-**Expect a CI commit on the branch.** Every push that touches a
-`fetch-*.yml` (or `R/render_schedule.R`) makes `build-manifest.yml` commit
-`chore: update manifest + schedule (CI)` to the branch — force-pushes
-included. Keep it (the Hong Kong and South Korea PRs merged with it); if the
-PR later conflicts on `schedule*` or `manifest.json`, take `master`'s version —
-both are regenerated after the merge.
+**No CI commit on the branch.** `build-manifest.yml` runs on `master` only
+([#243](https://github.com/LeRaffl/LeRaffl-Gallery/issues/243)), and since
+December 2026 a `fetch-*.yml` change no longer triggers it at all: the
+release calendar is `sources/schedule.json`, rebuilt by `build-source-pages.yml`
+after the merge. If the PR later conflicts on `sources/` or `manifest.json`,
+take `master`'s version; both are regenerated after the merge.
 
 Then remove the probe files (`probe_out/`, `scripts/probe_tmp.py`,
 `.github/workflows/probe-tmp.yml`) and rewrite **your own** branch into a few

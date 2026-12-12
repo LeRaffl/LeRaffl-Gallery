@@ -119,10 +119,9 @@ is acceptable in §2), then re-run the canary.
    `base_image`/`next_image` defaults and the `report` job), update §1 here and
    [06-tech-stack.md](06-tech-stack.md#ci-runner-stack). Validate with
    `actionlint`.
-4. Expect a `chore: update manifest + schedule (CI)` commit on the PR branch:
-   `build-manifest.yml` runs on any push that touches `.github/workflows/fetch-*.yml`,
-   on every branch. It is regenerated on master anyway, so drop it before
-   merging to keep the diff clean.
+4. No CI commit lands on the PR branch: `build-manifest.yml` runs on `master`
+   only and no longer triggers on `.github/workflows/fetch-*.yml` (the release
+   calendar is `sources/schedule.json`, rebuilt by `build-source-pages.yml`).
 5. After merging, dispatch one OCR fetcher (Turkey) and one PDF fetcher
    (Italy) with `force`. Check that the commit, if any, contains no changed
    historical values.

@@ -7,9 +7,9 @@
  *
  *     python scripts/build_theme.py
  *
- * Linked by the generated standalone pages — sources/*.html
- * (scripts/build_source_pages.py) and schedule*.html (R/render_schedule.R) —
- * so they cannot drift away from the gallery's design.
+ * Linked by the generated standalone pages, sources/*.html
+ * (scripts/build_source_pages.py), so they cannot drift away from the
+ * gallery's design.
  * --------------------------------------------------------------------------- */
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap');

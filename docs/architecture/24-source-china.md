@@ -286,6 +286,8 @@ relative to wholesale is the tell to check the fetch log.
   **fully** within the split era (first shown 2024-12), so the band doesn't look
   like it "grew" when it was really just data coverage ramping in.
 - **Schedule/manifest noise.** Dispatching `fetch-china.yml` on a feature
-  branch can trigger downstream workflows that auto-commit `schedule.ics` /
-  `schedule*.html` (`build-manifest.yml`). Those don't belong in a China PR —
-  drop them before merging.
+  branch used to trigger downstream workflows that auto-committed `schedule.ics` /
+  `schedule*.html` (`build-manifest.yml`). Neither file is built any more
+  (December 2026: the release calendar lives in the Sources tab), and
+  `build-manifest.yml` runs on `master` only. If a generated file still lands
+  in a China PR, drop it before merging.

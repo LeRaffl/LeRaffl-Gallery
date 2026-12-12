@@ -1,5 +1,10 @@
-# render_schedule.R — baut schedule.html + schedule.ics aus den fetch-*.yml crons
-# und gleicht mit manifest.json ab (was wurde wann wirklich gefetcht).
+# render_schedule.R — baute schedule.html + schedule.ics aus den fetch-*.yml crons
+# und glich mit manifest.json ab (was wurde wann wirklich gefetcht).
+#
+# Seit Dezember 2026 läuft build_schedule() nirgends mehr: der Kalender steht im
+# Quellen-Tab der Galerie (#sources), gebaut aus sources/schedule.json und
+# sources/runs.json (scripts/build_schedule.py). Gelesen wird nur noch die
+# FLAG/LABEL-Registry unten, von scripts/check_country_integration.py.
 suppressPackageStartupMessages({
   library(yaml); library(jsonlite); library(stringr); library(lubridate); library(purrr)
 })
