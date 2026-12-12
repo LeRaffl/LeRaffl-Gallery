@@ -143,19 +143,44 @@ def build_social(fm: dict, rows: list[dict], figures: dict, state: dict | None,
     url = mc.SITE.replace("https://", "")
     end = rows[-1]["period"] if rows else ""
     gen = mc.generated_line(end)
+    assets = theme_href.rsplit("/", 1)[0] if "/" in theme_href else "."
+    brief = f'<a class="sc-brief" href="{esc(slug)}.html">← Brief</a>' if slug else ""
     return f"""<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(country)} social card</title>
 <link rel="stylesheet" href="{esc(theme_href)}">
 <style>{mstr.CSS}{CSS}</style></head>
-<body><div class="sc">
+<body data-slug="{esc(slug)}"><div class="sc-fit"><div class="sc-zoom"><div class="sc">
   <header class="sc-top">{flag}<div class="sc-name"><h1>{esc(country)}</h1>
     <div class="sc-thr">through {esc(through)}</div></div>{qr}</header>
   {hero}{curve}{cmp_html}{market_html}
   <footer class="sc-foot"><div class="sc-foot-row"><div>{esc(src)}</div>
     <div><b>{esc(url)}</b> · @LeRaffl</div></div>{cov}
     <div class="sc-gen">{esc(gen)}</div></footer>
-</div></body></html>"""
+</div></div></div>
+{BAR.format(brief=brief)}
+<script>{FIT_JS}</script>
+<script src="{esc(assets)}/flyer-png.js" defer></script>
+</body></html>"""
+
+
+# Under the card, never on it: the headless export (export_social_cards.py,
+# export_post_kit.py) screenshots a 1080x1350 window, so anything below the
+# card stays out of frame, and the in-page PNG captures .sc only.
+BAR = """<div class="sc-bar">{brief}<div class="sc-exports">\
+<button type="button" class="sc-png">Download PNG</button></div></div>"""
+
+# Phones: scale the card down to the screen width (viewport meta above).
+# The wrapper is scaled, not .sc, so the card keeps its native 1080 px layout
+# and the PNG export is unchanged. At 1080 px and wider (the headless export
+# window) the scale is exactly 1.
+FIT_JS = """(function(){var f=document.querySelector('.sc-fit'),z=document.querySelector('.sc-zoom'),\
+c=document.querySelector('.sc');if(!f||!z||!c)return;function fit(){var w=c.offsetWidth,h=c.offsetHeight,\
+vw=document.documentElement.clientWidth,s=vw>=w-20?1:vw/w;z.style.transform=s<1?'scale('+s+')':'';\
+f.style.width=s<1?(w*s)+'px':'';f.style.height=s<1?(h*s)+'px':'';f.style.overflow=s<1?'hidden':'';}\
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);\
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();"""
 
 
 CSS = """
@@ -248,4 +273,14 @@ html,body{margin:0;background:#fdfdfc}
 .sc-foot b{color:#1a1a18}
 .sc-cov{font-size:17px;line-height:1.3}
 .sc-gen{font-size:15px;color:#77746c}
+.sc-zoom{width:max-content;transform-origin:0 0}
+.sc-bar{box-sizing:border-box;max-width:1080px;padding:12px 8px;display:flex;gap:12px;align-items:center;
+  font:13px var(--font-ui),sans-serif;color:#1a1a18;flex-wrap:wrap}
+.sc-bar a{color:#55534c}
+.sc-exports{margin-left:auto;display:flex;gap:8px;flex:none}
+.sc-bar button{font:inherit;padding:6px 14px;border-radius:8px;cursor:pointer;min-height:36px;
+  border:1px solid #1a1a18;background:#1a1a18;color:#fff;font-weight:600}
+.sc-bar button:disabled{opacity:.65;cursor:progress}
+@media (max-width:600px){.sc-bar button{min-height:44px;padding:0 16px}}
+@media print{.sc-bar{display:none!important}}
 """

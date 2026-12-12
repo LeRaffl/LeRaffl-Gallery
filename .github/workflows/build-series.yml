@@ -31,11 +31,13 @@ on:
     paths:
       - 'data/**'
       - 'scripts/build_series.py'
+      - 'scripts/test_build_series.py'
       - '.github/workflows/build-series.yml'
   pull_request:
     paths:
       - 'data/**'
       - 'scripts/build_series.py'
+      - 'scripts/test_build_series.py'
   workflow_dispatch: {}
 
 jobs:
@@ -59,6 +61,9 @@ jobs:
       # On pull requests, validate and never commit. This is the useful half:
       # a submission that introduces an impossible value — a negative count, a
       # row that claims both ICE and PETROL — is rejected before merge.
+      - name: Unit tests (35b Tier 2 spread detector)
+        run: python3 scripts/test_build_series.py
+
       - name: Check the category contract
         if: github.event_name == 'pull_request'
         run: python3 scripts/build_series.py --check

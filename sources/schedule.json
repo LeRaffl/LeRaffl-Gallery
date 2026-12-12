@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T07:49:37Z",
+ "generated": "2026-12-12T19:06:51Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -1611,7 +1611,7 @@
     ],
     "workflow": ".github/workflows/fetch-germany.yml"
    },
-   "last_render": "2026-12-03",
+   "last_render": "2026-12-12",
    "flag": "🇩🇪",
    "variants": [
     {
@@ -3572,7 +3572,7 @@
     ],
     "workflow": ".github/workflows/fetch-singapore.yml"
    },
-   "last_render": "2026-11-15",
+   "last_render": "2026-12-12",
    "flag": "🇸🇬",
    "variants": [
     {
@@ -4373,7 +4373,7 @@
     ],
     "workflow": ".github/workflows/fetch-turkey.yml"
    },
-   "last_render": "2026-11-21",
+   "last_render": "2026-12-12",
    "flag": "🇹🇷",
    "variants": [
     {
