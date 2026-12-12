@@ -174,6 +174,18 @@ def test_pydio_link():
     check("pydio host", F.is_pydio_public(got["cars"]), True)
     check("direct host is not pydio", F.is_pydio_public(got["headline"]), False)
     check("hash", F.pydio_hash(got["cars"]), "799e257d5c70")
+    # December 2026: CSDD's page links a custom Pydio label, not a hex hash.
+    check("label slug", F.pydio_hash("https://datnes.csdd.lv/public/vieglieautomobilim1"),
+          "vieglieautomobilim1")
+    check("label slug, trailing slash",
+          F.pydio_hash("https://datnes.csdd.lv/public/vieglieautomobilim1/"), "vieglieautomobilim1")
+    for bad in ("https://datnes.csdd.lv/public/", "https://datnes.csdd.lv/public/a/b"):
+        try:
+            F.pydio_hash(bad)
+        except SystemExit:
+            pass
+        else:
+            FAILS.append(f"pydio_hash({bad!r}) should fail")
     user, workspace = F.parse_prelog(
         '{"PRELOG_USER":"abc123","START_REPOSITORY":"ws-1"}')
     check("prelog user", user, "abc123")
