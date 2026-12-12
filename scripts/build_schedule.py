@@ -358,7 +358,7 @@ def build(today: date | None = None) -> tuple[dict, dict]:
     #
     # Kept in its OWN file rather than inside schedule.json, because the two
     # have opposite lifecycles. `countries` is bounded — one row per dataset,
-    # forward-looking, and it is what the Data freshness table needs on every
+    # forward-looking, and it is what the Sources tab's freshness table needs on every
     # visit. `runs` is an append-only history that grows about 900 rows a year
     # and is only ever read when someone opens the calendar. Embedding it made
     # schedule.json 61 KB -> 147 KB for a payload most readers never use, and
