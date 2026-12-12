@@ -1,0 +1,10 @@
+🇿🇦 South Africa - TTM Market Split
+
+Q4'24–Q3'25  vs  Q4'25–Q3'26
++0.4pp  BEV   (0.2% → 0.5%)
++1.0pp  PHEV  (0.4% → 1.4%)
+−0.1pp  HEV   (2.3% → 2.2%)
+−1.3pp  ICE   (97.1% → 95.8%)
+
+HEV peaked at 2.6% in Q1'25 (declining for 6 quarters).
+If the changes from the last 6 quarters continued linearly, BEV would overtake HEV in Q2 2030.
