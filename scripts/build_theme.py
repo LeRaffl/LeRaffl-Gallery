@@ -41,7 +41,7 @@ after the palette. The gallery switches it on with a tiny script that sets
 generated pages have no such script, so this module emits the same block twice:
 once as-is (for a page that does set the attribute) and once wrapped in
 `@media (prefers-color-scheme: dark)` scoped to `:root:not([data-theme="light"])`,
-so `sources/*.html` and `schedule*.html` follow the visitor's system setting.
+so `sources/*.html` follow the visitor's system setting.
 The dark values are therefore still written exactly once, in `index.html`.
 
 Legacy aliases
@@ -81,9 +81,9 @@ GENERATED_HEADER = """/* -------------------------------------------------------
  *
  *     python scripts/build_theme.py
  *
- * Linked by the generated standalone pages — sources/*.html
- * (scripts/build_source_pages.py) and schedule*.html (R/render_schedule.R) —
- * so they cannot drift away from the gallery's design.
+ * Linked by the generated standalone pages, sources/*.html
+ * (scripts/build_source_pages.py), so they cannot drift away from the
+ * gallery's design.
  * --------------------------------------------------------------------------- */
 """
 

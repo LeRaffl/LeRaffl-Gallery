@@ -2,12 +2,10 @@ name: Build manifest
 
 on:
   push:
-    branches: [master]              # manifest + schedule beschreiben master; kein Bot-Commit auf Feature-Branches (#243)
+    branches: [master]              # manifest beschreibt master; kein Bot-Commit auf Feature-Branches (#243)
     paths:
       - 'images/**'                 # triggert bei neuen/gelöschten/verschobenen Dateien in images/
       - 'build_manifest.R'          # falls du den Builder änderst
-      - 'R/render_schedule.R'       # falls der Schedule-Renderer geändert wird
-      - '.github/workflows/fetch-*.yml'  # cron-Änderungen → Kalender neu bauen
   workflow_dispatch: {}             # optional: manuell auslösbar
   schedule:
     - cron: '17 3 * * *'            # optional: einmal täglich als Fallback (03:17 UTC)
@@ -41,19 +39,18 @@ jobs:
         run: |
           Rscript -e "source('build_manifest.R'); build_manifest(root='images', base_url='images/')"
 
-      - name: Render schedule
-        run: |
-          Rscript -e "source('R/render_schedule.R'); build_schedule()"
-
-      - name: Commit manifest + schedule
+      # The standalone schedule.html / schedule-YYYY-MM.html / schedule.ics
+      # are gone: the release calendar lives in the gallery's Sources tab
+      # (#sources), fed by sources/schedule.json + sources/runs.json
+      # (scripts/build_schedule.py). schedule.html is a static redirect stub.
+      # R/render_schedule.R stays only as the FLAG/LABEL registry that
+      # scripts/check_country_integration.py reads.
+      - name: Commit manifest
         uses: EndBug/add-and-commit@v10
         with:
           add: |
             manifest.json
-            schedule.html
-            schedule-*.html
-            schedule.ics
-          message: "chore: update manifest + schedule (CI)"
+          message: "chore: update manifest (CI)"
           # Rebase onto the remote tip before pushing so a concurrent push
           # (e.g. a data-fetch job committing at the same time) doesn't reject
           # this one with a non-fast-forward error.
