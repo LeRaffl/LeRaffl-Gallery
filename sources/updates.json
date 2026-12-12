@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:08:03Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Uruguay",
+   "flag": "🇺🇾",
+   "slug": "uruguay",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "ACAU",
+   "commit": "4dd0ca855723"
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:06:18Z",
    "type": "site",
    "kind": "site",
@@ -1187,19 +1206,6 @@
     453,
     478,
     489
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T17:37:42Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Fetches now retry short outages, refuse empty or shrunken data, and run on the days their sources publish.",
-   "title": "fetch: match cron windows to each source's real cadence",
-   "pr": 481,
-   "prs": [
-    481,
-    482
    ]
   }
  ]

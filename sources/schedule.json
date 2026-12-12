@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:06:51Z",
+ "generated": "2026-12-12T19:12:59Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -4648,11 +4648,11 @@
    "source_url": "https://www.acau.com.uy/",
    "cadence_text": "daily from the 1st of the month, self-throttling per variant",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4692,38 +4692,38 @@
     ],
     "workflow": ".github/workflows/fetch-uruguay.yml"
    },
-   "last_render": "2026-11-07",
+   "last_render": "2026-12-12",
    "flag": "🇺🇾",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-06",
-     "rows": 48,
+     "rows": 49,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 22,
+     "rows": 23,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 22,
+     "rows": 23,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-02",
-     "rows": 21,
+     "rows": 22,
      "cadence": "monthly",
      "in_repo": true
     }
