@@ -102,6 +102,10 @@ each time leaving columns, month names, and fuel codes unchanged:
   `"COMPILADO YYYY"`), Vans sheet `UTIL` instead of `UTILITARIO`.
 - **Aug 2026:** title dropped the "Unificada" → `"Reporte Mensual Ventas YYYY"`,
   and the sheet names moved to title case (`Autos`, `Suv`, `Minibus`, …).
+- **Dec 2026:** title `"PLANILLA COMPILADO YYYY"`, and only on the AUTOS
+  sheet; the other sheets start straight with the column header row. The
+  title and year are therefore looked up on the variant's own sheet first,
+  then on AUTOS, then on the workbook's first sheet (`_find_title_header`).
 
 The parser accepts all three title markers (`COMPILADO`, `VENTAS UNIFICADA`,
 `REPORTE MENSUAL VENTAS`) and resolves sheet names **case-insensitively**
@@ -162,6 +166,13 @@ per-fuel monthly arrays (only Whole has two sheets; others have one). It
 cross-checks each sheet's per-fuel sum against the sheet's own `TOTAL` row and
 raises loudly on any mismatch — if the cross-check fails, the parser almost
 certainly missed rows due to a layout change.
+
+**Empty vs. zero.** A fuel column is left empty only when its code has no
+row on *any* sheet of the workbook (2024/2025 have no `MHEV`, so `OTHERS` is
+empty for those years). A code that appears anywhere in the workbook is part
+of that year's breakdown, so a sheet without a row of it reports a real `0.0`:
+the OMNIBUS sheet having no PHEV row means no PHEV bus was sold
+(`_workbook_fuel_presence`).
 
 Future months in the workbook are pre-filled with zeros. Any month where **all**
 fuel values across the variant's combined sheets are zero is skipped — this
