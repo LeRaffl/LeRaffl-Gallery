@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:06:51Z",
+ "generated": "2026-12-12T19:12:59Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9216,6 +9216,38 @@
    "slug": "tuerkiye",
    "period": "2026-10",
    "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay",
+   "base": "Uruguay",
+   "slug": "uruguay",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Buses)",
+   "base": "Uruguay",
+   "slug": "uruguay_buses",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (HDV)",
+   "base": "Uruguay",
+   "slug": "uruguay_hdv",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-12",
+   "label": "Uruguay (Vans)",
+   "base": "Uruguay",
+   "slug": "uruguay_vans",
+   "period": "2026-11",
+   "flag": "🇺🇾"
   }
  ]
 }
