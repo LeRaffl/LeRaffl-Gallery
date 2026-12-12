@@ -162,6 +162,46 @@
       "country_slug": "greece"
     },
     {
+      "country": "Latvia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-12",
+      "filename": "latvia_ICE_BEV_20261212.png",
+      "url": "images/2026-11/latvia_ICE_BEV_20261212.png",
+      "alt": "Latvia ICE-BEV-Hybrid trajectory",
+      "country_slug": "latvia"
+    },
+    {
+      "country": "Latvia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-12",
+      "filename": "latvia_20261212.png",
+      "url": "images/2026-11/latvia_20261212.png",
+      "alt": "Latvia BEV trajectory",
+      "country_slug": "latvia"
+    },
+    {
+      "country": "Latvia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-12",
+      "filename": "latvia_time_20261212.png",
+      "url": "images/2026-11/latvia_time_20261212.png",
+      "alt": "Latvia Transition time curve",
+      "country_slug": "latvia"
+    },
+    {
+      "country": "Latvia",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-12",
+      "filename": "latvia_ttm_shares_20261212.png",
+      "url": "images/2026-11/latvia_ttm_shares_20261212.png",
+      "alt": "Latvia TTM market split graph",
+      "country_slug": "latvia"
+    },
+    {
       "country": "Albania",
       "type": "ICE_BEV",
       "period": "2026-11",
