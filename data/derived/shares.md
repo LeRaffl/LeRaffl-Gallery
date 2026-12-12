@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-12T19:29:51Z
+generated_at: 2026-12-12T19:31:51Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -73,8 +73,8 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 57 | Paraguay | PY | 0.0401 | Nov 2026 |  | 0.0008 | 0.0146 | SOFIA, the customs declaration system of the Dirección Nacional de Ingresos Tributarios (DNIT) |
 | 58 | Chile | CL | 0.0327 | Oct 2026 | yes | 0.0015 | 0.0146 | ANAC — Asociación Nacional Automotriz de Chile |
 | 59 | Argentina | AR | 0.0200 | Nov 2026 |  | 0.0010 | 0.0176 | DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor |
-| 60 | Peru | PE | 0.0045 | Oct 2026 | yes | 0.0000 | -0.0000 | SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP |
-| 61 | South Africa | ZA | 0.0038 | May 2026 | yes |  | 0.0019 | naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto |
+| 60 | South Africa | ZA | 0.0054 | Aug 2026 | yes |  | 0.0037 | naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto |
+| 61 | Peru | PE | 0.0045 | Oct 2026 | yes | 0.0000 | -0.0000 | SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP |
 
 ## New 2-Wheelers
 
