@@ -70,6 +70,10 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
+      # Offline regression test for the note handling (no network).
+      - name: Test the fetcher
+        run: python scripts/test_fetch_canada.py
+
       - name: Fetch & update Canada CSVs
         run: |
           python scripts/fetch_canada.py \

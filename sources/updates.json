@@ -4,6 +4,31 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T18:33:42Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected two Japan months from late 2025.",
+   "title": "fix(japan): restore 2025-11 FCV in OTHERS and fix 2025-12 HEV typo",
+   "pr": 567,
+   "prs": [
+    567
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:33:36Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "New Canada quarters now carry their StatCan source note.",
+   "title": "fix(canada): stamp the StatCan source note on new quarters",
+   "pr": 566,
+   "prs": [
+    566,
+    569
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T07:43:44Z",
    "type": "data",
    "kind": "data",
@@ -1195,38 +1220,6 @@
    "slug": "bulgaria",
    "headline": "Oct 2026 data",
    "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Croatia",
-   "flag": "🇭🇷",
-   "slug": "croatia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Cyprus",
-   "flag": "🇨🇾",
-   "slug": "cyprus",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
    "variants": [
     "Whole"
    ],

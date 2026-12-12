@@ -142,6 +142,125 @@ def column_granularity(xs, total, step):
     return g
 
 
+# ---------------------------------------------------------------- spread detector
+
+# A ratio held for less than a year says nothing: small integers line up by
+# chance (2/4, 3/6, 4/8). Twelve rows is what a yearly split looks like.
+RATIO_MIN_RUN = 12
+RATIO_TOL = 1e-5
+SPREAD_COLS = ("BEV", "PHEV", "EREV", "HEV", "MHEV", "PETROL", "DIESEL",
+               "ICE", "OTHERS", "TOTAL")
+
+
+def _same(a, b):
+    """Equal as reported: identical, or identical once rounded to whole counts.
+
+    Romania 2019 carries 622.25 beside 622 and 13463.67 beside 13464 inside one
+    quarter: the same figure, spread once and later re-entered as integers.
+    """
+    return a == b or (min(a, b) >= 1 and round(a) == round(b))
+
+
+def _span(n):
+    return 12 if n >= 12 else 3
+
+
+def spread_granularity(rows):
+    """Months of resolution each row's data really has, judged from the values.
+
+    'rows' are sorted by period. Returns one int per row: 1 when nothing in the
+    row is written across neighbours, 3 or 12 when at least one figure in it is.
+    Two things count as a coarse figure spread over finer rows, and nothing
+    else does:
+
+    1. A repeated value. One column holds the same positive number on three or
+       more consecutive monthly rows (3-11 rows: a quarter, 12 or more: a
+       year). That is quarterly or yearly data divided by the number of months,
+       the pattern column_granularity (stage 4) already recovers. Other columns
+       of the row may be genuinely monthly: Germany 2012-14 has a monthly TOTAL
+       beside yearly BEV/PHEV/HEV, and stays a spread row.
+    2. A fixed ratio. Two columns that both move, yet keep one ratio for a
+       whole year (12+ rows). One figure was split by a constant share, and the
+       share is the coarse number: Italy 2015-16 has monthly BEV and TOTAL but
+       a PHEV/HEV split fixed at 6.46 : 1.
+
+    The test looks at the values and never at time_interval: the label is the
+    claim being audited, so it cannot also be the evidence. Only runs of
+    consecutive calendar months count; a gap in the file ends a run.
+    """
+    n = len(rows)
+    g = [1] * n
+    idx = [midx(r.get("period")) for r in rows]
+    start = 0
+    for end in range(1, n + 1):
+        if end < n and idx[end] - idx[end - 1] == 1:
+            continue
+        seg = range(start, end)
+        cols = {c: [num(rows[i].get(c)) for i in seg] for c in SPREAD_COLS}
+        cols = {c: xs for c, xs in cols.items() if any(x for x in xs)}
+        for xs in cols.values():
+            i = 0
+            while i < len(xs):
+                j = i
+                positive = xs[i] is not None and xs[i] > 0
+                while (positive and j + 1 < len(xs) and xs[j + 1] is not None
+                       and xs[j + 1] > 0 and _same(xs[j + 1], xs[i])):
+                    j += 1
+                if positive and j - i + 1 >= SMEAR_MIN_RUN:
+                    for k in range(i, j + 1):
+                        g[start + k] = max(g[start + k], _span(j - i + 1))
+                i = j + 1
+        names = sorted(cols)
+        for ai, a in enumerate(names):
+            for b in names[ai + 1:]:
+                ratio = [x / y if x and y and x > 0 and y > 0 else None
+                         for x, y in zip(cols[a], cols[b])]
+                i = 0
+                while i < len(ratio):
+                    j = i
+                    while (ratio[i] is not None and j + 1 < len(ratio)
+                           and ratio[j + 1] is not None
+                           and abs(ratio[j + 1] - ratio[i]) <= RATIO_TOL * ratio[i]):
+                        j += 1
+                    if ratio[i] is not None and j - i + 1 >= RATIO_MIN_RUN:
+                        for k in range(i, j + 1):
+                            g[start + k] = max(g[start + k], 12)
+                    i = j + 1
+        start = end
+    return g
+
+
+def label_mismatches(rows):
+    """Tier 2: rows whose time_interval contradicts the file's own spacing.
+
+    Returns Counter[(label, spacing)]. A quarterly/yearly label on monthly
+    spacing is NOT a mismatch when the row sits in a spread block at least as
+    coarse as the label (see spread_granularity): the label is then the
+    provenance marker for a coarse figure written across months, which is
+    exactly what it should say, and "fixing" it to monthly would hide the
+    spread from every consumer. Only a coarse label with no coarse figure
+    behind it is reported.
+    """
+    idx = [midx(r["period"]) for r in rows]
+    spread = spread_granularity(rows)
+    mism = Counter()
+    for i, r in enumerate(rows):
+        gap = (idx[i + 1] - idx[i]) if i + 1 < len(rows) else (
+            idx[i] - idx[i - 1] if i else None)
+        want = {1: "monthly", 3: "quarterly", 12: "yearly"}.get(gap)
+        got = (r.get("time_interval") or "").strip().lower()
+        # monthly_est is a monthly row estimated from annual data (doc 03):
+        # its spacing is monthly, so it is not a mislabel.
+        if got == "monthly_est":
+            got = "monthly"
+        if want and got and got != want:
+            cyc = {"quarterly": 3, "yearly": 12}.get(got)
+            if want == "monthly" and cyc and spread[i] >= cyc:
+                continue
+            mism[(got, want)] += 1
+    return mism
+
+
 # ---------------------------------------------------------------- the pipeline
 
 def build_country(country, rows):
@@ -618,18 +737,7 @@ def write_todo(built, raw_rows, noted):
                 f"cycle; the cycle is then the finest resolution the chart can "
                 f"offer for that span.")
 
-        mism = Counter()
-        for i, r in enumerate(rows):
-            gap = (idx[i + 1] - idx[i]) if i + 1 < len(rows) else (
-                idx[i] - idx[i - 1] if i else None)
-            want = {1: "monthly", 3: "quarterly", 12: "yearly"}.get(gap)
-            got = (r.get("time_interval") or "").strip().lower()
-            # monthly_est is a monthly row estimated from annual data (doc 03):
-            # its spacing is monthly, so it is not a mislabel.
-            if got == "monthly_est":
-                got = "monthly"
-            if want and got and got != want:
-                mism[(got, want)] += 1
+        mism = label_mismatches(rows)
         for (got, want), k in mism.most_common(2):
             if k >= 6:
                 shape[country].append(
