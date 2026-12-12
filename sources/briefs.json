@@ -177,14 +177,14 @@
  },
  "Estonia": {
   "data_file": "data/Estonia.csv",
-  "delta": 2.6,
-  "head": "About 1 in 13 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 12 new cars is battery electric.",
   "is_stub": false,
-  "share": 7.9,
+  "share": 8.5,
   "slug": "estonia",
   "source": "Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)",
   "source_url": "https://www.transpordiamet.ee/soidukitega-tehtud-toimingute-statistika",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Finland": {
   "data_file": "data/Finland.csv",

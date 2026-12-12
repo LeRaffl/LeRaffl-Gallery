@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:24:03Z",
+ "generated": "2026-12-12T19:26:52Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -1225,11 +1225,11 @@
    "source_url": "https://www.transpordiamet.ee/soidukitega-tehtud-toimingute-statistika",
    "cadence_text": "twice daily (07:05 and 13:05 UTC) on the 1st–15th; the month's workbook is posted in the first days of the next month and never restated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1275,57 +1275,57 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-09",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 69,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-09",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 69,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }
