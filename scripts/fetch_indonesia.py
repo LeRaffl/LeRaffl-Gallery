@@ -36,7 +36,9 @@ The PDF is an Excel paste-up: A3 pages (~1.56 pt font, seven per-model
 sheets). Early 2026 editions were three pages; from Jan-Okt 2026 the same
 sheets are packed onto two pages and some columns shift right. Structure is
 validated against the printed section-total rows, so any format drift fails
-loudly:
+loudly (the "Wholesales 2026" Jan-Nov edition of December 2026 has no
+per-sheet "<SECTION> `JAN-XXX YYYY" title rows at all and is not parsed yet;
+the error then lists the title-like rows it did find):
 
     1. SEDAN TYPE SALES               → Whole (passenger cars)
     2. 4X2 TYPE SALES                 → Whole
@@ -487,6 +489,31 @@ def parse_pdf(pdf_bytes):
     return parsed
 
 
+TITLE_HINT_RE = re.compile(r"JAN|SEDAN|4\s*X\s*[24]|BUS|PICK|CABIN|AFFORDABLE|SALES", re.I)
+
+
+def looks_like_title(text):
+    """Keyword hit and at most 12 digits: a title or header, not a data row."""
+    return bool(TITLE_HINT_RE.search(text)) and sum(ch.isdigit() for ch in text) <= 12
+
+
+def title_candidates(pdf_bytes, limit=25):
+    """Row texts that look like sheet titles (no numbers-only rows), for the
+    "no sheet titles found" error: shows what the title line looks like now
+    without dumping the PDF's figures into the log."""
+    out = []
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        for page in pdf.pages:
+            words = page.extract_words(x_tolerance=0.7, y_tolerance=0.4)
+            for r in cluster_rows(words):
+                text = r["text"]
+                if looks_like_title(text):
+                    out.append(f"p{page.page_number}: {text[:140]}")
+                    if len(out) >= limit:
+                        return out
+    return out
+
+
 # ---------------------------------------------------------------- validation
 
 
@@ -809,6 +836,8 @@ def main():
 
     parsed = parse_pdf(pdf_bytes)
     if parsed.coverage is None:
+        for line in title_candidates(pdf_bytes):
+            print(f"  title candidate: {line!r}")
         raise SystemExit("no sheet titles found in PDF (format changed?)")
     last_month, year = parsed.coverage
     print(f"parsed PDF: months 1..{last_month} of {year}")
