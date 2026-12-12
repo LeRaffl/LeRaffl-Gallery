@@ -165,18 +165,26 @@ which is not publicly available.
 All three CSVs use the **12-column schema (no FLEXFUEL)**. Italy does not report
 ethanol/flexfuel registrations. The schema is preserved as-is by the scraper.
 
-### Historical backfill (2015–2016): quarterly-divided monthly rows
+### Historical backfill (2015–2016): monthly BEV and TOTAL, estimated hybrid split
 
-Rows from `2015-01` through `2016-12` carry `time_interval = "quarterly"` and
-have fractional PHEV/HEV values with empty PETROL/DIESEL/OTHERS. These are
-**quarterly totals divided by 3** to produce a per-month approximation — not
-real monthly data from the UNRAE PDF. The same backfill pattern appears in
-other countries in this repo (e.g. Netherlands, Denmark).
+Rows from `2015-01` through `2016-12` (24 `Whole` rows) carry
+`time_interval = "quarterly"`, empty PETROL/DIESEL/OTHERS and fractional
+PHEV/HEV values. What the rows actually hold (checked against
+`data/Italy.csv`, 2026-12-12):
+
+- **BEV and TOTAL are monthly values**, not quarterly figures divided by 3:
+  every month has its own whole-number count (e.g. TOTAL 2015-08 = 59,556, the
+  August trough; 2015 sums to 1,577,801 and 2016 to 1,847,998).
+- **Only the PHEV/HEV split is an estimate.** PHEV and HEV differ from month
+  to month, but in every one of the 24 rows HEV / PHEV = 0.1547, i.e. a fixed
+  **PHEV : HEV ≈ 6.46 : 1** — one monthly hybrid figure divided at a constant
+  ratio, hence the fractional values.
+- PETROL, DIESEL and OTHERS are not available for these months and stay empty.
 
 The renderer is unaffected: it always filters TTM/recent calculations on
-`time_interval == last_ti`, which is `"monthly"` for Italy since 2017. These
-rows are intentionally left as-is rather than corrected, to signal their lower
-resolution. Do not re-label them `monthly`.
+`time_interval == last_ti`, which is `"monthly"` for Italy since 2017. The
+rows keep their `quarterly` label on purpose, to signal the lower resolution of
+the powertrain columns. Do not re-label them `monthly`.
 
 ### Rental / NonRental history & provenance
 
@@ -190,8 +198,8 @@ The 2019-H2 reference shares (BEV 39.8%, PHEV 42.4%, HEV 18.5%, PETROL
 11.8%, DIESEL 33.4%, OTHERS 8.4%, TOTAL 20.3%) are the earliest *real*
 rental data, pre-COVID and closest in time to the estimated span. Estimated
 rows satisfy `Rental + NonRental == Whole` exactly. The 2015–2016 estimates
-inherit the lower resolution of the underlying quarterly Whole rows (only
-BEV/PHEV/HEV + TOTAL populated). Regenerate with
+inherit the lower resolution of the underlying Whole rows (only
+BEV/PHEV/HEV + TOTAL populated, PHEV/HEV at a fixed ratio). Regenerate with
 `scripts/estimate_italy_rental_history.py` (pure CSV arithmetic, no network).
 
 ## 2. PKW flow (Whole + Rental)
@@ -389,7 +397,8 @@ Dispatch `fetch-italy.yml` with manual inputs to bypass discovery:
   rental shares and flagged in the `notes` column (see §2). They assume a
   flat rental share back through 2015 — adequate for fitting the long-run
   adoption curve, but not month-accurate, and 2015–2016 inherit the
-  quarterly-approximation resolution of their Whole source.
+  lower resolution of their Whole source (estimated PHEV/HEV split, no
+  petrol/diesel).
 
 ## 9. Findings and decision log (Vans, 2026-10)
 
