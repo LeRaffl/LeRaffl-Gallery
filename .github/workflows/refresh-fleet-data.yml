@@ -1,7 +1,7 @@
 name: Refresh fleet data
 
 # Refreshes everything the Fleet tab reads that comes from an open API, then
-# rebuilds what is derived from it. All of it is annual data; a monthly run
+# rebuilds what is derived from it. All of it is annual data (see below for the sub-annual stock); a monthly run
 # catches each source's release without anyone remembering its date, and every
 # step is idempotent (unchanged source -> unchanged file -> no commit).
 #
@@ -22,6 +22,10 @@ name: Refresh fleet data
 # own, the derived files are rebuilt from whatever is on disk, the result is
 # committed, and only then is the run marked failed. No render, no dispatch:
 # the Fleet tab reads these files directly.
+#
+# Sub-annual stock (Germany and Finland quarterly, Denmark and Austria monthly)
+# has its own file and workflow: fleet/fleet_stock_periodic.csv,
+# fetch-fleet-periodic.yml, docs/architecture/37-fleet-data-harmonization.md §4d.
 #
 # docs/architecture/37-fleet-data-harmonization.md §7 and §8.
 
