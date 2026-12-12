@@ -90,6 +90,41 @@ def test_code_present_in_one_sheet_only_still_counts_as_reported():
     assert row["TOTAL"] == 4.0
 
 
+def test_code_present_on_another_variants_sheet_counts_as_reported():
+    # Regression for the 2026-11 rows: the OMNIBUS / CAMIONES sheets only have
+    # diesel and BEV rows, but PHEV / HEV / petrol / MHEV are coded on AUTOS.
+    # Those columns are a reported 0.0 for Buses and HDV (as in every earlier
+    # 2026 row), not an empty "unknown" cell.
+    nov = [0.0] * 10 + [3.0, 0.0]
+    rows = {
+        "AUTOS": [("E", nov), ("PHEV", nov), ("H", nov), ("N", nov), ("MHEV", nov)],
+        "SUV": [("N", nov)],
+        "UTILITARIOS": [("D", nov), ("N", nov)],
+        "CAMIONES": [("D", nov), ("E", nov)],
+        "OMNIBUS": [("D", nov)],
+    }
+    wb_bytes = _workbook(2026, rows)
+    bus = fu.parse_workbook(wb_bytes, 2026, "Buses")["2026-11"]
+    for col in ("BEV", "PHEV", "HEV", "PETROL", "OTHERS"):
+        assert bus[col] == 0.0, (col, bus[col])
+    assert bus["DIESEL"] == 3.0 and bus["TOTAL"] == 3.0
+    hdv = fu.parse_workbook(wb_bytes, 2026, "HDV")["2026-11"]
+    assert hdv["PHEV"] == 0.0 and hdv["OTHERS"] == 0.0 and hdv["TOTAL"] == 6.0
+    vans = fu.parse_workbook(wb_bytes, 2026, "Vans")["2026-11"]
+    assert vans["OTHERS"] == 0.0 and vans["TOTAL"] == 6.0
+
+
+def test_code_missing_from_whole_workbook_stays_empty_for_every_variant():
+    # No MHEV row on any sheet → OTHERS stays empty for Buses as well.
+    jan = [1.0] + [0.0] * 11
+    rows = {
+        "AUTOS": [("N", jan)], "SUV": [("N", jan)],
+        "UTILITARIOS": [("D", jan)], "CAMIONES": [("D", jan)], "OMNIBUS": [("D", jan)],
+    }
+    bus = fu.parse_workbook(_workbook(2024, rows), 2024, "Buses")["2024-01"]
+    assert bus["OTHERS"] == "" and bus["PETROL"] == 0.0 and bus["TOTAL"] == 1.0
+
+
 def test_unknown_code_folds_into_others_and_counts_as_present():
     jan = [1.0] + [0.0] * 11
     rows = {

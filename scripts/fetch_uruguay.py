@@ -279,6 +279,29 @@ def _find_title_header(wb, first_sheet: str) -> tuple[bool, int | None]:
     return False, None
 
 
+def _workbook_fuel_presence(wb) -> set[str]:
+    """Fuel columns with at least one Combustible row on any known sheet.
+
+    The Compilado codes every row with its fuel, so a code that appears
+    anywhere in the workbook is part of that year's breakdown: a sheet with
+    no row of that code (no PHEV bus sold, say) reports zero, not "unknown".
+    Only a code missing from the whole workbook (2024/2025 have no "MHEV") is
+    left empty. A sheet that cannot be read here is skipped; the variant
+    that owns it fails loudly in parse_workbook.
+    """
+    import contextlib
+    present: set[str] = set()
+    for cfg in VARIANT_CONFIG.values():
+        for name in cfg["sheets"]:
+            try:
+                # Quiet: the owning variant's own run prints these warnings.
+                with contextlib.redirect_stdout(io.StringIO()):
+                    present |= parse_sheet(wb[_resolve_sheet(wb, name)])[2]
+            except (RuntimeError, KeyError, IndexError, TypeError, ValueError):
+                continue
+    return present
+
+
 def find_compilado_url(year: int) -> str:
     """Scrape the ACAU homepage and return the Compilado xlsx URL for `year`.
 
@@ -509,9 +532,10 @@ def parse_workbook(wb_bytes: bytes, year: int, variant: str = "Whole") -> dict[s
     # left out of the CSV row entirely (empty cell) rather than written as
     # 0.0 — "not reported this year" and "reported, value zero" are different
     # facts and the CSV must not conflate them. A column that has at least
-    # one row anywhere (even if that row's value for a given month is 0) is
-    # still a reported 0.0 for that month.
-    missing_cols = set(FUEL_MAP.values()) - combined_present
+    # one row anywhere in the workbook, on any sheet (even if that row's
+    # value for a given month is 0), is a reported 0.0 for this variant too:
+    # the OMNIBUS sheet having no PHEV row means no PHEV bus was sold.
+    missing_cols = set(FUEL_MAP.values()) - (combined_present | _workbook_fuel_presence(wb))
 
     # Build per-month CSV rows; skip months where all fuel values are zero
     # (future months — ACAU pre-fills the year with zeros).
