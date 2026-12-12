@@ -7656,10 +7656,7 @@ async function renderSharesStandingsCard(p){
   return canvas;
 }
 function downloadSharesCard(canvas, filename){
-  const a = document.createElement('a');
-  a.download = filename;
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a); a.click(); a.remove();
+  saveCanvasAs(canvas, filename);
 }
 window.__bevRenderSharesCountryCard = renderSharesCountryCard;
 window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
@@ -8533,11 +8530,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
         ctx.drawImage(img, 0, ys[i]*scale, boxes[i][2]*scale, boxes[i][3]*scale);
         if (++done === svgs.length && !failed) cv.toBlob(b=>{
           if (!b) { fail(); return; }
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(b);
-          a.download = `rawdata_${S.c.length>3?S.c.length+'countries':S.c.join('-')}`
-                     + `_T${S.n}M_${STAMP.slice(0,10)}.png`;
-          a.click(); URL.revokeObjectURL(a.href);
+          saveBlobAs(b, `rawdata_${S.c.length>3?S.c.length+'countries':S.c.join('-')}`
+                      + `_T${S.n}M_${STAMP.slice(0,10)}.png`);
         });
       };
       img.onerror = () => { done++; fail(); };
@@ -8567,10 +8561,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   function downloadCSV(){
     const text = csvText();
     if (!text) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], {type:'text/csv'}));
-    a.download = `rawdata_T${S.n}M_${STAMP.slice(0,10)}.csv`;
-    a.click(); URL.revokeObjectURL(a.href);
+    saveBlobAs(new Blob([text], {type:'text/csv;charset=utf-8'}),
+               `rawdata_T${S.n}M_${STAMP.slice(0,10)}.csv`);
   }
 
   /* ---- country picker ---------------------------------------------------- */
@@ -8828,9 +8820,7 @@ function downloadPlotlyChart(plotId, filename){
     ? { format:'png', width:1400, height:780, scale:2 }
     : { format:'png', width:1200, height:700, scale:2 };
   const go = () => Plotly.toImage(plotId, opts).then(url => {
-    const a = document.createElement('a');
-    a.href = url; a.download = stampedFilename(filename);
-    document.body.appendChild(a); a.click(); a.remove();
+    saveDataUrlAs(url, stampedFilename(filename));
   }).catch(err => console.warn('Chart download failed:', err));
   if (plotId !== 'worldMapPlot') return go();
   const gd = document.getElementById('worldMapPlot');
@@ -8847,6 +8837,40 @@ function downloadPlotlyChart(plotId, filename){
     { x:0.988, y:0.015, xref:'paper', yref:'paper', xanchor:'right', yanchor:'bottom', showarrow:false,
       text: '@LeRaffl', font:{ size:11, color:mute } }
   ]}).then(go).then(() => Plotly.relayout(gd, { annotations: [] }));
+}
+
+// -------- Mobile-safe file download --------
+// Every export on the page saves through here. Mobile browsers were the
+// reason: iOS Safari and Android Chrome read a blob: URL *after* a.click()
+// returns, so revoking it at once (or at 0 ms) left a failed or empty
+// download; a detached <a> is ignored by some engines; and multi-MB data:
+// URLs (Plotly / canvas PNGs) are unreliable as a download href on phones.
+// So: always a Blob, an <a download> attached to the page, revoked late.
+// Desktop behaviour is unchanged (one click, one file).
+function saveBlobAs(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 100);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function dataUrlToBlob(dataUrl){
+  const i = dataUrl.indexOf(',');
+  const head = dataUrl.slice(0, i), body = dataUrl.slice(i + 1);
+  const mime = (head.match(/^data:([^;,]+)/) || [])[1] || 'application/octet-stream';
+  if (!/;base64/i.test(head)) return new Blob([decodeURIComponent(body)], {type: mime});
+  const bin = atob(body), bytes = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+  return new Blob([bytes], {type: mime});
+}
+function saveDataUrlAs(dataUrl, filename){
+  saveBlobAs(dataUrlToBlob(dataUrl), filename);
+}
+function saveCanvasAs(canvas, filename){
+  canvas.toBlob(b => b ? saveBlobAs(b, filename)
+                       : saveDataUrlAs(canvas.toDataURL('image/png'), filename), 'image/png');
 }
 
 // -------- Table → PNG export --------
@@ -8962,10 +8986,7 @@ function tableToImage(tableEl, filename, title){
   c.textAlign = 'left';
 
   // Download
-  const a = document.createElement('a');
-  a.download = filename;
-  a.href = canvas.toDataURL('image/png');
-  document.body.appendChild(a); a.click(); a.remove();
+  saveCanvasAs(canvas, filename);
 }
 
 // Wire up PNG export buttons
@@ -11803,12 +11824,7 @@ function rowsToCSV(rows,d){
 }
 
 function download(filename, text, mime){
-  const blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 0);
+  saveBlobAs(new Blob([text], {type: mime || 'text/plain;charset=utf-8'}), filename);
 }
 
 function copyToClipboard(text){
@@ -11922,7 +11938,7 @@ renderTable();
       const body=rows.map(r=>[r.rank,r.country,r.d2080,r.d1090,r.dC,r.speed,r.data_per,r.variant].map(v=>escapeCsvCell(v,d)).join(d)).join('\n');
       return head+'\n'+body+'\n'; 
     }
-    function download(filename,text,mime){ const blob=new Blob([text],{type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},0); }
+    function download(filename,text,mime){ saveBlobAs(new Blob([text],{type:mime||'text/plain;charset=utf-8'}), filename); }
     document.getElementById('exportDurCsv').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),','); download('bev_durations.csv',csv,'text/csv;charset=utf-8'); });
     document.getElementById('exportDurCsvEU').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),';'); download('bev_durations_eu.csv',csv,'text/csv;charset=utf-8'); });
     document.getElementById('copyDurCsv').addEventListener('click',()=>{ const csv=rowsToCSV(buildRows(),','); if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(csv).then(()=>{ const btn=document.getElementById('copyDurCsv'); const old=btn.textContent; btn.textContent=bevTr('Copied ✓', 'Kopiert ✓'); setTimeout(()=>btn.textContent=old,1200); }); } });
@@ -12528,13 +12544,7 @@ renderTable();
       img.src=url;
     });
   }
-  function downloadBlob(blob, filename){
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url; a.download=filename;
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},0);
-  }
+  function downloadBlob(blob, filename){ saveBlobAs(blob, filename); }
 
   document.addEventListener('DOMContentLoaded',()=>{
     loadParams().then(rows=>{
@@ -18338,11 +18348,7 @@ async function wmDownloadGif(){
     }
     gif.finish();
     const blob = new Blob([gif.bytes()], { type: 'image/gif' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `bev_world_map_${y0}-${y1}.gif`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    saveBlobAs(blob, `bev_world_map_${y0}-${y1}.gif`);
   } catch (err) {
     console.error('GIF export failed', err);
     alert(bevTr('Sorry — the GIF could not be built here (', 'Das GIF ließ sich hier leider nicht bauen (') + (err && err.message || err) + ').');

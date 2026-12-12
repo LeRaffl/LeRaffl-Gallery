@@ -1,8 +1,11 @@
 /* assets/flyer-png.js
  *
- * "Download PNG" on the country and region briefs (sources/flyer/<slug>.html).
- * Captures the A4 sheet only: white paper, no nav, no desk, no shadow, always
- * the light page even when the visitor's system theme is dark.
+ * "Download PNG" on the country and region briefs (sources/flyer/<slug>.html)
+ * and on the social cards (sources/flyer/<slug>_social.html).
+ * Brief: captures the A4 sheet only: white paper, no nav, no desk, no shadow,
+ * always the light page even when the visitor's system theme is dark.
+ * Social card: captures the 1080-wide card at its native size, without the
+ * button bar under it and without the fit-to-screen scaling used on phones.
  *
  * Bundles modern-screenshot 4.7.0 (MIT, https://github.com/qq15725/modern-screenshot)
  * so the page does not need a CDN. The worker is not used (no workerUrl).
@@ -24,6 +27,23 @@
 /* The A4 brief as a PNG: just the white sheet, no toolbar or desk, 2× (1588×2246). */
 (function () {
   var SHEET_W = 794, SHEET_H = 1123, SCALE = 2, PAPER = "#fdfdfc";
+
+  // Mobile-safe save. The PNG goes out as a Blob behind an object URL on an
+  // <a download> attached to the page, and the URL is revoked late: iOS
+  // Safari and Android Chrome read it after click() returns, and multi-MB
+  // data: URLs (what domToPng returns) often fail as a download on phones.
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 100);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
 
   function filename() {
     var h = document.querySelector(".sheet h1");
@@ -108,7 +128,8 @@
     return fonts.then(function () {
       return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); });
     }).then(function () {
-      return window.modernScreenshot.domToPng(sheet, {
+      return window.modernScreenshot.domToBlob(sheet, {
+        type: "image/png",
         width: SHEET_W,
         height: SHEET_H,
         scale: SCALE,
@@ -117,13 +138,8 @@
         dpi: 96 * SCALE,
         onCloneEachNode: pinCloneOrigins
       });
-    }).then(function (url) {
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = filename();
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+    }).then(function (blob) {
+      saveBlob(blob, filename());
     }).catch(function (err) {
       console.error("flyer PNG", err);
       setBusy(btn, true, "PNG failed — try Save as PDF");
@@ -134,9 +150,48 @@
     });
   }
 
+  // Social card: .sc is 1080 wide at its native height. On narrow screens
+  // the page scales the .sc-fit wrapper (not .sc) to fit, so the card's own
+  // computed styles stay native and the capture needs no layout changes.
+  function socialFilename() {
+    var slug = document.body.getAttribute("data-slug");
+    if (slug) return slug + "_social.png";
+    var h = document.querySelector(".sc h1");
+    return ((h && h.textContent) || "social card").trim() + " — social card.png";
+  }
+
+  function downloadSocialPng() {
+    var card = document.querySelector(".sc");
+    var btn = document.querySelector(".sc-png");
+    if (!card || !window.modernScreenshot) return Promise.resolve();
+    setBusy(btn, true);
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var fonts = (document.fonts && document.fonts.ready) || Promise.resolve();
+    return fonts.then(function () {
+      return window.modernScreenshot.domToBlob(card, {
+        type: "image/png",
+        width: w,
+        height: h,
+        scale: 1,
+        backgroundColor: PAPER,
+        style: { transform: "none", margin: "0" },
+        onCloneEachNode: pinCloneOrigins
+      });
+    }).then(function (blob) {
+      saveBlob(blob, socialFilename());
+      setBusy(btn, false);
+    }).catch(function (err) {
+      console.error("social card PNG", err);
+      setBusy(btn, true, "PNG failed — try again");
+      setTimeout(function () { setBusy(btn, false); }, 2500);
+    });
+  }
+
   function init() {
     var btn = document.querySelector(".fl-png");
     if (btn) btn.addEventListener("click", downloadFlyerPng);
+    var sbtn = document.querySelector(".sc-png");
+    if (sbtn) sbtn.addEventListener("click", downloadSocialPng);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
