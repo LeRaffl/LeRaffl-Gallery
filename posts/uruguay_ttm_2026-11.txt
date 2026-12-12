@@ -1,0 +1,9 @@
+🇺🇾 Uruguay - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++22.5pp  BEV   (27.0% → 49.4%)
++4.0pp  PHEV  (1.3% → 5.2%)
+−3.2pp  HEV   (9.7% → 6.5%)
+−23.2pp  ICE   (62.0% → 38.8%)
+
+HEV peaked at 10.3% in 2025-12 (declining for 11 months).
