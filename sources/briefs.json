@@ -232,14 +232,14 @@
  },
  "Greece": {
   "data_file": "data/Greece.csv",
-  "delta": 1.7,
+  "delta": 2.5,
   "head": "About 1 in 12 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.1,
+  "share": 8.7,
   "slug": "greece",
   "source": "ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)",
   "source_url": "https://seaa.gr/registrations/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Hong Kong": {
   "data_file": "data/Hong Kong.csv",

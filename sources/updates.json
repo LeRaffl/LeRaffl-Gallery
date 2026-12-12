@@ -1,7 +1,23 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T04:38:06Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Greece",
+   "flag": "🇬🇷",
+   "slug": "greece",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "SEAA",
+   "commit": "422cb623bf63"
+  },
   {
    "date": "2026-12-10",
    "time": "2026-12-10T23:44:30Z",
@@ -1216,22 +1232,6 @@
     "Buses"
    ],
    "source": "RSV (dataovozidlech.cz)",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Hungary",
-   "flag": "🇭🇺",
-   "slug": "hungary",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
    "commit": "174f82362cff"
   }
  ]

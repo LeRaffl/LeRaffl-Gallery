@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-11T21:22:56Z
+generated_at: 2026-12-12T04:45:45Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -55,9 +55,9 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 39 | Hungary | HU | 0.0955 | Oct 2026 | yes | 0.0010 | 0.0153 | National registrations, aggregated by ACEA |
 | 40 | Lithuania | LT | 0.0917 | Oct 2026 | yes | 0.0047 | 0.0243 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 41 | Bulgaria | BG | 0.0908 | Oct 2026 | yes | 0.0105 | 0.0412 | National registrations, aggregated by ACEA |
-| 42 | Canada | CA | 0.0840 | May 2026 | yes |  | -0.0238 | Statistics Canada — cube 20-10-0025 |
-| 43 | Romania | RO | 0.0816 | Oct 2026 | yes | 0.0037 | 0.0246 | National registrations, aggregated by ACEA |
-| 44 | Greece | GR | 0.0809 | Oct 2026 | yes | 0.0067 | 0.0167 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
+| 42 | Greece | GR | 0.0866 | Nov 2026 |  | 0.0058 | 0.0246 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
+| 43 | Canada | CA | 0.0840 | May 2026 | yes |  | -0.0238 | Statistics Canada — cube 20-10-0025 |
+| 44 | Romania | RO | 0.0816 | Oct 2026 | yes | 0.0037 | 0.0246 | National registrations, aggregated by ACEA |
 | 45 | Malaysia † | MY | 0.0805 | Oct 2026 | yes | 0.0008 | 0.0386 | data.gov.my (JPJ road-transport register) |
 | 46 | Italy | IT | 0.0798 | Nov 2026 |  | -0.0037 | 0.0220 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
 | 47 | Estonia | EE | 0.0788 | Oct 2026 | yes | 0.0047 | 0.0265 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |

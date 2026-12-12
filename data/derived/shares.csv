@@ -40,9 +40,9 @@ Cyprus,CY,Whole,whole,New Cars,New Cars,38,0.10664,2026-10,Oct 2026,true,-4.3e-0
 Hungary,HU,Whole,whole,New Cars,New Cars,39,0.095527,2026-10,Oct 2026,true,0.000963,0.015302,false,,false,,"National registrations, aggregated by ACEA"
 Lithuania,LT,Whole,whole,New Cars,New Cars,40,0.091733,2026-10,Oct 2026,true,0.00468,0.024329,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 Bulgaria,BG,Whole,whole,New Cars,New Cars,41,0.090771,2026-10,Oct 2026,true,0.010474,0.04117,false,,false,,"National registrations, aggregated by ACEA"
-Canada,CA,Whole,whole,New Cars,New Cars,42,0.084,2026-05,May 2026,true,,-0.023771,false,,false,,Statistics Canada — cube 20-10-0025
-Romania,RO,Whole,whole,New Cars,New Cars,43,0.08158,2026-10,Oct 2026,true,0.003683,0.02463,false,,false,,"National registrations, aggregated by ACEA"
-Greece,GR,Whole,whole,New Cars,New Cars,44,0.080874,2026-10,Oct 2026,true,0.006672,0.016673,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Greece,GR,Whole,whole,New Cars,New Cars,42,0.086643,2026-11,Nov 2026,false,0.005769,0.024571,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Canada,CA,Whole,whole,New Cars,New Cars,43,0.084,2026-05,May 2026,true,,-0.023771,false,,false,,Statistics Canada — cube 20-10-0025
+Romania,RO,Whole,whole,New Cars,New Cars,44,0.08158,2026-10,Oct 2026,true,0.003683,0.02463,false,,false,,"National registrations, aggregated by ACEA"
 Malaysia,MY,Whole,whole,New Cars,New Cars,45,0.080463,2026-10,Oct 2026,true,0.00085,0.038591,true,passenger-car registrations including recon (used) imports; the recon share is not published,false,,data.gov.my (JPJ road-transport register)
 Italy,IT,Whole,whole,New Cars,New Cars,46,0.079767,2026-11,Nov 2026,false,-0.003699,0.021993,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
 Estonia,EE,Whole,whole,New Cars,New Cars,47,0.078824,2026-10,Oct 2026,true,0.004722,0.026482,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
