@@ -1,9 +1,9 @@
-🇦🇷 Argentina (Private) - October 26 - BEV Trajectory
+🇦🇷 Argentina (Private) - November 26 - BEV Trajectory
 2.2% BEV
-6.9% PHEV (of which 0.9%p were EREV)
-90.9% ICE (of which 13.8%p were HEV)
+6.2% PHEV (of which 0.7%p were EREV)
+91.6% ICE (of which 11.9%p were HEV)
 
 Trailing 12 months are:
-1.8% BEV
-4.8% PHEV (of which 0.2%p were EREV)
-93.4% ICE (of which 11.9%p were HEV)
+1.9% BEV
+5.1% PHEV (of which 0.2%p were EREV)
+93.0% ICE (of which 12.2%p were HEV)

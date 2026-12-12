@@ -1,0 +1,9 @@
+🇦🇷 Argentina - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.8pp  BEV   (0.2% → 2.0%)
++4.9pp  PHEV  (0.1% → 5.0%)
++7.4pp  HEV   (4.5% → 11.9%)
+−14.1pp  ICE   (95.1% → 81.1%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2031-04.
