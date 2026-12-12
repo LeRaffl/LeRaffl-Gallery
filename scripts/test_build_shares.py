@@ -167,7 +167,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(by_name["Hong Kong"]["iso"], "HK")
         hk = by_name["Hong Kong"]
         self.assertTrue(hk["laggard"])
-        self.assertEqual(hk["window_end_label"], "Sep 2026")
+        # Data-robust: Hong Kong lags the newest window, whichever month that
+        # is today; the label is the month of its own window_end.
+        self.assertLess(hk["window_end"], self.ui["latest"])
+        import datetime
+        y, m = hk["window_end"].split("-")
+        self.assertEqual(hk["window_end_label"],
+                         datetime.date(int(y), int(m), 1).strftime("%b %Y"))
         self.assertLess(hk["rank"], 5)
         austria = by_name["Austria"]
         self.assertFalse(austria["laggard"])

@@ -31,6 +31,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          filter: blob:none
+          # images/ is ~1.6 GB of rendered PNGs/GIFs (~90 % of the tree) and
+          # nothing in this job reads it; skipping it cuts checkout from
+          # ~45-65 s to a few seconds. Sparse checkout also implies a
+          # blob:none partial clone, so those blobs are never downloaded.
+          sparse-checkout: |
+            /*
+            !/images/
+          sparse-checkout-cone-mode: false
       - name: Check
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}

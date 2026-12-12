@@ -71,7 +71,7 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2022-09,monthly,Whole,lta.gov.sg,434.0,9.0,777.0,1128.0,9.0,0.0,2357.0,
 2022-10,monthly,Whole,lta.gov.sg,386.0,22.0,1019.0,963.0,6.0,0.0,2396.0,
 2022-11,monthly,Whole,lta.gov.sg,345.0,22.0,930.0,1007.0,5.0,0.0,2309.0,
-2022-12,monthly,Whole,lta.gov.sg,302.8333333333333,0.0,0.0,1009.0,22.0,1376.0,2709.8333333333335,
+2022-12,monthly,Whole,lta.gov.sg,409.0,14.0,953.0,1009.0,22.0,0.0,2407.0,"corrected from LTA data.gov.sg d_d3f4d708e1d0a37b4365414e2fad3a07 (New Registration of Cars by Make); previous row was an import leftover (BEV 302.83 = quarter average, HEV/PHEV 0, OTHERS 1376)"
 2023-01,monthly,Whole,lta.gov.sg,278.0,11.0,776.0,813.0,10.0,0.0,1888.0,
 2023-02,monthly,Whole,lta.gov.sg,241.0,19.0,918.0,905.0,53.0,0.0,2136.0,
 2023-03,monthly,Whole,lta.gov.sg,291.0,21.0,1010.0,1138.0,9.0,0.0,2469.0,
