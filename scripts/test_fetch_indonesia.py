@@ -231,6 +231,16 @@ def test_pu_segment_label_old_layout_coordinates():
     assert "DAIHATSU" not in fi.pu_segment_label(rows, 15, 25, 240)
 
 
+def test_looks_like_title_keeps_titles_drops_data_rows():
+    # Diagnostic filter for "no sheet titles found": titles/headers in,
+    # figure rows out (so the log never carries the PDF's numbers).
+    assert fi.looks_like_title("SEDAN TYPE SALES `JAN-NOV 2026")
+    assert fi.looks_like_title("Wholesales 2026")
+    assert fi.looks_like_title("MODEL CC FUEL PS/HP SEATER SPEED DOOR WHEELS JAN FEB MAR")
+    assert not fi.looks_like_title("AVANZA 1.5 G CVT 1496 G 106 7 5 4 4X2 1 234 1 456 1 789 2 001 1 876")
+    assert not fi.looks_like_title("ROW WITHOUT ANY KEYWORD")
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
@@ -241,3 +251,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
