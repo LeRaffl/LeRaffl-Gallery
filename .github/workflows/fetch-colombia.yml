@@ -22,6 +22,14 @@ name: Fetch Colombia data (ANDI/FENALCO Boletín)
 # report — combined "híbridos" go in the HEV column ("single Hybrid bucket"
 # convention shared with Türkiye and Georgia).
 #
+# Every real run also keeps market/colombia_top.json ("Who sells the cars" on
+# the source page) current from the separate FENALCO/ANDI EV & hybrid
+# bulletin (brand and model tables; ANDI /Uploads/, else the Google Drive file
+# in FENALCO's blog post) and fills its month store market/colombia_months.json.
+# That bulletin often follows the Informe by a few days, so the otherwise idle
+# runs after the CSV has the month pick it up. A failure there is a warning;
+# the data still commits. market_only=true runs just that part.
+#
 # Set dry_run=true to discover, download and parse the newest bulletin and
 # print what would change — plus the full `pdftotext -layout` output — without
 # writing the CSV. That is the way to check discovery or a parser change
@@ -51,6 +59,11 @@ on:
         type: boolean
       dump_listing:
         description: 'Also report what the Cámara Automotriz page contains, into the log (for discovery work).'
+        required: false
+        default: 'false'
+        type: boolean
+      market_only:
+        description: 'Only refresh market/colombia_top.json from the EV & hybrid bulletin (CSV untouched).'
         required: false
         default: 'false'
         type: boolean
@@ -89,6 +102,13 @@ jobs:
           sudo apt-get install -y -qq poppler-utils
           pip install requests
 
+      # Offline; guards the fetcher's parsers and the top brands builder
+      # (scripts/market_top.py) with the EV & hybrid bulletin fixtures.
+      - name: Test the parsers and the top brands builder
+        run: |
+          python scripts/test_fetch_colombia.py
+          python scripts/test_market_top.py
+
       - name: Fetch & update Colombia.csv
         run: |
           python scripts/fetch_colombia.py \
@@ -96,12 +116,25 @@ jobs:
             ${FORCE:+--force} \
             ${DRY_RUN:+--dry-run --dump-text} \
             ${DUMP_LISTING:+--dump-listing} \
+            ${MARKET_ONLY:+--market-only} \
             --debug-dir "$RUNNER_TEMP/colombia-bulletin"
         env:
           PDF_URL: ${{ inputs.pdf_url }}
           FORCE: ${{ inputs.force == true && '1' || '' }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
           DUMP_LISTING: ${{ inputs.dump_listing == true && '1' || '' }}
+          MARKET_ONLY: ${{ inputs.market_only == true && '1' || '' }}
+
+      # The render follows the data CSV only: a top-brands file alone reaches
+      # the page through build-source-pages.yml (it triggers on market/**).
+      - name: Detect whether the CSV changed
+        id: changed
+        run: |
+          if git diff --quiet -- data/Colombia.csv; then
+            echo "csv=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "csv=true" >> "${GITHUB_OUTPUT}"
+          fi
 
       - name: Upload bulletin PDF + text
         if: always()
@@ -122,7 +155,10 @@ jobs:
         if: ${{ inputs.dry_run != true }}
         uses: EndBug/add-and-commit@v10
         with:
-          add: data/Colombia.csv
+          add: |
+            data/Colombia.csv
+            market/colombia_top.json
+            market/colombia_months.json
           message: 'chore: update Colombia data from ANDI/FENALCO (datos RUNT)'
           default_author: github_actions
           # Rebase over anything (manifest/source-page CI, another fetcher, a
@@ -131,7 +167,7 @@ jobs:
           pull: '--rebase --autostash'
 
       - name: Trigger render
-        if: steps.commit.outputs.committed == 'true'
+        if: steps.commit.outputs.committed == 'true' && steps.changed.outputs.csv == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
