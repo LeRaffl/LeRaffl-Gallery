@@ -174,7 +174,8 @@ One workbook per month, never restated. The sheets keep their names; the columns
 |---|---|---|---|---|
 | 2021-01 … 2024-05, 2024-09 … 2025-11 (XLS) | `Mootori tüüp` | `Hübriidi tüüp` | `Tüüp` / `Tüüp (isik)` | `Arv` |
 | 2024-06 … 2024-08 (XLSX) | `MOOTORI_TYYP` | `HYBRIIDI_TYYP` | `V.KAS/OM TYYP` | `tk` |
-| 2025-12 … (XLSX) | `Mootori tüüp` | `Hübriidi tüüp` | `Tüüp (isik)` when present (absent from 2026-10) | `Arv` |
+| 2025-12 … 2026-10 first issue (XLSX) | `Mootori tüüp` | `Hübriidi tüüp` | `Tüüp (isik)` when present (absent from the first 2026-10 issue) | `Arv` |
+| 2026-10 as republished, 2026-11 … (XLSX) | `Mootori tüüp` | `Hübriidi tüüp` | `Tüüp (isik)` | `Arv (esmaregistreerimise hetkeseisuga)` |
 
 Owner is matched by header name — never “column just before the count”:
 `Tüüp (isik)`, `V.KAS/OM TYYP`, or the 2021 bare `Tüüp` only when that cell is
@@ -182,7 +183,11 @@ immediately before the count (vehicle-type `Tüüp` sits earlier). From 2026-10
 Transpordiamet dropped `Tüüp (isik)` from the Infoleht; the slot before the count
 is then `Käigukasti tüüp` (gearbox: `AUTOMAAT` / `MANUAAL`). If the owner column
 is missing, Private and Industry stay empty for that month; Whole, Used, Vans,
-HDV and Buses still write. Engine types are spelled
+HDV and Buses still write. The republished 2026-10 workbook and 2026-11 carry the
+owner column again and rename the count to `Arv (esmaregistreerimise
+hetkeseisuga)` ("count as at first registration"). That name is matched exactly
+(after `norm()`), not as an `Arv…` prefix, so a further rename stops the run
+instead of reading another column. Engine types are spelled
 `BENSIIN HÜBRIID` / `BENSIIN KAT` in 2021 and `BENSIIN_HYBRIID` /
 `BENSIIN_KATALYSAATOR` later; owner types `FÜÜSILINE` and (2024-06 … 08) `FYYSILINE` —
 `engine_code()` and `owner_code()` fold both. Workbooks before 2021 have no hybrid type
