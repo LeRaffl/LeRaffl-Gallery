@@ -4,6 +4,91 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:06:18Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Uruguay source can be read again.",
+   "title": "fix(uruguay): find the Compilado title on the AUTOS sheet only",
+   "pr": 562,
+   "prs": [
+    562
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:58:14Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Türkiye's 2016–2018 totals now match TÜİK's car registrations.",
+   "title": "fix(data): Türkiye 2016–2018 TOTAL to TÜİK otomobil registrations",
+   "pr": 577,
+   "prs": [
+    577
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:58:01Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected Germany's July 2012 total and its 2014 BEV count.",
+   "title": "fix(data): Germany 2012-07 TOTAL and 2014 BEV verified against KBA",
+   "pr": 576,
+   "prs": [
+    576
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:52:50Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected Singapore's December 2022 figures.",
+   "title": "fix(singapore): replace 2022-12 row with verified LTA data.gov.sg figures",
+   "pr": 568,
+   "prs": [
+    568
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:46:05Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Downloads now work reliably on phones, and social cards get a Download PNG button.",
+   "title": "fix(downloads): reliable mobile downloads + Download PNG on social cards",
+   "pr": 579,
+   "prs": [
+    579
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:33:42Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected two Japan months from late 2025.",
+   "title": "fix(japan): restore 2025-11 FCV in OTHERS and fix 2025-12 HEV typo",
+   "pr": 567,
+   "prs": [
+    567
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T18:33:36Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "New Canada quarters now carry their StatCan source note.",
+   "title": "fix(canada): stamp the StatCan source note on new quarters",
+   "pr": 566,
+   "prs": [
+    566,
+    569
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T07:43:44Z",
    "type": "data",
    "kind": "data",
@@ -1116,122 +1201,6 @@
     481,
     482
    ]
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T10:40:32Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Latvia",
-   "flag": "🇱🇻",
-   "slug": "latvia",
-   "headline": "Oct 2026 data",
-   "detail": "Private, Industry, Used, Vans, Trucks, Buses · 1 earlier period revised",
-   "variants": [
-    "Private",
-    "Industry",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "CSDD",
-   "commit": "542cb8340aea"
-  },
-  {
-   "date": "2026-11-24",
-   "time": "2026-11-24T20:11:36Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Argentina",
-   "flag": "🇦🇷",
-   "slug": "argentina",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Private, Industry, Pickups · 5 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Pickups"
-   ],
-   "source": "DNRPA",
-   "commit": "7a661b53ff68"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T20:37:22Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Social cards and a post kit now go with every brief, and the Charts tab shows them above the charts.",
-   "title": "feat: post kit, snippets of the country brief for threads",
-   "pr": 453,
-   "prs": [
-    453,
-    470,
-    480
-   ]
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T18:42:30Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Lithuania",
-   "flag": "🇱🇹",
-   "slug": "lithuania",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "Regitra",
-   "commit": "25be6f40798f"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Bulgaria",
-   "flag": "🇧🇬",
-   "slug": "bulgaria",
-   "headline": "Oct 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Croatia",
-   "flag": "🇭🇷",
-   "slug": "croatia",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T17:56:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Cyprus",
-   "flag": "🇨🇾",
-   "slug": "cyprus",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "",
-   "commit": "174f82362cff"
   }
  ]
 }
