@@ -529,14 +529,14 @@
  },
  "South Africa": {
   "data_file": "data/South Africa.csv",
-  "delta": 0.2,
+  "delta": 0.4,
   "head": "Fewer than 1 in 100 new cars is battery electric.",
   "is_stub": false,
-  "share": 0.4,
+  "share": 0.5,
   "slug": "south_africa",
   "source": "naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto",
   "source_url": "https://naamsa.net/",
-  "through": "May 2026"
+  "through": "Aug 2026"
  },
  "South Korea": {
   "data_file": "data/South Korea.csv",

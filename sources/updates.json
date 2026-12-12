@@ -4,6 +4,46 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:42:43Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Indonesia fetcher now shows the new GAIKINDO layout in its log when it cannot read it.",
+   "title": "fix(indonesia): print title-like rows when no sheet titles are found (diagnostic, Dec 2026 layout)",
+   "pr": 564,
+   "prs": [
+    564
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:42:40Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Added quarterly and monthly fleet stock for Germany, Denmark, Austria and Finland.",
+   "title": "feat(fleet): sub-annual passenger-car stock for DE, DK, AT, FI",
+   "pr": 559,
+   "prs": [
+    559
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:28:38Z",
+   "type": "data",
+   "kind": "data",
+   "country": "South Africa",
+   "flag": "🇿🇦",
+   "slug": "south_africa",
+   "headline": "Q3 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "naamsa quarterly review",
+   "commit": "02796eca3205"
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:26:19Z",
    "type": "data",
    "kind": "data",
@@ -1148,54 +1188,6 @@
     501,
     509
    ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T19:49:37Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The monthly release notes are now grouped into Added, Changed and Data.",
-   "title": "docs: release note grouped by section, written as a changelog",
-   "pr": 506,
-   "prs": [
-    506
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:52:22+01:00",
-   "type": "data",
-   "kind": "data",
-   "country": "Ireland",
-   "flag": "🇮🇪",
-   "slug": "ireland",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses · 16 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "stats.simi.ie",
-   "commit": "64ca59a42f72",
-   "pr": 502
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:47:03Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Chile",
-   "flag": "🇨🇱",
-   "slug": "chile",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANAC",
-   "commit": "8023b6c9a43c"
   }
  ]
 }

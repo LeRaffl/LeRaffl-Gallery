@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:29:05Z",
+ "generated": "2026-12-12T19:45:29Z",
  "today": "2026-12-12",
  "countries": [
   {
@@ -1270,7 +1270,7 @@
     ],
     "workflow": ".github/workflows/fetch-estonia.yml"
    },
-   "last_render": "2026-11-07",
+   "last_render": "2026-12-12",
    "flag": "🇪🇪",
    "variants": [
     {
@@ -3725,11 +3725,11 @@
    "source_url": "https://naamsa.net/",
    "cadence_text": "daily on the 10th–31st of February, May, August and November, 12:25 UTC — naamsa publishes the review 7–8 weeks after the quarter ends (2024–2026 between the 15th and the 27th)",
    "interval": "quarterly",
-   "latest_period": "2026-05",
+   "latest_period": "2026-08",
    "expected_period": "2026-08",
-   "behind": 3,
-   "behind_now": 6,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 3,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3773,9 +3773,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2021-06",
-     "rows": 16,
+     "rows": 17,
      "cadence": "quarterly",
      "in_repo": true
     }

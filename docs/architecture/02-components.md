@@ -475,6 +475,8 @@ Countries with a `data/<Country>.csv` but **no** scheduled fetcher are maintaine
 
 For countries that were **investigated and deliberately not added** — and why (e.g. Mexico — structural undercount of BYD) — see [14-data-source-gaps.md](14-data-source-gaps.md). That's the reference for the "why isn't \<country\> on the map?" question. Colombia and Argentina were originally shelved there and are now ingested — Colombia via ANDI/FENALCO ([18-source-colombia.md](18-source-colombia.md)), Argentina via DNRPA's free record-level open data instead of the paid, ID-gated ACARA report ([39-source-argentina.md](39-source-argentina.md)).
 
+Fleet-side fetchers write vehicle **stock**, not registrations, and are not in this table: `refresh-fleet-data.yml` (the annual Fleet-tab inputs) and `fetch-fleet-periodic.yml` (sub-annual stock in `fleet/fleet_stock_periodic.csv`); see [08 § 8.11](08-deploy-ops.md#811-cron-schedule-overview) and [37](37-fleet-data-harmonization.md).
+
 Per-flow design notes, sequence diagrams, and validation tables live in [05-flows.md](05-flows.md) (Flows H–P). Cron schedules in one place: [08-deploy-ops.md § 8.11](08-deploy-ops.md#811-cron-schedule-overview).
 
 ---
