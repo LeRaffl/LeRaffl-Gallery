@@ -1,4 +1,4 @@
-name: Fetch periodic fleet stock (KBA, DST, Statistik Austria)
+name: Fetch periodic fleet stock (KBA, DST, Statistik Austria, Traficom)
 
 # Passenger-car STOCK by drivetrain at a finer grain than the annual
 # fleet/fleet_initial.csv, upserted into:
@@ -42,6 +42,13 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          # images/ is ~1.6 GB of rendered charts and this job never reads it.
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/images/
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v6
         with:
@@ -49,6 +56,11 @@ jobs:
 
       - name: Install Python dependencies
         run: pip install requests openpyxl
+
+      # Offline; the parsers check that every row's fuels add up to TOTAL, so a
+      # layout change fails here instead of writing a wrong stock.
+      - name: Test the parsers
+        run: python scripts/test_fetch_fleet_periodic.py
 
       - name: Fetch & update periodic fleet stock
         id: fetch
