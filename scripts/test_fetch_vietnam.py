@@ -221,6 +221,116 @@ def test_tc():
        ["https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-9-2026.html"], "TC link by month")
 
 
+
+class _Resp:
+    def __init__(self, text):
+        self.text, self.content, self.status_code = text, text.encode("utf-8"), 200
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class _Session:
+    """URL -> page text; a missing URL behaves like a 404 (get() -> None)."""
+    def __init__(self, pages):
+        self.pages, self.seen = pages, []
+
+    def get(self, url, timeout=None):
+        self.seen.append(url)
+        if url not in self.pages:
+            r = _Resp("")
+            r.status_code = 404
+            return r
+        return _Resp(self.pages[url])
+
+
+def _noargs(**kw):
+    import argparse
+    base = dict(tc_url="", vama_cover="", vama_detail="", vinfast_url="", period="",
+                force=False, dry_run=True, rebuild=False, github_output=None)
+    base.update(kw)
+    return argparse.Namespace(**base)
+
+
+def test_tc_feed_and_challenge():
+    rel = "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-doanh-so-ban-hang-xe-hyundai-thang-9-2026.html"
+    feed = ('<rss><channel><item><title>x</title><link>' + rel + '</link></item>'
+            '<item><link>https://thanhcong.vn/tin-tuc/skoda-thang-12.html</link></item></channel></rss>')
+    eq(fv.tc_article_links(feed, "2026-09"), [rel], "TC link from the RSS feed")
+    eq(fv.tc_article_links(feed, "2026-10"), [], "RSS: other month not matched")
+    eq(fv.tc_article_links('<link>' + rel.replace("thang-9", "thang-1") + '</link>', "2026-10"), [],
+       "thang-1 is not thang-10")
+    check(fv.is_challenge("<html><title>One moment, please...</title>"), "challenge page recognised")
+    check(not fv.is_challenge("<html><title>Tin tức</title>"), "normal page is no challenge")
+    # feed first: one request finds and parses the release
+    sess = _Session({fv.TC_FEED: feed, rel: tc_table(TC_ROWS)})
+    v, ref = fv.find_tc(sess, "2026-09", _noargs())
+    eq((v.get("total"), ref), (3872, rel), "find_tc via the feed")
+    eq(sess.seen[0], fv.TC_FEED, "feed is read first")
+    # every list page behind a bot check -> a note that says so
+    notes = []
+    sess = _Session({u: "<title>One moment, please...</title>" for u in fv.TC_LISTS})
+    v, ref = fv.find_tc(sess, "2026-10", _noargs(), notes)
+    eq((v, ref), ({}, ""), "nothing found behind the bot check")
+    check(any(n.startswith("bot check on 5 page(s)") for n in notes), f"challenge note: {notes}")
+    # lists readable but no release of the month -> no note (plain 'not found yet')
+    notes = []
+    fv.find_tc(_Session({u: feed for u in fv.TC_LISTS}), "2026-10", _noargs(), notes)
+    eq(notes, [], "no note when the release is simply not out")
+
+
+def test_backlog_periods():
+    done = {"period": "2026-09", "vama_ti_pc": "1", "vama_members_pc": "1", "vama_members_hybrid": "1",
+            "vinfast": "1", "tc_total": "1", "tc_commercial": "1"}
+    comp = {"2026-09": done, "2026-10": {"period": "2026-10", "vama_ti_pc": "1", "vinfast": "1"}}
+    eq(fv.backlog_periods(comp, "2026-11"), ["2026-10"], "incomplete M-1 of the target retried")
+    eq(fv.backlog_periods(comp, "2026-12"), ["2026-10", "2026-11"], "two months back, oldest first")
+    eq(fv.backlog_periods(comp, "2027-01"), ["2026-11", "2026-12"], "only BACKLOG_MONTHS back")
+    eq(fv.backlog_periods({**comp, "2026-10": dict(done, period="2026-10")}, "2026-11"), [],
+       "complete months are not retried")
+    eq(fv.backlog_periods({}, "2021-02"), ["2021-01"], "never before FIRST_PERIOD")
+
+# One fixed "today" clock for every backlog test in this group: the target
+# is the previous month (checked for 12.12.2026 -> 2026-11).
+real_dt = fv.dt
+
+class _Clock(real_dt.datetime):
+    @classmethod
+    def utcnow(cls):
+        return cls(2026, 12, 12, 6, 0)
+
+
+
+
+def test_main_runs_backlog_then_target():
+    calls = []
+    assert fv.default_target(_Clock.utcnow().date()) == "2026-11"
+    old = (fv.run_period, fv.dt, fv.read_components)
+    fv.dt = type("dt", (), {"datetime": _Clock, "timedelta": real_dt.timedelta, "date": real_dt.date})
+    done = {"vama_ti_pc": "1", "vama_members_pc": "1", "vama_members_hybrid": "1",
+            "vinfast": "1", "tc_total": "1", "tc_commercial": "1"}
+    fv.read_components = lambda path=None: {
+        **{f"2026-{m:02d}": dict(done, period=f"2026-{m:02d}") for m in range(1, 10)},
+        "2026-10": {"period": "2026-10", "vinfast": "1"}}
+    def fake(args, period):
+        calls.append((period, args.tc_url))
+        return ["Whole"] if period == "2026-10" else []
+    fv.run_period = fake
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            rc = fv.main(["--tc-url", "https://example/nov.html", "--github-output", str(out)])
+            outputs = out.read_text()
+        rc2 = fv.main(["--period", "2026-09", "--dry-run"])
+    finally:
+        fv.run_period, fv.dt, fv.read_components = old
+    eq(rc, 0, "main exit code")
+    eq(calls[:2], [("2026-10", ""), ("2026-11", "https://example/nov.html")],
+       "backlog first without hand URLs, then the target with them")
+    check("changed=true" in outputs and '["Whole"]' in outputs, f"backlog change reported: {outputs!r}")
+    eq((rc2, calls[2:]), (0, [("2026-09", "")]), "--period runs only that month")
+
 # ── composition & revision ─────────────────────────────────────────────────
 SEP26 = {"period": "2026-09", "vama_ti": "35094", "vama_ti_pc": "24655", "vama_ti_cv": "9807",
          "vama_ti_spv": "632", "vama_members_pc": "17440", "vama_members_hybrid": "2168",
