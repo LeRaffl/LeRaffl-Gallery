@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:06:18Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Uruguay source can be read again.",
+   "title": "fix(uruguay): find the Compilado title on the AUTOS sheet only",
+   "pr": 562,
+   "prs": [
+    562
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T18:58:14Z",
    "type": "site",
    "kind": "site",
@@ -1189,27 +1201,6 @@
     481,
     482
    ]
-  },
-  {
-   "date": "2026-11-25",
-   "time": "2026-11-25T10:40:32Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Latvia",
-   "flag": "🇱🇻",
-   "slug": "latvia",
-   "headline": "Oct 2026 data",
-   "detail": "Private, Industry, Used, Vans, Trucks, Buses · 1 earlier period revised",
-   "variants": [
-    "Private",
-    "Industry",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "CSDD",
-   "commit": "542cb8340aea"
   }
  ]
 }
