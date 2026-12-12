@@ -17,7 +17,6 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 
 ### Singapore  ·  costs 23 periods
 
-- [ ] `2022-12` — HEV drops to 0 between 930 and 776. The row still closes to `TOTAL`, so no sum check sees it.
 - [ ] **No rows for 2019-02…2019-12** — 11 periods the CSV says nothing about.
 - [ ] **6 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 12-month cycle (6 of 12 rows present)) · 2022-01…2022-06
 → *Symptom:* 2 visible gaps in the chart, 17 months (worst 2019-02…2020-12).

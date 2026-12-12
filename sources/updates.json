@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T18:52:50Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected Singapore's December 2022 figures.",
+   "title": "fix(singapore): replace 2022-12 row with verified LTA data.gov.sg figures",
+   "pr": 568,
+   "prs": [
+    568
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T18:46:05Z",
    "type": "site",
    "kind": "site",
@@ -1207,20 +1219,6 @@
     470,
     480
    ]
-  },
-  {
-   "date": "2026-11-23",
-   "time": "2026-11-23T18:42:30Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Lithuania",
-   "flag": "🇱🇹",
-   "slug": "lithuania",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "Regitra",
-   "commit": "25be6f40798f"
   }
  ]
 }
