@@ -802,6 +802,46 @@
       "country_slug": "singapore"
     },
     {
+      "country": "South Africa",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-12",
+      "filename": "south_africa_ICE_BEV_20261212.png",
+      "url": "images/2026-09/south_africa_ICE_BEV_20261212.png",
+      "alt": "South Africa ICE-BEV-Hybrid trajectory",
+      "country_slug": "south_africa"
+    },
+    {
+      "country": "South Africa",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-12",
+      "filename": "south_africa_20261212.png",
+      "url": "images/2026-09/south_africa_20261212.png",
+      "alt": "South Africa BEV trajectory",
+      "country_slug": "south_africa"
+    },
+    {
+      "country": "South Africa",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-12",
+      "filename": "south_africa_time_20261212.png",
+      "url": "images/2026-09/south_africa_time_20261212.png",
+      "alt": "South Africa Transition time curve",
+      "country_slug": "south_africa"
+    },
+    {
+      "country": "South Africa",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-12",
+      "filename": "south_africa_ttm_shares_20261212.png",
+      "url": "images/2026-09/south_africa_ttm_shares_20261212.png",
+      "alt": "South Africa TTM market split graph",
+      "country_slug": "south_africa"
+    },
+    {
       "country": "Türkiye",
       "type": "ICE_BEV",
       "period": "2026-10",
