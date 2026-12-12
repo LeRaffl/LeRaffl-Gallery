@@ -487,6 +487,27 @@ def parse_pdf(pdf_bytes):
     return parsed
 
 
+TITLE_HINT_RE = re.compile(r"JAN|SEDAN|4\s*X\s*[24]|BUS|PICK|CABIN|AFFORDABLE|SALES", re.I)
+
+
+def title_candidates(pdf_bytes, limit=25):
+    """Row texts that look like sheet titles (no numbers-only rows), for the
+    "no sheet titles found" error: shows what the title line looks like now
+    without dumping the PDF's figures into the log."""
+    out = []
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        for page in pdf.pages:
+            words = page.extract_words(x_tolerance=0.7, y_tolerance=0.4)
+            for r in cluster_rows(words):
+                text = r["text"]
+                digits = sum(ch.isdigit() for ch in text)
+                if TITLE_HINT_RE.search(text) and digits <= 12:
+                    out.append(f"p{page.page_number}: {text[:140]}")
+                    if len(out) >= limit:
+                        return out
+    return out
+
+
 # ---------------------------------------------------------------- validation
 
 
@@ -809,6 +830,8 @@ def main():
 
     parsed = parse_pdf(pdf_bytes)
     if parsed.coverage is None:
+        for line in title_candidates(pdf_bytes):
+            print(f"  title candidate: {line!r}")
         raise SystemExit("no sheet titles found in PDF (format changed?)")
     last_month, year = parsed.coverage
     print(f"parsed PDF: months 1..{last_month} of {year}")
