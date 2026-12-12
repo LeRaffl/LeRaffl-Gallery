@@ -1,0 +1,11 @@
+🇪🇪 Estonia (Industry) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++2.1pp  BEV   (5.8% → 7.9%)
+−0.2pp  PHEV  (8.3% → 8.1%)
++7.6pp  HEV   (48.5% → 56.1%)
+−9.5pp  ICE   (37.4% → 27.9%)
+
+PHEV peaked at 9.4% in 2025-12 (declining for 11 months).
+If the changes from the last 6 months continued linearly, BEV would overtake PHEV in 2026-12.
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2028-11.

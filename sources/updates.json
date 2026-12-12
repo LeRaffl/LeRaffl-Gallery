@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "time": "2026-12-12T19:28:38Z",
+   "type": "data",
+   "kind": "data",
+   "country": "South Africa",
+   "flag": "🇿🇦",
+   "slug": "south_africa",
+   "headline": "Q3 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "naamsa quarterly review",
+   "commit": "02796eca3205"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:26:19Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Latvia",
+   "flag": "🇱🇻",
+   "slug": "latvia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Used, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "CSDD",
+   "commit": "88ec3e10374c"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:26:16Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "South Africa's naamsa data can be read again and now shows Q3 2026.",
+   "title": "fix(south-africa): read the Q3-2026 review (broken ToUnicode) and fail loudly on unparsed new quarters",
+   "pr": 571,
+   "prs": [
+    571
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2026-12-12T19:25:24Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Estonia",
+   "flag": "🇪🇪",
+   "slug": "estonia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Used, Vans, Trucks, Buses · history back to Oct 2026",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Used",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "Transpordiamet",
+   "commit": "2346aa6050ea"
+  },
+  {
+   "date": "2026-12-12",
    "time": "2026-12-12T19:23:24Z",
    "type": "site",
    "kind": "site",
@@ -1124,64 +1196,6 @@
    "source": "stats.simi.ie",
    "commit": "64ca59a42f72",
    "pr": 502
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:47:03Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Chile",
-   "flag": "🇨🇱",
-   "slug": "chile",
-   "headline": "Oct 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANAC",
-   "commit": "8023b6c9a43c"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:44:41Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Ukraine fetch now retries portal errors and warns when MIA stops updating, as it has since 1 September.",
-   "title": "fix(ukraine): retry package_show on 403/5xx, warn on a stale MIA source, poll the whole month",
-   "pr": 503,
-   "prs": [
-    503
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T18:44:16Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Chile, Indonesia, Türkiye, Italy, Ecuador and Estonia sources can be read again.",
-   "title": "fix(chile): recognise ANAC_CyBE_<Mes>_<Año>_Final.pdf and fail loudly on an unrecognised monthly PDF",
-   "pr": 390,
-   "prs": [
-    390,
-    391,
-    392,
-    398,
-    465,
-    495,
-    504
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T17:52:22Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Ireland source can be read again, and July to October 2026 show monthly counts instead of year to date.",
-   "title": "fix(ireland): read monthly values again after SIMI dropped month filters; snapshot makes",
-   "pr": 502,
-   "prs": [
-    502
-   ]
   }
  ]
 }
