@@ -22,6 +22,9 @@ raw = raw[:raw.rindex('})();')] + '''
 })();
 '''
 raw += html[html.index('  function ttmFromSeries(j)'):html.index('  function loadObs(countries)')]
+# The page-wide mobile-safe save helper the exports call (saveBlobAs & co.).
+_dl = html.index('// -------- Mobile-safe file download')
+raw = html[_dl:html.index('\n// --------', _dl + 10)] + '\n' + raw
 js = r'''
 const assert=require('node:assert/strict'),vm=require('node:vm');
 let count=0;function test(name,fn){fn();count++;console.log('ok  '+name);}
@@ -30,7 +33,7 @@ class Classes{
  constructor(){this.s=new Set();} add(x){this.s.add(x);} remove(x){this.s.delete(x);}
  contains(x){return this.s.has(x);} toggle(x,on){if(on)this.add(x);else this.remove(x);}
 }
-const downloads=[];let exportSvgs=[],imageOutcomes=[],nullCanvasBlob=false;
+const downloads=[],attached=new Set(),timers=[];let exportSvgs=[],imageOutcomes=[],nullCanvasBlob=false;
 class ImageDouble{set src(_v){(imageOutcomes.shift() === false ? this.onerror : this.onload)();}}
 class Element{
  constructor(){this.dataset={};this.classList=new Classes();this.children=[];this.clientWidth=600;
@@ -44,19 +47,19 @@ class Element{
  querySelector(s){return s==='.rd-tip'?this.tip:null;}
  querySelectorAll(s){return s==='input[data-fuel]'?(this.inputs||[]):s==='.rd-hit'?(this.hits||[]):[];}
  appendChild(e){this.children.push(e);} addEventListener(){} setAttribute(k,v){this[k]=v;}
- focus(){} click(){downloads.push(this);}
+ focus(){} click(){this.attached=attached.has(this);downloads.push(this);} remove(){attached.delete(this);}
 }
 const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
 let exportedBlob=null,replacedURL='';
-URL.createObjectURL=b=>{exportedBlob=b;return 'blob:test';};URL.revokeObjectURL=()=>{};
+const revoked=[];URL.createObjectURL=b=>{exportedBlob=b;return 'blob:test';};URL.revokeObjectURL=u=>{revoked.push(u);};
 const ctx={console,URL,URLSearchParams,Blob,Date,Math,Set,Map,BigInt,
  bevTr:en=>en,regionLabel:r=>r,
  tok:(_n,f)=>f,btoa:s=>Buffer.from(s,'binary').toString('base64'),unescape,encodeURIComponent,
- setTimeout:f=>{f();return 0;},clearTimeout:()=>{},
+ setTimeout:(f,ms)=>{timers.push(ms||0);f();return 0;},atob:s=>Buffer.from(s,'base64').toString('binary'),Uint8Array,clearTimeout:()=>{},
  location:{href:'https://example.test/index.html',hash:'#not-active'},
  history:{replaceState(_a,_b,u){replacedURL=u;}},window:{addEventListener(){}},
  Image:ImageDouble,
- document:{getElementById:el,querySelectorAll:()=>exportSvgs,addEventListener(){},createElement:tag=>{
+ document:{body:{appendChild(e){attached.add(e);}},getElementById:el,querySelectorAll:()=>exportSvgs,addEventListener(){},createElement:tag=>{
   if(tag==='canvas')return {getContext:()=>({fillRect(){},drawImage(){}}),toBlob:f=>f(nullCanvasBlob?null:new Blob(['PNG fixture']))};
   return new Element();}}};
 vm.createContext(ctx);vm.runInContext(SOURCE,ctx);const r=ctx.rawTest;
@@ -279,8 +282,14 @@ test('PNG canvas failure is visible and never downloads a null/partial image',()
  nullCanvasBlob=false;exportSvgs=[];
 });
 test('successful PNG export still downloads the filtered SVG composite',()=>{
- exportSvgs=[svgFixture()];imageOutcomes=[true];const before=downloads.length;r.downloadPNG();
+ exportSvgs=[svgFixture()];imageOutcomes=[true];const before=downloads.length;timers.length=0;r.downloadPNG();
  assert.equal(downloads.length,before+1);assert.match(downloads.at(-1).download,/rawdata_.*\.png$/);exportSvgs=[];
+ // Mobile: the <a> is in the document when clicked (iOS / Firefox ignore a
+ // detached one) and the blob: URL is revoked late, not at 0 ms, because
+ // iOS Safari / Android Chrome read it after click() returns.
+ assert.equal(downloads.at(-1).attached,true);
+ assert.ok(timers.some(ms=>ms>=10000),'revokeObjectURL must be delayed');
+ assert.ok(!timers.includes(0),'nothing in the save path runs at 0 ms');
 });
 
 (async()=>{reset();r.setState({f:['BEV']});r.setView([{c:'A',l:[bar]}]);r.downloadCSV();
