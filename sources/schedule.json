@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T12:33:21Z",
- "today": "2026-12-10",
+ "generated": "2026-12-12T19:24:03Z",
+ "today": "2026-12-12",
  "countries": [
   {
    "country": "Albania",
@@ -10,11 +10,11 @@
    "source_url": "https://lookerstudio.google.com/reporting/233df2cc-6bd4-45fc-bf9b-e8ee4f83293e/page/VPWqB",
    "cadence_text": "daily 07:00 UTC, 10th–28th, commit-gated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -58,38 +58,38 @@
     ],
     "workflow": ".github/workflows/fetch-albania.yml"
    },
-   "last_render": "2026-11-13",
+   "last_render": "2026-12-10",
    "flag": "🇦🇱",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "2-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -103,11 +103,11 @@
    "source_url": "https://datos.jus.gob.ar/dataset/inscripciones-iniciales-de-autos",
    "cadence_text": "twice daily on the 8th–25th, 09:15 and 21:15 UTC — DNRPA uploads month M around the 11th of M+1",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -150,30 +150,30 @@
     ],
     "workflow": ".github/workflows/fetch-argentina.yml"
    },
-   "last_render": "2026-11-24",
+   "last_render": "2026-12-12",
    "flag": "🇦🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1611,7 +1611,7 @@
     ],
     "workflow": ".github/workflows/fetch-germany.yml"
    },
-   "last_render": "2026-12-03",
+   "last_render": "2026-12-12",
    "flag": "🇩🇪",
    "variants": [
     {
@@ -1632,11 +1632,11 @@
    "source_url": "https://seaa.gr/registrations/",
    "cadence_text": "twice daily from the 8th to the end of the month — the press release comes out around the 10th–24th, the statistics files around the 15th–21st",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1685,14 +1685,14 @@
     ],
     "workflow": ".github/workflows/fetch-greece.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-12",
    "flag": "🇬🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-06",
-     "rows": 115,
+     "rows": 116,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3572,7 +3572,7 @@
     ],
     "workflow": ".github/workflows/fetch-singapore.yml"
    },
-   "last_render": "2026-11-15",
+   "last_render": "2026-12-12",
    "flag": "🇸🇬",
    "variants": [
     {
@@ -3790,10 +3790,10 @@
    "cadence_text": "twice daily on the 12th–25th, 03:35 and 09:35 UTC — MOTIR publishes around the 13th–20th of M+1 at 11:00 KST",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4140,10 +4140,10 @@
    "cadence_text": "twice daily on the 12th–28th, 01:45 and 09:45 UTC — MOTC publishes month M around the 15th of M+1 (August 2026 on September 15)",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4373,7 +4373,7 @@
     ],
     "workflow": ".github/workflows/fetch-turkey.yml"
    },
-   "last_render": "2026-11-21",
+   "last_render": "2026-12-12",
    "flag": "🇹🇷",
    "variants": [
     {
@@ -4648,11 +4648,11 @@
    "source_url": "https://www.acau.com.uy/",
    "cadence_text": "daily from the 1st of the month, self-throttling per variant",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4692,38 +4692,38 @@
     ],
     "workflow": ".github/workflows/fetch-uruguay.yml"
    },
-   "last_render": "2026-11-07",
+   "last_render": "2026-12-12",
    "flag": "🇺🇾",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-06",
-     "rows": 48,
+     "rows": 49,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 22,
+     "rows": 23,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 22,
+     "rows": 23,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-02",
-     "rows": 21,
+     "rows": 22,
      "cadence": "monthly",
      "in_repo": true
     }

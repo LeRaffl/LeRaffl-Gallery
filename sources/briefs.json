@@ -1,25 +1,25 @@
 {
  "Albania": {
   "data_file": "data/Albania.csv",
-  "delta": 6.4,
+  "delta": 6.6,
   "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 12.4,
+  "share": 13.0,
   "slug": "albania",
   "source": "DPSHTRR — Albanian General Directorate of Road Transport Services",
   "source_url": "https://lookerstudio.google.com/reporting/233df2cc-6bd4-45fc-bf9b-e8ee4f83293e/page/VPWqB",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Argentina": {
   "data_file": "data/Argentina.csv",
-  "delta": 1.7,
-  "head": "About 1 in 53 new cars is battery electric.",
+  "delta": 1.8,
+  "head": "About 1 in 50 new cars is battery electric.",
   "is_stub": false,
-  "share": 1.9,
+  "share": 2.0,
   "slug": "argentina",
   "source": "DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor",
   "source_url": "https://datos.jus.gob.ar/dataset/inscripciones-iniciales-de-autos",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Australia": {
   "data_file": "data/Australia.csv",
@@ -232,14 +232,14 @@
  },
  "Greece": {
   "data_file": "data/Greece.csv",
-  "delta": 1.7,
+  "delta": 2.5,
   "head": "About 1 in 12 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.1,
+  "share": 8.7,
   "slug": "greece",
   "source": "ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)",
   "source_url": "https://seaa.gr/registrations/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Hong Kong": {
   "data_file": "data/Hong Kong.csv",
@@ -650,14 +650,14 @@
  },
  "Uruguay": {
   "data_file": "data/Uruguay.csv",
-  "delta": 21.1,
+  "delta": 22.5,
   "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 46.9,
+  "share": 49.4,
   "slug": "uruguay",
   "source": "ACAU — Asociación del Comercio Automotor del Uruguay",
   "source_url": "https://www.acau.com.uy/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Vietnam": {
   "data_file": "data/Vietnam.csv",

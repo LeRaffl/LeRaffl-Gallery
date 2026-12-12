@@ -39,6 +39,23 @@ fetcher: scripts/fetch_colombia.py
 workflow: .github/workflows/fetch-colombia.yml
 fragility_doc: docs/architecture/18-source-colombia.md
 data_file: data/Colombia.csv
+market_breakdown: market/colombia_top.json
+market_class_names:
+  HEV: Hybrid
+market_class_labels:
+  HEV: Hybrid — the bulletin's single "híbridos" bucket (HEV + PHEV + MHEV, as in the CSV)
+market_window_note: >-
+  The headline is the FENALCO/ANDI EV & hybrid bulletin's own January-to-date ranking (its
+  "Acumulado" brand and model tables), so it restarts every January. Each bulletin also ranks its
+  month, so the single months in the picker are the bulletin's own monthly tables, November 2025 on.
+market_designation_note: >-
+  Brands as the bulletin's "Marcas" table names them; models as its "Líneas" table (brand in front,
+  split off). Both tables list the top 20, so the rest of each class is unranked. Small spelling
+  differences between months are merged for display (DONG FENG → DONGFENG, TESLA MODELO Y → MODEL Y).
+market_powertrain_note: >-
+  Exactly as in the CSV — "eléctricos" = BEV, "híbridos" = Hybrid — and over the same scope: every
+  new vehicle except motorcycles, so pick-ups, vans, commercial vehicles and electric buses are in
+  (e.g. the Yutong ZK6890 in October 2026).
 ---
 
 # 18 · Source: Colombia (ANDI/FENALCO Boletín — datos RUNT)
@@ -517,6 +534,10 @@ Single variant ⇒ no parallel-render push race.
 | FENALCO's figures stop matching the boletín (e.g. a scope change) | Cross-check on the previous month fails, nothing is written | Compare the post with the PDF by hand; do not loosen the tolerance to make it pass |
 | A month stays provisional (no PDF ever surfaces) | Green runs with `::warning title=Colombia <month> from FENALCO press text::` until day 25; the next month's boletín replaces it if it is reachable | `pdf_url=` once the file is found |
 | ANDI/FENALCO add a separate PHEV split | combined Hybrid bucket understates the distinction | Extend mapping to write PHEV alongside HEV |
+| The EV & hybrid bulletin for the month is not out yet (it often follows the Informe by a few days) | `::notice title=Colombia top brands::No EV & hybrid bulletin for … yet`; the top file keeps its month, the next daily run looks again (the idle early-exit runs included) | Nothing to do unless it stays behind for weeks — then check FENALCO's blog for the post |
+| ANDI changes the /Uploads/ name and FENALCO stops embedding the Drive file | The same notice; brand tables stall while the CSV keeps updating | Open FENALCO's post for the month; add the new address to `eh_bulletin_urls` / the discovery legs |
+| A ranking table gains letter-spacing, lower-case names or gaps in its positions | `::warning title=top brands/models not refreshed::RuntimeError: … positions [...]` or "no month table found" — the CSV is unaffected | Read the bulletin's text (`pdftotext -layout`); adjust `eh_tables` / `_eh_row`, add the text to `scripts/fixtures/colombia/` and a test |
+| The bulletin's totals stop matching the CSV (scope change, restatement) | `::warning … the tables would not describe the chart` (> 2 %) — top file not written | Compare bulletin and CSV by hand; do not loosen the tolerance to make it pass |
 | andi.com.co drops connections / 500s | Retried 5× with backoff by the session adapter; a run still fails if the host stays down | Nothing to do — the next daily run picks it up |
 | `poppler-utils` not installed (local run) | `pdftotext: command not found` | `brew install poppler` / `apt install poppler-utils` |
 
@@ -525,6 +546,10 @@ Single variant ⇒ no parallel-render push race.
 ```sh
 # Regression tests (no network, no poppler — run before every parser change)
 python scripts/test_fetch_colombia.py
+python scripts/test_market_top.py
+
+# Only the brand / model tables (market/colombia_top.json + colombia_months.json), CSV untouched
+python scripts/fetch_colombia.py --market-only
 
 # Dry run against the newest bulletin (needs poppler + reachability to andi.com.co;
 # from a sandbox that cannot reach ANDI, dispatch the workflow with dry_run=true instead)
@@ -551,3 +576,74 @@ python scripts/fetch_colombia.py --pdf-url \
 - ANDEMOS / RUNT direct access (still gated; see [14-data-source-gaps.md](14-data-source-gaps.md)).
 - A passenger-car-only (M1-like) series — the bulletin has no BEV/hybrid
   split by vehicle type (§ 3a).
+  *(Correction 2026-12: the EV & hybrid bulletin does break BEV and hybrids
+  down by vehicle type — SUV, automóviles, pick-ups, taxis, buses, … — see
+  § 10. The Informe del Sector Automotor, which this series reads, does not.)*
+
+## 10. Who sells the cars — the EV & hybrid bulletin (#397)
+
+Next to the *Informe del Sector Automotor*, FENALCO and ANDI publish a monthly
+***Boletín de Vehículos Eléctricos e Híbridos*** (same RUNT data). Besides the
+monthly series it has eight ranking tables:
+
+| Table | Month | January to date ("Acumulado") |
+|---|---|---|
+| BEV brands ("Marcas de vehículos eléctricos") | top 20 + OTRAS MARCAS + total | top 20 + OTRAS MARCAS + total |
+| BEV models ("TOP 20 líneas de vehículos eléctricos") | top 20 + OTRAS LÍNEAS + total | top 20 + OTRAS LÍNEAS + total |
+| Hybrid brands / models | same | same |
+
+The totals are the CSV's BEV and HEV for that month / the year to date
+(checked 2025-12 … 2026-10: equal to the unit), over the same scope — every
+new vehicle except motorcycles. The segment tables on the bulletin's vehicle-
+type pages show that, e.g. for August 2026: BEV 3,602 SUV + 871 cars + 26
+pick-ups + … = 4,542; hybrid 7,987 SUV + 1,086 cars + 122 pick-ups + … = 9,195.
+
+**Where it is.** ANDI still serves it from `/Uploads/` (`NN. INFORME MENSUAL
+VEHÍCULOS E&H {MMM}{YYYY} (Prensa).pdf`; Dec 2025 and Jan–Aug 2026 answered
+there on 2026-12-12). From September 2026 on, ANDI's address returns 404 and
+only FENALCO's blog post for the month carries it, as an embedded public
+Google Drive file (the post's own download wants a login, the Drive file
+does not). Nov 2025 and Sep/Oct 2026 came from there. The post turns up via
+FENALCO's blog search (`/blog?search=electricos+hibridos+{month}+{year}`),
+which finds old months too; the index pages only list recent posts.
+
+**What is built.** `scripts/fetch_colombia.py` (after the CSV work, behind
+`market_top.guarded`) writes `market/colombia_top.json` through
+`scripts/market_top.py` (schema 3) and keeps `market/colombia_months.json`:
+
+- **Headline = the bulletin's own January-to-date tables**, exact. A sum of
+  monthly top-20 lists would drop a brand's months outside its top 20. So the
+  window is January → newest month, not a trailing twelve (as for Portugal
+  and the UK, which also only get year-to-date brand tables). The January
+  bulletin has no "Acumulado" tables; its month is the year to date.
+- **Single months** = each bulletin's month tables, stored in the month
+  store (brand rows with model "", model rows with a model; the model
+  rankings are spliced in as for the UK). A month whose bulletin cannot be
+  found is left out and shows as a gap.
+- **Checks:** positions 1..N without a gap; brand and model table totals
+  agree; each month and year-to-date total equals `data/Colombia.csv`'s BEV /
+  HEV within 2 %, else the top file is not written. The month's whole-market
+  total in the store is the CSV's TOTAL.
+- **Source quirks handled:**
+  - The Sep and Oct 2026 month *brand* tables do not add up: Sep BEV, 20
+    brands 5,741 + "OTRAS MARCAS" 198 = 5,939 against a total of 5,895 (hybrid
+    10,685 + 869 vs 11,261); Oct BEV 220 others vs 156 left, hybrid 919 vs
+    618. Every share in the table is the row over the total, so the "others"
+    line is the inconsistent figure. The unranked rest is therefore the
+    total minus the ranked rows, and a note is logged.
+  - The Feb 2026 "Acumulado" tables label their columns "Ene-feb 2025 /
+    Ene-feb 2024" over 2026 figures; the year comes from the "Acumulado 2026"
+    title.
+  - Hidden slide text lands inside rows ("TESLA  Modelo  14.107 Clase  9
+    País  41,6%", "9.778País"); words with lower case are dropped.
+  - Spellings differ between months: "DONG FENG" / "DONGFENG", "TESLA
+    MODELO Y" / "TESLA MODEL Y" — merged for display.
+  - Some line names have no brand in front (e.g. "BYD BC86S01" appears as
+    is); a line whose brand is not among the bulletin's brand names keeps
+    its first word as the brand.
+- **Not used:** the main Informe's top-20 brands and models across all
+  powertrains (an `ALL` class) — possible later, not part of #397.
+
+Offline tests: `scripts/test_fetch_colombia.py` (`test_eh_*`), against the
+`pdftotext -layout` text of the Jan, Feb and Oct 2026 bulletins and FENALCO's
+October post in [`scripts/fixtures/colombia/`](../../scripts/fixtures/README.md).

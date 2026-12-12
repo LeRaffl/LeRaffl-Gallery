@@ -26,6 +26,11 @@ name: Fetch South Africa data (naamsa quarterly review)
 # `backfill` reads every review the library lists (2024-Q1 on, ~8 MB) and
 # writes the yearly 2021/2022 rows.
 #
+# A review of a quarter that is not in the CSV yet and cannot be parsed (even
+# after rebuilding the PDF's font ToUnicode maps) fails the fetch step, so a
+# new layout shows up as a red run instead of a silently missing quarter;
+# dispatch with allow_unparsed to accept that once.
+#
 # Rendering: dispatches render-country.yml once (see fetch-hong-kong.yml).
 
 on:
@@ -38,6 +43,11 @@ on:
         type: boolean
       force:
         description: 'Ignore the self-throttle / completeness guard and overwrite foreign rows'
+        required: false
+        default: false
+        type: boolean
+      allow_unparsed:
+        description: 'Stay green when a review of a new quarter cannot be parsed (default: the run fails)'
         required: false
         default: false
         type: boolean
@@ -74,7 +84,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils
-          pip install requests
+          # pypdf + fonttools: rebuild broken ToUnicode maps (Q3-2026 review)
+          pip install requests pypdf fonttools
 
       # The table parser and the PHEV/HEV swap repair fail silently when
       # wrong, so the regression tests gate the fetch (no network).
@@ -86,10 +97,12 @@ jobs:
         run: |
           python scripts/fetch_south_africa.py \
             ${BACKFILL:+--backfill} \
-            ${FORCE:+--force}
+            ${FORCE:+--force} \
+            ${ALLOW_UNPARSED:+--allow-unparsed}
         env:
           BACKFILL: ${{ inputs.backfill == true && '1' || '' }}
           FORCE:    ${{ inputs.force == true && '1' || '' }}
+          ALLOW_UNPARSED: ${{ inputs.allow_unparsed == true && '1' || '' }}
 
       # Shared last line of defence (scripts/check_fetch_diff.py): no empty,
       # header-only or shrinking data CSV and no all-blank new row gets committed.

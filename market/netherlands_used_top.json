@@ -9,88 +9,88 @@
   "to": "2026-10",
   "months": 12
  },
- "total_registrations": 330853,
- "unit": "imported used cars at their first Dutch registration (admitted before the month it was registered in; brand = RDW 'merk'; model = RDW 'handelsbenaming' with the brand prefix, engine / power / trim codes removed — see display_model in scripts/fetch_netherlands.py)",
+ "total_registrations": 330905,
+ "unit": "imported used cars at their first Dutch registration (admitted before the day it was registered here; brand = RDW 'merk'; model = RDW 'handelsbenaming' with the brand prefix, engine / power / trim codes removed — see display_model in scripts/fetch_netherlands.py)",
  "classes": {
   "BEV": {
-   "units": 25985,
-   "share_of_market": 0.07854,
+   "units": 26003,
+   "share_of_market": 0.07858,
    "brands": [
     {
      "brand": "AUDI",
-     "units": 2952,
-     "share_of_class": 0.1136
+     "units": 2946,
+     "share_of_class": 0.1133
     },
     {
      "brand": "TESLA",
-     "units": 2312,
-     "share_of_class": 0.089
+     "units": 2283,
+     "share_of_class": 0.0878
     },
     {
      "brand": "VOLKSWAGEN",
-     "units": 2116,
-     "share_of_class": 0.0814
+     "units": 2113,
+     "share_of_class": 0.0813
     },
     {
      "brand": "FIAT",
-     "units": 1950,
-     "share_of_class": 0.075
+     "units": 1946,
+     "share_of_class": 0.0748
     },
     {
      "brand": "BMW",
-     "units": 1772,
-     "share_of_class": 0.0682
+     "units": 1765,
+     "share_of_class": 0.0679
     },
     {
      "brand": "MERCEDES-BENZ",
-     "units": 1520,
-     "share_of_class": 0.0585
+     "units": 1510,
+     "share_of_class": 0.0581
     },
     {
      "brand": "VOLVO",
-     "units": 1493,
+     "units": 1496,
      "share_of_class": 0.0575
     },
     {
      "brand": "HYUNDAI",
-     "units": 1049,
-     "share_of_class": 0.0404
+     "units": 1048,
+     "share_of_class": 0.0403
     },
     {
      "brand": "RENAULT",
-     "units": 956,
-     "share_of_class": 0.0368
+     "units": 968,
+     "share_of_class": 0.0372
     },
     {
      "brand": "KIA",
-     "units": 826,
-     "share_of_class": 0.0318
+     "units": 831,
+     "share_of_class": 0.032
     }
    ],
    "models": [
     {
      "brand": "FIAT",
      "model": "500",
-     "units": 1771,
-     "share_of_class": 0.0682
+     "units": 1767,
+     "share_of_class": 0.068
     },
     {
      "brand": "TESLA",
      "model": "MODEL Y",
-     "units": 1305,
-     "share_of_class": 0.0502
+     "units": 1295,
+     "share_of_class": 0.0498
     },
     {
      "brand": "AUDI",
      "model": "Q4 E-TRON",
-     "units": 1190,
-     "share_of_class": 0.0458
+     "units": 1187,
+     "share_of_class": 0.0456
     },
     {
      "brand": "TESLA",
      "model": "MODEL 3",
-     "units": 903,
-     "share_of_class": 0.0348
+     "units": 888,
+     "share_of_class": 0.0341
     },
     {
      "brand": "VOLVO",
@@ -101,38 +101,38 @@
     {
      "brand": "MINI",
      "model": "COOPER",
-     "units": 681,
+     "units": 680,
      "share_of_class": 0.0262
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "ID.4",
-     "units": 676,
-     "share_of_class": 0.026
+     "units": 671,
+     "share_of_class": 0.0258
     },
     {
      "brand": "AUDI",
      "model": "E-TRON",
-     "units": 627,
-     "share_of_class": 0.0241
+     "units": 624,
+     "share_of_class": 0.024
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "ID.3",
-     "units": 588,
-     "share_of_class": 0.0226
+     "units": 586,
+     "share_of_class": 0.0225
     },
     {
      "brand": "POLESTAR",
      "model": "2",
-     "units": 537,
-     "share_of_class": 0.0207
+     "units": 532,
+     "share_of_class": 0.0205
     },
     {
      "brand": "CUPRA",
      "model": "BORN",
-     "units": 510,
-     "share_of_class": 0.0196
+     "units": 513,
+     "share_of_class": 0.0197
     },
     {
      "brand": "AUDI",
@@ -143,223 +143,223 @@
     {
      "brand": "BMW",
      "model": "IX3",
-     "units": 489,
+     "units": 488,
      "share_of_class": 0.0188
     },
     {
      "brand": "HYUNDAI",
      "model": "IONIQ 5",
-     "units": 484,
-     "share_of_class": 0.0186
+     "units": 485,
+     "share_of_class": 0.0187
     },
     {
      "brand": "BMW",
      "model": "I4",
-     "units": 416,
+     "units": 415,
      "share_of_class": 0.016
     }
    ]
   },
   "PHEV": {
-   "units": 109607,
-   "share_of_market": 0.33129,
+   "units": 110038,
+   "share_of_market": 0.33254,
    "brands": [
     {
      "brand": "VOLVO",
-     "units": 14163,
-     "share_of_class": 0.1292
+     "units": 14200,
+     "share_of_class": 0.129
     },
     {
      "brand": "BMW",
-     "units": 13436,
-     "share_of_class": 0.1226
+     "units": 13431,
+     "share_of_class": 0.1221
     },
     {
      "brand": "AUDI",
-     "units": 12302,
-     "share_of_class": 0.1122
+     "units": 12408,
+     "share_of_class": 0.1128
     },
     {
      "brand": "VOLKSWAGEN",
-     "units": 11956,
-     "share_of_class": 0.1091
+     "units": 12066,
+     "share_of_class": 0.1097
     },
     {
      "brand": "FORD",
-     "units": 7806,
-     "share_of_class": 0.0712
+     "units": 7879,
+     "share_of_class": 0.0716
     },
     {
      "brand": "MERCEDES-BENZ",
-     "units": 7785,
-     "share_of_class": 0.071
+     "units": 7762,
+     "share_of_class": 0.0705
     },
     {
      "brand": "CUPRA",
-     "units": 6258,
-     "share_of_class": 0.0571
+     "units": 6271,
+     "share_of_class": 0.057
     },
     {
      "brand": "LYNK & CO",
-     "units": 6074,
-     "share_of_class": 0.0554
+     "units": 6081,
+     "share_of_class": 0.0553
     },
     {
      "brand": "KIA",
-     "units": 4368,
-     "share_of_class": 0.0399
+     "units": 4367,
+     "share_of_class": 0.0397
     },
     {
      "brand": "SKODA",
-     "units": 3175,
-     "share_of_class": 0.029
+     "units": 3223,
+     "share_of_class": 0.0293
     }
    ],
    "models": [
     {
      "brand": "FORD",
      "model": "KUGA",
-     "units": 7166,
-     "share_of_class": 0.0654
+     "units": 7239,
+     "share_of_class": 0.0658
     },
     {
      "brand": "LYNK & CO",
      "model": "01",
-     "units": 5837,
-     "share_of_class": 0.0533
+     "units": 5835,
+     "share_of_class": 0.053
     },
     {
      "brand": "VOLVO",
      "model": "XC60",
-     "units": 5618,
+     "units": 5649,
      "share_of_class": 0.0513
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "TIGUAN",
-     "units": 4893,
-     "share_of_class": 0.0446
+     "units": 4964,
+     "share_of_class": 0.0451
     },
     {
      "brand": "VOLVO",
      "model": "XC40",
-     "units": 3801,
-     "share_of_class": 0.0347
+     "units": 3799,
+     "share_of_class": 0.0345
     },
     {
      "brand": "BMW",
      "model": "X5",
-     "units": 3423,
-     "share_of_class": 0.0312
+     "units": 3427,
+     "share_of_class": 0.0311
     },
     {
      "brand": "AUDI",
      "model": "Q5",
-     "units": 3145,
+     "units": 3158,
      "share_of_class": 0.0287
     },
     {
      "brand": "AUDI",
      "model": "Q3 E-TRON",
-     "units": 2876,
-     "share_of_class": 0.0262
+     "units": 2872,
+     "share_of_class": 0.0261
     },
     {
      "brand": "BMW",
      "model": "X3",
-     "units": 2841,
-     "share_of_class": 0.0259
+     "units": 2839,
+     "share_of_class": 0.0258
     },
     {
      "brand": "VOLVO",
      "model": "XC90",
-     "units": 2510,
+     "units": 2523,
      "share_of_class": 0.0229
     },
     {
      "brand": "CUPRA",
      "model": "FORMENTOR VZ",
-     "units": 2380,
-     "share_of_class": 0.0217
+     "units": 2377,
+     "share_of_class": 0.0216
     },
     {
      "brand": "BMW",
      "model": "X1",
-     "units": 2305,
-     "share_of_class": 0.021
+     "units": 2303,
+     "share_of_class": 0.0209
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "PASSAT",
-     "units": 2219,
-     "share_of_class": 0.0202
+     "units": 2215,
+     "share_of_class": 0.0201
     },
     {
      "brand": "BYD",
      "model": "SEAL U",
-     "units": 2140,
-     "share_of_class": 0.0195
+     "units": 2153,
+     "share_of_class": 0.0196
     },
     {
      "brand": "AUDI",
      "model": "A6",
-     "units": 1979,
-     "share_of_class": 0.0181
+     "units": 1984,
+     "share_of_class": 0.018
     }
    ]
   },
   "PETROL": {
-   "units": 181771,
-   "share_of_market": 0.5494,
+   "units": 181463,
+   "share_of_market": 0.54838,
    "brands": [
     {
      "brand": "VOLKSWAGEN",
-     "units": 32403,
-     "share_of_class": 0.1783
+     "units": 32371,
+     "share_of_class": 0.1784
     },
     {
      "brand": "TOYOTA",
-     "units": 19981,
-     "share_of_class": 0.1099
+     "units": 20075,
+     "share_of_class": 0.1106
     },
     {
      "brand": "PEUGEOT",
-     "units": 11226,
+     "units": 11210,
      "share_of_class": 0.0618
     },
     {
      "brand": "FORD",
-     "units": 9660,
+     "units": 9640,
      "share_of_class": 0.0531
     },
     {
      "brand": "OPEL",
-     "units": 8793,
-     "share_of_class": 0.0484
+     "units": 8771,
+     "share_of_class": 0.0483
     },
     {
      "brand": "RENAULT",
-     "units": 8786,
+     "units": 8768,
      "share_of_class": 0.0483
     },
     {
      "brand": "AUDI",
-     "units": 8655,
+     "units": 8632,
      "share_of_class": 0.0476
     },
     {
      "brand": "SUZUKI",
-     "units": 7303,
+     "units": 7287,
      "share_of_class": 0.0402
     },
     {
      "brand": "BMW",
-     "units": 6866,
-     "share_of_class": 0.0378
+     "units": 6839,
+     "share_of_class": 0.0377
     },
     {
      "brand": "SEAT",
-     "units": 6287,
+     "units": 6276,
      "share_of_class": 0.0346
     }
    ],
@@ -367,49 +367,49 @@
     {
      "brand": "VOLKSWAGEN",
      "model": "POLO",
-     "units": 8163,
+     "units": 8153,
      "share_of_class": 0.0449
     },
     {
      "brand": "TOYOTA",
      "model": "YARIS CROSS",
-     "units": 5947,
-     "share_of_class": 0.0327
+     "units": 6035,
+     "share_of_class": 0.0333
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "GOLF",
-     "units": 5822,
+     "units": 5808,
      "share_of_class": 0.032
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "T-ROC",
-     "units": 5568,
-     "share_of_class": 0.0306
+     "units": 5567,
+     "share_of_class": 0.0307
     },
     {
      "brand": "TOYOTA",
      "model": "YARIS",
-     "units": 4182,
+     "units": 4179,
      "share_of_class": 0.023
     },
     {
      "brand": "NISSAN",
      "model": "QASHQAI",
-     "units": 3492,
+     "units": 3491,
      "share_of_class": 0.0192
     },
     {
      "brand": "PEUGEOT",
      "model": "2008",
-     "units": 3269,
+     "units": 3264,
      "share_of_class": 0.018
     },
     {
      "brand": "RENAULT",
      "model": "CAPTUR",
-     "units": 3230,
+     "units": 3228,
      "share_of_class": 0.0178
     },
     {
@@ -421,7 +421,7 @@
     {
      "brand": "PEUGEOT",
      "model": "208",
-     "units": 2870,
+     "units": 2865,
      "share_of_class": 0.0158
     },
     {
@@ -433,26 +433,26 @@
     {
      "brand": "FORD",
      "model": "FOCUS",
-     "units": 2644,
+     "units": 2639,
      "share_of_class": 0.0145
     },
     {
      "brand": "SUZUKI",
      "model": "SWIFT",
-     "units": 2592,
-     "share_of_class": 0.0143
+     "units": 2585,
+     "share_of_class": 0.0142
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "T-CROSS",
-     "units": 2422,
-     "share_of_class": 0.0133
+     "units": 2434,
+     "share_of_class": 0.0134
     },
     {
      "brand": "OPEL",
      "model": "CORSA",
-     "units": 2374,
-     "share_of_class": 0.0131
+     "units": 2365,
+     "share_of_class": 0.013
     }
    ]
   }
@@ -460,16 +460,16 @@
  "months": [
   {
    "period": "2026-10",
-   "total_registrations": 26691,
+   "total_registrations": 26719,
    "classes": {
     "BEV": {
-     "units": 3337,
-     "share_of_market": 0.12502,
+     "units": 3336,
+     "share_of_market": 0.12485,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 337,
-       "share_of_class": 0.101
+       "units": 335,
+       "share_of_class": 0.1004
       },
       {
        "brand": "FIAT",
@@ -478,43 +478,43 @@
       },
       {
        "brand": "AUDI",
-       "units": 324,
-       "share_of_class": 0.0971
+       "units": 326,
+       "share_of_class": 0.0977
       },
       {
        "brand": "BMW",
-       "units": 266,
-       "share_of_class": 0.0797
+       "units": 263,
+       "share_of_class": 0.0788
       },
       {
        "brand": "TESLA",
-       "units": 256,
-       "share_of_class": 0.0767
+       "units": 246,
+       "share_of_class": 0.0737
       },
       {
        "brand": "VOLVO",
        "units": 191,
-       "share_of_class": 0.0572
+       "share_of_class": 0.0573
       },
       {
        "brand": "RENAULT",
        "units": 182,
-       "share_of_class": 0.0545
+       "share_of_class": 0.0546
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 159,
-       "share_of_class": 0.0476
+       "units": 158,
+       "share_of_class": 0.0474
       },
       {
        "brand": "PEUGEOT",
-       "units": 134,
-       "share_of_class": 0.0402
+       "units": 133,
+       "share_of_class": 0.0399
       },
       {
-       "brand": "HYUNDAI",
-       "units": 121,
-       "share_of_class": 0.0363
+       "brand": "KIA",
+       "units": 122,
+       "share_of_class": 0.0366
       }
      ],
      "models": [
@@ -527,20 +527,14 @@
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 168,
-       "share_of_class": 0.0503
+       "units": 162,
+       "share_of_class": 0.0486
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
-       "units": 155,
-       "share_of_class": 0.0464
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "ID.4",
-       "units": 101,
-       "share_of_class": 0.0303
+       "units": 157,
+       "share_of_class": 0.0471
       },
       {
        "brand": "VOLKSWAGEN",
@@ -555,10 +549,16 @@
        "share_of_class": 0.03
       },
       {
+       "brand": "VOLKSWAGEN",
+       "model": "ID.4",
+       "units": 99,
+       "share_of_class": 0.0297
+      },
+      {
        "brand": "BMW",
        "model": "IX3",
-       "units": 85,
-       "share_of_class": 0.0255
+       "units": 84,
+       "share_of_class": 0.0252
       },
       {
        "brand": "CUPRA",
@@ -569,69 +569,69 @@
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 80,
-       "share_of_class": 0.024
+       "units": 77,
+       "share_of_class": 0.0231
       },
       {
        "brand": "PEUGEOT",
        "model": "208",
-       "units": 68,
-       "share_of_class": 0.0204
+       "units": 67,
+       "share_of_class": 0.0201
       }
      ]
     },
     "PHEV": {
-     "units": 8956,
-     "share_of_market": 0.33554,
+     "units": 9006,
+     "share_of_market": 0.33706,
      "brands": [
       {
        "brand": "BMW",
-       "units": 1122,
-       "share_of_class": 0.1253
+       "units": 1114,
+       "share_of_class": 0.1237
       },
       {
        "brand": "AUDI",
-       "units": 1065,
-       "share_of_class": 0.1189
+       "units": 1090,
+       "share_of_class": 0.121
       },
       {
        "brand": "VOLVO",
-       "units": 1034,
-       "share_of_class": 0.1155
+       "units": 1032,
+       "share_of_class": 0.1146
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 964,
-       "share_of_class": 0.1076
+       "units": 974,
+       "share_of_class": 0.1082
       },
       {
        "brand": "FORD",
-       "units": 741,
-       "share_of_class": 0.0827
+       "units": 743,
+       "share_of_class": 0.0825
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 634,
-       "share_of_class": 0.0708
+       "units": 631,
+       "share_of_class": 0.0701
       },
       {
        "brand": "CUPRA",
        "units": 472,
-       "share_of_class": 0.0527
+       "share_of_class": 0.0524
       },
       {
        "brand": "KIA",
        "units": 341,
-       "share_of_class": 0.0381
+       "share_of_class": 0.0379
       },
       {
        "brand": "LYNK & CO",
-       "units": 334,
+       "units": 336,
        "share_of_class": 0.0373
       },
       {
        "brand": "BYD",
-       "units": 260,
+       "units": 261,
        "share_of_class": 0.029
       }
      ],
@@ -639,83 +639,83 @@
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 663,
-       "share_of_class": 0.074
+       "units": 664,
+       "share_of_class": 0.0737
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
        "units": 415,
-       "share_of_class": 0.0463
+       "share_of_class": 0.0461
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 406,
-       "share_of_class": 0.0453
+       "units": 412,
+       "share_of_class": 0.0457
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 310,
-       "share_of_class": 0.0346
+       "units": 311,
+       "share_of_class": 0.0345
       },
       {
        "brand": "BMW",
        "model": "X3",
        "units": 287,
-       "share_of_class": 0.032
+       "share_of_class": 0.0319
       },
       {
        "brand": "AUDI",
        "model": "Q5",
        "units": 282,
-       "share_of_class": 0.0315
+       "share_of_class": 0.0313
       },
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 252,
-       "share_of_class": 0.0281
+       "units": 250,
+       "share_of_class": 0.0278
       },
       {
        "brand": "BYD",
        "model": "SEAL U",
-       "units": 243,
+       "units": 244,
        "share_of_class": 0.0271
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 239,
-       "share_of_class": 0.0267
+       "share_of_class": 0.0265
       },
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
        "units": 221,
-       "share_of_class": 0.0247
+       "share_of_class": 0.0245
       }
      ]
     },
     "PETROL": {
-     "units": 13439,
-     "share_of_market": 0.5035,
+     "units": 13441,
+     "share_of_market": 0.50305,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2440,
-       "share_of_class": 0.1816
+       "units": 2439,
+       "share_of_class": 0.1815
       },
       {
        "brand": "TOYOTA",
-       "units": 1719,
-       "share_of_class": 0.1279
+       "units": 1749,
+       "share_of_class": 0.1301
       },
       {
        "brand": "OPEL",
-       "units": 674,
-       "share_of_class": 0.0502
+       "units": 673,
+       "share_of_class": 0.0501
       },
       {
        "brand": "FORD",
@@ -724,33 +724,33 @@
       },
       {
        "brand": "RENAULT",
-       "units": 652,
-       "share_of_class": 0.0485
-      },
-      {
-       "brand": "AUDI",
-       "units": 634,
-       "share_of_class": 0.0472
+       "units": 650,
+       "share_of_class": 0.0484
       },
       {
        "brand": "PEUGEOT",
-       "units": 634,
-       "share_of_class": 0.0472
+       "units": 632,
+       "share_of_class": 0.047
+      },
+      {
+       "brand": "AUDI",
+       "units": 630,
+       "share_of_class": 0.0469
       },
       {
        "brand": "SUZUKI",
-       "units": 511,
-       "share_of_class": 0.038
+       "units": 510,
+       "share_of_class": 0.0379
       },
       {
        "brand": "BMW",
-       "units": 470,
-       "share_of_class": 0.035
+       "units": 466,
+       "share_of_class": 0.0347
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 461,
-       "share_of_class": 0.0343
+       "units": 457,
+       "share_of_class": 0.034
       }
      ],
      "models": [
@@ -763,8 +763,8 @@
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 606,
-       "share_of_class": 0.0451
+       "units": 622,
+       "share_of_class": 0.0463
       },
       {
        "brand": "VOLKSWAGEN",
@@ -781,7 +781,7 @@
       {
        "brand": "NISSAN",
        "model": "QASHQAI",
-       "units": 334,
+       "units": 335,
        "share_of_class": 0.0249
       },
       {
@@ -803,16 +803,16 @@
        "share_of_class": 0.0163
       },
       {
+       "brand": "TOYOTA",
+       "model": "AYGO X",
+       "units": 210,
+       "share_of_class": 0.0156
+      },
+      {
        "brand": "FORD",
        "model": "PUMA",
        "units": 205,
        "share_of_class": 0.0153
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "AYGO X",
-       "units": 195,
-       "share_of_class": 0.0145
       }
      ]
     }
@@ -820,36 +820,36 @@
   },
   {
    "period": "2026-09",
-   "total_registrations": 23439,
+   "total_registrations": 23449,
    "classes": {
     "BEV": {
      "units": 2733,
-     "share_of_market": 0.1166,
+     "share_of_market": 0.11655,
      "brands": [
       {
        "brand": "FIAT",
-       "units": 305,
-       "share_of_class": 0.1116
+       "units": 301,
+       "share_of_class": 0.1101
       },
       {
        "brand": "AUDI",
-       "units": 283,
-       "share_of_class": 0.1035
+       "units": 282,
+       "share_of_class": 0.1032
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 277,
-       "share_of_class": 0.1014
+       "units": 280,
+       "share_of_class": 0.1025
       },
       {
        "brand": "BMW",
-       "units": 198,
-       "share_of_class": 0.0724
+       "units": 199,
+       "share_of_class": 0.0728
       },
       {
        "brand": "TESLA",
-       "units": 162,
-       "share_of_class": 0.0593
+       "units": 157,
+       "share_of_class": 0.0574
       },
       {
        "brand": "VOLVO",
@@ -858,13 +858,13 @@
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 133,
-       "share_of_class": 0.0487
+       "units": 130,
+       "share_of_class": 0.0476
       },
       {
        "brand": "PEUGEOT",
-       "units": 119,
-       "share_of_class": 0.0435
+       "units": 117,
+       "share_of_class": 0.0428
       },
       {
        "brand": "RENAULT",
@@ -881,26 +881,26 @@
       {
        "brand": "FIAT",
        "model": "500",
-       "units": 283,
-       "share_of_class": 0.1035
+       "units": 279,
+       "share_of_class": 0.1021
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
-       "units": 116,
-       "share_of_class": 0.0424
+       "units": 115,
+       "share_of_class": 0.0421
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 104,
-       "share_of_class": 0.0381
+       "units": 101,
+       "share_of_class": 0.037
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.4",
-       "units": 92,
-       "share_of_class": 0.0337
+       "units": 91,
+       "share_of_class": 0.0333
       },
       {
        "brand": "VOLKSWAGEN",
@@ -929,8 +929,8 @@
       {
        "brand": "BMW",
        "model": "I4",
-       "units": 56,
-       "share_of_class": 0.0205
+       "units": 57,
+       "share_of_class": 0.0209
       },
       {
        "brand": "MINI",
@@ -941,175 +941,175 @@
      ]
     },
     "PHEV": {
-     "units": 7943,
-     "share_of_market": 0.33888,
+     "units": 7992,
+     "share_of_market": 0.34082,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 940,
-       "share_of_class": 0.1183
+       "units": 949,
+       "share_of_class": 0.1187
       },
       {
        "brand": "AUDI",
-       "units": 933,
-       "share_of_class": 0.1175
+       "units": 938,
+       "share_of_class": 0.1174
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 915,
-       "share_of_class": 0.1152
+       "units": 928,
+       "share_of_class": 0.1161
       },
       {
        "brand": "BMW",
-       "units": 891,
-       "share_of_class": 0.1122
+       "units": 889,
+       "share_of_class": 0.1112
       },
       {
        "brand": "FORD",
-       "units": 593,
-       "share_of_class": 0.0747
+       "units": 606,
+       "share_of_class": 0.0758
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 576,
-       "share_of_class": 0.0725
+       "share_of_class": 0.0721
       },
       {
        "brand": "CUPRA",
-       "units": 569,
-       "share_of_class": 0.0716
+       "units": 570,
+       "share_of_class": 0.0713
       },
       {
        "brand": "LYNK & CO",
        "units": 299,
-       "share_of_class": 0.0376
+       "share_of_class": 0.0374
       },
       {
        "brand": "KIA",
        "units": 289,
-       "share_of_class": 0.0364
+       "share_of_class": 0.0362
       },
       {
        "brand": "BYD",
-       "units": 264,
-       "share_of_class": 0.0332
+       "units": 263,
+       "share_of_class": 0.0329
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 540,
-       "share_of_class": 0.068
+       "units": 553,
+       "share_of_class": 0.0692
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 414,
-       "share_of_class": 0.0521
+       "units": 421,
+       "share_of_class": 0.0527
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 390,
-       "share_of_class": 0.0491
+       "units": 395,
+       "share_of_class": 0.0494
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
        "units": 269,
-       "share_of_class": 0.0339
+       "share_of_class": 0.0337
       },
       {
        "brand": "CUPRA",
        "model": "FORMENTOR VZ",
        "units": 257,
-       "share_of_class": 0.0324
+       "share_of_class": 0.0322
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 230,
-       "share_of_class": 0.029
+       "units": 229,
+       "share_of_class": 0.0287
       },
       {
        "brand": "BYD",
        "model": "SEAL U",
-       "units": 213,
-       "share_of_class": 0.0268
+       "units": 212,
+       "share_of_class": 0.0265
       },
       {
        "brand": "BMW",
        "model": "X3",
-       "units": 208,
-       "share_of_class": 0.0262
+       "units": 206,
+       "share_of_class": 0.0258
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 206,
-       "share_of_class": 0.0259
+       "share_of_class": 0.0258
       },
       {
-       "brand": "AUDI",
-       "model": "Q3 E-TRON",
-       "units": 186,
-       "share_of_class": 0.0234
+       "brand": "VOLVO",
+       "model": "XC90",
+       "units": 189,
+       "share_of_class": 0.0236
       }
      ]
     },
     "PETROL": {
-     "units": 11924,
-     "share_of_market": 0.50872,
+     "units": 11896,
+     "share_of_market": 0.50731,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2256,
-       "share_of_class": 0.1892
+       "units": 2254,
+       "share_of_class": 0.1895
       },
       {
        "brand": "TOYOTA",
-       "units": 1326,
-       "share_of_class": 0.1112
+       "units": 1337,
+       "share_of_class": 0.1124
       },
       {
        "brand": "FORD",
-       "units": 601,
+       "units": 599,
        "share_of_class": 0.0504
       },
       {
        "brand": "OPEL",
-       "units": 588,
+       "units": 587,
        "share_of_class": 0.0493
       },
       {
        "brand": "PEUGEOT",
-       "units": 572,
-       "share_of_class": 0.048
+       "units": 569,
+       "share_of_class": 0.0478
       },
       {
        "brand": "AUDI",
        "units": 546,
-       "share_of_class": 0.0458
+       "share_of_class": 0.0459
       },
       {
        "brand": "RENAULT",
-       "units": 545,
-       "share_of_class": 0.0457
+       "units": 543,
+       "share_of_class": 0.0456
       },
       {
        "brand": "SUZUKI",
-       "units": 510,
+       "units": 509,
        "share_of_class": 0.0428
       },
       {
        "brand": "BMW",
-       "units": 453,
-       "share_of_class": 0.038
+       "units": 449,
+       "share_of_class": 0.0377
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 394,
+       "units": 392,
        "share_of_class": 0.033
       }
      ],
@@ -1117,62 +1117,62 @@
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 619,
-       "share_of_class": 0.0519
+       "units": 618,
+       "share_of_class": 0.052
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 403,
+       "units": 402,
        "share_of_class": 0.0338
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 397,
-       "share_of_class": 0.0333
+       "units": 398,
+       "share_of_class": 0.0335
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 387,
-       "share_of_class": 0.0325
+       "units": 386,
+       "share_of_class": 0.0324
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS",
        "units": 260,
-       "share_of_class": 0.0218
+       "share_of_class": 0.0219
       },
       {
        "brand": "SUZUKI",
        "model": "SWIFT",
        "units": 210,
-       "share_of_class": 0.0176
+       "share_of_class": 0.0177
       },
       {
        "brand": "NISSAN",
        "model": "QASHQAI",
-       "units": 196,
+       "units": 195,
        "share_of_class": 0.0164
       },
       {
        "brand": "RENAULT",
        "model": "CAPTUR",
-       "units": 181,
-       "share_of_class": 0.0152
+       "units": 180,
+       "share_of_class": 0.0151
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "AYGO X",
+       "units": 166,
+       "share_of_class": 0.014
       },
       {
        "brand": "FORD",
        "model": "FOCUS",
        "units": 162,
        "share_of_class": 0.0136
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "TIGUAN",
-       "units": 158,
-       "share_of_class": 0.0133
       }
      ]
     }
@@ -1180,61 +1180,61 @@
   },
   {
    "period": "2026-08",
-   "total_registrations": 23118,
+   "total_registrations": 23109,
    "classes": {
     "BEV": {
-     "units": 2737,
-     "share_of_market": 0.11839,
+     "units": 2746,
+     "share_of_market": 0.11883,
      "brands": [
       {
        "brand": "AUDI",
-       "units": 320,
+       "units": 321,
        "share_of_class": 0.1169
       },
       {
        "brand": "FIAT",
        "units": 248,
-       "share_of_class": 0.0906
+       "share_of_class": 0.0903
       },
       {
        "brand": "VOLKSWAGEN",
        "units": 230,
-       "share_of_class": 0.084
+       "share_of_class": 0.0838
       },
       {
        "brand": "BMW",
-       "units": 164,
-       "share_of_class": 0.0599
+       "units": 163,
+       "share_of_class": 0.0594
       },
       {
        "brand": "VOLVO",
        "units": 157,
-       "share_of_class": 0.0574
+       "share_of_class": 0.0572
       },
       {
        "brand": "TESLA",
-       "units": 156,
-       "share_of_class": 0.057
+       "units": 154,
+       "share_of_class": 0.0561
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 144,
-       "share_of_class": 0.0526
-      },
-      {
-       "brand": "PEUGEOT",
-       "units": 109,
-       "share_of_class": 0.0398
+       "units": 143,
+       "share_of_class": 0.0521
       },
       {
        "brand": "OPEL",
        "units": 108,
-       "share_of_class": 0.0395
+       "share_of_class": 0.0393
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 107,
+       "share_of_class": 0.039
       },
       {
        "brand": "RENAULT",
-       "units": 101,
-       "share_of_class": 0.0369
+       "units": 105,
+       "share_of_class": 0.0382
       }
      ],
      "models": [
@@ -1242,55 +1242,55 @@
        "brand": "FIAT",
        "model": "500",
        "units": 219,
-       "share_of_class": 0.08
+       "share_of_class": 0.0798
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
        "units": 116,
-       "share_of_class": 0.0424
+       "share_of_class": 0.0422
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 104,
-       "share_of_class": 0.038
+       "share_of_class": 0.0379
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.3",
        "units": 83,
-       "share_of_class": 0.0303
+       "share_of_class": 0.0302
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 78,
-       "share_of_class": 0.0285
+       "share_of_class": 0.0284
       },
       {
        "brand": "AUDI",
        "model": "Q6 E-TRON",
        "units": 76,
-       "share_of_class": 0.0278
+       "share_of_class": 0.0277
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
        "units": 75,
-       "share_of_class": 0.0274
+       "share_of_class": 0.0273
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.4",
-       "units": 72,
-       "share_of_class": 0.0263
+       "units": 71,
+       "share_of_class": 0.0259
       },
       {
        "brand": "CUPRA",
        "model": "BORN",
        "units": 59,
-       "share_of_class": 0.0216
+       "share_of_class": 0.0215
       },
       {
        "brand": "BYD",
@@ -1301,58 +1301,58 @@
      ]
     },
     "PHEV": {
-     "units": 7694,
-     "share_of_market": 0.33281,
+     "units": 7712,
+     "share_of_market": 0.33372,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 883,
-       "share_of_class": 0.1148
+       "units": 888,
+       "share_of_class": 0.1151
       },
       {
        "brand": "VOLVO",
-       "units": 881,
-       "share_of_class": 0.1145
+       "units": 888,
+       "share_of_class": 0.1151
       },
       {
        "brand": "AUDI",
-       "units": 851,
-       "share_of_class": 0.1106
+       "units": 850,
+       "share_of_class": 0.1102
       },
       {
        "brand": "BMW",
-       "units": 851,
-       "share_of_class": 0.1106
+       "units": 850,
+       "share_of_class": 0.1102
       },
       {
        "brand": "FORD",
        "units": 633,
-       "share_of_class": 0.0823
+       "share_of_class": 0.0821
       },
       {
        "brand": "CUPRA",
-       "units": 523,
-       "share_of_class": 0.068
+       "units": 521,
+       "share_of_class": 0.0676
       },
       {
        "brand": "LYNK & CO",
        "units": 481,
-       "share_of_class": 0.0625
+       "share_of_class": 0.0624
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 469,
-       "share_of_class": 0.061
+       "units": 468,
+       "share_of_class": 0.0607
       },
       {
        "brand": "KIA",
        "units": 350,
-       "share_of_class": 0.0455
+       "share_of_class": 0.0454
       },
       {
        "brand": "SKODA",
-       "units": 238,
-       "share_of_class": 0.0309
+       "units": 248,
+       "share_of_class": 0.0322
       }
      ],
      "models": [
@@ -1360,25 +1360,25 @@
        "brand": "FORD",
        "model": "KUGA",
        "units": 576,
-       "share_of_class": 0.0749
+       "share_of_class": 0.0747
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 464,
-       "share_of_class": 0.0603
+       "units": 463,
+       "share_of_class": 0.06
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 362,
-       "share_of_class": 0.047
+       "units": 369,
+       "share_of_class": 0.0478
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 346,
-       "share_of_class": 0.045
+       "units": 353,
+       "share_of_class": 0.0458
       },
       {
        "brand": "VOLVO",
@@ -1401,76 +1401,76 @@
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 195,
-       "share_of_class": 0.0253
+       "units": 194,
+       "share_of_class": 0.0252
       },
       {
        "brand": "VOLVO",
        "model": "XC90",
        "units": 170,
-       "share_of_class": 0.0221
+       "share_of_class": 0.022
       },
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
-       "units": 167,
-       "share_of_class": 0.0217
+       "units": 166,
+       "share_of_class": 0.0215
       }
      ]
     },
     "PETROL": {
-     "units": 11874,
-     "share_of_market": 0.51363,
+     "units": 11840,
+     "share_of_market": 0.51235,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2205,
-       "share_of_class": 0.1857
+       "units": 2201,
+       "share_of_class": 0.1859
       },
       {
        "brand": "TOYOTA",
        "units": 1345,
-       "share_of_class": 0.1133
+       "share_of_class": 0.1136
       },
       {
        "brand": "PEUGEOT",
-       "units": 669,
+       "units": 667,
        "share_of_class": 0.0563
       },
       {
        "brand": "FORD",
-       "units": 649,
+       "units": 648,
        "share_of_class": 0.0547
       },
       {
        "brand": "AUDI",
-       "units": 548,
-       "share_of_class": 0.0462
+       "units": 544,
+       "share_of_class": 0.0459
       },
       {
        "brand": "RENAULT",
-       "units": 531,
-       "share_of_class": 0.0447
+       "units": 530,
+       "share_of_class": 0.0448
       },
       {
        "brand": "OPEL",
-       "units": 529,
-       "share_of_class": 0.0446
+       "units": 527,
+       "share_of_class": 0.0445
       },
       {
        "brand": "SUZUKI",
        "units": 483,
-       "share_of_class": 0.0407
+       "share_of_class": 0.0408
       },
       {
        "brand": "KIA",
-       "units": 412,
+       "units": 411,
        "share_of_class": 0.0347
       },
       {
        "brand": "BMW",
-       "units": 405,
-       "share_of_class": 0.0341
+       "units": 402,
+       "share_of_class": 0.034
       }
      ],
      "models": [
@@ -1478,25 +1478,25 @@
        "brand": "VOLKSWAGEN",
        "model": "POLO",
        "units": 570,
-       "share_of_class": 0.048
+       "share_of_class": 0.0481
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 407,
-       "share_of_class": 0.0343
+       "units": 408,
+       "share_of_class": 0.0345
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 390,
+       "units": 388,
        "share_of_class": 0.0328
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
        "units": 360,
-       "share_of_class": 0.0303
+       "share_of_class": 0.0304
       },
       {
        "brand": "TOYOTA",
@@ -1508,7 +1508,7 @@
        "brand": "FORD",
        "model": "PUMA",
        "units": 196,
-       "share_of_class": 0.0165
+       "share_of_class": 0.0166
       },
       {
        "brand": "NISSAN",
@@ -1526,11 +1526,11 @@
        "brand": "PEUGEOT",
        "model": "2008",
        "units": 168,
-       "share_of_class": 0.0141
+       "share_of_class": 0.0142
       },
       {
-       "brand": "PEUGEOT",
-       "model": "208",
+       "brand": "VOLKSWAGEN",
+       "model": "T-CROSS",
        "units": 165,
        "share_of_class": 0.0139
       }
@@ -1540,61 +1540,61 @@
   },
   {
    "period": "2026-07",
-   "total_registrations": 28428,
+   "total_registrations": 28389,
    "classes": {
     "BEV": {
-     "units": 3191,
-     "share_of_market": 0.11225,
+     "units": 3173,
+     "share_of_market": 0.11177,
      "brands": [
       {
        "brand": "VINFAST",
        "units": 319,
-       "share_of_class": 0.1
+       "share_of_class": 0.1005
       },
       {
        "brand": "TESLA",
-       "units": 307,
-       "share_of_class": 0.0962
+       "units": 300,
+       "share_of_class": 0.0945
       },
       {
        "brand": "AUDI",
-       "units": 304,
-       "share_of_class": 0.0953
+       "units": 299,
+       "share_of_class": 0.0942
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 260,
-       "share_of_class": 0.0815
+       "units": 258,
+       "share_of_class": 0.0813
       },
       {
        "brand": "FIAT",
        "units": 198,
-       "share_of_class": 0.062
+       "share_of_class": 0.0624
       },
       {
        "brand": "VOLVO",
-       "units": 182,
-       "share_of_class": 0.057
+       "units": 184,
+       "share_of_class": 0.058
       },
       {
        "brand": "BMW",
-       "units": 178,
-       "share_of_class": 0.0558
+       "units": 175,
+       "share_of_class": 0.0552
       },
       {
        "brand": "HYUNDAI",
-       "units": 135,
-       "share_of_class": 0.0423
+       "units": 134,
+       "share_of_class": 0.0422
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 133,
-       "share_of_class": 0.0417
+       "units": 132,
+       "share_of_class": 0.0416
       },
       {
        "brand": "KIA",
        "units": 113,
-       "share_of_class": 0.0354
+       "share_of_class": 0.0356
       }
      ],
      "models": [
@@ -1602,161 +1602,161 @@
        "brand": "VINFAST",
        "model": "VF 8",
        "units": 319,
-       "share_of_class": 0.1
+       "share_of_class": 0.1005
       },
       {
        "brand": "FIAT",
        "model": "500",
        "units": 180,
-       "share_of_class": 0.0564
+       "share_of_class": 0.0567
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 170,
-       "share_of_class": 0.0533
+       "units": 167,
+       "share_of_class": 0.0526
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 124,
-       "share_of_class": 0.0389
+       "units": 121,
+       "share_of_class": 0.0381
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
-       "units": 120,
-       "share_of_class": 0.0376
+       "units": 118,
+       "share_of_class": 0.0372
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.4",
        "units": 114,
-       "share_of_class": 0.0357
+       "share_of_class": 0.0359
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 98,
-       "share_of_class": 0.0307
+       "share_of_class": 0.0309
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
-       "units": 77,
-       "share_of_class": 0.0241
+       "units": 75,
+       "share_of_class": 0.0236
       },
       {
        "brand": "POLESTAR",
        "model": "2",
-       "units": 72,
-       "share_of_class": 0.0226
+       "units": 69,
+       "share_of_class": 0.0217
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.3",
-       "units": 67,
-       "share_of_class": 0.021
+       "units": 66,
+       "share_of_class": 0.0208
       }
      ]
     },
     "PHEV": {
-     "units": 9134,
-     "share_of_market": 0.3213,
+     "units": 9150,
+     "share_of_market": 0.32231,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1154,
-       "share_of_class": 0.1263
+       "units": 1153,
+       "share_of_class": 0.126
       },
       {
        "brand": "BMW",
-       "units": 1043,
-       "share_of_class": 0.1142
+       "units": 1046,
+       "share_of_class": 0.1143
       },
       {
        "brand": "AUDI",
-       "units": 978,
-       "share_of_class": 0.1071
+       "units": 984,
+       "share_of_class": 0.1075
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 958,
-       "share_of_class": 0.1049
+       "units": 963,
+       "share_of_class": 0.1052
       },
       {
        "brand": "FORD",
-       "units": 678,
+       "units": 679,
        "share_of_class": 0.0742
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 618,
-       "share_of_class": 0.0677
+       "units": 614,
+       "share_of_class": 0.0671
       },
       {
        "brand": "LYNK & CO",
-       "units": 598,
-       "share_of_class": 0.0655
+       "units": 597,
+       "share_of_class": 0.0652
       },
       {
        "brand": "CUPRA",
-       "units": 500,
-       "share_of_class": 0.0547
+       "units": 497,
+       "share_of_class": 0.0543
       },
       {
        "brand": "KIA",
        "units": 403,
-       "share_of_class": 0.0441
+       "share_of_class": 0.044
       },
       {
        "brand": "BYD",
-       "units": 280,
-       "share_of_class": 0.0307
+       "units": 279,
+       "share_of_class": 0.0305
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 637,
+       "units": 638,
        "share_of_class": 0.0697
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 580,
-       "share_of_class": 0.0635
+       "units": 579,
+       "share_of_class": 0.0633
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
        "units": 470,
-       "share_of_class": 0.0515
+       "share_of_class": 0.0514
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
        "units": 388,
-       "share_of_class": 0.0425
+       "share_of_class": 0.0424
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 314,
-       "share_of_class": 0.0344
+       "share_of_class": 0.0343
       },
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 277,
-       "share_of_class": 0.0303
+       "units": 279,
+       "share_of_class": 0.0305
       },
       {
        "brand": "AUDI",
        "model": "Q5",
        "units": 262,
-       "share_of_class": 0.0287
+       "share_of_class": 0.0286
       },
       {
        "brand": "BYD",
@@ -1768,68 +1768,68 @@
        "brand": "BMW",
        "model": "X1",
        "units": 219,
-       "share_of_class": 0.024
+       "share_of_class": 0.0239
       },
       {
        "brand": "BMW",
        "model": "X3",
-       "units": 206,
+       "units": 207,
        "share_of_class": 0.0226
       }
      ]
     },
     "PETROL": {
-     "units": 14960,
-     "share_of_market": 0.52624,
+     "units": 14918,
+     "share_of_market": 0.52549,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2601,
-       "share_of_class": 0.1739
+       "units": 2596,
+       "share_of_class": 0.174
       },
       {
        "brand": "TOYOTA",
-       "units": 1599,
-       "share_of_class": 0.1069
+       "units": 1593,
+       "share_of_class": 0.1068
       },
       {
        "brand": "PEUGEOT",
-       "units": 927,
-       "share_of_class": 0.062
+       "units": 926,
+       "share_of_class": 0.0621
       },
       {
        "brand": "FORD",
-       "units": 809,
+       "units": 807,
        "share_of_class": 0.0541
       },
       {
        "brand": "RENAULT",
-       "units": 789,
-       "share_of_class": 0.0527
+       "units": 787,
+       "share_of_class": 0.0528
       },
       {
        "brand": "OPEL",
-       "units": 730,
+       "units": 728,
        "share_of_class": 0.0488
       },
       {
        "brand": "AUDI",
-       "units": 635,
+       "units": 632,
        "share_of_class": 0.0424
       },
       {
        "brand": "SUZUKI",
-       "units": 609,
-       "share_of_class": 0.0407
+       "units": 608,
+       "share_of_class": 0.0408
       },
       {
        "brand": "BMW",
-       "units": 579,
+       "units": 578,
        "share_of_class": 0.0387
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 564,
+       "units": 563,
        "share_of_class": 0.0377
       }
      ],
@@ -1837,38 +1837,38 @@
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 613,
+       "units": 612,
        "share_of_class": 0.041
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
        "units": 505,
-       "share_of_class": 0.0338
+       "share_of_class": 0.0339
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
        "units": 473,
-       "share_of_class": 0.0316
+       "share_of_class": 0.0317
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 439,
+       "units": 437,
        "share_of_class": 0.0293
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS",
-       "units": 395,
-       "share_of_class": 0.0264
+       "units": 393,
+       "share_of_class": 0.0263
       },
       {
        "brand": "RENAULT",
        "model": "CAPTUR",
-       "units": 318,
-       "share_of_class": 0.0213
+       "units": 317,
+       "share_of_class": 0.0212
       },
       {
        "brand": "PEUGEOT",
@@ -1880,18 +1880,18 @@
        "brand": "NISSAN",
        "model": "QASHQAI",
        "units": 280,
-       "share_of_class": 0.0187
+       "share_of_class": 0.0188
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
        "units": 249,
-       "share_of_class": 0.0166
+       "share_of_class": 0.0167
       },
       {
        "brand": "FORD",
        "model": "FOCUS",
-       "units": 239,
+       "units": 238,
        "share_of_class": 0.016
       }
      ]
@@ -1900,61 +1900,61 @@
   },
   {
    "period": "2026-06",
-   "total_registrations": 27019,
+   "total_registrations": 27016,
    "classes": {
     "BEV": {
-     "units": 2646,
-     "share_of_market": 0.09793,
+     "units": 2656,
+     "share_of_market": 0.09831,
      "brands": [
       {
        "brand": "AUDI",
-       "units": 307,
-       "share_of_class": 0.116
+       "units": 305,
+       "share_of_class": 0.1148
       },
       {
        "brand": "TESLA",
-       "units": 273,
-       "share_of_class": 0.1032
+       "units": 272,
+       "share_of_class": 0.1024
       },
       {
        "brand": "BMW",
-       "units": 203,
-       "share_of_class": 0.0767
+       "units": 202,
+       "share_of_class": 0.0761
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 201,
-       "share_of_class": 0.076
+       "units": 200,
+       "share_of_class": 0.0753
       },
       {
        "brand": "VOLVO",
        "units": 181,
-       "share_of_class": 0.0684
+       "share_of_class": 0.0681
       },
       {
        "brand": "FIAT",
        "units": 162,
-       "share_of_class": 0.0612
+       "share_of_class": 0.061
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 126,
-       "share_of_class": 0.0476
+       "units": 125,
+       "share_of_class": 0.0471
       },
       {
        "brand": "POLESTAR",
-       "units": 102,
-       "share_of_class": 0.0385
+       "units": 103,
+       "share_of_class": 0.0388
       },
       {
        "brand": "CUPRA",
-       "units": 95,
-       "share_of_class": 0.0359
+       "units": 101,
+       "share_of_class": 0.038
       },
       {
-       "brand": "KIA",
-       "units": 94,
-       "share_of_class": 0.0355
+       "brand": "RENAULT",
+       "units": 97,
+       "share_of_class": 0.0365
       }
      ],
      "models": [
@@ -1962,173 +1962,173 @@
        "brand": "TESLA",
        "model": "MODEL Y",
        "units": 156,
-       "share_of_class": 0.059
+       "share_of_class": 0.0587
       },
       {
        "brand": "FIAT",
        "model": "500",
        "units": 146,
-       "share_of_class": 0.0552
+       "share_of_class": 0.055
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 104,
-       "share_of_class": 0.0393
+       "units": 103,
+       "share_of_class": 0.0388
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 103,
-       "share_of_class": 0.0389
+       "share_of_class": 0.0388
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
        "units": 95,
-       "share_of_class": 0.0359
+       "share_of_class": 0.0358
       },
       {
        "brand": "POLESTAR",
        "model": "2",
-       "units": 94,
-       "share_of_class": 0.0355
+       "units": 95,
+       "share_of_class": 0.0358
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 87,
-       "share_of_class": 0.0329
+       "share_of_class": 0.0328
       },
       {
        "brand": "CUPRA",
        "model": "BORN",
-       "units": 75,
-       "share_of_class": 0.0283
+       "units": 76,
+       "share_of_class": 0.0286
       },
       {
        "brand": "BMW",
        "model": "IX3",
-       "units": 74,
-       "share_of_class": 0.028
+       "units": 73,
+       "share_of_class": 0.0275
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.4",
-       "units": 66,
-       "share_of_class": 0.0249
+       "units": 65,
+       "share_of_class": 0.0245
       }
      ]
     },
     "PHEV": {
-     "units": 9278,
-     "share_of_market": 0.34339,
+     "units": 9307,
+     "share_of_market": 0.3445,
      "brands": [
       {
-       "brand": "VOLVO",
-       "units": 1172,
-       "share_of_class": 0.1263
+       "brand": "VOLKSWAGEN",
+       "units": 1174,
+       "share_of_class": 0.1261
       },
       {
-       "brand": "VOLKSWAGEN",
-       "units": 1164,
-       "share_of_class": 0.1255
+       "brand": "VOLVO",
+       "units": 1174,
+       "share_of_class": 0.1261
       },
       {
        "brand": "BMW",
-       "units": 1070,
-       "share_of_class": 0.1153
+       "units": 1067,
+       "share_of_class": 0.1146
       },
       {
        "brand": "AUDI",
-       "units": 1050,
+       "units": 1054,
        "share_of_class": 0.1132
       },
       {
        "brand": "FORD",
-       "units": 612,
-       "share_of_class": 0.066
+       "units": 615,
+       "share_of_class": 0.0661
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 564,
-       "share_of_class": 0.0608
+       "units": 562,
+       "share_of_class": 0.0604
       },
       {
        "brand": "CUPRA",
-       "units": 561,
-       "share_of_class": 0.0605
+       "units": 559,
+       "share_of_class": 0.0601
       },
       {
        "brand": "LYNK & CO",
-       "units": 549,
-       "share_of_class": 0.0592
+       "units": 554,
+       "share_of_class": 0.0595
       },
       {
        "brand": "BYD",
-       "units": 350,
-       "share_of_class": 0.0377
+       "units": 352,
+       "share_of_class": 0.0378
       },
       {
        "brand": "KIA",
        "units": 347,
-       "share_of_class": 0.0374
+       "share_of_class": 0.0373
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 554,
-       "share_of_class": 0.0597
+       "units": 557,
+       "share_of_class": 0.0598
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 549,
-       "share_of_class": 0.0592
+       "units": 553,
+       "share_of_class": 0.0594
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 520,
+       "units": 521,
        "share_of_class": 0.056
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
        "units": 441,
-       "share_of_class": 0.0475
+       "share_of_class": 0.0474
       },
       {
        "brand": "BYD",
        "model": "SEAL U",
-       "units": 344,
-       "share_of_class": 0.0371
+       "units": 346,
+       "share_of_class": 0.0372
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 314,
-       "share_of_class": 0.0338
+       "share_of_class": 0.0337
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 306,
-       "share_of_class": 0.033
+       "units": 309,
+       "share_of_class": 0.0332
       },
       {
        "brand": "BMW",
        "model": "X5",
        "units": 288,
-       "share_of_class": 0.031
+       "share_of_class": 0.0309
       },
       {
        "brand": "CUPRA",
        "model": "FORMENTOR VZ",
-       "units": 241,
-       "share_of_class": 0.026
+       "units": 240,
+       "share_of_class": 0.0258
       },
       {
        "brand": "AUDI",
@@ -2139,90 +2139,90 @@
      ]
     },
     "PETROL": {
-     "units": 14043,
-     "share_of_market": 0.51975,
+     "units": 14010,
+     "share_of_market": 0.51858,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2595,
-       "share_of_class": 0.1848
+       "units": 2586,
+       "share_of_class": 0.1846
       },
       {
        "brand": "TOYOTA",
-       "units": 1470,
-       "share_of_class": 0.1047
+       "units": 1474,
+       "share_of_class": 0.1052
       },
       {
        "brand": "PEUGEOT",
        "units": 870,
-       "share_of_class": 0.062
+       "share_of_class": 0.0621
       },
       {
        "brand": "RENAULT",
        "units": 748,
-       "share_of_class": 0.0533
+       "share_of_class": 0.0534
       },
       {
        "brand": "AUDI",
-       "units": 697,
-       "share_of_class": 0.0496
+       "units": 696,
+       "share_of_class": 0.0497
       },
       {
        "brand": "FORD",
-       "units": 681,
+       "units": 680,
        "share_of_class": 0.0485
       },
       {
        "brand": "OPEL",
-       "units": 617,
-       "share_of_class": 0.0439
+       "units": 613,
+       "share_of_class": 0.0438
       },
       {
        "brand": "BMW",
-       "units": 545,
+       "units": 544,
        "share_of_class": 0.0388
       },
       {
        "brand": "SEAT",
-       "units": 537,
-       "share_of_class": 0.0382
+       "units": 536,
+       "share_of_class": 0.0383
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 492,
-       "share_of_class": 0.035
+       "units": 486,
+       "share_of_class": 0.0347
       }
      ],
      "models": [
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 576,
+       "units": 575,
        "share_of_class": 0.041
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 483,
-       "share_of_class": 0.0344
+       "units": 486,
+       "share_of_class": 0.0347
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 480,
-       "share_of_class": 0.0342
+       "units": 476,
+       "share_of_class": 0.034
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 465,
+       "units": 464,
        "share_of_class": 0.0331
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS",
        "units": 367,
-       "share_of_class": 0.0261
+       "share_of_class": 0.0262
       },
       {
        "brand": "RENAULT",
@@ -2234,25 +2234,25 @@
        "brand": "NISSAN",
        "model": "QASHQAI",
        "units": 267,
-       "share_of_class": 0.019
+       "share_of_class": 0.0191
       },
       {
        "brand": "PEUGEOT",
        "model": "2008",
-       "units": 250,
+       "units": 249,
        "share_of_class": 0.0178
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
        "units": 232,
-       "share_of_class": 0.0165
+       "share_of_class": 0.0166
       },
       {
        "brand": "FORD",
        "model": "FOCUS",
        "units": 214,
-       "share_of_class": 0.0152
+       "share_of_class": 0.0153
       }
      ]
     }
@@ -2260,61 +2260,61 @@
   },
   {
    "period": "2026-05",
-   "total_registrations": 27237,
+   "total_registrations": 27189,
    "classes": {
     "BEV": {
-     "units": 2314,
-     "share_of_market": 0.08496,
+     "units": 2309,
+     "share_of_market": 0.08492,
      "brands": [
       {
        "brand": "AUDI",
        "units": 269,
-       "share_of_class": 0.1162
+       "share_of_class": 0.1165
       },
       {
        "brand": "TESLA",
-       "units": 216,
-       "share_of_class": 0.0933
+       "units": 215,
+       "share_of_class": 0.0931
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 197,
-       "share_of_class": 0.0851
+       "units": 195,
+       "share_of_class": 0.0845
       },
       {
        "brand": "BMW",
        "units": 185,
-       "share_of_class": 0.0799
+       "share_of_class": 0.0801
       },
       {
        "brand": "VOLVO",
        "units": 133,
-       "share_of_class": 0.0575
+       "share_of_class": 0.0576
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 125,
-       "share_of_class": 0.054
+       "share_of_class": 0.0541
       },
       {
        "brand": "FIAT",
        "units": 122,
-       "share_of_class": 0.0527
+       "share_of_class": 0.0528
       },
       {
        "brand": "HYUNDAI",
        "units": 90,
-       "share_of_class": 0.0389
+       "share_of_class": 0.039
       },
       {
        "brand": "RENAULT",
-       "units": 85,
-       "share_of_class": 0.0367
+       "units": 88,
+       "share_of_class": 0.0381
       },
       {
        "brand": "MG",
        "units": 82,
-       "share_of_class": 0.0354
+       "share_of_class": 0.0355
       }
      ],
      "models": [
@@ -2322,25 +2322,25 @@
        "brand": "TESLA",
        "model": "MODEL Y",
        "units": 117,
-       "share_of_class": 0.0506
+       "share_of_class": 0.0507
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 113,
-       "share_of_class": 0.0488
+       "share_of_class": 0.0489
       },
       {
        "brand": "FIAT",
        "model": "500",
        "units": 100,
-       "share_of_class": 0.0432
+       "share_of_class": 0.0433
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
        "units": 85,
-       "share_of_class": 0.0367
+       "share_of_class": 0.0368
       },
       {
        "brand": "VOLVO",
@@ -2352,7 +2352,7 @@
        "brand": "POLESTAR",
        "model": "2",
        "units": 78,
-       "share_of_class": 0.0337
+       "share_of_class": 0.0338
       },
       {
        "brand": "AUDI",
@@ -2364,45 +2364,45 @@
        "brand": "BMW",
        "model": "IX3",
        "units": 66,
-       "share_of_class": 0.0285
+       "share_of_class": 0.0286
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.3",
        "units": 62,
-       "share_of_class": 0.0268
+       "share_of_class": 0.0269
       },
       {
        "brand": "CUPRA",
        "model": "BORN",
        "units": 60,
-       "share_of_class": 0.0259
+       "share_of_class": 0.026
       }
      ]
     },
     "PHEV": {
-     "units": 9046,
-     "share_of_market": 0.33212,
+     "units": 9055,
+     "share_of_market": 0.33304,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 1328,
-       "share_of_class": 0.1468
+       "units": 1332,
+       "share_of_class": 0.1471
       },
       {
        "brand": "VOLVO",
-       "units": 1094,
-       "share_of_class": 0.1209
+       "units": 1093,
+       "share_of_class": 0.1207
       },
       {
        "brand": "BMW",
-       "units": 1069,
-       "share_of_class": 0.1182
+       "units": 1074,
+       "share_of_class": 0.1186
       },
       {
        "brand": "AUDI",
-       "units": 1040,
-       "share_of_class": 0.115
+       "units": 1042,
+       "share_of_class": 0.1151
       },
       {
        "brand": "MERCEDES-BENZ",
@@ -2411,42 +2411,42 @@
       },
       {
        "brand": "FORD",
-       "units": 551,
-       "share_of_class": 0.0609
+       "units": 552,
+       "share_of_class": 0.061
       },
       {
        "brand": "CUPRA",
        "units": 546,
-       "share_of_class": 0.0604
+       "share_of_class": 0.0603
       },
       {
        "brand": "LYNK & CO",
        "units": 474,
-       "share_of_class": 0.0524
+       "share_of_class": 0.0523
       },
       {
        "brand": "KIA",
        "units": 340,
-       "share_of_class": 0.0376
+       "share_of_class": 0.0375
       },
       {
        "brand": "SKODA",
-       "units": 263,
-       "share_of_class": 0.0291
+       "units": 264,
+       "share_of_class": 0.0292
       }
      ],
      "models": [
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 627,
-       "share_of_class": 0.0693
+       "units": 632,
+       "share_of_class": 0.0698
       },
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 505,
-       "share_of_class": 0.0558
+       "units": 506,
+       "share_of_class": 0.0559
       },
       {
        "brand": "LYNK & CO",
@@ -2458,7 +2458,7 @@
        "brand": "VOLVO",
        "model": "XC60",
        "units": 432,
-       "share_of_class": 0.0478
+       "share_of_class": 0.0477
       },
       {
        "brand": "VOLVO",
@@ -2475,14 +2475,14 @@
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 275,
-       "share_of_class": 0.0304
+       "units": 277,
+       "share_of_class": 0.0306
       },
       {
        "brand": "BYD",
        "model": "SEAL U",
-       "units": 243,
-       "share_of_class": 0.0269
+       "units": 242,
+       "share_of_class": 0.0267
       },
       {
        "brand": "CUPRA",
@@ -2493,114 +2493,114 @@
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
-       "units": 228,
-       "share_of_class": 0.0252
+       "units": 227,
+       "share_of_class": 0.0251
       }
      ]
     },
     "PETROL": {
-     "units": 14852,
-     "share_of_market": 0.54529,
+     "units": 14811,
+     "share_of_market": 0.54474,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2726,
-       "share_of_class": 0.1835
+       "units": 2724,
+       "share_of_class": 0.1839
       },
       {
        "brand": "TOYOTA",
-       "units": 1575,
-       "share_of_class": 0.106
+       "units": 1572,
+       "share_of_class": 0.1061
       },
       {
        "brand": "PEUGEOT",
-       "units": 909,
+       "units": 907,
        "share_of_class": 0.0612
       },
       {
        "brand": "FORD",
-       "units": 759,
-       "share_of_class": 0.0511
+       "units": 758,
+       "share_of_class": 0.0512
       },
       {
        "brand": "OPEL",
-       "units": 739,
+       "units": 738,
        "share_of_class": 0.0498
       },
       {
        "brand": "AUDI",
-       "units": 710,
-       "share_of_class": 0.0478
+       "units": 707,
+       "share_of_class": 0.0477
       },
       {
        "brand": "SUZUKI",
-       "units": 613,
+       "units": 611,
        "share_of_class": 0.0413
       },
       {
        "brand": "RENAULT",
-       "units": 605,
-       "share_of_class": 0.0407
+       "units": 604,
+       "share_of_class": 0.0408
       },
       {
        "brand": "BMW",
-       "units": 551,
+       "units": 550,
        "share_of_class": 0.0371
       },
       {
        "brand": "SEAT",
        "units": 527,
-       "share_of_class": 0.0355
+       "share_of_class": 0.0356
       }
      ],
      "models": [
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 633,
-       "share_of_class": 0.0426
+       "units": 632,
+       "share_of_class": 0.0427
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 521,
-       "share_of_class": 0.0351
+       "units": 522,
+       "share_of_class": 0.0352
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
        "units": 500,
-       "share_of_class": 0.0337
+       "share_of_class": 0.0338
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 460,
+       "units": 459,
        "share_of_class": 0.031
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS",
-       "units": 356,
+       "units": 355,
        "share_of_class": 0.024
       },
       {
        "brand": "NISSAN",
        "model": "QASHQAI",
-       "units": 298,
+       "units": 297,
        "share_of_class": 0.0201
       },
       {
        "brand": "PEUGEOT",
        "model": "2008",
        "units": 281,
-       "share_of_class": 0.0189
+       "share_of_class": 0.019
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
        "units": 241,
-       "share_of_class": 0.0162
+       "share_of_class": 0.0163
       },
       {
        "brand": "FORD",
@@ -2620,31 +2620,31 @@
   },
   {
    "period": "2026-04",
-   "total_registrations": 26235,
+   "total_registrations": 26231,
    "classes": {
     "BEV": {
-     "units": 2024,
-     "share_of_market": 0.07715,
+     "units": 2025,
+     "share_of_market": 0.0772,
      "brands": [
       {
        "brand": "AUDI",
-       "units": 254,
-       "share_of_class": 0.1255
+       "units": 253,
+       "share_of_class": 0.1249
       },
       {
        "brand": "TESLA",
-       "units": 231,
-       "share_of_class": 0.1141
+       "units": 232,
+       "share_of_class": 0.1146
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 149,
-       "share_of_class": 0.0736
+       "units": 148,
+       "share_of_class": 0.0731
       },
       {
        "brand": "BMW",
        "units": 138,
-       "share_of_class": 0.0682
+       "share_of_class": 0.0681
       },
       {
        "brand": "FIAT",
@@ -2673,16 +2673,16 @@
       },
       {
        "brand": "POLESTAR",
-       "units": 75,
-       "share_of_class": 0.0371
+       "units": 74,
+       "share_of_class": 0.0365
       }
      ],
      "models": [
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 141,
-       "share_of_class": 0.0697
+       "units": 142,
+       "share_of_class": 0.0701
       },
       {
        "brand": "FIAT",
@@ -2693,8 +2693,8 @@
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
-       "units": 116,
-       "share_of_class": 0.0573
+       "units": 115,
+       "share_of_class": 0.0568
       },
       {
        "brand": "TESLA",
@@ -2741,96 +2741,96 @@
      ]
     },
     "PHEV": {
-     "units": 8393,
-     "share_of_market": 0.31992,
+     "units": 8420,
+     "share_of_market": 0.32099,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1174,
-       "share_of_class": 0.1399
+       "units": 1183,
+       "share_of_class": 0.1405
       },
       {
        "brand": "AUDI",
-       "units": 1000,
-       "share_of_class": 0.1191
+       "units": 1002,
+       "share_of_class": 0.119
       },
       {
        "brand": "BMW",
-       "units": 997,
-       "share_of_class": 0.1188
+       "units": 998,
+       "share_of_class": 0.1185
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 931,
-       "share_of_class": 0.1109
+       "units": 942,
+       "share_of_class": 0.1119
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 612,
-       "share_of_class": 0.0729
+       "share_of_class": 0.0727
       },
       {
        "brand": "CUPRA",
        "units": 567,
-       "share_of_class": 0.0676
+       "share_of_class": 0.0673
       },
       {
        "brand": "FORD",
        "units": 525,
-       "share_of_class": 0.0626
+       "share_of_class": 0.0624
       },
       {
        "brand": "KIA",
-       "units": 311,
-       "share_of_class": 0.0371
+       "units": 310,
+       "share_of_class": 0.0368
       },
       {
        "brand": "LYNK & CO",
-       "units": 295,
-       "share_of_class": 0.0351
+       "units": 293,
+       "share_of_class": 0.0348
       },
       {
        "brand": "SKODA",
-       "units": 283,
-       "share_of_class": 0.0337
+       "units": 286,
+       "share_of_class": 0.034
       }
      ],
      "models": [
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 487,
-       "share_of_class": 0.058
+       "units": 492,
+       "share_of_class": 0.0584
       },
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 480,
-       "share_of_class": 0.0572
+       "units": 481,
+       "share_of_class": 0.0571
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 399,
-       "share_of_class": 0.0475
+       "units": 401,
+       "share_of_class": 0.0476
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 344,
-       "share_of_class": 0.041
+       "share_of_class": 0.0409
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 294,
-       "share_of_class": 0.035
+       "units": 292,
+       "share_of_class": 0.0347
       },
       {
        "brand": "AUDI",
        "model": "Q5",
        "units": 268,
-       "share_of_class": 0.0319
+       "share_of_class": 0.0318
       },
       {
        "brand": "AUDI",
@@ -2842,50 +2842,50 @@
        "brand": "BMW",
        "model": "X5",
        "units": 244,
-       "share_of_class": 0.0291
+       "share_of_class": 0.029
       },
       {
        "brand": "CUPRA",
        "model": "FORMENTOR VZ",
        "units": 222,
-       "share_of_class": 0.0265
+       "share_of_class": 0.0264
       },
       {
        "brand": "BMW",
        "model": "X3",
        "units": 215,
-       "share_of_class": 0.0256
+       "share_of_class": 0.0255
       }
      ]
     },
     "PETROL": {
-     "units": 14645,
-     "share_of_market": 0.55822,
+     "units": 14620,
+     "share_of_market": 0.55736,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
        "units": 2446,
-       "share_of_class": 0.167
+       "share_of_class": 0.1673
       },
       {
        "brand": "TOYOTA",
-       "units": 1584,
-       "share_of_class": 0.1082
+       "units": 1583,
+       "share_of_class": 0.1083
       },
       {
        "brand": "PEUGEOT",
-       "units": 981,
+       "units": 980,
        "share_of_class": 0.067
       },
       {
        "brand": "FORD",
        "units": 740,
-       "share_of_class": 0.0505
+       "share_of_class": 0.0506
       },
       {
        "brand": "RENAULT",
-       "units": 713,
-       "share_of_class": 0.0487
+       "units": 711,
+       "share_of_class": 0.0486
       },
       {
        "brand": "OPEL",
@@ -2894,23 +2894,23 @@
       },
       {
        "brand": "AUDI",
-       "units": 674,
-       "share_of_class": 0.046
+       "units": 670,
+       "share_of_class": 0.0458
       },
       {
        "brand": "SUZUKI",
-       "units": 604,
+       "units": 603,
        "share_of_class": 0.0412
       },
       {
        "brand": "BMW",
-       "units": 577,
-       "share_of_class": 0.0394
+       "units": 574,
+       "share_of_class": 0.0393
       },
       {
        "brand": "HYUNDAI",
-       "units": 486,
-       "share_of_class": 0.0332
+       "units": 487,
+       "share_of_class": 0.0333
       }
      ],
      "models": [
@@ -2924,19 +2924,19 @@
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
        "units": 478,
-       "share_of_class": 0.0326
+       "share_of_class": 0.0327
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 448,
-       "share_of_class": 0.0306
+       "units": 449,
+       "share_of_class": 0.0307
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 446,
-       "share_of_class": 0.0305
+       "units": 448,
+       "share_of_class": 0.0306
       },
       {
        "brand": "TOYOTA",
@@ -2953,14 +2953,14 @@
       {
        "brand": "PEUGEOT",
        "model": "2008",
-       "units": 310,
-       "share_of_class": 0.0212
+       "units": 309,
+       "share_of_class": 0.0211
       },
       {
        "brand": "RENAULT",
        "model": "CAPTUR",
        "units": 248,
-       "share_of_class": 0.0169
+       "share_of_class": 0.017
       },
       {
        "brand": "PEUGEOT",
@@ -2972,7 +2972,7 @@
        "brand": "SUZUKI",
        "model": "SWIFT",
        "units": 235,
-       "share_of_class": 0.016
+       "share_of_class": 0.0161
       }
      ]
     }
@@ -2980,51 +2980,51 @@
   },
   {
    "period": "2026-03",
-   "total_registrations": 32290,
+   "total_registrations": 32329,
    "classes": {
     "BEV": {
-     "units": 1779,
+     "units": 1781,
      "share_of_market": 0.05509,
      "brands": [
       {
        "brand": "AUDI",
        "units": 233,
-       "share_of_class": 0.131
+       "share_of_class": 0.1308
       },
       {
        "brand": "TESLA",
        "units": 225,
-       "share_of_class": 0.1265
+       "share_of_class": 0.1263
       },
       {
        "brand": "BMW",
-       "units": 146,
-       "share_of_class": 0.0821
+       "units": 145,
+       "share_of_class": 0.0814
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 143,
-       "share_of_class": 0.0804
+       "units": 142,
+       "share_of_class": 0.0797
       },
       {
        "brand": "VOLKSWAGEN",
        "units": 114,
-       "share_of_class": 0.0641
+       "share_of_class": 0.064
       },
       {
        "brand": "VOLVO",
-       "units": 100,
-       "share_of_class": 0.0562
+       "units": 101,
+       "share_of_class": 0.0567
       },
       {
        "brand": "FIAT",
-       "units": 94,
-       "share_of_class": 0.0528
+       "units": 93,
+       "share_of_class": 0.0522
       },
       {
        "brand": "MINI",
        "units": 91,
-       "share_of_class": 0.0512
+       "share_of_class": 0.0511
       },
       {
        "brand": "HYUNDAI",
@@ -3042,37 +3042,37 @@
        "brand": "TESLA",
        "model": "MODEL 3",
        "units": 129,
-       "share_of_class": 0.0725
+       "share_of_class": 0.0724
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 106,
-       "share_of_class": 0.0596
+       "share_of_class": 0.0595
       },
       {
        "brand": "FIAT",
        "model": "500",
-       "units": 90,
-       "share_of_class": 0.0506
+       "units": 89,
+       "share_of_class": 0.05
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
        "units": 87,
-       "share_of_class": 0.0489
+       "share_of_class": 0.0488
       },
       {
        "brand": "MINI",
        "model": "COOPER",
        "units": 85,
-       "share_of_class": 0.0478
+       "share_of_class": 0.0477
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 64,
-       "share_of_class": 0.036
+       "share_of_class": 0.0359
       },
       {
        "brand": "AUDI",
@@ -3084,7 +3084,7 @@
        "brand": "BMW",
        "model": "IX1",
        "units": 38,
-       "share_of_class": 0.0214
+       "share_of_class": 0.0213
       },
       {
        "brand": "MERCEDES-BENZ",
@@ -3101,196 +3101,196 @@
      ]
     },
     "PHEV": {
-     "units": 10794,
-     "share_of_market": 0.33428,
+     "units": 10857,
+     "share_of_market": 0.33583,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1542,
-       "share_of_class": 0.1429
+       "units": 1553,
+       "share_of_class": 0.143
       },
       {
        "brand": "BMW",
-       "units": 1339,
-       "share_of_class": 0.1241
+       "units": 1338,
+       "share_of_class": 0.1232
       },
       {
        "brand": "AUDI",
-       "units": 1220,
-       "share_of_class": 0.113
+       "units": 1242,
+       "share_of_class": 0.1144
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 1220,
-       "share_of_class": 0.113
+       "units": 1228,
+       "share_of_class": 0.1131
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 800,
-       "share_of_class": 0.0741
+       "units": 795,
+       "share_of_class": 0.0732
       },
       {
        "brand": "FORD",
-       "units": 718,
-       "share_of_class": 0.0665
+       "units": 723,
+       "share_of_class": 0.0666
       },
       {
        "brand": "CUPRA",
-       "units": 613,
-       "share_of_class": 0.0568
+       "units": 625,
+       "share_of_class": 0.0576
       },
       {
        "brand": "LYNK & CO",
-       "units": 561,
-       "share_of_class": 0.052
+       "units": 562,
+       "share_of_class": 0.0518
       },
       {
        "brand": "KIA",
        "units": 387,
-       "share_of_class": 0.0359
+       "share_of_class": 0.0356
       },
       {
        "brand": "SKODA",
-       "units": 364,
-       "share_of_class": 0.0337
+       "units": 363,
+       "share_of_class": 0.0334
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 663,
-       "share_of_class": 0.0614
+       "units": 668,
+       "share_of_class": 0.0615
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 607,
-       "share_of_class": 0.0562
+       "units": 614,
+       "share_of_class": 0.0566
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 547,
-       "share_of_class": 0.0507
+       "units": 548,
+       "share_of_class": 0.0505
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 492,
-       "share_of_class": 0.0456
+       "units": 499,
+       "share_of_class": 0.046
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 447,
-       "share_of_class": 0.0414
+       "share_of_class": 0.0412
       },
       {
        "brand": "BMW",
        "model": "X5",
        "units": 368,
-       "share_of_class": 0.0341
+       "share_of_class": 0.0339
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 315,
-       "share_of_class": 0.0292
+       "units": 319,
+       "share_of_class": 0.0294
       },
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
-       "units": 309,
-       "share_of_class": 0.0286
+       "units": 308,
+       "share_of_class": 0.0284
       },
       {
        "brand": "VOLVO",
        "model": "XC90",
-       "units": 275,
-       "share_of_class": 0.0255
+       "units": 279,
+       "share_of_class": 0.0257
       },
       {
        "brand": "BMW",
        "model": "X3",
        "units": 269,
-       "share_of_class": 0.0249
+       "share_of_class": 0.0248
       }
      ]
     },
     "PETROL": {
-     "units": 18268,
-     "share_of_market": 0.56575,
+     "units": 18247,
+     "share_of_market": 0.56442,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 3134,
-       "share_of_class": 0.1716
+       "units": 3130,
+       "share_of_class": 0.1715
       },
       {
        "brand": "TOYOTA",
-       "units": 2041,
-       "share_of_class": 0.1117
+       "units": 2055,
+       "share_of_class": 0.1126
       },
       {
        "brand": "PEUGEOT",
-       "units": 1137,
-       "share_of_class": 0.0622
+       "units": 1136,
+       "share_of_class": 0.0623
       },
       {
        "brand": "FORD",
-       "units": 986,
-       "share_of_class": 0.054
+       "units": 984,
+       "share_of_class": 0.0539
       },
       {
        "brand": "OPEL",
-       "units": 918,
-       "share_of_class": 0.0503
+       "units": 915,
+       "share_of_class": 0.0501
       },
       {
        "brand": "RENAULT",
-       "units": 884,
-       "share_of_class": 0.0484
+       "units": 882,
+       "share_of_class": 0.0483
       },
       {
        "brand": "AUDI",
-       "units": 862,
-       "share_of_class": 0.0472
+       "units": 863,
+       "share_of_class": 0.0473
       },
       {
        "brand": "SUZUKI",
-       "units": 754,
-       "share_of_class": 0.0413
+       "units": 752,
+       "share_of_class": 0.0412
       },
       {
        "brand": "BMW",
-       "units": 722,
+       "units": 720,
        "share_of_class": 0.0395
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 605,
-       "share_of_class": 0.0331
+       "units": 601,
+       "share_of_class": 0.0329
       }
      ],
      "models": [
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 720,
+       "units": 719,
        "share_of_class": 0.0394
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 610,
-       "share_of_class": 0.0334
+       "units": 624,
+       "share_of_class": 0.0342
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 574,
-       "share_of_class": 0.0314
+       "units": 572,
+       "share_of_class": 0.0313
       },
       {
        "brand": "VOLKSWAGEN",
@@ -3302,12 +3302,12 @@
        "brand": "TOYOTA",
        "model": "YARIS",
        "units": 397,
-       "share_of_class": 0.0217
+       "share_of_class": 0.0218
       },
       {
        "brand": "NISSAN",
        "model": "QASHQAI",
-       "units": 338,
+       "units": 337,
        "share_of_class": 0.0185
       },
       {
@@ -3320,19 +3320,19 @@
        "brand": "PEUGEOT",
        "model": "2008",
        "units": 313,
-       "share_of_class": 0.0171
+       "share_of_class": 0.0172
       },
       {
        "brand": "FORD",
        "model": "PUMA",
        "units": 295,
-       "share_of_class": 0.0161
+       "share_of_class": 0.0162
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-CROSS",
-       "units": 283,
-       "share_of_class": 0.0155
+       "units": 285,
+       "share_of_class": 0.0156
       }
      ]
     }
@@ -3340,61 +3340,61 @@
   },
   {
    "period": "2026-02",
-   "total_registrations": 31848,
+   "total_registrations": 31922,
    "classes": {
     "BEV": {
-     "units": 1564,
-     "share_of_market": 0.04911,
+     "units": 1567,
+     "share_of_market": 0.04909,
      "brands": [
       {
        "brand": "AUDI",
-       "units": 213,
-       "share_of_class": 0.1362
+       "units": 212,
+       "share_of_class": 0.1353
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 160,
-       "share_of_class": 0.1023
+       "share_of_class": 0.1021
       },
       {
        "brand": "TESLA",
-       "units": 121,
-       "share_of_class": 0.0774
+       "units": 120,
+       "share_of_class": 0.0766
       },
       {
        "brand": "FIAT",
        "units": 105,
-       "share_of_class": 0.0671
+       "share_of_class": 0.067
       },
       {
        "brand": "VOLKSWAGEN",
        "units": 95,
-       "share_of_class": 0.0607
+       "share_of_class": 0.0606
       },
       {
        "brand": "VOLVO",
        "units": 93,
-       "share_of_class": 0.0595
+       "share_of_class": 0.0593
       },
       {
        "brand": "HYUNDAI",
        "units": 92,
-       "share_of_class": 0.0588
+       "share_of_class": 0.0587
       },
       {
        "brand": "MINI",
        "units": 89,
-       "share_of_class": 0.0569
+       "share_of_class": 0.0568
       },
       {
        "brand": "BMW",
        "units": 84,
-       "share_of_class": 0.0537
+       "share_of_class": 0.0536
       },
       {
-       "brand": "SKODA",
+       "brand": "KIA",
        "units": 50,
-       "share_of_class": 0.032
+       "share_of_class": 0.0319
       }
      ],
      "models": [
@@ -3402,25 +3402,25 @@
        "brand": "FIAT",
        "model": "500",
        "units": 100,
-       "share_of_class": 0.0639
+       "share_of_class": 0.0638
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
-       "units": 91,
-       "share_of_class": 0.0582
+       "units": 90,
+       "share_of_class": 0.0574
       },
       {
        "brand": "MINI",
        "model": "COOPER",
        "units": 85,
-       "share_of_class": 0.0543
+       "share_of_class": 0.0542
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 65,
-       "share_of_class": 0.0416
+       "units": 63,
+       "share_of_class": 0.0402
       },
       {
        "brand": "HYUNDAI",
@@ -3431,14 +3431,14 @@
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 53,
-       "share_of_class": 0.0339
+       "units": 54,
+       "share_of_class": 0.0345
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 53,
-       "share_of_class": 0.0339
+       "share_of_class": 0.0338
       },
       {
        "brand": "MERCEDES-BENZ",
@@ -3461,141 +3461,141 @@
      ]
     },
     "PHEV": {
-     "units": 10629,
-     "share_of_market": 0.33374,
+     "units": 10690,
+     "share_of_market": 0.33488,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1444,
-       "share_of_class": 0.1359
+       "units": 1443,
+       "share_of_class": 0.135
       },
       {
        "brand": "BMW",
-       "units": 1372,
-       "share_of_class": 0.1291
+       "units": 1373,
+       "share_of_class": 0.1284
       },
       {
        "brand": "AUDI",
-       "units": 1202,
-       "share_of_class": 0.1131
+       "units": 1212,
+       "share_of_class": 0.1134
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 1034,
-       "share_of_class": 0.0973
+       "units": 1052,
+       "share_of_class": 0.0984
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 795,
-       "share_of_class": 0.0748
+       "units": 792,
+       "share_of_class": 0.0741
       },
       {
        "brand": "FORD",
-       "units": 742,
-       "share_of_class": 0.0698
+       "units": 766,
+       "share_of_class": 0.0717
       },
       {
        "brand": "CUPRA",
-       "units": 608,
-       "share_of_class": 0.0572
+       "units": 613,
+       "share_of_class": 0.0573
       },
       {
        "brand": "LYNK & CO",
        "units": 589,
-       "share_of_class": 0.0554
+       "share_of_class": 0.0551
       },
       {
        "brand": "KIA",
-       "units": 499,
-       "share_of_class": 0.0469
+       "units": 498,
+       "share_of_class": 0.0466
       },
       {
        "brand": "SKODA",
-       "units": 321,
-       "share_of_class": 0.0302
+       "units": 322,
+       "share_of_class": 0.0301
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 685,
-       "share_of_class": 0.0644
+       "units": 709,
+       "share_of_class": 0.0663
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
        "units": 574,
-       "share_of_class": 0.054
+       "share_of_class": 0.0537
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
        "units": 543,
-       "share_of_class": 0.0511
+       "share_of_class": 0.0508
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "TIGUAN",
+       "units": 416,
+       "share_of_class": 0.0389
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 412,
-       "share_of_class": 0.0388
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "TIGUAN",
-       "units": 399,
-       "share_of_class": 0.0375
+       "share_of_class": 0.0385
       },
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 357,
-       "share_of_class": 0.0336
+       "units": 360,
+       "share_of_class": 0.0337
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 326,
-       "share_of_class": 0.0307
+       "units": 332,
+       "share_of_class": 0.0311
       },
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
        "units": 309,
-       "share_of_class": 0.0291
+       "share_of_class": 0.0289
       },
       {
        "brand": "BMW",
        "model": "X3",
        "units": 289,
-       "share_of_class": 0.0272
+       "share_of_class": 0.027
       },
       {
        "brand": "VOLVO",
        "model": "XC90",
        "units": 277,
-       "share_of_class": 0.0261
+       "share_of_class": 0.0259
       }
      ]
     },
     "PETROL": {
-     "units": 18325,
-     "share_of_market": 0.57539,
+     "units": 18335,
+     "share_of_market": 0.57437,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 3217,
-       "share_of_class": 0.1756
+       "units": 3212,
+       "share_of_class": 0.1752
       },
       {
        "brand": "TOYOTA",
-       "units": 1950,
-       "share_of_class": 0.1064
+       "units": 2005,
+       "share_of_class": 0.1094
       },
       {
        "brand": "PEUGEOT",
-       "units": 1283,
-       "share_of_class": 0.07
+       "units": 1281,
+       "share_of_class": 0.0699
       },
       {
        "brand": "FORD",
@@ -3603,19 +3603,19 @@
        "share_of_class": 0.0526
       },
       {
-       "brand": "AUDI",
-       "units": 878,
-       "share_of_class": 0.0479
+       "brand": "OPEL",
+       "units": 875,
+       "share_of_class": 0.0477
       },
       {
-       "brand": "OPEL",
-       "units": 878,
-       "share_of_class": 0.0479
+       "brand": "AUDI",
+       "units": 874,
+       "share_of_class": 0.0477
       },
       {
        "brand": "RENAULT",
-       "units": 830,
-       "share_of_class": 0.0453
+       "units": 827,
+       "share_of_class": 0.0451
       },
       {
        "brand": "SUZUKI",
@@ -3624,45 +3624,45 @@
       },
       {
        "brand": "BMW",
-       "units": 709,
-       "share_of_class": 0.0387
+       "units": 707,
+       "share_of_class": 0.0386
       },
       {
        "brand": "SEAT",
-       "units": 701,
-       "share_of_class": 0.0383
+       "units": 700,
+       "share_of_class": 0.0382
       }
      ],
      "models": [
       {
        "brand": "VOLKSWAGEN",
        "model": "POLO",
-       "units": 845,
-       "share_of_class": 0.0461
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "T-ROC",
-       "units": 545,
-       "share_of_class": 0.0297
+       "units": 840,
+       "share_of_class": 0.0458
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 534,
-       "share_of_class": 0.0291
+       "units": 586,
+       "share_of_class": 0.032
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "T-ROC",
+       "units": 546,
+       "share_of_class": 0.0298
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 534,
-       "share_of_class": 0.0291
+       "units": 530,
+       "share_of_class": 0.0289
       },
       {
        "brand": "PEUGEOT",
        "model": "2008",
-       "units": 401,
-       "share_of_class": 0.0219
+       "units": 400,
+       "share_of_class": 0.0218
       },
       {
        "brand": "TOYOTA",
@@ -3700,61 +3700,61 @@
   },
   {
    "period": "2026-01",
-   "total_registrations": 35142,
+   "total_registrations": 35190,
    "classes": {
     "BEV": {
-     "units": 1453,
-     "share_of_market": 0.04135,
+     "units": 1460,
+     "share_of_market": 0.04149,
      "brands": [
       {
        "brand": "TESLA",
-       "units": 157,
-       "share_of_class": 0.1081
+       "units": 156,
+       "share_of_class": 0.1068
       },
       {
        "brand": "AUDI",
        "units": 154,
-       "share_of_class": 0.106
-      },
-      {
-       "brand": "MERCEDES-BENZ",
-       "units": 104,
-       "share_of_class": 0.0716
+       "share_of_class": 0.1055
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 104,
-       "share_of_class": 0.0716
+       "units": 105,
+       "share_of_class": 0.0719
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 103,
+       "share_of_class": 0.0705
       },
       {
        "brand": "FIAT",
        "units": 101,
-       "share_of_class": 0.0695
+       "share_of_class": 0.0692
       },
       {
        "brand": "VOLVO",
        "units": 97,
-       "share_of_class": 0.0668
+       "share_of_class": 0.0664
       },
       {
        "brand": "MINI",
        "units": 90,
-       "share_of_class": 0.0619
+       "share_of_class": 0.0616
       },
       {
        "brand": "BMW",
        "units": 72,
-       "share_of_class": 0.0496
+       "share_of_class": 0.0493
       },
       {
        "brand": "HYUNDAI",
        "units": 57,
-       "share_of_class": 0.0392
+       "share_of_class": 0.039
       },
       {
        "brand": "POLESTAR",
-       "units": 54,
-       "share_of_class": 0.0372
+       "units": 57,
+       "share_of_class": 0.039
       }
      ],
      "models": [
@@ -3762,235 +3762,235 @@
        "brand": "FIAT",
        "model": "500",
        "units": 97,
-       "share_of_class": 0.0668
+       "share_of_class": 0.0664
       },
       {
        "brand": "MINI",
        "model": "COOPER",
        "units": 82,
-       "share_of_class": 0.0564
+       "share_of_class": 0.0562
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
        "units": 80,
-       "share_of_class": 0.0551
+       "share_of_class": 0.0548
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 69,
-       "share_of_class": 0.0475
+       "units": 68,
+       "share_of_class": 0.0466
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 63,
-       "share_of_class": 0.0434
+       "share_of_class": 0.0432
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 56,
-       "share_of_class": 0.0385
+       "share_of_class": 0.0384
       },
       {
        "brand": "POLESTAR",
        "model": "2",
        "units": 40,
-       "share_of_class": 0.0275
+       "share_of_class": 0.0274
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
        "units": 34,
-       "share_of_class": 0.0234
+       "share_of_class": 0.0233
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "UP!",
        "units": 31,
-       "share_of_class": 0.0213
+       "share_of_class": 0.0212
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "ID.4",
        "units": 29,
-       "share_of_class": 0.02
+       "share_of_class": 0.0199
       }
      ]
     },
     "PHEV": {
-     "units": 11624,
-     "share_of_market": 0.33077,
+     "units": 11697,
+     "share_of_market": 0.3324,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1619,
-       "share_of_class": 0.1393
+       "units": 1620,
+       "share_of_class": 0.1385
       },
       {
        "brand": "BMW",
        "units": 1534,
-       "share_of_class": 0.132
+       "share_of_class": 0.1311
       },
       {
        "brand": "AUDI",
-       "units": 1198,
-       "share_of_class": 0.1031
+       "units": 1224,
+       "share_of_class": 0.1046
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 1103,
-       "share_of_class": 0.0949
+       "units": 1107,
+       "share_of_class": 0.0946
       },
       {
        "brand": "FORD",
-       "units": 919,
-       "share_of_class": 0.0791
+       "units": 942,
+       "share_of_class": 0.0805
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 887,
-       "share_of_class": 0.0763
+       "units": 884,
+       "share_of_class": 0.0756
       },
       {
        "brand": "LYNK & CO",
        "units": 665,
-       "share_of_class": 0.0572
+       "share_of_class": 0.0569
       },
       {
        "brand": "CUPRA",
-       "units": 546,
-       "share_of_class": 0.047
+       "units": 548,
+       "share_of_class": 0.0468
       },
       {
        "brand": "KIA",
-       "units": 515,
-       "share_of_class": 0.0443
+       "units": 516,
+       "share_of_class": 0.0441
       },
       {
        "brand": "LAND ROVER",
-       "units": 331,
-       "share_of_class": 0.0285
+       "units": 336,
+       "share_of_class": 0.0287
       }
      ],
      "models": [
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 863,
-       "share_of_class": 0.0742
+       "units": 886,
+       "share_of_class": 0.0757
       },
       {
        "brand": "LYNK & CO",
        "model": "01",
        "units": 654,
-       "share_of_class": 0.0563
+       "share_of_class": 0.0559
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 645,
-       "share_of_class": 0.0555
+       "units": 647,
+       "share_of_class": 0.0553
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
-       "units": 452,
-       "share_of_class": 0.0389
+       "units": 451,
+       "share_of_class": 0.0386
       },
       {
        "brand": "BMW",
        "model": "X5",
        "units": 412,
-       "share_of_class": 0.0354
+       "share_of_class": 0.0352
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
        "units": 405,
-       "share_of_class": 0.0348
+       "share_of_class": 0.0346
       },
       {
        "brand": "BMW",
        "model": "X3",
-       "units": 334,
-       "share_of_class": 0.0287
+       "units": 335,
+       "share_of_class": 0.0286
       },
       {
        "brand": "AUDI",
        "model": "Q3 E-TRON",
        "units": 311,
-       "share_of_class": 0.0268
+       "share_of_class": 0.0266
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 289,
-       "share_of_class": 0.0249
+       "units": 290,
+       "share_of_class": 0.0248
       },
       {
        "brand": "VOLVO",
        "model": "XC90",
        "units": 250,
-       "share_of_class": 0.0215
+       "share_of_class": 0.0214
       }
      ]
     },
     "PETROL": {
-     "units": 20708,
-     "share_of_market": 0.58927,
+     "units": 20676,
+     "share_of_market": 0.58755,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 3741,
-       "share_of_class": 0.1807
+       "units": 3744,
+       "share_of_class": 0.1811
       },
       {
        "brand": "TOYOTA",
-       "units": 2048,
-       "share_of_class": 0.0989
+       "units": 2042,
+       "share_of_class": 0.0988
       },
       {
        "brand": "PEUGEOT",
        "units": 1389,
-       "share_of_class": 0.0671
+       "share_of_class": 0.0672
       },
       {
        "brand": "FORD",
-       "units": 1216,
+       "units": 1213,
        "share_of_class": 0.0587
       },
       {
        "brand": "RENAULT",
-       "units": 1083,
+       "units": 1082,
        "share_of_class": 0.0523
       },
       {
        "brand": "OPEL",
        "units": 1042,
-       "share_of_class": 0.0503
+       "share_of_class": 0.0504
       },
       {
        "brand": "AUDI",
-       "units": 1017,
+       "units": 1015,
        "share_of_class": 0.0491
       },
       {
        "brand": "SUZUKI",
-       "units": 820,
+       "units": 818,
        "share_of_class": 0.0396
       },
       {
        "brand": "SEAT",
-       "units": 785,
+       "units": 784,
        "share_of_class": 0.0379
       },
       {
        "brand": "BMW",
-       "units": 706,
-       "share_of_class": 0.0341
+       "units": 703,
+       "share_of_class": 0.034
       }
      ],
      "models": [
@@ -3998,13 +3998,13 @@
        "brand": "VOLKSWAGEN",
        "model": "POLO",
        "units": 1021,
-       "share_of_class": 0.0493
+       "share_of_class": 0.0494
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
        "units": 671,
-       "share_of_class": 0.0324
+       "share_of_class": 0.0325
       },
       {
        "brand": "VOLKSWAGEN",
@@ -4021,7 +4021,7 @@
       {
        "brand": "NISSAN",
        "model": "QASHQAI",
-       "units": 434,
+       "units": 435,
        "share_of_class": 0.021
       },
       {
@@ -4051,7 +4051,7 @@
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 365,
+       "units": 364,
        "share_of_class": 0.0176
       }
      ]
@@ -4060,61 +4060,61 @@
   },
   {
    "period": "2025-12",
-   "total_registrations": 24256,
+   "total_registrations": 24242,
    "classes": {
     "BEV": {
-     "units": 1215,
-     "share_of_market": 0.05009,
+     "units": 1222,
+     "share_of_market": 0.05041,
      "brands": [
       {
        "brand": "AUDI",
-       "units": 177,
+       "units": 178,
        "share_of_class": 0.1457
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 108,
-       "share_of_class": 0.0889
+       "share_of_class": 0.0884
       },
       {
        "brand": "TESLA",
        "units": 106,
-       "share_of_class": 0.0872
+       "share_of_class": 0.0867
       },
       {
        "brand": "VOLKSWAGEN",
        "units": 80,
-       "share_of_class": 0.0658
+       "share_of_class": 0.0655
       },
       {
        "brand": "BMW",
-       "units": 75,
-       "share_of_class": 0.0617
+       "units": 76,
+       "share_of_class": 0.0622
       },
       {
        "brand": "FIAT",
        "units": 75,
-       "share_of_class": 0.0617
+       "share_of_class": 0.0614
       },
       {
        "brand": "HYUNDAI",
-       "units": 64,
-       "share_of_class": 0.0527
+       "units": 63,
+       "share_of_class": 0.0516
       },
       {
        "brand": "VOLVO",
        "units": 57,
-       "share_of_class": 0.0469
+       "share_of_class": 0.0466
       },
       {
        "brand": "OPEL",
        "units": 48,
-       "share_of_class": 0.0395
+       "share_of_class": 0.0393
       },
       {
        "brand": "RENAULT",
        "units": 47,
-       "share_of_class": 0.0387
+       "share_of_class": 0.0385
       }
      ],
      "models": [
@@ -4122,149 +4122,149 @@
        "brand": "FIAT",
        "model": "500",
        "units": 71,
-       "share_of_class": 0.0584
+       "share_of_class": 0.0581
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 70,
-       "share_of_class": 0.0576
+       "share_of_class": 0.0573
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 58,
-       "share_of_class": 0.0477
+       "units": 59,
+       "share_of_class": 0.0483
+      },
+      {
+       "brand": "AUDI",
+       "model": "Q6 E-TRON",
+       "units": 39,
+       "share_of_class": 0.0319
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
        "units": 39,
-       "share_of_class": 0.0321
-      },
-      {
-       "brand": "AUDI",
-       "model": "Q6 E-TRON",
-       "units": 38,
-       "share_of_class": 0.0313
+       "share_of_class": 0.0319
       },
       {
        "brand": "MINI",
        "model": "COOPER",
        "units": 37,
-       "share_of_class": 0.0305
+       "share_of_class": 0.0303
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
        "units": 31,
-       "share_of_class": 0.0255
+       "share_of_class": 0.0254
       },
       {
        "brand": "HYUNDAI",
        "model": "IONIQ 5",
        "units": 30,
-       "share_of_class": 0.0247
+       "share_of_class": 0.0245
       },
       {
        "brand": "PORSCHE",
        "model": "TAYCAN",
        "units": 27,
-       "share_of_class": 0.0222
+       "share_of_class": 0.0221
       },
       {
        "brand": "OPEL",
        "model": "MOKKA",
        "units": 25,
-       "share_of_class": 0.0206
+       "share_of_class": 0.0205
       }
      ]
     },
     "PHEV": {
-     "units": 8112,
-     "share_of_market": 0.33443,
+     "units": 8128,
+     "share_of_market": 0.33529,
      "brands": [
       {
        "brand": "VOLVO",
-       "units": 1112,
-       "share_of_class": 0.1371
+       "units": 1115,
+       "share_of_class": 0.1372
       },
       {
        "brand": "BMW",
-       "units": 1108,
-       "share_of_class": 0.1366
+       "units": 1107,
+       "share_of_class": 0.1362
       },
       {
        "brand": "AUDI",
-       "units": 869,
-       "share_of_class": 0.1071
+       "units": 868,
+       "share_of_class": 0.1068
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 762,
-       "share_of_class": 0.0939
+       "units": 774,
+       "share_of_class": 0.0952
       },
       {
        "brand": "MERCEDES-BENZ",
        "units": 625,
-       "share_of_class": 0.077
+       "share_of_class": 0.0769
       },
       {
        "brand": "LYNK & CO",
-       "units": 561,
-       "share_of_class": 0.0692
+       "units": 560,
+       "share_of_class": 0.0689
       },
       {
        "brand": "FORD",
-       "units": 551,
+       "units": 552,
        "share_of_class": 0.0679
       },
       {
        "brand": "CUPRA",
        "units": 370,
-       "share_of_class": 0.0456
+       "share_of_class": 0.0455
       },
       {
        "brand": "KIA",
        "units": 282,
-       "share_of_class": 0.0348
+       "share_of_class": 0.0347
       },
       {
        "brand": "LAND ROVER",
-       "units": 272,
-       "share_of_class": 0.0335
+       "units": 273,
+       "share_of_class": 0.0336
       }
      ],
      "models": [
       {
        "brand": "LYNK & CO",
        "model": "01",
-       "units": 550,
-       "share_of_class": 0.0678
+       "units": 549,
+       "share_of_class": 0.0675
       },
       {
        "brand": "FORD",
        "model": "KUGA",
-       "units": 502,
+       "units": 503,
        "share_of_class": 0.0619
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
-       "units": 436,
-       "share_of_class": 0.0537
+       "units": 439,
+       "share_of_class": 0.054
       },
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 304,
-       "share_of_class": 0.0375
+       "units": 303,
+       "share_of_class": 0.0373
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 269,
-       "share_of_class": 0.0332
+       "units": 278,
+       "share_of_class": 0.0342
       },
       {
        "brand": "VOLVO",
@@ -4282,75 +4282,75 @@
        "brand": "AUDI",
        "model": "Q3 E-TRON",
        "units": 206,
-       "share_of_class": 0.0254
+       "share_of_class": 0.0253
       },
       {
        "brand": "BMW",
        "model": "X3",
-       "units": 205,
-       "share_of_class": 0.0253
+       "units": 204,
+       "share_of_class": 0.0251
       },
       {
        "brand": "AUDI",
        "model": "Q5",
        "units": 196,
-       "share_of_class": 0.0242
+       "share_of_class": 0.0241
       }
      ]
     },
     "PETROL": {
-     "units": 13756,
-     "share_of_market": 0.56712,
+     "units": 13727,
+     "share_of_market": 0.56625,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2396,
-       "share_of_class": 0.1742
+       "units": 2394,
+       "share_of_class": 0.1744
       },
       {
        "brand": "TOYOTA",
-       "units": 1628,
-       "share_of_class": 0.1183
+       "units": 1627,
+       "share_of_class": 0.1185
       },
       {
        "brand": "PEUGEOT",
-       "units": 877,
+       "units": 876,
        "share_of_class": 0.0638
       },
       {
        "brand": "FORD",
-       "units": 749,
-       "share_of_class": 0.0544
+       "units": 745,
+       "share_of_class": 0.0543
       },
       {
        "brand": "RENAULT",
-       "units": 691,
-       "share_of_class": 0.0502
+       "units": 690,
+       "share_of_class": 0.0503
       },
       {
        "brand": "AUDI",
        "units": 681,
-       "share_of_class": 0.0495
+       "share_of_class": 0.0496
       },
       {
        "brand": "OPEL",
-       "units": 628,
-       "share_of_class": 0.0457
+       "units": 625,
+       "share_of_class": 0.0455
       },
       {
        "brand": "BMW",
-       "units": 552,
+       "units": 550,
        "share_of_class": 0.0401
       },
       {
        "brand": "SUZUKI",
-       "units": 530,
+       "units": 528,
        "share_of_class": 0.0385
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 483,
-       "share_of_class": 0.0351
+       "units": 478,
+       "share_of_class": 0.0348
       }
      ],
      "models": [
@@ -4358,19 +4358,19 @@
        "brand": "VOLKSWAGEN",
        "model": "POLO",
        "units": 643,
-       "share_of_class": 0.0467
+       "share_of_class": 0.0468
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 465,
+       "units": 464,
        "share_of_class": 0.0338
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 448,
-       "share_of_class": 0.0326
+       "units": 449,
+       "share_of_class": 0.0327
       },
       {
        "brand": "VOLKSWAGEN",
@@ -4399,8 +4399,8 @@
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 247,
-       "share_of_class": 0.018
+       "units": 248,
+       "share_of_class": 0.0181
       },
       {
        "brand": "NISSAN",
@@ -4411,7 +4411,7 @@
       {
        "brand": "PEUGEOT",
        "model": "208",
-       "units": 244,
+       "units": 243,
        "share_of_class": 0.0177
       }
      ]
@@ -4420,179 +4420,179 @@
   },
   {
    "period": "2025-11",
-   "total_registrations": 25150,
+   "total_registrations": 25120,
    "classes": {
     "BEV": {
-     "units": 992,
-     "share_of_market": 0.03944,
+     "units": 995,
+     "share_of_market": 0.03961,
      "brands": [
       {
        "brand": "AUDI",
        "units": 114,
-       "share_of_class": 0.1149
+       "share_of_class": 0.1146
       },
       {
        "brand": "TESLA",
-       "units": 102,
-       "share_of_class": 0.1028
+       "units": 100,
+       "share_of_class": 0.1005
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 89,
-       "share_of_class": 0.0897
+       "units": 88,
+       "share_of_class": 0.0884
       },
       {
        "brand": "FIAT",
-       "units": 75,
-       "share_of_class": 0.0756
+       "units": 76,
+       "share_of_class": 0.0764
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 72,
-       "share_of_class": 0.0726
+       "units": 73,
+       "share_of_class": 0.0734
       },
       {
        "brand": "BMW",
        "units": 63,
-       "share_of_class": 0.0635
+       "share_of_class": 0.0633
       },
       {
        "brand": "HYUNDAI",
        "units": 63,
-       "share_of_class": 0.0635
+       "share_of_class": 0.0633
       },
       {
        "brand": "MINI",
        "units": 46,
-       "share_of_class": 0.0464
+       "share_of_class": 0.0462
       },
       {
        "brand": "VOLVO",
        "units": 41,
-       "share_of_class": 0.0413
+       "share_of_class": 0.0412
       },
       {
        "brand": "OPEL",
        "units": 40,
-       "share_of_class": 0.0403
+       "share_of_class": 0.0402
       }
      ],
      "models": [
       {
        "brand": "FIAT",
        "model": "500",
-       "units": 73,
-       "share_of_class": 0.0736
+       "units": 74,
+       "share_of_class": 0.0744
       },
       {
        "brand": "TESLA",
        "model": "MODEL Y",
-       "units": 55,
-       "share_of_class": 0.0554
+       "units": 54,
+       "share_of_class": 0.0543
       },
       {
        "brand": "AUDI",
        "model": "Q4 E-TRON",
        "units": 49,
-       "share_of_class": 0.0494
+       "share_of_class": 0.0492
       },
       {
        "brand": "MINI",
        "model": "COOPER",
        "units": 43,
-       "share_of_class": 0.0433
+       "share_of_class": 0.0432
       },
       {
        "brand": "TESLA",
        "model": "MODEL 3",
-       "units": 40,
-       "share_of_class": 0.0403
+       "units": 39,
+       "share_of_class": 0.0392
       },
       {
        "brand": "HYUNDAI",
        "model": "KONA, KAUAI",
        "units": 28,
-       "share_of_class": 0.0282
+       "share_of_class": 0.0281
       },
       {
        "brand": "OPEL",
        "model": "MOKKA",
        "units": 24,
-       "share_of_class": 0.0242
+       "share_of_class": 0.0241
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "ID.3",
+       "units": 24,
+       "share_of_class": 0.0241
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
        "units": 24,
-       "share_of_class": 0.0242
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "ID.3",
-       "units": 23,
-       "share_of_class": 0.0232
+       "share_of_class": 0.0241
       },
       {
        "brand": "AUDI",
        "model": "E-TRON",
        "units": 22,
-       "share_of_class": 0.0222
+       "share_of_class": 0.0221
       }
      ]
     },
     "PHEV": {
-     "units": 8004,
-     "share_of_market": 0.31825,
+     "units": 8024,
+     "share_of_market": 0.31943,
      "brands": [
       {
        "brand": "BMW",
-       "units": 1040,
-       "share_of_class": 0.1299
+       "units": 1041,
+       "share_of_class": 0.1297
       },
       {
        "brand": "VOLVO",
        "units": 997,
-       "share_of_class": 0.1246
+       "share_of_class": 0.1243
       },
       {
        "brand": "AUDI",
-       "units": 896,
-       "share_of_class": 0.1119
+       "units": 902,
+       "share_of_class": 0.1124
       },
       {
        "brand": "VOLKSWAGEN",
-       "units": 694,
-       "share_of_class": 0.0867
+       "units": 704,
+       "share_of_class": 0.0877
       },
       {
        "brand": "LYNK & CO",
-       "units": 668,
-       "share_of_class": 0.0835
+       "units": 671,
+       "share_of_class": 0.0836
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 614,
-       "share_of_class": 0.0767
+       "units": 612,
+       "share_of_class": 0.0763
       },
       {
        "brand": "FORD",
        "units": 543,
-       "share_of_class": 0.0678
+       "share_of_class": 0.0677
       },
       {
        "brand": "CUPRA",
        "units": 383,
-       "share_of_class": 0.0479
+       "share_of_class": 0.0477
       },
       {
        "brand": "KIA",
        "units": 304,
-       "share_of_class": 0.038
+       "share_of_class": 0.0379
       },
       {
        "brand": "LAND ROVER",
-       "units": 255,
-       "share_of_class": 0.0319
+       "units": 258,
+       "share_of_class": 0.0322
       }
      ],
      "models": [
@@ -4600,25 +4600,25 @@
        "brand": "LYNK & CO",
        "model": "01",
        "units": 629,
-       "share_of_class": 0.0786
+       "share_of_class": 0.0784
       },
       {
        "brand": "FORD",
        "model": "KUGA",
        "units": 498,
-       "share_of_class": 0.0622
+       "share_of_class": 0.0621
       },
       {
        "brand": "VOLVO",
        "model": "XC60",
        "units": 366,
-       "share_of_class": 0.0457
+       "share_of_class": 0.0456
       },
       {
        "brand": "VOLVO",
        "model": "XC40",
-       "units": 277,
-       "share_of_class": 0.0346
+       "units": 276,
+       "share_of_class": 0.0344
       },
       {
        "brand": "AUDI",
@@ -4629,88 +4629,88 @@
       {
        "brand": "BMW",
        "model": "X5",
-       "units": 259,
+       "units": 260,
        "share_of_class": 0.0324
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "TIGUAN",
-       "units": 223,
-       "share_of_class": 0.0279
+       "units": 232,
+       "share_of_class": 0.0289
       },
       {
        "brand": "BMW",
        "model": "X3",
-       "units": 222,
-       "share_of_class": 0.0277
+       "units": 221,
+       "share_of_class": 0.0275
       },
       {
        "brand": "BMW",
        "model": "330E",
        "units": 172,
-       "share_of_class": 0.0215
+       "share_of_class": 0.0214
       },
       {
        "brand": "AUDI",
        "model": "Q5",
-       "units": 168,
-       "share_of_class": 0.021
+       "units": 169,
+       "share_of_class": 0.0211
       }
      ]
     },
     "PETROL": {
-     "units": 14977,
-     "share_of_market": 0.59551,
+     "units": 14942,
+     "share_of_market": 0.59482,
      "brands": [
       {
        "brand": "VOLKSWAGEN",
-       "units": 2646,
-       "share_of_class": 0.1767
+       "units": 2645,
+       "share_of_class": 0.177
       },
       {
        "brand": "TOYOTA",
-       "units": 1696,
-       "share_of_class": 0.1132
+       "units": 1693,
+       "share_of_class": 0.1133
       },
       {
        "brand": "PEUGEOT",
-       "units": 978,
-       "share_of_class": 0.0653
+       "units": 977,
+       "share_of_class": 0.0654
       },
       {
        "brand": "FORD",
-       "units": 846,
-       "share_of_class": 0.0565
+       "units": 842,
+       "share_of_class": 0.0564
       },
       {
        "brand": "AUDI",
-       "units": 773,
-       "share_of_class": 0.0516
+       "units": 774,
+       "share_of_class": 0.0518
       },
       {
        "brand": "OPEL",
-       "units": 749,
+       "units": 747,
        "share_of_class": 0.05
       },
       {
        "brand": "RENAULT",
-       "units": 715,
-       "share_of_class": 0.0477
+       "units": 714,
+       "share_of_class": 0.0478
       },
       {
        "brand": "SUZUKI",
-       "units": 620,
+       "units": 619,
        "share_of_class": 0.0414
       },
       {
        "brand": "BMW",
-       "units": 597,
+       "units": 596,
        "share_of_class": 0.0399
       },
       {
        "brand": "MERCEDES-BENZ",
-       "units": 505,
-       "share_of_class": 0.0337
+       "units": 502,
+       "share_of_class": 0.0336
       }
      ],
      "models": [
@@ -4718,43 +4718,43 @@
        "brand": "VOLKSWAGEN",
        "model": "POLO",
        "units": 702,
-       "share_of_class": 0.0469
+       "share_of_class": 0.047
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "GOLF",
-       "units": 503,
+       "units": 502,
        "share_of_class": 0.0336
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS CROSS",
-       "units": 479,
+       "units": 478,
        "share_of_class": 0.032
       },
       {
        "brand": "VOLKSWAGEN",
        "model": "T-ROC",
-       "units": 453,
-       "share_of_class": 0.0302
+       "units": 454,
+       "share_of_class": 0.0304
       },
       {
        "brand": "TOYOTA",
        "model": "YARIS",
        "units": 375,
-       "share_of_class": 0.025
+       "share_of_class": 0.0251
       },
       {
        "brand": "RENAULT",
        "model": "CAPTUR",
        "units": 309,
-       "share_of_class": 0.0206
+       "share_of_class": 0.0207
       },
       {
        "brand": "FORD",
        "model": "PUMA",
        "units": 288,
-       "share_of_class": 0.0192
+       "share_of_class": 0.0193
       },
       {
        "brand": "PEUGEOT",
@@ -4765,7 +4765,7 @@
       {
        "brand": "PEUGEOT",
        "model": "2008",
-       "units": 279,
+       "units": 278,
        "share_of_class": 0.0186
       },
       {

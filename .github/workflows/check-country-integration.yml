@@ -31,6 +31,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          # images/ is ~1.6 GB of rendered PNGs/GIFs (~90 % of the tree) and
+          # nothing in this job reads it; skipping it cuts checkout from
+          # ~45-65 s to a few seconds. Sparse checkout also implies a
+          # blob:none partial clone, so those blobs are never downloaded.
+          sparse-checkout: |
+            /*
+            !/images/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

@@ -68,7 +68,8 @@ powertrain, ALL — VAMA has no fuel per non-member brand).
 
 Usage
 -----
-  python scripts/fetch_vietnam.py                   # newest month (M−1 of today)
+  python scripts/fetch_vietnam.py                   # newest month (M−1 of today),
+                                                    # plus incomplete M−2 / M−3
   python scripts/fetch_vietnam.py --period 2026-09
   python scripts/fetch_vietnam.py --vinfast-url URL # article / 6-K by hand
   python scripts/fetch_vietnam.py --rebuild         # CSV + tops from components only
@@ -131,7 +132,16 @@ VINGROUP_LISTS = ([f"{VINGROUP}/tin-tuc-su-kien/cong-nghe-cong-nghiep"]
                   + [f"{VINGROUP}/tin-tuc-su-kien/cong-nghe-cong-nghiep/{i}" for i in range(2, 5)]
                   + [f"{VINGROUP}/tin-tuc-su-kien"]
                   + [f"{VINGROUP}/tin-tuc-su-kien/tat-ca/{i}" for i in range(2, 9)])
-TC_LISTS = ["https://thanhcong.vn/tin-tuc"] + [f"https://thanhcong.vn/tin-tuc/page/{i}" for i in range(2, 5)]
+# The RSS feed first: one small XML request that lists the newest posts, and
+# WordPress serves it even when the HTML list pages sit behind a bot check.
+TC_FEED = "https://thanhcong.vn/feed"
+TC_LISTS = ([TC_FEED, "https://thanhcong.vn/tin-tuc"]
+            + [f"https://thanhcong.vn/tin-tuc/page/{i}" for i in range(2, 5)])
+# A scheduled run (no --period) also retries the months this far behind the
+# default target that are still incomplete: once the calendar rolls over, a
+# release that arrives late (TC Group's October 2026 one was still missing
+# in December) would otherwise never be picked up.
+BACKLOG_MONTHS = 2
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36 LeRaffl-Gallery (+https://github.com/LeRaffl/LeRaffl-Gallery)")
 
@@ -575,10 +585,21 @@ def vingroup_article_links(page_html: str) -> list[str]:
 # --------------------------------------------------------------------------
 
 def tc_article_links(page_html: str, period: str) -> list[str]:
+    """Release links of the month on a list page (href="…") or in the RSS
+    feed (<link>…</link>)."""
     y, m = period.split("-")
-    pat = re.compile(r'href="(https://thanhcong\.vn/tin-tuc/[^"]*ban-hang[^"]*thang-' + str(int(m))
-                     + r'-(?:nam-)?' + y + r'[^"]*\.html)"')
+    pat = re.compile(r'(?:href="|<link>)(https://thanhcong\.vn/tin-tuc/[^"<]*ban-hang[^"<]*thang-'
+                     + str(int(m)) + r'-(?:nam-)?' + y + r'[^"<]*\.html)')
     return list(dict.fromkeys(pat.findall(page_html)))
+
+
+CHALLENGE_RE = re.compile(r"One moment, please|challenge-platform|cf-chl|Just a moment\.\.\.", re.I)
+
+
+def is_challenge(page_html: str) -> bool:
+    """A bot-check interstitial instead of the page (thanhcong.vn served one
+    to runners in 2026-11): the release may exist, we just cannot see it."""
+    return bool(CHALLENGE_RE.search(page_html[:20000]))
 
 
 def parse_tc(page_html: str, period: str) -> dict:
@@ -1091,24 +1112,57 @@ def find_vinfast(session, period: str, args) -> tuple[dict, str]:
     return {}, ""
 
 
-def find_tc(session, period: str, args) -> tuple[dict, str]:
+def find_tc(session, period: str, args, notes: list[str] | None = None) -> tuple[dict, str]:
+    """-> (release figures, URL). When nothing is found, the notes list says
+    why: bot-check pages, unreachable pages, release links that did not parse."""
+    notes = [] if notes is None else notes
     refs = [args.tc_url] if args.tc_url else []
+    challenged, failed = [], []
     if not refs:
         for lst in TC_LISTS:
             r = get(session, lst, timeout=40, tries=2)
             if r is None:
+                failed.append(lst)
+                continue
+            if is_challenge(r.text):
+                challenged.append(lst)
                 continue
             refs += [u for u in tc_article_links(r.text, period) if u not in refs]
             if refs:
                 break
+    unparsed = []
     for ref in refs:
         data = load(session, ref)
         if not data:
+            failed.append(ref)
             continue
-        v = parse_tc(data.decode("utf-8", "replace"), period)
+        text = data.decode("utf-8", "replace")
+        if is_challenge(text):
+            challenged.append(ref)
+            continue
+        v = parse_tc(text, period)
         if v.get("total") and v.get("commercial") is not None:
             return v, ref
+        unparsed.append(ref)
+    if challenged:
+        notes.append(f"bot check on {len(challenged)} page(s) ({challenged[0]}) — the release may "
+                     "exist; dispatch with tc_url")
+    if unparsed:
+        notes.append(f"release found but not parsed: {', '.join(unparsed)}")
+    if failed and not challenged and not unparsed:
+        notes.append(f"{len(failed)} page(s) unreachable ({failed[0]})")
     return {}, ""
+
+
+def backlog_periods(comp: dict[str, dict], target: str, n: int = BACKLOG_MONTHS) -> list[str]:
+    """The up to n months before target that are still incomplete, oldest
+    first. Months before FIRST_PERIOD are never fetched."""
+    out, p = [], target
+    for _ in range(n):
+        p = prev_period(p)
+        if p >= FIRST_PERIOD and not complete(comp.get(p) or {}):
+            out.append(p)
+    return out[::-1]
 
 
 def src_of(ref: str, old: str = "") -> str:
@@ -1148,11 +1202,30 @@ def main(argv=None) -> int:
         market_top.guarded(rebuild_fuel_top)
         return emit(args, changed)
 
-    period = args.period or default_target()
+    if args.period:
+        return emit(args, run_period(args, args.period))
+    target = default_target()
+    backlog = backlog_periods(comp, target)
+    changed: list[str] = []
+    if backlog:
+        print(f"Incomplete earlier month(s), retried first: {', '.join(backlog)}")
+        # Hand-given URLs belong to the target month only.
+        bargs = argparse.Namespace(**{**vars(args), "vama_cover": "", "vama_detail": "",
+                                      "vinfast_url": "", "tc_url": ""})
+        for p in backlog:
+            changed += [v for v in run_period(bargs, p) if v not in changed]
+    changed += [v for v in run_period(args, target) if v not in changed]
+    return emit(args, changed)
+
+
+def run_period(args, period: str) -> list[str]:
+    """Fetch one month, update the components file (and the CSV once the
+    month is complete). -> the changed variants."""
+    comp = read_components()
     row = dict(comp.get(period) or {"period": period})
     if complete(row) and not args.force:
         print(f"{period} already complete in the components file; nothing to do (--force to re-fetch).")
-        return emit(args, [])
+        return []
     print(f"Target period: {period}")
     session = make_session()
 
@@ -1214,7 +1287,8 @@ def main(argv=None) -> int:
 
     # TC Group -------------------------------------------------------------
     hyundai_prev = False
-    tc, ref = find_tc(session, period, args)
+    tc_notes: list[str] = []
+    tc, ref = find_tc(session, period, args, tc_notes)
     if tc:
         row.update(tc_total=str(tc["total"]), tc_commercial=str(tc["commercial"]),
                    hyundai_models=fmt_models(tc.get("models", {})),
@@ -1229,7 +1303,11 @@ def main(argv=None) -> int:
                 prev["hyundai_models"] = fmt_models(pm)
                 hyundai_prev = True
     else:
-        print("  TC Group: release not found yet (thanhcong.vn)")
+        print("  TC Group: release not found yet (thanhcong.vn)"
+              + (f" — {'; '.join(tc_notes)}" if tc_notes else ""))
+        for n in tc_notes:
+            if n.startswith(("bot check", "release found")):
+                print(f"::warning title=TC Group {period}::{n}")
 
     comp[period] = row
     msg = apply_vinfast_revision(comp, period)
@@ -1237,12 +1315,12 @@ def main(argv=None) -> int:
         print(f"::notice title=VinFast revision::{msg}")
     if args.dry_run:
         print(json.dumps(row, ensure_ascii=False, indent=1))
-        return emit(args, [])
+        return []
     write_components(comp)
     if not complete(row):
         missing = [k for k in ("vama_ti_pc", "vinfast", "tc_total") if not row.get(k)]
         print(f"{period} incomplete (missing {missing}) — components saved, data/Vietnam.csv unchanged.")
-        return emit(args, [])
+        return []
     changed = write_csv(comp)
     print(f"data/Vietnam.csv: changed {changed or 'nothing'}")
     prevp = prev_period(period)
@@ -1253,7 +1331,7 @@ def main(argv=None) -> int:
         update_store_brand(ALL_SLUG, prevp, "VINFAST", al)
         update_store_brand(ALL_SLUG, prevp, "HYUNDAI", al)
     market_top.guarded(refresh_tops, comp, vama_units)
-    return emit(args, changed)
+    return changed
 
 
 if __name__ == "__main__":
