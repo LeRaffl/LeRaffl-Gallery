@@ -1,0 +1,8 @@
+🇲🇾 Malaysia - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++3.3pp  BEV     (4.6% → 7.9%)
++2.6pp  Hybrid  (3.6% → 6.2%)
+−5.9pp  ICE     (91.8% → 85.9%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2035-02.
