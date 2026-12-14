@@ -1,7 +1,23 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-14",
+   "time": "2026-12-14T17:04:28Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Malaysia",
+   "flag": "🇲🇾",
+   "slug": "malaysia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 22 earlier periods revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "data.gov.my",
+   "commit": "682b9330cafa"
+  },
   {
    "date": "2026-12-12",
    "time": "2026-12-12T20:12:09Z",
@@ -1170,18 +1186,6 @@
    "variants": [],
    "source": "",
    "commit": "84c6b22b945e"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T20:59:14Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Linked the CleanTechnica article with Ray Wills on hybrids as a waypoint.",
-   "title": "About: link the November CleanTechnica article with Ray Wills",
-   "pr": 510,
-   "prs": [
-    510
-   ]
   }
  ]
 }

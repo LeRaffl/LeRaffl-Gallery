@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-13T19:29:05Z
+generated_at: 2026-12-14T17:09:50Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -59,8 +59,8 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 43 | Estonia | EE | 0.0846 | Nov 2026 |  | 0.0058 | 0.0292 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 44 | Canada | CA | 0.0840 | May 2026 | yes |  | -0.0238 | Statistics Canada — cube 20-10-0025 |
 | 45 | Romania | RO | 0.0816 | Oct 2026 | yes | 0.0037 | 0.0246 | National registrations, aggregated by ACEA |
-| 46 | Malaysia † | MY | 0.0805 | Oct 2026 | yes | 0.0008 | 0.0386 | data.gov.my (JPJ road-transport register) |
-| 47 | Italy | IT | 0.0798 | Nov 2026 |  | -0.0037 | 0.0220 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
+| 46 | Italy | IT | 0.0798 | Nov 2026 |  | -0.0037 | 0.0220 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
+| 47 | Malaysia † | MY | 0.0791 | Nov 2026 |  | -0.0013 | 0.0333 | data.gov.my (JPJ road-transport register) |
 | 48 | Czechia | CZ | 0.0758 | Nov 2026 |  | 0.0036 | 0.0204 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 49 | Brazil | BR | 0.0755 | Nov 2026 |  | 0.0044 | 0.0466 | Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores |
 | 50 | Georgia † | GE | 0.0751 | Aug 2026 | yes |  | 0.0325 | Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia) |

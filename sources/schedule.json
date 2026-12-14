@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13T19:28:22Z",
- "today": "2026-12-13",
+ "generated": "2026-12-14T17:09:19Z",
+ "today": "2026-12-14",
  "countries": [
   {
    "country": "Albania",
@@ -602,10 +602,10 @@
    "cadence_text": "daily cron from the 14th, 08:20 UTC — runs are no-ops until both ANAC PDFs are out",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2671,10 +2671,10 @@
    "source_url": "https://data.gov.my/data-catalogue/cars",
    "cadence_text": "daily 07:00 UTC, 15th–31st of the month",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-10",
-   "behind": 0,
-   "behind_now": 1,
+   "behind": -1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2717,14 +2717,14 @@
     ],
     "workflow": ".github/workflows/fetch-malaysia.yml"
    },
-   "last_render": "2026-11-15",
+   "last_render": "2026-12-14",
    "flag": "🇲🇾",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }

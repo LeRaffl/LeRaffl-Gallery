@@ -44,8 +44,8 @@ Greece,GR,Whole,whole,New Cars,New Cars,42,0.086643,2026-11,Nov 2026,false,0.005
 Estonia,EE,Whole,whole,New Cars,New Cars,43,0.084605,2026-11,Nov 2026,false,0.005781,0.029191,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Canada,CA,Whole,whole,New Cars,New Cars,44,0.084,2026-05,May 2026,true,,-0.023771,false,,false,,Statistics Canada — cube 20-10-0025
 Romania,RO,Whole,whole,New Cars,New Cars,45,0.08158,2026-10,Oct 2026,true,0.003683,0.02463,false,,false,,"National registrations, aggregated by ACEA"
-Malaysia,MY,Whole,whole,New Cars,New Cars,46,0.080463,2026-10,Oct 2026,true,0.00085,0.038591,true,passenger-car registrations including recon (used) imports; the recon share is not published,false,,data.gov.my (JPJ road-transport register)
-Italy,IT,Whole,whole,New Cars,New Cars,47,0.079767,2026-11,Nov 2026,false,-0.003699,0.021993,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
+Italy,IT,Whole,whole,New Cars,New Cars,46,0.079767,2026-11,Nov 2026,false,-0.003699,0.021993,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
+Malaysia,MY,Whole,whole,New Cars,New Cars,47,0.079119,2026-11,Nov 2026,false,-0.001264,0.033337,true,passenger-car registrations including recon (used) imports; the recon share is not published,false,,data.gov.my (JPJ road-transport register)
 Czechia,CZ,Whole,whole,New Cars,New Cars,48,0.075761,2026-11,Nov 2026,false,0.003554,0.02038,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Brazil,BR,Whole,whole,New Cars,New Cars,49,0.075481,2026-11,Nov 2026,false,0.004422,0.046632,false,,false,,"Renavam / Senatran registrations, compiled by ANFAVEA — Associação Nacional dos Fabricantes de Veículos Automotores"
 Georgia,GE,Whole,whole,New Cars,New Cars,50,0.075129,2026-08,Aug 2026,true,,0.032538,true,"first registrations of all vehicle categories, including used imports",false,,"Ministry of Internal Affairs of Georgia — Service Agency vehicle register, compiled and published by Geostat (National Statistics Office of Georgia)"
