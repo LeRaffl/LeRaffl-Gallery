@@ -37,13 +37,18 @@ def git(*args: str, cwd: Path) -> str:
 
 
 def changed_csvs(repo: Path) -> list[str]:
-    out = git("status", "--porcelain", "--untracked-files=all", "--", "data",
-              cwd=repo)
+    # -z: paths come raw. Without it git quotes non-ASCII names
+    # ("data/T\303\274rkiye.csv") and the file cannot be opened.
+    out = git("status", "--porcelain", "-z", "--untracked-files=all", "--",
+              "data", cwd=repo)
     paths = []
-    for line in out.splitlines():
-        status, path = line[:2], line[3:].strip().strip('"')
-        if " -> " in path:
-            path = path.split(" -> ", 1)[1]
+    entries = iter(out.split("\0"))
+    for entry in entries:
+        if not entry:
+            continue
+        status, path = entry[:2], entry[3:]
+        if "R" in status or "C" in status:
+            next(entries, None)                  # skip the rename's source path
         if path.endswith(".csv") and "D" not in status:
             paths.append(path)
     return sorted(set(paths))

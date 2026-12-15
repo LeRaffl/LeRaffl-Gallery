@@ -74,6 +74,13 @@ def test_main_on_a_git_worktree():
                 assert g.main() == 0
                 (Path(d) / "data" / "X.csv").write_text(HEAD.splitlines()[0] + "\n")
                 assert g.main() == 1
+                (Path(d) / "data" / "X.csv").write_text(HEAD)
+                (Path(d) / "data" / "Türkiye.csv").write_text(HEAD)
+                run("git", "add", ".")
+                run("git", "commit", "-qm", "non-ascii")
+                (Path(d) / "data" / "Türkiye.csv").write_text(HEAD + "2026-10,monthly,Whole,SRC,1,1,9,\n")
+                assert g.changed_csvs(Path(d)) == ["data/Türkiye.csv"]
+                assert g.main() == 0
         finally:
             os.chdir(cwd)
 
