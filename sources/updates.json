@@ -1,7 +1,21 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-15",
+   "time": "2026-12-15T08:59:27Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Greece",
+   "flag": "🇬🇷",
+   "slug": "greece",
+   "headline": "Figures revised",
+   "detail": "1 period",
+   "variants": [],
+   "source": "SEAA",
+   "commit": "cc3a5de69fee"
+  },
   {
    "date": "2026-12-14",
    "time": "2026-12-14T17:04:28Z",
@@ -1172,20 +1186,6 @@
    "prs": [
     516
    ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T21:34:31+01:00",
-   "type": "data",
-   "kind": "revised",
-   "country": "China",
-   "flag": "🇨🇳",
-   "slug": "china",
-   "headline": "Figures revised",
-   "detail": "228 periods",
-   "variants": [],
-   "source": "",
-   "commit": "84c6b22b945e"
   }
  ]
 }

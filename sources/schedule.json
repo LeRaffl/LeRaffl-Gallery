@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T21:31:13Z",
- "today": "2026-12-14",
+ "generated": "2026-12-15T09:03:49Z",
+ "today": "2026-12-15",
  "countries": [
   {
    "country": "Albania",
@@ -1685,7 +1685,7 @@
     ],
     "workflow": ".github/workflows/fetch-greece.yml"
    },
-   "last_render": "2026-12-12",
+   "last_render": "2026-12-15",
    "flag": "🇬🇷",
    "variants": [
     {
@@ -2672,8 +2672,8 @@
    "cadence_text": "daily 07:00 UTC, 15th–31st of the month",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-10",
-   "behind": -1,
+   "expected_period": "2026-11",
+   "behind": 0,
    "behind_now": 0,
    "status": "current",
    "automated": true,
@@ -3527,10 +3527,10 @@
    "cadence_text": "daily 08:00 UTC, 15th–31st, commit-gated",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4328,10 +4328,10 @@
    "cadence_text": "daily cron from the 15th, 08:30 UTC, but a no-op until the maintainer supplies the bulletin id",
    "interval": "monthly",
    "latest_period": "2026-10",
-   "expected_period": "2026-10",
-   "behind": 0,
+   "expected_period": "2026-11",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
