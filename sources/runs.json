@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T09:03:49Z",
+ "generated": "2026-12-15T21:01:18Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9384,6 +9384,38 @@
    "slug": "greece",
    "period": "2026-11",
    "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan",
+   "base": "Taiwan",
+   "slug": "taiwan",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (Buses)",
+   "base": "Taiwan",
+   "slug": "taiwan_buses",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (HDV)",
+   "base": "Taiwan",
+   "slug": "taiwan_hdv",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (Vans)",
+   "base": "Taiwan",
+   "slug": "taiwan_vans",
+   "period": "2026-11",
+   "flag": "🇹🇼"
   }
  ]
 }

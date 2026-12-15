@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "time": "2026-12-15T20:55:37Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Taiwan",
+   "flag": "🇹🇼",
+   "slug": "taiwan",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans, Trucks, Buses",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "THB register via MOTC statistics",
+   "commit": "a53e002f9ae1"
+  },
+  {
+   "date": "2026-12-15",
    "time": "2026-12-15T08:59:27Z",
    "type": "data",
    "kind": "revised",
@@ -1173,18 +1192,6 @@
    "pr": 518,
    "prs": [
     518
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "time": "2026-11-28T22:11:56Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Restored Poland's June van counts from the PZPM table.",
-   "title": "fix(poland): restore June van counts from the PZPM June table",
-   "pr": 516,
-   "prs": [
-    516
    ]
   }
  ]

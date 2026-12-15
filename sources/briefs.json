@@ -584,14 +584,14 @@
  },
  "Taiwan": {
   "data_file": "data/Taiwan.csv",
-  "delta": 3.1,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 3.9,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.5,
+  "share": 11.9,
   "slug": "taiwan",
   "source": "The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)",
   "source_url": "https://statis.motc.gov.tw/motc/Statistics/Display?Seq=104",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Thailand": {
   "data_file": "data/Thailand.csv",
