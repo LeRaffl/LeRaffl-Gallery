@@ -1,6 +1,8 @@
 🇹🇷 Türkiye - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+1.6pp  BEV     (16.7% → 18.3%)
-+5.7pp  Hybrid  (25.9% → 31.6%)
-−7.3pp  ICE     (57.5% → 50.1%)
+Dec24–Nov25  vs  Dec25–Nov26
++1.7pp  BEV     (16.9% → 18.6%)
++5.4pp  Hybrid  (26.6% → 31.9%)
+−7.0pp  ICE     (56.5% → 49.5%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2029-02.
