@@ -3,313 +3,555 @@
  "country": "Greece",
  "variant": "Whole",
  "source": "SEAA",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
-  "from": "2025-11",
-  "to": "2026-10",
+  "from": "2025-12",
+  "to": "2026-11",
   "months": 12
  },
- "total_registrations": 150407,
+ "total_registrations": 151534,
  "unit": "new passenger cars incl. taxis (brand = SEAA's make, model = SEAA's 'Range'; BEV and PHEV tables only)",
  "classes": {
   "BEV": {
-   "units": 12147,
-   "share_of_market": 0.08076,
+   "units": 13110,
+   "share_of_market": 0.08652,
    "brands": [
     {
      "brand": "BYD",
-     "units": 2265,
-     "share_of_class": 0.1865
+     "units": 2304,
+     "share_of_class": 0.1757
     },
     {
      "brand": "TESLA",
-     "units": 1071,
-     "share_of_class": 0.0882
-    },
-    {
-     "brand": "HYUNDAI",
-     "units": 689,
-     "share_of_class": 0.0567
+     "units": 1144,
+     "share_of_class": 0.0873
     },
     {
      "brand": "BMW",
-     "units": 684,
-     "share_of_class": 0.0563
-    },
-    {
-     "brand": "FORD",
-     "units": 678,
-     "share_of_class": 0.0558
+     "units": 698,
+     "share_of_class": 0.0532
     },
     {
      "brand": "VOLVO",
-     "units": 672,
-     "share_of_class": 0.0553
+     "units": 686,
+     "share_of_class": 0.0523
+    },
+    {
+     "brand": "HYUNDAI",
+     "units": 668,
+     "share_of_class": 0.051
+    },
+    {
+     "brand": "FORD",
+     "units": 643,
+     "share_of_class": 0.049
     },
     {
      "brand": "MINI",
-     "units": 610,
-     "share_of_class": 0.0502
+     "units": 603,
+     "share_of_class": 0.046
     },
     {
      "brand": "CITROEN/DS",
-     "units": 462,
-     "share_of_class": 0.038
+     "units": 583,
+     "share_of_class": 0.0445
     },
     {
      "brand": "AION",
-     "units": 461,
-     "share_of_class": 0.038
+     "units": 550,
+     "share_of_class": 0.042
     },
     {
      "brand": "TOYOTA",
-     "units": 461,
-     "share_of_class": 0.038
+     "units": 530,
+     "share_of_class": 0.0404
     }
    ],
    "models": [
     {
      "brand": "BYD",
      "model": "DOLPHIN SURF",
-     "units": 832,
-     "share_of_class": 0.0685
+     "units": 912,
+     "share_of_class": 0.0696
     },
     {
      "brand": "TESLA",
      "model": "MODEL Y",
-     "units": 648,
-     "share_of_class": 0.0533
-    },
-    {
-     "brand": "HYUNDAI",
-     "model": "INSTER",
-     "units": 565,
-     "share_of_class": 0.0465
+     "units": 659,
+     "share_of_class": 0.0503
     },
     {
      "brand": "BYD",
      "model": "ATTO 2",
-     "units": 538,
-     "share_of_class": 0.0443
+     "units": 569,
+     "share_of_class": 0.0434
     },
     {
-     "brand": "VOLVO",
-     "model": "EX30",
-     "units": 418,
-     "share_of_class": 0.0344
-    },
-    {
-     "brand": "BYD",
-     "model": "ATTO 3",
-     "units": 411,
-     "share_of_class": 0.0338
+     "brand": "HYUNDAI",
+     "model": "INSTER",
+     "units": 548,
+     "share_of_class": 0.0418
     },
     {
      "brand": "TESLA",
      "model": "MODEL 3",
-     "units": 407,
-     "share_of_class": 0.0335
+     "units": 469,
+     "share_of_class": 0.0358
     },
     {
-     "brand": "FORD",
-     "model": "EXPLORER",
-     "units": 361,
-     "share_of_class": 0.0297
+     "brand": "VOLVO",
+     "model": "EX30",
+     "units": 420,
+     "share_of_class": 0.032
     },
     {
      "brand": "TOYOTA",
      "model": "C-HR+",
-     "units": 355,
-     "share_of_class": 0.0292
+     "units": 410,
+     "share_of_class": 0.0313
     },
     {
      "brand": "CITROEN/DS",
      "model": "C3 (NEW)",
-     "units": 307,
-     "share_of_class": 0.0253
+     "units": 397,
+     "share_of_class": 0.0303
     },
     {
-     "brand": "BMW",
-     "model": "IX1",
-     "units": 300,
-     "share_of_class": 0.0247
+     "brand": "BYD",
+     "model": "ATTO 3",
+     "units": 391,
+     "share_of_class": 0.0298
+    },
+    {
+     "brand": "FORD",
+     "model": "EXPLORER",
+     "units": 348,
+     "share_of_class": 0.0265
     },
     {
      "brand": "GEELY",
      "model": "EX5",
-     "units": 274,
-     "share_of_class": 0.0226
+     "units": 320,
+     "share_of_class": 0.0244
+    },
+    {
+     "brand": "BMW",
+     "model": "IX1",
+     "units": 307,
+     "share_of_class": 0.0234
     },
     {
      "brand": "CHANGAN",
      "model": "DEEPAL S05",
-     "units": 269,
-     "share_of_class": 0.0221
+     "units": 295,
+     "share_of_class": 0.0225
     },
     {
-     "brand": "MINI",
-     "model": "COUNTRYMAN (NEW)",
-     "units": 253,
-     "share_of_class": 0.0208
+     "brand": "AION",
+     "model": "AION UT",
+     "units": 293,
+     "share_of_class": 0.0223
     },
     {
-     "brand": "BYD",
-     "model": "DOLPHIN",
-     "units": 245,
-     "share_of_class": 0.0202
+     "brand": "AION",
+     "model": "AION V",
+     "units": 257,
+     "share_of_class": 0.0196
     }
    ]
   },
   "PHEV": {
-   "units": 11324,
-   "share_of_market": 0.07529,
+   "units": 11443,
+   "share_of_market": 0.07551,
    "brands": [
     {
      "brand": "BYD",
-     "units": 1564,
-     "share_of_class": 0.1381
+     "units": 1700,
+     "share_of_class": 0.1486
     },
     {
      "brand": "BMW",
-     "units": 1263,
-     "share_of_class": 0.1115
+     "units": 1338,
+     "share_of_class": 0.1169
     },
     {
      "brand": "AUDI",
-     "units": 1036,
-     "share_of_class": 0.0915
+     "units": 1089,
+     "share_of_class": 0.0952
     },
     {
      "brand": "CUPRA",
-     "units": 938,
-     "share_of_class": 0.0828
+     "units": 930,
+     "share_of_class": 0.0813
     },
     {
      "brand": "VOLKSWAGEN",
-     "units": 806,
-     "share_of_class": 0.0712
-    },
-    {
-     "brand": "CHERY",
-     "units": 706,
-     "share_of_class": 0.0623
+     "units": 813,
+     "share_of_class": 0.071
     },
     {
      "brand": "MERCEDES",
-     "units": 687,
-     "share_of_class": 0.0607
+     "units": 660,
+     "share_of_class": 0.0577
     },
     {
-     "brand": "VOLVO",
-     "units": 677,
-     "share_of_class": 0.0598
+     "brand": "CHERY",
+     "units": 644,
+     "share_of_class": 0.0563
     },
     {
      "brand": "TOYOTA",
-     "units": 557,
-     "share_of_class": 0.0492
+     "units": 637,
+     "share_of_class": 0.0557
+    },
+    {
+     "brand": "VOLVO",
+     "units": 599,
+     "share_of_class": 0.0523
     },
     {
      "brand": "OMODA",
-     "units": 470,
-     "share_of_class": 0.0415
+     "units": 498,
+     "share_of_class": 0.0435
     }
    ],
    "models": [
     {
      "brand": "BMW",
      "model": "X1-SERIES",
-     "units": 990,
-     "share_of_class": 0.0874
+     "units": 1099,
+     "share_of_class": 0.096
     },
     {
      "brand": "BYD",
      "model": "SEAL U",
-     "units": 905,
-     "share_of_class": 0.0799
+     "units": 903,
+     "share_of_class": 0.0789
     },
     {
      "brand": "AUDI",
      "model": "Q3",
-     "units": 785,
-     "share_of_class": 0.0693
+     "units": 842,
+     "share_of_class": 0.0736
     },
     {
      "brand": "VOLKSWAGEN",
      "model": "TIGUAN",
-     "units": 658,
-     "share_of_class": 0.0581
+     "units": 671,
+     "share_of_class": 0.0586
     },
     {
      "brand": "CUPRA",
      "model": "FORMENTOR",
      "units": 603,
-     "share_of_class": 0.0532
-    },
-    {
-     "brand": "VOLVO",
-     "model": "XC60",
-     "units": 551,
-     "share_of_class": 0.0487
+     "share_of_class": 0.0527
     },
     {
      "brand": "BYD",
      "model": "ATTO 2",
-     "units": 491,
-     "share_of_class": 0.0434
+     "units": 594,
+     "share_of_class": 0.0519
     },
     {
      "brand": "OMODA",
      "model": "OMODA 9",
-     "units": 470,
-     "share_of_class": 0.0415
+     "units": 498,
+     "share_of_class": 0.0435
     },
     {
      "brand": "TOYOTA",
      "model": "C-HR",
-     "units": 421,
-     "share_of_class": 0.0372
+     "units": 498,
+     "share_of_class": 0.0435
     },
     {
-     "brand": "JAECOO",
-     "model": "JAECOO 7",
-     "units": 404,
-     "share_of_class": 0.0357
+     "brand": "VOLVO",
+     "model": "XC60",
+     "units": 485,
+     "share_of_class": 0.0424
     },
     {
      "brand": "MERCEDES",
      "model": "GLC-SERIES",
-     "units": 396,
-     "share_of_class": 0.035
+     "units": 424,
+     "share_of_class": 0.0371
+    },
+    {
+     "brand": "JAECOO",
+     "model": "JAECOO 7",
+     "units": 376,
+     "share_of_class": 0.0329
     },
     {
      "brand": "CHERY",
      "model": "TIGGO 7",
-     "units": 315,
-     "share_of_class": 0.0278
-    },
-    {
-     "brand": "MG",
-     "model": "HS (NEW)",
-     "units": 228,
-     "share_of_class": 0.0201
-    },
-    {
-     "brand": "CUPRA",
-     "model": "TERRAMAR",
-     "units": 220,
-     "share_of_class": 0.0194
+     "units": 238,
+     "share_of_class": 0.0208
     },
     {
      "brand": "CHERY",
      "model": "TIGGO 9",
-     "units": 204,
-     "share_of_class": 0.018
+     "units": 221,
+     "share_of_class": 0.0193
+    },
+    {
+     "brand": "CUPRA",
+     "model": "TERRAMAR",
+     "units": 213,
+     "share_of_class": 0.0186
+    },
+    {
+     "brand": "MG",
+     "model": "HS (NEW)",
+     "units": 211,
+     "share_of_class": 0.0184
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 11585,
+   "classes": {
+    "BEV": {
+     "units": 1751,
+     "share_of_market": 0.15114,
+     "brands": [
+      {
+       "brand": "BYD",
+       "units": 234,
+       "share_of_class": 0.1336
+      },
+      {
+       "brand": "CITROEN/DS",
+       "units": 157,
+       "share_of_class": 0.0897
+      },
+      {
+       "brand": "TESLA",
+       "units": 124,
+       "share_of_class": 0.0708
+      },
+      {
+       "brand": "KIA",
+       "units": 116,
+       "share_of_class": 0.0662
+      },
+      {
+       "brand": "AION",
+       "units": 93,
+       "share_of_class": 0.0531
+      },
+      {
+       "brand": "BMW",
+       "units": 75,
+       "share_of_class": 0.0428
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 70,
+       "share_of_class": 0.04
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 66,
+       "share_of_class": 0.0377
+      },
+      {
+       "brand": "RENAULT",
+       "units": 63,
+       "share_of_class": 0.036
+      },
+      {
+       "brand": "GEELY",
+       "units": 62,
+       "share_of_class": 0.0354
+      }
+     ],
+     "models": [
+      {
+       "brand": "BYD",
+       "model": "DOLPHIN SURF",
+       "units": 128,
+       "share_of_class": 0.0731
+      },
+      {
+       "brand": "CITROEN/DS",
+       "model": "C3 (NEW)",
+       "units": 123,
+       "share_of_class": 0.0702
+      },
+      {
+       "brand": "KIA",
+       "model": "EV2",
+       "units": 88,
+       "share_of_class": 0.0503
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL 3",
+       "units": 67,
+       "share_of_class": 0.0383
+      },
+      {
+       "brand": "AION",
+       "model": "AION UT",
+       "units": 66,
+       "share_of_class": 0.0377
+      },
+      {
+       "brand": "GEELY",
+       "model": "EX5",
+       "units": 62,
+       "share_of_class": 0.0354
+      },
+      {
+       "brand": "TESLA",
+       "model": "MODEL Y",
+       "units": 57,
+       "share_of_class": 0.0326
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "C-HR+",
+       "units": 55,
+       "share_of_class": 0.0314
+      },
+      {
+       "brand": "SUZUKI",
+       "model": "E VITARA",
+       "units": 54,
+       "share_of_class": 0.0308
+      },
+      {
+       "brand": "BYD",
+       "model": "ATTO 2",
+       "units": 53,
+       "share_of_class": 0.0303
+      }
+     ]
+    },
+    "PHEV": {
+     "units": 1174,
+     "share_of_market": 0.10134,
+     "brands": [
+      {
+       "brand": "BYD",
+       "units": 191,
+       "share_of_class": 0.1627
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 163,
+       "share_of_class": 0.1388
+      },
+      {
+       "brand": "BMW",
+       "units": 143,
+       "share_of_class": 0.1218
+      },
+      {
+       "brand": "AUDI",
+       "units": 132,
+       "share_of_class": 0.1124
+      },
+      {
+       "brand": "CHANGAN",
+       "units": 88,
+       "share_of_class": 0.075
+      },
+      {
+       "brand": "CUPRA",
+       "units": 78,
+       "share_of_class": 0.0664
+      },
+      {
+       "brand": "MERCEDES",
+       "units": 71,
+       "share_of_class": 0.0605
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 71,
+       "share_of_class": 0.0605
+      },
+      {
+       "brand": "GEELY",
+       "units": 40,
+       "share_of_class": 0.0341
+      },
+      {
+       "brand": "CHERY",
+       "units": 33,
+       "share_of_class": 0.0281
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "C-HR",
+       "units": 147,
+       "share_of_class": 0.1252
+      },
+      {
+       "brand": "BMW",
+       "model": "X1-SERIES",
+       "units": 128,
+       "share_of_class": 0.109
+      },
+      {
+       "brand": "AUDI",
+       "model": "Q3",
+       "units": 111,
+       "share_of_class": 0.0945
+      },
+      {
+       "brand": "BYD",
+       "model": "ATTO 2",
+       "units": 103,
+       "share_of_class": 0.0877
+      },
+      {
+       "brand": "CHANGAN",
+       "model": "DEEPAL S05",
+       "units": 88,
+       "share_of_class": 0.075
+      },
+      {
+       "brand": "CUPRA",
+       "model": "FORMENTOR",
+       "units": 68,
+       "share_of_class": 0.0579
+      },
+      {
+       "brand": "MERCEDES",
+       "model": "GLC-SERIES",
+       "units": 68,
+       "share_of_class": 0.0579
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "model": "TIGUAN",
+       "units": 58,
+       "share_of_class": 0.0494
+      },
+      {
+       "brand": "BYD",
+       "model": "SEAL U",
+       "units": 53,
+       "share_of_class": 0.0451
+      },
+      {
+       "brand": "GEELY",
+       "model": "STARRAY",
+       "units": 40,
+       "share_of_class": 0.0341
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 14031,
@@ -2967,248 +3209,6 @@
        "model": "GLA-SERIES",
        "units": 51,
        "share_of_class": 0.0379
-      }
-     ]
-    }
-   }
-  },
-  {
-   "period": "2025-11",
-   "total_registrations": 10458,
-   "classes": {
-    "BEV": {
-     "units": 788,
-     "share_of_market": 0.07535,
-     "brands": [
-      {
-       "brand": "BYD",
-       "units": 195,
-       "share_of_class": 0.2475
-      },
-      {
-       "brand": "HYUNDAI",
-       "units": 87,
-       "share_of_class": 0.1104
-      },
-      {
-       "brand": "FORD",
-       "units": 78,
-       "share_of_class": 0.099
-      },
-      {
-       "brand": "BMW",
-       "units": 61,
-       "share_of_class": 0.0774
-      },
-      {
-       "brand": "TESLA",
-       "units": 51,
-       "share_of_class": 0.0647
-      },
-      {
-       "brand": "VOLVO",
-       "units": 47,
-       "share_of_class": 0.0596
-      },
-      {
-       "brand": "MINI",
-       "units": 39,
-       "share_of_class": 0.0495
-      },
-      {
-       "brand": "CITROEN/DS",
-       "units": 36,
-       "share_of_class": 0.0457
-      },
-      {
-       "brand": "LEAPMOTOR",
-       "units": 24,
-       "share_of_class": 0.0305
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "units": 18,
-       "share_of_class": 0.0228
-      }
-     ],
-     "models": [
-      {
-       "brand": "HYUNDAI",
-       "model": "INSTER",
-       "units": 65,
-       "share_of_class": 0.0825
-      },
-      {
-       "brand": "BYD",
-       "model": "ATTO 3",
-       "units": 54,
-       "share_of_class": 0.0685
-      },
-      {
-       "brand": "BYD",
-       "model": "DOLPHIN",
-       "units": 51,
-       "share_of_class": 0.0647
-      },
-      {
-       "brand": "BYD",
-       "model": "DOLPHIN SURF",
-       "units": 48,
-       "share_of_class": 0.0609
-      },
-      {
-       "brand": "TESLA",
-       "model": "MODEL Y",
-       "units": 46,
-       "share_of_class": 0.0584
-      },
-      {
-       "brand": "FORD",
-       "model": "EXPLORER",
-       "units": 36,
-       "share_of_class": 0.0457
-      },
-      {
-       "brand": "CITROEN/DS",
-       "model": "C3 (NEW)",
-       "units": 33,
-       "share_of_class": 0.0419
-      },
-      {
-       "brand": "VOLVO",
-       "model": "EX30",
-       "units": 33,
-       "share_of_class": 0.0419
-      },
-      {
-       "brand": "BMW",
-       "model": "IX1",
-       "units": 29,
-       "share_of_class": 0.0368
-      },
-      {
-       "brand": "BYD",
-       "model": "ATTO 2",
-       "units": 22,
-       "share_of_class": 0.0279
-      }
-     ]
-    },
-    "PHEV": {
-     "units": 1055,
-     "share_of_market": 0.10088,
-     "brands": [
-      {
-       "brand": "VOLVO",
-       "units": 103,
-       "share_of_class": 0.0976
-      },
-      {
-       "brand": "MERCEDES",
-       "units": 98,
-       "share_of_class": 0.0929
-      },
-      {
-       "brand": "CHERY",
-       "units": 95,
-       "share_of_class": 0.09
-      },
-      {
-       "brand": "CUPRA",
-       "units": 86,
-       "share_of_class": 0.0815
-      },
-      {
-       "brand": "TOYOTA",
-       "units": 83,
-       "share_of_class": 0.0787
-      },
-      {
-       "brand": "AUDI",
-       "units": 79,
-       "share_of_class": 0.0749
-      },
-      {
-       "brand": "BMW",
-       "units": 68,
-       "share_of_class": 0.0645
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "units": 64,
-       "share_of_class": 0.0607
-      },
-      {
-       "brand": "BYD",
-       "units": 55,
-       "share_of_class": 0.0521
-      },
-      {
-       "brand": "PEUGEOT",
-       "units": 51,
-       "share_of_class": 0.0483
-      }
-     ],
-     "models": [
-      {
-       "brand": "VOLVO",
-       "model": "XC60",
-       "units": 87,
-       "share_of_class": 0.0825
-      },
-      {
-       "brand": "CHERY",
-       "model": "TIGGO 7",
-       "units": 82,
-       "share_of_class": 0.0777
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "C-HR",
-       "units": 70,
-       "share_of_class": 0.0664
-      },
-      {
-       "brand": "CUPRA",
-       "model": "FORMENTOR",
-       "units": 68,
-       "share_of_class": 0.0645
-      },
-      {
-       "brand": "BYD",
-       "model": "SEAL U",
-       "units": 55,
-       "share_of_class": 0.0521
-      },
-      {
-       "brand": "AUDI",
-       "model": "Q3",
-       "units": 54,
-       "share_of_class": 0.0512
-      },
-      {
-       "brand": "PEUGEOT",
-       "model": "3008",
-       "units": 46,
-       "share_of_class": 0.0436
-      },
-      {
-       "brand": "VOLKSWAGEN",
-       "model": "TIGUAN",
-       "units": 45,
-       "share_of_class": 0.0427
-      },
-      {
-       "brand": "FORD",
-       "model": "KUGA",
-       "units": 44,
-       "share_of_class": 0.0417
-      },
-      {
-       "brand": "JAECOO",
-       "model": "JAECOO 7",
-       "units": 43,
-       "share_of_class": 0.0408
       }
      ]
     }
