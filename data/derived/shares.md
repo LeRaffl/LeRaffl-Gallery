@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-15T21:02:02Z
+generated_at: 2026-12-15T22:21:17Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -42,7 +42,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 26 | South Korea | KR | 0.2181 | Oct 2026 | yes | 0.0081 | 0.0928 | KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR |
 | 27 | Australia | AU | 0.1976 | Nov 2026 |  | 0.0130 | 0.1128 | FCAI — Federal Chamber of Automotive Industries (VFACTS) |
 | 28 | Slovenia | SI | 0.1954 | Oct 2026 | yes | 0.0063 | 0.0951 | National registrations, aggregated by ACEA |
-| 29 | Türkiye | TR | 0.1828 | Oct 2026 | yes | 0.0071 | 0.0162 | TÜİK — Turkish Statistical Institute |
+| 29 | Türkiye | TR | 0.1862 | Nov 2026 |  | 0.0034 | 0.0169 | TÜİK — Turkish Statistical Institute |
 | 30 | New Zealand | NZ | 0.1602 | Nov 2026 |  | 0.0063 | 0.0881 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 31 | Colombia | CO | 0.1513 | Nov 2026 |  | 0.0023 | 0.0774 | RUNT — official Colombian vehicle registry (via ANDI/FENALCO) |
 | 32 | Israel | IL | 0.1391 | Nov 2026 |  | 0.0032 | -0.0665 | Ministry of Transport and Road Safety — vehicle licensing database |

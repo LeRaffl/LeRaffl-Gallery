@@ -27,7 +27,7 @@ Ukraine,UA,Whole,whole,New Cars,New Cars,25,0.227365,2026-08,Aug 2026,true,-0.01
 South Korea,KR,Whole,whole,New Cars,New Cars,26,0.218112,2026-10,Oct 2026,true,0.008091,0.092758,false,,false,,"KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR"
 Australia,AU,Whole,whole,New Cars,New Cars,27,0.197601,2026-11,Nov 2026,false,0.012993,0.112833,false,,false,,FCAI — Federal Chamber of Automotive Industries (VFACTS)
 Slovenia,SI,Whole,whole,New Cars,New Cars,28,0.195352,2026-10,Oct 2026,true,0.006276,0.095099,false,,false,,"National registrations, aggregated by ACEA"
-Türkiye,TR,Whole,whole,New Cars,New Cars,29,0.182831,2026-10,Oct 2026,true,0.007084,0.016247,false,,false,,TÜİK — Turkish Statistical Institute
+Türkiye,TR,Whole,whole,New Cars,New Cars,29,0.1862,2026-11,Nov 2026,false,0.003369,0.016905,false,,false,,TÜİK — Turkish Statistical Institute
 New Zealand,NZ,Whole,whole,New Cars,New Cars,30,0.160177,2026-11,Nov 2026,false,0.006255,0.088078,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Colombia,CO,Whole,whole,New Cars,New Cars,31,0.151309,2026-11,Nov 2026,false,0.002335,0.077424,false,,false,,RUNT — official Colombian vehicle registry (via ANDI/FENALCO)
 Israel,IL,Whole,whole,New Cars,New Cars,32,0.139127,2026-11,Nov 2026,false,0.003247,-0.066537,false,,false,,Ministry of Transport and Road Safety — vehicle licensing database

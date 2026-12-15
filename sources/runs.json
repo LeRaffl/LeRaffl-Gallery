@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T21:01:18Z",
+ "generated": "2026-12-15T22:20:52Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9416,6 +9416,14 @@
    "slug": "taiwan_vans",
    "period": "2026-11",
    "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Türkiye",
+   "base": "Türkiye",
+   "slug": "tuerkiye",
+   "period": "2026-11",
+   "flag": "🇹🇷"
   }
  ]
 }

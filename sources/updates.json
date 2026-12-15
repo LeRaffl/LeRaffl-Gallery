@@ -4,6 +4,46 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "time": "2026-12-15T22:15:53Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Türkiye",
+   "flag": "🇹🇷",
+   "slug": "turkiye",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "TÜİK",
+   "commit": "de2d2d60b91e"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "2026-12-15T22:08:56Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Türkiye fetch no longer fails its output check on the ü in the file name.",
+   "title": "fix: let the fetch output guard open non-ASCII data files",
+   "pr": 583,
+   "prs": [
+    583
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "time": "2026-12-15T21:59:15Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Türkiye fetch no longer stops on a one-digit misread of last year's total.",
+   "title": "fix: tolerate a one-digit OCR misread of the prev-year Toplam in Türkiye",
+   "pr": 582,
+   "prs": [
+    582
+   ]
+  },
+  {
+   "date": "2026-12-15",
    "time": "2026-12-15T20:55:37Z",
    "type": "data",
    "kind": "data",
@@ -1138,60 +1178,6 @@
    "pr": 550,
    "prs": [
     550
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "time": "2026-12-01T10:09:28Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Spain",
-   "flag": "🇪🇸",
-   "slug": "spain",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Used, Rental, Non-rental, Vans, Trucks, Buses, Two-wheelers",
-   "variants": [
-    "Whole",
-    "Used",
-    "Rental",
-    "NonRental",
-    "Vans",
-    "HDV",
-    "Buses",
-    "2-Wheelers"
-   ],
-   "source": "DGT",
-   "commit": "9e05ac963816"
-  },
-  {
-   "date": "2026-12-01",
-   "time": "2026-12-01T08:36:55Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Portugal",
-   "flag": "🇵🇹",
-   "slug": "portugal",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses · 3 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "ACAP (motordata.pt)",
-   "commit": "943fb3f8484b"
-  },
-  {
-   "date": "2026-11-29",
-   "time": "2026-11-29T17:06:18Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Vietnam brand tables now also rank combustion models and the pooled import estimate.",
-   "title": "feat(vietnam): rank ICE and OTHERS in the brand and model tables (#367)",
-   "pr": 518,
-   "prs": [
-    518
    ]
   }
  ]
