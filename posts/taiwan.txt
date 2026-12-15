@@ -1,9 +1,9 @@
-🇹🇼 Taiwan - October 26 - BEV Trajectory
-8.7% BEV
-1.1% PHEV
-90.3% ICE (of which 44.8%p were HEV)
+🇹🇼 Taiwan - November 26 - BEV Trajectory
+10.8% BEV
+2.4% PHEV
+86.8% ICE (of which 42.7%p were HEV)
 
 Trailing 12 months are:
-11.5% BEV
-1.0% PHEV (of which 0.0%p were EREV)
-87.5% ICE (of which 40.3%p were HEV)
+11.9% BEV
+1.1% PHEV
+86.9% ICE (of which 40.7%p were HEV)

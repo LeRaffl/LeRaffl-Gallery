@@ -1,9 +1,9 @@
-🇹🇼 Taiwan (Buses) - October 26 - BEV Trajectory
-63.5% BEV
+🇹🇼 Taiwan (Buses) - November 26 - BEV Trajectory
+59.5% BEV
 0.0% PHEV
-36.5% ICE
+40.5% ICE
 
 Trailing 12 months are:
-63.7% BEV
+62.1% BEV
 0.0% PHEV
-36.3% ICE
+37.9% ICE
