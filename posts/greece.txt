@@ -1,7 +1,7 @@
 🇬🇷 Greece - November 26 - BEV Trajectory
 15.1% BEV
-10.2% PHEV
-74.7% ICE (of which 58.4%p were HEV)
+10.1% PHEV
+74.8% ICE (of which 58.4%p were HEV)
 
 Trailing 12 months are:
 8.7% BEV
