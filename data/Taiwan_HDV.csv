@@ -69,3 +69,4 @@ period,time_interval,variant,source,BEV,PHEV,EREV,HEV,PETROL,DIESEL,LPG,OTHERS,T
 2026-08,monthly,HDV,THB register via MOTC statistics database,1.0,2.0,0.0,0.0,0.0,454.0,0.0,0.0,457.0,
 2026-09,monthly,HDV,THB register via MOTC statistics database,0.0,1.0,0.0,0.0,0.0,495.0,0.0,0.0,496.0,
 2026-10,monthly,HDV,THB register via MOTC statistics database,0.0,0.0,0.0,2.0,0.0,546.0,0.0,0.0,548.0,
+2026-11,monthly,HDV,THB register via MOTC statistics database,5.0,3.0,0.0,0.0,0.0,497.0,0.0,0.0,505.0,

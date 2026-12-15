@@ -3,74 +3,137 @@
  "country": "Taiwan",
  "variant": "Whole",
  "source": "THB register via MOTC statistics database",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
-  "from": "2025-11",
-  "to": "2026-10",
+  "from": "2025-12",
+  "to": "2026-11",
   "months": 12
  },
- "total_registrations": 376806,
+ "total_registrations": 377306,
  "unit": "new registrations of passenger cars (小客車) by the brand THB records — the registering maker or importer; every powertrain, as the source publishes brands without a fuel split",
  "classes": {
   "ALL": {
-   "units": 376806,
+   "units": 377306,
    "share_of_market": 1.0,
    "brands": [
     {
      "brand": "Toyota",
-     "units": 120194,
-     "share_of_class": 0.319
+     "units": 120033,
+     "share_of_class": 0.3181
     },
     {
      "brand": "Lexus",
-     "units": 28487,
-     "share_of_class": 0.0756
+     "units": 29611,
+     "share_of_class": 0.0785
     },
     {
      "brand": "Honda",
-     "units": 25412,
-     "share_of_class": 0.0674
+     "units": 25192,
+     "share_of_class": 0.0668
     },
     {
      "brand": "Tesla",
-     "units": 24724,
-     "share_of_class": 0.0656
-    },
-    {
-     "brand": "China Motor (CMC)",
-     "units": 21502,
-     "share_of_class": 0.0571
+     "units": 24874,
+     "share_of_class": 0.0659
     },
     {
      "brand": "Mercedes-Benz",
-     "units": 21419,
-     "share_of_class": 0.0568
+     "units": 21793,
+     "share_of_class": 0.0578
     },
     {
-     "brand": "BMW",
-     "units": 16132,
-     "share_of_class": 0.0428
+     "brand": "China Motor (CMC)",
+     "units": 21493,
+     "share_of_class": 0.057
     },
     {
      "brand": "Mazda",
-     "units": 15921,
-     "share_of_class": 0.0423
+     "units": 16687,
+     "share_of_class": 0.0442
+    },
+    {
+     "brand": "BMW",
+     "units": 16259,
+     "share_of_class": 0.0431
     },
     {
      "brand": "Ford",
-     "units": 14212,
-     "share_of_class": 0.0377
+     "units": 14016,
+     "share_of_class": 0.0371
     },
     {
-     "brand": "Hyundai",
-     "units": 12360,
-     "share_of_class": 0.0328
+     "brand": "Nissan",
+     "units": 12195,
+     "share_of_class": 0.0323
     }
    ],
    "models": []
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 32663,
+   "classes": {
+    "ALL": {
+     "units": 32663,
+     "share_of_market": 1.0,
+     "brands": [
+      {
+       "brand": "Toyota",
+       "units": 10526,
+       "share_of_class": 0.3223
+      },
+      {
+       "brand": "Lexus",
+       "units": 3669,
+       "share_of_class": 0.1123
+      },
+      {
+       "brand": "Mercedes-Benz",
+       "units": 2357,
+       "share_of_class": 0.0722
+      },
+      {
+       "brand": "Honda",
+       "units": 2308,
+       "share_of_class": 0.0707
+      },
+      {
+       "brand": "Mazda",
+       "units": 2237,
+       "share_of_class": 0.0685
+      },
+      {
+       "brand": "BMW",
+       "units": 1608,
+       "share_of_class": 0.0492
+      },
+      {
+       "brand": "China Motor (CMC)",
+       "units": 1416,
+       "share_of_class": 0.0434
+      },
+      {
+       "brand": "Nissan",
+       "units": 1008,
+       "share_of_class": 0.0309
+      },
+      {
+       "brand": "Hyundai",
+       "units": 892,
+       "share_of_class": 0.0273
+      },
+      {
+       "brand": "Suzuki",
+       "units": 796,
+       "share_of_class": 0.0244
+      }
+     ],
+     "models": []
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 29385,
@@ -758,69 +821,6 @@
        "brand": "Ford",
        "units": 1535,
        "share_of_class": 0.0359
-      }
-     ],
-     "models": []
-    }
-   }
-  },
-  {
-   "period": "2025-11",
-   "total_registrations": 32163,
-   "classes": {
-    "ALL": {
-     "units": 32163,
-     "share_of_market": 1.0,
-     "brands": [
-      {
-       "brand": "Toyota",
-       "units": 10687,
-       "share_of_class": 0.3323
-      },
-      {
-       "brand": "Lexus",
-       "units": 2545,
-       "share_of_class": 0.0791
-      },
-      {
-       "brand": "Honda",
-       "units": 2528,
-       "share_of_class": 0.0786
-      },
-      {
-       "brand": "Mercedes-Benz",
-       "units": 1983,
-       "share_of_class": 0.0617
-      },
-      {
-       "brand": "BMW",
-       "units": 1481,
-       "share_of_class": 0.046
-      },
-      {
-       "brand": "Mazda",
-       "units": 1471,
-       "share_of_class": 0.0457
-      },
-      {
-       "brand": "China Motor (CMC)",
-       "units": 1425,
-       "share_of_class": 0.0443
-      },
-      {
-       "brand": "Hyundai",
-       "units": 1411,
-       "share_of_class": 0.0439
-      },
-      {
-       "brand": "Nissan",
-       "units": 1021,
-       "share_of_class": 0.0317
-      },
-      {
-       "brand": "Ford",
-       "units": 958,
-       "share_of_class": 0.0298
       }
      ],
      "models": []
