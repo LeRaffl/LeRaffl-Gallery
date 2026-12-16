@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-16T00:42:43Z
+generated_at: 2026-12-16T03:06:55Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -177,7 +177,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Spain | ES | 0.1670 | Nov 2026 |  | 0.0110 | 0.0564 | DGT — Dirección General de Tráfico |
+| 1 | Spain | ES | 0.1671 | Nov 2026 |  | 0.0110 | 0.0564 | DGT — Dirección General de Tráfico |
 | 2 | Italy | IT | 0.0890 | Nov 2026 |  | -0.0058 | 0.0330 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
 
 ## New Pickups
@@ -203,7 +203,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Italy | IT | 0.0580 | Nov 2026 |  | 0.0014 | -0.0041 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
-| 2 | Spain | ES | 0.0388 | Nov 2026 |  | -0.0009 | -0.0055 | DGT — Dirección General de Tráfico |
+| 2 | Spain | ES | 0.0389 | Nov 2026 |  | -0.0008 | -0.0054 | DGT — Dirección General de Tráfico |
 
 ## Used Cars (all registrations)
 
