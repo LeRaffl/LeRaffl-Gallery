@@ -4,6 +4,23 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "time": "2026-12-16T22:48:50Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Peru",
+   "flag": "🇵🇪",
+   "slug": "peru",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Vans",
+   "variants": [
+    "Whole",
+    "Vans"
+   ],
+   "source": "SUNARP via AAP (BI-AAP)",
+   "commit": "e735d21ef904"
+  },
+  {
+   "date": "2026-12-16",
    "time": "2026-12-16T04:26:37Z",
    "type": "data",
    "kind": "data",
@@ -1160,22 +1177,6 @@
    ],
    "source": "ASTRA",
    "commit": "16c6496362ed"
-  },
-  {
-   "date": "2026-12-02",
-   "time": "2026-12-02T04:21:12Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Norway",
-   "flag": "🇳🇴",
-   "slug": "norway",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "OFV",
-   "commit": "ead32006b5cd"
   }
  ]
 }

@@ -455,11 +455,11 @@
   "delta": -0.0,
   "head": "Fewer than 1 in 100 new cars is battery electric.",
   "is_stub": false,
-  "share": 0.5,
+  "share": 0.4,
   "slug": "peru",
   "source": "SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP",
   "source_url": "https://aap.org.pe/estadisticas/biaap",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Poland": {
   "data_file": "data/Poland.csv",

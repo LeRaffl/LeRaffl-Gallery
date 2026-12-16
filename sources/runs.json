@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T15:37:02Z",
+ "generated": "2026-12-16T22:54:38Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9432,6 +9432,22 @@
    "slug": "austria_resale",
    "period": "2026-11",
    "flag": "🇦🇹"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Peru",
+   "base": "Peru",
+   "slug": "peru",
+   "period": "2026-11",
+   "flag": "🇵🇪"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Peru (Vans)",
+   "base": "Peru",
+   "slug": "peru_vans",
+   "period": "2026-11",
+   "flag": "🇵🇪"
   },
   {
    "date": "2026-12-16",

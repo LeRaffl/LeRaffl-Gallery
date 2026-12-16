@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T15:37:02Z",
+ "generated": "2026-12-16T22:54:38Z",
  "today": "2026-12-16",
  "countries": [
   {
@@ -3211,11 +3211,11 @@
    "source_url": "https://aap.org.pe/estadisticas/biaap",
    "cadence_text": "daily 15:45 UTC — AAP reloads the report on no fixed day; a month is written once it is before the reload month, classified by AAP and confirmed by AAP's printed monthly report",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3271,22 +3271,22 @@
     ],
     "workflow": ".github/workflows/fetch-peru.yml"
    },
-   "last_render": "2026-11-14",
+   "last_render": "2026-12-16",
    "flag": "🇵🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 93,
+     "rows": 94,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 93,
+     "rows": 94,
      "cadence": "monthly",
      "in_repo": true
     }
