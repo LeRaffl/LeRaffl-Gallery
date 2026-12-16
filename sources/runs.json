@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:24:01Z",
+ "generated": "2026-12-16T04:32:02Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9424,6 +9424,14 @@
    "slug": "tuerkiye",
    "period": "2026-11",
    "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Austria (Resale)",
+   "base": "Austria",
+   "slug": "austria_resale",
+   "period": "2026-11",
+   "flag": "🇦🇹"
   },
   {
    "date": "2026-12-16",

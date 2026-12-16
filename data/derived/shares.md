@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-16T03:24:27Z
+generated_at: 2026-12-16T04:32:34Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -209,7 +209,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Austria | AT | 0.0587 | Oct 2026 |  | 0.0021 | 0.0178 | Statistik Austria |
+| 1 | Austria | AT | 0.0602 | Nov 2026 |  | 0.0015 | 0.0186 | Statistik Austria |
 
 ## Used Cars (imports)
 

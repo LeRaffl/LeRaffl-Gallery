@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "time": "2026-12-16T04:26:37Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Austria",
+   "flag": "🇦🇹",
+   "slug": "austria",
+   "headline": "Nov 2026 data",
+   "detail": "Resale",
+   "variants": [
+    "Resale"
+   ],
+   "source": "Statistik Austria (DE2/DE3/GE2)",
+   "commit": "f2ccff80e73f"
+  },
+  {
+   "date": "2026-12-16",
    "time": "2026-12-16T03:18:31Z",
    "type": "data",
    "kind": "data",
@@ -1160,24 +1176,6 @@
    ],
    "source": "OFV",
    "commit": "ead32006b5cd"
-  },
-  {
-   "date": "2026-12-02",
-   "time": "2026-12-02T01:29:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Italy",
-   "flag": "🇮🇹",
-   "slug": "italy",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Rental, Non-rental",
-   "variants": [
-    "Whole",
-    "Rental",
-    "NonRental"
-   ],
-   "source": "UNRAE",
-   "commit": "01fc1c979120"
   }
  ]
 }

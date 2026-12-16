@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:24:01Z",
+ "generated": "2026-12-16T04:32:02Z",
  "today": "2026-12-16",
  "countries": [
   {
@@ -259,7 +259,7 @@
     ],
     "workflow": ".github/workflows/fetch-austria.yml"
    },
-   "last_render": "2026-12-10",
+   "last_render": "2026-12-16",
    "flag": "🇦🇹",
    "variants": [
     {
@@ -288,9 +288,9 @@
     },
     {
      "name": "Resale",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     }

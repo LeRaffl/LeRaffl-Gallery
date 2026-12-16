@@ -144,7 +144,7 @@ Estonia,EE,Private,private,New Private Cars,New Private Cars,6,0.096215,2026-11,
 Argentina,AR,Private,private,New Private Cars,New Private Cars,7,0.018908,2026-11,Nov 2026,false,0.000949,0.017038,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 Italy,IT,Rental,rental,New Rental Cars,New Rental Cars,1,0.057962,2026-11,Nov 2026,false,0.001378,-0.004122,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
 Spain,ES,Rental,rental,New Rental Cars,New Rental Cars,2,0.038928,2026-11,Nov 2026,false,-0.000818,-0.005381,false,,false,,DGT — Dirección General de Tráfico
-Austria,AT,Resale,resale,Used Cars (all registrations),Used Cars (all registrations),1,0.058675,2026-10,Oct 2026,false,0.002113,0.01777,false,,false,,Statistik Austria
+Austria,AT,Resale,resale,Used Cars (all registrations),Used Cars (all registrations),1,0.060219,2026-11,Nov 2026,false,0.001544,0.018633,false,,false,,Statistik Austria
 Ukraine,UA,Used,used,Used Cars (imports),Used Cars (imports),1,0.239182,2026-08,Aug 2026,true,-0.006676,0.020419,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
 Estonia,EE,Used,used,Used Cars (imports),Used Cars (imports),2,0.11278,2026-11,Nov 2026,false,0.002045,0.007483,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Switzerland,CH,Used,used,Used Cars (imports),Used Cars (imports),3,0.105362,2026-11,Nov 2026,false,0.002371,0.022102,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
