@@ -1,9 +1,9 @@
 🇪🇸 Spain (NonRental) - November 26 - BEV Trajectory
 23.9% BEV
-15.8% PHEV (of which 0.3%p were EREV)
-60.4% ICE (of which 40.3%p were HEV)
+15.4% PHEV (of which 0.3%p were EREV)
+60.7% ICE (of which 40.5%p were HEV)
 
 Trailing 12 months are:
 16.7% BEV
-14.3% PHEV (of which 0.2%p were EREV)
-69.0% ICE (of which 43.7%p were HEV)
+14.2% PHEV (of which 0.2%p were EREV)
+69.1% ICE (of which 43.8%p were HEV)
