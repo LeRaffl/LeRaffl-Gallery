@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:06:16Z",
+ "generated": "2026-12-16T03:24:01Z",
  "today": "2026-12-16",
  "countries": [
   {
@@ -3526,11 +3526,11 @@
    "source_url": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/statistics_and_publications/statistics.html",
    "cadence_text": "daily 08:00 UTC, 15th–31st, commit-gated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3572,14 +3572,14 @@
     ],
     "workflow": ".github/workflows/fetch-singapore.yml"
    },
-   "last_render": "2026-12-12",
+   "last_render": "2026-12-16",
    "flag": "🇸🇬",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 119,
+     "rows": 120,
      "cadence": "monthly",
      "in_repo": true
     }

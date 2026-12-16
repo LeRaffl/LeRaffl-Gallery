@@ -497,13 +497,13 @@
  "Singapore": {
   "data_file": "data/Singapore.csv",
   "delta": 17.6,
-  "head": "Most new cars are battery electric: 60 in 100.",
+  "head": "Most new cars are battery electric: 61 in 100.",
   "is_stub": false,
-  "share": 60.2,
+  "share": 61.3,
   "slug": "singapore",
   "source": "LTA — Land Transport Authority",
   "source_url": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/statistics_and_publications/statistics.html",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Slovakia": {
   "data_file": "data/Slovakia.csv",

@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "time": "2026-12-16T03:18:31Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Singapore",
+   "flag": "🇸🇬",
+   "slug": "singapore",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "lta.gov.sg (M03)",
+   "commit": "d1abcb20a4e1"
+  },
+  {
+   "date": "2026-12-16",
    "time": "2026-12-16T02:59:54Z",
    "type": "data",
    "kind": "revised",
@@ -1162,25 +1178,6 @@
    ],
    "source": "UNRAE",
    "commit": "01fc1c979120"
-  },
-  {
-   "date": "2026-12-01",
-   "time": "2026-12-01T12:21:17Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Ireland",
-   "flag": "🇮🇪",
-   "slug": "ireland",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses · 6 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "stats.simi.ie",
-   "commit": "354b32ce5ccc"
   }
  ]
 }

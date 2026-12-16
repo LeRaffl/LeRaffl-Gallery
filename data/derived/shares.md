@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-16T03:06:55Z
+generated_at: 2026-12-16T03:24:27Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -18,7 +18,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 2 | Hong Kong | HK | 0.8782 | Oct 2026 | yes | -0.0100 | 0.0347 | Transport Department, HKSAR Government — vehicle registration and licensing records |
 | 3 | Denmark | DK | 0.8276 | Nov 2026 |  | 0.0150 | 0.1645 | Danmarks Statistik / Motorregistret |
 | 4 | Nepal | NP | 0.7566 | Nov 2026 |  | 0.0146 | 0.0640 | Department of Customs, ASYCUDA World customs records |
-| 5 | Singapore | SG | 0.6018 | Oct 2026 | yes | 0.0049 | 0.1762 | LTA — Land Transport Authority |
+| 5 | Singapore | SG | 0.6131 | Nov 2026 |  | 0.0113 | 0.1761 | LTA — Land Transport Authority |
 | 6 | Iceland | IS | 0.5548 | Oct 2026 | yes | 0.0359 | 0.1872 | National registrations, aggregated by ACEA |
 | 7 | Finland | FI | 0.5190 | Nov 2026 |  | 0.0161 | 0.1594 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
 | 8 | Uruguay | UY | 0.4944 | Nov 2026 |  | 0.0255 | 0.2248 | ACAU — Asociación del Comercio Automotor del Uruguay |

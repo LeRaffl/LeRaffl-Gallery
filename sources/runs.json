@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:06:16Z",
+ "generated": "2026-12-16T03:24:01Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9424,6 +9424,14 @@
    "slug": "tuerkiye",
    "period": "2026-11",
    "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Singapore",
+   "base": "Singapore",
+   "slug": "singapore",
+   "period": "2026-11",
+   "flag": "🇸🇬"
   },
   {
    "date": "2026-12-16",
