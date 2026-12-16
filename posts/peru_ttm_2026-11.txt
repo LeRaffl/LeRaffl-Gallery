@@ -1,0 +1,7 @@
+🇵🇪 Peru - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.0pp  BEV   (0.5% → 0.4%)
++0.8pp  PHEV  (0.3% → 1.1%)
++1.1pp  HEV   (6.3% → 7.4%)
+−1.9pp  ICE   (92.9% → 91.1%)
