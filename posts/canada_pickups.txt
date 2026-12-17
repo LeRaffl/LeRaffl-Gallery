@@ -1,11 +1,9 @@
-🇨🇦 Canada (Pickups) - Q2 2026 - BEV Trajectory
-1.2% BEV
-10.0% Hybrid
-88.9% ICE
+🇨🇦 Canada (Pickups) - Q3 2026 - BEV Trajectory
+0.8% BEV
+10.8% Hybrid
+88.4% ICE
 
 Trailing 4 quarters are:
-2.5% BEV
-8.6% Hybrid
+1.7% BEV
+9.4% Hybrid
 88.8% ICE
-
-Graphs are available in the Gallery: https://leraffl.github.io/LeRaffl-Gallery/

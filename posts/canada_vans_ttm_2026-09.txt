@@ -1,0 +1,9 @@
+🇨🇦 Canada (Vans) - TTM Market Split
+
+Q4'24–Q3'25  vs  Q4'25–Q3'26
++0.7pp  BEV   (3.4% → 4.1%)
+−0.4pp  PHEV  (0.8% → 0.4%)
++4.5pp  HEV   (19.0% → 23.5%)
+−4.8pp  ICE   (76.9% → 72.0%)
+
+PHEV peaked at 1.6% in Q4'24 (declining for 7 quarters).
