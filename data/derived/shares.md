@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-17T13:52:11Z
+generated_at: 2026-12-17T14:05:55Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -46,7 +46,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 30 | New Zealand | NZ | 0.1602 | Nov 2026 |  | 0.0063 | 0.0881 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 31 | Colombia | CO | 0.1513 | Nov 2026 |  | 0.0023 | 0.0774 | RUNT — official Colombian vehicle registry (via ANDI/FENALCO) |
 | 32 | Israel | IL | 0.1391 | Nov 2026 |  | 0.0032 | -0.0665 | Ministry of Transport and Road Safety — vehicle licensing database |
-| 33 | Albania † | AL | 0.1295 | Nov 2026 |  | 0.0055 | 0.0657 | DPSHTRR — Albanian General Directorate of Road Transport Services |
+| 33 | Albania † | AL | 0.1324 | Nov 2026 |  | 0.0051 | 0.0686 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 34 | Ecuador | EC | 0.1259 | Nov 2026 |  | 0.0079 | 0.0781 | SRI's register of new-vehicle invoices (the basis of the vehicle tax and the first registration) |
 | 35 | Latvia | LV | 0.1233 | Nov 2026 |  | 0.0130 | 0.0526 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 36 | Spain | ES | 0.1208 | Nov 2026 |  | 0.0068 | 0.0342 | DGT — Dirección General de Tráfico |

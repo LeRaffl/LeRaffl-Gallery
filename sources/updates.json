@@ -4,6 +4,20 @@
  "entries": [
   {
    "date": "2026-12-17",
+   "time": "2026-12-17T13:59:18Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Figures revised",
+   "detail": "8 periods",
+   "variants": [],
+   "source": "dpshtrr.al",
+   "commit": "ec1575bbd9c7"
+  },
+  {
+   "date": "2026-12-17",
    "time": "2026-12-17T13:45:59Z",
    "type": "data",
    "kind": "data",
@@ -1158,22 +1172,6 @@
    ],
    "source": "KBA",
    "commit": "f60f2c492ecc"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "2026-12-03T08:13:44Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Colombia",
-   "flag": "🇨🇴",
-   "slug": "colombia",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANDI/FENALCO (datos RUNT)",
-   "commit": "1201779baa11"
   }
  ]
 }
