@@ -9,12 +9,12 @@
    "verdict_label": "Lead"
   },
   {
-   "checked": "2026-10",
+   "checked": "2026-12",
    "country": "Costa Rica",
    "slug": "costa-rica",
-   "summary": "One of Latin America's fastest EV markets (BEV about 20% of new cars in 2026) — but no monthly table by fuel is published.",
-   "verdict": "no-source",
-   "verdict_label": "No source"
+   "summary": "One of Latin America's fastest EV markets (BEV about 20% of new cars in 2026) — MINAE publishes monthly BEV counts and their registration share (PDF, 2023 → October 2026), but no monthly table by fuel.",
+   "verdict": "deferred",
+   "verdict_label": "Deferred"
   },
   {
    "checked": "2026-07",
@@ -23,6 +23,14 @@
    "summary": "AMIC has exactly the right data — and sells it.",
    "verdict": "shelved",
    "verdict_label": "Shelved"
+  },
+  {
+   "checked": "2026-12",
+   "country": "Guatemala",
+   "slug": "guatemala",
+   "summary": "SAT's monthly import-registration files (ZIP → pipe-delimited text) carry an explicit fuel column — Eléctrico 272, Híbrido 1,611 in November 2026 — plus brand, line and model year; verified from a GitHub runner 2026-12-17.",
+   "verdict": "viable",
+   "verdict_label": "Viable"
   },
   {
    "checked": "2026-10",

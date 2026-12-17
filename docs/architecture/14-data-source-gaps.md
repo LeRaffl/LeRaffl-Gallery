@@ -174,6 +174,11 @@ It has **no** PHEV, hybrid, petrol or diesel counts, and the denominator of
 the «% REG.» column is not stated (all vehicle classes or cars only), so it
 could carry at most a BEV-versus-rest curve. Not built; a maintainer decision.
 
+Re-verified 2026-12-17: the PDF's tables extract cleanly with
+`pdftotext -layout` — monthly BEV counts and the «% REG.» share, 2023 through
+October 2026 (October 2026: 932 vehicles in total, 864 of them cars, 24.46 %).
+The fuel split is still missing; the verdict is unchanged.
+
 ### 🇲🇽 Mexico — the official monthly registry omits BYD
 
 - **The structured source:** INEGI's **RAIAVL** (Registro Administrativo de la

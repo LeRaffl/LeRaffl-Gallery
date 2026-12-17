@@ -425,7 +425,7 @@ networks, or a data agreement.
 > | 🇱🇻 Latvia | `data.gov.lv` (CSDD) | stock snapshots only, the newest 2025-02 — but CSDD's own statistics page has monthly first-registration records: **built 2026-10**, see below |
 > | 🇪🇪 Estonia | `avaandmed.eesti.ee` (Transpordiamet "Infoleht") | a monthly XLSX of first and new registrations exists (to 2025-12); **built 2026-10** — see the section below |
 > | 🇮🇸 Iceland | `bifreidatolur.samgongustofa.is` | timed out from runners |
-> | 🇧🇬 Bulgaria | `data.egov.bg` | 403 (**2026-12 update:** a lead after all, see § Leads re-checked 2026-12) |
+> | 🇧🇬 Bulgaria | `data.egov.bg` | 403 (**2026-12 update:** a lead after all; the 2026-12-17 runner probe re-confirmed the block from three networks — see § Leads re-checked 2026-12) |
 > | 🇸🇰 Slovakia | `data.gov.sk` | the CKAN API answered an HTML page |
 
 ## Automated, not new — 🇱🇻 Latvia (2026-10)
@@ -753,6 +753,41 @@ no longer holds.
   registrations to October 2026, but BEV only and with an unclear denominator;
   details in [14](14-data-source-gaps.md) (Costa Rica section).
 
+### Runner-probe results, 2026-12-17
+
+One-off read-only probes from a throwaway branch (three GitHub-Actions runs;
+the branch is deleted afterwards — master's canary workflow is untouched):
+
+- **🇧🇬 Bulgaria — the MVR path is blocked; ACEA stays.** `data.egov.bg`
+  answered 403 (Apache) from every network we have: the dev box (AT), a real
+  browser session (AT) and GitHub's runners (US Azure). Both open questions
+  stay open — whether first registrations are cross-tabbed by fuel, and the
+  new/used flag. registri.bg remains an aggregator; it fails the
+  original-source criterion. Bulgaria keeps running on ACEA until MVR opens
+  the portal to foreign IPs or a Bulgarian egress exists.
+- **🇬🇹 Guatemala — verified, buildable.** SAT answers 200 from the runners;
+  the Austrian IPs get an explicit geo-block page (the block names the
+  country). Category 1683 «Alza de Importación» holds 20 monthly files,
+  April 2025 → November 2026, the newest added 2026-12-08. Each ZIP wraps a
+  pipe-delimited `web_alz_*.txt`: Pais, Aduana, Fecha de la Poliza, HS-Code,
+  Modelo (year), Marca, Linea, CC, Asientos, Puertas, Tonelaje, Distintivo,
+  Tipo de Vehiculo, Tipo de Importador and **Tipo Combustible** — so the
+  secondary sources were right about the columns. The November 2026 file
+  holds 66,873 rows: Gasolina 58,433, Diesel 6,096, **Híbrido 1,611**, Otro
+  460, **Eléctrico 272**, Gas Propano 1. MOTO dominates the raw file (40,963)
+  and 85 % of importers are OCASIONAL (private) — a used-import market, so a
+  Paraguay-style import series fits and the model year gives the new/used
+  proxy. Open for the build: the listing shows 20 files (April 2025 →
+  November 2026); whether the series reaches 2025-01 behind pagination is
+  unverified, so a fetcher should scrape every page. The fetcher must run
+  from CI — Austrian IPs are blocked.
+- **🇨🇷 Costa Rica — re-verified, still BEV-only.** The MINAE «Datos
+  TOTALES-VEs» PDF is live (HTTP 200 from the dev box) and its tables extract
+  cleanly with `pdftotext -layout`: monthly BEV counts and the «% REG.»
+  share, 2023 → October 2026 (October 2026: 932 vehicles in total, 864 of
+  them cars, 24.46 %). No fuel split; the share's denominator is unspecified.
+  Unchanged: at best a BEV-versus-rest curve, a maintainer decision.
+
 ## Suggested order of attack
 
 The 2026-07 list (Israel → India → Morocco → South Africa) is done or
@@ -763,8 +798,11 @@ order of value per effort:
 2. **Serbia** — solve article discovery on `uvoznicivozila.rs`, then a
    quarterly parser (§ Serbia).
 3. **Bosnia** — only if the BHAS monthly table has an electric line.
-4. Runner probes of the 2026-12 leads: Bulgaria (`data.egov.bg` MVR tables)
-   and Guatemala (one SAT monthly file) — § Leads re-checked 2026-12.
+4. ~~Runner probes of the 2026-12 leads~~ — done 2026-12-17: Bulgaria stays
+   blocked (403 from three networks), Guatemala is verified buildable (a
+   Paraguay-style import series from CI), Costa Rica stays BEV-only. The
+   probe branch is deleted; results in § Leads re-checked 2026-12. Next:
+   build Guatemala, or wait for MVR/MINAE.
 5. Re-checks when something changes: Morocco (portal credentials), Mexico
    (BYD reporting to INEGI), Costa Rica (a MINAE / Registro Nacional table
    with more than BEV), Russia (a free Autostat table).
