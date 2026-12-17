@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T11:14:27Z",
+ "generated": "2026-12-17T13:51:32Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9520,6 +9520,30 @@
    "slug": "spain_vans",
    "period": "2026-11",
    "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada",
+   "base": "Canada",
+   "slug": "canada",
+   "period": "2026-09",
+   "flag": "🇨🇦"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada (Pickups)",
+   "base": "Canada",
+   "slug": "canada_pickups",
+   "period": "2026-09",
+   "flag": "🇨🇦"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada (Vans)",
+   "base": "Canada",
+   "slug": "canada_vans",
+   "period": "2026-09",
+   "flag": "🇨🇦"
   },
   {
    "date": "2026-12-17",

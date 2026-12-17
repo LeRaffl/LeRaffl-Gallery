@@ -37,12 +37,12 @@ Latvia,LV,Whole,whole,New Cars,New Cars,35,0.123345,2026-11,Nov 2026,false,0.012
 Spain,ES,Whole,whole,New Cars,New Cars,36,0.120767,2026-11,Nov 2026,false,0.006784,0.03418,false,,false,,DGT — Dirección General de Tráfico
 Taiwan,TW,Whole,whole,New Cars,New Cars,37,0.119349,2026-11,Nov 2026,false,0.004117,0.038538,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Cyprus,CY,Whole,whole,New Cars,New Cars,38,0.10664,2026-10,Oct 2026,true,-4.3e-05,0.004817,false,,false,,"National registrations, aggregated by ACEA"
-Hungary,HU,Whole,whole,New Cars,New Cars,39,0.095527,2026-10,Oct 2026,true,0.000963,0.015302,false,,false,,"National registrations, aggregated by ACEA"
-Lithuania,LT,Whole,whole,New Cars,New Cars,40,0.091733,2026-10,Oct 2026,true,0.00468,0.024329,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
-Bulgaria,BG,Whole,whole,New Cars,New Cars,41,0.090771,2026-10,Oct 2026,true,0.010474,0.04117,false,,false,,"National registrations, aggregated by ACEA"
-Greece,GR,Whole,whole,New Cars,New Cars,42,0.086614,2026-11,Nov 2026,false,0.00574,0.024542,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
-Estonia,EE,Whole,whole,New Cars,New Cars,43,0.084605,2026-11,Nov 2026,false,0.005781,0.029191,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Canada,CA,Whole,whole,New Cars,New Cars,44,0.084,2026-05,May 2026,true,,-0.023771,false,,false,,Statistics Canada — cube 20-10-0025
+Canada,CA,Whole,whole,New Cars,New Cars,39,0.10333,2026-08,Aug 2026,true,,0.014483,false,,false,,Statistics Canada — cube 20-10-0025
+Hungary,HU,Whole,whole,New Cars,New Cars,40,0.095527,2026-10,Oct 2026,true,0.000963,0.015302,false,,false,,"National registrations, aggregated by ACEA"
+Lithuania,LT,Whole,whole,New Cars,New Cars,41,0.091733,2026-10,Oct 2026,true,0.00468,0.024329,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Bulgaria,BG,Whole,whole,New Cars,New Cars,42,0.090771,2026-10,Oct 2026,true,0.010474,0.04117,false,,false,,"National registrations, aggregated by ACEA"
+Greece,GR,Whole,whole,New Cars,New Cars,43,0.086614,2026-11,Nov 2026,false,0.00574,0.024542,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Estonia,EE,Whole,whole,New Cars,New Cars,44,0.084605,2026-11,Nov 2026,false,0.005781,0.029191,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Romania,RO,Whole,whole,New Cars,New Cars,45,0.08158,2026-10,Oct 2026,true,0.003683,0.02463,false,,false,,"National registrations, aggregated by ACEA"
 Italy,IT,Whole,whole,New Cars,New Cars,46,0.079767,2026-11,Nov 2026,false,-0.003699,0.021993,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
 Malaysia,MY,Whole,whole,New Cars,New Cars,47,0.079119,2026-11,Nov 2026,false,-0.001264,0.033337,true,passenger-car registrations including recon (used) imports; the recon share is not published,false,,data.gov.my (JPJ road-transport register)
@@ -134,7 +134,7 @@ Estonia,EE,Industry,industry,New Company Cars,New Company Cars,6,0.078833,2026-1
 Argentina,AR,Industry,industry,New Company Cars,New Company Cars,7,0.027874,2026-11,Nov 2026,false,0.001551,0.021067,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 Spain,ES,NonRental,nonrental,New Non-rental Cars,New Non-rental Cars,1,0.167066,2026-11,Nov 2026,false,0.010986,0.056436,false,,false,,DGT — Dirección General de Tráfico
 Italy,IT,NonRental,nonrental,New Non-rental Cars,New Non-rental Cars,2,0.089009,2026-11,Nov 2026,false,-0.005808,0.033026,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
-Canada,CA,Pickups,pickups,New Pickups,New Pickups,1,0.025321,2026-05,May 2026,false,,-0.018311,false,,false,,Statistics Canada — cube 20-10-0025
+Canada,CA,Pickups,pickups,New Pickups,New Pickups,1,0.017465,2026-08,Aug 2026,false,,-0.024142,false,,false,,Statistics Canada — cube 20-10-0025
 Denmark,DK,Private,private,New Private Cars,New Private Cars,1,0.957652,2026-11,Nov 2026,false,0.00624,0.115875,false,,false,,Danmarks Statistik / Motorregistret
 Finland,FI,Private,private,New Private Cars,New Private Cars,2,0.508876,2026-11,Nov 2026,false,0.022418,0.177638,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
 Ukraine,UA,Private,private,New Private Cars,New Private Cars,3,0.28918,2026-08,Aug 2026,true,-0.016633,0.047641,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
@@ -155,37 +155,37 @@ Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.042171,2026-1
 New Zealand,NZ,Used,used,Used Cars (imports),Used Cars (imports),8,0.041896,2026-11,Nov 2026,false,0.001312,0.022069,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Spain,ES,Used,used,Used Cars (imports),Used Cars (imports),9,0.026543,2026-11,Nov 2026,false,-0.00142,-0.008126,false,,false,,DGT — Dirección General de Tráfico
 Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.010319,2026-10,Oct 2026,true,0.000199,0.004609,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
-Norway,NO,Vans,vans,New Vans,New Vans,1,0.536423,2026-08,Aug 2026,true,,0.113395,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Hong Kong,HK,Vans,vans,New Vans,New Vans,2,0.472664,2026-10,Oct 2026,true,0.042153,0.156337,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Norway,NO,Vans,vans,New Vans,New Vans,1,0.536423,2026-08,Aug 2026,false,,0.113395,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
+Hong Kong,HK,Vans,vans,New Vans,New Vans,2,0.472664,2026-10,Oct 2026,false,0.042153,0.156337,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Denmark,DK,Vans,vans,New Vans,New Vans,3,0.44618,2026-11,Nov 2026,false,0.012995,0.15148,false,,false,,Danmarks Statistik / Motorregistret
-Sweden,SE,Vans,vans,New Vans,New Vans,4,0.323512,2026-08,Aug 2026,true,,0.064031,false,,false,,SCB — Statistics Sweden
-Iceland,IS,Vans,vans,New Vans,New Vans,5,0.236322,2026-08,Aug 2026,true,,0.058708,false,,false,,"National registrations, aggregated by ACEA"
-Malta,MT,Vans,vans,New Vans,New Vans,6,0.186178,2026-08,Aug 2026,true,,-0.050795,false,,false,,"National registrations, aggregated by ACEA"
-Greece,GR,Vans,vans,New Vans,New Vans,7,0.182922,2026-08,Aug 2026,true,,0.052941,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Sweden,SE,Vans,vans,New Vans,New Vans,4,0.323512,2026-08,Aug 2026,false,,0.064031,false,,false,,SCB — Statistics Sweden
+Iceland,IS,Vans,vans,New Vans,New Vans,5,0.236322,2026-08,Aug 2026,false,,0.058708,false,,false,,"National registrations, aggregated by ACEA"
+Malta,MT,Vans,vans,New Vans,New Vans,6,0.186178,2026-08,Aug 2026,false,,-0.050795,false,,false,,"National registrations, aggregated by ACEA"
+Greece,GR,Vans,vans,New Vans,New Vans,7,0.182922,2026-08,Aug 2026,false,,0.052941,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
 Finland,FI,Vans,vans,New Vans,New Vans,8,0.18255,2026-11,Nov 2026,false,0.004172,0.006883,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
 Switzerland,CH,Vans,vans,New Vans,New Vans,9,0.17377,2026-11,Nov 2026,false,-0.003047,0.032389,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
-Germany,DE,Vans,vans,New Vans,New Vans,10,0.154411,2026-08,Aug 2026,true,,0.066649,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
+Germany,DE,Vans,vans,New Vans,New Vans,10,0.154411,2026-08,Aug 2026,false,,0.066649,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Austria,AT,Vans,vans,New Vans,New Vans,11,0.146883,2026-11,Nov 2026,false,0.004574,,false,,false,,Statistik Austria
-France,FR,Vans,vans,New Vans,New Vans,12,0.134894,2026-08,Aug 2026,true,,0.043124,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
-Hungary,HU,Vans,vans,New Vans,New Vans,13,0.131638,2026-08,Aug 2026,true,,0.05412,false,,false,,"National registrations, aggregated by ACEA"
-Lithuania,LT,Vans,vans,New Vans,New Vans,14,0.111467,2026-08,Aug 2026,true,,0.055867,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
-Slovakia,SK,Vans,vans,New Vans,New Vans,15,0.104885,2026-08,Aug 2026,true,,0.048785,false,,false,,"National registrations, aggregated by ACEA"
+France,FR,Vans,vans,New Vans,New Vans,12,0.134894,2026-08,Aug 2026,false,,0.043124,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
+Hungary,HU,Vans,vans,New Vans,New Vans,13,0.131638,2026-08,Aug 2026,false,,0.05412,false,,false,,"National registrations, aggregated by ACEA"
+Lithuania,LT,Vans,vans,New Vans,New Vans,14,0.111467,2026-08,Aug 2026,false,,0.055867,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Slovakia,SK,Vans,vans,New Vans,New Vans,15,0.104885,2026-08,Aug 2026,false,,0.048785,false,,false,,"National registrations, aggregated by ACEA"
 Czechia,CZ,Vans,vans,New Vans,New Vans,16,0.096733,2026-11,Nov 2026,false,0.003021,0.032648,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Luxembourg,LU,Vans,vans,New Vans,New Vans,17,0.09157,2026-11,Nov 2026,false,0.004318,0.007579,false,,false,,STATEC / SNCA
 Belgium,BE,Vans,vans,New Vans,New Vans,18,0.076512,2026-11,Nov 2026,false,0.000724,0.018834,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Israel,IL,Vans,vans,New Vans,New Vans,19,0.069642,2026-11,Nov 2026,false,0.005718,0.023282,false,,false,,Ministry of Transport and Road Safety — vehicle licensing database
-Romania,RO,Vans,vans,New Vans,New Vans,20,0.06503,2026-08,Aug 2026,true,,-0.030541,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,Vans,vans,New Vans,New Vans,20,0.06503,2026-08,Aug 2026,false,,-0.030541,false,,false,,"National registrations, aggregated by ACEA"
 Estonia,EE,Vans,vans,New Vans,New Vans,21,0.064506,2026-11,Nov 2026,false,0.007244,0.021343,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Spain,ES,Vans,vans,New Vans,New Vans,22,0.062863,2026-11,Nov 2026,false,-9.7e-05,0.006733,false,,false,,DGT — Dirección General de Tráfico
 Ireland,IE,Vans,vans,New Vans,New Vans,23,0.061397,2026-11,Nov 2026,false,-0.003464,0.001682,false,,false,,SIMI — Society of the Irish Motor Industry
-Croatia,HR,Vans,vans,New Vans,New Vans,24,0.055583,2026-08,Aug 2026,true,,0.043753,false,,false,,"National registrations, aggregated by ACEA"
+Croatia,HR,Vans,vans,New Vans,New Vans,24,0.055583,2026-08,Aug 2026,false,,0.043753,false,,false,,"National registrations, aggregated by ACEA"
 Latvia,LV,Vans,vans,New Vans,New Vans,25,0.052805,2026-11,Nov 2026,false,-0.000474,-0.008495,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
-Bulgaria,BG,Vans,vans,New Vans,New Vans,26,0.04691,2026-08,Aug 2026,true,,0.016529,false,,false,,"National registrations, aggregated by ACEA"
+Bulgaria,BG,Vans,vans,New Vans,New Vans,26,0.04691,2026-08,Aug 2026,false,,0.016529,false,,false,,"National registrations, aggregated by ACEA"
 Poland,PL,Vans,vans,New Vans,New Vans,27,0.04504,2026-02,Feb 2026,true,,0.016776,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
-Canada,CA,Vans,vans,New Vans,New Vans,28,0.044792,2026-05,May 2026,true,,0.017943,false,,false,,Statistics Canada — cube 20-10-0025
-Slovenia,SI,Vans,vans,New Vans,New Vans,29,0.040484,2026-08,Aug 2026,true,,0.015874,false,,false,,"National registrations, aggregated by ACEA"
-Ukraine,UA,Vans,vans,New Vans,New Vans,30,0.031153,2026-08,Aug 2026,true,-0.003084,-0.001775,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
-Cyprus,CY,Vans,vans,New Vans,New Vans,31,0.026361,2026-08,Aug 2026,true,,-0.009604,false,,false,,"National registrations, aggregated by ACEA"
+Canada,CA,Vans,vans,New Vans,New Vans,28,0.04058,2026-08,Aug 2026,false,,0.006961,false,,false,,Statistics Canada — cube 20-10-0025
+Slovenia,SI,Vans,vans,New Vans,New Vans,29,0.040484,2026-08,Aug 2026,false,,0.015874,false,,false,,"National registrations, aggregated by ACEA"
+Ukraine,UA,Vans,vans,New Vans,New Vans,30,0.031153,2026-08,Aug 2026,false,-0.003084,-0.001775,false,,false,,Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
+Cyprus,CY,Vans,vans,New Vans,New Vans,31,0.026361,2026-08,Aug 2026,false,,-0.009604,false,,false,,"National registrations, aggregated by ACEA"
 New Zealand,NZ,Vans,vans,New Vans,New Vans,32,0.018558,2026-11,Nov 2026,false,0.001278,0.003268,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Uruguay,UY,Vans,vans,New Vans,New Vans,33,0.017597,2024-12,Dec 2024,true,,,false,,false,,ACAU — Asociación del Comercio Automotor del Uruguay
 Taiwan,TW,Vans,vans,New Vans,New Vans,34,0.006092,2026-11,Nov 2026,false,-0.000605,-9.1e-05,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"

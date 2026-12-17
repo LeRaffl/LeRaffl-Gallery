@@ -78,14 +78,14 @@
  },
  "Canada": {
   "data_file": "data/Canada.csv",
-  "delta": -2.4,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 1.4,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.4,
+  "share": 10.3,
   "slug": "canada",
   "source": "Statistics Canada — cube 20-10-0025",
   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501",
-  "through": "May 2026"
+  "through": "Aug 2026"
  },
  "Chile": {
   "data_file": "data/Chile.csv",

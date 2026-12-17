@@ -4,6 +4,24 @@
  "entries": [
   {
    "date": "2026-12-17",
+   "time": "2026-12-17T13:45:59Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Canada",
+   "flag": "🇨🇦",
+   "slug": "canada",
+   "headline": "Q3 2026 data",
+   "detail": "Cars, Vans, Pickups · 3 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Vans",
+    "Pickups"
+   ],
+   "source": "150.statcan.gc.ca",
+   "commit": "5718d93a721f"
+  },
+  {
+   "date": "2026-12-17",
    "time": "2026-12-17T10:23:07Z",
    "type": "data",
    "kind": "data",
@@ -1156,22 +1174,6 @@
    ],
    "source": "ANDI/FENALCO (datos RUNT)",
    "commit": "1201779baa11"
-  },
-  {
-   "date": "2026-12-02",
-   "time": "2026-12-02T07:31:21Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Sweden",
-   "flag": "🇸🇪",
-   "slug": "sweden",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "statistikdatabasen.scb.se",
-   "commit": "760f14e20065"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T11:14:27Z",
+ "generated": "2026-12-17T13:51:32Z",
  "today": "2026-12-17",
  "countries": [
   {
@@ -530,11 +530,11 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501",
    "cadence_text": "daily cron on the 8th–20th of Mar/Jun/Sep/Dec, 06:40 UTC — the cube is quarterly",
    "interval": "quarterly",
-   "latest_period": "2026-05",
+   "latest_period": "2026-08",
    "expected_period": "2026-08",
-   "behind": 3,
-   "behind_now": 6,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 3,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -564,30 +564,30 @@
     ],
     "workflow": ".github/workflows/fetch-canada.yml"
    },
-   "last_render": "2026-09-09",
+   "last_render": "2026-12-17",
    "flag": "🇨🇦",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2011-06",
-     "rows": 44,
+     "rows": 45,
      "cadence": "quarterly",
      "in_repo": true
     },
     {
      "name": "Pickups",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2017-02",
-     "rows": 38,
+     "rows": 39,
      "cadence": "quarterly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2017-02",
-     "rows": 38,
+     "rows": 39,
      "cadence": "quarterly",
      "in_repo": true
     }
