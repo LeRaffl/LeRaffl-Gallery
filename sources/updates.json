@@ -3,6 +3,22 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-17",
+   "time": "2026-12-17T10:23:07Z",
+   "type": "data",
+   "kind": "data",
+   "country": "South Korea",
+   "flag": "🇰🇷",
+   "slug": "south-korea",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 1 earlier period revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "MOTIR (자동차산업 동향)",
+   "commit": "2fb3c6d01c04"
+  },
+  {
    "date": "2026-12-16",
    "time": "2026-12-16T22:48:50Z",
    "type": "data",
@@ -1156,27 +1172,6 @@
    ],
    "source": "statistikdatabasen.scb.se",
    "commit": "760f14e20065"
-  },
-  {
-   "date": "2026-12-02",
-   "time": "2026-12-02T07:08:33Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Switzerland",
-   "flag": "🇨🇭",
-   "slug": "switzerland",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Used, Vans, Trucks, Buses, Two-wheelers",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses",
-    "2-Wheelers"
-   ],
-   "source": "ASTRA",
-   "commit": "16c6496362ed"
   }
  ]
 }

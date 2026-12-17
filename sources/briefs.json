@@ -540,14 +540,14 @@
  },
  "South Korea": {
   "data_file": "data/South Korea.csv",
-  "delta": 9.3,
-  "head": "About 1 in 5 new cars is battery electric.",
+  "delta": 9.8,
+  "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 21.8,
+  "share": 22.5,
   "slug": "south-korea",
   "source": "KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR",
   "source_url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?searchCondition=1&searchKeyword=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%82%B0%EC%97%85+%EB%8F%99%ED%96%A5",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Spain": {
   "data_file": "data/Spain.csv",

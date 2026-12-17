@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-17T09:59:21Z
+generated_at: 2026-12-17T10:29:07Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -39,7 +39,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 23 | Austria | AT | 0.2736 | Nov 2026 |  | 0.0130 | 0.0615 | Statistik Austria |
 | 24 | Indonesia | ID | 0.2540 | Oct 2026 | yes | 0.0033 | 0.1250 | GAIKINDO — Indonesian Automotive Industry Association |
 | 25 | Ukraine | UA | 0.2274 | Aug 2026 | yes | -0.0122 | 0.0451 | Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register |
-| 26 | South Korea | KR | 0.2181 | Oct 2026 | yes | 0.0081 | 0.0928 | KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR |
+| 26 | South Korea | KR | 0.2249 | Nov 2026 |  | 0.0068 | 0.0979 | KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR |
 | 27 | Australia | AU | 0.1976 | Nov 2026 |  | 0.0130 | 0.1128 | FCAI — Federal Chamber of Automotive Industries (VFACTS) |
 | 28 | Slovenia | SI | 0.1954 | Oct 2026 | yes | 0.0063 | 0.0951 | National registrations, aggregated by ACEA |
 | 29 | Türkiye | TR | 0.1862 | Nov 2026 |  | 0.0034 | 0.0169 | TÜİK — Turkish Statistical Institute |
