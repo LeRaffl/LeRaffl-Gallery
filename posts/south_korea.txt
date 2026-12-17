@@ -1,9 +1,9 @@
-🇰🇷 South Korea - October 26 - BEV Trajectory
-25.4% BEV
-0.9% PHEV
-73.6% ICE (of which 35.6%p were HEV)
+🇰🇷 South Korea - November 26 - BEV Trajectory
+20.1% BEV
+0.8% PHEV
+79.1% ICE (of which 37.4%p were HEV)
 
 Trailing 12 months are:
-21.8% BEV
+22.5% BEV
 0.8% PHEV
-77.4% ICE (of which 34.3%p were HEV)
+76.7% ICE (of which 34.5%p were HEV)
