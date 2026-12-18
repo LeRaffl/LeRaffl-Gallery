@@ -3,6 +3,20 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-18",
+   "time": "2026-12-18T13:33:34Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Figures revised",
+   "detail": "8 periods",
+   "variants": [],
+   "source": "dpshtrr.al",
+   "commit": "c27753f69a1b"
+  },
+  {
    "date": "2026-12-17",
    "time": "2026-12-17T13:59:18Z",
    "type": "data",
@@ -1156,22 +1170,6 @@
    ],
    "source": "SDES (motorisations série VP)",
    "commit": "4894f04cb30d"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "2026-12-03T12:13:57Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Germany",
-   "flag": "🇩🇪",
-   "slug": "germany",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "KBA",
-   "commit": "f60f2c492ecc"
   }
  ]
 }
