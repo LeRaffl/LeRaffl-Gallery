@@ -1,5 +1,5 @@
 🇦🇱 Albania (HDV) - TTM Market Split
 
 Dec23–Nov24  vs  Dec24–Nov26
-+3.7pp  BEV  (0.2% → 3.9%)
-−3.7pp  ICE  (99.8% → 96.1%)
++3.8pp  BEV  (0.2% → 4.0%)
+−3.8pp  ICE  (99.8% → 96.0%)
