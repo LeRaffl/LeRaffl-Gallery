@@ -2,7 +2,7 @@
 
 **Generated, not hand-written** — `python3 scripts/build_series.py` rewrites this file on every build. Items disappear when the rows behind them are fixed, so `git diff` on this file is the progress report. Nothing here is a rendering bug: every entry is a statement about what is in `data/<Country>.csv`, phrased so it can be checked against the file.
 
-**Status:** 61 countries · 7,188 periods drawable · 137 held back · **44 of 61 files cost the chart nothing.**
+**Status:** 61 countries · 7,189 periods drawable · 136 held back · **45 of 61 files cost the chart nothing.**
 
 ---
 
@@ -55,14 +55,6 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 
 - [ ] **3 rows in an incomplete cycle** — the coarse figure they carry needs the whole cycle present to be summed back (incomplete 3-month cycle (2 of 3 rows present)) · 2017-08…2017-10
 → *Symptom:* 1 visible gap in the chart, 3 months (worst 2017-08…2017-11).
-
-### Albania  ·  costs 2 periods
-
-- [ ] `2026-03` — BEV drops to 0 between 3126 and 1115. The row still closes to `TOTAL`, so no sum check sees it.
-- [ ] `2026-03` — HEV drops to 0 between 562 and 210. The row still closes to `TOTAL`, so no sum check sees it.
-- [ ] `2026-03` — OTHERS drops to 0 between 951 and 344. The row still closes to `TOTAL`, so no sum check sees it.
-- [ ] **1 rows with an exactly-zero combustion side** — only the EV columns were filled and `TOTAL` computed from them · 2026-03
-→ *Symptom:* 1 visible gap in the chart, 1 months (worst 2026-03…2026-04).
 
 ### China  ·  costs 2 periods
 
@@ -196,4 +188,4 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 
 ## Costs the chart nothing
 
-Argentina, Austria, Belgium, Brazil, Bulgaria, Canada, Chile, Croatia, Cyprus, Czechia, Denmark, Ecuador, Estonia, Finland, France, Georgia, Germany, Greece, Hong Kong, India, Indonesia, Ireland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malaysia, Nepal, Netherlands, New Zealand, Paraguay, Slovakia, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Türkiye, UK, USA, Ukraine
+Albania, Argentina, Austria, Belgium, Brazil, Bulgaria, Canada, Chile, Croatia, Cyprus, Czechia, Denmark, Ecuador, Estonia, Finland, France, Georgia, Germany, Greece, Hong Kong, India, Indonesia, Ireland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malaysia, Nepal, Netherlands, New Zealand, Paraguay, Slovakia, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Türkiye, UK, USA, Ukraine
