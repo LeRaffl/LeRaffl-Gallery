@@ -464,11 +464,11 @@
   },
   {
    "country": "World",
-   "delta": 4.1,
-   "head": "About 1 in 5 new cars is battery electric.",
+   "delta": 4.5,
+   "head": "About 1 in 4 new cars is battery electric.",
    "last": [
-    "2026-10",
-    26.0
+    "2026-11",
+    27.9
    ],
    "model": [
     [
@@ -772,9 +772,9 @@
      2014.0
     ],
     [
-     16056595.0,
-     -3.080287228123e-05,
-     2.7952711356262,
+     15985327.0,
+     -3.307747122455e-05,
+     2.76697074098303,
      2009.0
     ],
     [
@@ -838,9 +838,9 @@
      2020.0
     ]
    ],
-   "share": 21.7,
+   "share": 22.3,
    "slug": "world",
-   "through": "Oct 2026"
+   "through": "Nov 2026"
   },
   {
    "country": "Oceania",
@@ -926,11 +926,11 @@
   },
   {
    "country": "G7",
-   "delta": 1.2,
-   "head": "About 1 in 9 new cars is battery electric.",
+   "delta": 1.7,
+   "head": "About 1 in 8 new cars is battery electric.",
    "last": [
-    "2026-10",
-    13.8
+    "2026-11",
+    14.6
    ],
    "model": [
     [
@@ -970,15 +970,15 @@
      2014.0
     ],
     [
-     16056595.0,
-     -3.080287228123e-05,
-     2.7952711356262,
+     15985327.0,
+     -3.307747122455e-05,
+     2.76697074098303,
      2009.0
     ]
    ],
-   "share": 11.5,
+   "share": 12.0,
    "slug": "g7",
-   "through": "Oct 2026"
+   "through": "Nov 2026"
   },
   {
    "country": "South America",
@@ -1142,10 +1142,10 @@
   },
   {
    "country": "Americas",
-   "delta": -0.9,
-   "head": "About 1 in 16 new cars is battery electric.",
+   "delta": -0.5,
+   "head": "About 1 in 15 new cars is battery electric.",
    "last": [
-    "2026-10",
+    "2026-11",
     6.8
    ],
    "model": [
@@ -1174,9 +1174,9 @@
      2018.0
     ],
     [
-     16056595.0,
-     -3.080287228123e-05,
-     2.7952711356262,
+     15985327.0,
+     -3.307747122455e-05,
+     2.76697074098303,
      2009.0
     ],
     [
@@ -1210,17 +1210,17 @@
      2017.0
     ]
    ],
-   "share": 6.3,
+   "share": 6.6,
    "slug": "americas",
-   "through": "Oct 2026"
+   "through": "Nov 2026"
   },
   {
    "country": "North America",
-   "delta": -2.3,
-   "head": "About 1 in 17 new cars is battery electric.",
+   "delta": -1.8,
+   "head": "About 1 in 16 new cars is battery electric.",
    "last": [
-    "2026-10",
-    6.3
+    "2026-11",
+    6.2
    ],
    "model": [
     [
@@ -1230,15 +1230,15 @@
      2010.0
     ],
     [
-     16056595.0,
-     -3.080287228123e-05,
-     2.7952711356262,
+     15985327.0,
+     -3.307747122455e-05,
+     2.76697074098303,
      2009.0
     ]
    ],
-   "share": 6.0,
+   "share": 6.2,
    "slug": "north_america",
-   "through": "Oct 2026"
+   "through": "Nov 2026"
   }
  ]
 }

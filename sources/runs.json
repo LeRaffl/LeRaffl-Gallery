@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T10:23:18Z",
+ "generated": "2026-12-20T15:51:21Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9616,6 +9616,14 @@
    "slug": "albania_hdv",
    "period": "2026-11",
    "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-20",
+   "label": "USA",
+   "base": "USA",
+   "slug": "usa",
+   "period": "2026-11",
+   "flag": "🇺🇸"
   }
  ]
 }

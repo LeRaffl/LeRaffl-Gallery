@@ -3,6 +3,22 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-20",
+   "time": "2026-12-20T15:46:40Z",
+   "type": "data",
+   "kind": "data",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "slug": "usa",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 2 earlier periods revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANL",
+   "commit": "685a64c3a672"
+  },
+  {
    "date": "2026-12-18",
    "time": "2026-12-18T13:33:34Z",
    "type": "data",
@@ -1154,22 +1170,6 @@
    ],
    "source": "SRI new-vehicle register (open data)",
    "commit": "d53d05f82f1c"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "2026-12-03T12:18:58Z",
-   "type": "data",
-   "kind": "data",
-   "country": "France",
-   "flag": "🇫🇷",
-   "slug": "france",
-   "headline": "Nov 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SDES (motorisations série VP)",
-   "commit": "4894f04cb30d"
   }
  ]
 }

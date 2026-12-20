@@ -628,14 +628,14 @@
  },
  "USA": {
   "data_file": "data/USA.csv",
-  "delta": -2.3,
-  "head": "About 1 in 17 new cars is battery electric.",
+  "delta": -1.8,
+  "head": "About 1 in 16 new cars is battery electric.",
   "is_stub": false,
-  "share": 6.0,
+  "share": 6.2,
   "slug": "usa",
   "source": "Wards Auto (Wards Intelligence) monthly US light-vehicle sales, compiled by Argonne's Systems Assessment Center for DOE's Vehicle Technologies Office; before Oct-2019 EDTA, Hybrid Dashboard, InsideEVs and Green Car Congress",
   "source_url": "https://www.anl.gov/esia/reference/light-duty-electric-drive-vehicles-monthly-sales-updates-historical-data",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Ukraine": {
   "data_file": "data/Ukraine.csv",
