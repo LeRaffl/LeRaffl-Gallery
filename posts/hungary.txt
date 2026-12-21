@@ -1,9 +1,9 @@
-🇭🇺 Hungary - October 26 - BEV Trajectory
-10.0% BEV
-11.9% PHEV
-78.1% ICE (of which 45.8%p were HEV)
+🇭🇺 Hungary - November 26 - BEV Trajectory
+9.4% BEV
+11.3% PHEV
+79.3% ICE (of which 49.3%p were HEV)
 
 Trailing 12 months are:
-9.6% BEV
-9.1% PHEV
-81.3% ICE (of which 50.1%p were HEV)
+9.7% BEV
+9.5% PHEV
+80.9% ICE (of which 49.9%p were HEV)
