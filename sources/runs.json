@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:39:10Z",
+ "generated": "2026-12-21T18:41:13Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9696,6 +9696,14 @@
    "slug": "slovakia",
    "period": "2026-11",
    "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Slovenia",
+   "base": "Slovenia",
+   "slug": "slovenia",
+   "period": "2026-11",
+   "flag": "🇸🇮"
   }
  ]
 }
