@@ -93,7 +93,7 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2025-08,monthly,Whole,ACEA,188.0,61.0,147.0,2935.0,350.0,2.0,3683.0,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf
 2025-09,monthly,Whole,ACEA,226.0,43.0,141.0,3000.0,371.0,32.0,3813.0,https://www.acea.auto/files/Press_release_car_registrations_September_2026.pdf
 2025-10,monthly,Whole,ACEA,282.0,58.0,291.0,3892.0,408.0,0.0,4931.0,https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf
-2025-11,monthly,Whole,ACEA,228.0,37.0,296.0,3172.0,331.0,0.0,4064.0,
+2025-11,monthly,Whole,ACEA,228.0,39.0,295.0,3092.0,408.0,0.0,4062.0,https://www.acea.auto/files/Press_release_car_registrations_November_2026.pdf
 2025-12,monthly,Whole,ACEA,236.0,41.0,246.0,3291.0,391.0,12.0,4217.0,
 2026-01,monthly,Whole,ACEA,182.0,45.0,204.0,2378.0,403.0,6.0,3218.0,
 2026-02,monthly,Whole,ACEA,215.0,61.0,209.0,2926.0,353.0,2.0,3766.0,
@@ -105,3 +105,4 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2026-08,monthly,Whole,ACEA,429.0,252.0,364.0,3255.0,379.0,0.0,4679.0,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf
 2026-09,monthly,Whole,ACEA,569.0,328.0,246.0,2753.0,291.0,6.0,4193.0,https://www.acea.auto/files/Press_release_car_registrations_September_2026.pdf
 2026-10,monthly,Whole,ACEA,877.0,404.0,327.0,3496.0,269.0,0.0,5373.0,https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf
+2026-11,monthly,Whole,ACEA,869.0,571.0,377.0,2859.0,382.0,0.0,5058.0,https://www.acea.auto/files/Press_release_car_registrations_November_2026.pdf
