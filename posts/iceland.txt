@@ -1,9 +1,9 @@
-🇮🇸 Iceland - October 26 - BEV Trajectory
-88.9% BEV
-5.2% PHEV
-5.9% ICE (of which 5.1%p were HEV)
+🇮🇸 Iceland - November 26 - BEV Trajectory
+76.0% BEV
+6.4% PHEV
+17.6% ICE (of which 12.3%p were HEV)
 
 Trailing 12 months are:
-55.5% BEV
-17.0% PHEV
-27.5% ICE (of which 19.3%p were HEV)
+55.4% BEV
+17.2% PHEV
+27.4% ICE (of which 18.9%p were HEV)
