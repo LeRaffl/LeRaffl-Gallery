@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:32:21Z",
+ "generated": "2026-12-21T18:34:34Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9672,6 +9672,14 @@
    "slug": "iceland",
    "period": "2026-11",
    "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Malta",
+   "base": "Malta",
+   "slug": "malta",
+   "period": "2026-11",
+   "flag": "🇲🇹"
   }
  ]
 }

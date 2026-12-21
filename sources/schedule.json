@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:32:21Z",
+ "generated": "2026-12-21T18:34:34Z",
  "today": "2026-12-21",
  "countries": [
   {
@@ -2783,7 +2783,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇲🇹",
    "variants": [
     {
