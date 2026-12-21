@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:17:14Z",
+ "generated": "2026-12-21T18:20:22Z",
  "today": "2026-12-21",
  "countries": [
   {
@@ -464,11 +464,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -509,14 +509,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇧🇬",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -818,11 +818,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -868,9 +868,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-10",
-     "rows": 85,
+     "rows": 86,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -884,11 +884,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -934,9 +934,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 82,
+     "rows": 83,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1794,11 +1794,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1844,9 +1844,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1860,11 +1860,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -1910,9 +1910,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2477,11 +2477,11 @@
    "source_url": "https://www.regitra.lt/paslaugos/duomenu-teikimas/statistika/",
    "cadence_text": "twice daily (06:35 and 12:35 UTC); Regitra posts the year file for a month in the first ten days of the next one (August 2026 was up on 9 September) and restates the year on every update",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2542,9 +2542,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     },
@@ -2738,11 +2738,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2788,9 +2788,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2022-01",
-     "rows": 57,
+     "rows": 58,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3460,11 +3460,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3510,9 +3510,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-06",
-     "rows": 114,
+     "rows": 115,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3593,11 +3593,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3643,9 +3643,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3659,11 +3659,11 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3709,9 +3709,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-06",
-     "rows": 109,
+     "rows": 110,
      "cadence": "monthly",
      "in_repo": true
     }

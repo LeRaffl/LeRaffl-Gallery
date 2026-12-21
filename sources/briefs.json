@@ -67,14 +67,14 @@
  },
  "Bulgaria": {
   "data_file": "data/Bulgaria.csv",
-  "delta": 4.1,
-  "head": "About 1 in 11 new cars is battery electric.",
+  "delta": 5.1,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": true,
-  "share": 9.1,
+  "share": 10.1,
   "slug": "bulgaria",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Canada": {
   "data_file": "data/Canada.csv",
@@ -122,25 +122,25 @@
  },
  "Croatia": {
   "data_file": "data/Croatia.csv",
-  "delta": 2.5,
-  "head": "About 1 in 24 new cars is battery electric.",
+  "delta": 2.7,
+  "head": "About 1 in 23 new cars is battery electric.",
   "is_stub": true,
-  "share": 4.1,
+  "share": 4.4,
   "slug": "croatia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Cyprus": {
   "data_file": "data/Cyprus.csv",
-  "delta": 0.5,
+  "delta": 1.1,
   "head": "About 1 in 9 new cars is battery electric.",
   "is_stub": true,
   "share": 10.7,
   "slug": "cyprus",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Czechia": {
   "data_file": "data/Czechia.csv",
@@ -257,22 +257,22 @@
   "delta": 1.5,
   "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": true,
-  "share": 9.6,
+  "share": 9.7,
   "slug": "hungary",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Iceland": {
   "data_file": "data/Iceland.csv",
-  "delta": 18.7,
+  "delta": 16.6,
   "head": "Most new cars are battery electric: 55 in 100.",
   "is_stub": true,
-  "share": 55.5,
+  "share": 55.4,
   "slug": "iceland",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "India": {
   "data_file": "data/India.csv",
@@ -353,14 +353,14 @@
  },
  "Lithuania": {
   "data_file": "data/Lithuania.csv",
-  "delta": 2.4,
-  "head": "About 1 in 11 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": false,
-  "share": 9.2,
+  "share": 9.8,
   "slug": "lithuania",
   "source": "Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra",
   "source_url": "https://www.regitra.lt/paslaugos/duomenu-teikimas/statistika/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Luxembourg": {
   "data_file": "data/Luxembourg.csv",
@@ -393,7 +393,7 @@
   "slug": "malta",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Nepal": {
   "data_file": "data/Nepal.csv",
@@ -485,14 +485,14 @@
  },
  "Romania": {
   "data_file": "data/Romania.csv",
-  "delta": 2.5,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 11 new cars is battery electric.",
   "is_stub": true,
-  "share": 8.2,
+  "share": 8.8,
   "slug": "romania",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Singapore": {
   "data_file": "data/Singapore.csv",
@@ -507,25 +507,25 @@
  },
  "Slovakia": {
   "data_file": "data/Slovakia.csv",
-  "delta": 3.1,
-  "head": "About 1 in 14 new cars is battery electric.",
+  "delta": 3.4,
+  "head": "About 1 in 13 new cars is battery electric.",
   "is_stub": true,
-  "share": 7.1,
+  "share": 7.7,
   "slug": "slovakia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Slovenia": {
   "data_file": "data/Slovenia.csv",
-  "delta": 9.5,
+  "delta": 9.9,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 19.5,
+  "share": 20.4,
   "slug": "slovenia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "South Africa": {
   "data_file": "data/South Africa.csv",
