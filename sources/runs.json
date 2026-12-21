@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:34:34Z",
+ "generated": "2026-12-21T18:39:10Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9680,6 +9680,22 @@
    "slug": "malta",
    "period": "2026-11",
    "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Romania",
+   "base": "Romania",
+   "slug": "romania",
+   "period": "2026-11",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Slovakia",
+   "base": "Slovakia",
+   "slug": "slovakia",
+   "period": "2026-11",
+   "flag": "🇸🇰"
   }
  ]
 }
