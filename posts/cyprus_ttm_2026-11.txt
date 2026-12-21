@@ -1,0 +1,7 @@
+🇨🇾 Cyprus - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.1pp  BEV   (9.5% → 10.7%)
++1.4pp  PHEV  (5.4% → 6.7%)
++4.2pp  HEV   (47.2% → 51.4%)
+−6.7pp  ICE   (37.9% → 31.2%)
