@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-21T18:51:55Z
+generated_at: 2026-12-22T07:33:23Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -32,7 +32,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 16 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
 | 17 | Portugal | PT | 0.3098 | Nov 2026 |  | 0.0088 | 0.0789 | ACAP — Associação Automóvel de Portugal |
 | 18 | Thailand | TH | 0.3027 | Oct 2026 | yes | 0.0081 | 0.1217 | Thailand Automotive Institute (thaiauto) |
-| 19 | Germany | DE | 0.2856 | Nov 2026 |  | 0.0136 | 0.1008 | KBA — Germany's federal motor-transport authority (the registry) |
+| 19 | Germany | DE | 0.2856 | Nov 2026 |  | 0.0136 | 0.1009 | KBA — Germany's federal motor-transport authority (the registry) |
 | 20 | Switzerland | CH | 0.2826 | Nov 2026 |  | 0.0089 | 0.0658 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
 | 21 | Ireland | IE | 0.2789 | Nov 2026 |  | -0.0001 | 0.0893 | SIMI — Society of the Irish Motor Industry |
 | 22 | UK | GB | 0.2756 | Nov 2026 |  | 0.0057 | 0.0424 | DVLA (Driver and Vehicle Licensing Agency) registrations, compiled and published by SMMT (Society of Motor Manufacturers and Traders) |
