@@ -291,6 +291,9 @@ via the environment's proxy status), so no further historical years were fetched
 `https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf`, not the local upload path used
 to parse it.
 
+These TOTAL-only rows carry no information about the electric share. `load_country_csv()`
+(`R/data.R`) leaves them out of charts and fits; before 2026-12 they entered both as 0 %.
+
 The 2023-2025 gap (and everything before 2021) is **not** backfilled from this session. This
 repo also holds one Q1-Q3-2024 and one H1-2026 sample PDF (both new-era, fuel-split) — they
 were used to validate the new-era parser and the quarterly-delta reconstruction logic
