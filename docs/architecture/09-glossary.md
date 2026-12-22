@@ -141,6 +141,12 @@ A **variant** is a within-country slice rendered as its own gallery entry (own C
 > `Georgia.csv` `Whole` keeps that scope (as it had when entered by hand;
 > [52-source-georgia.md](52-source-georgia.md) §4).
 >
+> **Briefs, cards and source pages.** They say "newly registered cars" and
+> "first registrations" for `FIRST_REG_SOURCES`, and "vehicles" instead of
+> "cars" for `ALL_VEHICLE_SOURCES` (`scripts/scope_words.py`, a mirror of the
+> two R lists). In tables that show several classes at once, Georgia and
+> Albania read "First reg." where the others read "New".
+>
 > **Gallery and cross-country views.** The variant dropdown still says
 > "New Cars" because that is the default for most countries. Georgia,
 > Malaysia and Albania are marked on the gallery card (scope badge) and

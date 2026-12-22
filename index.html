@@ -9739,6 +9739,7 @@ function scopeBadgeFor(country){
 const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations of all vehicle categories, including used imports (79% over 2 years old in Q3 2026)',
     briefDe: 'Erstzulassungen aller Fahrzeugklassen, einschließlich gebraucht importierter Fahrzeuge (im 3. Quartal 2026 waren 79% älter als 2 Jahre)'
@@ -9751,6 +9752,7 @@ const USED_IN_WHOLE = {
   },
   Albania: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published',
     briefDe: 'Erstzulassungen einschließlich importierter Gebrauchtwagen, also keine reinen Neuwagen; eine Aufteilung nach neu und gebraucht gibt es nicht'
@@ -10152,14 +10154,17 @@ function selectedVariantCanons(sel){
   if (!sel) return [];
   return [...sel.selectedOptions].map(o => normalizeBase(o.value)).filter(Boolean);
 }
-function compactVariantLabel(v, selectedCanons){
+function compactVariantLabel(v, selectedCanons, country){
   const k = normalizeBase(v);
   const e = variantEmoji(k);
   const sel = (selectedCanons && selectedCanons.length) ? selectedCanons.map(normalizeBase) : [k];
   const siblings = sel.filter(s => variantFamilyKey(s) === variantFamilyKey(k));
   const isHead = ['whole','vans','hdv','buses','pickups','2-wheelers','3-wheelers'].includes(k);
   if (siblings.length <= 1 && isHead && e) return e;
-  const prefix = bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
+  // First registrations incl. used imports (Georgia, Albania) are not "New".
+  const scope = country && usedInWholeScope(country, k);
+  const prefix = scope && scope.firstReg ? bevTr('First reg.', 'Erstzul.')
+    : bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
   if (e && prefix) return prefix + '\u00A0' + e;
   if (e) return e;
   return variantUiLabel(v);
@@ -11342,7 +11347,7 @@ function enhanceMultiSelect(sel){
       const vkey = variantOf(r.c);
       const showVar = manyVariants || vkey !== 'whole';
       const compact = (typeof compactVariantLabel === 'function')
-        ? compactVariantLabel(vkey, [...selectedVariants()])
+        ? compactVariantLabel(vkey, [...selectedVariants()], r.c.country)
         : variantLabelOf(r.c);
       const more = (asOf ? bevTr('As of ', 'Stand ') + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
@@ -11950,7 +11955,7 @@ function bodyHTML(){
     const more = [
       r.custom && r.custom !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.custom) : '',
       r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : '',
-      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals()) : ''
+      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country) : ''
     ].filter(Boolean).join(' · ');
     return `<tr data-country="${escapeHtml(r.country)}">
     <td class="rank-num num">${i+1}</td>
@@ -11960,7 +11965,7 @@ function bodyHTML(){
     ${tdWithClass(r.val80, r._v80, true, 'rank-col-point', '80%')}
     ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', bevTr('Custom', 'Eigener Wert'))}
     <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals())}</td>
+    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country)}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
   </tr>`;}).join('')}</tbody>`;
 }
@@ -12133,7 +12138,7 @@ renderTable();
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Custom', 'Eigener Wert')}">${rankNbsp(rankCellText(r.dC_text))}</td>
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Speed', 'Tempo')}">${rankNbsp(rankCellText(r.speed_text))}</td>
         <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()])}</td>
+        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country)}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
@@ -12470,7 +12475,7 @@ renderTable();
         + '</div>';
       const v = String(d.variant||'').trim();
       const tagKey = (!v || v.toLowerCase()==='whole') ? d.country : (d.country+' ('+v+')');
-      const compact = compactVariantLabel(d.baseCanon||d.variant, canons);
+      const compact = compactVariantLabel(d.baseCanon||d.variant, canons, d.country);
       const more = [
         bevTr('From ', 'Von ')+fmtYearMonth(d.yStart),
         bevTr('mid ', 'Mitte ')+fmtYearMonth(d.yMid),
