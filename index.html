@@ -10476,7 +10476,7 @@ const BAND_ALPHA  = { ci: 0.22, pi: 0.16, ti: 0.11 };
 const BAND_LEVELS  = [['ci50', 0.6745], ['ci80', 1.2816], ['ci', 1.96]];   // key, z
 // Paler where several bands overlap (Compare), and then in fewer steps: the
 // browser rounds each layer to 8 bits, and very pale layers shift the hue.
-const BAND_FADE    = { steps: 40, peak: 0.68, stepsOverlap: 18, peakOverlap: 0.45 };
+const BAND_FADE    = { steps: 40, peak: 0.55, stepsOverlap: 14, peakOverlap: 0.35 };
 const BAND_DOC_URL = 'https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md';
 // Mirror of slug_country() in R/render_country.R (verified equal for every params.csv row).
 function bandSlug(country, variant){
@@ -10599,7 +10599,7 @@ function bandFadeLayers(peak){
 function bandTraces(xs, band, color, kind, extra, peak = BAND_FADE.peak){
   if (!band.levels) return [bandTrace(xs, band, color, kind, extra)];
   // The layers are too pale for a legend swatch: an empty trace carries it.
-  const key = Object.assign(bandTrace([], band, color, kind, extra), { x: [null], y: [null], fillcolor: bandHexToRgba(color, 0.45) });
+  const key = Object.assign(bandTrace([], band, color, kind, extra), { x: [null], y: [null], fillcolor: bandHexToRgba(color, 0.35) });
   return [key].concat(bandFadeLayers(peak).map(({ z, alpha }) => Object.assign(
     bandTrace(xs, bandAtZ(band, z), color, kind, extra),
     { fillcolor: bandHexToRgba(color, alpha.toFixed(4)), showlegend: false })));

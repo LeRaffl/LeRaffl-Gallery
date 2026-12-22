@@ -1170,7 +1170,7 @@ def first_year_over(rows: list[dict], level: float = 1.0) -> int | None:
 # keep the pages small. z of the levels a band file carries.
 CI_LEVELS = (("ci50", 0.6745), ("ci80", 1.2816), ("ci", 1.96))
 CI_FADE_STEPS = 32
-CI_FADE_PEAK = 0.85
+CI_FADE_PEAK = 0.6
 
 
 def fade_layers(peak: float = CI_FADE_PEAK) -> list[tuple[float, float]]:
