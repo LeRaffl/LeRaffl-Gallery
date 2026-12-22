@@ -197,7 +197,7 @@ The fuel field lists components separated by "/". First match wins (`fuel_class(
 | any other combination with `Elektra` (`Benzinas/Elektra`, `Dyzelinas/Elektra`, `Benzinas/Suskystintos naftos dujos/Elektra`, …) | hybrid → PHEV + HEV (§5) |
 | `Benzinas` | PETROL |
 | `Dyzelinas` | DIESEL |
-| anything else (`Benzinas/Suskystintos naftos dujos` LPG, `…/Gamtinės dujos` CNG, `Etanolis`, `Nenurodyta` not stated, …) | OTHERS |
+| anything else (`Benzinas/Suskystintos naftos dujos` LPG, `…/Gamtinės dujos` CNG, `Etanolis`, `Nenurodyta` / `Nenustatyta` not stated, …) | OTHERS |
 
 A component the fetcher does not know (`KNOWN_COMPONENTS`) is still mapped by these rules,
 but is listed as a workflow warning; above 2% of a month the run stops. The column set

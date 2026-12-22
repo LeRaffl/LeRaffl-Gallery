@@ -39,7 +39,8 @@ Fuel (DEGALAI, "/"-separated components) → columns, first match wins:
   exactly "Benzinas"                        → PETROL
   exactly "Dyzelinas"                       → DIESEL
   anything else (LPG/CNG/ethanol bi-fuel,
-  "Nenurodyta" = not stated, …)             → OTHERS
+  "Nenurodyta" / "Nenustatyta" = not
+  stated, …)                                → OTHERS
 Mild hybrids are type-approved as NOVC-HEV and registered as "…/Elektra", so
 they sit in HEV — exactly as in ACEA's Lithuanian figures (the legacy series).
 
@@ -147,7 +148,10 @@ TRAILING_MONTHS = 3               # tier 3 window
 KNOWN_COMPONENTS = {
     "benzinas", "dyzelinas", "elektra", "dujos", "suskystintos naftos dujos",
     "suskystintos gamtinės dujos", "suslėgtos gamtinės dujos", "gamtinės dujos",
-    "etanolis", "biometanas", "vandenilis", "kita", "nenurodyta", "",
+    "etanolis", "biometanas", "vandenilis", "kita", "",
+    # "not stated" / "not determined": Regitra renamed the row from Nenurodyta
+    # (2024, 2025 files) to Nenustatyta (2026 file) without changing its meaning.
+    "nenurodyta", "nenustatyta",
 }
 LT_MONTHS = ["sausis", "vasaris", "kovas", "balandis", "gegužė", "birželis",
              "liepa", "rugpjūtis", "rugsėjis", "spalis", "lapkritis", "gruodis"]
