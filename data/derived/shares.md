@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-22T12:02:17Z
+generated_at: 2026-12-22T14:39:57Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -54,7 +54,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 38 | Cyprus | CY | 0.1066 | Nov 2026 |  | 0.0000 | 0.0114 | National registrations, aggregated by ACEA |
 | 39 | Canada | CA | 0.1033 | Aug 2026 | yes |  | 0.0145 | Statistics Canada — cube 20-10-0025 |
 | 40 | Bulgaria | BG | 0.1009 | Nov 2026 |  | 0.0101 | 0.0508 | National registrations, aggregated by ACEA |
-| 41 | Lithuania | LT | 0.0977 | Nov 2026 |  | 0.0060 | 0.0295 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
+| 41 | Lithuania | LT | 0.0977 | Nov 2026 |  | 0.0060 | 0.0294 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 42 | Hungary | HU | 0.0967 | Nov 2026 |  | 0.0011 | 0.0149 | National registrations, aggregated by ACEA |
 | 43 | Romania | RO | 0.0878 | Nov 2026 |  | 0.0063 | 0.0285 | National registrations, aggregated by ACEA |
 | 44 | Greece | GR | 0.0866 | Nov 2026 |  | 0.0057 | 0.0245 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
@@ -221,7 +221,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 4 | Latvia | LV | 0.1048 | Nov 2026 |  | 0.0058 | 0.0268 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
 | 5 | Czechia | CZ | 0.0839 | Nov 2026 |  | 0.0024 | 0.0274 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 6 | Netherlands | NL | 0.0792 | Oct 2026 | yes | 0.0069 | 0.0388 | RDW — Rijksdienst voor het Wegverkeer |
-| 7 | Lithuania | LT | 0.0422 | Oct 2026 | yes | 0.0012 | 0.0127 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
+| 7 | Lithuania | LT | 0.0433 | Nov 2026 |  | 0.0011 | 0.0126 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 8 | New Zealand | NZ | 0.0419 | Nov 2026 |  | 0.0013 | 0.0221 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 9 | Spain | ES | 0.0265 | Nov 2026 |  | -0.0014 | -0.0081 | DGT — Dirección General de Tráfico |
 | 10 | Hong Kong | HK | 0.0103 | Oct 2026 | yes | 0.0002 | 0.0046 | Transport Department, HKSAR Government — vehicle registration and licensing records |

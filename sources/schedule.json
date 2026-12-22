@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:01:41Z",
+ "generated": "2026-12-22T14:39:20Z",
  "today": "2026-12-22",
  "countries": [
   {
@@ -2537,7 +2537,7 @@
     ],
     "workflow": ".github/workflows/fetch-lithuania.yml"
    },
-   "last_render": "2026-12-21",
+   "last_render": "2026-12-22",
    "flag": "🇱🇹",
    "variants": [
     {
@@ -2550,9 +2550,9 @@
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 34,
+     "rows": 35,
      "cadence": "monthly",
      "in_repo": true
     },

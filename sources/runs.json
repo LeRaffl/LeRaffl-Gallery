@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:01:41Z",
+ "generated": "2026-12-22T14:39:20Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9736,6 +9736,22 @@
    "slug": "slovenia",
    "period": "2026-11",
    "flag": "🇸🇮"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Lithuania",
+   "base": "Lithuania",
+   "slug": "lithuania",
+   "period": "2026-11",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Lithuania (Used)",
+   "base": "Lithuania",
+   "slug": "lithuania_used",
+   "period": "2026-11",
+   "flag": "🇱🇹"
   }
  ]
 }

@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "time": "2026-12-22T14:33:46Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Lithuania",
+   "flag": "🇱🇹",
+   "slug": "lithuania",
+   "headline": "Nov 2026 data",
+   "detail": "Used · 2 earlier periods revised",
+   "variants": [
+    "Used"
+   ],
+   "source": "Regitra",
+   "commit": "245dffded90e"
+  },
+  {
+   "date": "2026-12-22",
    "time": "2026-12-22T07:52:28Z",
    "type": "site",
    "kind": "site",
@@ -1149,18 +1165,6 @@
    "pr": 538,
    "prs": [
     538
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:07Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Shares rows now show cited policy context where an official source exists.",
-   "title": "Add a cited policy-context slot on Shares",
-   "pr": 541,
-   "prs": [
-    541
    ]
   }
  ]

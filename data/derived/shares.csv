@@ -39,7 +39,7 @@ Taiwan,TW,Whole,whole,New Cars,New Cars,37,0.119349,2026-11,Nov 2026,false,0.004
 Cyprus,CY,Whole,whole,New Cars,New Cars,38,0.106581,2026-11,Nov 2026,false,2.1e-05,0.011369,false,,false,,"National registrations, aggregated by ACEA"
 Canada,CA,Whole,whole,New Cars,New Cars,39,0.10333,2026-08,Aug 2026,true,,0.014483,false,,false,,Statistics Canada — cube 20-10-0025
 Bulgaria,BG,Whole,whole,New Cars,New Cars,40,0.100893,2026-11,Nov 2026,false,0.010118,0.050784,false,,false,,"National registrations, aggregated by ACEA"
-Lithuania,LT,Whole,whole,New Cars,New Cars,41,0.097733,2026-11,Nov 2026,false,0.006,0.02945,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Lithuania,LT,Whole,whole,New Cars,New Cars,41,0.097706,2026-11,Nov 2026,false,0.005973,0.029423,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 Hungary,HU,Whole,whole,New Cars,New Cars,42,0.096654,2026-11,Nov 2026,false,0.001127,0.014919,false,,false,,"National registrations, aggregated by ACEA"
 Romania,RO,Whole,whole,New Cars,New Cars,43,0.087834,2026-11,Nov 2026,false,0.006254,0.028523,false,,false,,"National registrations, aggregated by ACEA"
 Greece,GR,Whole,whole,New Cars,New Cars,44,0.086614,2026-11,Nov 2026,false,0.00574,0.024542,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
@@ -151,7 +151,7 @@ Switzerland,CH,Used,used,Used Cars (imports),Used Cars (imports),3,0.105362,2026
 Latvia,LV,Used,used,Used Cars (imports),Used Cars (imports),4,0.104767,2026-11,Nov 2026,false,0.005786,0.026807,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
 Czechia,CZ,Used,used,Used Cars (imports),Used Cars (imports),5,0.083902,2026-11,Nov 2026,false,0.002406,0.027362,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Netherlands,NL,Used,used,Used Cars (imports),Used Cars (imports),6,0.079228,2026-10,Oct 2026,true,0.006948,0.038823,false,,false,,RDW — Rijksdienst voor het Wegverkeer
-Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.042171,2026-10,Oct 2026,true,0.0012,0.012747,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.043279,2026-11,Nov 2026,false,0.001108,0.012575,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 New Zealand,NZ,Used,used,Used Cars (imports),Used Cars (imports),8,0.041896,2026-11,Nov 2026,false,0.001312,0.022069,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Spain,ES,Used,used,Used Cars (imports),Used Cars (imports),9,0.026543,2026-11,Nov 2026,false,-0.00142,-0.008126,false,,false,,DGT — Dirección General de Tráfico
 Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.010319,2026-10,Oct 2026,true,0.000199,0.004609,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
