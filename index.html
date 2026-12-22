@@ -10474,7 +10474,9 @@ const BAND_ALPHA  = { ci: 0.22, pi: 0.16, ti: 0.11 };
 // (ci50, ci80, ci); between those levels they are interpolated. PI and TI, and
 // a file from before the levels existed, keep the flat area.
 const BAND_LEVELS  = [['ci50', 0.6745], ['ci80', 1.2816], ['ci', 1.96]];   // key, z
-const BAND_FADE    = { steps: 24, peak: 0.5, peakOverlap: 0.3 };   // paler where several bands overlap (Compare)
+// Paler where several bands overlap (Compare), and then in fewer steps: the
+// browser rounds each layer to 8 bits, and very pale layers shift the hue.
+const BAND_FADE    = { steps: 24, peak: 0.5, stepsOverlap: 10, peakOverlap: 0.3 };
 const BAND_DOC_URL = 'https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md';
 // Mirror of slug_country() in R/render_country.R (verified equal for every params.csv row).
 function bandSlug(country, variant){
@@ -10582,7 +10584,7 @@ function bandAtZ(band, z){
 // Opacity of each nested layer, outermost first, so that the layers add up to
 // the density at their z: 1 - (1 - total so far)(1 - layer) = wanted total.
 function bandFadeLayers(peak){
-  const { steps } = BAND_FADE, out = [];
+  const steps = peak < BAND_FADE.peak ? BAND_FADE.stepsOverlap : BAND_FADE.steps, out = [];
   let under = 0;
   for (let j = steps; j >= 1; j--) {
     const z = 1.96 * j / steps, mid = 1.96 * (j - 0.5) / steps;
