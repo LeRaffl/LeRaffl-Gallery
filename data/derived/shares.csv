@@ -67,64 +67,60 @@ Nepal,NP,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,1,0.805316,2026-11,
 Thailand,TH,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,2,0.32,2026-10,Oct 2026,true,0.002171,0.072294,false,,false,,Thailand Automotive Institute (thaiauto)
 Romania,RO,Buses,buses,New Buses,New Buses,1,0.730458,2025-08,Aug 2025,true,,,false,,false,,"National registrations, aggregated by ACEA"
 Taiwan,TW,Buses,buses,New Buses,New Buses,2,0.620676,2026-11,Nov 2026,false,-0.016073,0.231723,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
-Malta,MT,Buses,buses,New Buses,New Buses,3,0.597015,2026-08,Aug 2026,false,,0.584276,false,,false,,"National registrations, aggregated by ACEA"
-Norway,NO,Buses,buses,New Buses,New Buses,4,0.584077,2026-08,Aug 2026,false,,0.001909,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Switzerland,CH,Buses,buses,New Buses,New Buses,5,0.514963,2026-11,Nov 2026,false,0.013067,0.061062,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
-Sweden,SE,Buses,buses,New Buses,New Buses,6,0.501209,2026-08,Aug 2026,false,,0.026154,false,,false,,SCB — Statistics Sweden
-Finland,FI,Buses,buses,New Buses,New Buses,7,0.474453,2026-11,Nov 2026,false,0.016982,0.128954,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
-Lithuania,LT,Buses,buses,New Buses,New Buses,8,0.454167,2026-08,Aug 2026,false,,-0.025484,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
-Iceland,IS,Buses,buses,New Buses,New Buses,9,0.276923,2026-08,Aug 2026,false,,0.216009,false,,false,,"National registrations, aggregated by ACEA"
-Croatia,HR,Buses,buses,New Buses,New Buses,10,0.25537,2026-08,Aug 2026,false,,0.223568,false,,false,,"National registrations, aggregated by ACEA"
-Estonia,EE,Buses,buses,New Buses,New Buses,11,0.253165,2026-11,Nov 2026,false,-0.035567,0.244469,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Slovenia,SI,Buses,buses,New Buses,New Buses,12,0.235294,2026-08,Aug 2026,false,,0.216246,false,,false,,"National registrations, aggregated by ACEA"
-Belgium,BE,Buses,buses,New Buses,New Buses,13,0.23133,2026-11,Nov 2026,false,0.00028,-0.270722,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
-Greece,GR,Buses,buses,New Buses,New Buses,14,0.203791,2026-08,Aug 2026,false,,0.073155,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
-Germany,DE,Buses,buses,New Buses,New Buses,15,0.195658,2026-08,Aug 2026,false,,-0.057592,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
-Ireland,IE,Buses,buses,New Buses,New Buses,16,0.177122,2026-11,Nov 2026,false,0.038602,0.116913,false,,false,,SIMI — Society of the Irish Motor Industry
-Latvia,LV,Buses,buses,New Buses,New Buses,17,0.169811,2026-11,Nov 2026,false,-0.052411,-0.210471,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
-Slovakia,SK,Buses,buses,New Buses,New Buses,18,0.159664,2026-08,Aug 2026,false,,0.159664,false,,false,,"National registrations, aggregated by ACEA"
-Poland,PL,Buses,buses,New Buses,New Buses,19,0.155247,2026-02,Feb 2026,true,,0.068606,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
-France,FR,Buses,buses,New Buses,New Buses,20,0.129271,2026-08,Aug 2026,false,,0.022465,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
-Spain,ES,Buses,buses,New Buses,New Buses,21,0.106151,2026-11,Nov 2026,false,0.000293,-0.003474,false,,false,,DGT — Dirección General de Tráfico
-Bulgaria,BG,Buses,buses,New Buses,New Buses,22,0.098446,2026-08,Aug 2026,false,,-0.202002,false,,false,,"National registrations, aggregated by ACEA"
-Hungary,HU,Buses,buses,New Buses,New Buses,23,0.073237,2026-08,Aug 2026,false,,0.003198,false,,false,,"National registrations, aggregated by ACEA"
-Czechia,CZ,Buses,buses,New Buses,New Buses,24,0.07048,2026-11,Nov 2026,false,-0.000727,0.025497,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Thailand,TH,Buses,buses,New Buses,New Buses,25,0.062451,2026-10,Oct 2026,false,0.006852,0.000897,false,,false,,Thailand Automotive Institute (thaiauto)
-Albania,AL,Buses,buses,New Buses,New Buses,26,0.007282,2024-12,Dec 2024,true,0.000338,0.007282,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
-Cyprus,CY,Buses,buses,New Buses,New Buses,27,0.0,2026-08,Aug 2026,false,,0.0,false,,false,,"National registrations, aggregated by ACEA"
+Norway,NO,Buses,buses,New Buses,New Buses,3,0.582168,2025-08,Aug 2025,true,,0.135627,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
+Switzerland,CH,Buses,buses,New Buses,New Buses,4,0.514963,2026-11,Nov 2026,false,0.013067,0.061062,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
+Sweden,SE,Buses,buses,New Buses,New Buses,5,0.501209,2026-08,Aug 2026,false,,0.026154,false,,false,,SCB — Statistics Sweden
+Finland,FI,Buses,buses,New Buses,New Buses,6,0.474453,2026-11,Nov 2026,false,0.016982,0.128954,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
+Lithuania,LT,Buses,buses,New Buses,New Buses,7,0.454167,2026-08,Aug 2026,false,,-0.025484,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Iceland,IS,Buses,buses,New Buses,New Buses,8,0.276923,2026-08,Aug 2026,false,,0.216009,false,,false,,"National registrations, aggregated by ACEA"
+Croatia,HR,Buses,buses,New Buses,New Buses,9,0.25537,2026-08,Aug 2026,false,,0.223568,false,,false,,"National registrations, aggregated by ACEA"
+Estonia,EE,Buses,buses,New Buses,New Buses,10,0.253165,2026-11,Nov 2026,false,-0.035567,0.244469,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
+Slovenia,SI,Buses,buses,New Buses,New Buses,11,0.235294,2026-08,Aug 2026,false,,0.216246,false,,false,,"National registrations, aggregated by ACEA"
+Belgium,BE,Buses,buses,New Buses,New Buses,12,0.23133,2026-11,Nov 2026,false,0.00028,-0.270722,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
+Greece,GR,Buses,buses,New Buses,New Buses,13,0.203791,2026-08,Aug 2026,false,,0.073155,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Germany,DE,Buses,buses,New Buses,New Buses,14,0.195658,2026-08,Aug 2026,false,,-0.057592,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
+Ireland,IE,Buses,buses,New Buses,New Buses,15,0.177122,2026-11,Nov 2026,false,0.038602,0.116913,false,,false,,SIMI — Society of the Irish Motor Industry
+Latvia,LV,Buses,buses,New Buses,New Buses,16,0.169811,2026-11,Nov 2026,false,-0.052411,-0.210471,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
+Slovakia,SK,Buses,buses,New Buses,New Buses,17,0.159664,2026-08,Aug 2026,false,,0.159664,false,,false,,"National registrations, aggregated by ACEA"
+Poland,PL,Buses,buses,New Buses,New Buses,18,0.155247,2026-02,Feb 2026,true,,0.068606,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
+France,FR,Buses,buses,New Buses,New Buses,19,0.129271,2026-08,Aug 2026,false,,0.022465,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
+Spain,ES,Buses,buses,New Buses,New Buses,20,0.106151,2026-11,Nov 2026,false,0.000293,-0.003474,false,,false,,DGT — Dirección General de Tráfico
+Hungary,HU,Buses,buses,New Buses,New Buses,21,0.073237,2026-08,Aug 2026,false,,0.003198,false,,false,,"National registrations, aggregated by ACEA"
+Czechia,CZ,Buses,buses,New Buses,New Buses,22,0.07048,2026-11,Nov 2026,false,-0.000727,0.025497,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
+Thailand,TH,Buses,buses,New Buses,New Buses,23,0.062451,2026-10,Oct 2026,false,0.006852,0.000897,false,,false,,Thailand Automotive Institute (thaiauto)
+Albania,AL,Buses,buses,New Buses,New Buses,24,0.007282,2024-12,Dec 2024,true,0.000338,0.007282,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
+Cyprus,CY,Buses,buses,New Buses,New Buses,25,0.0,2026-08,Aug 2026,false,,0.0,false,,false,,"National registrations, aggregated by ACEA"
 Denmark,DK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,1,0.323451,2026-11,Nov 2026,false,0.001417,0.062062,false,,false,,Danmarks Statistik / Motorregistret
-Iceland,IS,HDV,hdv,New Heavy Trucks,New Heavy Trucks,2,0.3125,2026-08,Aug 2026,false,,0.246597,false,,false,,"National registrations, aggregated by ACEA"
+Iceland,IS,HDV,hdv,New Heavy Trucks,New Heavy Trucks,2,0.3125,2026-08,Aug 2026,true,,0.246597,false,,false,,"National registrations, aggregated by ACEA"
 Switzerland,CH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,3,0.295389,2026-11,Nov 2026,false,0.001934,0.085121,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
-Norway,NO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,4,0.242635,2026-08,Aug 2026,false,,0.110787,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Sweden,SE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,5,0.184844,2026-08,Aug 2026,false,,0.039081,false,,false,,SCB — Statistics Sweden
-Greece,GR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,6,0.17551,2026-08,Aug 2026,false,,0.079105,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
-Netherlands,NL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,7,0.126829,2026-10,Oct 2026,false,0.008085,0.066573,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Norway,NO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,4,0.242635,2026-08,Aug 2026,true,,0.110787,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
+Sweden,SE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,5,0.184844,2026-08,Aug 2026,true,,0.039081,false,,false,,SCB — Statistics Sweden
+Greece,GR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,6,0.17551,2026-08,Aug 2026,true,,0.079105,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
+Netherlands,NL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,7,0.126829,2026-10,Oct 2026,true,0.008085,0.066573,false,,false,,RDW — Rijksdienst voor het Wegverkeer
 Luxembourg,LU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,8,0.120114,2026-11,Nov 2026,false,0.001919,0.000449,false,,false,,STATEC / SNCA
-Germany,DE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,9,0.091361,2026-08,Aug 2026,false,,0.035926,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
+Germany,DE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,9,0.091361,2026-08,Aug 2026,true,,0.035926,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Austria,AT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,10,0.076181,2026-11,Nov 2026,false,-0.003642,,false,,false,,Statistik Austria
-France,FR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,11,0.052009,2026-08,Aug 2026,false,,0.018046,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
+France,FR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,11,0.052009,2026-08,Aug 2026,true,,0.018046,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
 Belgium,BE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,12,0.031817,2026-11,Nov 2026,false,-0.000981,-0.005822,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Finland,FI,HDV,hdv,New Heavy Trucks,New Heavy Trucks,13,0.031515,2026-11,Nov 2026,false,0.000725,0.001929,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
-Thailand,TH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,14,0.016986,2026-10,Oct 2026,false,0.000945,-0.001024,false,,false,,Thailand Automotive Institute (thaiauto)
-Malta,MT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,15,0.016667,2026-08,Aug 2026,false,,-0.05,false,,false,,"National registrations, aggregated by ACEA"
-New Zealand,NZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,16,0.016321,2026-11,Nov 2026,false,0.00167,-0.003185,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
-Czechia,CZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,17,0.015918,2026-11,Nov 2026,false,0.000814,0.002744,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Spain,ES,HDV,hdv,New Heavy Trucks,New Heavy Trucks,18,0.013286,2026-11,Nov 2026,false,-0.000591,-0.001689,false,,false,,DGT — Dirección General de Tráfico
-Uruguay,UY,HDV,hdv,New Heavy Trucks,New Heavy Trucks,19,0.011942,2024-12,Dec 2024,true,,,false,,false,,ACAU — Asociación del Comercio Automotor del Uruguay
-Hungary,HU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,20,0.008916,2026-08,Aug 2026,false,,0.000102,false,,false,,"National registrations, aggregated by ACEA"
-Slovakia,SK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,21,0.00695,2026-08,Aug 2026,false,,-0.002931,false,,false,,"National registrations, aggregated by ACEA"
-Poland,PL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,22,0.006242,2026-02,Feb 2026,true,,0.002598,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
-Estonia,EE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,23,0.00534,2026-11,Nov 2026,false,-8e-06,0.001017,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Romania,RO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,24,0.00412,2026-08,Aug 2026,false,,-0.000983,false,,false,,"National registrations, aggregated by ACEA"
-Croatia,HR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,25,0.003659,2026-08,Aug 2026,false,,0.002557,false,,false,,"National registrations, aggregated by ACEA"
-Taiwan,TW,HDV,hdv,New Heavy Trucks,New Heavy Trucks,26,0.002802,2026-11,Nov 2026,false,0.000661,-0.000199,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
-Ireland,IE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,27,0.002211,2026-11,Nov 2026,false,2.8e-05,-0.002647,false,,false,,SIMI — Society of the Irish Motor Industry
-Albania,AL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,28,0.00207,2024-12,Dec 2024,true,-3.7e-05,0.00207,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
-Slovenia,SI,HDV,hdv,New Heavy Trucks,New Heavy Trucks,29,0.001688,2026-08,Aug 2026,false,,-0.003858,false,,false,,"National registrations, aggregated by ACEA"
-Latvia,LV,HDV,hdv,New Heavy Trucks,New Heavy Trucks,30,0.001411,2026-11,Nov 2026,false,9e-06,-0.00202,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
-Bulgaria,BG,HDV,hdv,New Heavy Trucks,New Heavy Trucks,31,0.000836,2026-08,Aug 2026,false,,4.8e-05,false,,false,,"National registrations, aggregated by ACEA"
-Lithuania,LT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,32,0.000226,2026-08,Aug 2026,false,,-0.000229,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
-Cyprus,CY,HDV,hdv,New Heavy Trucks,New Heavy Trucks,33,0.0,2026-08,Aug 2026,false,,0.0,false,,false,,"National registrations, aggregated by ACEA"
+Thailand,TH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,14,0.016986,2026-10,Oct 2026,true,0.000945,-0.001024,false,,false,,Thailand Automotive Institute (thaiauto)
+New Zealand,NZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,15,0.016321,2026-11,Nov 2026,false,0.00167,-0.003185,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
+Czechia,CZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,16,0.015918,2026-11,Nov 2026,false,0.000814,0.002744,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
+Spain,ES,HDV,hdv,New Heavy Trucks,New Heavy Trucks,17,0.013286,2026-11,Nov 2026,false,-0.000591,-0.001689,false,,false,,DGT — Dirección General de Tráfico
+Uruguay,UY,HDV,hdv,New Heavy Trucks,New Heavy Trucks,18,0.011942,2024-12,Dec 2024,true,,,false,,false,,ACAU — Asociación del Comercio Automotor del Uruguay
+Hungary,HU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,19,0.008916,2026-08,Aug 2026,true,,0.000102,false,,false,,"National registrations, aggregated by ACEA"
+Slovakia,SK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,20,0.00695,2026-08,Aug 2026,true,,-0.002931,false,,false,,"National registrations, aggregated by ACEA"
+Poland,PL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,21,0.006242,2026-02,Feb 2026,true,,0.002598,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
+Estonia,EE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,22,0.00534,2026-11,Nov 2026,false,-8e-06,0.001017,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
+Romania,RO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,23,0.00412,2026-08,Aug 2026,true,,-0.000983,false,,false,,"National registrations, aggregated by ACEA"
+Croatia,HR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,24,0.003659,2026-08,Aug 2026,true,,0.002557,false,,false,,"National registrations, aggregated by ACEA"
+Taiwan,TW,HDV,hdv,New Heavy Trucks,New Heavy Trucks,25,0.002802,2026-11,Nov 2026,false,0.000661,-0.000199,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
+Ireland,IE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,26,0.002211,2026-11,Nov 2026,false,2.8e-05,-0.002647,false,,false,,SIMI — Society of the Irish Motor Industry
+Albania,AL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,27,0.00207,2024-12,Dec 2024,true,-3.7e-05,0.00207,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
+Slovenia,SI,HDV,hdv,New Heavy Trucks,New Heavy Trucks,28,0.001688,2026-08,Aug 2026,true,,-0.003858,false,,false,,"National registrations, aggregated by ACEA"
+Latvia,LV,HDV,hdv,New Heavy Trucks,New Heavy Trucks,29,0.001411,2026-11,Nov 2026,false,9e-06,-0.00202,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
+Lithuania,LT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,30,0.000226,2026-08,Aug 2026,true,,-0.000229,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
+Cyprus,CY,HDV,hdv,New Heavy Trucks,New Heavy Trucks,31,0.0,2026-08,Aug 2026,true,,0.0,false,,false,,"National registrations, aggregated by ACEA"
 Belgium,BE,Industry,industry,New Company Cars,New Company Cars,1,0.622542,2026-11,Nov 2026,false,0.008288,0.086291,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Denmark,DK,Industry,industry,New Company Cars,New Company Cars,2,0.580485,2026-11,Nov 2026,false,0.023878,0.18562,false,,false,,Danmarks Statistik / Motorregistret
 Finland,FI,Industry,industry,New Company Cars,New Company Cars,3,0.530543,2026-11,Nov 2026,false,0.00875,0.140196,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register

@@ -48,5 +48,17 @@ ref <- load_country_csv(tmp); ref$estimated <- NULL
 ok(identical(compute_ttm_long(m), compute_ttm_long(ref)),
    "TTM (calendar = FALSE) of monthly_est rows = the same rows labelled monthly")
 unlink(tmp)
+# A quarter the source did not report has no row. The four rows around it span
+# 15 months: no trailing-12-month value there, and the windows after it are fine.
+qp <- sprintf("%d-%02d", rep(2022:2025, each = 4), rep(c(2, 5, 8, 11), 4))
+q <- data.frame(period = qp, time_interval = "quarterly", BEV = 10, DIESEL = 90, TOTAL = 100,
+                stringsAsFactors = FALSE)
+q$year <- period_to_year(q$period)
+ok(length(unique(compute_ttm_long(q)$month)) == 12, "quarterly series without a gap: every quarter from year two")
+g <- unique(as.character(compute_ttm_long(q[q$period != "2024-02", ])$month))
+ok(!any(g %in% c("2024-05", "2024-08", "2024-11")) && all(c("2023-11", "2025-02") %in% g),
+   "quarterly windows across a missing quarter are dropped")
+ok(is.null(compute_ttm_long(q[!q$period %in% c("2022-11", "2023-11", "2024-11", "2025-11"), ])),
+   "no complete window at all: no TTM")
 if (fails > 0) { cat(fails, "failure(s)\n"); quit(status = 1) }
 cat("compute_ttm_long calendar: all checks passed\n")

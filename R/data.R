@@ -152,6 +152,12 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
   total[gap_row] <- NA
   total_ttm <- rolling(total)
   total_ttm[as.logical(rolling(as.numeric(gap_row)) > 0)] <- NA
+  # A missing quarter (ACEA did not report it): four rows then span more than
+  # twelve months. build_shares.py has the same rule.
+  if (last_ti == "quarterly") {
+    span <- c(rep(NA_real_, window - 1), m$year[window:nrow(m)] - m$year[seq_len(nrow(m) - window + 1)])
+    total_ttm[which(span > 0.9)] <- NA
+  }
   ttm <- list()
   any_present <- rep(TRUE, nrow(m))
   # Late-starting hybrid split: a source that books HEV / MHEV inside the
@@ -184,6 +190,7 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
     if (all(is.na(v))) next
     if (!is.null(late_start[[col]])) v[late_start[[col]]$lead] <- 0
     rs <- rolling(v, strict = TRUE)
+    rs[is.na(total_ttm)] <- NA
     ttm[[col]] <- rs / total_ttm
     any_present <- any_present & !is.na(rs)
   }
