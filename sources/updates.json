@@ -4,6 +4,20 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "time": "2026-12-22T14:46:03Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Figures revised",
+   "detail": "4 periods",
+   "variants": [],
+   "source": "dpshtrr.al",
+   "commit": "c0261944ce66"
+  },
+  {
+   "date": "2026-12-22",
    "time": "2026-12-22T14:33:46Z",
    "type": "data",
    "kind": "data",
@@ -1153,18 +1167,6 @@
    "pr": 537,
    "prs": [
     537
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:26Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Shares can now be exported as flyer-style social cards.",
-   "title": "Export Shares as 1080×1350 flyer-style social cards",
-   "pr": 538,
-   "prs": [
-    538
    ]
   }
  ]
