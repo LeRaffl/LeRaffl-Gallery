@@ -397,14 +397,14 @@
  },
  "Nepal": {
   "data_file": "data/Nepal.csv",
-  "delta": 6.4,
-  "head": "Most new cars are battery electric: 76 in 100.",
+  "delta": 8.9,
+  "head": "Most new cars are battery electric: 77 in 100.",
   "is_stub": false,
-  "share": 75.7,
+  "share": 76.6,
   "slug": "nepal",
   "source": "Department of Customs, ASYCUDA World customs records",
   "source_url": "https://www.customs.gov.np/",
-  "through": "Nov 2026"
+  "through": "Dec 2026"
  },
  "Netherlands": {
   "data_file": "data/Netherlands.csv",

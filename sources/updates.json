@@ -4,6 +4,23 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "time": "2026-12-22T15:20:37Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Nepal",
+   "flag": "🇳🇵",
+   "slug": "nepal",
+   "headline": "Dec 2026 data",
+   "detail": "Cars, 3-Wheelers",
+   "variants": [
+    "Whole",
+    "3-Wheelers"
+   ],
+   "source": "customs.gov.np (FTS)",
+   "commit": "a05ab3d2bd64"
+  },
+  {
+   "date": "2026-12-22",
    "time": "2026-12-22T14:46:03Z",
    "type": "data",
    "kind": "revised",
@@ -1155,18 +1172,6 @@
    "pr": 536,
    "prs": [
     536
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:32Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Charts and ranking tables now carry a citation line with a copy button.",
-   "title": "Add a citation line under charts and ranking tables",
-   "pr": 537,
-   "prs": [
-    537
    ]
   }
  ]

@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-22T14:52:50Z
+generated_at: 2026-12-22T15:26:08Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -17,7 +17,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 1 | Norway | NO | 0.9793 | Nov 2026 |  | 0.0001 | 0.0338 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 2 | Hong Kong | HK | 0.8782 | Oct 2026 | yes | -0.0100 | 0.0347 | Transport Department, HKSAR Government — vehicle registration and licensing records |
 | 3 | Denmark | DK | 0.8276 | Nov 2026 |  | 0.0150 | 0.1645 | Danmarks Statistik / Motorregistret |
-| 4 | Nepal | NP | 0.7566 | Nov 2026 |  | 0.0146 | 0.0640 | Department of Customs, ASYCUDA World customs records |
+| 4 | Nepal | NP | 0.7660 | Dec 2026 |  | 0.0094 | 0.0891 | Department of Customs, ASYCUDA World customs records |
 | 5 | Singapore | SG | 0.6131 | Nov 2026 |  | 0.0113 | 0.1761 | LTA — Land Transport Authority |
 | 6 | Iceland | IS | 0.5540 | Nov 2026 |  | -0.0007 | 0.1659 | National registrations, aggregated by ACEA |
 | 7 | Finland | FI | 0.5190 | Nov 2026 |  | 0.0161 | 0.1594 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
@@ -88,7 +88,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Nepal | NP | 0.8053 | Nov 2026 |  | 0.0119 | 0.0084 | Department of Customs, ASYCUDA World customs records |
+| 1 | Nepal | NP | 0.8171 | Dec 2026 |  | 0.0118 | 0.0357 | Department of Customs, ASYCUDA World customs records |
 | 2 | Thailand | TH | 0.3200 | Oct 2026 | yes | 0.0022 | 0.0723 | Thailand Automotive Institute (thaiauto) |
 
 ## New Buses
