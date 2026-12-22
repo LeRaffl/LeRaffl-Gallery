@@ -1,7 +1,19 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-22",
+   "time": "2026-12-22T07:52:28Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Lithuania's source can be read again.",
+   "title": "fix: read Lithuania again and stop the USA test from pinning the month count",
+   "pr": 586,
+   "prs": [
+    586
+   ]
+  },
   {
    "date": "2026-12-21",
    "time": "2026-12-21T18:15:23Z",
@@ -1149,18 +1161,6 @@
    "pr": 541,
    "prs": [
     541
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:40:14Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Vietnam's BEV figures now include a flagged estimate for brands other than VinFast.",
-   "title": "data(vietnam): estimate non-VinFast BEV (BYD, Geely, Aion, Wuling), flagged",
-   "pr": 546,
-   "prs": [
-    546
    ]
   }
  ]
