@@ -263,7 +263,9 @@ def test_others_column_is_unreported():
                                       for c in ("BEV", "PHEV", "HEV", "ICE", "TOTAL"))
         assert ice == total - bev - phev - hev, parts[0]
         seen += 1
-    assert seen == 191
+    # A floor, not an equality: the series grows by a row a month, and this test
+    # also runs inside fetch-usa.yml, where a fixed count blocks the next fetch.
+    assert seen >= 191
 
 
 def main() -> int:
