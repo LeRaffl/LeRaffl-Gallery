@@ -45,6 +45,7 @@ import yaml
 import flyer
 import market_structure
 import model_card as mc
+import oil_card
 import region_card
 import snippet_card
 import social_card
@@ -2997,6 +2998,11 @@ def build_regions(peers: list, peer_years: list | None = None,
                       "last": last, "model": region_card.group_curve_members(slug),
                       "head": flyer.verdict(info["label"], info["figures"], info["shift"])[0],
                       "through": mc.period_label(info["t"])})
+    try:
+        (OUT_DIR / "flyer" / f"{oil_card.SLUG}_social.html").write_text(
+            oil_card.build("../../assets/theme.css"), encoding="utf-8")
+    except RuntimeError as exc:
+        print(f"  ! oil trade card: {exc}", file=sys.stderr)
     # Written once every region brief exists: each one links its neighbours.
     nav = flyer_nav(items, "Region")
     for item in items:

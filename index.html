@@ -5552,6 +5552,11 @@ const VIEW_START_YEAR = 2015;
                 <option value="asia" data-de="Asien">Asia</option>
                 <option value="oceania" data-de="Ozeanien">Oceania</option>
               </optgroup>
+              <optgroup label="Oil" data-de-label="Öl">
+                <option value="oil_exporters" data-de="Ölexporteure">Oil exporters</option>
+                <option value="oil_exporters_ex_usa" data-de="Ölexporteure ohne USA">Oil exporters without USA</option>
+                <option value="oil_importers" data-de="Ölimporteure">Oil importers</option>
+              </optgroup>
               <optgroup label="Analytical" data-de-label="Nach Marktgröße">
                 <option value="small_markets" data-de="Kleine Märkte (unter 50k/Jahr)">Small Markets (&lt;50k units/year)</option>
                 <option value="medium_markets" data-de="Mittlere Märkte (50k bis 1 Mio./Jahr)">Medium Markets (50k-1M units/year)</option>
@@ -5725,6 +5730,7 @@ const VIEW_START_YEAR = 2015;
       <button type="button" id="compareBuild" class="btn primary" data-de="Vergleichen">Compare</button>
     </div>
     <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
+    <p class="small" style="margin:8px 0 0"><a href="sources/flyer/oil_trade_social.html" data-de="Fertige Karte: Ölexporteure und Ölimporteure im Vergleich (auf Englisch) →">Ready-made card: oil exporters and oil importers compared →</a></p>
     <div id="compareExtras" class="compare-extras" hidden></div>
     <div class="card builder-card">
       <div data-theme="light" id="comparePlot"></div>
@@ -13048,6 +13054,17 @@ const BUILDER_GROUPS = {
   oceania: rows => [
     'Australia','New Zealand'
   ],
+  // ---- OIL ---- net exporters: production at or above consumption (doc 42)
+  oil_exporters: rows => [
+    'Argentina','Brazil','Canada','Colombia','Ecuador','Norway','USA'
+  ],
+  oil_exporters_ex_usa: rows => [
+    'Argentina','Brazil','Canada','Colombia','Ecuador','Norway'
+  ],
+  oil_importers: rows => {
+    const out = new Set(BUILDER_GROUPS.oil_exporters());
+    return BUILDER_GROUPS.world(rows).filter(c => !out.has(c));
+  },
 /* Market-size buckets.
    `vars` is the list of weight variants the size is measured on. The Builder
    passes nothing and gets its own visible "Weights variant" picker; the
@@ -14183,6 +14200,9 @@ if (stepTraces.length){
       southern_europe:'Southern Europe', eastern_europe:'Eastern Europe',
       north_america:'North America', south_america:'South America', americas:'Americas (all)',
       asia:'Asia', oceania:'Oceania',
+      oil_exporters:bevTr('Oil exporters', 'Ölexporteure'),
+      oil_exporters_ex_usa:bevTr('Oil exporters without USA', 'Ölexporteure ohne USA'),
+      oil_importers:bevTr('Oil importers', 'Ölimporteure'),
       // Thresholds always read the passenger-car market (MARKET_SIZE_VARIANTS),
       // so the label says so — the bucket does not change with the Variant
       // dropdown next to it.
