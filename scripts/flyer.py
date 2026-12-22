@@ -390,12 +390,22 @@ def year_ci(state: dict | None, level: float = 0.5):
     """The 95 % band of the year the curve reaches `level`, as (lo, hi) where
     an open end is None, or None when the brief prints no band (no usable
     band file, or no quotable fit). Same gate as the brief's own table."""
+    return _year_band(state, level, "ci", tuple)
+
+
+def year_ci_inner(state: dict | None, level: float = 0.5):
+    """The same at 50 % and 80 % confidence, [(lo, hi), (lo, hi)], for the
+    shading; None when the band file has no such levels."""
+    return _year_band(state, level, "ci_inner", list)
+
+
+def _year_band(state: dict | None, level: float, key: str, kind):
     if not state or not state.get("quotable") or not state.get("band_ok"):
         return None
     target = round(level, 3)
     for c in state.get("crossings") or []:
-        if round(c.get("level", 0), 3) == target and c.get("ci"):
-            return tuple(c["ci"])
+        if round(c.get("level", 0), 3) == target and c.get(key):
+            return kind(c[key])
     return None
 
 
@@ -458,14 +468,25 @@ def _box_strip(metric: dict, width: float, k: float = 1.0, cls: str = "fl") -> s
              f'y2="{box_top + box_h:.1f}" stroke="#3b3a36" stroke-width="{2 * k:.2f}"/>')
     # The subject's own 95 % band: a green span under the rug, capped where
     # the band ends and open (no cap, runs to the axis edge) where it does not.
+    # Darkest at the fitted year where the band file has the inner levels.
     if ci:
         c_lo, c_hi = ci
         gx0 = x_of(c_lo) if c_lo is not None else x_of(lo)
         gx1 = x_of(c_hi) if c_hi is not None else x_of(hi)
+        spans = [(gx0, gx1, 0.45)]
         gsw = 3.2 * k
-        p.append(f'<line x1="{gx0:.1f}" y1="{ci_y:.1f}" x2="{gx1:.1f}" y2="{ci_y:.1f}" '
-                 f'stroke="#2c7a50" stroke-opacity=".45" stroke-width="{gsw:.2f}">'
-                 f'<title>95% band</title></line>')
+        if metric.get("ci_inner"):
+            levels = [*metric["ci_inner"], ci]
+            los = [x_of(lo if a is None else a) for a, _ in levels]
+            his = [x_of(hi if b is None else b) for _, b in levels]
+            own = x_of(metric["own"]["value"])
+            spans = [(mc.at_z(z, own, los), mc.at_z(z, own, his), alpha)
+                     for z, alpha in mc.fade_layers(peak=0.95)]
+            gsw = 4.6 * k
+        for sx0, sx1, alpha in spans:
+            p.append(f'<line x1="{sx0:.1f}" y1="{ci_y:.1f}" x2="{sx1:.1f}" y2="{ci_y:.1f}" '
+                     f'stroke="#2c7a50" stroke-opacity="{alpha:.3g}" stroke-width="{gsw:.2f}">'
+                     f'<title>95% band</title></line>')
         for cx, cv in ((gx0, c_lo), (gx1, c_hi)):
             if cv is not None:
                 p.append(f'<line x1="{cx:.1f}" y1="{ci_y - 3.5 * k:.1f}" x2="{cx:.1f}" '
@@ -585,7 +606,9 @@ def compare_strips(country: str, peers: list[tuple[str, float]],
                    peer_years_80: list[tuple[str, float]] | None = None,
                    own_year_80: float | None = None,
                    own_ci: tuple | None = None,
-                   own_ci_80: tuple | None = None) -> tuple[list[dict], list[str], int]:
+                   own_ci_80: tuple | None = None,
+                   own_ci_inner: list | None = None,
+                   own_ci_inner_80: list | None = None) -> tuple[list[dict], list[str], int]:
     """The Gallery's rankings as slim box plots across every ranked country:
     BEV share of new cars over the last 12 months, and the years the fitted
     S-curve reaches 50 % and 80 % (the Thresholds ranking). The subject is
@@ -648,7 +671,7 @@ def compare_strips(country: str, peers: list[tuple[str, float]],
     }]
 
     def add_year_strip(title: str, mark_key: str, peer_list, own_y, level_label: str,
-                       ci=None) -> int:
+                       ci=None, ci_inner=None) -> int:
         years = [(n, y) for n, y in (peer_list or []) if y is not None and math.isfinite(y)]
         y = own_y
         if y is None and not is_region:
@@ -671,6 +694,7 @@ def compare_strips(country: str, peers: list[tuple[str, float]],
                       if t % 10 == 0 or t in (lo, hi)],
             "kind": "year",
             "ci": tuple(ci) if ci else None,
+            "ci_inner": ci_inner if ci else None,
             "ci_line": (f"Range: {mc._ci_text(ci)}" if ci else ""),
             "own": {"name": country, "slug": subject_slug, "value": y},
             "marks": marks_for(mark_key),
@@ -682,9 +706,9 @@ def compare_strips(country: str, peers: list[tuple[str, float]],
         return len(years)
 
     n_years = add_year_strip("Fitted curve reaches 50%", "year50",
-                             peer_years, own_year, "50%", own_ci)
+                             peer_years, own_year, "50%", own_ci, own_ci_inner)
     add_year_strip("Fitted curve reaches 80%", "year80",
-                   peer_years_80, own_year_80, "80%", own_ci_80)
+                   peer_years_80, own_year_80, "80%", own_ci_80, own_ci_inner_80)
     _unify_year_axes(strips)
     return strips, named, n_years
 

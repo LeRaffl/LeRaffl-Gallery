@@ -976,7 +976,7 @@ it. `index.html` draws it as the **Uncertainty band** in Builder and Compare
 ([44 §10](44-uncertainty-bands.md#10-in-the-frontend-builder-and-compare)).
 `backfill-bands.yml` (manual) recomputes every file without re-rendering.
 
-It holds the 95 % confidence (CI), prediction (PI) and tolerance (TI, 95 / 95)
+It holds the 95 % confidence (CI, also at 50 % and 80 % as `ci50` / `ci80` for the shading), prediction (PI) and tolerance (TI, 95 / 95)
 bands around the fitted curve on a quarterly calendar-year grid to 2060, the
 fitted share, and the fit and CI range of the 10/20/50/80/90 % crossing years.
 All dates are **calendar** decimal years (R's internal axis + 1). A fit with no

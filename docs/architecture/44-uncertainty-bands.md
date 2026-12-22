@@ -78,6 +78,8 @@ CI_η(t) = { e : RSS_p(e) − RSS_min ≤ q(t) },     q(t) = 1.96² · G(t)ᵀ C
 
 Near the optimum `RSS_p` is quadratic with curvature `1 / Gᵀ B⁻¹ G`, so this threshold reproduces the prewhitened Wald band exactly; away from it the real error surface decides. The result is asymmetric where it should be and never flares where the data pin the curve (Estonia Buses 2021: 0–6 % instead of 0–100 %; Germany near the data: unchanged). Edges are computed on the band grid plus yearly points to 2100 and interpolated for the crossing years. `CI(t) = S(CI_η(t))`.
 
+**Inner levels.** The same profile is also cut at 50 % and 80 % (`BANDS_CI_INNER`): only the factor in `q(t)` changes, 0.674² and 1.282² instead of 1.96². They feed the shading in §10. They must not be derived from the 95 % edges by scaling: the profile is not quadratic far from the optimum, and in December 2026 the scaled 80 % edge was up to 19 points off for Bulgaria.
+
 ## 4. PI: the line's uncertainty plus a real month
 
 ```
@@ -115,6 +117,8 @@ The promise in §1 was tested directly: today's fitted curve is treated as the t
 
 For comparison, a plain sandwich without prewhitening covered 62–70 % once months are correlated; the local Wald band covers about the same as the profile (the profile removes impossible flares, it does not narrow where the data are thin). PI and TI were validated with the local CI (PI 84–98 %, TI 74–95 % on the four large markets); the profile changes their line uncertainty only where the CI itself changes, far from the data.
 
+**Inner levels** (December 2026: 10 series, 360 re-runs each, synthetic noise with each series' own AR(2) persistence; check points 2024, 2030, 2036): the 50 / 80 / 95 % intervals contained the true curve in 53 / 81 / 95 % of the re-runs on average, by series 48–68 / 76–92 / 91–99 %. `scripts/test_bands_levels.R` pins the edges against an independent implementation.
+
 **Short series fail.** Series with 44 rows or fewer missed clearly on at least one noise type: Canada Whole (44 rows) 64–81 % on real-shaped noise, Georgia (38) 50–73 %, and on synthetic noise the quarterly commercial-vehicle series (20 rows) Germany HDV 73–78 %, France HDV 60–79 %, Norway Vans 73–78 %, Estonia Buses 45–73 %. Two points per parameter-year are not enough for any large-sample interval. The row counts have an empty gap from 48 to 59 (35 series have 17–24 rows, six have 36–47, the rest 60 or more), so the cut-off is **48 rows** (`BANDS_MIN_ROWS`).
 
 **Poor fits.** Persistence (`a₁ + a₂`) across the 132 series with a band runs continuously from 0 to 0.87, then the one gap in the upper range (0.87 → 0.91), then Japan 0.91, Netherlands Used 0.93, Brazil 0.95 — all visibly poor S-curve fits whose bands span almost everything. The cut-off is **0.9** (`BANDS_MAX_PERSIST`). Between 0.75 and 0.87 sit stable, well-fitting markets too (Denmark 0.78, Germany 0.81, Sweden 0.85): part of their persistence is the unmodelled annual cycle, which is why the gap is narrow. Re-derive it once the annual cycle is modelled; the plan is then to make "poor fit" a fourth test of the gallery's reliability gate with its own `params.csv` column.
@@ -135,7 +139,7 @@ A file that fails either rule is still written, with `quality.usable = false` an
 
 ## 8. `bands/<slug>.json`
 
-One file per rendered series, `slug` as in `images/` (e.g. `germany`, `germany_hdv`). About 11 KB.
+One file per rendered series, `slug` as in `images/` (e.g. `germany`, `germany_hdv`). About 15 KB.
 
 | Key | Meaning |
 |---|---|
@@ -149,7 +153,8 @@ One file per rendered series, `slug` as in `images/` (e.g. `germany`, `germany_h
 | `time`, `t` | calendar decimal years of the grid: first data year to 2060, every 3 months |
 | `fit` | fitted share at `t` |
 | `ci`, `pi`, `ti` | `[lower[], upper[]]`, shares 0–1, same length as `t`. `ti` is all `null` when fewer than 50 bootstrap histories refitted (CI and PI are still given) |
-| `crossing` | for shares 0.1, 0.2, 0.5, 0.8, 0.9: `fit` (calendar year) and `ci` `[earliest, latest]` from a monthly grid to 2100; `null` = not reached |
+| `ci50`, `ci80` | the CI at 50 % and 80 %, same form as `ci` and always inside it. Added in December 2026 without a schema change: a file from before has neither, and every reader then draws the flat 95 % area |
+| `crossing` | for shares 0.1, 0.2, 0.5, 0.8, 0.9: `fit` (calendar year) and `ci`, `ci50`, `ci80` `[earliest, latest]` from a monthly grid to 2100; `null` = not reached |
 
 A render whose fit has no usable S-shape (`v1 ≥ 0`, `v2 ≤ 0`, fewer than 12 rows) writes no file and removes an old one, so bands never sit next to a curve they were not computed for.
 
@@ -173,11 +178,14 @@ A render whose fit has no usable S-shape (`v1 ≥ 0`, `v2 ≤ 0`, fewer than 12 
 
 Both tabs have an **Uncertainty band** dropdown: Off / Confidence (CI, the default) / Prediction (PI) / Tolerance (TI). The band is drawn as a shaded area under the fitted **BEV** curve, and the curve's hover shows the band's range at that month. A note under the chart says what is shaded, or why nothing is. An FAQ entry ("What is the shaded band around the curve in Builder and Compare?") explains it for end users.
 
+- **The CI fades out from the curve** (`bandTraces()`): nested areas whose combined opacity follows a normal density, darkest at the curve and pale at the 95 % edge, placed by the file's 50, 80 and 95 % edges and interpolated in between. The hover gives the 50 % and the 95 % range. PI and TI stay flat, and so does the CI when any member's file lacks the inner levels. The World and EU range (§11) stays flat too: it is not a probability statement.
 - **One series:** the band from its file, as it is.
 - **A group** (EU, Big Markets, a Builder selection): each member's band is turned into a spread, half-width / 1.96 separately below and above the curve, and combined with the curve's own weights, assuming independent members: `half-width_group = √Σ((w_c/W) · half-width_c)²`. Sound for the CI (separate fits); an approximation for PI and TI.
 - **Members left out of the band** (named in the note): a fit the reliability gate excludes (`rowIsUnreliableFit()`), a file with `quality.usable = false` (too few rows, or a poor fit — decided in R, §6), a series with no file yet, and a file computed for another fit than the `params.csv` row being drawn ("band out of date": different `data_per`, or `fit_params.v2` more than 2 % away; smaller differences are optimizer noise between R versions). If the members left in carry less than 80 % of the weight, no band is drawn.
 - **Compare** draws bands only for BEV and only with up to three series; past three it would bury the lines.
 - The file name is `slug_country()` (`R/data.R`), mirrored as `bandSlug()` in `index.html`; the two are verified equal for every `params.csv` row.
+
+**Country briefs, source pages, social cards and post images** use the same shading in Python: `fade_layers()`, `at_z()` and `band_paths()` in `scripts/model_card.py` mirror the frontend with fewer layers, and the year strips (`_box_strip()` in `scripts/flyer.py`) shade the span of the crossing year from `crossing[].ci50` / `ci80`.
 
 **Region briefs and social cards** (`scripts/region_card.py`, [#454](https://github.com/LeRaffl/LeRaffl-Gallery/issues/454)). The region curve is the Builder/backtest group fit — a weighted mean of the members' fitted curves, archived per month in `backtest/params|weights/<YYYY-MM>.csv`. `group_band()` combines the members' CI half-widths around it with exactly the formula and gates above (CI only, never PI/TI), with one stricter rule: a member's band must match the **archived fit the drawn curve used**, not the current `params.csv` row — the curve is only as new as the frame, and a band must belong to the fit it surrounds. Two structural gaps therefore usually leave the brief without a band, and it prints the coverage plus the dominant reason instead of a bare "no confidence band available":
 
