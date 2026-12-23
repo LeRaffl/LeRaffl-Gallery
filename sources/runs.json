@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:00:31Z",
+ "generated": "2026-12-23T21:04:15Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9851,6 +9851,46 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Croatia (Buses)",
+   "base": "Croatia",
+   "slug": "croatia_buses",
+   "period": "2026-09",
+   "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Croatia (HDV)",
+   "base": "Croatia",
+   "slug": "croatia_hdv",
+   "period": "2026-09",
+   "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Croatia (Vans)",
+   "base": "Croatia",
+   "slug": "croatia_vans",
+   "period": "2026-09",
+   "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "France (HDV)",
+   "base": "France",
+   "slug": "france_hdv",
+   "period": "2026-09",
+   "flag": "🇫🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "France (Vans)",
+   "base": "France",
+   "slug": "france_vans",
+   "period": "2026-09",
+   "flag": "🇫🇷"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Germany",
    "base": "Germany",
    "slug": "germany",
@@ -9896,6 +9936,30 @@
    "slug": "malta_buses",
    "period": "2026-09",
    "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Romania (Buses)",
+   "base": "Romania",
+   "slug": "romania_buses",
+   "period": "2026-09",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Romania (HDV)",
+   "base": "Romania",
+   "slug": "romania_hdv",
+   "period": "2026-09",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Romania (Vans)",
+   "base": "Romania",
+   "slug": "romania_vans",
+   "period": "2026-09",
+   "flag": "🇷🇴"
   },
   {
    "date": "2026-12-23",
