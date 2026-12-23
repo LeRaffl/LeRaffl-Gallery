@@ -281,6 +281,7 @@ ttm_long <- compute_ttm_long(df, bev_label = bev_label_val,
 # Latest TTM BEV share, written to params.csv (rankings, tags, no-transition check).
 # From BEV and TOTAL alone, so a gap in another fuel cannot freeze or blank it.
 ttm_bev_share <- ttm_bev_latest(df)
+fit$ttm_bev_share <- ttm_bev_share   # read by fit_collapsed() for the chart subtitle
 
 # Optional per-country/variant plot suppression, driven by skip_plots.csv
 # (columns: country,variant,skip — semi-colon-separated plot keys).
