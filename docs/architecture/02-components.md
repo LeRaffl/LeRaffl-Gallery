@@ -673,6 +673,8 @@ A thread about a country needs more than the card and the sheet: it needs the se
 
 A role the data cannot support is absent, never half drawn: a country without a full 12-month window gets no snippet that needs one, a country without a dated fit gets no year strip. The fitted curve itself is not a role yet; it joins when the Gallery has a version of it that stands alone.
 
+**Oil trade card** (`scripts/oil_card.py`, [#548](https://github.com/LeRaffl/LeRaffl-Gallery/issues/548)): `sources/flyer/oil_trade_social.html`, one card that compares the net oil exporters with the net oil importers. Observed 12-month shares only, no fitted curve. Both groups are also drawn without their largest market (USA, China). The lines go back up to 60 months and use only members with data for all of it; they get shorter if that would drop more than 2 % of a group's weight. The Compare tab links to it. `scripts/test_oil_card.py` pins it.
+
 `export_post_kit.py <slug> --out DIR` builds the pages from the repo data (not from the committed `sources/` files), draws each in headless Chrome and writes `<slug>_<role>.png`, `<slug>_social.png`, `<slug>_brief_a4.png` (and the PDF) plus `<slug>_kit.json`: the data month, the source and the rank figures behind the box plots, so the text of a post can quote what the images print. It needs Chrome, and `pdftoppm` or macOS `sips` for the A4 PNG. Like the social cards it is run on demand and writes nothing into the repo: the images belong to the post that uses them, and the data behind them is in git history. A region has no kit yet.
 
 Tests: `scripts/test_snippet_card.py` (HTML only; runs on pull requests in `build-source-pages.yml`).

@@ -5555,6 +5555,11 @@ const VIEW_START_YEAR = 2015;
                 <option value="asia" data-de="Asien">Asia</option>
                 <option value="oceania" data-de="Ozeanien">Oceania</option>
               </optgroup>
+              <optgroup label="Oil" data-de-label="Öl">
+                <option value="oil_exporters" data-de="Ölexporteure">Oil exporters</option>
+                <option value="oil_exporters_ex_usa" data-de="Ölexporteure ohne USA">Oil exporters without USA</option>
+                <option value="oil_importers" data-de="Ölimporteure">Oil importers</option>
+              </optgroup>
               <optgroup label="Analytical" data-de-label="Nach Marktgröße">
                 <option value="small_markets" data-de="Kleine Märkte (unter 50k/Jahr)">Small Markets (&lt;50k units/year)</option>
                 <option value="medium_markets" data-de="Mittlere Märkte (50k bis 1 Mio./Jahr)">Medium Markets (50k-1M units/year)</option>
@@ -5728,6 +5733,7 @@ const VIEW_START_YEAR = 2015;
       <button type="button" id="compareBuild" class="btn primary" data-de="Vergleichen">Compare</button>
     </div>
     <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
+    <p class="small" style="margin:8px 0 0"><a href="sources/flyer/oil_trade_social.html" data-de="Fertige Karte: Ölexporteure und Ölimporteure im Vergleich (auf Englisch) →">Ready-made card: oil exporters and oil importers compared →</a></p>
     <div id="compareExtras" class="compare-extras" hidden></div>
     <div class="card builder-card">
       <div data-theme="light" id="comparePlot"></div>
@@ -13114,6 +13120,17 @@ const BUILDER_GROUPS = {
   oceania: rows => [
     'Australia','New Zealand'
   ],
+  // ---- OIL ---- net exporters: production at or above consumption (doc 42)
+  oil_exporters: rows => [
+    'Argentina','Brazil','Canada','Colombia','Ecuador','Norway','USA'
+  ],
+  oil_exporters_ex_usa: rows => [
+    'Argentina','Brazil','Canada','Colombia','Ecuador','Norway'
+  ],
+  oil_importers: rows => {
+    const out = new Set(BUILDER_GROUPS.oil_exporters());
+    return BUILDER_GROUPS.world(rows).filter(c => !out.has(c));
+  },
 /* Market-size buckets.
    `vars` is the list of weight variants the size is measured on. The Builder
    passes nothing and gets its own visible "Weights variant" picker; the
@@ -14249,6 +14266,9 @@ if (stepTraces.length){
       southern_europe:'Southern Europe', eastern_europe:'Eastern Europe',
       north_america:'North America', south_america:'South America', americas:'Americas (all)',
       asia:'Asia', oceania:'Oceania',
+      oil_exporters:bevTr('Oil exporters', 'Ölexporteure'),
+      oil_exporters_ex_usa:bevTr('Oil exporters without USA', 'Ölexporteure ohne USA'),
+      oil_importers:bevTr('Oil importers', 'Ölimporteure'),
       // Thresholds always read the passenger-car market (MARKET_SIZE_VARIANTS),
       // so the label says so — the bucket does not change with the Variant
       // dropdown next to it.
@@ -17389,6 +17409,16 @@ const FAQ_DATA = [
     qDe: 'Was wird zwischen den Ländern verglichen?',
     answersDe: [
       'Form, Zeitpunkt und Dauer des Umstiegs, die Meilensteine und das Tempo.'
+    ] },
+  { tag: 'general', label: 'General', q: 'Which countries count as oil exporters?',
+    answers: ['Countries that produce at least as much oil as they consume. In 2024 these were Norway (9.3 times its consumption), Canada (2.8), Argentina (2.0), Colombia (1.9), Ecuador (1.8), Brazil (1.5) and the USA (1.00). All other countries in the gallery count as oil importers. The figures come from <a href="https://github.com/owid/energy-data" target="_blank" rel="noopener">Our World in Data</a>.',
+      'The USA is right on the line and by far the largest market in the group, so there is also a group without it.',
+      'Only countries in the gallery are compared. Large exporters such as Saudi Arabia or Russia are missing because the gallery has no registration figures for them.'],
+    qDe: 'Welche Länder zählen als Ölexporteure?',
+    answersDe: [
+      'Länder, die mindestens so viel Öl fördern, wie sie verbrauchen. 2024 waren das Norwegen (das 9.3-Fache des Verbrauchs), Kanada (2.8), Argentinien (2.0), Kolumbien (1.9), Ecuador (1.8), Brasilien (1.5) und die USA (1.00). Alle anderen Länder der Galerie zählen als Ölimporteure. Die Zahlen stammen von <a href="https://github.com/owid/energy-data" target="_blank" rel="noopener">Our World in Data</a>.',
+      'Die USA liegen genau auf der Grenze und sind der mit Abstand größte Markt der Gruppe. Deshalb gibt es die Gruppe auch ohne sie.',
+      'Verglichen werden nur Länder der Galerie. Große Exporteure wie Saudi-Arabien oder Russland fehlen, weil es hier keine Zulassungszahlen für sie gibt.'
     ] },
   { tag: 'general', label: 'General', q: 'Why not just show raw monthly data?',
     answers: ['Because raw monthly data is noisy and hard to compare across markets.'],

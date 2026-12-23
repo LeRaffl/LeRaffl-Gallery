@@ -173,6 +173,10 @@ GROUPS_STATIC = {
         "Israel", "Nepal",
     ],
     "oceania": ["Australia", "New Zealand"],
+    # Net oil exporters: production at or above consumption (doc 42, Phase 6).
+    "oil_exporters": ["Argentina", "Brazil", "Canada", "Colombia", "Ecuador", "Norway", "USA"],
+    "oil_exporters_ex_usa": ["Argentina", "Brazil", "Canada", "Colombia", "Ecuador", "Norway"],
+    "oil_importers": None,  # every other country present in params.csv
 }
 
 SMALL_MARKET_LIMIT = 50_000
@@ -459,6 +463,10 @@ def resolve_groups(param_rows: list[dict],
 
     for name, members in GROUPS_STATIC.items():
         if name == "world":
+            continue
+        if name == "oil_importers":
+            groups[name] = [c for c in countries_with_whole
+                            if c not in GROUPS_STATIC["oil_exporters"]]
             continue
         groups[name] = [c for c in members if c in available]
 

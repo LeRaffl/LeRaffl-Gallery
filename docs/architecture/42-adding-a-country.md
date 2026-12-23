@@ -161,6 +161,16 @@ A country in no group silently never appears in any regional curve.
    included. Australia and New Zealand are `oceania`. A country that fits
    none of these is the one case to ask the owner about; record it in
    `KNOWN_GAPS` in `scripts/check_country_integration.py` meanwhile.
+   **Oil trade** ([#548](https://github.com/LeRaffl/LeRaffl-Gallery/issues/548)):
+   a country counts as an oil importer unless it is in `oil_exporters` (and
+   `oil_exporters_ex_usa`). Add it there if it produces at least as much oil as
+   it consumes: `oil_production` ≥ `oil_consumption` in the latest year of
+   [Our World in Data's energy data](https://github.com/owid/energy-data)
+   (Energy Institute). In 2024: Norway 9.3 times its consumption, Canada 2.8,
+   Argentina 2.0, Colombia 1.9, Ecuador 1.8, Brazil 1.5, USA 1.00. The next
+   ones below are Malaysia (0.56) and the UK (0.48). The USA sits on the line,
+   which is why there is a group without it. If the list changes, change the FAQ entry
+   *Which countries count as oil exporters?* in `index.html` too (EN and DE).
 3. **A new group** (as `oceania` was) needs five places: `BUILDER_GROUPS`,
    `GROUPS_STATIC`, an `<option>` in `<select id="builderGroups">`,
    `groupLabels` (index.html) and `GROUP_LABELS`
