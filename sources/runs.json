@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:07:06Z",
+ "generated": "2026-12-23T21:09:40Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9939,6 +9939,30 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Hungary (Buses)",
+   "base": "Hungary",
+   "slug": "hungary_buses",
+   "period": "2026-09",
+   "flag": "🇭🇺"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Hungary (HDV)",
+   "base": "Hungary",
+   "slug": "hungary_hdv",
+   "period": "2026-09",
+   "flag": "🇭🇺"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Hungary (Vans)",
+   "base": "Hungary",
+   "slug": "hungary_vans",
+   "period": "2026-09",
+   "flag": "🇭🇺"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Iceland (Buses)",
    "base": "Iceland",
    "slug": "iceland_buses",
@@ -9960,6 +9984,30 @@
    "slug": "iceland_vans",
    "period": "2026-09",
    "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Lithuania (Buses)",
+   "base": "Lithuania",
+   "slug": "lithuania_buses",
+   "period": "2026-09",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Lithuania (HDV)",
+   "base": "Lithuania",
+   "slug": "lithuania_hdv",
+   "period": "2026-09",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Lithuania (Vans)",
+   "base": "Lithuania",
+   "slug": "lithuania_vans",
+   "period": "2026-09",
+   "flag": "🇱🇹"
   },
   {
    "date": "2026-12-23",
