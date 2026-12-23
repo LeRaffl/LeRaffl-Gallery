@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:19:25Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Oil exporters and oil importers can now be compared, with and without the USA.",
+   "title": "feat: compare oil exporters with oil importers",
+   "pr": 593,
+   "prs": [
+    593
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:16:59Z",
    "type": "site",
    "kind": "site",
@@ -1153,18 +1165,6 @@
    "type": "site",
    "kind": "site",
    "headline": "Added a Shares table under Rankings for each country's trailing-12-month battery-electric share.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a machine-readable catalog of observed trailing-12-month battery-electric shares for preparing posts.",
    "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
    "pr": 520,
    "prs": [
