@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:24:29Z",
+ "generated": "2026-12-23T21:30:09Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9835,6 +9835,14 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Bulgaria (Buses)",
+   "base": "Bulgaria",
+   "slug": "bulgaria_buses",
+   "period": "2026-09",
+   "flag": "🇧🇬"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Bulgaria (HDV)",
    "base": "Bulgaria",
    "slug": "bulgaria_hdv",
@@ -9872,6 +9880,14 @@
    "slug": "croatia_vans",
    "period": "2026-09",
    "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "France (Buses)",
+   "base": "France",
+   "slug": "france_buses",
+   "period": "2026-09",
+   "flag": "🇫🇷"
   },
   {
    "date": "2026-12-23",
@@ -10022,6 +10038,14 @@
    "label": "Malta (Buses)",
    "base": "Malta",
    "slug": "malta_buses",
+   "period": "2026-09",
+   "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Malta (HDV)",
+   "base": "Malta",
+   "slug": "malta_hdv",
    "period": "2026-09",
    "flag": "🇲🇹"
   },
