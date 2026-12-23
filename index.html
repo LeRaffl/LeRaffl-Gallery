@@ -2462,6 +2462,8 @@ a:focus-visible{
 }
 .wm-seg{
   display:flex;
+  flex-wrap:wrap;        /* five vehicle classes are wider than a phone */
+  max-width:100%;
   align-items:center;
   gap:2px;
   padding:3px;
@@ -2488,6 +2490,7 @@ a:focus-visible{
 }
 .wm-tab input{position:absolute;opacity:0;width:0;height:0}
 .wm-var{
+  white-space:nowrap;
   border:0;
   background:transparent;
   padding:5px 11px;
@@ -2799,6 +2802,8 @@ a:focus-visible{
  padding:6px 15px;font-weight:700;font-size:13px;cursor:pointer}
 .fsub.is-on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .fsub-hint{font-size:11.5px;color:var(--muted);margin-left:6px}
+.fm-proj{color:var(--muted);font-style:italic}
+@media(max-width:760px){#fleetMilesMount tbody tr{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 .fe-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
  border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
 @media(max-width:760px){.fe-kpis{grid-template-columns:1fr 1fr}}
@@ -4097,9 +4102,7 @@ html[lang="de"] #sourcesRegions th:nth-child(5){width:auto;text-align:right}
 .speed-dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.4px var(--text);pointer-events:none}
 .speed-trunc{position:absolute;right:0;top:0;font-size:11px;color:var(--muted);line-height:16px}
 .speed-axis{position:relative;height:14px;font-size:10px;color:var(--muted);font-weight:500}
-.speed-axis span{position:absolute;top:0;transform:translateX(-50%)}
-.speed-axis .is-start{transform:none;left:0}
-.speed-axis .is-end{transform:none;right:0;left:auto}
+.speed-axis span{position:absolute;top:0;left:clamp(1.3em, var(--x), 100% - 1.3em);transform:translateX(-50%)}
 .speed-axis-wrap{display:none}
 thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 #speedMount table{table-layout:fixed}
@@ -6192,11 +6195,17 @@ const VIEW_START_YEAR = 2015;
 <div class="fleet-subnav" id="fleetSubnav">
   <button class="fsub is-on" data-view="vehicles" data-de="Fahrzeuge">Vehicles</button>
   <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
+  <button class="fsub" data-view="miles" data-de="10% und 15% elektrisch">10% and 15% electric</button>
   <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
 </div>
 <div id="fleetPlotWrap">
   <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
   <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
+</div>
+<div id="fleetMilesView" hidden>
+  <p class="small" style="margin:0 0 10px;" data-de="Ab wann fährt ein nennenswerter Teil aller zugelassenen Fahrzeuge rein elektrisch? Die Tabelle zeigt für jedes Land das erste Jahr, an dessen Ende mindestens 10% und 15% des Bestands batterieelektrisch sind. Die Länderauswahl oben spielt hier keine Rolle, die Einstellungen der Hochrechnung schon.">When does a noticeable part of all vehicles on the road run on batteries? For each country, the first year that ends with at least 10% and 15% of the fleet battery electric. The country selection above does not matter here; the projection settings do.</p>
+  <div id="fleetMilesMount" class="tablecard"></div>
+  <p id="fleetMilesNote" class="rank-hidden-note"></p>
 </div>
 <div id="fleetEnergyView" hidden>
   <div class="fe-kpis">
@@ -9745,6 +9754,7 @@ function scopeBadgeFor(country){
 const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations of all vehicle categories, including used imports (79% over 2 years old in Q3 2026)',
     briefDe: 'Erstzulassungen aller Fahrzeugklassen, einschließlich gebraucht importierter Fahrzeuge (im 3. Quartal 2026 waren 79% älter als 2 Jahre)'
@@ -9757,6 +9767,7 @@ const USED_IN_WHOLE = {
   },
   Albania: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published',
     briefDe: 'Erstzulassungen einschließlich importierter Gebrauchtwagen, also keine reinen Neuwagen; eine Aufteilung nach neu und gebraucht gibt es nicht'
@@ -10158,14 +10169,17 @@ function selectedVariantCanons(sel){
   if (!sel) return [];
   return [...sel.selectedOptions].map(o => normalizeBase(o.value)).filter(Boolean);
 }
-function compactVariantLabel(v, selectedCanons){
+function compactVariantLabel(v, selectedCanons, country){
   const k = normalizeBase(v);
   const e = variantEmoji(k);
   const sel = (selectedCanons && selectedCanons.length) ? selectedCanons.map(normalizeBase) : [k];
   const siblings = sel.filter(s => variantFamilyKey(s) === variantFamilyKey(k));
   const isHead = ['whole','vans','hdv','buses','pickups','2-wheelers','3-wheelers'].includes(k);
   if (siblings.length <= 1 && isHead && e) return e;
-  const prefix = bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
+  // First registrations incl. used imports (Georgia, Albania) are not "New".
+  const scope = country && usedInWholeScope(country, k);
+  const prefix = scope && scope.firstReg ? bevTr('First reg.', 'Erstzul.')
+    : bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
   if (e && prefix) return prefix + '\u00A0' + e;
   if (e) return e;
   return variantUiLabel(v);
@@ -11348,7 +11362,7 @@ function enhanceMultiSelect(sel){
       const vkey = variantOf(r.c);
       const showVar = manyVariants || vkey !== 'whole';
       const compact = (typeof compactVariantLabel === 'function')
-        ? compactVariantLabel(vkey, [...selectedVariants()])
+        ? compactVariantLabel(vkey, [...selectedVariants()], r.c.country)
         : variantLabelOf(r.c);
       const more = (asOf ? bevTr('As of ', 'Stand ') + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
@@ -11956,7 +11970,7 @@ function bodyHTML(){
     const more = [
       r.custom && r.custom !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.custom) : '',
       r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : '',
-      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals()) : ''
+      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country) : ''
     ].filter(Boolean).join(' · ');
     return `<tr data-country="${escapeHtml(r.country)}">
     <td class="rank-num num">${i+1}</td>
@@ -11966,7 +11980,7 @@ function bodyHTML(){
     ${tdWithClass(r.val80, r._v80, true, 'rank-col-point', '80%')}
     ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', bevTr('Custom', 'Eigener Wert'))}
     <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals())}</td>
+    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country)}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
   </tr>`;}).join('')}</tbody>`;
 }
@@ -12139,7 +12153,7 @@ renderTable();
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Custom', 'Eigener Wert')}">${rankNbsp(rankCellText(r.dC_text))}</td>
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Speed', 'Tempo')}">${rankNbsp(rankCellText(r.speed_text))}</td>
         <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()])}</td>
+        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country)}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
@@ -12441,21 +12455,19 @@ renderTable();
       const gridStart=Math.ceil(xMin/step)*step;
       for(let v=gridStart; v<=xMax; v+=step) ticks.push(v);
       return '<div class="speed-axis" aria-hidden="true">'
-        + ticks.map((v,i) => {
+        + ticks.map(v => {
+            // Every label sits on its own year; .speed-axis only nudges the
+            // outermost ones inwards so they are not cut off at the edge.
             const left = (v-xMin)/(xMax-xMin)*100;
-            const edge = (i===0 || i===ticks.length-1);
-            const pos = edge ? '' : ' style="left:'+left.toFixed(2)+'%"';
-            const cls = i===0 ? 'is-start' : (i===ticks.length-1 ? 'is-end' : '');
-            return '<span class="'+cls+'"'+pos+'>'+v+'</span>';
+            return '<span style="--x:'+left.toFixed(2)+'%">'+v+'</span>';
           }).join('')
         + '</div>';
     }
-    const axis = axisHtml(5);
-    const axisHead = axisHtml(10);
+    const axis = axisHtml(10);          // a label every 5 years collides on a phone
     const head = '<thead><tr>'
       + '<th class="rank-num num">#</th>'
       + '<th class="sortable" data-k="country">'+bevTr('Country', 'Land')+'</th>'
-      + '<th class="speed-interval">'+bevTr('Interval', 'Zeitraum')+axisHead+'</th>'
+      + '<th class="speed-interval">'+bevTr('Interval', 'Zeitraum')+axis+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="start">'+bevTr('From', 'Von')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="mid">'+bevTr('Mid', 'Mitte')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="end">'+bevTr('To', 'Bis')+'</th>'
@@ -12476,7 +12488,7 @@ renderTable();
         + '</div>';
       const v = String(d.variant||'').trim();
       const tagKey = (!v || v.toLowerCase()==='whole') ? d.country : (d.country+' ('+v+')');
-      const compact = compactVariantLabel(d.baseCanon||d.variant, canons);
+      const compact = compactVariantLabel(d.baseCanon||d.variant, canons, d.country);
       const more = [
         bevTr('From ', 'Von ')+fmtYearMonth(d.yStart),
         bevTr('mid ', 'Mitte ')+fmtYearMonth(d.yMid),
@@ -16559,10 +16571,12 @@ document.addEventListener('DOMContentLoaded', () => {
  nav.addEventListener('click', e => {
   const b = e.target.closest('.fsub'); if (!b) return;
   nav.querySelectorAll('.fsub').forEach(x => x.classList.toggle('is-on', x === b));
-  const energy = b.dataset.view === 'energy';
-  document.getElementById('fleetEnergyView').hidden = !energy;
+  const view = b.dataset.view;
+  document.getElementById('fleetEnergyView').hidden = view !== 'energy';
+  document.getElementById('fleetMilesView').hidden = view !== 'miles';
   const plot = document.getElementById('fleetPlot');
-  if (plot) plot.parentElement.hidden = energy;
+  if (plot) plot.parentElement.hidden = view !== 'vehicles';
+  if (view === 'miles') renderFleetMiles();
  });
  const sl = document.getElementById('feSlider');
  sl?.addEventListener('input', () => feRender(+sl.value));
@@ -16588,7 +16602,86 @@ document.addEventListener('DOMContentLoaded', () => {
  });
 });
 
+// The projection settings as the controls have them, for the chart, the
+// Energy view and the 10% / 15% table.
+function readFleetProjection(){
+  const hazardMode = document.querySelector('input[name="hazardMode"]:checked')?.value || 'weibull';
+  const options = {
+    hazardCurve: readHazardCurve(),
+    calibrate: document.getElementById('fleetCalibrate')?.checked ?? true,
+    inflowDecay: readInflowDecay(),
+    weibullShape: safeNum(document.getElementById('weibullShape')?.value, 2.5),
+    inflowMultiplier: safeNum(document.getElementById('fleetInflowMultiplier')?.value, 1),
+    netImportsPerYear: safeNum(document.getElementById('fleetNetImportsPerYear')?.value, 0),
+    bevImportShare: clamp01(
+      safeNum(document.getElementById('fleetBevImportShare')?.value, 0) //divide by 100 for percentage, but I want numbers, not percentages
+    )
+  };
+  return { projectFn: hazardMode === 'weibull' ? projectCountryFleetVintage : projectCountryFleet, options };
+}
+
+// ----- 10% and 15% of the fleet (#340) -----
+//
+// The year a country's battery cars pass a share of its whole fleet: observed
+// where the stock record already shows it, else projected. Not past
+// FLEET_MILES_END: turnover and registrations are held constant, which is a
+// recent trend over ten years and not much more beyond (doc 37 §7.3).
+const FLEET_MILES = [10, 15], FLEET_MILES_END = 2040;
+// { year, share, hits: [{year, projected} | null, ...] } or null without stock.
+// `projectFn` null = no projection (unreliable or missing curve).
+function fleetMilestones(country, projectFn, options){
+  const share = r => { const t = rowTotal(r); return t > 0 ? safeNum(r.BEV, 0) / t * 100 : NaN; };
+  const seen = fleetState.observed.filter(r => r.country === country && isFinite(share(r)))
+    .sort((a, b) => a.year - b.year);
+  if (!seen.length) return null;
+  const last = seen[seen.length - 1];
+  const ahead = projectFn && last.year < FLEET_MILES_END
+    ? (projectFn(country, last.year, FLEET_MILES_END, options) || []).filter(r => r.year > last.year) : [];
+  const first = (rows, level) => rows.find(r => share(r) >= level);
+  return { year: last.year, share: share(last), hits: FLEET_MILES.map(level => {
+    const obs = first(seen, level);
+    if (obs) return { year: obs.year, projected: false };
+    const p = first(ahead, level);
+    return p ? { year: p.year, projected: true } : null;
+  }) };
+}
+function renderFleetMiles(){
+  const mount = document.getElementById('fleetMilesMount');
+  if (!mount || document.getElementById('fleetMilesView').hidden) return;
+  const { projectFn, options } = readFleetProjection();
+  const open = [];
+  const rows = [...fleetVariantCountries(fleetState.variant)].map(c => {
+    const fit = getCountryWholeParam(c);
+    const ok = !!fit && !rowIsUnreliableFit(fit);
+    const m = fleetMilestones(c, ok ? projectFn : null, options);
+    if (m && !ok && m.hits.includes(null)) open.push(c);
+    return m && { c, ok, ...m };
+  }).filter(Boolean);
+  const at = (r, i) => r.hits[i] ? r.hits[i].year : r.ok ? 9000 : 9999;
+  rows.sort((a, b) => at(a, 0) - at(b, 0) || at(a, 1) - at(b, 1) || b.share - a.share);
+  const label = i => bevTr(FLEET_MILES[i] + '% reached', FLEET_MILES[i] + '% erreicht');
+  const now = bevTr('Share of fleet', 'Anteil am Bestand');
+  const cell = (r, i) => {
+    const h = r.hits[i];
+    const txt = h ? (h.projected ? `<span class="fm-proj">${bevTr('about', 'etwa')} ${h.year}</span>` : `<b>${h.year}</b>`)
+      : r.ok ? `<span class="fm-proj">${bevTr('after', 'nach')} ${FLEET_MILES_END}</span>` : '–';
+    return `<td data-label="${label(i)}">${txt}</td>`;
+  };
+  mount.innerHTML = `<table class="tablecard__table rank-table"><thead><tr><th>${bevTr('Country', 'Land')}</th><th>${now}</th>`
+    + FLEET_MILES.map((_, i) => `<th>${label(i)}</th>`).join('') + '</tr></thead><tbody>'
+    + rows.map(r => `<tr><td><span class="rank-country">${rankFlagHtml(fleetDisplayName(r.c))}${escapeHtml(fleetDisplayName(r.c))}${usedInWholeMark(r.c, fleetState.variant)}</span></td>`
+      + `<td data-label="${now}">${r.share.toFixed(1)}% <span class="small">(${r.year})</span></td>`
+      + FLEET_MILES.map((_, i) => cell(r, i)).join('') + '</tr>').join('') + '</tbody></table>';
+  document.getElementById('fleetMilesNote').innerHTML =
+    bevTr('<b>Bold</b> = observed. <i>About</i> = projected with the settings above, a model and not a forecast. Countries that export many young battery cars (such as Germany) may get there later, countries that import many used ones may get there earlier.',
+          '<b>Fett</b> = gemessen. <i>Etwa</i> = mit den Einstellungen oben hochgerechnet, also ein Modell und keine Prognose. Länder, die viele junge E-Autos exportieren (etwa Deutschland), könnten später dran sein, Länder mit vielen Gebrauchtimporten früher.')
+    + (open.length ? ' ' + bevTr('– = not projected, because the fitted curve is missing or unreliable: ', '– = nicht hochgerechnet, weil die Kurve fehlt oder unsicher ist: ')
+      + escapeHtml(open.map(fleetDisplayName).sort().join(', ')) + '.' : '')
+    + usedInWholeNote(rows.filter(r => usedInWholeScope(r.c, fleetState.variant)).map(r => r.c));
+}
+
 function buildFleetPlot() {
+  renderFleetMiles();
   const sel = document.getElementById("fleetCountries");
   const inClass = fleetVariantCountries(fleetState.variant);
   const countries = [...(sel?.selectedOptions || [])].map(o => o.value).filter(c => c && inClass.has(c));
@@ -16617,20 +16710,7 @@ function buildFleetPlot() {
     safeNum(document.getElementById('fleetProjectionEndYear')?.value, 2035)
   );
 
-  const hazardMode = document.querySelector('input[name="hazardMode"]:checked')?.value || 'weibull';
-  const projectFn = hazardMode === 'weibull' ? projectCountryFleetVintage : projectCountryFleet;
-
-  const options = {
-    hazardCurve: readHazardCurve(),
-    calibrate: document.getElementById('fleetCalibrate')?.checked ?? true,
-    inflowDecay: readInflowDecay(),
-    weibullShape: safeNum(document.getElementById('weibullShape')?.value, 2.5),
-    inflowMultiplier: safeNum(document.getElementById('fleetInflowMultiplier')?.value, 1),
-    netImportsPerYear: safeNum(document.getElementById('fleetNetImportsPerYear')?.value, 0),
-    bevImportShare: clamp01(
-      safeNum(document.getElementById('fleetBevImportShare')?.value, 0) //divide by 100 for percentage, but I want numbers, not percentages
-    )
-  };
+  const { projectFn, options } = readFleetProjection();
 
   const showBEV    = document.getElementById("fleetShowBEV")?.checked    ?? false;
   const showPHEV   = document.getElementById("fleetShowPHEV")?.checked   ?? false;
@@ -17482,6 +17562,18 @@ const FAQ_DATA = [
     answersDe: [
       'Auf einer eigenen Seite (auf Englisch): <a href="sources/fleet.html">How the Fleet tab is calculated</a>. Sie geht die Rechnung Schritt für Schritt durch, mit den Entscheidungen, die das Modell trifft, und zeigt die Daten hinter jedem Schritt als Diagramm mit den Zahlen darunter: den gemessenen Abgang jedes Landes, das Alter seiner Autos, die Überlebenskurve, was für Neuwagen es kauft, wie weit seine Autos fahren und wie sauber sein Strom ist. Dort steht auch, was die Hochrechnung annimmt.',
       'Die Fragen unten gehen auf die einzelnen Teile ein.'
+    ] },
+  { tag: 'model', label: 'Model', q: 'When are 10% or 15% of all cars on the road electric?',
+    answers: [
+      'The <b>10% and 15% electric</b> view in the Fleet tab lists it per country. It is about every car on the road, not only the new ones, so it comes years after new sales pass the same share: cars stay in use for a long time.',
+      'A reader suggested these two levels: from about there on, public charging might pay for itself and spread faster. The table does not test that. It would also need the number of public chargers per country and year, which the gallery does not have.',
+      'Years marked <em>about</em> are projected and stop at 2040. Beyond that, holding registrations and turnover constant says little.'
+    ],
+    qDe: 'Wann sind 10% oder 15% aller Autos auf der Straße elektrisch?',
+    answersDe: [
+      'Das steht für jedes Land im Tab Fahrzeugbestand unter <b>10% und 15% elektrisch</b>. Es geht um alle Autos auf der Straße, nicht nur um die neuen. Deshalb ist es Jahre später so weit als bei den Neuzulassungen: Autos fahren lange.',
+      'Die beiden Marken hat ein Leser vorgeschlagen: Ab da könnten sich öffentliche Ladesäulen von selbst rechnen und sich schneller verbreiten. Ob das stimmt, zeigt die Tabelle nicht. Dafür bräuchte es auch die Zahl der Ladesäulen je Land und Jahr, und die hat die Galerie nicht.',
+      'Jahre mit <em>etwa</em> sind hochgerechnet und enden bei 2040. Danach sagt die Rechnung mit gleichbleibenden Zulassungen und Abgängen wenig aus.'
     ] },
   { tag: 'model', label: 'Model', q: 'Does the Fleet tab cover vans, trucks and buses?',
     answers: [

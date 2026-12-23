@@ -47,6 +47,7 @@ import market_structure
 import model_card as mc
 import oil_card
 import region_card
+import scope_words
 import snippet_card
 import social_card
 
@@ -2021,11 +2022,12 @@ def build_flyer_page(fm: dict, params: dict, peers: list | None = None,
     shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
-    return flyer.build_flyer(fm, rows, shift, figures, mc.model_state(whole, bands),
+    html = flyer.build_flyer(fm, rows, shift, figures, mc.model_state(whole, bands),
                              bands, "../../assets/theme.css", peers,
                              market=market_structure.load(fm, rows), brand_mode=brand_mode,
                              peer_years=peer_years, peer_years_80=peer_years_80,
                              weak_curve=weak_curve)
+    return scope_words.apply(html, country)
 
 
 def build_social_page(fm: dict, params: dict, peers: list | None = None,
@@ -2039,10 +2041,11 @@ def build_social_page(fm: dict, params: dict, peers: list | None = None,
     shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
-    return social_card.build_social(fm, rows, figures, mc.model_state(whole, bands),
+    html = social_card.build_social(fm, rows, figures, mc.model_state(whole, bands),
                                     bands, market_structure.load(fm, rows), "logos",
                                     "../../assets/theme.css", "../../assets/brands",
                                     peers=peers or [], weak_curve=weak_curve)
+    return scope_words.apply(html, country)
 
 
 def snippet_context(fm: dict, params: dict, peers: list | None = None,
@@ -3080,7 +3083,7 @@ def main() -> int:
     (OUT_DIR / "flyer").mkdir(exist_ok=True)
     flyer_html: dict[str, str] = {}
     for fm, is_stub in entries:
-        page = build_page(fm, params, is_stub=is_stub)
+        page = scope_words.apply(build_page(fm, params, is_stub=is_stub), fm.get("country", ""))
         (OUT_DIR / f"{fm['slug']}.html").write_text(page, encoding="utf-8")
         # Held back until every brief exists, so each can link its neighbours.
         flyer_html[fm["slug"]] = build_flyer_page(fm, params, peers, peer_years=peer_years,

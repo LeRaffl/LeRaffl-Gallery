@@ -21,6 +21,7 @@ import segno
 import locator_map
 import market_structure as mstr
 import model_card as mc
+import scope_words
 from model_card import esc
 
 SHEET_W, SHEET_H = 794, 1123          # A4 at 96 dpi
@@ -70,7 +71,7 @@ def verdict(country: str, figures: dict, shift: dict | None) -> tuple[str, str]:
     """(headline, follow-up sentence) from the 12-month BEV share and its change."""
     ttm = figures.get("ttm")
     if not ttm:
-        return f"{country}: new registrations by powertrain", ""
+        return scope_words.apply(f"{country}: new registrations by powertrain", country), ""
     s, d = ttm["share"], ttm["delta"]
     if s < 1:
         head = "Fewer than 1 in 100 new cars is battery electric."
@@ -85,6 +86,7 @@ def verdict(country: str, figures: dict, shift: dict | None) -> tuple[str, str]:
     else:
         head = f"Almost every new car is battery electric: {s:.0f} in 100."
 
+    head = scope_words.apply(head, country)
     if d is None:
         return head, ""
     period = mc.vs_prior_phrase(ttm["end"])
@@ -1060,7 +1062,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
         'plus a battery charged from the grid. Hybrid: engine plus battery, no plug. '
         'Shares are of new registrations.</p>'
         + source_line + method + '</div>'
-        f'<a class="fl-qrbox" href="{esc(flyer_url)}">{build_qr(flyer_url)}'
+        f'<a class="fl-qrbox" href="{esc(flyer_url)}">{build_qr(flyer_url, size=122)}'
         f'<span>{qr_cap}</span></a>'
         '<p class="fl-brand"><span class="fl-b1"><b>BEV Trajectory Gallery</b> · @LeRaffl · '
         'charts and text CC BY 4.0</span></p>'
@@ -1262,11 +1264,12 @@ body{margin:0;background:#e9e7e1;color:var(--text);font-family:var(--font-ui),sa
 .ff-s{font-size:10.5px;color:var(--muted);line-height:1.25}
 .fl-one .fl-facts{grid-template-columns:repeat(4,1fr)}
 .fl-foot{margin-top:auto;padding-top:10px;font-size:11px;line-height:1.5;color:var(--muted);
-  display:flex;flex-wrap:wrap;column-gap:18px;align-items:flex-end}
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:end}
 .nw{white-space:nowrap}
-.fl-foot-text{flex:1;min-width:0}
-.fl-qrbox{flex:none;display:block;text-align:center;font-size:8.5px;line-height:1.25;
-  color:var(--muted);text-decoration:none;width:84px}
+.fl-foot-text{min-width:0}
+/* Beside all three footer rows: big enough to scan off a monitor, no taller sheet. */
+.fl-qrbox{grid-column:2;grid-row:1/4;display:block;text-align:center;font-size:8.5px;line-height:1.25;
+  color:var(--muted);text-decoration:none;width:122px}
 .fl-qr{display:block;margin:0 auto 3px}
 .fl-cmp .fl-sub{margin-bottom:2px}
 .fl-cmp-strips{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:end;row-gap:2px}
@@ -1284,11 +1287,11 @@ body{margin:0;background:#e9e7e1;color:var(--text);font-family:var(--font-ui),sa
 .fl-foot p{margin:0 0 5px}
 .fl-foot a{color:inherit}
 .fl-foot b{color:var(--text)}
-.fl-brand{flex-basis:100%;margin:6px 0 0!important;padding-top:6px;border-top:2px solid var(--text);
+.fl-brand{grid-column:1;margin:6px 0 0!important;padding-top:6px;border-top:2px solid var(--text);
   color:var(--text);font-size:11px;display:flex;justify-content:space-between}
 .fl-brand span{color:var(--muted)}
 .fl-brand .fl-b1{color:var(--text)}
-.fl-gen{flex-basis:100%;margin:2px 0 0!important;font-size:9.5px;color:var(--muted);letter-spacing:.01em}
+.fl-gen{grid-column:1;margin:2px 0 0!important;font-size:9.5px;color:var(--muted);letter-spacing:.01em}
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important;width:210mm!important;height:297mm!important;overflow:hidden!important}

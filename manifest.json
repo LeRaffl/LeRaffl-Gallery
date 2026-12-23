@@ -1,6 +1,486 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "images": [
+    {
+      "country": "Albania",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_ICE_BEV_20261223.png",
+      "url": "images/2026-11/albania_ICE_BEV_20261223.png",
+      "alt": "Albania ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_20261223.png",
+      "url": "images/2026-11/albania_20261223.png",
+      "alt": "Albania BEV trajectory",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_time_20261223.png",
+      "url": "images/2026-11/albania_time_20261223.png",
+      "alt": "Albania Transition time curve",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_ttm_shares_20261223.png",
+      "url": "images/2026-11/albania_ttm_shares_20261223.png",
+      "alt": "Albania TTM market split graph",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_2_wheelers_ICE_BEV_20261223.png",
+      "url": "images/2026-11/albania_2_wheelers_ICE_BEV_20261223.png",
+      "alt": "Albania (2-Wheelers) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_2_wheelers_20261223.png",
+      "url": "images/2026-11/albania_2_wheelers_20261223.png",
+      "alt": "Albania (2-Wheelers) BEV trajectory",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_2_wheelers_time_20261223.png",
+      "url": "images/2026-11/albania_2_wheelers_time_20261223.png",
+      "alt": "Albania (2-Wheelers) Transition time curve",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_2_wheelers_ttm_shares_20261223.png",
+      "url": "images/2026-11/albania_2_wheelers_ttm_shares_20261223.png",
+      "alt": "Albania (2-Wheelers) TTM market split graph",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-11/albania_buses_ICE_BEV_20261223.png",
+      "alt": "Albania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_buses_20261223.png",
+      "url": "images/2026-11/albania_buses_20261223.png",
+      "alt": "Albania (Buses) BEV trajectory",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_buses_time_20261223.png",
+      "url": "images/2026-11/albania_buses_time_20261223.png",
+      "alt": "Albania (Buses) Transition time curve",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_buses_ttm_shares_20261223.png",
+      "url": "images/2026-11/albania_buses_ttm_shares_20261223.png",
+      "alt": "Albania (Buses) TTM market split graph",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-11/albania_hdv_ICE_BEV_20261223.png",
+      "alt": "Albania (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_hdv_20261223.png",
+      "url": "images/2026-11/albania_hdv_20261223.png",
+      "alt": "Albania (HDV) BEV trajectory",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_hdv_time_20261223.png",
+      "url": "images/2026-11/albania_hdv_time_20261223.png",
+      "alt": "Albania (HDV) Transition time curve",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "albania_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-11/albania_hdv_ttm_shares_20261223.png",
+      "alt": "Albania (HDV) TTM market split graph",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_ICE_BEV_20261222.png",
+      "url": "images/2026-11/albania_ICE_BEV_20261222.png",
+      "alt": "Albania ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_20261222.png",
+      "url": "images/2026-11/albania_20261222.png",
+      "alt": "Albania BEV trajectory",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_time_20261222.png",
+      "url": "images/2026-11/albania_time_20261222.png",
+      "alt": "Albania Transition time curve",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_ttm_shares_20261222.png",
+      "url": "images/2026-11/albania_ttm_shares_20261222.png",
+      "alt": "Albania TTM market split graph",
+      "country_slug": "albania"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_2_wheelers_ICE_BEV_20261222.png",
+      "url": "images/2026-11/albania_2_wheelers_ICE_BEV_20261222.png",
+      "alt": "Albania (2-Wheelers) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_2_wheelers_20261222.png",
+      "url": "images/2026-11/albania_2_wheelers_20261222.png",
+      "alt": "Albania (2-Wheelers) BEV trajectory",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_2_wheelers_time_20261222.png",
+      "url": "images/2026-11/albania_2_wheelers_time_20261222.png",
+      "alt": "Albania (2-Wheelers) Transition time curve",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (2-Wheelers)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_2_wheelers_ttm_shares_20261222.png",
+      "url": "images/2026-11/albania_2_wheelers_ttm_shares_20261222.png",
+      "alt": "Albania (2-Wheelers) TTM market split graph",
+      "country_slug": "albania_2_wheelers"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_buses_ICE_BEV_20261222.png",
+      "url": "images/2026-11/albania_buses_ICE_BEV_20261222.png",
+      "alt": "Albania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_buses_20261222.png",
+      "url": "images/2026-11/albania_buses_20261222.png",
+      "alt": "Albania (Buses) BEV trajectory",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_buses_time_20261222.png",
+      "url": "images/2026-11/albania_buses_time_20261222.png",
+      "alt": "Albania (Buses) Transition time curve",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_buses_ttm_shares_20261222.png",
+      "url": "images/2026-11/albania_buses_ttm_shares_20261222.png",
+      "alt": "Albania (Buses) TTM market split graph",
+      "country_slug": "albania_buses"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_hdv_ICE_BEV_20261222.png",
+      "url": "images/2026-11/albania_hdv_ICE_BEV_20261222.png",
+      "alt": "Albania (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_hdv_20261222.png",
+      "url": "images/2026-11/albania_hdv_20261222.png",
+      "alt": "Albania (HDV) BEV trajectory",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_hdv_time_20261222.png",
+      "url": "images/2026-11/albania_hdv_time_20261222.png",
+      "alt": "Albania (HDV) Transition time curve",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Albania (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "albania_hdv_ttm_shares_20261222.png",
+      "url": "images/2026-11/albania_hdv_ttm_shares_20261222.png",
+      "alt": "Albania (HDV) TTM market split graph",
+      "country_slug": "albania_hdv"
+    },
+    {
+      "country": "Lithuania",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_ICE_BEV_20261222.png",
+      "url": "images/2026-11/lithuania_ICE_BEV_20261222.png",
+      "alt": "Lithuania ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_20261222.png",
+      "url": "images/2026-11/lithuania_20261222.png",
+      "alt": "Lithuania BEV trajectory",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_time_20261222.png",
+      "url": "images/2026-11/lithuania_time_20261222.png",
+      "alt": "Lithuania Transition time curve",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_ttm_shares_20261222.png",
+      "url": "images/2026-11/lithuania_ttm_shares_20261222.png",
+      "alt": "Lithuania TTM market split graph",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania (Used)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_used_ICE_BEV_20261222.png",
+      "url": "images/2026-11/lithuania_used_ICE_BEV_20261222.png",
+      "alt": "Lithuania (Used) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_used"
+    },
+    {
+      "country": "Lithuania (Used)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_used_20261222.png",
+      "url": "images/2026-11/lithuania_used_20261222.png",
+      "alt": "Lithuania (Used) BEV trajectory",
+      "country_slug": "lithuania_used"
+    },
+    {
+      "country": "Lithuania (Used)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_used_time_20261222.png",
+      "url": "images/2026-11/lithuania_used_time_20261222.png",
+      "alt": "Lithuania (Used) Transition time curve",
+      "country_slug": "lithuania_used"
+    },
+    {
+      "country": "Lithuania (Used)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-22",
+      "filename": "lithuania_used_ttm_shares_20261222.png",
+      "url": "images/2026-11/lithuania_used_ttm_shares_20261222.png",
+      "alt": "Lithuania (Used) TTM market split graph",
+      "country_slug": "lithuania_used"
+    },
+    {
+      "country": "Nepal",
+      "type": "ICE_BEV",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_ICE_BEV_20261222.png",
+      "url": "images/2026-12/nepal_ICE_BEV_20261222.png",
+      "alt": "Nepal ICE-BEV-Hybrid trajectory",
+      "country_slug": "nepal"
+    },
+    {
+      "country": "Nepal",
+      "type": "share",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_20261222.png",
+      "url": "images/2026-12/nepal_20261222.png",
+      "alt": "Nepal BEV trajectory",
+      "country_slug": "nepal"
+    },
+    {
+      "country": "Nepal",
+      "type": "time",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_time_20261222.png",
+      "url": "images/2026-12/nepal_time_20261222.png",
+      "alt": "Nepal Transition time curve",
+      "country_slug": "nepal"
+    },
+    {
+      "country": "Nepal",
+      "type": "ttm_shares",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_ttm_shares_20261222.png",
+      "url": "images/2026-12/nepal_ttm_shares_20261222.png",
+      "alt": "Nepal TTM market split graph",
+      "country_slug": "nepal"
+    },
+    {
+      "country": "Nepal (3-Wheelers)",
+      "type": "ICE_BEV",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_3_wheelers_ICE_BEV_20261222.png",
+      "url": "images/2026-12/nepal_3_wheelers_ICE_BEV_20261222.png",
+      "alt": "Nepal (3-Wheelers) ICE-BEV-Hybrid trajectory",
+      "country_slug": "nepal_3_wheelers"
+    },
+    {
+      "country": "Nepal (3-Wheelers)",
+      "type": "share",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_3_wheelers_20261222.png",
+      "url": "images/2026-12/nepal_3_wheelers_20261222.png",
+      "alt": "Nepal (3-Wheelers) BEV trajectory",
+      "country_slug": "nepal_3_wheelers"
+    },
+    {
+      "country": "Nepal (3-Wheelers)",
+      "type": "time",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_3_wheelers_time_20261222.png",
+      "url": "images/2026-12/nepal_3_wheelers_time_20261222.png",
+      "alt": "Nepal (3-Wheelers) Transition time curve",
+      "country_slug": "nepal_3_wheelers"
+    },
+    {
+      "country": "Nepal (3-Wheelers)",
+      "type": "ttm_shares",
+      "period": "2026-12",
+      "date": "2026-12-22",
+      "filename": "nepal_3_wheelers_ttm_shares_20261222.png",
+      "url": "images/2026-12/nepal_3_wheelers_ttm_shares_20261222.png",
+      "alt": "Nepal (3-Wheelers) TTM market split graph",
+      "country_slug": "nepal_3_wheelers"
+    },
     {
       "country": "Bulgaria",
       "type": "ICE_BEV",

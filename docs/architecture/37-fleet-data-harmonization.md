@@ -832,7 +832,20 @@ petrol/diesel → OTHERS where the stock has no split, i.e. China). Without an
   2035, Finland's 1.2 % rises to about 1.8 %. That is the model relaxing, not a
   forecast of policy.
 
-### 7.4 Maintenance
+### 7.4 The 10 % and 15 % table
+
+The **10% and 15% electric** sub-view lists, for every country of the current
+vehicle class, the first year whose year-end stock is at least 10 % and 15 %
+battery electric ([#340](https://github.com/LeRaffl/LeRaffl-Gallery/issues/340)).
+`fleetMilestones()` takes the year from the stock record where it is there, else
+from the projection with the current settings. It stops at 2040
+(`FLEET_MILES_END`): §7.3 says why nothing later should be quoted. A country
+whose curve is missing or fails the reliability gate (`rowIsUnreliableFit()`)
+shows observed years only. The country selection does not affect the table. It
+does not test the reader's idea that charging networks take off at that point;
+that needs charging points per country and year, which the repo does not hold.
+
+### 7.5 Maintenance
 
 - `build-fleet-calibration.yml` rebuilds the JSON monthly (10th) and on any push
   that changes the stock file or the script. Deterministic, no timestamp:

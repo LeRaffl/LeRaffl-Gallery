@@ -126,21 +126,38 @@ candidates:
 
   - country: Costa Rica
     slug: costa-rica
-    verdict: no-source
-    checked: "2026-10"
+    verdict: deferred
+    checked: "2026-12"
     probed: true
-    summary: "One of Latin America's fastest EV markets (BEV about 20% of new cars in 2026) — but no monthly table by fuel is published."
+    summary: "One of Latin America's fastest EV markets (BEV about 20% of new cars in 2026) — MINAE publishes monthly BEV counts and their registration share (PDF, 2023 → October 2026), but no monthly table by fuel."
     source_name: "Registro Nacional / MINAE (environment ministry)"
-    source_url: "https://www.registronacional.go.cr/"
+    source_url: "https://www.minae.go.cr/energia/movilidad%20sostenible/Datos%20TOTALES-VEs%2041126.pdf"
     findings:
       - "The press quotes monthly BEV units and shares from Registro Nacional data, via MINAE."
       - "The Registro Nacional's statistics compendium (2025) has yearly EV plate counts only."
+      - "MINAE's «Datos TOTALES-VEs» PDF (HTTP 200 from the dev box) carries monthly BEV counts and the «% REG.» share, 2023 → October 2026 (October 2026: 932 vehicles in total, 864 of them cars, 24.46%); the tables extract cleanly with pdftotext (re-verified 2026-12-17)."
       - "MINAE's energy site does not resolve from GitHub runners and its main site answers 403; registronacional.go.cr fails TLS."
       - "The national portal datos.go.cr answers, but its catalogue has not been searched in depth."
     blockers:
-      - "No published monthly series of new registrations by fuel."
+      - "No fuel split anywhere; the PDF's share denominator is unspecified (all classes or cars only) — at best a BEV-versus-rest curve."
     would_change: "MINAE or the Registro Nacional publishing monthly new-vehicle inscriptions by fuel — a table, an open dataset, or a public dashboard whose query API can be read (as for Peru)."
     doc: "docs/architecture/14-data-source-gaps.md#-costa-rica--a-strong-curve-but-no-published-series-checked-2026-10"
+  - country: Guatemala
+    slug: guatemala
+    verdict: viable
+    checked: "2026-12"
+    probed: true
+    summary: "SAT's monthly import-registration files (ZIP → pipe-delimited text) carry an explicit fuel column — Eléctrico 272, Híbrido 1,611 in November 2026 — plus brand, line and model year; verified from a GitHub runner 2026-12-17."
+    source_name: "SAT (Superintendencia de Administración Tributaria)"
+    source_url: "https://portal.sat.gob.gt/portal/alza-e-importacion-vehiculos/"
+    findings:
+      - "Category 1683 «Alza de Importación» lists 20 monthly files, April 2025 → November 2026, the newest added 2026-12-08."
+      - "Each ZIP wraps web_alz_*.txt, pipe-delimited: Pais, Aduana, Fecha de la Poliza, HS-Code, Modelo (year), Marca, Linea, CC, Asientos, Puertas, Tonelaje, Distintivo, Tipo de Vehiculo, Tipo de Importador, Tipo Combustible."
+      - "November 2026: 66,873 rows — Gasolina 58,433, Diesel 6,096, Híbrido 1,611, Otro 460, Eléctrico 272, Gas Propano 1; MOTO dominates (40,963) and 85% of importers are OCASIONAL (private)."
+      - "SAT geo-blocks Austrian IPs (an explicit block page names the country); GitHub Actions runners (US) reach it — the fetcher must run from CI."
+      - "Imports, not a full registry: a Paraguay-style series; no new/used flag, model year gives the proxy. One hybrid bucket (PHEV not separated). Category 5030 holds the customs trade files (CIF value + duty), not registrations."
+    would_change: "Nothing — buildable now; the fetcher must run from GitHub Actions (Austrian IPs are blocked)."
+    doc: "docs/architecture/33-expansion-candidates.md#leads-re-checked-2026-12--bulgaria-guatemala-costa-rica"
 
   - country: Philippines
     slug: philippines

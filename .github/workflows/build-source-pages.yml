@@ -26,6 +26,7 @@ on:
       - 'scripts/model_card.py'      # the model-card sections of each page
       - 'scripts/flyer.py'           # sources/flyer/<slug>.html
       - 'scripts/oil_card.py'        # sources/flyer/oil_trade_social.html
+      - 'scripts/scope_words.py'     # "new cars" / "newly registered vehicles"
       - 'scripts/locator_map.py'
       - 'assets/maps/**'
       - 'reference/**'               # ACEA's EU shares on the EU brief
@@ -51,6 +52,7 @@ on:
       - 'scripts/build_source_pages.py'
       - 'scripts/model_card.py'
       - 'scripts/flyer.py'
+      - 'scripts/scope_words.py'
       - 'scripts/market_structure.py'  # brand block on the brief
       - 'scripts/social_card.py'       # social cards (sources/flyer/<slug>_social.html)
       - 'scripts/snippet_card.py'      # post-kit snippets of the brief (exported on demand)
