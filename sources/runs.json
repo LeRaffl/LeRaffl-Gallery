@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:04:15Z",
+ "generated": "2026-12-23T21:07:06Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9923,6 +9923,46 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Greece (HDV)",
+   "base": "Greece",
+   "slug": "greece_hdv",
+   "period": "2026-09",
+   "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Greece (Vans)",
+   "base": "Greece",
+   "slug": "greece_vans",
+   "period": "2026-09",
+   "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Iceland (Buses)",
+   "base": "Iceland",
+   "slug": "iceland_buses",
+   "period": "2026-09",
+   "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Iceland (HDV)",
+   "base": "Iceland",
+   "slug": "iceland_hdv",
+   "period": "2026-09",
+   "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Iceland (Vans)",
+   "base": "Iceland",
+   "slug": "iceland_vans",
+   "period": "2026-09",
+   "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Malta",
    "base": "Malta",
    "slug": "malta",
@@ -9960,6 +10000,30 @@
    "slug": "romania_vans",
    "period": "2026-09",
    "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Sweden (Buses)",
+   "base": "Sweden",
+   "slug": "sweden_buses",
+   "period": "2026-09",
+   "flag": "🇸🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Sweden (HDV)",
+   "base": "Sweden",
+   "slug": "sweden_hdv",
+   "period": "2026-09",
+   "flag": "🇸🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Sweden (Vans)",
+   "base": "Sweden",
+   "slug": "sweden_vans",
+   "period": "2026-09",
+   "flag": "🇸🇪"
   },
   {
    "date": "2026-12-23",
