@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:12:07Z",
+ "generated": "2026-12-23T21:15:08Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10051,6 +10051,30 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Poland (Buses)",
+   "base": "Poland",
+   "slug": "poland_buses",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Poland (HDV)",
+   "base": "Poland",
+   "slug": "poland_hdv",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Poland (Vans)",
+   "base": "Poland",
+   "slug": "poland_vans",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Romania (Buses)",
    "base": "Romania",
    "slug": "romania_buses",
@@ -10096,6 +10120,30 @@
    "slug": "slovakia_vans",
    "period": "2026-09",
    "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovenia (Buses)",
+   "base": "Slovenia",
+   "slug": "slovenia_buses",
+   "period": "2026-09",
+   "flag": "🇸🇮"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovenia (HDV)",
+   "base": "Slovenia",
+   "slug": "slovenia_hdv",
+   "period": "2026-09",
+   "flag": "🇸🇮"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovenia (Vans)",
+   "base": "Slovenia",
+   "slug": "slovenia_vans",
+   "period": "2026-09",
+   "flag": "🇸🇮"
   },
   {
    "date": "2026-12-23",
