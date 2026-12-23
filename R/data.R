@@ -34,6 +34,14 @@ load_country_csv <- function(path) {
   # look at `estimated` and draw those points hollow.
   df$estimated <- df$time_interval %in% "monthly_est"
   df$time_interval[df$estimated] <- "monthly"
+  # A row that reports TOTAL and no fuel at all (ACEA's commercial vehicles
+  # 2021 and 2022, before the fuel split) says nothing about the BEV share.
+  # The zero-fill below would turn it into a 0 % point in charts and fits.
+  fuels <- intersect(c("BEV", "PHEV", "EREV", "FCEV", "HEV", "MHEV", "PETROL", "DIESEL", "GAS",
+                       "CNG", "LPG", "FLEXFUEL", "ETHANOL", "OTHERS", "ICE"), names(df))
+  empty <- vapply(df[fuels], function(x) is.na(x) | trimws(as.character(x)) == "", logical(nrow(df)))
+  silent <- rowSums(!matrix(empty, nrow = nrow(df))) == 0
+  if (any(!silent)) df <- df[!silent, , drop = FALSE]
   df$year <- period_to_year(df$period)
   df$overall <- as.numeric(df$TOTAL)
 
