@@ -67,6 +67,6 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,note
 2026-06,monthly,HDV,dpshtrr.al,3,,,0,74,0,77,
 2026-07,monthly,HDV,dpshtrr.al,3,,,1,53,1,58,
 2026-08,monthly,HDV,dpshtrr.al,4,,,1,42,0,47,
-2026-09,monthly,HDV,dpshtrr.al,4,,,1,174,2,181,
+2026-09,monthly,HDV,dpshtrr.al,2,,,0,69,2,73,
 2026-10,monthly,HDV,dpshtrr.al,2,,,1,105,0,108,
 2026-11,monthly,HDV,dpshtrr.al,6,,,1,72,0,79,
