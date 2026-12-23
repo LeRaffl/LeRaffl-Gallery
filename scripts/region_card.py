@@ -918,13 +918,13 @@ _BAND_WHY_TEXT = {
 }
 
 
-def _band_half_widths(b: dict, x: float) -> tuple[float, float] | None:
+def _band_half_widths(b: dict, x: float, key: str = "ci") -> tuple[float, float] | None:
     """CI half-widths (share, 0-1) below / above the file's curve at calendar
     year x, by linear interpolation — mirror of bandHalfWidths() in
     index.html. Before the first data year the band is zero-width; past the
     last grid point the last value holds; a null node means no value there."""
     t = b.get("t") or []
-    band = b.get("ci")
+    band = b.get(key)
     fit = b.get("fit") or []
     if (len(t) < 2 or not band or len(band) < 2
             or not isinstance(band[0], list) or not isinstance(band[1], list)):
@@ -1025,35 +1025,35 @@ def group_band(rows: list[dict], weights: dict[str, float],
         return {"ok": False, "lo": [], "hi": [], "excluded": excluded,
                 "coverage": coverage, "members": len(parts)}
     single = len(parts) == 1
-    lo: list[float | None] = []
-    hi: list[float | None] = []
-    for x, c in zip(years, curve_pct):
-        if c is None or not math.isfinite(c):
-            lo.append(None)
-            hi.append(None)
-            continue
-        vlo = vhi = 0.0
-        bad = False
-        for p in inc:
-            hw = _band_half_widths(p["b"], x)
-            if hw is None:
-                bad = True
-                break
-            s = 1.0 if single else p["w"] / W
-            vlo += (s * hw[0]) ** 2
-            vhi += (s * hw[1]) ** 2
-        if bad:
-            lo.append(None)
-            hi.append(None)
-            continue
-        # z cancels: half-width = z * sqrt(sum((w/W * h/z)^2)).
-        lo.append(max(0.0, c - 100.0 * math.sqrt(vlo)))
-        hi.append(min(100.0, c + 100.0 * math.sqrt(vhi)))
+
+    def edges(key: str) -> tuple[list[float | None], list[float | None]]:
+        lo: list[float | None] = []
+        hi: list[float | None] = []
+        for x, c in zip(years, curve_pct):
+            vlo = vhi = 0.0
+            bad = c is None or not math.isfinite(c)
+            for p in inc:
+                hw = None if bad else _band_half_widths(p["b"], x, key)
+                if hw is None:
+                    bad = True
+                    break
+                s = 1.0 if single else p["w"] / W
+                vlo += (s * hw[0]) ** 2
+                vhi += (s * hw[1]) ** 2
+            # z cancels: half-width = z * sqrt(sum((w/W * h/z)^2)).
+            lo.append(None if bad else max(0.0, c - 100.0 * math.sqrt(vlo)))
+            hi.append(None if bad else min(100.0, c + 100.0 * math.sqrt(vhi)))
+        return lo, hi
+
+    lo, hi = edges("ci")
+    # Every member needs the inner levels, or the group has no fade.
+    inner = ([edges("ci50"), edges("ci80")]
+             if all(p["b"].get("ci50") and p["b"].get("ci80") for p in inc) else None)
     if not any(v is not None for v in lo):
         # Every grid point null: nothing can be shaded, so claim nothing.
         return {"ok": False, "lo": [], "hi": [], "excluded": excluded,
                 "coverage": coverage, "members": len(parts), "empty": True}
-    return {"ok": True, "lo": lo, "hi": hi, "excluded": excluded,
+    return {"ok": True, "lo": lo, "hi": hi, "inner": inner, "excluded": excluded,
             "coverage": coverage, "members": len(parts)}
 
 
@@ -1271,11 +1271,15 @@ def build_region_curve_svg(rows: list[dict], years: list[float],
             peak = max(peak, max(vis))
     band_pts = []
     if band and band.get("ok") and years:
-        band_pts = [(y, a, b) for y, a, b in zip(years, band["lo"], band["hi"])
-                    if a is not None and b is not None
-                    and start - 0.05 <= y <= end + 0.05]
+        for i, (y, a, b) in enumerate(zip(years, band["lo"], band["hi"])):
+            if a is None or b is None or not start - 0.05 <= y <= end + 0.05:
+                continue
+            levels = [*band["inner"], (band["lo"], band["hi"])] if band.get("inner") else []
+            inner_ok = levels and all(e[i] is not None for lv in levels for e in lv)
+            band_pts.append((y, a, b) + ((model[i], [lv[0][i] for lv in levels],
+                                          [lv[1][i] for lv in levels]) if inner_ok else ()))
         if band_pts:
-            peak = max(peak, max(b for _, _, b in band_pts))
+            peak = max(peak, max(p[2] for p in band_pts))
     ymax = next((float(m) for m in (20, 40, 60, 80, 100) if m >= peak * 1.1 or m == 100), 100.0)
 
     def y_of(v: float) -> float:
@@ -1299,7 +1303,7 @@ def build_region_curve_svg(rows: list[dict], years: list[float],
     # Group confidence band behind the fit (#454), split at null gaps.
     if band_pts:
         step = (years[1] - years[0]) if len(years) > 1 else 0.5
-        runs: list[list[tuple[float, float, float]]] = [[]]
+        runs: list[list[tuple]] = [[]]
         for pt in band_pts:
             if runs[-1] and pt[0] - runs[-1][-1][0] > step * 1.01:
                 runs.append([])
@@ -1307,10 +1311,7 @@ def build_region_curve_svg(rows: list[dict], years: list[float],
         for run in runs:
             if len(run) < 2:
                 continue
-            path = [f"M{x_of(run[0][0]):.1f},{y_of(run[0][2]):.1f}"]
-            path += [f"L{x_of(y):.1f},{y_of(b):.1f}" for y, _, b in run[1:]]
-            path += [f"L{x_of(y):.1f},{y_of(a):.1f}" for y, a, _ in reversed(run)]
-            parts.append(f'<path d="{" ".join(path)} Z" class="cv-ci"/>')
+            parts.append(mc.band_paths(run, x_of, y_of))
     # Now marker.
     xn = x_of(data_end)
     parts.append(f'<line class="cv-now" x1="{xn:.1f}" x2="{xn:.1f}" y1="{top}" y2="{top+plot_h}"/>')

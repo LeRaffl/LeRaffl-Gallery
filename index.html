@@ -10483,6 +10483,14 @@ const BAND_LABELS = window.__bevLang() === 'de'
   : { ci: '95% confidence band', pi: '95% prediction band', ti: '95/95 tolerance band' };
 const BAND_SHORT  = { ci: 'CI', pi: 'PI', ti: 'TI' };
 const BAND_ALPHA  = { ci: 0.22, pi: 0.16, ti: 0.11 };
+// The CI fades outwards like a normal density: darkest at the fitted curve,
+// palest at the 95 % edge. Its widths at 50, 80 and 95 % come from the file
+// (ci50, ci80, ci); between those levels they are interpolated. PI and TI, and
+// a file from before the levels existed, keep the flat area.
+const BAND_LEVELS  = [['ci50', 0.6745], ['ci80', 1.2816], ['ci', 1.96]];   // key, z
+// Paler where several bands overlap (Compare), and then in fewer steps: the
+// browser rounds each layer to 8 bits, and very pale layers shift the hue.
+const BAND_FADE    = { steps: 24, peak: 0.5, stepsOverlap: 10, peakOverlap: 0.3 };
 const BAND_DOC_URL = 'https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md';
 // Mirror of slug_country() in R/render_country.R (verified equal for every params.csv row).
 function bandSlug(country, variant){
@@ -10547,31 +10555,70 @@ async function aggregateBand(rows, weightFn, kind, years, curvePct){
   const excluded = used.filter(p => !p.b).map(p => ({ label: label(p.r), why: p.why }));
   if (!inc.length || coverage < BAND_MIN_COVERAGE) return { ok: false, excluded, coverage, members: used.length };
   const single = used.length === 1;
-  const lo = [], hi = [], text = [];
-  years.forEach((x, k) => {
-    const c = curvePct[k];
-    if (!isFinite(c)) { lo.push(null); hi.push(null); text.push(''); return; }
-    let vlo = 0, vhi = 0, bad = false;
-    for (const p of inc) {
-      const hw = bandHalfWidths(p.b, kind, x);
-      if (!hw) { bad = true; break; }
-      const s = single ? 1 : p.w / W;
-      vlo += Math.pow(s * hw.lo, 2); vhi += Math.pow(s * hw.hi, 2);
-    }
-    if (bad) { lo.push(null); hi.push(null); text.push(''); return; }
-    // Single series: the file's half-width. Group: half-width = z * sigma_agg
-    // = z * sqrt(sum((w/W * h/z)^2)) = sqrt(sum((w/W * h)^2)); the z cancels.
-    const dlo = Math.sqrt(vlo), dhi = Math.sqrt(vhi);
-    const l = Math.max(0, c - 100 * dlo), h = Math.min(100, c + 100 * dhi);
-    lo.push(l); hi.push(h); text.push(`${BAND_SHORT[kind]} ${l.toFixed(1)}–${h.toFixed(1)}%`);
-  });
-  return { ok: true, lo, hi, text, excluded, coverage, members: used.length, single };
+  const edges = key => {
+    const lo = [], hi = [];
+    years.forEach((x, k) => {
+      const c = curvePct[k];
+      let vlo = 0, vhi = 0, bad = !isFinite(c);
+      for (const p of inc) {
+        const hw = bad ? null : bandHalfWidths(p.b, key, x);
+        if (!hw) { bad = true; break; }
+        const s = single ? 1 : p.w / W;
+        vlo += Math.pow(s * hw.lo, 2); vhi += Math.pow(s * hw.hi, 2);
+      }
+      // Single series: the file's half-width. Group: half-width = z * sigma_agg
+      // = z * sqrt(sum((w/W * h/z)^2)) = sqrt(sum((w/W * h)^2)); the z cancels.
+      lo.push(bad ? null : Math.max(0, c - 100 * Math.sqrt(vlo)));
+      hi.push(bad ? null : Math.min(100, c + 100 * Math.sqrt(vhi)));
+    });
+    return { lo, hi };
+  };
+  const { lo, hi } = edges(kind);
+  // Every member needs the inner levels, or the group has no gradient.
+  const levels = kind === 'ci' && inc.every(p => p.b.ci50 && p.b.ci80)
+    ? BAND_LEVELS.map(([key, z]) => Object.assign({ z }, key === 'ci' ? { lo, hi } : edges(key))) : null;
+  const rng = (e, k) => `${e.lo[k].toFixed(1)}–${e.hi[k].toFixed(1)}%`;
+  const text = lo.map((l, k) => l == null ? ''
+    : levels ? `50% CI ${rng(levels[0], k)}<br>95% CI ${rng({ lo, hi }, k)}`
+    : `${BAND_SHORT[kind]} ${rng({ lo, hi }, k)}`);
+  return { ok: true, lo, hi, text, levels, curve: curvePct, excluded, coverage, members: used.length, single };
 }
 function bandHexToRgba(hex, a){
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || ''));
   return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})` : `rgba(46,139,87,${a})`;
 }
-// Plotly trace for a band (drawn under its curve; hover comes from the curve).
+// Edges of the CI at z standard normal units, between the file's levels.
+function bandAtZ(band, z){
+  const L = band.levels, i = Math.max(0, L.findIndex(l => z <= l.z + 1e-9));
+  const outer = L[i], inner = i ? L[i - 1] : { z: 0, lo: band.curve, hi: band.curve };
+  const f = (z - inner.z) / (outer.z - inner.z);
+  const mix = side => outer[side].map((v, k) => v == null || inner[side][k] == null ? null : inner[side][k] + f * (v - inner[side][k]));
+  return { lo: mix('lo'), hi: mix('hi') };
+}
+// Opacity of each nested layer, outermost first, so that the layers add up to
+// the density at their z: 1 - (1 - total so far)(1 - layer) = wanted total.
+function bandFadeLayers(peak){
+  const steps = peak < BAND_FADE.peak ? BAND_FADE.stepsOverlap : BAND_FADE.steps, out = [];
+  let under = 0;
+  for (let j = steps; j >= 1; j--) {
+    const z = 1.96 * j / steps, mid = 1.96 * (j - 0.5) / steps;
+    const want = peak * Math.exp(-mid * mid / 2);
+    out.push({ z, alpha: 1 - (1 - want) / (1 - under) });
+    under = want;
+  }
+  return out;
+}
+// Plotly traces for a band: one flat area, or the CI's nested layers with a
+// single legend entry.
+function bandTraces(xs, band, color, kind, extra, peak = BAND_FADE.peak){
+  if (!band.levels) return [bandTrace(xs, band, color, kind, extra)];
+  // The layers are too pale for a legend swatch: an empty trace carries it.
+  const key = Object.assign(bandTrace([], band, color, kind, extra), { x: [null], y: [null], fillcolor: bandHexToRgba(color, 0.35) });
+  return [key].concat(bandFadeLayers(peak).map(({ z, alpha }) => Object.assign(
+    bandTrace(xs, bandAtZ(band, z), color, kind, extra),
+    { fillcolor: bandHexToRgba(color, alpha.toFixed(4)), showlegend: false })));
+}
+// One flat area (drawn under its curve; hover comes from the curve).
 function bandTrace(xs, band, color, kind, extra){
   const X = [], Y = [];
   xs.forEach((x, k) => { if (band.hi[k] != null) { X.push(x); Y.push(band.hi[k]); } });
@@ -10612,8 +10659,9 @@ function bandNoteHtml(band, kind, prefix){
                                     `: Reihen mit brauchbarem Band machen nur ${Math.round(100 * (band.coverage || 0))}% des Gewichts aus (nötig sind mindestens ${Math.round(100 * BAND_MIN_COVERAGE)}%).`) : '.') +
       list + link + '</div>';
   }
+  const fade = band.levels ? bevTr(' The darker the shading, the better that path fits the data.', ' Je dunkler, desto besser passt der Verlauf zu den Daten.') : '';
   const how = band.single ? '' : bevTr(' Combined from the member countries, treated as independent (approximate).', ' Aus den Ländern der Gruppe zusammengesetzt, als unabhängig behandelt (Näherung).');
-  return `<div class="band-note">${who}${bevTr(`shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.`, `schattiert: ${BAND_LABELS[kind]} um die BEV-Kurve.`)}${how}${list}${link}</div>`;
+  return `<div class="band-note">${who}${bevTr(`shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.`, `schattiert: ${BAND_LABELS[kind]} um die BEV-Kurve.`)}${fade}${how}${list}${link}</div>`;
 }
 /* Approximate range for World / EU aggregates (method unchanged; the
    wording says "approx. range" because part (b) is a bound, not a
@@ -13565,7 +13613,7 @@ const layout = publicationLayout(
   bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where + (vLab ? ' · ' + vLab : ''),
   { sources: formatSourceLine(rows), dataPer: maxDataPer(rows) }
 );
-if (bandOn) traces.unshift(bandTrace(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
+if (bandOn) traces.unshift(...bandTraces(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
 await Plotly.newPlot('builderPlot', traces, layout, PLOTLY_PUB_CFG);
 
 const vc = vSels[0] || 'whole';
@@ -14580,7 +14628,7 @@ if (stepTraces.length){
       const rows = PARAM_ROWS.filter(r => set.has(r.country) && normalizeBase(r.variant) === vc);
       return aggregateBand(rows, weightForRowCompare, bandKind, bandGrid.model, curve.ys);
     })) : [];
-    const bandTraces = [];
+    const bandAreas = [];
     const debug = document.getElementById('compareDebug');
     if (debug && bandKind !== 'off') {
       debug.insertAdjacentHTML('beforeend', wantBands
@@ -14594,7 +14642,8 @@ if (stepTraces.length){
       const pinnedOne = pinned.has(sv);
       const band = bandsBySlot[i];
       const bandOn = !!(band && band.ok);
-      if (bandOn) bandTraces.push(bandTrace(curve.xs, band, col, bandKind, { legendgroup: 'slot' + i, showlegend: false }));
+      if (bandOn) bandAreas.push(...bandTraces(curve.xs, band, col, bandKind, { legendgroup: 'slot' + i, showlegend: false },
+        bandsBySlot.filter(b => b && b.ok).length > 1 ? BAND_FADE.peakOverlap : BAND_FADE.peak));
       traces.push({
         x: curve.xs,
         y: curve.ys,
@@ -14642,7 +14691,7 @@ if (stepTraces.length){
       layout.margin = { ...layout.margin, r: 88 };
       layout.annotations = (layout.annotations || []).concat(endAnns);
     }
-    Plotly.newPlot('comparePlot', bandTraces.concat(traces), layout, PLOTLY_PUB_CFG);
+    Plotly.newPlot('comparePlot', bandAreas.concat(traces), layout, PLOTLY_PUB_CFG);
 
     if (crowded) return;
 
@@ -17225,7 +17274,7 @@ const FAQ_DATA = [
   { tag: 'general', label: 'General', q: 'What is the shaded band around the curve in Builder and Compare?',
     answers: [
       'An <b>uncertainty band</b> around the fitted BEV curve. The dropdown <em>Uncertainty band</em> switches between three kinds, or off. Each answers a different question; all three are 95%.',
-      '<b>Confidence (CI, the default)</b> \u2014 where the <em>curve itself</em> could be. If the same transition could be re-run many times with new monthly data, the band from each re-run would contain the true curve 95 times in 100. This is the one to use for dates: a crossing year with its range.',
+      '<b>Confidence (CI, the default)</b> \u2014 where the <em>curve itself</em> could be. If the same transition could be re-run many times with new monthly data, the band from each re-run would contain the true curve 95 times in 100. This is the one to use for dates: a crossing year with its range. The shading is darkest at the fitted curve and fades to the 95% edge: the darker, the better that path fits the data. Hover the curve for the 50% and the 95% range.',
       '<b>Prediction (PI)</b> \u2014 where <em>one more month</em> could land. Wider, because a single month scatters around the curve (year-end rushes, subsidy deadlines).',
       '<b>Tolerance (TI)</b> \u2014 where <em>95% of all months</em> land, with 95% confidence. The widest of the three.',
       'All three assume the S-curve shape is right. They do not cover a policy shock or a stall that changes the shape. A fit the gallery marks as <em>Volatile curve</em> or <em>Unreliable fit</em> gets no band, and neither does a series whose data keep deviating from the curve in one direction for years (a poor fit) or one that is too short (fewer than 48 data points) — the note under the chart says which. For a group (EU, Big Markets, \u2026) the members\u2019 bands are combined as if they were independent, which is exact for one country and an approximation for groups. The bands are shown for BEV only, and in Compare only with up to three series.',
@@ -17234,7 +17283,7 @@ const FAQ_DATA = [
     qDe: 'Was ist das schattierte Band um die Kurve im Baukasten und im Vergleich?',
     answersDe: [
       'Ein <b>Unsicherheitsband</b> um die BEV-Kurve. Im Menü <em>Unsicherheitsband</em> wählst du zwischen drei Arten, oder schaltest es aus. Jede beantwortet eine andere Frage; alle drei sind 95%-Bänder.',
-      '<b>Konfidenz (CI, Standard)</b>: wo die <em>Kurve selbst</em> liegen könnte. Könnte man denselben Umstieg viele Male mit neuen Monatsdaten durchspielen, würde das Band aus jedem Durchlauf die wahre Kurve 95 von 100 Mal enthalten. Das ist das Band für Daten: ein Jahr, in dem eine Marke erreicht wird, samt Spanne.',
+      '<b>Konfidenz (CI, Standard)</b>: wo die <em>Kurve selbst</em> liegen könnte. Könnte man denselben Umstieg viele Male mit neuen Monatsdaten durchspielen, würde das Band aus jedem Durchlauf die wahre Kurve 95 von 100 Mal enthalten. Das ist das Band für Daten: ein Jahr, in dem eine Marke erreicht wird, samt Spanne. An der Kurve ist es am dunkelsten und wird bis zum 95%-Rand blasser: Je dunkler, desto besser passt der Verlauf zu den Daten. Fahr über die Kurve, dann siehst du die 50%- und die 95%-Spanne.',
       '<b>Prognose (PI)</b>: wo <em>ein weiterer Monat</em> landen könnte. Breiter, weil ein einzelner Monat um die Kurve streut (Jahresendspurt, auslaufende Förderung).',
       '<b>Toleranz (TI)</b>: wo <em>95% aller Monate</em> landen, mit 95% Sicherheit. Das breiteste der drei.',
       'Alle drei setzen voraus, dass die S-Form stimmt. Einen politischen Schock oder einen Stillstand, der die Form ändert, decken sie nicht ab. Eine Kurve, die die Galerie als <em>Kurve schwankt</em> oder <em>Kurve unsicher</em> markiert, bekommt kein Band, und auch keine Reihe, deren Daten jahrelang in eine Richtung von der Kurve abweichen (passt schlecht) oder die zu kurz ist (weniger als 48 Datenpunkte); die Notiz unter dem Diagramm sagt, was zutrifft. Für eine Gruppe (EU, Große Märkte, …) werden die Bänder der Länder so zusammengelegt, als wären sie unabhängig. Für ein Land ist das exakt, für Gruppen eine Näherung. Die Bänder gibt es nur für BEV, und im Vergleich nur bei bis zu drei Reihen.',
