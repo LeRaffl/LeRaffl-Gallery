@@ -20,7 +20,7 @@ source_links:
   note: the dashboard the history up to 2026-09 was compiled from (behind Imperva since 2026-06)
 underlying: Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi
 auth: none
-cadence: twice daily on the 3rd–20th, 04:55 and 18:55 UTC — NZTA reloads the register once a month, accurate to the end of the previous month (September 2026 was loaded on 6 October)
+cadence: daily on the 3rd–20th, 18:55 UTC — NZTA reloads the register once a month, accurate to the end of the previous month (September 2026 was loaded on 6 October)
 variants:
 - Whole
 - Vans
@@ -148,7 +148,7 @@ Archive:   data/New Zealand_legacy.csv — the pre-2026-10 series (NEW + USED, M
 Columns:   BEV, PHEV, HEV, PETROL, DIESEL, OTHERS, TOTAL (no FLEXFUEL)
 Top lists: market/new_zealand_top.json (Whole) + market/new_zealand_used_top.json (Used);
            BEV / PHEV / HEV, trailing 12 months + single months
-Schedule:  55 4,18 3-20 * *   (self-throttling; a no-op costs no HTTP request)
+Schedule:  55 18 3-20 * *   (self-throttling; a no-op costs no HTTP request)
 ```
 
 ## 1. Why this source

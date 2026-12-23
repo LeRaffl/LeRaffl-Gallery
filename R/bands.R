@@ -11,7 +11,8 @@
 #                   that near the fit it equals the inverse-Hessian sandwich
 #                   with AR(2)-prewhitened scores (correlated months do not make
 #                   it too narrow), while far from the fit the real RSS surface
-#                   decides (no flare where the curve is flat near 0 %).
+#                   decides (no flare where the curve is flat near 0 %). The
+#                   same at 50 % and 80 % (ci50, ci80) for the shading.
 #   PI  (95 %)      where one more month lands. The CI's uncertainty for the
 #                   line combined with the EMPIRICAL distribution of monthly
 #                   deviations (real tails, no normal assumption).
@@ -24,6 +25,7 @@
 # the frontend uses (index.html, "CALENDAR-YEAR FIX").
 
 BANDS_LEVEL      <- 0.95   # CI and PI level
+BANDS_CI_INNER   <- c(0.5, 0.8)  # further CI levels, keys ci50 / ci80
 BANDS_TI_CONTENT <- 0.95   # TI: share of months covered
 BANDS_TI_CONF    <- 0.95   # TI: confidence in that coverage
 BANDS_BOOT       <- 200L   # TI bootstrap histories
@@ -86,11 +88,11 @@ BANDS_MAX_PERSIST <- 0.9
 # equals the robust (prewhitened) Wald band; far from it the true RSS surface
 # decides, which is what keeps the band from flaring where the curve is flat
 # near 0 % (the observed months there rule out large shares).
-.bands_profile <- function(theta, z, y, w, cv, zt) {
+.bands_profile <- function(theta, z, y, w, cv, zt, level = BANDS_LEVEL) {
   ws <- w / mean(w)                                        # same scaling as B
   rss <- function(a, k) sum(((y - (1 - exp(-exp(a) * z^k))) * ws)^2)
   r0 <- rss(theta[1], theta[2]); lk0 <- log(theta[2])
-  z2 <- qnorm(1 - (1 - BANDS_LEVEL) / 2)^2
+  z2 <- qnorm(1 - (1 - level) / 2)^2
   lo <- hi <- numeric(length(zt))
   for (i in seq_along(zt)) {
     L <- log(zt[i]); g <- c(1, L)
@@ -166,6 +168,12 @@ compute_bands <- function(df, fit) {
   eta_hat <- theta[1] + theta[2] * log(zg)
   eta_lo <- pr$lo[seq_along(zg)]; eta_hi <- pr$hi[seq_along(zg)]
   ci_lo <- f(eta_lo); ci_hi <- f(eta_hi)
+  # The CI at the inner levels. Each level needs its own profile: scaling the
+  # 95 % edges by the normal quantiles is off by 10-20 points where the RSS
+  # surface is far from quadratic (Bulgaria, Croatia; doc 44 section 3).
+  inner <- lapply(BANDS_CI_INNER, function(l)
+    .bands_profile(theta, z, y, w, cv, z_x, level = l))
+  names(inner) <- paste0("ci", 100 * BANDS_CI_INNER)
   # The PI draws the line from a split normal with the CI's own edges.
   se_lo <- pmax(eta_hat - eta_lo, 0) / q; se_hi <- pmax(eta_hi - eta_hat, 0) / q
 
@@ -219,13 +227,16 @@ compute_bands <- function(df, fit) {
   calf <- seq(cal0, 2100, by = 1 / 12); zf <- calf - 1 - origin
   kf <- zf > 0; calf <- calf[kf]; zf <- zf[kf]
   Sf <- .bands_S(theta, zf)
-  lf <- f(approx(cal_x, pr$lo, xout = calf, rule = 2)$y)
-  hf <- f(approx(cal_x, pr$hi, xout = calf, rule = 2)$y)
-  crossing <- lapply(c(0.1, 0.2, 0.5, 0.8, 0.9), function(p) list(
-    share = p, fit = .bands_cross(calf, Sf, p),
-    ci = c(.bands_cross(calf, hf, p), .bands_cross(calf, lf, p))))
+  fine <- lapply(c(list(ci = pr), inner), function(e) list(
+    lo = f(approx(cal_x, e$lo, xout = calf, rule = 2)$y),
+    hi = f(approx(cal_x, e$hi, xout = calf, rule = 2)$y)))
+  crossing <- lapply(c(0.1, 0.2, 0.5, 0.8, 0.9), function(p) c(
+    list(share = p, fit = .bands_cross(calf, Sf, p)),
+    lapply(fine, function(e) c(.bands_cross(calf, e$hi, p), .bands_cross(calf, e$lo, p)))))
+  ci_inner <- lapply(inner, function(e)
+    list(pmax(f(e$lo[seq_along(zg)]), ci_lo), pmin(f(e$hi[seq_along(zg)]), ci_hi)))
 
-  list(t = cal, fit = fitg, ci = list(ci_lo, ci_hi), pi = list(pi_lo, pi_hi),
+  list(t = cal, fit = fitg, ci = list(ci_lo, ci_hi), ci_inner = ci_inner, pi = list(pi_lo, pi_hi),
        ti = list(ti_lo, ti_hi), crossing = crossing, persistence = cv$persistence,
        n = nrow(d), boot_ok = sum(ok), v1 = v1, v2 = v2, t0 = t0,
        usable = nrow(d) >= BANDS_MIN_ROWS && cv$persistence < BANDS_MAX_PERSIST,
@@ -242,15 +253,20 @@ compute_bands <- function(df, fit) {
 
 write_bands_json <- function(path, b, country, variant, data_per) {
   if (is.null(b)) return(invisible(FALSE))
-  cr <- vapply(b$crossing, function(c) sprintf('{"share":%s,"fit":%s,"ci":[%s,%s]}',
-               .json_num(c$share, 2), trimws(.json_num(c$fit, 4)),
-               trimws(.json_num(c$ci[1], 4)), trimws(.json_num(c$ci[2], 4))), character(1))
+  ci_keys <- c("ci", names(b$ci_inner))
+  cr <- vapply(b$crossing, function(c) paste0(
+    '{"share":', trimws(.json_num(c$share, 2)), ',"fit":', trimws(.json_num(c$fit, 4)),
+    paste(sprintf(',"%s":%s', ci_keys, vapply(c[ci_keys], .json_arr, character(1), digits = 4)),
+          collapse = ""), '}'), character(1))
+  inner <- vapply(names(b$ci_inner), function(k) paste0(
+    ',"', k, '":[', .json_arr(b$ci_inner[[k]][[1]]), ',', .json_arr(b$ci_inner[[k]][[2]]), ']'),
+    character(1))
   body <- paste0(
     '{"schema":', BANDS_SCHEMA,
     ',"country":', .json_str(country), ',"variant":', .json_str(variant),
     ',"data_per":', .json_str(data_per),
     ',"method":{"doc":"docs/architecture/44-uncertainty-bands.md",',
-    '"ci":{"level":', BANDS_LEVEL, ',"kind":"profile likelihood calibrated to the inverse-Hessian sandwich with AR(2)-prewhitened scores","pointwise":true},',
+    '"ci":{"level":', BANDS_LEVEL, ',"inner_levels":', .json_arr(BANDS_CI_INNER), ',"kind":"profile likelihood calibrated to the inverse-Hessian sandwich with AR(2)-prewhitened scores","pointwise":true},',
     '"pi":{"level":', BANDS_LEVEL, ',"kind":"CI line uncertainty + empirical monthly deviations","reference":"one row of the series cadence"},',
     '"ti":{"content":', BANDS_TI_CONTENT, ',"confidence":', BANDS_TI_CONF,
     ',"kind":"block bootstrap","histories":', b$boot_ok, ',"block":', BANDS_BLOCK, '}},',
@@ -262,7 +278,7 @@ write_bands_json <- function(path, b, country, variant, data_per) {
     '"persistence":', trimws(.json_num(b$persistence, 3)), ',"rows":', b$n,
     ',"time":"calendar decimal year","t":', .json_arr(b$t, 4),
     ',"fit":', .json_arr(b$fit),
-    ',"ci":[', .json_arr(b$ci[[1]]), ',', .json_arr(b$ci[[2]]), ']',
+    ',"ci":[', .json_arr(b$ci[[1]]), ',', .json_arr(b$ci[[2]]), ']', paste(inner, collapse = ""),
     ',"pi":[', .json_arr(b$pi[[1]]), ',', .json_arr(b$pi[[2]]), ']',
     ',"ti":[', .json_arr(b$ti[[1]]), ',', .json_arr(b$ti[[2]]), ']',
     ',"crossing":[', paste(cr, collapse = ","), ']}\n')

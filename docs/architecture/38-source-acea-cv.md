@@ -310,6 +310,19 @@ via the environment's proxy status), so no further historical years were fetched
 `https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf`, not the local upload path used
 to parse it.
 
+These TOTAL-only rows carry no information about the electric share. `load_country_csv()`
+(`R/data.R`) leaves them out of charts and fits; before 2026-12 they entered both as 0 %.
+
+The curve then starts with the first year that has a share (2022), as for every other series.
+Keeping 2021 as the start was tried and dropped: over the 45 affected series it fits the real
+quarters no better on the whole, and Bulgaria's HDV and Buses, whose first split is from 2025, ended in a
+step to 100 %.
+
+With 19 or so quarters left, many of these curves are not settled. The usual gate handles that
+(`fitReliability()`, [doc 61](61-tag-system.md)): in December 2026, 15 of them, among them the
+vans of Germany and France, moved from the rankings to *Volatile curve* / *Unreliable fit*. They
+come back by themselves once new quarters stop moving the 80 % year by decades.
+
 The 2023-2025 gap (and everything before 2021) is **not** backfilled from this session. This
 repo also holds one Q1-Q3-2024 and one H1-2026 sample PDF (both new-era, fuel-split) — they
 were used to validate the new-era parser and the quarterly-delta reconstruction logic

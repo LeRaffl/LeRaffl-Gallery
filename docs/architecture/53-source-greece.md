@@ -24,7 +24,7 @@ source_links:
   note: relays SEAA's figures including the counted hybrid / petrol / diesel split, which replaces the derived one about a week after SEAA
 underlying: ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)
 auth: none
-cadence: twice daily from the 8th to the end of the month — the press release comes out around the 10th–24th, the statistics files around the 15th–21st
+cadence: daily from the 8th to the end of the month, 11:55 UTC — the press release comes out around the 10th–24th, the statistics files around the 15th–21st
 variants:
 - Whole
 variant_notes:
@@ -272,7 +272,7 @@ The step summary of each run lists the months written with their files and check
 
 | | |
 |---|---|
-| Schedule | `55 11,17 8-31 * *` (14:55 / 20:55 Athens) |
+| Schedule | `55 11 8-31 * *` (13:55 Athens in winter, 14:55 in summer) |
 | Dispatch inputs | `period` (one month), `backfill` (every month from 2022-01 still missing, ACEA or provisional; with `force`: all), `force` |
 | Commits | `data/Greece.csv`, `market/greece_top.json`, `market/greece_months.json` — `chore: update Greece data from SEAA` |
 | Render | `render-country.yml` with `country=Greece`, `variants=Whole` |

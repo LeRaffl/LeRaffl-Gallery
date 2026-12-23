@@ -7,7 +7,7 @@ source_name: SIMI motorstats — passenger registrations
 source_url: https://stats.simi.ie/filter/passenger
 underlying: SIMI — Society of the Irish Motor Industry
 auth: none
-cadence: twice-daily cron, 1st–5th of the month
+cadence: twice daily on the 1st–5th (04:00 and 13:00 UTC), once daily to the 12th
 variants:
 - Whole
 - Vans
@@ -274,10 +274,12 @@ silently drops the plot.
 
 ## 7. Schedule and idempotency
 
-`fetch-ireland.yml` runs **twice daily on the 1st–5th** (`cron: '0 4 1-5 * *'`
-and `'0 13 1-5 * *'`). SIMI publishes the new month very early — usually on the
-1st — so we poll early and often within that window; the early-exit makes runs
-no-ops once the previous month is in the CSV.
+`fetch-ireland.yml` runs **twice daily on the 1st–5th and once daily to the
+12th** (`cron: '0 4 1-12 * *'` and `'0 13 1-5 * *'`). SIMI publishes the new
+month very early, usually on the 1st, so we poll early and often within that
+window; the early-exit makes runs no-ops once the previous month is in the CSV.
+The days to the 12th cover a late month: in November 2026 SIMI showed its
+`/updating` page through the whole 1st–5th.
 
 Each active run re-fetches a **trailing window** of recent months
 (`--months`, default 4) and upserts, so SIMI's routine revisions of recent

@@ -25,6 +25,8 @@ on:
       - 'scripts/build_source_pages.py'
       - 'scripts/model_card.py'      # the model-card sections of each page
       - 'scripts/flyer.py'           # sources/flyer/<slug>.html
+      - 'scripts/oil_card.py'        # sources/flyer/oil_trade_social.html
+      - 'scripts/scope_words.py'     # "new cars" / "newly registered vehicles"
       - 'scripts/locator_map.py'
       - 'assets/maps/**'
       - 'reference/**'               # ACEA's EU shares on the EU brief
@@ -50,11 +52,13 @@ on:
       - 'scripts/build_source_pages.py'
       - 'scripts/model_card.py'
       - 'scripts/flyer.py'
+      - 'scripts/scope_words.py'
       - 'scripts/market_structure.py'  # brand block on the brief
       - 'scripts/social_card.py'       # social cards (sources/flyer/<slug>_social.html)
       - 'scripts/snippet_card.py'      # post-kit snippets of the brief (exported on demand)
       - 'scripts/export_post_kit.py'
       - 'scripts/region_card.py'       # region briefs (sources/flyer/<slug>.html)
+      - 'scripts/oil_card.py'          # sources/flyer/oil_trade_social.html
       - 'scripts/locator_map.py'       # locator map on briefs and cards
       - 'assets/maps/**'
       - 'reference/**'                 # ACEA's EU shares on the EU brief
@@ -141,7 +145,7 @@ jobs:
       # region_card.ACEA_MAX_LAG months (reference/SOURCES.md).
       - name: Region brief tests
         if: github.event_name == 'pull_request'
-        run: cd scripts && python3 test_region_card.py
+        run: cd scripts && python3 test_region_card.py && python3 test_oil_card.py
 
       # assets/theme.css is generated from index.html's :root block (#221), so
       # a palette change there must not leave the standalone pages behind.

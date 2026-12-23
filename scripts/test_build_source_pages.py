@@ -6,6 +6,7 @@ scripts/build_source_pages.py). No network, writes nothing to the repo.
     python scripts/test_build_source_pages.py
 """
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -465,6 +466,17 @@ def test_flyer_offers_pdf_and_png_export():
     assert "s=vw>=w-20?1:vw/w" in social and "z.style.transform" in social
     assert "Save as PDF" not in social
     assert "downloadSocialPng" in js and '".sc-png"' in js and "scale: 1" in js
+
+
+def test_flyer_qr_is_big_enough_to_scan_from_a_monitor():
+    """#580: 68 px, shrunk further by fitIn(), could not be scanned."""
+    src = (Path(flyer.__file__)).read_text(encoding="utf-8")
+    size = int(re.search(r"build_qr\(flyer_url, size=(\d+)\)", src).group(1))
+    side = int(re.search(r'viewBox="0 0 (\d+) ', flyer.build_qr(
+        "https://leraffl.github.io/LeRaffl-Gallery/sources/flyer/new-zealand.html")).group(1))
+    # fitIn() goes down to about 0.66 on the fullest sheets.
+    assert size * 0.66 / side >= 2, f"{size * 0.66 / side:.2f} px per module"
+    assert "grid-row:1/4" in flyer.FLYER_CSS          # beside the footer, not on top of it
 
 
 def test_flyer_qr_compare_and_fractions():

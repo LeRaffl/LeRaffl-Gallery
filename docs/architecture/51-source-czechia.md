@@ -21,7 +21,7 @@ source_links:
   note: replaces the register's passenger-car row with SDA's official fuel split three weeks later
 underlying: RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 auth: none
-cadence: twice daily on the 1st–8th — the extract is regenerated on the 1st; one real run a month streams the whole file (one to two hours), every other run reads only the response headers
+cadence: twice daily on the 1st–8th, once daily to the 20th — the extract is regenerated on the 1st; one real run a month streams the whole file (one to two hours), every other run reads only the response headers
 variants:
 - Whole
 - Used

@@ -21,7 +21,7 @@ source_links:
   note: the Whole history before 2024 and the counted PHEV/HEV split from 2024
 underlying: Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra
 auth: none
-cadence: twice daily (06:35 and 12:35 UTC); Regitra posts the year file for a month in the first ten days of the next one (August 2026 was up on 9 September) and restates the year on every update
+cadence: daily, 06:35 UTC; Regitra posts the year file for a month in the first ten days of the next one (August 2026 was up on 9 September) and restates the year on every update
 variants:
 - Whole
 - Used
@@ -333,7 +333,7 @@ The brand tables are written only when a new snapshot is read, and their scope c
 
 ## 8. Operations and debugging
 
-* **Cron** `35 6,12 * * *` (UTC). A run makes no HTTP request when the target month (last
+* **Cron** `35 6 * * *` (UTC). A run makes no HTTP request when the target month (last
   month) is a final Regitra row in both CSVs and no provisional row is left (only Whole
   rows can be provisional).
 * **Dispatch inputs:** `variant` (all / Whole / Used), `period` (YYYY-MM), `backfill`
