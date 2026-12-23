@@ -462,6 +462,126 @@
       "country_slug": "croatia_vans"
     },
     {
+      "country": "Cyprus (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/cyprus_buses_ICE_BEV_20261223.png",
+      "alt": "Cyprus (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "cyprus_buses"
+    },
+    {
+      "country": "Cyprus (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_buses_20261223.png",
+      "url": "images/2026-09/cyprus_buses_20261223.png",
+      "alt": "Cyprus (Buses) BEV trajectory",
+      "country_slug": "cyprus_buses"
+    },
+    {
+      "country": "Cyprus (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_buses_time_20261223.png",
+      "url": "images/2026-09/cyprus_buses_time_20261223.png",
+      "alt": "Cyprus (Buses) Transition time curve",
+      "country_slug": "cyprus_buses"
+    },
+    {
+      "country": "Cyprus (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/cyprus_buses_ttm_shares_20261223.png",
+      "alt": "Cyprus (Buses) TTM market split graph",
+      "country_slug": "cyprus_buses"
+    },
+    {
+      "country": "Cyprus (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/cyprus_hdv_ICE_BEV_20261223.png",
+      "alt": "Cyprus (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "cyprus_hdv"
+    },
+    {
+      "country": "Cyprus (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_hdv_20261223.png",
+      "url": "images/2026-09/cyprus_hdv_20261223.png",
+      "alt": "Cyprus (HDV) BEV trajectory",
+      "country_slug": "cyprus_hdv"
+    },
+    {
+      "country": "Cyprus (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_hdv_time_20261223.png",
+      "url": "images/2026-09/cyprus_hdv_time_20261223.png",
+      "alt": "Cyprus (HDV) Transition time curve",
+      "country_slug": "cyprus_hdv"
+    },
+    {
+      "country": "Cyprus (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/cyprus_hdv_ttm_shares_20261223.png",
+      "alt": "Cyprus (HDV) TTM market split graph",
+      "country_slug": "cyprus_hdv"
+    },
+    {
+      "country": "Cyprus (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/cyprus_vans_ICE_BEV_20261223.png",
+      "alt": "Cyprus (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "cyprus_vans"
+    },
+    {
+      "country": "Cyprus (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_vans_20261223.png",
+      "url": "images/2026-09/cyprus_vans_20261223.png",
+      "alt": "Cyprus (Vans) BEV trajectory",
+      "country_slug": "cyprus_vans"
+    },
+    {
+      "country": "Cyprus (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_vans_time_20261223.png",
+      "url": "images/2026-09/cyprus_vans_time_20261223.png",
+      "alt": "Cyprus (Vans) Transition time curve",
+      "country_slug": "cyprus_vans"
+    },
+    {
+      "country": "Cyprus (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "cyprus_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/cyprus_vans_ttm_shares_20261223.png",
+      "alt": "Cyprus (Vans) TTM market split graph",
+      "country_slug": "cyprus_vans"
+    },
+    {
       "country": "France (Buses)",
       "type": "ICE_BEV",
       "period": "2026-09",
