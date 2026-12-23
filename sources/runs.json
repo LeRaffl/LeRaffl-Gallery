@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:51:59Z",
+ "generated": "2026-12-23T21:00:31Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9832,6 +9832,102 @@
    "slug": "albania_hdv",
    "period": "2026-11",
    "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Bulgaria (HDV)",
+   "base": "Bulgaria",
+   "slug": "bulgaria_hdv",
+   "period": "2026-09",
+   "flag": "🇧🇬"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Bulgaria (Vans)",
+   "base": "Bulgaria",
+   "slug": "bulgaria_vans",
+   "period": "2026-09",
+   "flag": "🇧🇬"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Germany",
+   "base": "Germany",
+   "slug": "germany",
+   "period": "2026-11",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Germany (Buses)",
+   "base": "Germany",
+   "slug": "germany_buses",
+   "period": "2026-09",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Germany (HDV)",
+   "base": "Germany",
+   "slug": "germany_hdv",
+   "period": "2026-09",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Germany (Vans)",
+   "base": "Germany",
+   "slug": "germany_vans",
+   "period": "2026-09",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Malta",
+   "base": "Malta",
+   "slug": "malta",
+   "period": "2026-11",
+   "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Malta (Buses)",
+   "base": "Malta",
+   "slug": "malta_buses",
+   "period": "2026-09",
+   "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Uruguay",
+   "base": "Uruguay",
+   "slug": "uruguay",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Uruguay (Buses)",
+   "base": "Uruguay",
+   "slug": "uruguay_buses",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Uruguay (HDV)",
+   "base": "Uruguay",
+   "slug": "uruguay_hdv",
+   "period": "2026-11",
+   "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Uruguay (Vans)",
+   "base": "Uruguay",
+   "slug": "uruguay_vans",
+   "period": "2026-11",
+   "flag": "🇺🇾"
   }
  ]
 }
