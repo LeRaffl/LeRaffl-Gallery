@@ -1,7 +1,68 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T14:35:37Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Figures revised",
+   "detail": "4 periods",
+   "variants": [],
+   "source": "dpshtrr.al",
+   "commit": "89f95adf5380"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "2026-12-22T15:20:37Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Nepal",
+   "flag": "🇳🇵",
+   "slug": "nepal",
+   "headline": "Dec 2026 data",
+   "detail": "Cars, 3-Wheelers",
+   "variants": [
+    "Whole",
+    "3-Wheelers"
+   ],
+   "source": "customs.gov.np (FTS)",
+   "commit": "a05ab3d2bd64"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "2026-12-22T14:46:03Z",
+   "type": "data",
+   "kind": "revised",
+   "country": "Albania",
+   "flag": "🇦🇱",
+   "slug": "albania",
+   "headline": "Figures revised",
+   "detail": "4 periods",
+   "variants": [],
+   "source": "dpshtrr.al",
+   "commit": "c0261944ce66"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "2026-12-22T14:33:46Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Lithuania",
+   "flag": "🇱🇹",
+   "slug": "lithuania",
+   "headline": "Nov 2026 data",
+   "detail": "Used · 2 earlier periods revised",
+   "variants": [
+    "Used"
+   ],
+   "source": "Regitra",
+   "commit": "245dffded90e"
+  },
   {
    "date": "2026-12-22",
    "time": "2026-12-22T07:52:28Z",
@@ -1113,54 +1174,6 @@
    "pr": 535,
    "prs": [
     535
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:38Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Opened the Charts tab on each country's latest New-Car BEV trajectory.",
-   "title": "Default Charts to New Cars and the BEV curve",
-   "pr": 536,
-   "prs": [
-    536
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:32Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Charts and ranking tables now carry a citation line with a copy button.",
-   "title": "Add a citation line under charts and ranking tables",
-   "pr": 537,
-   "prs": [
-    537
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:26Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Shares can now be exported as flyer-style social cards.",
-   "title": "Export Shares as 1080×1350 flyer-style social cards",
-   "pr": 538,
-   "prs": [
-    538
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:07Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Shares rows now show cited policy context where an official source exists.",
-   "title": "Add a cited policy-context slot on Shares",
-   "pr": 541,
-   "prs": [
-    541
    ]
   }
  ]
