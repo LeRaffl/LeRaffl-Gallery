@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:32:47Z",
+ "generated": "2026-12-23T21:35:48Z",
  "today": "2026-12-23",
  "countries": [
   {
@@ -3415,7 +3415,7 @@
     ],
     "workflow": ".github/workflows/fetch-portugal.yml"
    },
-   "last_render": "2026-12-01",
+   "last_render": "2026-12-23",
    "flag": "🇵🇹",
    "variants": [
     {

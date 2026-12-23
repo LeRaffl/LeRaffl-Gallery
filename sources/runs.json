@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:32:47Z",
+ "generated": "2026-12-23T21:35:48Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10112,6 +10112,14 @@
    "slug": "poland_vans",
    "period": "2026-11",
    "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Portugal (HDV)",
+   "base": "Portugal",
+   "slug": "portugal_hdv",
+   "period": "2026-11",
+   "flag": "🇵🇹"
   },
   {
    "date": "2026-12-23",
