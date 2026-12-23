@@ -109,4 +109,13 @@ check("empty Clear all hooks the shared clearAll / __fxClearAll",
       "window.__fxClearAll = clearAll" in H
       and "emptyClear.addEventListener('click', clearAll)" in H)
 
+# --- 19. Phone width (375 px) ---
+check("World Map class buttons wrap instead of widening the page",
+      "flex-wrap:wrap" in H.split("\n.wm-seg{")[1].split("}")[0]
+      and "white-space:nowrap" in H.split("\n.wm-var{")[1].split("}")[0])
+check("Time Interval axis: every label on its own year, one per decade",
+      "axisHtml(10)" in H and "axisHtml(5)" not in H
+      and "left:clamp(" in H.split(".speed-axis span{")[1].split("}")[0]
+      and ".speed-axis .is-end" not in H)
+
 sys.exit(1 if fails else 0)

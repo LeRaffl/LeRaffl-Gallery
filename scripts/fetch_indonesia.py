@@ -36,9 +36,7 @@ The PDF is an Excel paste-up: A3 pages (~1.56 pt font, seven per-model
 sheets). Early 2026 editions were three pages; from Jan-Okt 2026 the same
 sheets are packed onto two pages and some columns shift right. Structure is
 validated against the printed section-total rows, so any format drift fails
-loudly (the "Wholesales 2026" Jan-Nov edition of December 2026 has no
-per-sheet "<SECTION> `JAN-XXX YYYY" title rows at all and is not parsed yet;
-the error then lists the title-like rows it did find):
+loudly:
 
     1. SEDAN TYPE SALES               → Whole (passenger cars)
     2. 4X2 TYPE SALES                 → Whole
@@ -47,6 +45,14 @@ the error then lists the title-like rows it did find):
     5. PICK UP/TRUCK SALES            → Pickups (GVW < 5 t) / HDV (≥ 5 t)
     6. DOUBLE CABIN SALES             → Pickups
     7. AFFORDABLE ENERGY SAVING CARS  → Whole (LCGC)
+
+From the Jan-Nov 2026 edition the seven sheets are gone: the file is one
+continuous list titled "Wholesales 2026", with 19 numbered blocks ("4 4X2 TYPE
+CC <= 1.500 (G/D)" ... "19 AFFORDABLE ENERGY SAVING CARS 4X2") that run across
+page breaks. parse_flat() reads that layout and maps the blocks onto the same
+seven sections; everything after it is shared. The covered months are no longer
+printed, so they are read from the DOMESTIC SALES TOTAL row and checked against
+the portal title.
 
 "Whole" = GAIKINDO's own PASSENGER CAR definition (sedan, 4x2, 4x4, KBM
 Hemat Energi & Terjangkau) — the same scope robbieandrew.github.io used for
@@ -72,6 +78,7 @@ Validation (hard failure on any mismatch):
   * per section × month: sum of model rows == printed "<SECTION> SALES TOTAL"
   * PASSENGER CAR / COMMERCIAL VEHICLE / DOMESTIC summary rows == aggregates
   * Pickups + HDV == PICK UP/TRUCK section total
+  * single-list layout only: every numbered block == its own TOTAL row
 
 CSV layout
 ----------
@@ -161,6 +168,20 @@ SUMMARY_RE = re.compile(
     r"^(PASSENGER CAR|COMMERCIAL VEHICLE|DOMESTIC)\s+(?:VEHICLE\s+)?SALES\s+TOTAL\b"
 )
 
+# Single-list layout (from the Jan-Nov 2026 edition): one document title and
+# numbered blocks instead of titled sheets.
+FLAT_TITLE_RE = re.compile(r"^Wholesales\s+(\d{4})$", re.I)
+FLAT_BLOCK_RE = re.compile(r"^(\d{1,2})\s+(.+)$")
+FLAT_SECTIONS = [
+    (re.compile(r"^AFFORDABLE\s+ENERGY"), "LCGC"),
+    (re.compile(r"^(PICK\s*UP|TRUCK)\s+GVW"), "PU_TRUCK"),
+    (re.compile(r"^DOUBLE\s+CABIN"), "DOUBLE_CABIN"),
+    (re.compile(r"^SEDAN\s+TYPE"), "SEDAN"),
+    (re.compile(r"^4\s*X\s*4\s+TYPE"), "4X4"),
+    (re.compile(r"^4\s*X\s*2\s+TYPE"), "4X2"),
+    (re.compile(r"^BUS\s+GVW"), "BUS"),
+]
+
 # ---------------------------------------------------------------- PDF parsing
 
 
@@ -192,7 +213,8 @@ def parse_cell(tokens):
     Alphabetic tokens are dropped first: on the tighter Jan-Okt 2026 layout
     the ORIGIN value (e.g. "South Korea") can overflow into the January
     band and would otherwise make a valid number unparseable. Parenthetical
-    figures are GAIKINDO's notation for negatives — '( 1)' or '(1)' is -1.
+    figures are GAIKINDO's notation for negatives — '( 1)' or '(1)' is -1; the
+    single-list layout prints them as '-1' in one token instead.
     Split numbers ('3 00' = 300) are still reassembled after the filter.
     """
     kept = [t for t in tokens if not re.search(r"[A-Za-z]", t)]
@@ -202,6 +224,8 @@ def parse_cell(tokens):
     m = re.fullmatch(r"\(\s*(\d+)\s*\)", joined)
     if m:
         return -int(m.group(1))
+    if "-" not in kept and re.fullmatch(r"-\d+", joined):
+        return int(joined)
     if not re.fullmatch(r"\d+", joined):
         return None
     return int(joined)
@@ -274,6 +298,7 @@ class ParsedPdf:
         # re-attachable orphan — printed when their section fails validation
         self.skipped = defaultdict(list)
         self.untitled = []       # numeric rows on a page above its first sheet title
+        self.layout_errors = []  # single-list layout: block-level failures for validate()
 
 
 def process_region(rows, key, parsed):
@@ -457,35 +482,197 @@ def segment_pu_truck(rows, fuel_rows, cumulative_tops, parsed):
         parsed.pu_segments.append((label, months, categories))
 
 
+def flat_section(label):
+    """Section key for a numbered block label of the single-list layout."""
+    for pat, key in FLAT_SECTIONS:
+        if pat.search(label.upper()):
+            return key
+    return None
+
+
+def header_x(rows, hdr_top, text):
+    """Left edge of a word in the column header block, or None."""
+    for r in rows:
+        if abs(r["top"] - hdr_top) <= 4:
+            for w in r["words"]:
+                if w["text"] == text:
+                    return w["x0"]
+    return None
+
+
+def fuel_token(row_words, fuel_cx, parsed):
+    """CSV fuel column for a model row, or None when the cell is empty."""
+    for w in row_words:
+        if abs((w["x0"] + w["x1"]) / 2 - fuel_cx) >= 4:
+            continue
+        if re.fullmatch(r"[A-Z]{1,5}", w["text"]):
+            if w["text"] not in FUEL_COLUMN:
+                parsed.unknown_fuels[w["text"]] += 1
+            return FUEL_COLUMN.get(w["text"], "OTHERS")
+        if w["text"] in ("-", "0"):      # spec cell left blank by GAIKINDO
+            parsed.unknown_fuels[w["text"]] += 1
+            return "OTHERS"
+    return None
+
+
+def parse_flat(pages, year, parsed):
+    """Single-list layout: numbered blocks that run across page breaks.
+
+    `pages` is one list of clustered rows per page. Fills the same fields as
+    process_region(), so validate() and build_series() do not care which layout
+    a file came in. Every row that carries month figures has to be a model row
+    in a known block, a printed total or a cumulative row; anything else is an
+    error, as is a block that misses its own TOTAL row.
+    """
+    err = parsed.layout_errors
+    block = 0            # number of the current block
+    key = label = None
+    open_block = None    # (months {mi: {fuel: units}}, categories) until its TOTAL
+
+    for page_no, rows in enumerate(pages, 1):
+        bands, hdr_top = find_month_bands(rows)
+        fuel_cx = find_fuel_x(rows)
+        label_x = header_x(rows, hdr_top, "CATEGORY") if bands else None
+        if bands is None or fuel_cx is None or label_x is None:
+            err.append(f"page {page_no}: column header incomplete (months "
+                       f"{bands is not None}, FUEL {fuel_cx is not None}, "
+                       f"CATEGORY {label_x is not None})")
+            continue
+        for r in rows:
+            if r["top"] <= hdr_top + 2.5:
+                continue
+            # the share columns right of DEC reach into its band
+            words = [w for w in r["words"] if "%" not in w["text"]]
+            vals = month_values(words, bands)
+            left = " ".join(w["text"] for w in words if w["x1"] < bands[0][0])
+            where = f"page {page_no}, y={r['top']:.0f}"
+
+            m = SUMMARY_RE.match(left)
+            if m:
+                if any(vals):
+                    parsed.summary[m.group(1)] = [cell_or_zero(v) for v in vals]
+                continue
+            if re.match(r"(CUMULATIVE|GRAND TOTAL)\b", left, re.I) \
+                    or re.search(r"\bSALES\s+CUMULATIVE$", left):
+                continue
+            m = re.match(r"TOTAL\b\s*(.*)$", left)
+            if m:
+                printed = [cell_or_zero(v) for v in vals]
+                if m.group(1):           # "TOTAL SEDAN TYPE": section total
+                    name = m.group(1)
+                    # "TOTAL PICK UP" and "TOTAL TRUCK" together are PU_TRUCK
+                    sec = flat_section(name) or flat_section(f"{name} GVW")
+                    if sec is None:
+                        err.append(f"{where}: unknown section total {mask_figures(name)!r}")
+                        continue
+                    so_far = parsed.printed.get(sec, [0] * 12)
+                    parsed.printed[sec] = [a + b for a, b in zip(so_far, printed)]
+                elif open_block is None:
+                    err.append(f"{where}: TOTAL row without an open block")
+                else:
+                    months, cats = open_block
+                    for mi, want in enumerate(printed, 1):
+                        got = sum(months[mi].values())
+                        if got != want:
+                            err.append(f"block {block} ({label}) {year}-{mi:02d}: "
+                                       f"parsed {got} != printed {want}")
+                    if key == "PU_TRUCK":
+                        parsed.pu_segments.append((label, months, cats))
+                    open_block = None
+                continue
+
+            m = FLAT_BLOCK_RE.match(left)
+            if m and words[0]["x1"] < label_x:
+                if open_block is not None:
+                    err.append(f"block {block} ({label}): no TOTAL row")
+                if int(m.group(1)) != block + 1:
+                    err.append(f"{where}: block {m.group(1)} follows block {block}")
+                block, key = int(m.group(1)), flat_section(m.group(2))
+                # the label ends where its size class does; what follows on the
+                # same line is the first model row
+                size = re.match(r".*?\bTon\b", m.group(2))
+                label = size.group(0) if size else (key or "?")
+                if key is None:
+                    err.append(f"{where}: unknown block {block} "
+                               f"{mask_figures(m.group(2))[:60]!r}")
+                open_block = (defaultdict(lambda: defaultdict(int)), set())
+
+            if not any(vals) and not any(v is None for v in vals):
+                # no units: still a listed category, unless it is no model row
+                fuel = None
+                if any(w["text"] in FUEL_COLUMN for w in words
+                       if abs((w["x0"] + w["x1"]) / 2 - fuel_cx) < 4):
+                    fuel = fuel_token(words, fuel_cx, parsed)
+                if fuel is None:
+                    continue
+            else:
+                fuel = fuel_token(words, fuel_cx, parsed)
+            if open_block is None or key is None:
+                err.append(f"{where}: figures outside a known block")
+                continue
+            if fuel is None:
+                err.append(f"{where}: row with figures but no fuel, block {block} ({label})")
+                continue
+            if any(v is None for v in vals):
+                err.append(f"{where}: unreadable month cell, block {block} ({label})")
+            months, cats = open_block
+            cats.add(fuel)
+            parsed.fuel_categories[key].add(fuel)
+            for mi, v in enumerate(vals, 1):
+                if v:
+                    months[mi][fuel] += v
+                    parsed.sections[key][mi][fuel] += v
+
+    if open_block is not None:
+        err.append(f"block {block} ({label}): no TOTAL row")
+    # The covered months are not printed. The total row ends with the last one.
+    covered = [mi for mi, v in enumerate(parsed.summary.get("DOMESTIC", []), 1) if v]
+    if not covered or covered != list(range(1, len(covered) + 1)):
+        raise SystemExit("cannot tell the covered months: DOMESTIC SALES TOTAL has "
+                         f"figures for months {covered}")
+    parsed.coverage = (covered[-1], year)
+
+
 def parse_pdf(pdf_bytes):
     parsed = ParsedPdf()
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        for page in pdf.pages:
-            words = page.extract_words(x_tolerance=0.7, y_tolerance=0.4)
-            rows = cluster_rows(words)
-            regions = []
-            for i, r in enumerate(rows):
-                m = TITLE_RE.match(r["text"])
-                if not m:
-                    continue
-                key = canon_section(m.group(1))
-                if key is None:
-                    parsed.warnings.append(f"unmatched sheet title: {r['text']!r}")
-                    continue
-                cov = (MONTH_NAMES.index(m.group(2)) + 1, int(m.group(3)))
-                if parsed.coverage is None:
-                    parsed.coverage = cov
-                elif parsed.coverage != cov:
-                    raise SystemExit(f"inconsistent sheet coverage: {cov} vs {parsed.coverage}")
-                regions.append((i, key))
-            first = regions[0][0] if regions else len(rows)
-            numeric = [r["text"][:90] for r in rows[:first]
-                       if sum(bool(re.fullmatch(r"[\d.,]+", w["text"])) for w in r["words"]) >= 3]
-            if numeric:
-                parsed.untitled.append((page.page_number, len(numeric), numeric[:3]))
-            for ri, (start, key) in enumerate(regions):
-                end = regions[ri + 1][0] if ri + 1 < len(regions) else len(rows)
-                process_region(rows[start:end], key, parsed)
+        pages = [cluster_rows(page.extract_words(x_tolerance=0.7, y_tolerance=0.4))
+                 for page in pdf.pages]
+    return parse_pages(pages, parsed)
+
+
+def parse_pages(pages, parsed):
+    """Pick the layout: titled sheets (to Jan-Oct 2026) or the single list."""
+    titled = any(TITLE_RE.match(r["text"]) for rows in pages for r in rows)
+    flat = next((m for r in (pages[0] if pages else [])
+                 if (m := FLAT_TITLE_RE.match(r["text"]))), None)
+    if flat and not titled:
+        parse_flat(pages, int(flat.group(1)), parsed)
+        return parsed
+    for page_no, rows in enumerate(pages, 1):
+        regions = []
+        for i, r in enumerate(rows):
+            m = TITLE_RE.match(r["text"])
+            if not m:
+                continue
+            key = canon_section(m.group(1))
+            if key is None:
+                parsed.warnings.append(f"unmatched sheet title: {r['text']!r}")
+                continue
+            cov = (MONTH_NAMES.index(m.group(2)) + 1, int(m.group(3)))
+            if parsed.coverage is None:
+                parsed.coverage = cov
+            elif parsed.coverage != cov:
+                raise SystemExit(f"inconsistent sheet coverage: {cov} vs {parsed.coverage}")
+            regions.append((i, key))
+        first = regions[0][0] if regions else len(rows)
+        numeric = [r["text"][:90] for r in rows[:first]
+                   if sum(bool(re.fullmatch(r"[\d.,]+", w["text"])) for w in r["words"]) >= 3]
+        if numeric:
+            parsed.untitled.append((page_no, len(numeric), numeric[:3]))
+        for ri, (start, key) in enumerate(regions):
+            end = regions[ri + 1][0] if ri + 1 < len(regions) else len(rows)
+            process_region(rows[start:end], key, parsed)
     return parsed
 
 
@@ -555,6 +742,7 @@ def validate(parsed):
             f"file, or re-run with --download-url pointing at one."
         )
 
+    errors.extend(parsed.layout_errors)
     missing = ALL_SECTIONS - set(parsed.sections)
     if missing:
         errors.append(f"sections missing from PDF: {sorted(missing)}")
@@ -760,14 +948,32 @@ def portal_login(sess):
     print(f"logged in to {PORTAL} as {user}")
 
 
+def title_coverage(text):
+    """(year, last month, title) from a file-list row, or None.
+
+    During the year the files are called "Wholesales Jan-Nov 2026"; the full
+    year has been published as plain "Wholesales 2025" since 2019. Plain titles
+    before 2026 are ignored: those years come from another source.
+    """
+    m = re.search(r"Wholesales\s+Jan\s*[-–]\s*([A-Za-z]{3})\s+(\d{4})", text)
+    if m:
+        month = TITLE_MONTHS.get(m.group(1))
+        return (int(m.group(2)), month, f"Wholesales Jan-{m.group(1)} {m.group(2)}") \
+            if month else None
+    m = re.search(r"Wholesales\s+(\d{4})\b", text)
+    if m and int(m.group(1)) >= 2026:
+        return int(m.group(1)), 12, f"Wholesales {m.group(1)}"
+    return None
+
+
 def discover_wholesales(sess):
-    """Find the newest 'Wholesales Jan-XXX YYYY' file; returns (title, url).
+    """Find the newest wholesales file (see title_coverage); returns
+    (title, url, year, month).
 
     The client list (my_files/index.php) is date-sorted newest-first and
     paginated; download links are process.php?do=download&id=N. Try the
     server-side search first, then walk the first plain pages.
     """
-    title_re = re.compile(r"Wholesales\s+Jan\s*[-–]\s*([A-Za-z]{3})\s+(\d{4})")
     candidates = []
     attempts = [{"search": "wholesales"}] + [{"page": p} for p in (1, 2, 3, 4, 5)]
     for params in attempts:
@@ -776,15 +982,15 @@ def discover_wholesales(sess):
             continue
         soup = BeautifulSoup(r.text, "html.parser")
         for tr in soup.find_all("tr"):
-            m = title_re.search(tr.get_text(" ", strip=True))
-            if not m or m.group(1) not in TITLE_MONTHS:
+            found = title_coverage(tr.get_text(" ", strip=True))
+            if not found:
                 continue
             link = next((a["href"] for a in tr.find_all("a", href=True)
                          if "do=download" in a["href"]), None)
             if link:
-                title = f"Wholesales Jan-{m.group(1)} {m.group(2)}"
+                year, month, title = found
                 url = requests.compat.urljoin(PORTAL, link)
-                candidates.append(((int(m.group(2)), TITLE_MONTHS[m.group(1)]), title, url))
+                candidates.append(((year, month), title, url))
         if candidates:
             print(f"file list via {FILE_LIST} {params}: "
                   f"{len(candidates)} wholesales candidate(s)")
@@ -819,6 +1025,7 @@ def main():
     args = ap.parse_args()
 
     csv_dir = Path(args.csv_dir)
+    announced = None                      # (month, year) the portal title promises
 
     if args.pdf_path:
         pdf_bytes = Path(args.pdf_path).read_bytes()
@@ -832,6 +1039,7 @@ def main():
             title, url, year, month = discover_wholesales(sess)
             print(f"newest portal file: {title}")
             latest = f"{year}-{month:02d}"
+            announced = (month, year)
             indonesia = csv_dir / "Indonesia.csv"
             if not args.force and indonesia.exists():
                 with open(indonesia, newline="") as f:
@@ -848,6 +1056,9 @@ def main():
         raise SystemExit("no sheet titles found in PDF (format changed?)")
     last_month, year = parsed.coverage
     print(f"parsed PDF: months 1..{last_month} of {year}")
+    if announced and announced != parsed.coverage:
+        raise SystemExit(f"portal title announces months 1..{announced[0]} of {announced[1]}, "
+                         f"the PDF covers 1..{last_month} of {year}")
     validate(parsed)
     note = f"Wholesales Jan-{MONTH_NAMES[last_month - 1].title()} {year}"
 
