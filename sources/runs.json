@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:35:48Z",
+ "generated": "2026-12-23T21:38:16Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9952,6 +9952,14 @@
    "slug": "germany_vans",
    "period": "2026-09",
    "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Greece (Buses)",
+   "base": "Greece",
+   "slug": "greece_buses",
+   "period": "2026-09",
+   "flag": "🇬🇷"
   },
   {
    "date": "2026-12-23",
