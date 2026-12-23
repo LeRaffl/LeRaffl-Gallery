@@ -86,14 +86,57 @@ year-end stock pushes.
   `?search=wholesales` first, then walks the first five plain pages, and
   picks the newest title matching `Wholesales Jan-<Mon> <Year>`. Month
   abbreviations appear in English *and* Indonesian (`Mei`, `Agu`, `Okt`,
-  `Des`) — both are mapped. (`manage-files.php` renders its rows
+  `Des`) — both are mapped. The full-year file carries no month range: it has
+  been called plain `Wholesales <Year>` since 2019, so that title counts as
+  January to December (2026 onward only). A PDF that covers other months than
+  its portal title says is refused. (`manage-files.php` renders its rows
   client-side and `list-files.php` carries no links even when logged in —
   neither is scrapeable.)
 * `--download-url` (workflow input `download_url`) bypasses discovery if the
   portal layout shifts; `--pdf-path` bypasses the portal entirely (offline
   parse for testing).
 
-## 3. The PDF: seven Excel sheets pasted at 1.56 pt
+## 3. The PDF
+
+### 3.1 Since Jan-Nov 2026: one list with numbered blocks
+
+The edition published in December 2026 dropped the seven titled sheets. The
+file is now one continuous list over three A3 pages, titled `Wholesales 2026`,
+with the column header repeated on every page and 19 numbered blocks:
+
+| Blocks | Label | Section → variant |
+|---|---|---|
+| 1–3 | `SEDAN TYPE CC …` | SEDAN → Whole |
+| 4–7 | `4X2 TYPE CC …` | 4X2 → Whole |
+| 8–10 | `4X4 TYPE CC …` | 4X4 → Whole |
+| 11–13 | `BUS GVW …` | BUS → Buses |
+| 14 | `PICK UP GVW < 5 Ton` | PU_TRUCK → Pickups |
+| 15–17 | `TRUCK GVW …` | PU_TRUCK → HDV |
+| 18 | `DOUBLE CABIN 4X2 / 4X4` | DOUBLE_CABIN → Pickups |
+| 19 | `AFFORDABLE ENERGY SAVING CARS 4X2` | LCGC → Whole |
+
+`parse_flat()` reads it and fills the same seven sections as before, so
+validation, aggregation and the upsert are shared. What differs:
+
+* **Blocks run across page breaks**, so the current block carries over. A new
+  one starts where a number stands left of the CATEGORY column; the first model
+  row is on the same line. Each block ends with its own `TOTAL` row and has to
+  match it. Numbers must be consecutive and labels known.
+* **Coverage is not printed.** The last covered month is the last one with a
+  figure in `DOMESTIC SALES TOTAL`; it is checked against the portal title.
+* **Share columns** (`12.92%`) reach into the DEC band; tokens with `%` are
+  dropped.
+* **Negatives** are printed as `-1`, no longer as `( 1)`.
+* CNG tractor heads now carry `GAS` in the fuel column → OTHERS.
+
+**GAIKINDO also reclassified a few models in this edition**, back to January
+2026. The Chery Tiggo Cross CSH and the Nissan Serena e-Power moved from petrol
+to HEV and the Chery Omoda C5 CSH from BEV to HEV; blank fuel cells were filled
+in. That moves about 70–390 cars a month to HEV and takes up to 194 a month off
+BEV (March 2026). TOTAL changes by at most 45 a month. The names of the models
+were matched to the monthly differences against our stored Jan-Oct figures.
+
+### 3.2 Up to Jan-Oct 2026: seven Excel sheets pasted at 1.56 pt
 
 A3 pages (three in earlier 2026 editions; two from the Jan-Okt 2026 file),
 each a paste-up of per-model Excel sheets in ~1.56 pt font. The tighter
@@ -176,7 +219,9 @@ any CSV is touched:
    Σ(Bus, PU/Truck, DC) == `COMMERCIAL VEHICLE SALES TOTAL`;
 3. PC + CV == `DOMESTIC SALES TOTAL`;
 4. Pickups + HDV subsection split == PU/TRUCK section total;
-5. all seven sections must be present and agree on the `JAN-XXX` coverage.
+5. all seven sections must be present and agree on the `JAN-XXX` coverage;
+6. single-list layout: every numbered block == its own `TOTAL` row, and no row
+   with figures may fall outside a block or lack a fuel.
 
 Any mismatch exits non-zero (workflow fails visibly), so a silent format
 change cannot write wrong rows.
