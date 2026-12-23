@@ -206,14 +206,24 @@ plot_ttm_shares <- function(ttm_long, meta) {
 # moved more than 25 years across the last re-fits (FIT_UNSETTLED_SWING in
 # assets/fit_core.js; the gallery tags it "Volatile curve"). The chart must not
 # print a figure for it either: short series gave "141 years", and a curve that
-# never crosses the level gave "-Inf years NaN months".
-FIT_UNSETTLED_SWING <- 25   # mirror of assets/fit_core.js
+# never crosses the level gave "-Inf years NaN months". The same goes for a
+# curve the gallery calls collapsed ("Unreliable fit"): it falls, or it jumps
+# from 10 % to 80 % in under 3 years without the data being anywhere near 80 %.
+FIT_UNSETTLED_SWING <- 25   # these three mirror assets/fit_core.js
+FIT_COLLAPSE_SPAN <- 3
+FIT_COLLAPSE_OBS <- 0.80
+fit_collapsed <- function(fit) {
+  v1 <- fit$v1; v2 <- fit$v2
+  if (!isTRUE(is.finite(v1) && v1 < 0 && is.finite(v2) && v2 > 0)) return(TRUE)
+  z <- function(p) (log(1 - p) / v1)^(1 / v2)
+  isTRUE(z(0.80) - z(0.10) < FIT_COLLAPSE_SPAN) && !isTRUE(fit$ttm_bev_share >= FIT_COLLAPSE_OBS)
+}
 transition_text <- function(fit, years, what) {
   swing <- if (is.null(fit$refit_swing) || is.na(fit$refit_swing)) Inf else fit$refit_swing
-  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING)
+  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING || fit_collapsed(fit))
     return(paste0("time for ", what, ": can't be estimated reliably yet"))
-  paste0("expected time for ", what, ": ", floor(years), " years ",
-         round(12 * (years - floor(years)), 0), " months")
+  months <- round(12 * years)   # in months first, or 1.97 years reads "1 years 12 months"
+  paste0("expected time for ", what, ": ", months %/% 12, " years ", months %% 12, " months")
 }
 
 # 2) Time-to-transition curve

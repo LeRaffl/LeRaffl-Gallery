@@ -118,7 +118,7 @@ pool mixing cars with trucks, so not a single HDV market could ever be an
 | Sidebar labels (Speed / Timing) | static text | yes | yes ("quartile of its group") |
 | World map (`wmClassify`, `wmBuildRows`) | `rowHasNoTransition`, `rowIsUnreliableFit`, `fitReliability` — no tags | no | moved functions only (now from `fit_core.js`); since 2026-10 volatile / unreliable markets get a pale *Too volatile to show* layer and list instead of looking like no data |
 | Fit reliability gate in Thresholds / Durations / Time interval | `fitReliability` | no | moved only |
-| Subtitle of the two trajectory PNGs (`transition_text()` in `R/plots.R`) | `refit_swing` against the same 25 years (`FIT_UNSETTLED_SWING`, mirrored and pinned by `scripts/test_transition_text.R`) | — | since 2026-12: no "expected time" for a volatile curve or one that never crosses the level |
+| Subtitle of the two trajectory PNGs (`transition_text()` in `R/plots.R`) | the same volatile and collapsed rules (`FIT_UNSETTLED_SWING`, `FIT_COLLAPSE_SPAN`, `FIT_COLLAPSE_OBS`, mirrored and pinned by `scripts/test_transition_text.R`) | — | since 2026-12: no "expected time" for a volatile, falling or near-vertical curve, or one that never crosses the level |
 | `scripts/snapshot_builder.py` (+ test) | own Python mirror of the curve maths; no tags | no | no |
 | R (`fit.R` refit_swing, `post_text.R`, `render_*.R`) | no tags (refit_swing feeds `fitReliability`) | no | no |
 | posts/*.txt, X/Bluesky drafts | BEV/PHEV/ICE shares only; no tag words | no | no |
