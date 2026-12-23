@@ -162,6 +162,1796 @@
       "country_slug": "albania_hdv"
     },
     {
+      "country": "Bulgaria (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/bulgaria_hdv_ICE_BEV_20261223.png",
+      "alt": "Bulgaria (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "bulgaria_hdv"
+    },
+    {
+      "country": "Bulgaria (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_hdv_20261223.png",
+      "url": "images/2026-09/bulgaria_hdv_20261223.png",
+      "alt": "Bulgaria (HDV) BEV trajectory",
+      "country_slug": "bulgaria_hdv"
+    },
+    {
+      "country": "Bulgaria (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_hdv_time_20261223.png",
+      "url": "images/2026-09/bulgaria_hdv_time_20261223.png",
+      "alt": "Bulgaria (HDV) Transition time curve",
+      "country_slug": "bulgaria_hdv"
+    },
+    {
+      "country": "Bulgaria (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/bulgaria_vans_ICE_BEV_20261223.png",
+      "alt": "Bulgaria (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "bulgaria_vans"
+    },
+    {
+      "country": "Bulgaria (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_vans_20261223.png",
+      "url": "images/2026-09/bulgaria_vans_20261223.png",
+      "alt": "Bulgaria (Vans) BEV trajectory",
+      "country_slug": "bulgaria_vans"
+    },
+    {
+      "country": "Bulgaria (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_vans_time_20261223.png",
+      "url": "images/2026-09/bulgaria_vans_time_20261223.png",
+      "alt": "Bulgaria (Vans) Transition time curve",
+      "country_slug": "bulgaria_vans"
+    },
+    {
+      "country": "Bulgaria (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "bulgaria_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/bulgaria_vans_ttm_shares_20261223.png",
+      "alt": "Bulgaria (Vans) TTM market split graph",
+      "country_slug": "bulgaria_vans"
+    },
+    {
+      "country": "Croatia (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/croatia_buses_ICE_BEV_20261223.png",
+      "alt": "Croatia (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "croatia_buses"
+    },
+    {
+      "country": "Croatia (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_buses_20261223.png",
+      "url": "images/2026-09/croatia_buses_20261223.png",
+      "alt": "Croatia (Buses) BEV trajectory",
+      "country_slug": "croatia_buses"
+    },
+    {
+      "country": "Croatia (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_buses_time_20261223.png",
+      "url": "images/2026-09/croatia_buses_time_20261223.png",
+      "alt": "Croatia (Buses) Transition time curve",
+      "country_slug": "croatia_buses"
+    },
+    {
+      "country": "Croatia (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/croatia_buses_ttm_shares_20261223.png",
+      "alt": "Croatia (Buses) TTM market split graph",
+      "country_slug": "croatia_buses"
+    },
+    {
+      "country": "Croatia (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/croatia_hdv_ICE_BEV_20261223.png",
+      "alt": "Croatia (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "croatia_hdv"
+    },
+    {
+      "country": "Croatia (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_hdv_20261223.png",
+      "url": "images/2026-09/croatia_hdv_20261223.png",
+      "alt": "Croatia (HDV) BEV trajectory",
+      "country_slug": "croatia_hdv"
+    },
+    {
+      "country": "Croatia (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_hdv_time_20261223.png",
+      "url": "images/2026-09/croatia_hdv_time_20261223.png",
+      "alt": "Croatia (HDV) Transition time curve",
+      "country_slug": "croatia_hdv"
+    },
+    {
+      "country": "Croatia (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/croatia_hdv_ttm_shares_20261223.png",
+      "alt": "Croatia (HDV) TTM market split graph",
+      "country_slug": "croatia_hdv"
+    },
+    {
+      "country": "Croatia (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/croatia_vans_ICE_BEV_20261223.png",
+      "alt": "Croatia (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "croatia_vans"
+    },
+    {
+      "country": "Croatia (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_vans_20261223.png",
+      "url": "images/2026-09/croatia_vans_20261223.png",
+      "alt": "Croatia (Vans) BEV trajectory",
+      "country_slug": "croatia_vans"
+    },
+    {
+      "country": "Croatia (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_vans_time_20261223.png",
+      "url": "images/2026-09/croatia_vans_time_20261223.png",
+      "alt": "Croatia (Vans) Transition time curve",
+      "country_slug": "croatia_vans"
+    },
+    {
+      "country": "Croatia (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "croatia_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/croatia_vans_ttm_shares_20261223.png",
+      "alt": "Croatia (Vans) TTM market split graph",
+      "country_slug": "croatia_vans"
+    },
+    {
+      "country": "France (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/france_hdv_ICE_BEV_20261223.png",
+      "alt": "France (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "france_hdv"
+    },
+    {
+      "country": "France (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_hdv_20261223.png",
+      "url": "images/2026-09/france_hdv_20261223.png",
+      "alt": "France (HDV) BEV trajectory",
+      "country_slug": "france_hdv"
+    },
+    {
+      "country": "France (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_hdv_time_20261223.png",
+      "url": "images/2026-09/france_hdv_time_20261223.png",
+      "alt": "France (HDV) Transition time curve",
+      "country_slug": "france_hdv"
+    },
+    {
+      "country": "France (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/france_hdv_ttm_shares_20261223.png",
+      "alt": "France (HDV) TTM market split graph",
+      "country_slug": "france_hdv"
+    },
+    {
+      "country": "France (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/france_vans_ICE_BEV_20261223.png",
+      "alt": "France (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "france_vans"
+    },
+    {
+      "country": "France (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_vans_20261223.png",
+      "url": "images/2026-09/france_vans_20261223.png",
+      "alt": "France (Vans) BEV trajectory",
+      "country_slug": "france_vans"
+    },
+    {
+      "country": "France (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_vans_time_20261223.png",
+      "url": "images/2026-09/france_vans_time_20261223.png",
+      "alt": "France (Vans) Transition time curve",
+      "country_slug": "france_vans"
+    },
+    {
+      "country": "France (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "france_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/france_vans_ttm_shares_20261223.png",
+      "alt": "France (Vans) TTM market split graph",
+      "country_slug": "france_vans"
+    },
+    {
+      "country": "Germany",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "germany_ICE_BEV_20261223.png",
+      "url": "images/2026-11/germany_ICE_BEV_20261223.png",
+      "alt": "Germany ICE-BEV-Hybrid trajectory",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "germany_20261223.png",
+      "url": "images/2026-11/germany_20261223.png",
+      "alt": "Germany BEV trajectory",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "germany_time_20261223.png",
+      "url": "images/2026-11/germany_time_20261223.png",
+      "alt": "Germany Transition time curve",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "germany_ttm_shares_20261223.png",
+      "url": "images/2026-11/germany_ttm_shares_20261223.png",
+      "alt": "Germany TTM market split graph",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/germany_buses_ICE_BEV_20261223.png",
+      "alt": "Germany (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "germany_buses"
+    },
+    {
+      "country": "Germany (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_buses_20261223.png",
+      "url": "images/2026-09/germany_buses_20261223.png",
+      "alt": "Germany (Buses) BEV trajectory",
+      "country_slug": "germany_buses"
+    },
+    {
+      "country": "Germany (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_buses_time_20261223.png",
+      "url": "images/2026-09/germany_buses_time_20261223.png",
+      "alt": "Germany (Buses) Transition time curve",
+      "country_slug": "germany_buses"
+    },
+    {
+      "country": "Germany (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/germany_buses_ttm_shares_20261223.png",
+      "alt": "Germany (Buses) TTM market split graph",
+      "country_slug": "germany_buses"
+    },
+    {
+      "country": "Germany (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/germany_hdv_ICE_BEV_20261223.png",
+      "alt": "Germany (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "germany_hdv"
+    },
+    {
+      "country": "Germany (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_hdv_20261223.png",
+      "url": "images/2026-09/germany_hdv_20261223.png",
+      "alt": "Germany (HDV) BEV trajectory",
+      "country_slug": "germany_hdv"
+    },
+    {
+      "country": "Germany (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_hdv_time_20261223.png",
+      "url": "images/2026-09/germany_hdv_time_20261223.png",
+      "alt": "Germany (HDV) Transition time curve",
+      "country_slug": "germany_hdv"
+    },
+    {
+      "country": "Germany (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/germany_hdv_ttm_shares_20261223.png",
+      "alt": "Germany (HDV) TTM market split graph",
+      "country_slug": "germany_hdv"
+    },
+    {
+      "country": "Germany (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/germany_vans_ICE_BEV_20261223.png",
+      "alt": "Germany (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "germany_vans"
+    },
+    {
+      "country": "Germany (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_vans_20261223.png",
+      "url": "images/2026-09/germany_vans_20261223.png",
+      "alt": "Germany (Vans) BEV trajectory",
+      "country_slug": "germany_vans"
+    },
+    {
+      "country": "Germany (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_vans_time_20261223.png",
+      "url": "images/2026-09/germany_vans_time_20261223.png",
+      "alt": "Germany (Vans) Transition time curve",
+      "country_slug": "germany_vans"
+    },
+    {
+      "country": "Germany (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "germany_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/germany_vans_ttm_shares_20261223.png",
+      "alt": "Germany (Vans) TTM market split graph",
+      "country_slug": "germany_vans"
+    },
+    {
+      "country": "Greece (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/greece_hdv_ICE_BEV_20261223.png",
+      "alt": "Greece (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "greece_hdv"
+    },
+    {
+      "country": "Greece (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_hdv_20261223.png",
+      "url": "images/2026-09/greece_hdv_20261223.png",
+      "alt": "Greece (HDV) BEV trajectory",
+      "country_slug": "greece_hdv"
+    },
+    {
+      "country": "Greece (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_hdv_time_20261223.png",
+      "url": "images/2026-09/greece_hdv_time_20261223.png",
+      "alt": "Greece (HDV) Transition time curve",
+      "country_slug": "greece_hdv"
+    },
+    {
+      "country": "Greece (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/greece_hdv_ttm_shares_20261223.png",
+      "alt": "Greece (HDV) TTM market split graph",
+      "country_slug": "greece_hdv"
+    },
+    {
+      "country": "Greece (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/greece_vans_ICE_BEV_20261223.png",
+      "alt": "Greece (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "greece_vans"
+    },
+    {
+      "country": "Greece (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_vans_20261223.png",
+      "url": "images/2026-09/greece_vans_20261223.png",
+      "alt": "Greece (Vans) BEV trajectory",
+      "country_slug": "greece_vans"
+    },
+    {
+      "country": "Greece (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_vans_time_20261223.png",
+      "url": "images/2026-09/greece_vans_time_20261223.png",
+      "alt": "Greece (Vans) Transition time curve",
+      "country_slug": "greece_vans"
+    },
+    {
+      "country": "Greece (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "greece_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/greece_vans_ttm_shares_20261223.png",
+      "alt": "Greece (Vans) TTM market split graph",
+      "country_slug": "greece_vans"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_buses_ICE_BEV_20261223.png",
+      "alt": "Hungary (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_20261223.png",
+      "url": "images/2026-09/hungary_buses_20261223.png",
+      "alt": "Hungary (Buses) BEV trajectory",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_time_20261223.png",
+      "url": "images/2026-09/hungary_buses_time_20261223.png",
+      "alt": "Hungary (Buses) Transition time curve",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_buses_ttm_shares_20261223.png",
+      "alt": "Hungary (Buses) TTM market split graph",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_hdv_ICE_BEV_20261223.png",
+      "alt": "Hungary (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_20261223.png",
+      "url": "images/2026-09/hungary_hdv_20261223.png",
+      "alt": "Hungary (HDV) BEV trajectory",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_time_20261223.png",
+      "url": "images/2026-09/hungary_hdv_time_20261223.png",
+      "alt": "Hungary (HDV) Transition time curve",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_hdv_ttm_shares_20261223.png",
+      "alt": "Hungary (HDV) TTM market split graph",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_vans_ICE_BEV_20261223.png",
+      "alt": "Hungary (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_20261223.png",
+      "url": "images/2026-09/hungary_vans_20261223.png",
+      "alt": "Hungary (Vans) BEV trajectory",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_time_20261223.png",
+      "url": "images/2026-09/hungary_vans_time_20261223.png",
+      "alt": "Hungary (Vans) Transition time curve",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_vans_ttm_shares_20261223.png",
+      "alt": "Hungary (Vans) TTM market split graph",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Iceland (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/iceland_buses_ICE_BEV_20261223.png",
+      "alt": "Iceland (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "iceland_buses"
+    },
+    {
+      "country": "Iceland (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_buses_20261223.png",
+      "url": "images/2026-09/iceland_buses_20261223.png",
+      "alt": "Iceland (Buses) BEV trajectory",
+      "country_slug": "iceland_buses"
+    },
+    {
+      "country": "Iceland (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_buses_time_20261223.png",
+      "url": "images/2026-09/iceland_buses_time_20261223.png",
+      "alt": "Iceland (Buses) Transition time curve",
+      "country_slug": "iceland_buses"
+    },
+    {
+      "country": "Iceland (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/iceland_buses_ttm_shares_20261223.png",
+      "alt": "Iceland (Buses) TTM market split graph",
+      "country_slug": "iceland_buses"
+    },
+    {
+      "country": "Iceland (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/iceland_hdv_ICE_BEV_20261223.png",
+      "alt": "Iceland (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "iceland_hdv"
+    },
+    {
+      "country": "Iceland (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_hdv_20261223.png",
+      "url": "images/2026-09/iceland_hdv_20261223.png",
+      "alt": "Iceland (HDV) BEV trajectory",
+      "country_slug": "iceland_hdv"
+    },
+    {
+      "country": "Iceland (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_hdv_time_20261223.png",
+      "url": "images/2026-09/iceland_hdv_time_20261223.png",
+      "alt": "Iceland (HDV) Transition time curve",
+      "country_slug": "iceland_hdv"
+    },
+    {
+      "country": "Iceland (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/iceland_hdv_ttm_shares_20261223.png",
+      "alt": "Iceland (HDV) TTM market split graph",
+      "country_slug": "iceland_hdv"
+    },
+    {
+      "country": "Iceland (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/iceland_vans_ICE_BEV_20261223.png",
+      "alt": "Iceland (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "iceland_vans"
+    },
+    {
+      "country": "Iceland (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_vans_20261223.png",
+      "url": "images/2026-09/iceland_vans_20261223.png",
+      "alt": "Iceland (Vans) BEV trajectory",
+      "country_slug": "iceland_vans"
+    },
+    {
+      "country": "Iceland (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_vans_time_20261223.png",
+      "url": "images/2026-09/iceland_vans_time_20261223.png",
+      "alt": "Iceland (Vans) Transition time curve",
+      "country_slug": "iceland_vans"
+    },
+    {
+      "country": "Iceland (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "iceland_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/iceland_vans_ttm_shares_20261223.png",
+      "alt": "Iceland (Vans) TTM market split graph",
+      "country_slug": "iceland_vans"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_buses_ICE_BEV_20261223.png",
+      "alt": "Lithuania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_20261223.png",
+      "url": "images/2026-09/lithuania_buses_20261223.png",
+      "alt": "Lithuania (Buses) BEV trajectory",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_time_20261223.png",
+      "url": "images/2026-09/lithuania_buses_time_20261223.png",
+      "alt": "Lithuania (Buses) Transition time curve",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_buses_ttm_shares_20261223.png",
+      "alt": "Lithuania (Buses) TTM market split graph",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_ICE_BEV_20261223.png",
+      "alt": "Lithuania (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_20261223.png",
+      "alt": "Lithuania (HDV) BEV trajectory",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_time_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_time_20261223.png",
+      "alt": "Lithuania (HDV) Transition time curve",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_ttm_shares_20261223.png",
+      "alt": "Lithuania (HDV) TTM market split graph",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_vans_ICE_BEV_20261223.png",
+      "alt": "Lithuania (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_20261223.png",
+      "url": "images/2026-09/lithuania_vans_20261223.png",
+      "alt": "Lithuania (Vans) BEV trajectory",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_time_20261223.png",
+      "url": "images/2026-09/lithuania_vans_time_20261223.png",
+      "alt": "Lithuania (Vans) Transition time curve",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_vans_ttm_shares_20261223.png",
+      "alt": "Lithuania (Vans) TTM market split graph",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Malta",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "malta_ICE_BEV_20261223.png",
+      "url": "images/2026-11/malta_ICE_BEV_20261223.png",
+      "alt": "Malta ICE-BEV-Hybrid trajectory",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "malta_20261223.png",
+      "url": "images/2026-11/malta_20261223.png",
+      "alt": "Malta BEV trajectory",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "malta_time_20261223.png",
+      "url": "images/2026-11/malta_time_20261223.png",
+      "alt": "Malta Transition time curve",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "malta_ttm_shares_20261223.png",
+      "url": "images/2026-11/malta_ttm_shares_20261223.png",
+      "alt": "Malta TTM market split graph",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "malta_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/malta_buses_ICE_BEV_20261223.png",
+      "alt": "Malta (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "malta_buses"
+    },
+    {
+      "country": "Malta (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "malta_buses_20261223.png",
+      "url": "images/2026-09/malta_buses_20261223.png",
+      "alt": "Malta (Buses) BEV trajectory",
+      "country_slug": "malta_buses"
+    },
+    {
+      "country": "Malta (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "malta_buses_time_20261223.png",
+      "url": "images/2026-09/malta_buses_time_20261223.png",
+      "alt": "Malta (Buses) Transition time curve",
+      "country_slug": "malta_buses"
+    },
+    {
+      "country": "Norway (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/norway_buses_ICE_BEV_20261223.png",
+      "alt": "Norway (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "norway_buses"
+    },
+    {
+      "country": "Norway (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_buses_20261223.png",
+      "url": "images/2026-09/norway_buses_20261223.png",
+      "alt": "Norway (Buses) BEV trajectory",
+      "country_slug": "norway_buses"
+    },
+    {
+      "country": "Norway (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_buses_time_20261223.png",
+      "url": "images/2026-09/norway_buses_time_20261223.png",
+      "alt": "Norway (Buses) Transition time curve",
+      "country_slug": "norway_buses"
+    },
+    {
+      "country": "Norway (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/norway_buses_ttm_shares_20261223.png",
+      "alt": "Norway (Buses) TTM market split graph",
+      "country_slug": "norway_buses"
+    },
+    {
+      "country": "Norway (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/norway_hdv_ICE_BEV_20261223.png",
+      "alt": "Norway (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "norway_hdv"
+    },
+    {
+      "country": "Norway (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_hdv_20261223.png",
+      "url": "images/2026-09/norway_hdv_20261223.png",
+      "alt": "Norway (HDV) BEV trajectory",
+      "country_slug": "norway_hdv"
+    },
+    {
+      "country": "Norway (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_hdv_time_20261223.png",
+      "url": "images/2026-09/norway_hdv_time_20261223.png",
+      "alt": "Norway (HDV) Transition time curve",
+      "country_slug": "norway_hdv"
+    },
+    {
+      "country": "Norway (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/norway_hdv_ttm_shares_20261223.png",
+      "alt": "Norway (HDV) TTM market split graph",
+      "country_slug": "norway_hdv"
+    },
+    {
+      "country": "Norway (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/norway_vans_ICE_BEV_20261223.png",
+      "alt": "Norway (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "norway_vans"
+    },
+    {
+      "country": "Norway (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_vans_20261223.png",
+      "url": "images/2026-09/norway_vans_20261223.png",
+      "alt": "Norway (Vans) BEV trajectory",
+      "country_slug": "norway_vans"
+    },
+    {
+      "country": "Norway (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_vans_time_20261223.png",
+      "url": "images/2026-09/norway_vans_time_20261223.png",
+      "alt": "Norway (Vans) Transition time curve",
+      "country_slug": "norway_vans"
+    },
+    {
+      "country": "Norway (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "norway_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/norway_vans_ttm_shares_20261223.png",
+      "alt": "Norway (Vans) TTM market split graph",
+      "country_slug": "norway_vans"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-11/poland_buses_ICE_BEV_20261223.png",
+      "alt": "Poland (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_buses_20261223.png",
+      "url": "images/2026-11/poland_buses_20261223.png",
+      "alt": "Poland (Buses) BEV trajectory",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (Buses)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_buses_time_20261223.png",
+      "url": "images/2026-11/poland_buses_time_20261223.png",
+      "alt": "Poland (Buses) Transition time curve",
+      "country_slug": "poland_buses"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-11/poland_hdv_ICE_BEV_20261223.png",
+      "alt": "Poland (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_hdv_20261223.png",
+      "url": "images/2026-11/poland_hdv_20261223.png",
+      "alt": "Poland (HDV) BEV trajectory",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (HDV)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_hdv_time_20261223.png",
+      "url": "images/2026-11/poland_hdv_time_20261223.png",
+      "alt": "Poland (HDV) Transition time curve",
+      "country_slug": "poland_hdv"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-11/poland_vans_ICE_BEV_20261223.png",
+      "alt": "Poland (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland_vans"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_vans_20261223.png",
+      "url": "images/2026-11/poland_vans_20261223.png",
+      "alt": "Poland (Vans) BEV trajectory",
+      "country_slug": "poland_vans"
+    },
+    {
+      "country": "Poland (Vans)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "poland_vans_time_20261223.png",
+      "url": "images/2026-11/poland_vans_time_20261223.png",
+      "alt": "Poland (Vans) Transition time curve",
+      "country_slug": "poland_vans"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/romania_buses_ICE_BEV_20261223.png",
+      "alt": "Romania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_buses_20261223.png",
+      "url": "images/2026-09/romania_buses_20261223.png",
+      "alt": "Romania (Buses) BEV trajectory",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_buses_time_20261223.png",
+      "url": "images/2026-09/romania_buses_time_20261223.png",
+      "alt": "Romania (Buses) Transition time curve",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/romania_buses_ttm_shares_20261223.png",
+      "alt": "Romania (Buses) TTM market split graph",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/romania_hdv_ICE_BEV_20261223.png",
+      "alt": "Romania (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "romania_hdv"
+    },
+    {
+      "country": "Romania (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_hdv_20261223.png",
+      "url": "images/2026-09/romania_hdv_20261223.png",
+      "alt": "Romania (HDV) BEV trajectory",
+      "country_slug": "romania_hdv"
+    },
+    {
+      "country": "Romania (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_hdv_time_20261223.png",
+      "url": "images/2026-09/romania_hdv_time_20261223.png",
+      "alt": "Romania (HDV) Transition time curve",
+      "country_slug": "romania_hdv"
+    },
+    {
+      "country": "Romania (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/romania_hdv_ttm_shares_20261223.png",
+      "alt": "Romania (HDV) TTM market split graph",
+      "country_slug": "romania_hdv"
+    },
+    {
+      "country": "Romania (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/romania_vans_ICE_BEV_20261223.png",
+      "alt": "Romania (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "romania_vans"
+    },
+    {
+      "country": "Romania (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_vans_20261223.png",
+      "url": "images/2026-09/romania_vans_20261223.png",
+      "alt": "Romania (Vans) BEV trajectory",
+      "country_slug": "romania_vans"
+    },
+    {
+      "country": "Romania (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_vans_time_20261223.png",
+      "url": "images/2026-09/romania_vans_time_20261223.png",
+      "alt": "Romania (Vans) Transition time curve",
+      "country_slug": "romania_vans"
+    },
+    {
+      "country": "Romania (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "romania_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/romania_vans_ttm_shares_20261223.png",
+      "alt": "Romania (Vans) TTM market split graph",
+      "country_slug": "romania_vans"
+    },
+    {
+      "country": "Slovakia (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovakia_buses_ICE_BEV_20261223.png",
+      "alt": "Slovakia (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovakia_buses"
+    },
+    {
+      "country": "Slovakia (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_buses_20261223.png",
+      "url": "images/2026-09/slovakia_buses_20261223.png",
+      "alt": "Slovakia (Buses) BEV trajectory",
+      "country_slug": "slovakia_buses"
+    },
+    {
+      "country": "Slovakia (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_buses_time_20261223.png",
+      "url": "images/2026-09/slovakia_buses_time_20261223.png",
+      "alt": "Slovakia (Buses) Transition time curve",
+      "country_slug": "slovakia_buses"
+    },
+    {
+      "country": "Slovakia (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovakia_buses_ttm_shares_20261223.png",
+      "alt": "Slovakia (Buses) TTM market split graph",
+      "country_slug": "slovakia_buses"
+    },
+    {
+      "country": "Slovakia (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovakia_hdv_ICE_BEV_20261223.png",
+      "alt": "Slovakia (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovakia_hdv"
+    },
+    {
+      "country": "Slovakia (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_hdv_20261223.png",
+      "url": "images/2026-09/slovakia_hdv_20261223.png",
+      "alt": "Slovakia (HDV) BEV trajectory",
+      "country_slug": "slovakia_hdv"
+    },
+    {
+      "country": "Slovakia (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_hdv_time_20261223.png",
+      "url": "images/2026-09/slovakia_hdv_time_20261223.png",
+      "alt": "Slovakia (HDV) Transition time curve",
+      "country_slug": "slovakia_hdv"
+    },
+    {
+      "country": "Slovakia (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovakia_hdv_ttm_shares_20261223.png",
+      "alt": "Slovakia (HDV) TTM market split graph",
+      "country_slug": "slovakia_hdv"
+    },
+    {
+      "country": "Slovakia (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovakia_vans_ICE_BEV_20261223.png",
+      "alt": "Slovakia (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovakia_vans"
+    },
+    {
+      "country": "Slovakia (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_vans_20261223.png",
+      "url": "images/2026-09/slovakia_vans_20261223.png",
+      "alt": "Slovakia (Vans) BEV trajectory",
+      "country_slug": "slovakia_vans"
+    },
+    {
+      "country": "Slovakia (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_vans_time_20261223.png",
+      "url": "images/2026-09/slovakia_vans_time_20261223.png",
+      "alt": "Slovakia (Vans) Transition time curve",
+      "country_slug": "slovakia_vans"
+    },
+    {
+      "country": "Slovakia (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovakia_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovakia_vans_ttm_shares_20261223.png",
+      "alt": "Slovakia (Vans) TTM market split graph",
+      "country_slug": "slovakia_vans"
+    },
+    {
+      "country": "Slovenia (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovenia_buses_ICE_BEV_20261223.png",
+      "alt": "Slovenia (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovenia_buses"
+    },
+    {
+      "country": "Slovenia (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_buses_20261223.png",
+      "url": "images/2026-09/slovenia_buses_20261223.png",
+      "alt": "Slovenia (Buses) BEV trajectory",
+      "country_slug": "slovenia_buses"
+    },
+    {
+      "country": "Slovenia (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_buses_time_20261223.png",
+      "url": "images/2026-09/slovenia_buses_time_20261223.png",
+      "alt": "Slovenia (Buses) Transition time curve",
+      "country_slug": "slovenia_buses"
+    },
+    {
+      "country": "Slovenia (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovenia_buses_ttm_shares_20261223.png",
+      "alt": "Slovenia (Buses) TTM market split graph",
+      "country_slug": "slovenia_buses"
+    },
+    {
+      "country": "Slovenia (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovenia_hdv_ICE_BEV_20261223.png",
+      "alt": "Slovenia (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovenia_hdv"
+    },
+    {
+      "country": "Slovenia (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_hdv_20261223.png",
+      "url": "images/2026-09/slovenia_hdv_20261223.png",
+      "alt": "Slovenia (HDV) BEV trajectory",
+      "country_slug": "slovenia_hdv"
+    },
+    {
+      "country": "Slovenia (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_hdv_time_20261223.png",
+      "url": "images/2026-09/slovenia_hdv_time_20261223.png",
+      "alt": "Slovenia (HDV) Transition time curve",
+      "country_slug": "slovenia_hdv"
+    },
+    {
+      "country": "Slovenia (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovenia_hdv_ttm_shares_20261223.png",
+      "alt": "Slovenia (HDV) TTM market split graph",
+      "country_slug": "slovenia_hdv"
+    },
+    {
+      "country": "Slovenia (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/slovenia_vans_ICE_BEV_20261223.png",
+      "alt": "Slovenia (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovenia_vans"
+    },
+    {
+      "country": "Slovenia (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_vans_20261223.png",
+      "url": "images/2026-09/slovenia_vans_20261223.png",
+      "alt": "Slovenia (Vans) BEV trajectory",
+      "country_slug": "slovenia_vans"
+    },
+    {
+      "country": "Slovenia (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_vans_time_20261223.png",
+      "url": "images/2026-09/slovenia_vans_time_20261223.png",
+      "alt": "Slovenia (Vans) Transition time curve",
+      "country_slug": "slovenia_vans"
+    },
+    {
+      "country": "Slovenia (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "slovenia_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/slovenia_vans_ttm_shares_20261223.png",
+      "alt": "Slovenia (Vans) TTM market split graph",
+      "country_slug": "slovenia_vans"
+    },
+    {
+      "country": "Sweden (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/sweden_buses_ICE_BEV_20261223.png",
+      "alt": "Sweden (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "sweden_buses"
+    },
+    {
+      "country": "Sweden (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_buses_20261223.png",
+      "url": "images/2026-09/sweden_buses_20261223.png",
+      "alt": "Sweden (Buses) BEV trajectory",
+      "country_slug": "sweden_buses"
+    },
+    {
+      "country": "Sweden (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_buses_time_20261223.png",
+      "url": "images/2026-09/sweden_buses_time_20261223.png",
+      "alt": "Sweden (Buses) Transition time curve",
+      "country_slug": "sweden_buses"
+    },
+    {
+      "country": "Sweden (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/sweden_buses_ttm_shares_20261223.png",
+      "alt": "Sweden (Buses) TTM market split graph",
+      "country_slug": "sweden_buses"
+    },
+    {
+      "country": "Sweden (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/sweden_hdv_ICE_BEV_20261223.png",
+      "alt": "Sweden (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "sweden_hdv"
+    },
+    {
+      "country": "Sweden (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_hdv_20261223.png",
+      "url": "images/2026-09/sweden_hdv_20261223.png",
+      "alt": "Sweden (HDV) BEV trajectory",
+      "country_slug": "sweden_hdv"
+    },
+    {
+      "country": "Sweden (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_hdv_time_20261223.png",
+      "url": "images/2026-09/sweden_hdv_time_20261223.png",
+      "alt": "Sweden (HDV) Transition time curve",
+      "country_slug": "sweden_hdv"
+    },
+    {
+      "country": "Sweden (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/sweden_hdv_ttm_shares_20261223.png",
+      "alt": "Sweden (HDV) TTM market split graph",
+      "country_slug": "sweden_hdv"
+    },
+    {
+      "country": "Sweden (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/sweden_vans_ICE_BEV_20261223.png",
+      "alt": "Sweden (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "sweden_vans"
+    },
+    {
+      "country": "Sweden (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_vans_20261223.png",
+      "url": "images/2026-09/sweden_vans_20261223.png",
+      "alt": "Sweden (Vans) BEV trajectory",
+      "country_slug": "sweden_vans"
+    },
+    {
+      "country": "Sweden (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_vans_time_20261223.png",
+      "url": "images/2026-09/sweden_vans_time_20261223.png",
+      "alt": "Sweden (Vans) Transition time curve",
+      "country_slug": "sweden_vans"
+    },
+    {
+      "country": "Sweden (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "sweden_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/sweden_vans_ttm_shares_20261223.png",
+      "alt": "Sweden (Vans) TTM market split graph",
+      "country_slug": "sweden_vans"
+    },
+    {
+      "country": "Uruguay",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_ICE_BEV_20261223.png",
+      "url": "images/2026-11/uruguay_ICE_BEV_20261223.png",
+      "alt": "Uruguay ICE-BEV-Hybrid trajectory",
+      "country_slug": "uruguay"
+    },
+    {
+      "country": "Uruguay",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_20261223.png",
+      "url": "images/2026-11/uruguay_20261223.png",
+      "alt": "Uruguay BEV trajectory",
+      "country_slug": "uruguay"
+    },
+    {
+      "country": "Uruguay",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_time_20261223.png",
+      "url": "images/2026-11/uruguay_time_20261223.png",
+      "alt": "Uruguay Transition time curve",
+      "country_slug": "uruguay"
+    },
+    {
+      "country": "Uruguay",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_ttm_shares_20261223.png",
+      "url": "images/2026-11/uruguay_ttm_shares_20261223.png",
+      "alt": "Uruguay TTM market split graph",
+      "country_slug": "uruguay"
+    },
+    {
+      "country": "Uruguay (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-11/uruguay_buses_ICE_BEV_20261223.png",
+      "alt": "Uruguay (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "uruguay_buses"
+    },
+    {
+      "country": "Uruguay (Buses)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_buses_20261223.png",
+      "url": "images/2026-11/uruguay_buses_20261223.png",
+      "alt": "Uruguay (Buses) BEV trajectory",
+      "country_slug": "uruguay_buses"
+    },
+    {
+      "country": "Uruguay (Buses)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_buses_time_20261223.png",
+      "url": "images/2026-11/uruguay_buses_time_20261223.png",
+      "alt": "Uruguay (Buses) Transition time curve",
+      "country_slug": "uruguay_buses"
+    },
+    {
+      "country": "Uruguay (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_buses_ttm_shares_20261223.png",
+      "url": "images/2026-11/uruguay_buses_ttm_shares_20261223.png",
+      "alt": "Uruguay (Buses) TTM market split graph",
+      "country_slug": "uruguay_buses"
+    },
+    {
+      "country": "Uruguay (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-11/uruguay_hdv_ICE_BEV_20261223.png",
+      "alt": "Uruguay (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "uruguay_hdv"
+    },
+    {
+      "country": "Uruguay (HDV)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_hdv_20261223.png",
+      "url": "images/2026-11/uruguay_hdv_20261223.png",
+      "alt": "Uruguay (HDV) BEV trajectory",
+      "country_slug": "uruguay_hdv"
+    },
+    {
+      "country": "Uruguay (HDV)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_hdv_time_20261223.png",
+      "url": "images/2026-11/uruguay_hdv_time_20261223.png",
+      "alt": "Uruguay (HDV) Transition time curve",
+      "country_slug": "uruguay_hdv"
+    },
+    {
+      "country": "Uruguay (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-11/uruguay_hdv_ttm_shares_20261223.png",
+      "alt": "Uruguay (HDV) TTM market split graph",
+      "country_slug": "uruguay_hdv"
+    },
+    {
+      "country": "Uruguay (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-11/uruguay_vans_ICE_BEV_20261223.png",
+      "alt": "Uruguay (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "uruguay_vans"
+    },
+    {
+      "country": "Uruguay (Vans)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_vans_20261223.png",
+      "url": "images/2026-11/uruguay_vans_20261223.png",
+      "alt": "Uruguay (Vans) BEV trajectory",
+      "country_slug": "uruguay_vans"
+    },
+    {
+      "country": "Uruguay (Vans)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_vans_time_20261223.png",
+      "url": "images/2026-11/uruguay_vans_time_20261223.png",
+      "alt": "Uruguay (Vans) Transition time curve",
+      "country_slug": "uruguay_vans"
+    },
+    {
+      "country": "Uruguay (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-23",
+      "filename": "uruguay_vans_ttm_shares_20261223.png",
+      "url": "images/2026-11/uruguay_vans_ttm_shares_20261223.png",
+      "alt": "Uruguay (Vans) TTM market split graph",
+      "country_slug": "uruguay_vans"
+    },
+    {
       "country": "Albania",
       "type": "ICE_BEV",
       "period": "2026-11",
