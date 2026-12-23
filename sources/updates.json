@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:45:55Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Removed quarters that ACEA had not reported from the truck and bus series of five countries.",
+   "title": "fix: ACEA quarters that were not reported are no longer zero",
+   "pr": 594,
+   "prs": [
+    594
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:37:23Z",
    "type": "site",
    "kind": "site",
@@ -1157,19 +1169,6 @@
    ],
    "source": "data.gov.il",
    "commit": "157b06152c69"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T21:09:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a German interface, chosen from the browser language.",
-   "title": "Make the German interface natural and complete",
-   "pr": 543,
-   "prs": [
-    543,
-    558
-   ]
   }
  ]
 }

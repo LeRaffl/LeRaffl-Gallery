@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:37:50Z",
+ "generated": "2026-12-23T20:46:27Z",
  "today": "2026-12-23",
  "countries": [
   {
@@ -2568,7 +2568,7 @@
      "name": "HDV",
      "latest": "2026-08",
      "first": "2021-07",
-     "rows": 21,
+     "rows": 19,
      "cadence": "quarterly",
      "in_repo": true
     },
@@ -2576,7 +2576,7 @@
      "name": "Buses",
      "latest": "2026-08",
      "first": "2021-07",
-     "rows": 21,
+     "rows": 19,
      "cadence": "quarterly",
      "in_repo": true
     }
@@ -3139,7 +3139,7 @@
      "name": "Buses",
      "latest": "2026-08",
      "first": "2021-07",
-     "rows": 21,
+     "rows": 20,
      "cadence": "quarterly",
      "in_repo": true
     }
@@ -3366,7 +3366,7 @@
      "name": "Buses",
      "latest": "2026-11",
      "first": "2021-07",
-     "rows": 27,
+     "rows": 26,
      "cadence": "quarterly",
      "in_repo": true
     }
