@@ -4,6 +4,90 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:14:21Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Briefs and cards now say what is counted for countries whose figures are not only new cars.",
+   "title": "fix: say what is counted where it is not new cars",
+   "pr": 596,
+   "prs": [
+    596
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:15Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Fleet tab now shows when 10% and 15% of each country's cars are electric.",
+   "title": "feat(fleet): when 10% and 15% of each country's fleet are electric",
+   "pr": 592,
+   "prs": [
+    592
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:10Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The QR code on the A4 country brief is larger.",
+   "title": "fix(ui): larger QR code on the A4 brief, World Map and Time Interval on phones",
+   "pr": 589,
+   "prs": [
+    589
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:10Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The World Map and Time Interval views now fit on phone screens.",
+   "title": "fix(ui): larger QR code on the A4 brief, World Map and Time Interval on phones",
+   "pr": 589,
+   "prs": [
+    589
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:59Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Footnotes for Poland's vans, trucks and buses now name the monthly PZPM figures.",
+   "title": "fix: Poland's commercial-vehicle footnotes name the PZPM months",
+   "pr": 597,
+   "prs": [
+    597
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:53Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Data downloads that break off halfway are now retried.",
+   "title": "fix(http): retry downloads that break off in the response body",
+   "pr": 590,
+   "prs": [
+    590
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:48Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Indonesia's source can be read again.",
+   "title": "fix(indonesia): read GAIKINDO's new single-list wholesales file",
+   "pr": 587,
+   "prs": [
+    587
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T14:35:37Z",
    "type": "data",
    "kind": "revised",
@@ -1085,95 +1169,6 @@
    "pr": 524,
    "prs": [
     524
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Time Interval now reads as a ranking table, also on a phone.",
-   "title": "Show Time Interval as a ranking table and wrap rows on a narrow screen",
-   "pr": 525,
-   "prs": [
-    525
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:38Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Reorganized the navigation into Trends, Charts, Standings, Sources and More.",
-   "title": "Bring Charts back as a first-level tab",
-   "pr": 526,
-   "prs": [
-    526,
-    534
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:32Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a compact current-state summary above the Standings tables.",
-   "title": "Tighten the Standings hero and the Sources list",
-   "pr": 527,
-   "prs": [
-    527,
-    530,
-    532
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:26Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Wholesale and 4-Wheelers series no longer appear on the site; the data stays.",
-   "title": "Hide Wholesale and 4-Wheelers from the UI, keep the data",
-   "pr": 528,
-   "prs": [
-    528
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:20Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Sources hub with every country's source, cadence and latest data month.",
-   "title": "Tighten the Standings hero and the Sources list",
-   "pr": 529,
-   "prs": [
-    529,
-    531,
-    532
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:56Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "World and EU now show an approximate range.",
-   "title": "Add an approximate 90% band for World and EU",
-   "pr": 533,
-   "prs": [
-    533
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Albania is now marked as including used imports in every ranking.",
-   "title": "Mark Albania as not new vehicles only",
-   "pr": 535,
-   "prs": [
-    535
    ]
   }
  ]
