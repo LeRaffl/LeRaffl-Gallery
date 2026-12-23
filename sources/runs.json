@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:38:16Z",
+ "generated": "2026-12-23T21:41:19Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9896,6 +9896,30 @@
    "slug": "croatia_vans",
    "period": "2026-09",
    "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Cyprus (Buses)",
+   "base": "Cyprus",
+   "slug": "cyprus_buses",
+   "period": "2026-09",
+   "flag": "🇨🇾"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Cyprus (HDV)",
+   "base": "Cyprus",
+   "slug": "cyprus_hdv",
+   "period": "2026-09",
+   "flag": "🇨🇾"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Cyprus (Vans)",
+   "base": "Cyprus",
+   "slug": "cyprus_vans",
+   "period": "2026-09",
+   "flag": "🇨🇾"
   },
   {
    "date": "2026-12-23",
