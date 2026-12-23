@@ -10627,9 +10627,15 @@ function approxPctile(values, p){
   const lo = Math.floor(i), hi = Math.ceil(i);
   return lo === hi ? a[lo] : a[lo] + (a[hi] - a[lo]) * (i - lo);
 }
+// Observed 12-month BEV share of a params.csv row. Empty means "no full
+// 12-month window" (R/data.R, ttm_bev_latest) and is NaN, never 0 %:
+// normNumber('') is 0 and would pull a group's average down.
+function ttmBevShare(r){
+  return String(r.ttm_bev_share ?? '').trim() === '' ? NaN : normNumber(r.ttm_bev_share);
+}
 function approxMemberShare(r, year, observed){
   if (observed) {
-    const ttm = typeof normNumber === 'function' ? normNumber(r.ttm_bev_share) : Number(r.ttm_bev_share);
+    const ttm = ttmBevShare(r);
     return (isFinite(ttm) && ttm >= 0) ? (ttm <= 1.5 ? ttm : ttm / 100) : NaN;
   }
   const v1 = normNumber(r.v1), v2 = normNumber(r.v2);
@@ -14264,7 +14270,7 @@ if (stepTraces.length){
     const best = new Map();
     PARAM_ROWS.forEach(r => {
       if(!r.country || normalizeBase(r.variant) !== variantCanon || !inRegion(r.country)) return;
-      const t = normNumber(r.ttm_bev_share);
+      const t = ttmBevShare(r);
       if(!isFinite(t) || best.has(r.country)) return;
       best.set(r.country, { country: r.country, variant: r.variant, ttm: t });
     });
@@ -14699,7 +14705,7 @@ if (stepTraces.length){
           let ySum = 0, wSum = 0;
           PARAM_ROWS.forEach(r => {
             if (!set.has(r.country) || normalizeBase(r.variant) !== vc) return;
-            const ttm = normNumber(r.ttm_bev_share);
+            const ttm = ttmBevShare(r);
             const w = weightForRowCompare(r);
             if (isFinite(ttm) && isFinite(w)) { ySum += w * ttm; wSum += w; }
           });

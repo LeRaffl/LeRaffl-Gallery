@@ -869,8 +869,8 @@ def key_figures(rows: list[dict], shift: dict | None, param: dict | None,
     else:
         # Without the two-window comparison the 12-month figures still come
         # from the CSV, and only from a full window ending at its latest
-        # period. params.csv's ttm_bev_share is not used here: it may be an
-        # older complete window and does not say which one.
+        # period. params.csv's ttm_bev_share is not used here: it does not say
+        # where its window ends.
         window = ttm_window(rows)
         if window:
             out["ttm"] = {"share": window["share"], "delta": None, "end": window["end"]}

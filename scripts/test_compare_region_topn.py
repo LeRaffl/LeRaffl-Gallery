@@ -20,7 +20,7 @@ check("fill controls exist", all(i in H for i in ('id="compareFillRegion"', 'id=
 tip = H.split('id="compareFillBtn"')[1][:700] if 'id="compareFillBtn"' in H else ""
 check("tooltip defines top as latest TTM BEV share", "latest TTM BEV share" in tip)
 check("top-N ranks by params ttm_bev_share, descending",
-      "function compareTopNForRegion(" in H and "normNumber(r.ttm_bev_share)" in H.split("function compareTopNForRegion(")[1][:900]
+      "function compareTopNForRegion(" in H and "ttmBevShare(r)" in H.split("function compareTopNForRegion(")[1][:900]
       and "b.ttm - a.ttm" in H)
 check("region filter uses the shared matcher", "rankRegionMatcher(regionKey)" in H)
 check("uses the chosen Variant", "normalizeBase(document.getElementById('compareVariant')" not in H and "const vc = normalizeBase(variant)" in H)
