@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:51:19Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Uruguay's 2024 and 2025 figures no longer show a zero where the source gives none.",
+   "title": "fix(data): Uruguay 2024–25, empty instead of false zeros",
+   "pr": 581,
+   "prs": [
+    581
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:45:55Z",
    "type": "site",
    "kind": "site",
@@ -1152,23 +1164,6 @@
    ],
    "source": "PZPM (eRegistrations)",
    "commit": "a2785dfc1eb2"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "2026-12-07T13:49:09Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Israel",
-   "flag": "🇮🇱",
-   "slug": "israel",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans · 4 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans"
-   ],
-   "source": "data.gov.il",
-   "commit": "157b06152c69"
   }
  ]
 }
