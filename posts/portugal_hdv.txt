@@ -1,6 +1,4 @@
-🇵🇹 Portugal (HDV) - August 26 - BEV Trajectory
-0.8% BEV
+🇵🇹 Portugal (HDV) - November 26 - BEV Trajectory
+1.7% BEV
 0.0% PHEV
-99.2% ICE
-
-Graphs are available in the Gallery: https://leraffl.github.io/LeRaffl-Gallery/
+98.3% ICE
