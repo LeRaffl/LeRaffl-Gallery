@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:09:40Z",
+ "generated": "2026-12-23T21:12:07Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10027,6 +10027,30 @@
   },
   {
    "date": "2026-12-23",
+   "label": "Norway (Buses)",
+   "base": "Norway",
+   "slug": "norway_buses",
+   "period": "2026-09",
+   "flag": "🇳🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Norway (HDV)",
+   "base": "Norway",
+   "slug": "norway_hdv",
+   "period": "2026-09",
+   "flag": "🇳🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Norway (Vans)",
+   "base": "Norway",
+   "slug": "norway_vans",
+   "period": "2026-09",
+   "flag": "🇳🇴"
+  },
+  {
+   "date": "2026-12-23",
    "label": "Romania (Buses)",
    "base": "Romania",
    "slug": "romania_buses",
@@ -10048,6 +10072,30 @@
    "slug": "romania_vans",
    "period": "2026-09",
    "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovakia (Buses)",
+   "base": "Slovakia",
+   "slug": "slovakia_buses",
+   "period": "2026-09",
+   "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovakia (HDV)",
+   "base": "Slovakia",
+   "slug": "slovakia_hdv",
+   "period": "2026-09",
+   "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Slovakia (Vans)",
+   "base": "Slovakia",
+   "slug": "slovakia_vans",
+   "period": "2026-09",
+   "flag": "🇸🇰"
   },
   {
    "date": "2026-12-23",
