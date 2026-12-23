@@ -30,6 +30,13 @@ class _Flaky(http.server.BaseHTTPRequestHandler):
             self.wfile.flush()
             self.connection.shutdown(2)
             return
+        if code == -2:                       # promise 9 bytes, send 2, hang up
+            self.send_response(200)
+            self.send_header("Content-Length", "9")
+            self.end_headers()
+            self.wfile.write(b"ok")
+            self.close_connection = True
+            return
         self.send_response(code)
         self.send_header("Content-Length", "2")
         self.end_headers()
@@ -72,6 +79,46 @@ def test_dropped_connection_is_retried():
         _Flaky.plans["/drop"] = [-1, -1]
         r = _fast_session().get(base + "/drop", timeout=5)
         assert r.status_code == 200 and _Flaky.hits["/drop"] == 3
+    finally:
+        srv.shutdown()
+
+
+def test_truncated_body_is_retried():
+    """The status line was fine, the body stopped short (KBA, 2026-12)."""
+    srv, base = _serve()
+    try:
+        _Flaky.plans["/short"] = [-2, -2]
+        r = _fast_session().get(base + "/short", timeout=5)
+        assert r.content == b"ok" and _Flaky.hits["/short"] == 3
+    finally:
+        srv.shutdown()
+
+
+def test_truncated_body_still_raises_when_exhausted():
+    srv, base = _serve()
+    try:
+        _Flaky.plans["/short-forever"] = [-2] * 9
+        s = http_retry.mount(requests.Session(), total=2, backoff=0.01)
+        try:
+            s.get(base + "/short-forever", timeout=5)
+        except requests.exceptions.RequestException:
+            pass
+        else:
+            raise AssertionError("a truncated body must not pass as a response")
+        assert _Flaky.hits["/short-forever"] == 3
+    finally:
+        srv.shutdown()
+
+
+def test_truncated_post_is_never_replayed():
+    srv, base = _serve()
+    try:
+        _Flaky.plans["/short-post"] = [-2, -2]
+        try:
+            _fast_session().post(base + "/short-post", timeout=5)
+        except requests.exceptions.RequestException:
+            pass
+        assert _Flaky.hits["/short-post"] == 1
     finally:
         srv.shutdown()
 

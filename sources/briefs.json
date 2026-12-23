@@ -2,7 +2,7 @@
  "Albania": {
   "data_file": "data/Albania.csv",
   "delta": 6.6,
-  "head": "About 1 in 8 new cars is battery electric.",
+  "head": "About 1 in 8 newly registered cars is battery electric.",
   "is_stub": false,
   "share": 13.0,
   "slug": "albania",
@@ -57,7 +57,7 @@
  "Brazil": {
   "data_file": "data/Brazil.csv",
   "delta": 4.7,
-  "head": "About 1 in 13 new cars is battery electric.",
+  "head": "About 1 in 13 new vehicles is battery electric.",
   "is_stub": true,
   "share": 7.5,
   "slug": "brazil",
@@ -90,7 +90,7 @@
  "Chile": {
   "data_file": "data/Chile.csv",
   "delta": 1.5,
-  "head": "About 1 in 31 new cars is battery electric.",
+  "head": "About 1 in 31 new vehicles is battery electric.",
   "is_stub": true,
   "share": 3.3,
   "slug": "chile",
@@ -112,7 +112,7 @@
  "Colombia": {
   "data_file": "data/Colombia.csv",
   "delta": 7.7,
-  "head": "About 1 in 7 new cars is battery electric.",
+  "head": "About 1 in 7 new vehicles is battery electric.",
   "is_stub": false,
   "share": 15.1,
   "slug": "colombia",
@@ -211,7 +211,7 @@
  "Georgia": {
   "data_file": "data/Georgia.csv",
   "delta": 3.3,
-  "head": "About 1 in 13 new cars is battery electric.",
+  "head": "About 1 in 13 newly registered vehicles is battery electric.",
   "is_stub": false,
   "share": 7.5,
   "slug": "georgia",
@@ -530,7 +530,7 @@
  "South Africa": {
   "data_file": "data/South Africa.csv",
   "delta": 0.4,
-  "head": "Fewer than 1 in 100 new cars is battery electric.",
+  "head": "Fewer than 1 in 100 new vehicles is battery electric.",
   "is_stub": false,
   "share": 0.5,
   "slug": "south_africa",
@@ -541,7 +541,7 @@
  "South Korea": {
   "data_file": "data/South Korea.csv",
   "delta": 9.8,
-  "head": "About 1 in 4 new cars is battery electric.",
+  "head": "About 1 in 4 new vehicles is battery electric.",
   "is_stub": false,
   "share": 22.5,
   "slug": "south-korea",
@@ -629,7 +629,7 @@
  "USA": {
   "data_file": "data/USA.csv",
   "delta": -1.8,
-  "head": "About 1 in 16 new cars is battery electric.",
+  "head": "About 1 in 16 new vehicles is battery electric.",
   "is_stub": false,
   "share": 6.2,
   "slug": "usa",

@@ -7,7 +7,7 @@ source_name: ACAU — Compilado XLSX
 source_url: https://www.acau.com.uy/
 underlying: ACAU — Asociación del Comercio Automotor del Uruguay
 auth: none
-cadence: daily from the 1st of the month, self-throttling per variant
+cadence: daily on the 1st–15th, 08:10 UTC, self-throttling per variant
 variants:
 - Whole
 - Vans
@@ -251,7 +251,7 @@ if Whole is missing or zero for that month. Use with care.
 
 `.github/workflows/fetch-uruguay.yml` runs:
 
-- **Daily from the 1st of each month** (`cron: '10 8 1-31 * *'`, 08:10 UTC,
+- **Daily on the 1st–15th** (`cron: '10 8 1-15 * *'`, 08:10 UTC,
   staggered from the 08:00 pile-up). Idempotent — the self-throttle makes all
   subsequent same-month runs a sub-second no-op once data is in the CSVs.
 - Detects which of the four CSVs actually changed (pre-commit `git diff`)

@@ -12,7 +12,7 @@ source_links:
     the record
 underlying: Thailand Automotive Institute (thaiauto)
 auth: member login (cookie session)
-cadence: daily 04:40 UTC, 1st–20th of the month
+cadence: daily 04:40 UTC, from the 20th to the 10th of the next month (a month appears late in the following one)
 variants:
 - Whole
 - HDV
@@ -62,7 +62,7 @@ Auth:      member login (cookie session, no bearer token)
 Secrets:   THAILAND_AIU_THAIAUTO_USER (default "leraffl")
            THAILAND_AIU_THAIAUTO_PW
 Schema:    BEV,PHEV,HEV,OTHERS,ICE,TOTAL   (aggregate ICE — no petrol/diesel split)
-Schedule:  Daily 1st-20th at 04:40 UTC (poll until the new month lands)
+Schedule:  Daily at 04:40 UTC, 20th-31st and 1st-10th (poll until the new month lands)
 Scripts:   scripts/fetch_thailand.py
 Workflow:  .github/workflows/fetch-thailand.yml
 Archive:   data/Thailand_legacy.csv  (pre-rebase Whole series, inert)

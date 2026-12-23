@@ -414,7 +414,7 @@ The archive keeps full fidelity at 0.1-year resolution (351 points, 197 KB per s
 
 | Column | Type | Notes |
 |---|---|---|
-| `group` | string | One of: `world`, `western_europe`, `northern_europe`, `southern_europe`, `eastern_europe`, `eu`, `g7`, `north_america`, `south_america`, `americas`, `asia`, `oceania` (from 2026-09-25), `small_markets`, `medium_markets`, `big_markets` (mirrors `BUILDER_GROUPS` in `index.html`). |
+| `group` | string | One of: `world`, `western_europe`, `northern_europe`, `southern_europe`, `eastern_europe`, `eu`, `g7`, `north_america`, `south_america`, `americas`, `asia`, `oceania` (from 2026-09-25), `oil_exporters`, `oil_exporters_ex_usa`, `oil_importers` (from 2026-12-22; definition: [42](42-adding-a-country.md), oil trade), `small_markets`, `medium_markets`, `big_markets` (mirrors `BUILDER_GROUPS` in `index.html`). |
 | `year` | float | Fractional calendar year, `2015.0`–`2050.0` in 0.1-year steps (~36-day resolution). **Which basis this is on is per-snapshot — read the entry's `basis` field before comparing two snapshots** (see below). |
 | `bev_share` | float | Weighted aggregate BEV share in `[0, 100]`. |
 | `ice_share` | float \| empty | Weighted aggregate ICE share in `[0, 100]`. Empty when no row in the group has ICE Weibull parameters. |
@@ -484,7 +484,7 @@ The in-page Builder shows all three when the ICE toggle is on, and the underlyin
 ### Where
 
 - `backtest/params/<YYYY-MM>.csv` — one file per month, **`params.csv`'s schema plus three observed columns**: `country, variant, v1, v2, t0, data_per, model_date, source, baseline_date, ice_*, ttm_bev_share, obs_bev_share, obs_phev_share, obs_ice_share, refit_swing`, with `source = backtest` and `model_date` = the month. Written by [`R/build_backtest.R`](../../R/build_backtest.R).
-  - `ttm_bev_share` keeps **params.csv's** definition — `compute_ttm_long()`'s last BEV value, exactly what `render_country.R` writes — so the column means the same thing in both files.
+  - `ttm_bev_share` keeps **params.csv's** definition — `ttm_bev_latest()` in `R/data.R`, exactly what `render_country.R` writes — so the column means the same thing in both files.
   - `obs_*_share` are the **observed** trailing-twelve-month shares of the 3-curve rollup, and are what the Time-lapse plots as data points. They deliberately do *not* use `compute_ttm_long()`: that keeps a month only when every fuel column it found has a complete window, which is right for a stacked bar and wrong here — Germany has 61 monthly rows by 2017-01 and still yields nothing, so countries would drop in and out of the aggregate frame by frame, reintroducing the composition artefact the cohort exists to remove. Instead they use the rollup `load_country_csv()` derives and `fit.R` actually fits (EREV folded into PHEV, ICE the residual), so each point is compared against a curve fitted to the same quantity.
 - `backtest/weights/<YYYY-MM>.csv` — same schema as `weights.csv`; the trailing-twelve-month total **as of that month**, `NA` rows dropped because a partial window is a smaller quantity wearing the same name.
 - `backtest/series/<group>.json` + `series/index.json` — pivoted per group for the Time-lapse panel by [`scripts/build_backtest_series.py`](../../scripts/build_backtest_series.py). **This is the only form the browser reads.** Currently gitignored during a backfill and committed once complete.
@@ -976,7 +976,7 @@ it. `index.html` draws it as the **Uncertainty band** in Builder and Compare
 ([44 §10](44-uncertainty-bands.md#10-in-the-frontend-builder-and-compare)).
 `backfill-bands.yml` (manual) recomputes every file without re-rendering.
 
-It holds the 95 % confidence (CI), prediction (PI) and tolerance (TI, 95 / 95)
+It holds the 95 % confidence (CI, also at 50 % and 80 % as `ci50` / `ci80` for the shading), prediction (PI) and tolerance (TI, 95 / 95)
 bands around the fitted curve on a quarterly calendar-year grid to 2060, the
 fitted share, and the fit and CI range of the 10/20/50/80/90 % crossing years.
 All dates are **calendar** decimal years (R's internal axis + 1). A fit with no

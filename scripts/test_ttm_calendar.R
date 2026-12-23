@@ -10,6 +10,16 @@ source("R/data.R")
 fails <- 0
 ok <- function(cond, msg) if (!isTRUE(cond)) { fails <<- fails + 1; cat("FAIL:", msg, "\n") }
 
+# A row with TOTAL only is not a 0 % BEV point.
+r <- data.frame(period = c("2022-07", "2023-02", "2023-05"), time_interval = c("yearly", "quarterly", "quarterly"),
+                variant = "Vans", BEV = c(NA, 0, 10), PHEV = NA, DIESEL = c(NA, 100, 90), TOTAL = 100,
+                stringsAsFactors = FALSE)
+tmp <- tempfile(fileext = ".csv"); write.csv(r, tmp, row.names = FALSE, na = "")
+l <- load_country_csv(tmp); unlink(tmp)
+ok(identical(l$period, c("2023-02", "2023-05")) && identical(l$bev_share, c(0, 0.1)),
+   "TOTAL-only rows are left out, a reported 0 stays")
+ok(floor(min(l$year)) + 1 == 2023, "the curve starts with the first year that has a share")
+
 p <- format(seq(as.Date("2021-01-01"), as.Date("2023-12-01"), by = "month"), "%Y-%m")
 df <- data.frame(period = p, time_interval = "monthly", variant = "Whole",
                  BEV = 10, HEV = NA_real_, MHEV = NA_real_, ICE = 90, OTHERS = 0, TOTAL = 100,
@@ -48,5 +58,17 @@ ref <- load_country_csv(tmp); ref$estimated <- NULL
 ok(identical(compute_ttm_long(m), compute_ttm_long(ref)),
    "TTM (calendar = FALSE) of monthly_est rows = the same rows labelled monthly")
 unlink(tmp)
+# A quarter the source did not report has no row. The four rows around it span
+# 15 months: no trailing-12-month value there, and the windows after it are fine.
+qp <- sprintf("%d-%02d", rep(2022:2025, each = 4), rep(c(2, 5, 8, 11), 4))
+q <- data.frame(period = qp, time_interval = "quarterly", BEV = 10, DIESEL = 90, TOTAL = 100,
+                stringsAsFactors = FALSE)
+q$year <- period_to_year(q$period)
+ok(length(unique(compute_ttm_long(q)$month)) == 12, "quarterly series without a gap: every quarter from year two")
+g <- unique(as.character(compute_ttm_long(q[q$period != "2024-02", ])$month))
+ok(!any(g %in% c("2024-05", "2024-08", "2024-11")) && all(c("2023-11", "2025-02") %in% g),
+   "quarterly windows across a missing quarter are dropped")
+ok(is.null(compute_ttm_long(q[!q$period %in% c("2022-11", "2023-11", "2024-11", "2025-11"), ])),
+   "no complete window at all: no TTM")
 if (fails > 0) { cat(fails, "failure(s)\n"); quit(status = 1) }
 cat("compute_ttm_long calendar: all checks passed\n")

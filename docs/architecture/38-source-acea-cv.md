@@ -274,9 +274,28 @@ quirk, confirmed against a real Dec-2022 sample — see § 5).
 
 Once reconstructed, the actual integer parsing mirrors `scripts/fetch_acea.py`'s
 `_parse_country_pairs`: tokenise on whitespace, drop percentage tokens (contain `.`) and
-stand-alone signs, treat the dash glyphs `ꟷ – — − ─` as `0`, and require an exact integer
+stand-alone signs, read the dash glyphs `ꟷ – — − ─`, and require an exact integer
 count (12 for the new-era 6-fuel×(current,prior) grid, 4 for the old-era single
 TOTAL×(current,prior) + month block).
+
+**Dashes: not reported, or zero.** A period with dashes in **all** six fuels was not reported
+to ACEA, and nothing is written for it. A single dash beside real figures is a zero.
+
+**Quarters ACEA did not report (#423, corrected 2026-12).** Until then every dash became `0`,
+which put 58 rows into the CSVs that said "no vehicle registered". They were checked one by one
+against the 16 releases cited in `notes`, and removed. A missing quarter has no row:
+
+| Series | Missing | What the releases show |
+|---|---|---|
+| Bulgaria and Malta, HDV and Buses | 2022–2024, 2025-Q4 | dashes in every release up to FY 2025; first figures in the 2026 releases, with Q1–Q3 2025 as the prior year |
+| Lithuania, HDV and Buses | 2022-Q1, 2022-Q2 | dashes for Q1 2022; the H1 2022 figure (4,006 HDV, 42 buses) had therefore landed in Q2 as a whole |
+| Norway Buses 2025-Q4, Poland Buses 2022-Q4 | that quarter | the full-year line equals the Q1–Q3 line in every fuel (996 and 822 buses), so the "difference" was zero |
+
+A checkpoint that repeats the previous one in every fuel is now skipped too, once the year
+stands at 50 vehicles or more (`REPEATED_MIN_TOTAL`); below that a quarter without a vehicle is
+plausible. The next full-year release can fill a gap from its prior-year column. Until then
+there is no trailing-12-month share across it (`compute_ttm_long()` in `R/data.R` and
+`build_shares.py`).
 
 ## 5. Backfill (one-off, per AGENTS.md "one-off data scrape from the past is acceptable")
 
@@ -290,6 +309,19 @@ via the environment's proxy status), so no further historical years were fetched
 `notes` on every backfilled row cites the real published URL,
 `https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf`, not the local upload path used
 to parse it.
+
+These TOTAL-only rows carry no information about the electric share. `load_country_csv()`
+(`R/data.R`) leaves them out of charts and fits; before 2026-12 they entered both as 0 %.
+
+The curve then starts with the first year that has a share (2022), as for every other series.
+Keeping 2021 as the start was tried and dropped: over the 45 affected series it fits the real
+quarters no better on the whole, and Bulgaria's HDV and Buses, whose first split is from 2025, ended in a
+step to 100 %.
+
+With 19 or so quarters left, many of these curves are not settled. The usual gate handles that
+(`fitReliability()`, [doc 61](61-tag-system.md)): in December 2026, 15 of them, among them the
+vans of Germany and France, moved from the rankings to *Volatile curve* / *Unreliable fit*. They
+come back by themselves once new quarters stop moving the 80 % year by decades.
 
 The 2023-2025 gap (and everything before 2021) is **not** backfilled from this session. This
 repo also holds one Q1-Q3-2024 and one H1-2026 sample PDF (both new-era, fuel-split) — they

@@ -19,7 +19,7 @@ source_links:
   note: TD's own aggregate — first registration of private cars by make, status and fuel; checked against the records on every run
 underlying: Transport Department, HKSAR Government — vehicle registration and licensing records
 auth: none
-cadence: twice daily, 03:20 and 11:20 UTC — TD uploads month M between the 13th and the 28th of M+1
+cadence: daily from the 10th to the end of the month, 03:20 UTC — TD uploads month M between the 13th and the end of M+1
 variants:
 - Whole
 - Used
@@ -142,8 +142,8 @@ Source:    Transport Department (TD), DATA.GOV.HK dataset
 Auth:      None. No login, no key.
 API:       CKAN package_show → one English CSV per month (never hard-code
            the URL; resources are listed, the month is parsed from the name).
-Timing:    Month M lands between the 13th and 28th of M+1 (2026: Mar file
-           Apr 14, Apr May 13, May Jun 22, Jun Jul 28, Jul Aug 21).
+Timing:    Month M lands between the 13th and the end of M+1 (2026: Mar file
+           Apr 14, Apr May 13, May Jun 22, Jun Jul 28, Jul Aug 21, Sep Oct 30).
 History:   2019-11 → today (81 months at 2026-07).
 Fuel:      In the record: Electric / Petrol / Diesel / LPG / Hydrogen — no
            hybrid value. Plug-ins classified from the model (PHEV_RULES).
@@ -392,7 +392,7 @@ sequenceDiagram
     end
 ```
 
-- **Schedule:** `20 3,11 * * *` (daily, HK 11:20 and 19:20). The first HTTP
+- **Schedule:** `20 3 10-31 * *` (daily from the 10th, HK 11:20). The first HTTP
   call is the portal's resource list; when every CSV already has the newest
   published month and both top files are current for it, the run ends there
   ("already fetched … nothing to do").

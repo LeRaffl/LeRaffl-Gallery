@@ -123,9 +123,8 @@ GERMAN_MONTHS = {
 # Networking (mirrors scripts/fetch_fleet_germany.py::_make_session)
 # --------------------------------------------------------------------------- #
 def _make_session():
+    import http_retry
     import requests
-    from requests.adapters import HTTPAdapter
-    from urllib3.util.retry import Retry
 
     session = requests.Session()
     session.headers.update({
@@ -156,13 +155,9 @@ def _make_session():
         else:
             print("[net] WARNING: no relay/proxy set; connecting directly.")
 
-    retry = Retry(total=5, connect=5, read=3, backoff_factor=3,
-                  status_forcelist=[429, 500, 502, 503, 504],
-                  allowed_methods=["GET"])
-    adapter = HTTPAdapter(max_retries=retry)
-    session.mount("https://", adapter)
-    session.mount("http://", adapter)
-    return session
+    # Shared policy (scripts/http_retry.py), a little more patient for the KBA.
+    # It also retries a download that breaks off in the body.
+    return http_retry.mount(session, total=5, backoff=3)
 
 
 def _get(session, url, **kwargs):

@@ -146,26 +146,6 @@ ttm_weight <- function(df, upto) {
   sum(as.numeric(w$overall), na.rm = TRUE)
 }
 
-# Trailing-twelve-month BEV share as of `upto`.
-#
-# This delegates to `compute_ttm_long()` and takes its last BEV value, which
-# is exactly what `render_country.R` writes into params.csv. Sharing the
-# function is the point: the column is named `ttm_bev_share` in both files and
-# a consumer must be able to read them the same way.
-#
-# An earlier version here wrote `tail(d$bev_share, 1)` -- the most recent
-# single period's share -- under that name. Seasonality makes that a
-# different number entirely, and all 87 comparable rows disagreed with
-# params.csv.
-#
-# A hand-rolled "sum(BEV)/sum(TOTAL) over the last 12 rows" is also not
-# equivalent, which is why this does not do that either: compute_ttm_long()
-# restricts the window to rows sharing the series' LAST time_interval (so a
-# mixed yearly/monthly history does not blend the two) and sums each fuel
-# strictly (any NA in the window yields NA rather than being treated as
-# zero). Reimplementing that invites exactly the silent drift this column
-# already had once.
-#
 # OBSERVED trailing-twelve-month shares of the 3-curve rollup: what the
 # sources actually reported, for the Time-lapse's data points.
 #
@@ -197,19 +177,12 @@ obs_shares <- function(df, upto) {
   c(bev = wsum("bev_share"), phev = wsum("phev_share"), ice = wsum("ice_share"))
 }
 
-# `ttm_bev_share` keeps params.csv's definition -- compute_ttm_long()'s last
-# BEV value, exactly what render_country.R writes -- so the column means the
-# same thing in both files. It is NOT what the Time-lapse plots; that is
+# `ttm_bev_share` is params.csv's column of the same name, from the same
+# function: ttm_bev_latest() in R/data.R. Do not rewrite it here. An earlier
+# version used `tail(d$bev_share, 1)`, a single month, and all 87 comparable
+# rows disagreed with params.csv. It is NOT what the Time-lapse plots; that is
 # `obs_bev_share` above.
-ttm_bev_share <- function(df, upto) {
-  d <- df[df$period <= upto, , drop = FALSE]
-  if (nrow(d) == 0) return(NA_real_)
-  tl <- try(compute_ttm_long(d), silent = TRUE)
-  if (inherits(tl, "try-error") || is.null(tl)) return(NA_real_)
-  rows <- tl[as.character(tl$type) == "BEV", , drop = FALSE]
-  if (nrow(rows) == 0) return(NA_real_)
-  rows$value[nrow(rows)]
-}
+ttm_bev_share <- function(df, upto) ttm_bev_latest(df[df$period <= upto, , drop = FALSE])
 
 # NA rather than Inf/NaN/NULL in the CSV. Shared by fit_one and the writer.
 num <- function(x) if (is.null(x) || length(x) == 0 || !is.finite(x)) NA_real_ else x

@@ -818,6 +818,8 @@ def model_state(param: dict | None, bands: dict | None,
             band = by_level.get(level)
             if band_ok and band and band.get("ci"):
                 entry["ci"] = tuple(band["ci"])
+                if band.get("ci50") and band.get("ci80"):
+                    entry["ci_inner"] = [tuple(band["ci50"]), tuple(band["ci80"])]
             crossings.append(entry)
     return {"v1": v1, "v2": v2, "t0": t0, "flat": flat, "rel": rel,
             "quotable": quotable, "band_ok": band_ok, "crossings": crossings,
@@ -869,8 +871,8 @@ def key_figures(rows: list[dict], shift: dict | None, param: dict | None,
     else:
         # Without the two-window comparison the 12-month figures still come
         # from the CSV, and only from a full window ending at its latest
-        # period. params.csv's ttm_bev_share is not used here: it may be an
-        # older complete window and does not say which one.
+        # period. params.csv's ttm_bev_share is not used here: it does not say
+        # where its window ends.
         window = ttm_window(rows)
         if window:
             out["ttm"] = {"share": window["share"], "delta": None, "end": window["end"]}
@@ -1163,6 +1165,56 @@ def first_year_over(rows: list[dict], level: float = 1.0) -> int | None:
     return None
 
 
+# The confidence band fades outwards like a normal density, darkest at the
+# curve: the look of the Builder (BAND_FADE in index.html), in fewer steps to
+# keep the pages small. z of the levels a band file carries.
+CI_LEVELS = (("ci50", 0.6745), ("ci80", 1.2816), ("ci", 1.96))
+CI_FADE_STEPS = 28
+CI_FADE_PEAK = 0.5
+
+
+def fade_layers(peak: float = CI_FADE_PEAK) -> list[tuple[float, float]]:
+    """(z, opacity) of the nested layers, outermost first. Stacked on each
+    other they add up to the density at their z."""
+    out, under = [], 0.0
+    for j in range(CI_FADE_STEPS, 0, -1):
+        mid = 1.96 * (j - 0.5) / CI_FADE_STEPS
+        want = peak * math.exp(-mid * mid / 2)
+        out.append((1.96 * j / CI_FADE_STEPS, 1 - (1 - want) / (1 - under)))
+        under = want
+    return out
+
+
+def at_z(z: float, centre: float, edges: list[float]) -> float:
+    """One edge of the interval at z, between the levels of CI_LEVELS
+    (`edges`, innermost first) and the fitted value in the middle."""
+    z0, v0 = 0.0, centre
+    for (_, z1), v1 in zip(CI_LEVELS, edges):
+        if z <= z1 + 1e-9:
+            return v0 + (v1 - v0) * (z - z0) / (z1 - z0)
+        z0, v0 = z1, v1
+    return v0
+
+
+def band_paths(points: list[tuple], x_of, y_of) -> str:
+    """The shaded confidence band. `points` are (year, lo, hi) in percent for
+    a flat area, or (year, lo, hi, fit, los, his) with the edges per level for
+    the fade."""
+    def area(pts, style=""):
+        path = [f"M{x_of(pts[0][0]):.1f},{y_of(pts[0][2]):.1f}"]
+        path += [f"L{x_of(p[0]):.1f},{y_of(p[2]):.1f}" for p in pts[1:]]
+        path += [f"L{x_of(p[0]):.1f},{y_of(p[1]):.1f}" for p in reversed(pts)]
+        return f'<path d="{" ".join(path)} Z" class="cv-ci"{style}/>'
+    if any(len(p) < 6 for p in points):
+        return area(points)
+    # Many layers, so every second grid point is enough (half a year apart).
+    points = points[:-1:2] + points[-1:]
+    return "".join(
+        area([(t, at_z(z, fit, los), at_z(z, fit, his)) for t, _, _, fit, los, his in points],
+             f' style="fill-opacity:{alpha:.3f}"')
+        for z, alpha in fade_layers())
+
+
 def build_curve_svg(rows: list[dict], state: dict, bands: dict | None,
                     width: int = 720, height: int = 300, weak_fit: bool = True,
                     x_range: tuple[float, float] | None = None,
@@ -1228,13 +1280,19 @@ def build_curve_svg(rows: list[dict], state: dict, bands: dict | None,
     body = []
     if state["band_ok"] and bands:
         ts, (lo, hi) = bands.get("t") or [], (bands.get("ci") or [[], []])
-        pts = [(t, a, b) for t, a, b in zip(ts, lo, hi)
-               if a is not None and b is not None and start <= t <= end]
+        inner = all(bands.get(key) for key, _ in CI_LEVELS) and bands.get("fit")
+        pts = []
+        for i, (t, a, b) in enumerate(zip(ts, lo, hi)):
+            if a is None or b is None or not start <= t <= end:
+                continue
+            point = (t, 100 * a, 100 * b)
+            if inner:
+                point += (100 * bands["fit"][i],
+                          [100 * bands[key][0][i] for key, _ in CI_LEVELS],
+                          [100 * bands[key][1][i] for key, _ in CI_LEVELS])
+            pts.append(point)
         if len(pts) > 2:
-            path = [f"M{x_of(pts[0][0]):.1f},{y_of(100 * pts[0][2]):.1f}"]
-            path += [f"L{x_of(t):.1f},{y_of(100 * b):.1f}" for t, _, b in pts[1:]]
-            path += [f"L{x_of(t):.1f},{y_of(100 * a):.1f}" for t, a, _ in reversed(pts)]
-            body.append(f'<path d="{" ".join(path)} Z" class="cv-ci"/>')
+            body.append(band_paths(pts, x_of, y_of))
 
     xd = x_of(data_end)
     parts.append(f'<line x1="{xd:.1f}" y1="{top}" x2="{xd:.1f}" y2="{top + plot_h}" class="cv-now"/>')

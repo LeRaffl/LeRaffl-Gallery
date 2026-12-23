@@ -511,6 +511,56 @@ def test_group_band_single_member_is_the_file_band():
     assert abs(out["hi"][0] - 23.0) < 1e-9
 
 
+def _with_levels(band, w50, w80):
+    fit = band["fit"]
+    for key, w in (("ci50", w50), ("ci80", w80)):
+        band[key] = [[f - w for f in fit], [f + w for f in fit]]
+    return band
+
+
+def test_group_band_inner_levels():
+    rows = [_param("A"), _param("B")]
+    weights = {"A|whole": 75.0, "B|whole": 25.0}
+    full = {n: _with_levels(_const_band(0.06, 0.06), 0.02, 0.04) for n in "AB"}
+    out = rc.group_band(rows, weights, [2021.0], [20.0], band_loader=_loader(full), today=TODAY)
+    q = 100 * math.sqrt(0.625)
+    for (lo, hi), w in zip(out["inner"], (0.02, 0.04)):
+        assert abs(lo[0] - (20.0 - w * q)) < 1e-9 and abs(hi[0] - (20.0 + w * q)) < 1e-9
+    # One member without the levels: the 95 % band stays, the fade does not.
+    out = rc.group_band(rows, weights, [2021.0], [20.0], today=TODAY,
+                        band_loader=_loader({**full, "B": _const_band(0.06, 0.06)}))
+    assert out["ok"] and out["inner"] is None
+
+
+def test_fade_layers_add_up_to_the_density():
+    import model_card as mc
+    layers = mc.fade_layers()
+    zs = [z for z, _ in layers]
+    assert abs(zs[0] - 1.96) < 1e-9 and zs == sorted(zs, reverse=True)
+    left = 1.0
+    for _, alpha in layers:
+        assert 0 < alpha < 1
+        left *= 1 - alpha
+    assert abs((1 - left) - mc.CI_FADE_PEAK) < 0.005
+    # between the levels the edge is interpolated, at a level it is exact
+    edges = [12.0, 14.0, 20.0]
+    assert mc.at_z(0.6745, 10.0, edges) == 12.0 and mc.at_z(1.96, 10.0, edges) == 20.0
+    assert 10.0 < mc.at_z(0.3, 10.0, edges) < 12.0
+
+
+def test_curve_fades_only_with_levels():
+    years = [2020.0 + 0.5 * i for i in range(21)]
+    n = len(years)
+    model = [20.0] * n
+    band = {"ok": True, "lo": [10.0] * n, "hi": [30.0] * n}
+    flat = rc.build_region_curve_svg([], years, model, 700, 300, band=band)
+    assert flat.count('class="cv-ci"') == 1
+    import model_card as mc
+    band["inner"] = [([17.0] * n, [23.0] * n), ([14.0] * n, [26.0] * n)]
+    faded = rc.build_region_curve_svg([], years, model, 700, 300, band=band)
+    assert faded.count('class="cv-ci"') == mc.CI_FADE_STEPS
+
+
 def test_group_band_coverage_floor_and_dilution():
     rows = [_param("A"), _param("B")]
     bands = {"A": _const_band(0.02, 0.02)}  # B has no band file

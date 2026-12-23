@@ -275,16 +275,12 @@ if (file.exists(params_path)) {
 }
 
 ttm_long <- compute_ttm_long(df, bev_label = bev_label_val,
-                             calendar = country %in% TTM_CALENDAR_COUNTRIES)
+                             calendar = country %in% TTM_CALENDAR_COUNTRIES,
+                             phev_in_hev = country %in% TTM_PHEV_IN_HEV_COUNTRIES)
 
-# Latest TTM BEV share — written to params.csv for the frontend's < 1% no-transition check.
-# Matched against bev_label_val, not the literal "BEV", since compute_ttm_long()
-# renames the BEV band's `type` factor level to match (e.g. "EV" for ACEA CV).
-ttm_bev_share <- NA_real_
-if (!is.null(ttm_long)) {
-  bev_rows <- ttm_long[as.character(ttm_long$type) == bev_label_val, , drop = FALSE]
-  if (nrow(bev_rows) > 0) ttm_bev_share <- bev_rows$value[nrow(bev_rows)]
-}
+# Latest TTM BEV share, written to params.csv (rankings, tags, no-transition check).
+# From BEV and TOTAL alone, so a gap in another fuel cannot freeze or blank it.
+ttm_bev_share <- ttm_bev_latest(df)
 
 # Optional per-country/variant plot suppression, driven by skip_plots.csv
 # (columns: country,variant,skip — semi-colon-separated plot keys).

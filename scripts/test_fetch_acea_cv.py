@@ -183,6 +183,39 @@ def test_handle_checkpoint_writes_no_negative_and_keeps_acea_ytd():
                          "https://example/fy.pdf", "new")
 
 
+def test_dashes_mean_not_reported():
+    # Bulgaria HDV, Q1 2026-style line: dashes everywhere, or only last year.
+    d = "\ua7f7"
+    page = "\n".join([
+        "Bulgaria " + " ".join([d] * 18),
+        "Malta " + " ".join(f"{v} {d}" for v in (1, 0, 0, 0, 30, 31)),
+        "Croatia " + " ".join(["3 2 +50.0", "0 0", f"{d} {d}", "0 0", "9 8 +12.5", "12 10 +20.0"]),
+    ])
+    got = fc._parse_new_era_page(page)
+    assert "Bulgaria" not in got or set(got["Bulgaria"]) == {None}, got
+    assert got["Malta"][0::2] == (1, 0, 0, 0, 30, 31) and set(got["Malta"][1::2]) == {None}, got
+    assert got["Croatia"] == (3, 2, 0, 0, 0, 0, 0, 0, 9, 8, 12, 10), got
+    full = fc._parse_new_era_page("Bulgaria " + " ".join([d] * 12))
+    assert full["Bulgaria"] == (None,) * 12, full
+
+
+def test_a_repeated_checkpoint_is_not_a_zero_quarter():
+    # Norway Buses: ACEA's FY 2025 line equals its Q1-Q3 2025 line.
+    def run(scale):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "Norway_Buses.csv"
+            path.write_text("\n".join([HEADER] + [
+                acea_row(f"2025-{m}", scale, 0, 0, scale, 0, 2 * scale) for m in ("02", "05", "08")
+            ]) + "\n", encoding="utf-8")
+            same = {"BEV": 3.0 * scale, "HEV": 0.0, "PETROL": 0.0, "DIESEL": 3.0 * scale,
+                    "OTHERS": 0.0, "TOTAL": 6.0 * scale}
+            quiet(fc.handle_checkpoint, Path(d), "Norway", "Buses", 2025, 4, same,
+                  "https://example/fy.pdf", "new")
+            return "2025-11" in read_rows(path)
+    assert not run(100)      # 600 buses in nine months, then none: repeated
+    assert run(1)            # 6 so far: a quarter without a bus is plausible
+
+
 def test_repair_fixes_existing_negatives_and_nothing_else():
     with tempfile.TemporaryDirectory() as d:
         bad = Path(d) / "France_HDV.csv"

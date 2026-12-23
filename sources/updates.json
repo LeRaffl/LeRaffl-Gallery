@@ -4,6 +4,186 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:45:55Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Removed quarters that ACEA had not reported from the truck and bus series of five countries.",
+   "title": "fix: ACEA quarters that were not reported are no longer zero",
+   "pr": 594,
+   "prs": [
+    594
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:37:23Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected Germany's monthly fuel split from 2016 to 2026 to the official KBA figures.",
+   "title": "fix(data): Germany 2016–2026 fuel split to KBA figures",
+   "pr": 588,
+   "prs": [
+    588
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:19:25Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Oil exporters and oil importers can now be compared, with and without the USA.",
+   "title": "feat: compare oil exporters with oil importers",
+   "pr": 593,
+   "prs": [
+    593
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:59Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The confidence band now fades out from the fitted curve.",
+   "title": "feat: confidence band fades out from the fitted curve",
+   "pr": 591,
+   "prs": [
+    591
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:54Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "A gap in the \"Other\" category no longer interrupts the 12-month charts and shares.",
+   "title": "fix(ttm): 12-month BEV share from full windows only",
+   "pr": 599,
+   "prs": [
+    599
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Van, truck and bus curves no longer count years without a reported electric share as zero.",
+   "title": "fix: years with a total only are not 0 % BEV points",
+   "pr": 595,
+   "prs": [
+    595
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Charts no longer state a transition time while the curve is still too volatile.",
+   "title": "fix: years with a total only are not 0 % BEV points",
+   "pr": 595,
+   "prs": [
+    595
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:35Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Trajectory charts now have lines on the round years 2015, 2020, 2025 and so on.",
+   "title": "feat(charts): lines on the round years in the trajectory charts",
+   "pr": 598,
+   "prs": [
+    598
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:21Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Briefs and cards now say what is counted for countries whose figures are not only new cars.",
+   "title": "fix: say what is counted where it is not new cars",
+   "pr": 596,
+   "prs": [
+    596
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:15Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Fleet tab now shows when 10% and 15% of each country's cars are electric.",
+   "title": "feat(fleet): when 10% and 15% of each country's fleet are electric",
+   "pr": 592,
+   "prs": [
+    592
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:10Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The QR code on the A4 country brief is larger.",
+   "title": "fix(ui): larger QR code on the A4 brief, World Map and Time Interval on phones",
+   "pr": 589,
+   "prs": [
+    589
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:14:10Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The World Map and Time Interval views now fit on phone screens.",
+   "title": "fix(ui): larger QR code on the A4 brief, World Map and Time Interval on phones",
+   "pr": 589,
+   "prs": [
+    589
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:59Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Footnotes for Poland's vans, trucks and buses now name the monthly PZPM figures.",
+   "title": "fix: Poland's commercial-vehicle footnotes name the PZPM months",
+   "pr": 597,
+   "prs": [
+    597
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:53Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Data downloads that break off halfway are now retried.",
+   "title": "fix(http): retry downloads that break off in the response body",
+   "pr": 590,
+   "prs": [
+    590
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:13:48Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Indonesia's source can be read again.",
+   "title": "fix(indonesia): read GAIKINDO's new single-list wholesales file",
+   "pr": 587,
+   "prs": [
+    587
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T14:35:37Z",
    "type": "data",
    "kind": "revised",
@@ -989,192 +1169,6 @@
    ],
    "source": "data.gov.il",
    "commit": "157b06152c69"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T21:09:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a German interface, chosen from the browser language.",
-   "title": "Make the German interface natural and complete",
-   "pr": 543,
-   "prs": [
-    543,
-    558
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Shares table under Rankings for each country's trailing-12-month battery-electric share.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a machine-readable catalog of observed trailing-12-month battery-electric shares for preparing posts.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Modelled view that extrapolates the fitted curve, not a forecast.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a vehicle-class filter to the Shares table, defaulting to New Cars.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:57:03Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Highlighted the visitor's country in every Rankings table.",
-   "title": "feat(rankings): lift the visitor's country in every ranking table",
-   "pr": 522,
-   "prs": [
-    522
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:57Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Changed the Rankings tables to share one typographic style, with secondary columns tucked away on a narrow screen.",
-   "title": "feat(rankings): share one table style and hide extra columns on a narrow screen",
-   "pr": 523,
-   "prs": [
-    523
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Changed the tab layout so headers and tables are quieter, and the chart count appears only on Charts.",
-   "title": "feat(ui): calm the tab layout and keep the chart count on Charts",
-   "pr": 524,
-   "prs": [
-    524
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Time Interval now reads as a ranking table, also on a phone.",
-   "title": "Show Time Interval as a ranking table and wrap rows on a narrow screen",
-   "pr": 525,
-   "prs": [
-    525
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:38Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Reorganized the navigation into Trends, Charts, Standings, Sources and More.",
-   "title": "Bring Charts back as a first-level tab",
-   "pr": 526,
-   "prs": [
-    526,
-    534
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:32Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a compact current-state summary above the Standings tables.",
-   "title": "Tighten the Standings hero and the Sources list",
-   "pr": 527,
-   "prs": [
-    527,
-    530,
-    532
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:26Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Wholesale and 4-Wheelers series no longer appear on the site; the data stays.",
-   "title": "Hide Wholesale and 4-Wheelers from the UI, keep the data",
-   "pr": 528,
-   "prs": [
-    528
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:20Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Sources hub with every country's source, cadence and latest data month.",
-   "title": "Tighten the Standings hero and the Sources list",
-   "pr": 529,
-   "prs": [
-    529,
-    531,
-    532
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:56Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "World and EU now show an approximate range.",
-   "title": "Add an approximate 90% band for World and EU",
-   "pr": 533,
-   "prs": [
-    533
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:55:44Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Albania is now marked as including used imports in every ranking.",
-   "title": "Mark Albania as not new vehicles only",
-   "pr": 535,
-   "prs": [
-    535
-   ]
   }
  ]
 }
