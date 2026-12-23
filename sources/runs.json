@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:30:09Z",
+ "generated": "2026-12-23T21:32:47Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9832,6 +9832,22 @@
    "slug": "albania_hdv",
    "period": "2026-11",
    "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Argentina",
+   "base": "Argentina",
+   "slug": "argentina",
+   "period": "2026-11",
+   "flag": "🇦🇷"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Argentina (Private)",
+   "base": "Argentina",
+   "slug": "argentina_private",
+   "period": "2026-11",
+   "flag": "🇦🇷"
   },
   {
    "date": "2026-12-23",
