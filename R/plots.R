@@ -201,6 +201,21 @@ plot_ttm_shares <- function(ttm_long, meta) {
           plot.caption = element_markdown(hjust = 0))
 }
 
+# ── "expected time …" line of the two trajectory charts ─────────────────────
+# The rankings and the World Map leave out a curve whose projected 80 % year
+# moved more than 25 years across the last re-fits (FIT_UNSETTLED_SWING in
+# assets/fit_core.js; the gallery tags it "Volatile curve"). The chart must not
+# print a figure for it either: short series gave "141 years", and a curve that
+# never crosses the level gave "-Inf years NaN months".
+FIT_UNSETTLED_SWING <- 25   # mirror of assets/fit_core.js
+transition_text <- function(fit, years, what) {
+  swing <- if (is.null(fit$refit_swing) || is.na(fit$refit_swing)) Inf else fit$refit_swing
+  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING)
+    return(paste0("time for ", what, ": can't be estimated reliably yet"))
+  paste0("expected time for ", what, ": ", floor(years), " years ",
+         round(12 * (years - floor(years)), 0), " months")
+}
+
 # 2) Time-to-transition curve
 plot_timer <- function(fit, meta) {
   ts <- fit$timer_short
@@ -254,21 +269,6 @@ estimated_point_layers <- function(data, mapping, size, hollow_shape = 21) {
                       guide = guide_legend(order = 99, override.aes = list(
                         shape = 21, colour = "grey25", size = 3, stroke = 1)))
   )
-}
-
-# ── "expected time …" line of the two trajectory charts ─────────────────────
-# The rankings and the World Map leave out a curve whose projected 80 % year
-# moved more than 25 years across the last re-fits (FIT_UNSETTLED_SWING in
-# assets/fit_core.js; the gallery tags it "Volatile curve"). The chart must not
-# print a figure for it either: short series gave "141 years", and a curve that
-# never crosses the level gave "-Inf years NaN months".
-FIT_UNSETTLED_SWING <- 25   # mirror of assets/fit_core.js
-transition_text <- function(fit, years, what) {
-  swing <- if (is.null(fit$refit_swing) || is.na(fit$refit_swing)) Inf else fit$refit_swing
-  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING)
-    return(paste0("time for ", what, ": can't be estimated reliably yet"))
-  paste0("expected time for ", what, ": ", floor(years), " years ",
-         round(12 * (years - floor(years)), 0), " months")
 }
 
 # 3) BEV trajectory (single curve)

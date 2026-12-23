@@ -10,6 +10,16 @@ source("R/data.R")
 fails <- 0
 ok <- function(cond, msg) if (!isTRUE(cond)) { fails <<- fails + 1; cat("FAIL:", msg, "\n") }
 
+# A row with TOTAL only is not a 0 % BEV point.
+r <- data.frame(period = c("2022-07", "2023-02", "2023-05"), time_interval = c("yearly", "quarterly", "quarterly"),
+                variant = "Vans", BEV = c(NA, 0, 10), PHEV = NA, DIESEL = c(NA, 100, 90), TOTAL = 100,
+                stringsAsFactors = FALSE)
+tmp <- tempfile(fileext = ".csv"); write.csv(r, tmp, row.names = FALSE, na = "")
+l <- load_country_csv(tmp); unlink(tmp)
+ok(identical(l$period, c("2023-02", "2023-05")) && identical(l$bev_share, c(0, 0.1)),
+   "TOTAL-only rows are left out, a reported 0 stays")
+ok(floor(min(l$year)) + 1 == 2023, "the curve starts with the first year that has a share")
+
 p <- format(seq(as.Date("2021-01-01"), as.Date("2023-12-01"), by = "month"), "%Y-%m")
 df <- data.frame(period = p, time_interval = "monthly", variant = "Whole",
                  BEV = 10, HEV = NA_real_, MHEV = NA_real_, ICE = 90, OTHERS = 0, TOTAL = 100,
@@ -48,14 +58,5 @@ ref <- load_country_csv(tmp); ref$estimated <- NULL
 ok(identical(compute_ttm_long(m), compute_ttm_long(ref)),
    "TTM (calendar = FALSE) of monthly_est rows = the same rows labelled monthly")
 unlink(tmp)
-# A row with TOTAL only is not a 0 % BEV point.
-r <- data.frame(period = c("2022-07", "2023-02", "2023-05"), time_interval = c("yearly", "quarterly", "quarterly"),
-                variant = "Vans", BEV = c(NA, 0, 10), PHEV = NA, DIESEL = c(NA, 100, 90), TOTAL = 100,
-                stringsAsFactors = FALSE)
-tmp <- tempfile(fileext = ".csv"); write.csv(r, tmp, row.names = FALSE, na = "")
-l <- load_country_csv(tmp); unlink(tmp)
-ok(identical(l$period, c("2023-02", "2023-05")) && identical(l$bev_share, c(0, 0.1)),
-   "TOTAL-only rows are left out, a reported 0 stays")
-ok(floor(min(l$year)) + 1 == 2023, "the curve starts with the first year that has a share")
 if (fails > 0) { cat(fails, "failure(s)\n"); quit(status = 1) }
 cat("compute_ttm_long calendar: all checks passed\n")
