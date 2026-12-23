@@ -38,7 +38,8 @@ fleetYearInflow applyFleetNetImports fleetProjectionCache cachedFleetProjection 
 projectCountryFleetLinear projectCountryFleetVintage projectCountryFleetVintageRun effectiveHazard
 inflowDecayMultiplier shiftSharesForDecay parseGridMix feWorldMix feGridSeries feGridTrend feGridAt
 feChain fePerVehicle FE_F FE_KEYS FE_LAB FE_KM feNormalise normalizeBase
-FLEET_VARIANTS fleetVariantCountries applyFleetVariant FLEET_AGE_BANDS fleetAgeBands initVintageBucketsFromBands feMileage feAverageKm""".split()
+FLEET_VARIANTS fleetVariantCountries applyFleetVariant FLEET_AGE_BANDS fleetAgeBands initVintageBucketsFromBands feMileage feAverageKm
+FLEET_MILES fleetMilestones""".split()
 
 HARNESS = r"""
 const {execFileSync} = require('child_process');
@@ -291,6 +292,22 @@ check(near(feGridAt('Clean', 2024, 'constant').mix.renew, 0.98, 1e-9), 'mix is f
   check(FLEET_VARIANTS.map(v => v[0]).join() === 'whole,vans,hdv,buses' && ['Vans', 'HDV', 'Buses'].every(k => FLEET_VARIANTS.some(v => v[0] === normalizeBase(k))),
         'the classes are the stock file variants Whole / Vans / HDV / Buses'); }
 
+// ---- the 10% / 15% table: observed first, then projected, never past the end
+{
+  const row = (year, bev) => ({ country: 'M', year, BEV: bev, PHEV: 0, HEV: 0, HYBRID: 0, DIESEL: 0, PETROL: 100 - bev, OTHERS: 0 });
+  fleetState.observed = [row(2025, 12), row(2023, 9), row(2024, 10)];
+  let calls = [];
+  const grow = (c, from, to) => { calls.push([from, to]); const o = []; for (let y = from; y <= to; y++) o.push(row(y, 12 + (y - from))); return o; };
+  let m = fleetMilestones('M', grow, {});
+  check(m.year === 2025 && near(m.share, 12, 1e-9), 'milestones: share of the latest stock year');
+  check(m.hits[0].year === 2024 && !m.hits[0].projected, 'milestones: 10% is the first observed year at or above it');
+  check(m.hits[1].year === 2028 && m.hits[1].projected, 'milestones: 15% comes from the projection');
+  check(calls.length === 1 && calls[0][0] === 2025 && calls[0][1] === FLEET_MILES_END, 'milestones: projected from the last observed year to the end');
+  m = fleetMilestones('M', null, {});
+  check(m.hits[0].year === 2024 && m.hits[1] === null, 'milestones: no projection without a usable curve, the observed year stays');
+  check(fleetMilestones('M', (c, f, t) => [row(f, 12), row(t, 13)], {}).hits[1] === null, 'milestones: not reached by the end stays open');
+  check(fleetMilestones('Nowhere', grow, {}) === null, 'milestones: a country without stock has none');
+}
 console.log(JSON.stringify(out));
 `;
 // bevTr is the EN/DE helper from the page head; the extracted code calls it at load.

@@ -201,6 +201,21 @@ plot_ttm_shares <- function(ttm_long, meta) {
           plot.caption = element_markdown(hjust = 0))
 }
 
+# ── "expected time …" line of the two trajectory charts ─────────────────────
+# The rankings and the World Map leave out a curve whose projected 80 % year
+# moved more than 25 years across the last re-fits (FIT_UNSETTLED_SWING in
+# assets/fit_core.js; the gallery tags it "Volatile curve"). The chart must not
+# print a figure for it either: short series gave "141 years", and a curve that
+# never crosses the level gave "-Inf years NaN months".
+FIT_UNSETTLED_SWING <- 25   # mirror of assets/fit_core.js
+transition_text <- function(fit, years, what) {
+  swing <- if (is.null(fit$refit_swing) || is.na(fit$refit_swing)) Inf else fit$refit_swing
+  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING)
+    return(paste0("time for ", what, ": can't be estimated reliably yet"))
+  paste0("expected time for ", what, ": ", floor(years), " years ",
+         round(12 * (years - floor(years)), 0), " months")
+}
+
 # 2) Time-to-transition curve
 plot_timer <- function(fit, meta) {
   ts <- fit$timer_short
@@ -256,6 +271,22 @@ estimated_point_layers <- function(data, mapping, size, hollow_shape = 21) {
   )
 }
 
+# ── Year axis of the two trajectory charts ──────────────────────────────────
+# Labelled lines on the round years (Jan 2015, 2020, 2025, …), thin unlabelled
+# ones on every year between them, so a crossing can be read off to the year
+# (reader request, 2026-09). The data's x is the calendar year minus one
+# ("Jan 2020" sits at x = 2019), hence the breaks at 2014, 2019, … The breaks
+# are fixed instead of counted from the fit, so every country has the same lines.
+TRAJ_X_LIMITS <- c(2010, 2045)
+TRAJ_YEAR_LINE <- element_line(colour = "grey85")   # the round years stand out
+trajectory_x_scale <- function(fit) {
+  x_max <- min(fit$extrapol, TRAJ_X_LIMITS[2])
+  scale_x_continuous(breaks = seq(2014, x_max, 5),
+                     minor_breaks = seq(TRAJ_X_LIMITS[1], x_max, 1),
+                     labels = function(x) paste0("Jan ", x + 1),
+                     limits = c(TRAJ_X_LIMITS[1], x_max))
+}
+
 # 3) BEV trajectory (single curve)
 plot_bev_trajectory <- function(fit, meta) {
   germany <- fit$extrap; new_A <- fit$new_A; default_size <- 2
@@ -266,17 +297,15 @@ plot_bev_trajectory <- function(fit, meta) {
     estimated_point_layers(new_A, aes(x = x, y = y, color = Quarter),
                            default_size + (new_A$overall - mean(new_A$overall)) / sd(new_A$overall),
                            hollow_shape = 21) +
-    scale_x_continuous(breaks = seq(2010, fit$extrapol, ifelse(fit$extrapol > 2045, 4, 2)),
-                       labels = function(x) paste0("Jan ", x + 1),
-                       limits = c(2010, min(fit$extrapol, 2045))) +
+    trajectory_x_scale(fit) +
     scale_y_continuous(breaks = seq(0, 1, 0.1), labels = unit_format(unit = "%", scale = 1e2)) +
     labs(title = paste0(bev_label(meta), " share of ", reg_scope(meta), " - an Extrapolation"),
-         subtitle = paste0("expected time for ", bev_label(meta), " to rise from 20% to 80%: ",
-                           floor(fit$time_20_to_80), " years ",
-                           round(12 * (fit$time_20_to_80 - floor(fit$time_20_to_80)), 0), " months"),
+         subtitle = transition_text(fit, fit$time_20_to_80,
+                                    paste0(bev_label(meta), " to rise from 20% to 80%")),
          caption = meta$entire_caption, x = " ", y = paste0(bev_label(meta), " share")) +
     theme_minimal() +
     theme(
+      panel.grid.major.x = TRAJ_YEAR_LINE,
       legend.position = c(0.97, 0.05), legend.justification = c("right", "bottom"),
       legend.background = element_rect(fill = "gray99"),
       plot.title = element_text(face = "bold", size = rel(1.5)),
@@ -343,18 +372,15 @@ plot_ice_bev_phev <- function(fit, df, meta) {
 
   p <- p +
     ylim(0, 1.1) +
-    scale_x_continuous(breaks = seq(2006, fit$extrapol, ifelse(fit$extrapol > 2045, 4, 2)),
-                       labels = function(x) paste0("Jan ", x + 1),
-                       limits = c(2010, min(fit$extrapol, 2045))) +
+    trajectory_x_scale(fit) +
     scale_y_continuous(breaks = seq(0, 1, 0.1), labels = unit_format(unit = "%", scale = 1e2)) +
     labs(title = paste0(bev_label(meta), if (show_phev) " / ICE / PHEV" else " / ICE",
                         " share of ", reg_scope(meta), " - an Extrapolation"),
-         subtitle = paste0("expected time for ICE to drop from 80% to 20%: ",
-                           floor(fit$time_80_to_20), " years ",
-                           round(12 * (fit$time_80_to_20 - floor(fit$time_80_to_20)), 0), " months"),
+         subtitle = transition_text(fit, fit$time_80_to_20, "ICE to drop from 80% to 20%"),
          caption = meta$entire_caption, x = " ", y = paste0(reg_Word(meta), " ", reg_Noun(meta), " Share")) +
     theme_minimal() +
-    theme(axis.title = element_text(size = rel(1.2)), axis.text = element_text(size = rel(0.9)),
+    theme(panel.grid.major.x = TRAJ_YEAR_LINE,
+          axis.title = element_text(size = rel(1.2)), axis.text = element_text(size = rel(0.9)),
           plot.title = element_text(face = "bold", size = rel(1.5)),
           plot.subtitle = element_text(size = rel(1.2)),
           legend.position = c(0.97, 0.05), legend.justification = c("right", "bottom"),

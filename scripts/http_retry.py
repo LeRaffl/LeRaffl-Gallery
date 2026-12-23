@@ -31,11 +31,21 @@ behaviour:
 A 403/404 is *not* retried: those are answers (bot wall, not published yet),
 and hammering them only makes a block worse.
 
+A response that breaks off in the *body* (IncompleteRead, ChunkedEncodingError)
+is retried too. urllib3's Retry cannot see that: requests reads the body only
+after the adapter has returned, so a truncated download used to end the run
+(KBA fleet workbooks, 2026-12). The adapter therefore reads the body itself for
+non-streaming idempotent requests. `stream=True` callers read on their own and
+are left alone.
+
 `mount()` also gives the session a default timeout, so a request that forgot
 `timeout=` can no longer hang a runner for the job's whole time budget.
 Explicit per-call timeouts still win.
 """
 from __future__ import annotations
+
+import sys
+import time
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -69,14 +79,32 @@ def retry_policy(total: int = TOTAL, backoff: float = BACKOFF) -> Retry:
 
 
 class _TimeoutAdapter(HTTPAdapter):
-    def __init__(self, *args, timeout: float | None = DEFAULT_TIMEOUT, **kw):
+    def __init__(self, *args, timeout: float | None = DEFAULT_TIMEOUT,
+                 body_retries: int = TOTAL, backoff: float = BACKOFF, **kw):
         self._timeout = timeout
+        self._body_retries = body_retries
+        self._backoff = backoff
         super().__init__(*args, **kw)
 
     def send(self, request, **kw):
         if kw.get("timeout") is None:
             kw["timeout"] = self._timeout
-        return super().send(request, **kw)
+        if kw.get("stream") or request.method not in IDEMPOTENT:
+            return super().send(request, **kw)
+        for attempt in range(self._body_retries + 1):
+            resp = super().send(request, **kw)
+            try:
+                resp.content             # cached; Session.send() reuses it
+                return resp
+            except (requests.exceptions.ChunkedEncodingError,
+                    requests.exceptions.ConnectionError) as e:
+                resp.close()
+                if attempt == self._body_retries:
+                    raise
+                wait = min(self._backoff * 2 ** attempt, BACKOFF_MAX)
+                print(f"[http] response body broke off ({type(e).__name__}), "
+                      f"retrying in {wait:g}s", file=sys.stderr)
+                time.sleep(wait)
 
 
 def mount(session: requests.Session | None = None, *, total: int = TOTAL,
@@ -89,7 +117,8 @@ def mount(session: requests.Session | None = None, *, total: int = TOTAL,
     """
     session = session if session is not None else requests.Session()
     adapter = _TimeoutAdapter(max_retries=retry_policy(total, backoff),
-                              timeout=timeout)
+                              timeout=timeout, body_retries=total,
+                              backoff=backoff)
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     return session

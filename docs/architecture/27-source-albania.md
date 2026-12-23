@@ -346,7 +346,7 @@ re-runs.
 **Zeros are written as `0`, never blank — this matters.** The TTM renderer
 (`compute_ttm_long`) uses a *strict* rolling window: it drops any month whose
 trailing-12 window touches a blank (`NA`) cell in an otherwise-populated fuel
-column. Because Albania's PHEV column is reported in some months and silent in
+column (`OTHERS` excepted). Because Albania's PHEV column is reported in some months and silent in
 others, blanking the silent months collapsed the Whole chart to a ~2-year
 stub. `_normalize_zero_cells` therefore fills every *active* column (any
 non-zero value in the file) with explicit `0`s, while leaving *entirely-zero*

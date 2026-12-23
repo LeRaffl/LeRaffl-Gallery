@@ -2462,6 +2462,8 @@ a:focus-visible{
 }
 .wm-seg{
   display:flex;
+  flex-wrap:wrap;        /* five vehicle classes are wider than a phone */
+  max-width:100%;
   align-items:center;
   gap:2px;
   padding:3px;
@@ -2488,6 +2490,7 @@ a:focus-visible{
 }
 .wm-tab input{position:absolute;opacity:0;width:0;height:0}
 .wm-var{
+  white-space:nowrap;
   border:0;
   background:transparent;
   padding:5px 11px;
@@ -2799,6 +2802,8 @@ a:focus-visible{
  padding:6px 15px;font-weight:700;font-size:13px;cursor:pointer}
 .fsub.is-on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .fsub-hint{font-size:11.5px;color:var(--muted);margin-left:6px}
+.fm-proj{color:var(--muted);font-style:italic}
+@media(max-width:760px){#fleetMilesMount tbody tr{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 .fe-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
  border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
 @media(max-width:760px){.fe-kpis{grid-template-columns:1fr 1fr}}
@@ -4097,9 +4102,7 @@ html[lang="de"] #sourcesRegions th:nth-child(5){width:auto;text-align:right}
 .speed-dot{position:absolute;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.4px var(--text);pointer-events:none}
 .speed-trunc{position:absolute;right:0;top:0;font-size:11px;color:var(--muted);line-height:16px}
 .speed-axis{position:relative;height:14px;font-size:10px;color:var(--muted);font-weight:500}
-.speed-axis span{position:absolute;top:0;transform:translateX(-50%)}
-.speed-axis .is-start{transform:none;left:0}
-.speed-axis .is-end{transform:none;right:0;left:auto}
+.speed-axis span{position:absolute;top:0;left:clamp(1.3em, var(--x), 100% - 1.3em);transform:translateX(-50%)}
 .speed-axis-wrap{display:none}
 thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 #speedMount table{table-layout:fixed}
@@ -6186,11 +6189,17 @@ const VIEW_START_YEAR = 2015;
 <div class="fleet-subnav" id="fleetSubnav">
   <button class="fsub is-on" data-view="vehicles" data-de="Fahrzeuge">Vehicles</button>
   <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
+  <button class="fsub" data-view="miles" data-de="10% und 15% elektrisch">10% and 15% electric</button>
   <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
 </div>
 <div id="fleetPlotWrap">
   <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
   <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
+</div>
+<div id="fleetMilesView" hidden>
+  <p class="small" style="margin:0 0 10px;" data-de="Ab wann fährt ein nennenswerter Teil aller zugelassenen Fahrzeuge rein elektrisch? Die Tabelle zeigt für jedes Land das erste Jahr, an dessen Ende mindestens 10% und 15% des Bestands batterieelektrisch sind. Die Länderauswahl oben spielt hier keine Rolle, die Einstellungen der Hochrechnung schon.">When does a noticeable part of all vehicles on the road run on batteries? For each country, the first year that ends with at least 10% and 15% of the fleet battery electric. The country selection above does not matter here; the projection settings do.</p>
+  <div id="fleetMilesMount" class="tablecard"></div>
+  <p id="fleetMilesNote" class="rank-hidden-note"></p>
 </div>
 <div id="fleetEnergyView" hidden>
   <div class="fe-kpis">
@@ -9739,6 +9748,7 @@ function scopeBadgeFor(country){
 const USED_IN_WHOLE = {
   Georgia: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations of all vehicle categories, including used imports (79% over 2 years old in Q3 2026)',
     briefDe: 'Erstzulassungen aller Fahrzeugklassen, einschließlich gebraucht importierter Fahrzeuge (im 3. Quartal 2026 waren 79% älter als 2 Jahre)'
@@ -9751,6 +9761,7 @@ const USED_IN_WHOLE = {
   },
   Albania: {
     variants: 'all',
+    firstReg: true,
     shortLabel: 'First registrations',
     brief: 'first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published',
     briefDe: 'Erstzulassungen einschließlich importierter Gebrauchtwagen, also keine reinen Neuwagen; eine Aufteilung nach neu und gebraucht gibt es nicht'
@@ -10152,14 +10163,17 @@ function selectedVariantCanons(sel){
   if (!sel) return [];
   return [...sel.selectedOptions].map(o => normalizeBase(o.value)).filter(Boolean);
 }
-function compactVariantLabel(v, selectedCanons){
+function compactVariantLabel(v, selectedCanons, country){
   const k = normalizeBase(v);
   const e = variantEmoji(k);
   const sel = (selectedCanons && selectedCanons.length) ? selectedCanons.map(normalizeBase) : [k];
   const siblings = sel.filter(s => variantFamilyKey(s) === variantFamilyKey(k));
   const isHead = ['whole','vans','hdv','buses','pickups','2-wheelers','3-wheelers'].includes(k);
   if (siblings.length <= 1 && isHead && e) return e;
-  const prefix = bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
+  // First registrations incl. used imports (Georgia, Albania) are not "New".
+  const scope = country && usedInWholeScope(country, k);
+  const prefix = scope && scope.firstReg ? bevTr('First reg.', 'Erstzul.')
+    : bevTr(VARIANT_COMPACT_PREFIX[k], VARIANT_COMPACT_PREFIX_DE[k]);
   if (e && prefix) return prefix + '\u00A0' + e;
   if (e) return e;
   return variantUiLabel(v);
@@ -10469,6 +10483,14 @@ const BAND_LABELS = window.__bevLang() === 'de'
   : { ci: '95% confidence band', pi: '95% prediction band', ti: '95/95 tolerance band' };
 const BAND_SHORT  = { ci: 'CI', pi: 'PI', ti: 'TI' };
 const BAND_ALPHA  = { ci: 0.22, pi: 0.16, ti: 0.11 };
+// The CI fades outwards like a normal density: darkest at the fitted curve,
+// palest at the 95 % edge. Its widths at 50, 80 and 95 % come from the file
+// (ci50, ci80, ci); between those levels they are interpolated. PI and TI, and
+// a file from before the levels existed, keep the flat area.
+const BAND_LEVELS  = [['ci50', 0.6745], ['ci80', 1.2816], ['ci', 1.96]];   // key, z
+// Paler where several bands overlap (Compare), and then in fewer steps: the
+// browser rounds each layer to 8 bits, and very pale layers shift the hue.
+const BAND_FADE    = { steps: 24, peak: 0.5, stepsOverlap: 10, peakOverlap: 0.3 };
 const BAND_DOC_URL = 'https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/44-uncertainty-bands.md';
 // Mirror of slug_country() in R/render_country.R (verified equal for every params.csv row).
 function bandSlug(country, variant){
@@ -10533,31 +10555,70 @@ async function aggregateBand(rows, weightFn, kind, years, curvePct){
   const excluded = used.filter(p => !p.b).map(p => ({ label: label(p.r), why: p.why }));
   if (!inc.length || coverage < BAND_MIN_COVERAGE) return { ok: false, excluded, coverage, members: used.length };
   const single = used.length === 1;
-  const lo = [], hi = [], text = [];
-  years.forEach((x, k) => {
-    const c = curvePct[k];
-    if (!isFinite(c)) { lo.push(null); hi.push(null); text.push(''); return; }
-    let vlo = 0, vhi = 0, bad = false;
-    for (const p of inc) {
-      const hw = bandHalfWidths(p.b, kind, x);
-      if (!hw) { bad = true; break; }
-      const s = single ? 1 : p.w / W;
-      vlo += Math.pow(s * hw.lo, 2); vhi += Math.pow(s * hw.hi, 2);
-    }
-    if (bad) { lo.push(null); hi.push(null); text.push(''); return; }
-    // Single series: the file's half-width. Group: half-width = z * sigma_agg
-    // = z * sqrt(sum((w/W * h/z)^2)) = sqrt(sum((w/W * h)^2)); the z cancels.
-    const dlo = Math.sqrt(vlo), dhi = Math.sqrt(vhi);
-    const l = Math.max(0, c - 100 * dlo), h = Math.min(100, c + 100 * dhi);
-    lo.push(l); hi.push(h); text.push(`${BAND_SHORT[kind]} ${l.toFixed(1)}–${h.toFixed(1)}%`);
-  });
-  return { ok: true, lo, hi, text, excluded, coverage, members: used.length, single };
+  const edges = key => {
+    const lo = [], hi = [];
+    years.forEach((x, k) => {
+      const c = curvePct[k];
+      let vlo = 0, vhi = 0, bad = !isFinite(c);
+      for (const p of inc) {
+        const hw = bad ? null : bandHalfWidths(p.b, key, x);
+        if (!hw) { bad = true; break; }
+        const s = single ? 1 : p.w / W;
+        vlo += Math.pow(s * hw.lo, 2); vhi += Math.pow(s * hw.hi, 2);
+      }
+      // Single series: the file's half-width. Group: half-width = z * sigma_agg
+      // = z * sqrt(sum((w/W * h/z)^2)) = sqrt(sum((w/W * h)^2)); the z cancels.
+      lo.push(bad ? null : Math.max(0, c - 100 * Math.sqrt(vlo)));
+      hi.push(bad ? null : Math.min(100, c + 100 * Math.sqrt(vhi)));
+    });
+    return { lo, hi };
+  };
+  const { lo, hi } = edges(kind);
+  // Every member needs the inner levels, or the group has no gradient.
+  const levels = kind === 'ci' && inc.every(p => p.b.ci50 && p.b.ci80)
+    ? BAND_LEVELS.map(([key, z]) => Object.assign({ z }, key === 'ci' ? { lo, hi } : edges(key))) : null;
+  const rng = (e, k) => `${e.lo[k].toFixed(1)}–${e.hi[k].toFixed(1)}%`;
+  const text = lo.map((l, k) => l == null ? ''
+    : levels ? `50% CI ${rng(levels[0], k)}<br>95% CI ${rng({ lo, hi }, k)}`
+    : `${BAND_SHORT[kind]} ${rng({ lo, hi }, k)}`);
+  return { ok: true, lo, hi, text, levels, curve: curvePct, excluded, coverage, members: used.length, single };
 }
 function bandHexToRgba(hex, a){
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || ''));
   return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})` : `rgba(46,139,87,${a})`;
 }
-// Plotly trace for a band (drawn under its curve; hover comes from the curve).
+// Edges of the CI at z standard normal units, between the file's levels.
+function bandAtZ(band, z){
+  const L = band.levels, i = Math.max(0, L.findIndex(l => z <= l.z + 1e-9));
+  const outer = L[i], inner = i ? L[i - 1] : { z: 0, lo: band.curve, hi: band.curve };
+  const f = (z - inner.z) / (outer.z - inner.z);
+  const mix = side => outer[side].map((v, k) => v == null || inner[side][k] == null ? null : inner[side][k] + f * (v - inner[side][k]));
+  return { lo: mix('lo'), hi: mix('hi') };
+}
+// Opacity of each nested layer, outermost first, so that the layers add up to
+// the density at their z: 1 - (1 - total so far)(1 - layer) = wanted total.
+function bandFadeLayers(peak){
+  const steps = peak < BAND_FADE.peak ? BAND_FADE.stepsOverlap : BAND_FADE.steps, out = [];
+  let under = 0;
+  for (let j = steps; j >= 1; j--) {
+    const z = 1.96 * j / steps, mid = 1.96 * (j - 0.5) / steps;
+    const want = peak * Math.exp(-mid * mid / 2);
+    out.push({ z, alpha: 1 - (1 - want) / (1 - under) });
+    under = want;
+  }
+  return out;
+}
+// Plotly traces for a band: one flat area, or the CI's nested layers with a
+// single legend entry.
+function bandTraces(xs, band, color, kind, extra, peak = BAND_FADE.peak){
+  if (!band.levels) return [bandTrace(xs, band, color, kind, extra)];
+  // The layers are too pale for a legend swatch: an empty trace carries it.
+  const key = Object.assign(bandTrace([], band, color, kind, extra), { x: [null], y: [null], fillcolor: bandHexToRgba(color, 0.35) });
+  return [key].concat(bandFadeLayers(peak).map(({ z, alpha }) => Object.assign(
+    bandTrace(xs, bandAtZ(band, z), color, kind, extra),
+    { fillcolor: bandHexToRgba(color, alpha.toFixed(4)), showlegend: false })));
+}
+// One flat area (drawn under its curve; hover comes from the curve).
 function bandTrace(xs, band, color, kind, extra){
   const X = [], Y = [];
   xs.forEach((x, k) => { if (band.hi[k] != null) { X.push(x); Y.push(band.hi[k]); } });
@@ -10598,8 +10659,9 @@ function bandNoteHtml(band, kind, prefix){
                                     `: Reihen mit brauchbarem Band machen nur ${Math.round(100 * (band.coverage || 0))}% des Gewichts aus (nötig sind mindestens ${Math.round(100 * BAND_MIN_COVERAGE)}%).`) : '.') +
       list + link + '</div>';
   }
+  const fade = band.levels ? bevTr(' The darker the shading, the better that path fits the data.', ' Je dunkler, desto besser passt der Verlauf zu den Daten.') : '';
   const how = band.single ? '' : bevTr(' Combined from the member countries, treated as independent (approximate).', ' Aus den Ländern der Gruppe zusammengesetzt, als unabhängig behandelt (Näherung).');
-  return `<div class="band-note">${who}${bevTr(`shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.`, `schattiert: ${BAND_LABELS[kind]} um die BEV-Kurve.`)}${how}${list}${link}</div>`;
+  return `<div class="band-note">${who}${bevTr(`shaded: ${BAND_LABELS[kind]} around the fitted BEV curve.`, `schattiert: ${BAND_LABELS[kind]} um die BEV-Kurve.`)}${fade}${how}${list}${link}</div>`;
 }
 /* Approximate range for World / EU aggregates (method unchanged; the
    wording says "approx. range" because part (b) is a bound, not a
@@ -10627,9 +10689,15 @@ function approxPctile(values, p){
   const lo = Math.floor(i), hi = Math.ceil(i);
   return lo === hi ? a[lo] : a[lo] + (a[hi] - a[lo]) * (i - lo);
 }
+// Observed 12-month BEV share of a params.csv row. Empty means "no full
+// 12-month window" (R/data.R, ttm_bev_latest) and is NaN, never 0 %:
+// normNumber('') is 0 and would pull a group's average down.
+function ttmBevShare(r){
+  return String(r.ttm_bev_share ?? '').trim() === '' ? NaN : normNumber(r.ttm_bev_share);
+}
 function approxMemberShare(r, year, observed){
   if (observed) {
-    const ttm = typeof normNumber === 'function' ? normNumber(r.ttm_bev_share) : Number(r.ttm_bev_share);
+    const ttm = ttmBevShare(r);
     return (isFinite(ttm) && ttm >= 0) ? (ttm <= 1.5 ? ttm : ttm / 100) : NaN;
   }
   const v1 = normNumber(r.v1), v2 = normNumber(r.v2);
@@ -11342,7 +11410,7 @@ function enhanceMultiSelect(sel){
       const vkey = variantOf(r.c);
       const showVar = manyVariants || vkey !== 'whole';
       const compact = (typeof compactVariantLabel === 'function')
-        ? compactVariantLabel(vkey, [...selectedVariants()])
+        ? compactVariantLabel(vkey, [...selectedVariants()], r.c.country)
         : variantLabelOf(r.c);
       const more = (asOf ? bevTr('As of ', 'Stand ') + asOf : '');
       const dagger = (typeof usedInWholeMark === 'function') ? usedInWholeMark(r.c.country, vkey) : '';
@@ -11950,7 +12018,7 @@ function bodyHTML(){
     const more = [
       r.custom && r.custom !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.custom) : '',
       r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : '',
-      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals()) : ''
+      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country) : ''
     ].filter(Boolean).join(' · ');
     return `<tr data-country="${escapeHtml(r.country)}">
     <td class="rank-num num">${i+1}</td>
@@ -11960,7 +12028,7 @@ function bodyHTML(){
     ${tdWithClass(r.val80, r._v80, true, 'rank-col-point', '80%')}
     ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', bevTr('Custom', 'Eigener Wert'))}
     <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals())}</td>
+    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country)}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
   </tr>`;}).join('')}</tbody>`;
 }
@@ -12133,7 +12201,7 @@ renderTable();
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Custom', 'Eigener Wert')}">${rankNbsp(rankCellText(r.dC_text))}</td>
         <td class="rank-col-secondary rank-date" data-label="${bevTr('Speed', 'Tempo')}">${rankNbsp(rankCellText(r.speed_text))}</td>
         <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()])}</td>
+        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country)}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
@@ -12435,21 +12503,19 @@ renderTable();
       const gridStart=Math.ceil(xMin/step)*step;
       for(let v=gridStart; v<=xMax; v+=step) ticks.push(v);
       return '<div class="speed-axis" aria-hidden="true">'
-        + ticks.map((v,i) => {
+        + ticks.map(v => {
+            // Every label sits on its own year; .speed-axis only nudges the
+            // outermost ones inwards so they are not cut off at the edge.
             const left = (v-xMin)/(xMax-xMin)*100;
-            const edge = (i===0 || i===ticks.length-1);
-            const pos = edge ? '' : ' style="left:'+left.toFixed(2)+'%"';
-            const cls = i===0 ? 'is-start' : (i===ticks.length-1 ? 'is-end' : '');
-            return '<span class="'+cls+'"'+pos+'>'+v+'</span>';
+            return '<span style="--x:'+left.toFixed(2)+'%">'+v+'</span>';
           }).join('')
         + '</div>';
     }
-    const axis = axisHtml(5);
-    const axisHead = axisHtml(10);
+    const axis = axisHtml(10);          // a label every 5 years collides on a phone
     const head = '<thead><tr>'
       + '<th class="rank-num num">#</th>'
       + '<th class="sortable" data-k="country">'+bevTr('Country', 'Land')+'</th>'
-      + '<th class="speed-interval">'+bevTr('Interval', 'Zeitraum')+axisHead+'</th>'
+      + '<th class="speed-interval">'+bevTr('Interval', 'Zeitraum')+axis+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="start">'+bevTr('From', 'Von')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="mid">'+bevTr('Mid', 'Mitte')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="end">'+bevTr('To', 'Bis')+'</th>'
@@ -12470,7 +12536,7 @@ renderTable();
         + '</div>';
       const v = String(d.variant||'').trim();
       const tagKey = (!v || v.toLowerCase()==='whole') ? d.country : (d.country+' ('+v+')');
-      const compact = compactVariantLabel(d.baseCanon||d.variant, canons);
+      const compact = compactVariantLabel(d.baseCanon||d.variant, canons, d.country);
       const more = [
         bevTr('From ', 'Von ')+fmtYearMonth(d.yStart),
         bevTr('mid ', 'Mitte ')+fmtYearMonth(d.yMid),
@@ -13547,7 +13613,7 @@ const layout = publicationLayout(
   bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where + (vLab ? ' · ' + vLab : ''),
   { sources: formatSourceLine(rows), dataPer: maxDataPer(rows) }
 );
-if (bandOn) traces.unshift(bandTrace(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
+if (bandOn) traces.unshift(...bandTraces(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
 await Plotly.newPlot('builderPlot', traces, layout, PLOTLY_PUB_CFG);
 
 const vc = vSels[0] || 'whole';
@@ -14264,7 +14330,7 @@ if (stepTraces.length){
     const best = new Map();
     PARAM_ROWS.forEach(r => {
       if(!r.country || normalizeBase(r.variant) !== variantCanon || !inRegion(r.country)) return;
-      const t = normNumber(r.ttm_bev_share);
+      const t = ttmBevShare(r);
       if(!isFinite(t) || best.has(r.country)) return;
       best.set(r.country, { country: r.country, variant: r.variant, ttm: t });
     });
@@ -14562,7 +14628,7 @@ if (stepTraces.length){
       const rows = PARAM_ROWS.filter(r => set.has(r.country) && normalizeBase(r.variant) === vc);
       return aggregateBand(rows, weightForRowCompare, bandKind, bandGrid.model, curve.ys);
     })) : [];
-    const bandTraces = [];
+    const bandAreas = [];
     const debug = document.getElementById('compareDebug');
     if (debug && bandKind !== 'off') {
       debug.insertAdjacentHTML('beforeend', wantBands
@@ -14576,7 +14642,8 @@ if (stepTraces.length){
       const pinnedOne = pinned.has(sv);
       const band = bandsBySlot[i];
       const bandOn = !!(band && band.ok);
-      if (bandOn) bandTraces.push(bandTrace(curve.xs, band, col, bandKind, { legendgroup: 'slot' + i, showlegend: false }));
+      if (bandOn) bandAreas.push(...bandTraces(curve.xs, band, col, bandKind, { legendgroup: 'slot' + i, showlegend: false },
+        bandsBySlot.filter(b => b && b.ok).length > 1 ? BAND_FADE.peakOverlap : BAND_FADE.peak));
       traces.push({
         x: curve.xs,
         y: curve.ys,
@@ -14624,7 +14691,7 @@ if (stepTraces.length){
       layout.margin = { ...layout.margin, r: 88 };
       layout.annotations = (layout.annotations || []).concat(endAnns);
     }
-    Plotly.newPlot('comparePlot', bandTraces.concat(traces), layout, PLOTLY_PUB_CFG);
+    Plotly.newPlot('comparePlot', bandAreas.concat(traces), layout, PLOTLY_PUB_CFG);
 
     if (crowded) return;
 
@@ -14699,7 +14766,7 @@ if (stepTraces.length){
           let ySum = 0, wSum = 0;
           PARAM_ROWS.forEach(r => {
             if (!set.has(r.country) || normalizeBase(r.variant) !== vc) return;
-            const ttm = normNumber(r.ttm_bev_share);
+            const ttm = ttmBevShare(r);
             const w = weightForRowCompare(r);
             if (isFinite(ttm) && isFinite(w)) { ySum += w * ttm; wSum += w; }
           });
@@ -16539,10 +16606,12 @@ document.addEventListener('DOMContentLoaded', () => {
  nav.addEventListener('click', e => {
   const b = e.target.closest('.fsub'); if (!b) return;
   nav.querySelectorAll('.fsub').forEach(x => x.classList.toggle('is-on', x === b));
-  const energy = b.dataset.view === 'energy';
-  document.getElementById('fleetEnergyView').hidden = !energy;
+  const view = b.dataset.view;
+  document.getElementById('fleetEnergyView').hidden = view !== 'energy';
+  document.getElementById('fleetMilesView').hidden = view !== 'miles';
   const plot = document.getElementById('fleetPlot');
-  if (plot) plot.parentElement.hidden = energy;
+  if (plot) plot.parentElement.hidden = view !== 'vehicles';
+  if (view === 'miles') renderFleetMiles();
  });
  const sl = document.getElementById('feSlider');
  sl?.addEventListener('input', () => feRender(+sl.value));
@@ -16568,7 +16637,86 @@ document.addEventListener('DOMContentLoaded', () => {
  });
 });
 
+// The projection settings as the controls have them, for the chart, the
+// Energy view and the 10% / 15% table.
+function readFleetProjection(){
+  const hazardMode = document.querySelector('input[name="hazardMode"]:checked')?.value || 'weibull';
+  const options = {
+    hazardCurve: readHazardCurve(),
+    calibrate: document.getElementById('fleetCalibrate')?.checked ?? true,
+    inflowDecay: readInflowDecay(),
+    weibullShape: safeNum(document.getElementById('weibullShape')?.value, 2.5),
+    inflowMultiplier: safeNum(document.getElementById('fleetInflowMultiplier')?.value, 1),
+    netImportsPerYear: safeNum(document.getElementById('fleetNetImportsPerYear')?.value, 0),
+    bevImportShare: clamp01(
+      safeNum(document.getElementById('fleetBevImportShare')?.value, 0) //divide by 100 for percentage, but I want numbers, not percentages
+    )
+  };
+  return { projectFn: hazardMode === 'weibull' ? projectCountryFleetVintage : projectCountryFleet, options };
+}
+
+// ----- 10% and 15% of the fleet (#340) -----
+//
+// The year a country's battery cars pass a share of its whole fleet: observed
+// where the stock record already shows it, else projected. Not past
+// FLEET_MILES_END: turnover and registrations are held constant, which is a
+// recent trend over ten years and not much more beyond (doc 37 §7.3).
+const FLEET_MILES = [10, 15], FLEET_MILES_END = 2040;
+// { year, share, hits: [{year, projected} | null, ...] } or null without stock.
+// `projectFn` null = no projection (unreliable or missing curve).
+function fleetMilestones(country, projectFn, options){
+  const share = r => { const t = rowTotal(r); return t > 0 ? safeNum(r.BEV, 0) / t * 100 : NaN; };
+  const seen = fleetState.observed.filter(r => r.country === country && isFinite(share(r)))
+    .sort((a, b) => a.year - b.year);
+  if (!seen.length) return null;
+  const last = seen[seen.length - 1];
+  const ahead = projectFn && last.year < FLEET_MILES_END
+    ? (projectFn(country, last.year, FLEET_MILES_END, options) || []).filter(r => r.year > last.year) : [];
+  const first = (rows, level) => rows.find(r => share(r) >= level);
+  return { year: last.year, share: share(last), hits: FLEET_MILES.map(level => {
+    const obs = first(seen, level);
+    if (obs) return { year: obs.year, projected: false };
+    const p = first(ahead, level);
+    return p ? { year: p.year, projected: true } : null;
+  }) };
+}
+function renderFleetMiles(){
+  const mount = document.getElementById('fleetMilesMount');
+  if (!mount || document.getElementById('fleetMilesView').hidden) return;
+  const { projectFn, options } = readFleetProjection();
+  const open = [];
+  const rows = [...fleetVariantCountries(fleetState.variant)].map(c => {
+    const fit = getCountryWholeParam(c);
+    const ok = !!fit && !rowIsUnreliableFit(fit);
+    const m = fleetMilestones(c, ok ? projectFn : null, options);
+    if (m && !ok && m.hits.includes(null)) open.push(c);
+    return m && { c, ok, ...m };
+  }).filter(Boolean);
+  const at = (r, i) => r.hits[i] ? r.hits[i].year : r.ok ? 9000 : 9999;
+  rows.sort((a, b) => at(a, 0) - at(b, 0) || at(a, 1) - at(b, 1) || b.share - a.share);
+  const label = i => bevTr(FLEET_MILES[i] + '% reached', FLEET_MILES[i] + '% erreicht');
+  const now = bevTr('Share of fleet', 'Anteil am Bestand');
+  const cell = (r, i) => {
+    const h = r.hits[i];
+    const txt = h ? (h.projected ? `<span class="fm-proj">${bevTr('about', 'etwa')} ${h.year}</span>` : `<b>${h.year}</b>`)
+      : r.ok ? `<span class="fm-proj">${bevTr('after', 'nach')} ${FLEET_MILES_END}</span>` : '–';
+    return `<td data-label="${label(i)}">${txt}</td>`;
+  };
+  mount.innerHTML = `<table class="tablecard__table rank-table"><thead><tr><th>${bevTr('Country', 'Land')}</th><th>${now}</th>`
+    + FLEET_MILES.map((_, i) => `<th>${label(i)}</th>`).join('') + '</tr></thead><tbody>'
+    + rows.map(r => `<tr><td><span class="rank-country">${rankFlagHtml(fleetDisplayName(r.c))}${escapeHtml(fleetDisplayName(r.c))}${usedInWholeMark(r.c, fleetState.variant)}</span></td>`
+      + `<td data-label="${now}">${r.share.toFixed(1)}% <span class="small">(${r.year})</span></td>`
+      + FLEET_MILES.map((_, i) => cell(r, i)).join('') + '</tr>').join('') + '</tbody></table>';
+  document.getElementById('fleetMilesNote').innerHTML =
+    bevTr('<b>Bold</b> = observed. <i>About</i> = projected with the settings above, a model and not a forecast. Countries that export many young battery cars (such as Germany) may get there later, countries that import many used ones may get there earlier.',
+          '<b>Fett</b> = gemessen. <i>Etwa</i> = mit den Einstellungen oben hochgerechnet, also ein Modell und keine Prognose. Länder, die viele junge E-Autos exportieren (etwa Deutschland), könnten später dran sein, Länder mit vielen Gebrauchtimporten früher.')
+    + (open.length ? ' ' + bevTr('– = not projected, because the fitted curve is missing or unreliable: ', '– = nicht hochgerechnet, weil die Kurve fehlt oder unsicher ist: ')
+      + escapeHtml(open.map(fleetDisplayName).sort().join(', ')) + '.' : '')
+    + usedInWholeNote(rows.filter(r => usedInWholeScope(r.c, fleetState.variant)).map(r => r.c));
+}
+
 function buildFleetPlot() {
+  renderFleetMiles();
   const sel = document.getElementById("fleetCountries");
   const inClass = fleetVariantCountries(fleetState.variant);
   const countries = [...(sel?.selectedOptions || [])].map(o => o.value).filter(c => c && inClass.has(c));
@@ -16597,20 +16745,7 @@ function buildFleetPlot() {
     safeNum(document.getElementById('fleetProjectionEndYear')?.value, 2035)
   );
 
-  const hazardMode = document.querySelector('input[name="hazardMode"]:checked')?.value || 'weibull';
-  const projectFn = hazardMode === 'weibull' ? projectCountryFleetVintage : projectCountryFleet;
-
-  const options = {
-    hazardCurve: readHazardCurve(),
-    calibrate: document.getElementById('fleetCalibrate')?.checked ?? true,
-    inflowDecay: readInflowDecay(),
-    weibullShape: safeNum(document.getElementById('weibullShape')?.value, 2.5),
-    inflowMultiplier: safeNum(document.getElementById('fleetInflowMultiplier')?.value, 1),
-    netImportsPerYear: safeNum(document.getElementById('fleetNetImportsPerYear')?.value, 0),
-    bevImportShare: clamp01(
-      safeNum(document.getElementById('fleetBevImportShare')?.value, 0) //divide by 100 for percentage, but I want numbers, not percentages
-    )
-  };
+  const { projectFn, options } = readFleetProjection();
 
   const showBEV    = document.getElementById("fleetShowBEV")?.checked    ?? false;
   const showPHEV   = document.getElementById("fleetShowPHEV")?.checked   ?? false;
@@ -17122,7 +17257,7 @@ const FAQ_DATA = [
       '<b>Speed</b> \u2014 quartile of the <em>numerical speed at the inflection point</em> (same metric as the <em>Durations</em> tab) against its reference group:<br>&nbsp;&nbsp;<b>Fast</b> = top 25% of the group by inflection speed.<br>&nbsp;&nbsp;<b>Avg speed</b> = middle 50%.<br>&nbsp;&nbsp;<b>Slow</b> = bottom 25%.',
       '<b>Timing</b> \u2014 when the market crossed (or is projected to cross) <b>10%</b> BEV share, compared against its reference group. Markets still below 10% count with their projected year:<br>&nbsp;&nbsp;<b>Early starter</b> = earliest 25% of the group.<br>&nbsp;&nbsp;<b>Late starter</b> = latest 25%.<br>&nbsp;&nbsp;The middle half carries no timing tag.',
       '<b>Data or model?</b> \u2014 80% and 10% are levels of new registrations, so a market either has reached them or has not. 2035 is a fixed calendar date; the timing and speed cut-offs are quartiles of the fitted curves in the group. <em>Where the curve crosses those levels always comes from the fit</em>, never from an observation, and speed is a model quantity throughout. Hover any tag: the popover says which of the two it is standing on for that market, and how far the fit has to reach past the data.',
-      '<b>Volatile curve / Unreliable fit</b> \u2014 a market whose fitted curve can\'t give a reliable year yet. It replaces status, speed and timing with a single pill, and the market is left out of Thresholds, Durations, Time interval and the colour scale of the World Map (a note under each table, and the <em>Too volatile to show</em> list under the map, name what was left out). The chart itself stays in the gallery. Three tests, any one is enough. When only the first fails, the pill says <b>Volatile curve</b>: nothing is wrong, the curve just isn\'t pinned down yet. Otherwise it says <b>Unreliable fit</b>.<br>&nbsp;&nbsp;<b>Volatile</b> = every time new data arrives the curve is refitted, and we track how far the projected 80% crossing moves across the last twelve of those re-fits (<code>refit_swing</code> in <code>params.csv</code>). More than 25 years \u2014 or no crossing at all in a quarter of them. Between 5 and 25 years the tags are still shown but drawn hollow (provisional); under 5 years they are solid.<br>&nbsp;&nbsp;<b>Collapsed</b> = the curve goes from 10% to 80% in under 3 years while observed BEV share has not reached 80% yet (or the curve has no valid S-shape at all). That is a near-vertical step no market has come close to (Norway took about 8 years, Denmark about 5), and the claimed rise is not backed by the data. A collapse can repeat identically on every refit, so it is not caught by the swing test.<br>&nbsp;&nbsp;<b>Stale</b> = the newest data point is more than 12 months old.',
+      '<b>Volatile curve / Unreliable fit</b> \u2014 a market whose fitted curve can\'t give a reliable year yet. It replaces status, speed and timing with a single pill, and the market is left out of Thresholds, Durations, Time interval and the colour scale of the World Map (a note under each table, and the <em>Too volatile to show</em> list under the map, name what was left out). The chart itself stays in the gallery, but the line under its title gives no transition time while the curve is volatile. Three tests, any one is enough. When only the first fails, the pill says <b>Volatile curve</b>: nothing is wrong, the curve just isn\'t pinned down yet. Otherwise it says <b>Unreliable fit</b>.<br>&nbsp;&nbsp;<b>Volatile</b> = every time new data arrives the curve is refitted, and we track how far the projected 80% crossing moves across the last twelve of those re-fits (<code>refit_swing</code> in <code>params.csv</code>). More than 25 years \u2014 or no crossing at all in a quarter of them. Between 5 and 25 years the tags are still shown but drawn hollow (provisional); under 5 years they are solid.<br>&nbsp;&nbsp;<b>Collapsed</b> = the curve goes from 10% to 80% in under 3 years while observed BEV share has not reached 80% yet (or the curve has no valid S-shape at all). That is a near-vertical step no market has come close to (Norway took about 8 years, Denmark about 5), and the claimed rise is not backed by the data. A collapse can repeat identically on every refit, so it is not caught by the swing test.<br>&nbsp;&nbsp;<b>Stale</b> = the newest data point is more than 12 months old.',
       'All thresholds (80%, 2035, 10%) are constants of the script that renders the tags; the quartiles (25 / 75%) and the 4-market minimum per group are the <code>TAG_*</code> constants next to <code>tagGroupCutoffs()</code>; the reliability cut-offs (25 / 5 years swing, 3 years and 10% for a collapse, 12 months for staleness) are the <code>FIT_*</code> constants shared by every tab. Sub-segments such as <code>(HDV)</code> or <code>(Used)</code> use their own row in <code>params.csv</code>, so they can carry a different set of tags from the main country curve.'
     ],
     qDe: 'Was bedeuten die kleinen Tags auf den Galeriekarten?',
@@ -17133,13 +17268,13 @@ const FAQ_DATA = [
       '<b>Tempo</b>: das Viertel, in das die <em>Geschwindigkeit am Wendepunkt</em> (dieselbe Kennzahl wie unter <em>Zeitspannen</em>) innerhalb der Vergleichsgruppe fällt:<br>&nbsp;&nbsp;<b>Schnell</b> = die schnellsten 25% der Gruppe.<br>&nbsp;&nbsp;<b>Mittleres Tempo</b> = die mittleren 50%.<br>&nbsp;&nbsp;<b>Langsam</b> = die langsamsten 25%.',
       '<b>Start</b>: wann der Markt <b>10%</b> BEV-Anteil erreicht hat (oder laut Kurve erreichen wird), verglichen mit seiner Vergleichsgruppe. Märkte, die noch darunter liegen, zählen mit dem Jahr laut Kurve:<br>&nbsp;&nbsp;<b>Früh gestartet</b> = die frühesten 25% der Gruppe.<br>&nbsp;&nbsp;<b>Spät gestartet</b> = die spätesten 25%.<br>&nbsp;&nbsp;Die mittlere Hälfte bekommt hier kein Tag.',
       '<b>Daten oder Modell?</b> 80% und 10% sind Anteile an den Neuzulassungen, ein Markt hat sie also erreicht oder nicht. 2035 ist ein festes Datum; die Grenzen für Start und Tempo sind Viertel der Kurven in der Gruppe. <em>Wann die Kurve diese Werte erreicht, sagt immer die Kurve</em>, nie eine Beobachtung, und Tempo ist durchweg ein Wert aus dem Modell. Fahr über ein Tag: Das Popup sagt dir, worauf es sich bei diesem Markt stützt und wie weit die Kurve dafür über die Daten hinausreichen muss.',
-      '<b>Kurve schwankt / Kurve unsicher</b>: ein Markt, dessen Kurve noch kein verlässliches Jahr nennen kann. Statt Status, Tempo und Start bekommt er ein einziges Tag, und er fehlt unter Meilensteine, Zeitspannen, Time Interval und in der Farbskala der Weltkarte (eine Notiz unter jeder Tabelle und die Liste <em>Zu unruhig zum Zeigen</em> unter der Karte sagen, was fehlt). Das Diagramm selbst bleibt in der Galerie. Es gibt drei Tests, einer reicht. Scheitert nur der erste, steht auf dem Tag <b>Kurve schwankt</b>: Nichts ist falsch, die Kurve steht nur noch nicht fest. Sonst steht dort <b>Kurve unsicher</b>.<br>&nbsp;&nbsp;<b>Schwankt</b> = jedes Mal, wenn neue Daten kommen, wird die Kurve neu berechnet, und wir schauen, wie weit das Jahr für 80% über die letzten zwölf Berechnungen springt (<code>refit_swing</code> in <code>params.csv</code>). Mehr als 25 Jahre, oder in einem Viertel davon gar kein Jahr. Zwischen 5 und 25 Jahren gibt es die Tags noch, aber hohl (vorläufig); unter 5 Jahren sind sie ausgefüllt.<br>&nbsp;&nbsp;<b>Zusammengefallen</b> = die Kurve geht in weniger als 3 Jahren von 10% auf 80%, obwohl der gemessene BEV-Anteil 80% noch nicht erreicht hat (oder die Kurve hat gar keine gültige S-Form). Das wäre eine fast senkrechte Stufe, der kein Markt auch nur nahe kam (Norwegen brauchte etwa 8 Jahre, Dänemark etwa 5), und die Daten tragen den Anstieg nicht. So ein Zusammenfallen kann sich bei jeder Berechnung genau gleich wiederholen, der Schwankungstest erwischt es also nicht.<br>&nbsp;&nbsp;<b>Veraltet</b> = der neueste Datenpunkt ist älter als 12 Monate.',
+      '<b>Kurve schwankt / Kurve unsicher</b>: ein Markt, dessen Kurve noch kein verlässliches Jahr nennen kann. Statt Status, Tempo und Start bekommt er ein einziges Tag, und er fehlt unter Meilensteine, Zeitspannen, Time Interval und in der Farbskala der Weltkarte (eine Notiz unter jeder Tabelle und die Liste <em>Zu unruhig zum Zeigen</em> unter der Karte sagen, was fehlt). Das Diagramm selbst bleibt in der Galerie, nennt unter dem Titel aber keine Dauer für den Umstieg, solange die Kurve schwankt. Es gibt drei Tests, einer reicht. Scheitert nur der erste, steht auf dem Tag <b>Kurve schwankt</b>: Nichts ist falsch, die Kurve steht nur noch nicht fest. Sonst steht dort <b>Kurve unsicher</b>.<br>&nbsp;&nbsp;<b>Schwankt</b> = jedes Mal, wenn neue Daten kommen, wird die Kurve neu berechnet, und wir schauen, wie weit das Jahr für 80% über die letzten zwölf Berechnungen springt (<code>refit_swing</code> in <code>params.csv</code>). Mehr als 25 Jahre, oder in einem Viertel davon gar kein Jahr. Zwischen 5 und 25 Jahren gibt es die Tags noch, aber hohl (vorläufig); unter 5 Jahren sind sie ausgefüllt.<br>&nbsp;&nbsp;<b>Zusammengefallen</b> = die Kurve geht in weniger als 3 Jahren von 10% auf 80%, obwohl der gemessene BEV-Anteil 80% noch nicht erreicht hat (oder die Kurve hat gar keine gültige S-Form). Das wäre eine fast senkrechte Stufe, der kein Markt auch nur nahe kam (Norwegen brauchte etwa 8 Jahre, Dänemark etwa 5), und die Daten tragen den Anstieg nicht. So ein Zusammenfallen kann sich bei jeder Berechnung genau gleich wiederholen, der Schwankungstest erwischt es also nicht.<br>&nbsp;&nbsp;<b>Veraltet</b> = der neueste Datenpunkt ist älter als 12 Monate.',
       'Alle Schwellen (80%, 2035, 10%) sind Konstanten des Skripts, das die Tags zeichnet; die Viertel (25 / 75%) und das Minimum von 4 Märkten pro Gruppe sind die Konstanten <code>TAG_*</code> neben <code>tagGroupCutoffs()</code>; die Grenzen für die Verlässlichkeit (25 / 5 Jahre Schwankung, 3 Jahre und 10% fürs Zusammenfallen, 12 Monate für veraltet) sind die Konstanten <code>FIT_*</code>, die jeder Tab nutzt. Teilreihen wie <code>(HDV)</code> oder <code>(Used)</code> haben eine eigene Zeile in <code>params.csv</code> und können deshalb andere Tags tragen als die Hauptkurve des Landes.'
     ] },
   { tag: 'general', label: 'General', q: 'What is the shaded band around the curve in Builder and Compare?',
     answers: [
       'An <b>uncertainty band</b> around the fitted BEV curve. The dropdown <em>Uncertainty band</em> switches between three kinds, or off. Each answers a different question; all three are 95%.',
-      '<b>Confidence (CI, the default)</b> \u2014 where the <em>curve itself</em> could be. If the same transition could be re-run many times with new monthly data, the band from each re-run would contain the true curve 95 times in 100. This is the one to use for dates: a crossing year with its range.',
+      '<b>Confidence (CI, the default)</b> \u2014 where the <em>curve itself</em> could be. If the same transition could be re-run many times with new monthly data, the band from each re-run would contain the true curve 95 times in 100. This is the one to use for dates: a crossing year with its range. The shading is darkest at the fitted curve and fades to the 95% edge: the darker, the better that path fits the data. Hover the curve for the 50% and the 95% range.',
       '<b>Prediction (PI)</b> \u2014 where <em>one more month</em> could land. Wider, because a single month scatters around the curve (year-end rushes, subsidy deadlines).',
       '<b>Tolerance (TI)</b> \u2014 where <em>95% of all months</em> land, with 95% confidence. The widest of the three.',
       'All three assume the S-curve shape is right. They do not cover a policy shock or a stall that changes the shape. A fit the gallery marks as <em>Volatile curve</em> or <em>Unreliable fit</em> gets no band, and neither does a series whose data keep deviating from the curve in one direction for years (a poor fit) or one that is too short (fewer than 48 data points) — the note under the chart says which. For a group (EU, Big Markets, \u2026) the members\u2019 bands are combined as if they were independent, which is exact for one country and an approximation for groups. The bands are shown for BEV only, and in Compare only with up to three series.',
@@ -17148,7 +17283,7 @@ const FAQ_DATA = [
     qDe: 'Was ist das schattierte Band um die Kurve im Baukasten und im Vergleich?',
     answersDe: [
       'Ein <b>Unsicherheitsband</b> um die BEV-Kurve. Im Menü <em>Unsicherheitsband</em> wählst du zwischen drei Arten, oder schaltest es aus. Jede beantwortet eine andere Frage; alle drei sind 95%-Bänder.',
-      '<b>Konfidenz (CI, Standard)</b>: wo die <em>Kurve selbst</em> liegen könnte. Könnte man denselben Umstieg viele Male mit neuen Monatsdaten durchspielen, würde das Band aus jedem Durchlauf die wahre Kurve 95 von 100 Mal enthalten. Das ist das Band für Daten: ein Jahr, in dem eine Marke erreicht wird, samt Spanne.',
+      '<b>Konfidenz (CI, Standard)</b>: wo die <em>Kurve selbst</em> liegen könnte. Könnte man denselben Umstieg viele Male mit neuen Monatsdaten durchspielen, würde das Band aus jedem Durchlauf die wahre Kurve 95 von 100 Mal enthalten. Das ist das Band für Daten: ein Jahr, in dem eine Marke erreicht wird, samt Spanne. An der Kurve ist es am dunkelsten und wird bis zum 95%-Rand blasser: Je dunkler, desto besser passt der Verlauf zu den Daten. Fahr über die Kurve, dann siehst du die 50%- und die 95%-Spanne.',
       '<b>Prognose (PI)</b>: wo <em>ein weiterer Monat</em> landen könnte. Breiter, weil ein einzelner Monat um die Kurve streut (Jahresendspurt, auslaufende Förderung).',
       '<b>Toleranz (TI)</b>: wo <em>95% aller Monate</em> landen, mit 95% Sicherheit. Das breiteste der drei.',
       'Alle drei setzen voraus, dass die S-Form stimmt. Einen politischen Schock oder einen Stillstand, der die Form ändert, decken sie nicht ab. Eine Kurve, die die Galerie als <em>Kurve schwankt</em> oder <em>Kurve unsicher</em> markiert, bekommt kein Band, und auch keine Reihe, deren Daten jahrelang in eine Richtung von der Kurve abweichen (passt schlecht) oder die zu kurz ist (weniger als 48 Datenpunkte); die Notiz unter dem Diagramm sagt, was zutrifft. Für eine Gruppe (EU, Große Märkte, …) werden die Bänder der Länder so zusammengelegt, als wären sie unabhängig. Für ein Land ist das exakt, für Gruppen eine Näherung. Die Bänder gibt es nur für BEV, und im Vergleich nur bei bis zu drei Reihen.',
@@ -17452,6 +17587,18 @@ const FAQ_DATA = [
     answersDe: [
       'Auf einer eigenen Seite (auf Englisch): <a href="sources/fleet.html">How the Fleet tab is calculated</a>. Sie geht die Rechnung Schritt für Schritt durch, mit den Entscheidungen, die das Modell trifft, und zeigt die Daten hinter jedem Schritt als Diagramm mit den Zahlen darunter: den gemessenen Abgang jedes Landes, das Alter seiner Autos, die Überlebenskurve, was für Neuwagen es kauft, wie weit seine Autos fahren und wie sauber sein Strom ist. Dort steht auch, was die Hochrechnung annimmt.',
       'Die Fragen unten gehen auf die einzelnen Teile ein.'
+    ] },
+  { tag: 'model', label: 'Model', q: 'When are 10% or 15% of all cars on the road electric?',
+    answers: [
+      'The <b>10% and 15% electric</b> view in the Fleet tab lists it per country. It is about every car on the road, not only the new ones, so it comes years after new sales pass the same share: cars stay in use for a long time.',
+      'A reader suggested these two levels: from about there on, public charging might pay for itself and spread faster. The table does not test that. It would also need the number of public chargers per country and year, which the gallery does not have.',
+      'Years marked <em>about</em> are projected and stop at 2040. Beyond that, holding registrations and turnover constant says little.'
+    ],
+    qDe: 'Wann sind 10% oder 15% aller Autos auf der Straße elektrisch?',
+    answersDe: [
+      'Das steht für jedes Land im Tab Fahrzeugbestand unter <b>10% und 15% elektrisch</b>. Es geht um alle Autos auf der Straße, nicht nur um die neuen. Deshalb ist es Jahre später so weit als bei den Neuzulassungen: Autos fahren lange.',
+      'Die beiden Marken hat ein Leser vorgeschlagen: Ab da könnten sich öffentliche Ladesäulen von selbst rechnen und sich schneller verbreiten. Ob das stimmt, zeigt die Tabelle nicht. Dafür bräuchte es auch die Zahl der Ladesäulen je Land und Jahr, und die hat die Galerie nicht.',
+      'Jahre mit <em>etwa</em> sind hochgerechnet und enden bei 2040. Danach sagt die Rechnung mit gleichbleibenden Zulassungen und Abgängen wenig aus.'
     ] },
   { tag: 'model', label: 'Model', q: 'Does the Fleet tab cover vans, trucks and buses?',
     answers: [

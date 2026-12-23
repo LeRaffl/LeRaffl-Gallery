@@ -34,6 +34,14 @@ load_country_csv <- function(path) {
   # look at `estimated` and draw those points hollow.
   df$estimated <- df$time_interval %in% "monthly_est"
   df$time_interval[df$estimated] <- "monthly"
+  # A row that reports TOTAL and no fuel at all (ACEA's commercial vehicles
+  # 2021 and 2022, before the fuel split) says nothing about the BEV share.
+  # The zero-fill below would turn it into a 0 % point in charts and fits.
+  fuels <- intersect(c("BEV", "PHEV", "EREV", "FCEV", "HEV", "MHEV", "PETROL", "DIESEL", "GAS",
+                       "CNG", "LPG", "FLEXFUEL", "ETHANOL", "OTHERS", "ICE"), names(df))
+  empty <- vapply(df[fuels], function(x) is.na(x) | trimws(as.character(x)) == "", logical(nrow(df)))
+  silent <- rowSums(!matrix(empty, nrow = nrow(df))) == 0
+  if (any(!silent)) df <- df[!silent, , drop = FALSE]
   df$year <- period_to_year(df$period)
   df$overall <- as.numeric(df$TOTAL)
 
@@ -62,6 +70,12 @@ load_country_csv <- function(path) {
 # with month gaps would lose a stretch) -- that is a separate decision.
 TTM_CALENDAR_COUNTRIES <- c("Vietnam")
 
+# Countries whose source counts plug-ins as hybrids in the months without a
+# plug-in figure (PHEV empty, HEV filled). ACAU's 2024 file for Uruguay has no
+# plug-in code, and its revised 2025 file shows that they sit in "H" (doc 25).
+# Opt-in: elsewhere an empty PHEV cell can also mean "not known".
+TTM_PHEV_IN_HEV_COUNTRIES <- c("Uruguay")
+
 # Smallest share (0..1) of a hybrid-type band (HEV/MHEV/EREV/PHEV) that is still
 # shown anywhere: 0.05%, the least one printed decimal can express ("0.1%").
 # Below it the band is absent data / rounding dust, not a market share. Used by
@@ -86,7 +100,27 @@ legacy_fuel_rollup <- function(df) {
   df
 }
 
-compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
+# Observed BEV share of the latest twelve months (12 monthly or 4 quarterly
+# rows): sum(BEV) / sum(TOTAL). This is `ttm_bev_share` in params.csv and in the
+# backtest. It needs BEV and TOTAL in every row of a window that ends with the
+# newest one and has no period missing. Otherwise it is NA, never an older
+# window. A gap in another fuel does not matter (#421).
+ttm_bev_latest <- function(df) {
+  df <- df[order(df$year), ]
+  if (nrow(df) == 0) return(NA_real_)
+  last_ti <- df$time_interval[nrow(df)]
+  window <- switch(last_ti, monthly = 12L, quarterly = 4L, NA_integer_)
+  m <- df[df$time_interval == last_ti, ]
+  if (is.na(window) || nrow(m) < window) return(NA_real_)
+  m <- tail(m, window)
+  # First to last row: 11/12 of a year (monthly) or 3/4 (quarterly).
+  if (m$year[window] - m$year[1] > 0.95) return(NA_real_)
+  bev <- sum(as.numeric(m$BEV)); total <- sum(as.numeric(m$TOTAL))
+  if (is.na(bev) || is.na(total) || total <= 0) return(NA_real_)
+  bev / total
+}
+
+compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE, phev_in_hev = FALSE) {
   df <- legacy_fuel_rollup(df)
   df <- df[order(df$year), ]
   if (nrow(df) == 0) return(NULL)
@@ -177,7 +211,13 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
     if (length(f) == 0 || f[1] == 1) next
     lead <- seq_len(nrow(m)) < f[1] & host_ok
     if (!any(lead)) next
-    late_start[[col]] <- list(first = f[1], lead = lead, host = hosts[[col]])
+    late_start[[col]] <- list(lead = lead, host = hosts[[col]])
+  }
+  # Same treatment for plug-ins that the source counted as hybrids, here also in
+  # the middle of a series (see TTM_PHEV_IN_HEV_COUNTRIES).
+  if (phev_in_hev && all(c("PHEV", "HEV") %in% present)) {
+    lead <- is.na(as.numeric(m$PHEV)) & !is.na(as.numeric(m$HEV))
+    if (any(lead)) late_start <- c(list(PHEV = list(lead = lead, host = "HEV")), late_start)
   }
   for (col in present) {
     v <- as.numeric(m[[col]])
@@ -185,7 +225,8 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
     if (!is.null(late_start[[col]])) v[late_start[[col]]$lead] <- 0
     rs <- rolling(v, strict = TRUE)
     ttm[[col]] <- rs / total_ttm
-    any_present <- any_present & !is.na(rs)
+    # OTHERS is the residual (recomputed below), so a gap in it hides nothing.
+    if (col != "OTHERS") any_present <- any_present & !is.na(rs)
   }
 
   # EREV: don't break it out of PHEV in the TTM until a FULL trailing window of
@@ -209,13 +250,13 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
     }
   }
 
-  # Late-start HEV / MHEV (see above): until the window post-dates the first
-  # reported month, their partial mass stays in the host (ICE or PETROL) and
-  # the band is held at 0.
+  # Late-start HEV / MHEV and Uruguay's PHEV (see above): while the window holds
+  # a month without their own figure, their partial mass stays in the host (ICE,
+  # PETROL or HEV) and the band is held at 0.
   for (col in names(late_start)) {
     host <- late_start[[col]]$host
     if (!(col %in% names(ttm) && host %in% names(ttm))) next
-    full <- (seq_len(nrow(m)) - window + 1) >= late_start[[col]]$first
+    full <- rolling(as.numeric(late_start[[col]]$lead)) %in% 0
     ct <- ttm[[col]] * total_ttm; ct[is.na(ct)] <- 0
     host_ct <- ttm[[host]] * total_ttm
     host_ct[!full] <- host_ct[!full] + ct[!full]
@@ -237,8 +278,9 @@ compute_ttm_long <- function(df, bev_label = "BEV", calendar = FALSE) {
     ttm[["OTHERS"]] <- pmax(0, total_ttm - excl_sum) / total_ttm
   }
 
-  # Keep only rows where every present column has a complete 12-month window,
-  # and drop the hidden first display year (see `display_from` above).
+  # Keep only rows where every present column but OTHERS has a complete 12-month
+  # window (a hole in PETROL would otherwise turn petrol cars into "Other"), and
+  # drop the hidden first display year (see `display_from` above).
   keep <- which(any_present & m$year >= display_from)
   if (length(keep) == 0) return(NULL)
   months <- substr(m$period[keep], 1, 7)
