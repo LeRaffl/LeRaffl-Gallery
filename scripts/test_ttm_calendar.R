@@ -56,5 +56,6 @@ tmp <- tempfile(fileext = ".csv"); write.csv(r, tmp, row.names = FALSE, na = "")
 l <- load_country_csv(tmp); unlink(tmp)
 ok(identical(l$period, c("2023-02", "2023-05")) && identical(l$bev_share, c(0, 0.1)),
    "TOTAL-only rows are left out, a reported 0 stays")
+ok(floor(min(l$year)) + 1 == 2023, "the curve starts with the first year that has a share")
 if (fails > 0) { cat(fails, "failure(s)\n"); quit(status = 1) }
 cat("compute_ttm_long calendar: all checks passed\n")

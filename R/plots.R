@@ -256,6 +256,21 @@ estimated_point_layers <- function(data, mapping, size, hollow_shape = 21) {
   )
 }
 
+# ── "expected time …" line of the two trajectory charts ─────────────────────
+# The rankings and the World Map leave out a curve whose projected 80 % year
+# moved more than 25 years across the last re-fits (FIT_UNSETTLED_SWING in
+# assets/fit_core.js; the gallery tags it "Volatile curve"). The chart must not
+# print a figure for it either: short series gave "141 years", and a curve that
+# never crosses the level gave "-Inf years NaN months".
+FIT_UNSETTLED_SWING <- 25   # mirror of assets/fit_core.js
+transition_text <- function(fit, years, what) {
+  swing <- if (is.null(fit$refit_swing) || is.na(fit$refit_swing)) Inf else fit$refit_swing
+  if (!is.finite(years) || swing > FIT_UNSETTLED_SWING)
+    return(paste0("time for ", what, ": can't be estimated reliably yet"))
+  paste0("expected time for ", what, ": ", floor(years), " years ",
+         round(12 * (years - floor(years)), 0), " months")
+}
+
 # 3) BEV trajectory (single curve)
 plot_bev_trajectory <- function(fit, meta) {
   germany <- fit$extrap; new_A <- fit$new_A; default_size <- 2
@@ -271,9 +286,8 @@ plot_bev_trajectory <- function(fit, meta) {
                        limits = c(2010, min(fit$extrapol, 2045))) +
     scale_y_continuous(breaks = seq(0, 1, 0.1), labels = unit_format(unit = "%", scale = 1e2)) +
     labs(title = paste0(bev_label(meta), " share of ", reg_scope(meta), " - an Extrapolation"),
-         subtitle = paste0("expected time for ", bev_label(meta), " to rise from 20% to 80%: ",
-                           floor(fit$time_20_to_80), " years ",
-                           round(12 * (fit$time_20_to_80 - floor(fit$time_20_to_80)), 0), " months"),
+         subtitle = transition_text(fit, fit$time_20_to_80,
+                                    paste0(bev_label(meta), " to rise from 20% to 80%")),
          caption = meta$entire_caption, x = " ", y = paste0(bev_label(meta), " share")) +
     theme_minimal() +
     theme(
@@ -349,9 +363,7 @@ plot_ice_bev_phev <- function(fit, df, meta) {
     scale_y_continuous(breaks = seq(0, 1, 0.1), labels = unit_format(unit = "%", scale = 1e2)) +
     labs(title = paste0(bev_label(meta), if (show_phev) " / ICE / PHEV" else " / ICE",
                         " share of ", reg_scope(meta), " - an Extrapolation"),
-         subtitle = paste0("expected time for ICE to drop from 80% to 20%: ",
-                           floor(fit$time_80_to_20), " years ",
-                           round(12 * (fit$time_80_to_20 - floor(fit$time_80_to_20)), 0), " months"),
+         subtitle = transition_text(fit, fit$time_80_to_20, "ICE to drop from 80% to 20%"),
          caption = meta$entire_caption, x = " ", y = paste0(reg_Word(meta), " ", reg_Noun(meta), " Share")) +
     theme_minimal() +
     theme(axis.title = element_text(size = rel(1.2)), axis.text = element_text(size = rel(0.9)),
