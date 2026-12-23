@@ -4,6 +4,19 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T21:23:48Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Charts no longer state a transition time while the curve is still too volatile.",
+   "title": "fix(charts): no transition time under a falling or near-vertical curve",
+   "pr": 595,
+   "prs": [
+    595,
+    601
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:51:19Z",
    "type": "site",
    "kind": "site",
@@ -80,18 +93,6 @@
    "type": "site",
    "kind": "site",
    "headline": "Van, truck and bus curves no longer count years without a reported electric share as zero.",
-   "title": "fix: years with a total only are not 0 % BEV points",
-   "pr": 595,
-   "prs": [
-    595
-   ]
-  },
-  {
-   "date": "2026-12-23",
-   "time": "2026-12-23T20:16:49Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Charts no longer state a transition time while the curve is still too volatile.",
    "title": "fix: years with a total only are not 0 % BEV points",
    "pr": 595,
    "prs": [
