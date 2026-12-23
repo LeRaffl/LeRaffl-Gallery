@@ -365,13 +365,13 @@ def _normalise_header(s: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip().upper()
 
 
-def _tokenize_ints(s: str, n_expected: int) -> list[int] | None:
+def _tokenize_ints(s: str, n_expected: int) -> list[int | None] | None:
     """Read exactly `n_expected` integers from a line/cell, tolerating dash
-    glyphs (-> 0), stand-alone +/- signs and percentage tokens (dropped)."""
-    ints: list[int] = []
+    glyphs (-> None), stand-alone +/- signs and percentage tokens (dropped)."""
+    ints: list[int | None] = []
     for t in s.split():
         if t in DASH_GLYPHS:
-            ints.append(0)
+            ints.append(None)
             continue
         if "." in t or t in ("+", "-"):
             continue
@@ -527,6 +527,17 @@ def _new_era_candidate_names() -> set[str]:
                "Czech Republic", "Slovak Republic"})
 
 
+def _dashes_to_zero(ints: list[int | None]) -> tuple[int | None, ...]:
+    """A period (every second integer) that is dashes in ALL fuels was not
+    reported: it stays None, so nothing is written for it (#423). A single
+    dash beside real figures is ACEA's zero."""
+    out = list(ints)
+    for start in (0, 1):
+        if any(v is not None for v in out[start::2]):
+            out[start::2] = [v or 0 for v in out[start::2]]
+    return tuple(out)
+
+
 def _parse_new_era_page(text: str) -> dict[str, tuple[int, ...]]:
     """Returns {country: (curr0, prev0, ..., curr5, prev5)} for the 6
     NEW_ERA_FUEL_ORDER blocks — one country per line, 12 integers after
@@ -541,7 +552,7 @@ def _parse_new_era_page(text: str) -> dict[str, tuple[int, ...]]:
                 continue
             ints = _tokenize_ints(line[len(name):], 12)  # 6 fuels x (curr, prev)
             if ints is not None:
-                countries[_normalise_country(name)] = tuple(ints)
+                countries[_normalise_country(name)] = _dashes_to_zero(ints)
             break
     return countries
 
@@ -760,6 +771,13 @@ def parse_checkpoint_label(label: str | None) -> tuple[str, int, int] | None:
     return None
 
 
+# A checkpoint equal to the previous one in every fuel means ACEA had no new
+# figures and repeated the old ones (Norway Buses FY 2025, Poland Buses FY
+# 2022), not a quarter without registrations. Below this many vehicles so far
+# in the year, a real zero quarter is plausible (Malta, Iceland).
+REPEATED_MIN_TOTAL = 50
+
+
 def existing_quarter_rows(by_period: dict[str, dict], year: int) -> dict[int, dict]:
     """{quarter_number: row} for genuinely *quarterly* rows of `year`,
     regardless of source (a real registration count is a real registration
@@ -915,7 +933,13 @@ def handle_checkpoint(data_dir: Path, country: str, variant: str, year: int,
         if delta.get("TOTAL", 0.0) >= -0.5 and should_write(existing):
             carried = carry_back_deficits(
                 delta, {q: have[q] for q in range(1, target_q)}, target_q)
-        if delta.get("TOTAL", 0.0) < -0.5:
+        repeated = (baseline.get("TOTAL", 0.0) >= REPEATED_MIN_TOTAL
+                    and all(abs(v) < 0.5 for v in delta.values()))
+        if repeated:
+            print(f"    {country} {variant} Q{target_q} {year}: SKIPPED — ACEA repeats "
+                  f"the previous checkpoint's figures in every fuel; the quarter is "
+                  f"not reported, not zero")
+        elif delta.get("TOTAL", 0.0) < -0.5:
             print(f"    {country} {variant} Q{target_q} {year}: SKIPPED — "
                   f"computed negative TOTAL delta ({delta.get('TOTAL')}); baseline "
                   f"quarters may be wrong, needs manual review")
@@ -1141,6 +1165,10 @@ def main() -> int:
             if country_fuels is None:
                 continue
             for year, idx in ((target_year, 0), (target_year - 1, 1)):
+                if any(vals[idx] is None for vals in country_fuels.values()):
+                    print(f"    {country} {variant} {year}: not reported by ACEA "
+                          f"(dashes) — nothing written")
+                    continue
                 fuels = {f: float(vals[idx]) for f, vals in country_fuels.items()}
                 if handle_checkpoint(data_dir, country, variant, year,
                                      pdf_n_quarters, fuels, source_url, era):
