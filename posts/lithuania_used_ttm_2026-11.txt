@@ -1,0 +1,6 @@
+🇱🇹 Lithuania (Used) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.3pp  BEV     (3.1% → 4.3%)
++1.9pp  Hybrid  (11.1% → 13.0%)
+−3.1pp  ICE     (85.8% → 82.7%)

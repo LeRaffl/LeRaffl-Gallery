@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22T10:22:17Z",
- "today": "2026-12-22",
+ "generated": "2026-12-23T14:40:46Z",
+ "today": "2026-12-23",
  "countries": [
   {
    "country": "Albania",
@@ -58,7 +58,7 @@
     ],
     "workflow": ".github/workflows/fetch-albania.yml"
    },
-   "last_render": "2026-12-18",
+   "last_render": "2026-12-23",
    "flag": "🇦🇱",
    "variants": [
     {
@@ -2537,7 +2537,7 @@
     ],
     "workflow": ".github/workflows/fetch-lithuania.yml"
    },
-   "last_render": "2026-12-21",
+   "last_render": "2026-12-22",
    "flag": "🇱🇹",
    "variants": [
     {
@@ -2550,9 +2550,9 @@
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 34,
+     "rows": 35,
      "cadence": "monthly",
      "in_repo": true
     },
@@ -2804,10 +2804,10 @@
    "source_url": "https://www.customs.gov.np/",
    "cadence_text": "daily 07:50 UTC; cheap-skips until DoC publishes a new month",
    "interval": "monthly",
-   "latest_period": "2026-11",
+   "latest_period": "2026-12",
    "expected_period": "2026-11",
-   "behind": 0,
-   "behind_now": 0,
+   "behind": -1,
+   "behind_now": -1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2864,22 +2864,22 @@
     ],
     "workflow": ".github/workflows/fetch-nepal.yml"
    },
-   "last_render": "2026-11-25",
+   "last_render": "2026-12-22",
    "flag": "🇳🇵",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-11",
+     "latest": "2026-12",
      "first": "2020-08",
-     "rows": 76,
+     "rows": 77,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "3-Wheelers",
-     "latest": "2026-11",
+     "latest": "2026-12",
      "first": "2020-08",
-     "rows": 76,
+     "rows": 77,
      "cadence": "monthly",
      "in_repo": true
     }
