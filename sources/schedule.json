@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T11:47:42Z",
+ "generated": "2026-12-23T14:40:46Z",
  "today": "2026-12-23",
  "countries": [
   {
@@ -58,7 +58,7 @@
     ],
     "workflow": ".github/workflows/fetch-albania.yml"
    },
-   "last_render": "2026-12-22",
+   "last_render": "2026-12-23",
    "flag": "🇦🇱",
    "variants": [
     {
