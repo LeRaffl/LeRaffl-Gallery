@@ -169,7 +169,8 @@ A country in no group silently never appears in any regional curve.
    (Energy Institute). In 2024: Norway 9.3 times its consumption, Canada 2.8,
    Argentina 2.0, Colombia 1.9, Ecuador 1.8, Brazil 1.5, USA 1.00. The next
    ones below are Malaysia (0.56) and the UK (0.48). The USA sits on the line,
-   which is why there is a group without it.
+   which is why there is a group without it. If the list changes, change the FAQ entry
+   *Which countries count as oil exporters?* in `index.html` too (EN and DE).
 3. **A new group** (as `oceania` was) needs five places: `BUILDER_GROUPS`,
    `GROUPS_STATIC`, an `<option>` in `<select id="builderGroups">`,
    `groupLabels` (index.html) and `GROUP_LABELS`
