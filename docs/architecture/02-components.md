@@ -633,7 +633,7 @@ No pipeline detail belongs on it.
 - The same gates as the source page apply: no dates from an unreliable fit, no interval from an unusable band. An unreliable fit is **not drawn at all** on the brief (the source page dashes it): a sheet that gets passed on must not show a curve nobody should quote.
 - **The sheet must not overflow.** Everything that varies in length is bounded (at most six bars, a clipped scope line), and the layout leaves room for every country at build time. Fonts are system fonts and differ between machines, so the page also shrinks its content as a whole when it is taller than the sheet (`fitIn()` in the template). After a layout change, open a few long cases (India, Czechia, Slovenia) and check the footer.
 - In the mix, plug-ins and hybrids are their own band only where the 12-month window fills that column; before that they are inside the combustion band.
-- The QR code is drawn by `segno` (pinned in `build-source-pages.yml`, the only dependency besides `pyyaml`) as one SVG path, error level L so the modules stay large enough to scan from print.
+- The QR code is drawn by `segno` (pinned in `build-source-pages.yml`, the only dependency besides `pyyaml`) as one SVG path, error level L so the modules stay large. It spans all three footer rows (122 px before `fitIn()` shrinks the sheet): at the earlier 68 px it could not be scanned off a monitor (#580).
 
 #### Region briefs (`scripts/region_card.py`)
 
