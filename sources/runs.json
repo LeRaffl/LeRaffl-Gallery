@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T11:47:42Z",
+ "generated": "2026-12-23T14:40:46Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9800,6 +9800,38 @@
    "slug": "nepal_3_wheelers",
    "period": "2026-12",
    "flag": "🇳🇵"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
   }
  ]
 }
