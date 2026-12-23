@@ -672,6 +672,126 @@
       "country_slug": "greece_vans"
     },
     {
+      "country": "Hungary (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_buses_ICE_BEV_20261223.png",
+      "alt": "Hungary (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_20261223.png",
+      "url": "images/2026-09/hungary_buses_20261223.png",
+      "alt": "Hungary (Buses) BEV trajectory",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_time_20261223.png",
+      "url": "images/2026-09/hungary_buses_time_20261223.png",
+      "alt": "Hungary (Buses) Transition time curve",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_buses_ttm_shares_20261223.png",
+      "alt": "Hungary (Buses) TTM market split graph",
+      "country_slug": "hungary_buses"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_hdv_ICE_BEV_20261223.png",
+      "alt": "Hungary (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_20261223.png",
+      "url": "images/2026-09/hungary_hdv_20261223.png",
+      "alt": "Hungary (HDV) BEV trajectory",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_time_20261223.png",
+      "url": "images/2026-09/hungary_hdv_time_20261223.png",
+      "alt": "Hungary (HDV) Transition time curve",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_hdv_ttm_shares_20261223.png",
+      "alt": "Hungary (HDV) TTM market split graph",
+      "country_slug": "hungary_hdv"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/hungary_vans_ICE_BEV_20261223.png",
+      "alt": "Hungary (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_20261223.png",
+      "url": "images/2026-09/hungary_vans_20261223.png",
+      "alt": "Hungary (Vans) BEV trajectory",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_time_20261223.png",
+      "url": "images/2026-09/hungary_vans_time_20261223.png",
+      "alt": "Hungary (Vans) Transition time curve",
+      "country_slug": "hungary_vans"
+    },
+    {
+      "country": "Hungary (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "hungary_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/hungary_vans_ttm_shares_20261223.png",
+      "alt": "Hungary (Vans) TTM market split graph",
+      "country_slug": "hungary_vans"
+    },
+    {
       "country": "Iceland (Buses)",
       "type": "ICE_BEV",
       "period": "2026-09",
@@ -790,6 +910,126 @@
       "url": "images/2026-09/iceland_vans_ttm_shares_20261223.png",
       "alt": "Iceland (Vans) TTM market split graph",
       "country_slug": "iceland_vans"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_buses_ICE_BEV_20261223.png",
+      "alt": "Lithuania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_20261223.png",
+      "url": "images/2026-09/lithuania_buses_20261223.png",
+      "alt": "Lithuania (Buses) BEV trajectory",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_time_20261223.png",
+      "url": "images/2026-09/lithuania_buses_time_20261223.png",
+      "alt": "Lithuania (Buses) Transition time curve",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_buses_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_buses_ttm_shares_20261223.png",
+      "alt": "Lithuania (Buses) TTM market split graph",
+      "country_slug": "lithuania_buses"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_ICE_BEV_20261223.png",
+      "alt": "Lithuania (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_20261223.png",
+      "alt": "Lithuania (HDV) BEV trajectory",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_time_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_time_20261223.png",
+      "alt": "Lithuania (HDV) Transition time curve",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (HDV)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_hdv_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_hdv_ttm_shares_20261223.png",
+      "alt": "Lithuania (HDV) TTM market split graph",
+      "country_slug": "lithuania_hdv"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_ICE_BEV_20261223.png",
+      "url": "images/2026-09/lithuania_vans_ICE_BEV_20261223.png",
+      "alt": "Lithuania (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_20261223.png",
+      "url": "images/2026-09/lithuania_vans_20261223.png",
+      "alt": "Lithuania (Vans) BEV trajectory",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_time_20261223.png",
+      "url": "images/2026-09/lithuania_vans_time_20261223.png",
+      "alt": "Lithuania (Vans) Transition time curve",
+      "country_slug": "lithuania_vans"
+    },
+    {
+      "country": "Lithuania (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-23",
+      "filename": "lithuania_vans_ttm_shares_20261223.png",
+      "url": "images/2026-09/lithuania_vans_ttm_shares_20261223.png",
+      "alt": "Lithuania (Vans) TTM market split graph",
+      "country_slug": "lithuania_vans"
     },
     {
       "country": "Malta",
