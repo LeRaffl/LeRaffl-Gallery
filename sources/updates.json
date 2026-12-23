@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:37:23Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Corrected Germany's monthly fuel split from 2016 to 2026 to the official KBA figures.",
+   "title": "fix(data): Germany 2016–2026 fuel split to KBA figures",
+   "pr": 588,
+   "prs": [
+    588
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:19:25Z",
    "type": "site",
    "kind": "site",
@@ -1157,18 +1169,6 @@
    "prs": [
     543,
     558
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Shares table under Rankings for each country's trailing-12-month battery-electric share.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
    ]
   }
  ]
