@@ -21,6 +21,7 @@ import segno
 import locator_map
 import market_structure as mstr
 import model_card as mc
+import scope_words
 from model_card import esc
 
 SHEET_W, SHEET_H = 794, 1123          # A4 at 96 dpi
@@ -70,7 +71,7 @@ def verdict(country: str, figures: dict, shift: dict | None) -> tuple[str, str]:
     """(headline, follow-up sentence) from the 12-month BEV share and its change."""
     ttm = figures.get("ttm")
     if not ttm:
-        return f"{country}: new registrations by powertrain", ""
+        return scope_words.apply(f"{country}: new registrations by powertrain", country), ""
     s, d = ttm["share"], ttm["delta"]
     if s < 1:
         head = "Fewer than 1 in 100 new cars is battery electric."
@@ -85,6 +86,7 @@ def verdict(country: str, figures: dict, shift: dict | None) -> tuple[str, str]:
     else:
         head = f"Almost every new car is battery electric: {s:.0f} in 100."
 
+    head = scope_words.apply(head, country)
     if d is None:
         return head, ""
     period = mc.vs_prior_phrase(ttm["end"])
