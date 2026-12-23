@@ -8,7 +8,7 @@ source_name: api.statbank.dk — table BIL53
 source_url: https://www.statbank.dk/BIL53
 underlying: Danmarks Statistik / Motorregistret
 auth: none
-cadence: daily cron, 1st–15th, 05:15 UTC
+cadence: twice daily on the 1st–15th, 05:15 and 07:20 UTC (Statbank publishes at 08:00 Copenhagen time)
 variants:
 - Whole
 - Private

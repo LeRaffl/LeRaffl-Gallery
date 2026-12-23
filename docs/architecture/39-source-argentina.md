@@ -15,7 +15,7 @@ source_links:
   url: https://github.com/datos-justicia-argentina/dnrpa-inscripciones-iniciales-autos
 underlying: DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 auth: none
-cadence: twice daily on the 8th–25th, 09:15 and 21:15 UTC — DNRPA uploads month M around the 11th of M+1
+cadence: daily on the 8th–25th, 15:15 UTC — DNRPA uploads month M around the 11th of M+1
 variants:
 - Whole
 - Private
@@ -533,7 +533,7 @@ sequenceDiagram
     end
 ```
 
-- **Cron:** `15 9,21 8-25 * *`. Self-throttle: if every CSV already has the
+- **Cron:** `15 15 8-25 * *`. Self-throttle: if every CSV already has the
   target month from `DNRPA`, the run exits without HTTP.
 - **What a real run downloads:** every yearly zip from 2018 (~100 MB, a few
   minutes) plus, if the target month is not in the zip yet, the loose

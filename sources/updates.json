@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-23",
+   "time": "2026-12-23T20:19:25Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Oil exporters and oil importers can now be compared, with and without the USA.",
+   "title": "feat: compare oil exporters with oil importers",
+   "pr": 593,
+   "prs": [
+    593
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:59Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The confidence band now fades out from the fitted curve.",
+   "title": "feat: confidence band fades out from the fitted curve",
+   "pr": 591,
+   "prs": [
+    591
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:54Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "A gap in the \"Other\" category no longer interrupts the 12-month charts and shares.",
+   "title": "fix(ttm): 12-month BEV share from full windows only",
+   "pr": 599,
+   "prs": [
+    599
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Van, truck and bus curves no longer count years without a reported electric share as zero.",
+   "title": "fix: years with a total only are not 0 % BEV points",
+   "pr": 595,
+   "prs": [
+    595
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:49Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Charts no longer state a transition time while the curve is still too volatile.",
+   "title": "fix: years with a total only are not 0 % BEV points",
+   "pr": 595,
+   "prs": [
+    595
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "2026-12-23T20:16:35Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Trajectory charts now have lines on the round years 2015, 2020, 2025 and so on.",
+   "title": "feat(charts): lines on the round years in the trajectory charts",
+   "pr": 598,
+   "prs": [
+    598
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "time": "2026-12-23T20:14:21Z",
    "type": "site",
    "kind": "site",
@@ -1097,78 +1169,6 @@
    "pr": 520,
    "prs": [
     520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a machine-readable catalog of observed trailing-12-month battery-electric shares for preparing posts.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a Modelled view that extrapolates the fitted curve, not a forecast.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T19:05:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added a vehicle-class filter to the Shares table, defaulting to New Cars.",
-   "title": "feat(rankings): add a Shares table of trailing-12-month BEV share",
-   "pr": 520,
-   "prs": [
-    520
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:57:03Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Highlighted the visitor's country in every Rankings table.",
-   "title": "feat(rankings): lift the visitor's country in every ranking table",
-   "pr": 522,
-   "prs": [
-    522
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:57Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Changed the Rankings tables to share one typographic style, with secondary columns tucked away on a narrow screen.",
-   "title": "feat(rankings): share one table style and hide extra columns on a narrow screen",
-   "pr": 523,
-   "prs": [
-    523
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "time": "2026-12-06T18:56:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Changed the tab layout so headers and tables are quieter, and the chart count appears only on Charts.",
-   "title": "feat(ui): calm the tab layout and keep the chart count on Charts",
-   "pr": 524,
-   "prs": [
-    524
    ]
   }
  ]

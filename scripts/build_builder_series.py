@@ -60,6 +60,8 @@ GROUP_LABELS = {
     "southern_europe": "Southern Europe", "eastern_europe": "Eastern Europe",
     "north_america": "North America", "south_america": "South America",
     "americas": "Americas", "asia": "Asia", "oceania": "Oceania",
+    "oil_exporters": "Oil exporters", "oil_exporters_ex_usa": "Oil exporters without USA",
+    "oil_importers": "Oil importers",
     "small_markets": "Small markets", "medium_markets": "Medium markets",
     "big_markets": "Big markets",
 }

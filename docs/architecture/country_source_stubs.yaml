@@ -249,7 +249,7 @@ stubs:
     variant_notes:
       Whole: "Registered passenger cars (登録車) — kei cars are excluded."
     scope_note: "登録車 (registered passenger cars) only. Kei cars (軽自動車) are NOT included."
-    cadence: "daily cron, 08:00 UTC — no-op until JADA publishes, usually the first business week"
+    cadence: "daily cron, 1st–15th, 08:00 UTC — no-op until JADA publishes, usually the first business week"
     fetcher: "scripts/fetch_japan.py"
     workflow: ".github/workflows/fetch-japan.yml"
     data_file: "data/Japan.csv"
@@ -275,7 +275,7 @@ stubs:
     variant_notes:
       Whole: "Otomobil (passenger cars) only — the one category TÜİK breaks down by fuel."
     scope_note: "Otomobil (passenger cars). The bulletin covers eight vehicle categories but only otomobil carries a fuel split."
-    cadence: "daily cron from the 15th, 08:30 UTC, but a no-op until the maintainer supplies the bulletin id"
+    cadence: "daily cron from the 15th, 08:30 UTC — a no-op until TÜİK's new bulletin is found"
     fetcher: "scripts/fetch_turkey.py"
     workflow: ".github/workflows/fetch-turkey.yml"
     data_file: "data/Türkiye.csv"
