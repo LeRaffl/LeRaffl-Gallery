@@ -1,0 +1,10 @@
+🇹🇼 Taiwan (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−0.0pp  BEV   (0.3% → 0.3%)
+−0.2pp  PHEV  (0.3% → 0.1%)
+−0.0pp  HEV   (0.1% → 0.1%)
++0.3pp  ICE   (99.3% → 99.5%)
+
+PHEV peaked at 0.4% in 2025-09 (declining for 14 months).
+HEV peaked at 0.4% in 2025-07 (declining for 16 months).

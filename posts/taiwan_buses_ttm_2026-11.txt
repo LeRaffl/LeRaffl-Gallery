@@ -1,0 +1,5 @@
+🇹🇼 Taiwan (Buses) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++23.2pp  BEV  (38.9% → 62.1%)
+−23.2pp  ICE  (61.1% → 37.9%)

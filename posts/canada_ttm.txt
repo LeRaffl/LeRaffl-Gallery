@@ -1,11 +1,9 @@
 🇨🇦 Canada - TTM Market Split
 
-Q?'24–Q?'25  vs  Q?'25–Q?'26
-−2.4pp  BEV   (10.8% → 8.4%)
-+0.1pp  PHEV  (4.6% → 4.7%)
-+2.5pp  HEV   (12.2% → 14.7%)
-−0.3pp  ICE   (72.5% → 72.2%)
+Q4'24–Q3'25  vs  Q4'25–Q3'26
++1.4pp  BEV   (8.9% → 10.3%)
+−0.2pp  PHEV  (4.5% → 4.3%)
++3.0pp  HEV   (12.9% → 15.9%)
+−4.2pp  ICE   (73.7% → 69.5%)
 
-PHEV peaked at 4.8% in Q?'24 (declining for 6 quarters).
-
-Graphs are available in the Gallery: https://leraffl.github.io/LeRaffl-Gallery/
+PHEV peaked at 4.8% in Q4'24 (declining for 7 quarters).

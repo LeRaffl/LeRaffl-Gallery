@@ -1,0 +1,6 @@
+🇳🇵 Nepal - TTM Market Split
+
+Jan25–Dec25  vs  Jan26–Dec26
++8.9pp  BEV     (67.7% → 76.6%)
++0.1pp  Hybrid  (0.4% → 0.5%)
+−9.0pp  ICE     (31.9% → 22.9%)

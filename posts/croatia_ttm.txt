@@ -1,9 +1,9 @@
 🇭🇷 Croatia - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+2.5pp  BEV   (1.6% → 4.1%)
-+4.2pp  PHEV  (3.3% → 7.5%)
-+7.1pp  HEV   (32.2% → 39.3%)
-−13.9pp  ICE   (62.9% → 49.0%)
+Dec24–Nov25  vs  Dec25–Nov26
++2.7pp  BEV   (1.7% → 4.4%)
++4.4pp  PHEV  (3.5% → 7.8%)
++7.1pp  HEV   (32.4% → 39.5%)
+−14.2pp  ICE   (62.4% → 48.2%)
 
-If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2029-05.
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2030-02.

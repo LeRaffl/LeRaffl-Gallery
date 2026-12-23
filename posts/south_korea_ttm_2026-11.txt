@@ -1,0 +1,12 @@
+🇰🇷 South Korea - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++9.8pp  BEV   (12.7% → 22.5%)
+−0.0pp  PHEV  (0.8% → 0.8%)
++0.3pp  HEV   (34.2% → 34.5%)
+−10.0pp  ICE   (52.3% → 42.2%)
+
+PHEV peaked at 0.8% in 2025-10 (declining for 13 months).
+HEV peaked at 34.6% in 2026-01 (declining for 10 months).
+If the changes from the last 6 months continued linearly, BEV would overtake ICE in 2028-01.
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2028-09.

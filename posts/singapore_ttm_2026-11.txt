@@ -1,0 +1,9 @@
+🇸🇬 Singapore - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++17.6pp  BEV   (43.7% → 61.3%)
++1.8pp  PHEV  (1.5% → 3.4%)
+−11.3pp  HEV   (40.2% → 28.9%)
+−8.1pp  ICE   (14.5% → 6.4%)
+
+HEV peaked at 48.0% in 2024-12 (declining for 23 months).

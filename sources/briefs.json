@@ -67,25 +67,25 @@
  },
  "Bulgaria": {
   "data_file": "data/Bulgaria.csv",
-  "delta": 4.1,
-  "head": "About 1 in 11 new cars is battery electric.",
+  "delta": 5.1,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": true,
-  "share": 9.1,
+  "share": 10.1,
   "slug": "bulgaria",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Canada": {
   "data_file": "data/Canada.csv",
-  "delta": -2.4,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 1.4,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": false,
-  "share": 8.4,
+  "share": 10.3,
   "slug": "canada",
   "source": "Statistics Canada — cube 20-10-0025",
   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501",
-  "through": "May 2026"
+  "through": "Aug 2026"
  },
  "Chile": {
   "data_file": "data/Chile.csv",
@@ -122,25 +122,25 @@
  },
  "Croatia": {
   "data_file": "data/Croatia.csv",
-  "delta": 2.5,
-  "head": "About 1 in 24 new cars is battery electric.",
+  "delta": 2.7,
+  "head": "About 1 in 23 new cars is battery electric.",
   "is_stub": true,
-  "share": 4.1,
+  "share": 4.4,
   "slug": "croatia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Cyprus": {
   "data_file": "data/Cyprus.csv",
-  "delta": 0.5,
+  "delta": 1.1,
   "head": "About 1 in 9 new cars is battery electric.",
   "is_stub": true,
   "share": 10.7,
   "slug": "cyprus",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Czechia": {
   "data_file": "data/Czechia.csv",
@@ -257,22 +257,22 @@
   "delta": 1.5,
   "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": true,
-  "share": 9.6,
+  "share": 9.7,
   "slug": "hungary",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Iceland": {
   "data_file": "data/Iceland.csv",
-  "delta": 18.7,
+  "delta": 16.6,
   "head": "Most new cars are battery electric: 55 in 100.",
   "is_stub": true,
-  "share": 55.5,
+  "share": 55.4,
   "slug": "iceland",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "India": {
   "data_file": "data/India.csv",
@@ -353,14 +353,14 @@
  },
  "Lithuania": {
   "data_file": "data/Lithuania.csv",
-  "delta": 2.4,
-  "head": "About 1 in 11 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 10 new cars is battery electric.",
   "is_stub": false,
-  "share": 9.2,
+  "share": 9.8,
   "slug": "lithuania",
   "source": "Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra",
   "source_url": "https://www.regitra.lt/paslaugos/duomenu-teikimas/statistika/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Luxembourg": {
   "data_file": "data/Luxembourg.csv",
@@ -393,18 +393,18 @@
   "slug": "malta",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Nepal": {
   "data_file": "data/Nepal.csv",
-  "delta": 6.4,
-  "head": "Most new cars are battery electric: 76 in 100.",
+  "delta": 8.9,
+  "head": "Most new cars are battery electric: 77 in 100.",
   "is_stub": false,
-  "share": 75.7,
+  "share": 76.6,
   "slug": "nepal",
   "source": "Department of Customs, ASYCUDA World customs records",
   "source_url": "https://www.customs.gov.np/",
-  "through": "Nov 2026"
+  "through": "Dec 2026"
  },
  "Netherlands": {
   "data_file": "data/Netherlands.csv",
@@ -455,11 +455,11 @@
   "delta": -0.0,
   "head": "Fewer than 1 in 100 new cars is battery electric.",
   "is_stub": false,
-  "share": 0.5,
+  "share": 0.4,
   "slug": "peru",
   "source": "SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP",
   "source_url": "https://aap.org.pe/estadisticas/biaap",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Poland": {
   "data_file": "data/Poland.csv",
@@ -485,47 +485,47 @@
  },
  "Romania": {
   "data_file": "data/Romania.csv",
-  "delta": 2.5,
-  "head": "About 1 in 12 new cars is battery electric.",
+  "delta": 2.9,
+  "head": "About 1 in 11 new cars is battery electric.",
   "is_stub": true,
-  "share": 8.2,
+  "share": 8.8,
   "slug": "romania",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Singapore": {
   "data_file": "data/Singapore.csv",
   "delta": 17.6,
-  "head": "Most new cars are battery electric: 60 in 100.",
+  "head": "Most new cars are battery electric: 61 in 100.",
   "is_stub": false,
-  "share": 60.2,
+  "share": 61.3,
   "slug": "singapore",
   "source": "LTA — Land Transport Authority",
   "source_url": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/statistics_and_publications/statistics.html",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Slovakia": {
   "data_file": "data/Slovakia.csv",
-  "delta": 3.1,
-  "head": "About 1 in 14 new cars is battery electric.",
+  "delta": 3.4,
+  "head": "About 1 in 13 new cars is battery electric.",
   "is_stub": true,
-  "share": 7.1,
+  "share": 7.7,
   "slug": "slovakia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Slovenia": {
   "data_file": "data/Slovenia.csv",
-  "delta": 9.5,
+  "delta": 9.9,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 19.5,
+  "share": 20.4,
   "slug": "slovenia",
   "source": "National registrations, aggregated by ACEA",
   "source_url": "https://www.acea.auto/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "South Africa": {
   "data_file": "data/South Africa.csv",
@@ -540,14 +540,14 @@
  },
  "South Korea": {
   "data_file": "data/South Korea.csv",
-  "delta": 9.3,
-  "head": "About 1 in 5 new cars is battery electric.",
+  "delta": 9.8,
+  "head": "About 1 in 4 new cars is battery electric.",
   "is_stub": false,
-  "share": 21.8,
+  "share": 22.5,
   "slug": "south-korea",
   "source": "KAMA (한국자동차모빌리티산업협회, domestic makers) and KAIDA (한국수입자동차협회, imports), compiled by MOTIR",
   "source_url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?searchCondition=1&searchKeyword=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%82%B0%EC%97%85+%EB%8F%99%ED%96%A5",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Spain": {
   "data_file": "data/Spain.csv",
@@ -584,14 +584,14 @@
  },
  "Taiwan": {
   "data_file": "data/Taiwan.csv",
-  "delta": 3.1,
-  "head": "About 1 in 9 new cars is battery electric.",
+  "delta": 3.9,
+  "head": "About 1 in 8 new cars is battery electric.",
   "is_stub": false,
-  "share": 11.5,
+  "share": 11.9,
   "slug": "taiwan",
   "source": "The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)",
   "source_url": "https://statis.motc.gov.tw/motc/Statistics/Display?Seq=104",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Thailand": {
   "data_file": "data/Thailand.csv",
@@ -606,14 +606,14 @@
  },
  "Türkiye": {
   "data_file": "data/Türkiye.csv",
-  "delta": 1.6,
+  "delta": 1.7,
   "head": "About 1 in 5 new cars is battery electric.",
   "is_stub": true,
-  "share": 18.3,
+  "share": 18.6,
   "slug": "turkiye",
   "source": "TÜİK — Turkish Statistical Institute",
   "source_url": "https://veriportali.tuik.gov.tr/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "UK": {
   "data_file": "data/UK.csv",
@@ -628,14 +628,14 @@
  },
  "USA": {
   "data_file": "data/USA.csv",
-  "delta": -2.3,
-  "head": "About 1 in 17 new cars is battery electric.",
+  "delta": -1.8,
+  "head": "About 1 in 16 new cars is battery electric.",
   "is_stub": false,
-  "share": 6.0,
+  "share": 6.2,
   "slug": "usa",
   "source": "Wards Auto (Wards Intelligence) monthly US light-vehicle sales, compiled by Argonne's Systems Assessment Center for DOE's Vehicle Technologies Office; before Oct-2019 EDTA, Hybrid Dashboard, InsideEVs and Green Car Congress",
   "source_url": "https://www.anl.gov/esia/reference/light-duty-electric-drive-vehicles-monthly-sales-updates-historical-data",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Ukraine": {
   "data_file": "data/Ukraine.csv",

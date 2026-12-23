@@ -1,9 +1,9 @@
-🇱🇹 Lithuania - October 26 - BEV Trajectory
-13.5% BEV
-16.9% PHEV
-69.6% ICE (of which 43.4%p were HEV)
+🇱🇹 Lithuania - November 26 - BEV Trajectory
+14.9% BEV
+15.9% PHEV
+69.2% ICE (of which 48.3%p were HEV)
 
 Trailing 12 months are:
-9.2% BEV
-13.7% PHEV
-77.2% ICE (of which 49.4%p were HEV)
+9.8% BEV
+13.8% PHEV
+76.4% ICE (of which 49.9%p were HEV)

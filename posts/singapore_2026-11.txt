@@ -1,0 +1,9 @@
+🇸🇬 Singapore - November 26 - BEV Trajectory
+65.0% BEV
+4.7% PHEV
+30.3% ICE (of which 24.2%p were HEV)
+
+Trailing 12 months are:
+61.3% BEV
+3.4% PHEV
+35.3% ICE (of which 28.9%p were HEV)

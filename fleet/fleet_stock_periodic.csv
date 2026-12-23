@@ -22,6 +22,7 @@ Austria,Whole,2026-07,monthly,"Statistik Austria Kfz-Bestand (vorläufig, 31.07.
 Austria,Whole,2026-08,monthly,"Statistik Austria Kfz-Bestand (vorläufig, 31.08.2026)",309392,,,524207,,2162851,2327214,,,,,,4027,5327691,provisional; HYBRID = combined PHEV+HEV (source did not split); OTHERS = gas + hydrogen
 Austria,Whole,2026-09,monthly,"Statistik Austria Kfz-Bestand (vorläufig, 30.09.2026)",318556,,,533491,,2161018,2315571,,,,,,4001,5332637,provisional; HYBRID = combined PHEV+HEV (source did not split); OTHERS = gas + hydrogen
 Austria,Whole,2026-10,monthly,"Statistik Austria Kfz-Bestand (vorläufig, 31.10.2026)",326306,,,541592,,2155447,2304136,,,,,,3953,5331434,provisional; HYBRID = combined PHEV+HEV (source did not split); OTHERS = gas + hydrogen
+Austria,Whole,2026-11,monthly,"Statistik Austria Kfz-Bestand (vorläufig, 30.11.2026)",334647,,,549264,,2150403,2293229,,,,,,3935,5331478,provisional; HYBRID = combined PHEV+HEV (source did not split); OTHERS = gas + hydrogen
 Denmark,Whole,2011-01,monthly,Danmarks Statistik BIL52,329,0,,,,1659974,506745,,,,,,19,2167067,end of month; HEV folded into PETROL/DIESEL; PHEV = Hybrid/petrol + Hybrid/diesel
 Denmark,Whole,2011-02,monthly,Danmarks Statistik BIL52,357,0,,,,1656734,511285,,,,,,20,2168396,end of month; HEV folded into PETROL/DIESEL; PHEV = Hybrid/petrol + Hybrid/diesel
 Denmark,Whole,2011-03,monthly,Danmarks Statistik BIL52,442,0,,,,1655252,518492,,,,,,19,2174205,end of month; HEV folded into PETROL/DIESEL; PHEV = Hybrid/petrol + Hybrid/diesel

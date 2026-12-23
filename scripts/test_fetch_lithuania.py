@@ -58,12 +58,15 @@ def test_fuel_class():
         "Benzinas/Etanolis": "OTHERS",
         "Gamtinės dujos": "OTHERS",
         "Nenurodyta": "OTHERS",
+        "Nenustatyta": "OTHERS",               # the 2026 file's name for it
         "": "OTHERS",
     }
     for label, want in cases.items():
         got = fl.fuel_class(label)
         check(f"fuel_class({label!r}) = {want}", got == want, f"got {got}")
     check("known label", fl.is_known("Benzinas/Suslėgtos gamtinės dujos"))
+    check("both 'not stated' labels are known",
+          fl.is_known("Nenurodyta") and fl.is_known("Nenustatyta"))
     check("unknown component flagged", not fl.is_known("Benzinas/Plazma"))
     check("status labels", (fl.status_of("Nauja"), fl.status_of("Naudota"),
                             fl.status_of("Nauja viso"), fl.status_of("IŠ VISO"))

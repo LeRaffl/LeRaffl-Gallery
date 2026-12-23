@@ -1,9 +1,9 @@
 🇨🇿 Czechia - November 26 - BEV Trajectory
-9.8% BEV
-5.3% PHEV
-84.9% ICE
+9.7% BEV
+5.5% PHEV
+84.8% ICE (of which 28.1%p were HEV)
 
 Trailing 12 months are:
 7.6% BEV
 5.2% PHEV
-87.3% ICE
+87.3% ICE (of which 25.1%p were HEV)

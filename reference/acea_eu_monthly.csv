@@ -24,3 +24,4 @@ period,scope,BEV_units,PHEV_units,HEV_units,OTHERS_units,PETROL_units,DIESEL_uni
 2026-08,EU,196486,78426,234980,19100,133816,45403,708211,monthly_table,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf,,234980,708211
 2026-09,EU,290132,102175,330812,28684,167345,51514,970662,ytd_diff,https://www.acea.auto/files/Press_release_car_registrations_September_2026.pdf,https://www.acea.auto/files/Press_release_car_registrations_August_2026.pdf,330693,971048
 2026-10,EU,279606,101702,316532,30118,160529,50158,938645,ytd_diff,https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf,https://www.acea.auto/files/Press_release_car_registrations_September_2026.pdf,316940,939447
+2026-11,EU,305428,103682,311264,31089,152597,51594,955654,ytd_diff,https://www.acea.auto/files/Press_release_car_registrations_November_2026.pdf,https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf,311647,956606

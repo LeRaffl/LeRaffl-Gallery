@@ -1,9 +1,9 @@
-🇲🇹 Malta - October 26 - BEV Trajectory
-42.7% BEV
-13.5% PHEV
-43.7% ICE (of which 26.9%p were HEV)
+🇲🇹 Malta - November 26 - BEV Trajectory
+44.8% BEV
+10.0% PHEV
+45.2% ICE (of which 29.8%p were HEV)
 
 Trailing 12 months are:
-35.6% BEV
-7.5% PHEV
-56.9% ICE (of which 28.0%p were HEV)
+36.4% BEV
+7.8% PHEV
+55.7% ICE (of which 28.6%p were HEV)

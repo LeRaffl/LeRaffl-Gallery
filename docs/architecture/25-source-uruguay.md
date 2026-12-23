@@ -22,8 +22,8 @@ hev_split: true
 backfill: pre-2026 Whole retained; commercial variants start 2026-01
 scope_note: Whole = AUTOS + SUV; Vans (UTILITARIO), HDV (CAMIONES) and Buses (OMNIBUS) are separate variants.
 caveats:
-- HEV and PHEV are reported natively from the 2026 layout.
-- Mild hybrids (MHEV) are placed in OTHERS by maintainer convention.
+- HEV and PHEV are reported natively from the 2026 layout. For 2025 the split comes from an earlier version of ACAU's file; for 2024 ACAU gives no plug-in figure, so that column is empty.
+- Mild hybrids (MHEV) are placed in OTHERS by maintainer convention. ACAU lists them from 2026 only, so OTHERS is empty before.
 - Pre-2026 history used a different worksheet layout and isn't in the commercial-variant CSVs.
 fetcher: scripts/fetch_uruguay.py
 workflow: .github/workflows/fetch-uruguay.yml
@@ -114,9 +114,9 @@ The parser accepts all three title markers (`COMPILADO`, `VENTAS UNIFICADA`,
 reconcile exactly with those from the previous format, confirming the revision
 is cosmetic only. The homepage link text is still `"Compilado 2026"`.
 
-### Sheet layout differences — 2024 format
+### Sheet layout differences — 2024 and 2025 format
 
-| Aspect | 2026+ | 2024 |
+| Aspect | 2026+ | 2024 and 2025 |
 |---|---|---|
 | Year header | `"COMPILADO YYYY"`, `"Reporte Mensual Ventas Unificada YYYY"`, or `"Reporte Mensual Ventas YYYY"` in one cell | `"Informe Compilado"` (row 4) + `" Año YYYY"` (row 5) — separate cells |
 | Month names | Full: `Enero` … `Diciembre` | Abbreviated: `Ene` … `Dic` (`Set` = Sep) |
@@ -124,7 +124,7 @@ is cosmetic only. The homepage link text is still `"Compilado 2026"`.
 | Vans sheet | `UTILITARIO` (early 2026) / `UTIL` (July 2026) / `UTILITARIO` (Aug 2026) | `UTILITARIOS` (plural) |
 | Per-brand subtotals | Not present | Rows with `J:Total:` and empty Combustible — silently skipped |
 | Grand total row | `A:TOTAL` | `J:Totales:` |
-| PHEV | Present | Absent (all fuel codes: E, H, N, D only) |
+| PHEV and MHEV | Present | Absent (all fuel codes: E, H, N, D only) |
 
 The parser handles both layouts automatically. Sheet names are matched case-insensitively (`Autos` == `AUTOS`) and, when the Vans sheet is missing under its 2026 name (`UTILITARIO`), fall back through `UTILITARIOS` / `UTIL`. Month names are matched case-insensitively from an index that includes both full and abbreviated forms.
 
@@ -132,7 +132,7 @@ The parser locates the header row dynamically by searching for the cell value
 `"Combustible"`, so minor row-shifts survive. Month columns are matched against
 the known Spanish month names (full or abbreviated) and fail loudly if any are missing.
 
-> **2025** was not tested directly but is expected to share the 2024 layout (abbreviated months, no PHEV). If parsing fails on a 2025 file, check for unexpected month abbreviations or a new sheet name variant.
+> **2025** parses with the same code as 2024 (checked in December 2026 against `12_32_17ar1.xlsx`). ACAU has revised that file: it no longer has a `PHEV` code, and every month's `H` now equals the PHEV and HEV figures of the earlier version added together (2025-12: 99 + 632 = 731). `data/Uruguay.csv` keeps the earlier split, because it is the more detailed of two figures that agree; the rows say so in `notes`. **Do not run `--year 2025 --force`:** it would fold PHEV into HEV and count those cars as combustion.
 >
 > **Pre-2024 files** (2023 and earlier) may have yet another layout (sheet named `"MINI"` instead of `"MINIBUSES"` etc.) and have not been tested — they are out of scope.
 
@@ -312,10 +312,10 @@ gh workflow run fetch-uruguay.yml \
 - **Timestamp-based filenames.** Never hard-code the Compilado URL — always
   scrape the homepage.
 
-- **2024 layout is supported; 2025 is probably fine; pre-2024 is untested.**
+- **The 2024 and 2025 layouts are supported; pre-2024 is untested.**
   The parser automatically handles 2024's abbreviated month names (`Ene`/`Dic`),
   separate year-header rows, `UTILITARIOS` sheet name, and `J:Totales:` grand total.
-  2025 was not tested directly but is expected to share the 2024 layout. Files from
+  2025 shares it, but see the note on its PHEV split in § 1 before re-fetching it. Files from
   2023 and earlier have not been tested and may require a different approach.
 
 - **`--year` sets `target_period` relative to the fetched year, not today.**

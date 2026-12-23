@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T09:03:49Z",
- "today": "2026-12-15",
+ "generated": "2026-12-23T14:40:46Z",
+ "today": "2026-12-23",
  "countries": [
   {
    "country": "Albania",
@@ -58,7 +58,7 @@
     ],
     "workflow": ".github/workflows/fetch-albania.yml"
    },
-   "last_render": "2026-12-10",
+   "last_render": "2026-12-23",
    "flag": "🇦🇱",
    "variants": [
     {
@@ -259,7 +259,7 @@
     ],
     "workflow": ".github/workflows/fetch-austria.yml"
    },
-   "last_render": "2026-12-10",
+   "last_render": "2026-12-16",
    "flag": "🇦🇹",
    "variants": [
     {
@@ -288,9 +288,9 @@
     },
     {
      "name": "Resale",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 94,
+     "rows": 95,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -464,10 +464,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -509,14 +509,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇧🇬",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -530,11 +530,11 @@
    "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501",
    "cadence_text": "daily cron on the 8th–20th of Mar/Jun/Sep/Dec, 06:40 UTC — the cube is quarterly",
    "interval": "quarterly",
-   "latest_period": "2026-05",
+   "latest_period": "2026-08",
    "expected_period": "2026-08",
-   "behind": 3,
-   "behind_now": 6,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 3,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -564,30 +564,30 @@
     ],
     "workflow": ".github/workflows/fetch-canada.yml"
    },
-   "last_render": "2026-09-09",
+   "last_render": "2026-12-17",
    "flag": "🇨🇦",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2011-06",
-     "rows": 44,
+     "rows": 45,
      "cadence": "quarterly",
      "in_repo": true
     },
     {
      "name": "Pickups",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2017-02",
-     "rows": 38,
+     "rows": 39,
      "cadence": "quarterly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-05",
+     "latest": "2026-08",
      "first": "2017-02",
-     "rows": 38,
+     "rows": 39,
      "cadence": "quarterly",
      "in_repo": true
     }
@@ -818,10 +818,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -863,14 +863,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇭🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-10",
-     "rows": 85,
+     "rows": 86,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -884,10 +884,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -929,14 +929,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇨🇾",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2020-01",
-     "rows": 82,
+     "rows": 83,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1001,7 +1001,7 @@
     ],
     "workflow": ".github/workflows/fetch-czechia.yml"
    },
-   "last_render": "2026-12-04",
+   "last_render": "2026-12-21",
    "flag": "🇨🇿",
    "variants": [
     {
@@ -1099,7 +1099,7 @@
     ],
     "workflow": ".github/workflows/fetch-denmark.yml"
    },
-   "last_render": "2026-12-10",
+   "last_render": "2026-12-21",
    "flag": "🇩🇰",
    "variants": [
     {
@@ -1383,7 +1383,7 @@
     ],
     "workflow": ".github/workflows/fetch-finland.yml"
    },
-   "last_render": "2026-12-05",
+   "last_render": "2026-12-21",
    "flag": "🇫🇮",
    "variants": [
     {
@@ -1445,8 +1445,8 @@
    "cadence_text": "monthly; SDES publishes the previous month ~3–4 weeks after month-end",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-10",
-   "behind": -1,
+   "expected_period": "2026-11",
+   "behind": 0,
    "behind_now": 0,
    "status": "current",
    "automated": true,
@@ -1685,7 +1685,7 @@
     ],
     "workflow": ".github/workflows/fetch-greece.yml"
    },
-   "last_render": "2026-12-15",
+   "last_render": "2026-12-21",
    "flag": "🇬🇷",
    "variants": [
     {
@@ -1794,10 +1794,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1839,14 +1839,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇭🇺",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -1860,10 +1860,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -1905,14 +1905,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇮🇸",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2477,11 +2477,11 @@
    "source_url": "https://www.regitra.lt/paslaugos/duomenu-teikimas/statistika/",
    "cadence_text": "twice daily (06:35 and 12:35 UTC); Regitra posts the year file for a month in the first ten days of the next one (August 2026 was up on 9 September) and restates the year on every update",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2537,22 +2537,22 @@
     ],
     "workflow": ".github/workflows/fetch-lithuania.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-22",
    "flag": "🇱🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2024-01",
-     "rows": 34,
+     "rows": 35,
      "cadence": "monthly",
      "in_repo": true
     },
@@ -2738,10 +2738,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2783,14 +2783,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇲🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2022-01",
-     "rows": 57,
+     "rows": 58,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -2804,10 +2804,10 @@
    "source_url": "https://www.customs.gov.np/",
    "cadence_text": "daily 07:50 UTC; cheap-skips until DoC publishes a new month",
    "interval": "monthly",
-   "latest_period": "2026-11",
+   "latest_period": "2026-12",
    "expected_period": "2026-11",
-   "behind": 0,
-   "behind_now": 0,
+   "behind": -1,
+   "behind_now": -1,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -2864,22 +2864,22 @@
     ],
     "workflow": ".github/workflows/fetch-nepal.yml"
    },
-   "last_render": "2026-11-25",
+   "last_render": "2026-12-22",
    "flag": "🇳🇵",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-11",
+     "latest": "2026-12",
      "first": "2020-08",
-     "rows": 76,
+     "rows": 77,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "3-Wheelers",
-     "latest": "2026-11",
+     "latest": "2026-12",
      "first": "2020-08",
-     "rows": 76,
+     "rows": 77,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3211,11 +3211,11 @@
    "source_url": "https://aap.org.pe/estadisticas/biaap",
    "cadence_text": "daily 15:45 UTC — AAP reloads the report on no fixed day; a month is written once it is before the reload month, classified by AAP and confirmed by AAP's printed monthly report",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3271,22 +3271,22 @@
     ],
     "workflow": ".github/workflows/fetch-peru.yml"
    },
-   "last_render": "2026-11-14",
+   "last_render": "2026-12-16",
    "flag": "🇵🇪",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 93,
+     "rows": 94,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2019-01",
-     "rows": 93,
+     "rows": 94,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3460,10 +3460,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3505,14 +3505,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇷🇴",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-06",
-     "rows": 114,
+     "rows": 115,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3526,11 +3526,11 @@
    "source_url": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/statistics_and_publications/statistics.html",
    "cadence_text": "daily 08:00 UTC, 15th–31st, commit-gated",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3572,14 +3572,14 @@
     ],
     "workflow": ".github/workflows/fetch-singapore.yml"
    },
-   "last_render": "2026-12-12",
+   "last_render": "2026-12-16",
    "flag": "🇸🇬",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 119,
+     "rows": 120,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3593,10 +3593,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3638,14 +3638,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇸🇰",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3659,10 +3659,10 @@
    "source_url": "https://www.acea.auto/",
    "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
-   "latest_period": "2026-10",
-   "expected_period": "2026-10",
+   "latest_period": "2026-11",
+   "expected_period": "2026-11",
    "behind": 0,
-   "behind_now": 1,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3704,14 +3704,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-11-23",
+   "last_render": "2026-12-21",
    "flag": "🇸🇮",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2015-06",
-     "rows": 109,
+     "rows": 110,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3789,11 +3789,11 @@
    "source_url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?searchCondition=1&searchKeyword=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%82%B0%EC%97%85+%EB%8F%99%ED%96%A5",
    "cadence_text": "twice daily on the 12th–25th, 03:35 and 09:35 UTC — MOTIR publishes around the 13th–20th of M+1 at 11:00 KST",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3833,14 +3833,14 @@
     ],
     "workflow": ".github/workflows/fetch-south-korea.yml"
    },
-   "last_render": "2026-11-17",
+   "last_render": "2026-12-17",
    "flag": "🇰🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2017-01",
-     "rows": 118,
+     "rows": 119,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3900,7 +3900,7 @@
     ],
     "workflow": ".github/workflows/fetch-spain.yml"
    },
-   "last_render": "2026-12-01",
+   "last_render": "2026-12-16",
    "flag": "🇪🇸",
    "variants": [
     {
@@ -4139,11 +4139,11 @@
    "source_url": "https://statis.motc.gov.tw/motc/Statistics/Display?Seq=104",
    "cadence_text": "twice daily on the 12th–28th, 01:45 and 09:45 UTC — MOTC publishes month M around the 15th of M+1 (August 2026 on September 15)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4186,38 +4186,38 @@
     ],
     "workflow": ".github/workflows/fetch-taiwan.yml"
    },
-   "last_render": "2026-11-16",
+   "last_render": "2026-12-15",
    "flag": "🇹🇼",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4327,11 +4327,11 @@
    "source_url": "https://veriportali.tuik.gov.tr/",
    "cadence_text": "daily cron from the 15th, 08:30 UTC, but a no-op until the maintainer supplies the bulletin id",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4373,14 +4373,14 @@
     ],
     "workflow": ".github/workflows/fetch-turkey.yml"
    },
-   "last_render": "2026-12-12",
+   "last_render": "2026-12-15",
    "flag": "🇹🇷",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2016-01",
-     "rows": 130,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4460,11 +4460,11 @@
    "source_url": "https://www.anl.gov/esia/reference/light-duty-electric-drive-vehicles-monthly-sales-updates-historical-data",
    "cadence_text": "daily from the 10th to the end of the month, 10:30 UTC — ANL publishes about 6–7 weeks after the month (the Aug-2026 PDF is dated 17 Sep 2026)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4511,14 +4511,14 @@
     ],
     "workflow": ".github/workflows/fetch-usa.yml"
    },
-   "last_render": "2026-11-18",
+   "last_render": "2026-12-20",
    "flag": "🇺🇸",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2010-12",
-     "rows": 191,
+     "rows": 192,
      "cadence": "monthly",
      "in_repo": true
     }

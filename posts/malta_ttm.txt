@@ -1,9 +1,7 @@
 🇲🇹 Malta - TTM Market Split
 
-Oct24–Sep25  vs  Oct25–Oct26
-−3.4pp  BEV   (39.0% → 35.6%)
-+1.2pp  PHEV  (6.3% → 7.5%)
-+5.4pp  HEV   (22.6% → 28.0%)
-−3.2pp  ICE   (32.1% → 28.9%)
-
-PHEV peaked at 7.7% in 2024-10 (declining for 23 months).
+Nov24–Oct25  vs  Nov25–Nov26
+−3.7pp  BEV   (40.1% → 36.4%)
++1.6pp  PHEV  (6.3% → 7.8%)
++6.8pp  HEV   (21.8% → 28.6%)
+−4.6pp  ICE   (31.8% → 27.2%)

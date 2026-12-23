@@ -812,6 +812,12 @@ def _csv_float(row: dict, col: str) -> float | None:
         return None
 
 
+def _one_digit_apart(a: int, b: int) -> bool:
+    """True when two integers have the same number of digits and differ in exactly one."""
+    sa, sb = str(a), str(b)
+    return len(sa) == len(sb) and sum(x != y for x, y in zip(sa, sb)) == 1
+
+
 def cross_check_prev_year(table: dict[str, tuple[list[int], list[float]]],
                           csv_path: str, target_year: int, target_month: int) -> None:
     """Defence-in-depth: OCR col 0 (prev-year-same-month) must match existing CSV.
@@ -866,6 +872,24 @@ def cross_check_prev_year(table: dict[str, tuple[list[int], list[float]]],
                   f"{checked - len(mismatches)}/{checked - 1} fuels match, so "
                   "the column layout is correct.")
             return
+        # The mirror case: only the Toplam cell is off, by one OCR digit, while
+        # every fuel matches the committed row exactly and those OCR'd fuels add
+        # up to the committed Toplam. A layout shift would have moved the fuels
+        # too, so the bad cell is provably the Toplam read itself. This is the
+        # Kasım 2026 failure: 96 005 read for the committed 96 003.
+        if total_off and not fuel_mismatches \
+                and checked - 1 == len(FUEL_TO_CSV) - 1:
+            ocr_total = counts["Toplam"][COL_MONTH_PREV]
+            exp_total = _csv_float(prev_row, "TOTAL")
+            fuel_sum = sum(counts[l][COL_MONTH_PREV]
+                           for l in FUEL_TO_CSV if l != "Toplam")
+            if abs(fuel_sum - exp_total) <= 0.5 \
+                    and _one_digit_apart(ocr_total, int(round(exp_total))):
+                print(f"  Prev-year cross-check: tolerating OCR noise in the "
+                      f"{prev_period} Toplam cell ({details}); all "
+                      f"{checked - 1} fuels match and sum to the committed "
+                      "Toplam, so the column layout is correct.")
+                return
         raise RuntimeError(
             f"Prev-year cross-check failed for {prev_period}: {details}. "
             "OCR may have mis-identified the column layout — refusing to write."

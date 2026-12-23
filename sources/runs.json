@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T09:03:49Z",
+ "generated": "2026-12-23T14:40:46Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -9384,6 +9384,454 @@
    "slug": "greece",
    "period": "2026-11",
    "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan",
+   "base": "Taiwan",
+   "slug": "taiwan",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (Buses)",
+   "base": "Taiwan",
+   "slug": "taiwan_buses",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (HDV)",
+   "base": "Taiwan",
+   "slug": "taiwan_hdv",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Taiwan (Vans)",
+   "base": "Taiwan",
+   "slug": "taiwan_vans",
+   "period": "2026-11",
+   "flag": "🇹🇼"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "Türkiye",
+   "base": "Türkiye",
+   "slug": "tuerkiye",
+   "period": "2026-11",
+   "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Austria (Resale)",
+   "base": "Austria",
+   "slug": "austria_resale",
+   "period": "2026-11",
+   "flag": "🇦🇹"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Peru",
+   "base": "Peru",
+   "slug": "peru",
+   "period": "2026-11",
+   "flag": "🇵🇪"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Peru (Vans)",
+   "base": "Peru",
+   "slug": "peru_vans",
+   "period": "2026-11",
+   "flag": "🇵🇪"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Singapore",
+   "base": "Singapore",
+   "slug": "singapore",
+   "period": "2026-11",
+   "flag": "🇸🇬"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain",
+   "base": "Spain",
+   "slug": "spain",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (2-Wheelers)",
+   "base": "Spain",
+   "slug": "spain_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (Buses)",
+   "base": "Spain",
+   "slug": "spain_buses",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (HDV)",
+   "base": "Spain",
+   "slug": "spain_hdv",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (NonRental)",
+   "base": "Spain",
+   "slug": "spain_nonrental",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (Rental)",
+   "base": "Spain",
+   "slug": "spain_rental",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (Used)",
+   "base": "Spain",
+   "slug": "spain_used",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Spain (Vans)",
+   "base": "Spain",
+   "slug": "spain_vans",
+   "period": "2026-11",
+   "flag": "🇪🇸"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada",
+   "base": "Canada",
+   "slug": "canada",
+   "period": "2026-09",
+   "flag": "🇨🇦"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada (Pickups)",
+   "base": "Canada",
+   "slug": "canada_pickups",
+   "period": "2026-09",
+   "flag": "🇨🇦"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Canada (Vans)",
+   "base": "Canada",
+   "slug": "canada_vans",
+   "period": "2026-09",
+   "flag": "🇨🇦"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "South Korea",
+   "base": "South Korea",
+   "slug": "south_korea",
+   "period": "2026-11",
+   "flag": "🇰🇷"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-20",
+   "label": "USA",
+   "base": "USA",
+   "slug": "usa",
+   "period": "2026-11",
+   "flag": "🇺🇸"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Bulgaria",
+   "base": "Bulgaria",
+   "slug": "bulgaria",
+   "period": "2026-11",
+   "flag": "🇧🇬"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Croatia",
+   "base": "Croatia",
+   "slug": "croatia",
+   "period": "2026-11",
+   "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Cyprus",
+   "base": "Cyprus",
+   "slug": "cyprus",
+   "period": "2026-11",
+   "flag": "🇨🇾"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Czechia",
+   "base": "Czechia",
+   "slug": "czechia",
+   "period": "2026-11",
+   "flag": "🇨🇿"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Denmark",
+   "base": "Denmark",
+   "slug": "denmark",
+   "period": "2026-11",
+   "flag": "🇩🇰"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Finland",
+   "base": "Finland",
+   "slug": "finland",
+   "period": "2026-11",
+   "flag": "🇫🇮"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Greece",
+   "base": "Greece",
+   "slug": "greece",
+   "period": "2026-11",
+   "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Hungary",
+   "base": "Hungary",
+   "slug": "hungary",
+   "period": "2026-11",
+   "flag": "🇭🇺"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Iceland",
+   "base": "Iceland",
+   "slug": "iceland",
+   "period": "2026-11",
+   "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Lithuania",
+   "base": "Lithuania",
+   "slug": "lithuania",
+   "period": "2026-11",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Malta",
+   "base": "Malta",
+   "slug": "malta",
+   "period": "2026-11",
+   "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Romania",
+   "base": "Romania",
+   "slug": "romania",
+   "period": "2026-11",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Slovakia",
+   "base": "Slovakia",
+   "slug": "slovakia",
+   "period": "2026-11",
+   "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Slovenia",
+   "base": "Slovenia",
+   "slug": "slovenia",
+   "period": "2026-11",
+   "flag": "🇸🇮"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Lithuania",
+   "base": "Lithuania",
+   "slug": "lithuania",
+   "period": "2026-11",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Lithuania (Used)",
+   "base": "Lithuania",
+   "slug": "lithuania_used",
+   "period": "2026-11",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Nepal",
+   "base": "Nepal",
+   "slug": "nepal",
+   "period": "2026-12",
+   "flag": "🇳🇵"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Nepal (3-Wheelers)",
+   "base": "Nepal",
+   "slug": "nepal_3_wheelers",
+   "period": "2026-12",
+   "flag": "🇳🇵"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania",
+   "base": "Albania",
+   "slug": "albania",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (2-Wheelers)",
+   "base": "Albania",
+   "slug": "albania_2_wheelers",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (Buses)",
+   "base": "Albania",
+   "slug": "albania_buses",
+   "period": "2026-11",
+   "flag": "🇦🇱"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Albania (HDV)",
+   "base": "Albania",
+   "slug": "albania_hdv",
+   "period": "2026-11",
+   "flag": "🇦🇱"
   }
  ]
 }

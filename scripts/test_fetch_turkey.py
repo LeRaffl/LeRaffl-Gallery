@@ -257,6 +257,37 @@ def test_prev_year_cross_check_still_fails_on_two_mismatches():
     raise AssertionError("two mismatched fuels must still be refused")
 
 
+# Kasım 2026, as OCR'd from bulletin 58047 on 2026-12-15. The prev-year Toplam
+# came back as 96 005; the five fuels sum to the committed 96 003.
+KASIM_OCR = {
+    "Toplam":   ([96005, 68508, 973254, 795825], [100.0, 100.0, 100.0, 100.0]),
+    "Benzin":   ([43200, 27175, 449697, 321161], [45.0, 39.7, 46.2, 40.4]),
+    "Hibrit":   ([28869, 23440, 261686, 256625], [30.1, 34.2, 26.9, 32.2]),
+    "Elektrik": ([16931, 15081, 165284, 153891], [17.6, 22.0, 17.0, 19.3]),
+    "Dizel":    ([6251, 1467, 85670, 52166], [6.5, 2.1, 8.8, 6.6]),
+    "LPG":      ([752, 1345, 10917, 11982], [0.8, 2.0, 1.1, 1.5]),
+}
+
+
+def test_kasim_2026_toplam_ocr_noise_is_tolerated():
+    """Only the prev-year Toplam cell is off by one digit, every fuel matches
+    and sums to the committed total → not a layout shift, so it must write."""
+    ft.cross_check_prev_year(KASIM_OCR, str(CSV), 2026, 11)   # must not raise
+    fuels = {l: c[ft.COL_MONTH] for l, (c, _) in KASIM_OCR.items() if l != "Toplam"}
+    note = ft.cross_check_ytd(KASIM_OCR, str(CSV), 2026, 11, fuels, 68508)
+    assert note.startswith("OK on 6/6"), note
+
+
+def test_prev_year_toplam_noise_needs_every_fuel_to_match():
+    table = _table_with_prev_col({"Toplam": 106405, "Hibrit": 27191})
+    try:
+        ft.cross_check_prev_year(table, str(CSV), 2026, 7)
+    except RuntimeError as e:
+        assert "Toplam" in str(e) and "Hibrit" in str(e), e
+        return
+    raise AssertionError("an off Toplam plus an off fuel must still be refused")
+
+
 def test_prev_year_cross_check_still_fails_when_total_is_off():
     """A wrong Toplam anchor is the signature of a real column shift."""
     table = _table_with_prev_col({"Toplam": 100000})
