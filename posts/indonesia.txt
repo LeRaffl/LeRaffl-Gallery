@@ -1,9 +1,9 @@
-🇮🇩 Indonesia - October 26 - BEV Trajectory
-28.9% BEV
-3.0% PHEV
-68.1% ICE (of which 12.8%p were HEV)
+🇮🇩 Indonesia - November 26 - BEV Trajectory
+33.5% BEV
+1.4% PHEV
+65.1% ICE (of which 12.9%p were HEV)
 
 Trailing 12 months are:
-25.4% BEV
-2.0% PHEV
-72.6% ICE (of which 12.8%p were HEV)
+26.1% BEV
+2.1% PHEV
+71.8% ICE (of which 13.4%p were HEV)
