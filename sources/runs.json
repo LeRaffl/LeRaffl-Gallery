@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:33:30Z",
+ "generated": "2026-12-24T16:55:22Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10280,6 +10280,14 @@
    "slug": "uruguay_vans",
    "period": "2026-11",
    "flag": "🇺🇾"
+  },
+  {
+   "date": "2026-12-24",
+   "label": "Indonesia",
+   "base": "Indonesia",
+   "slug": "indonesia",
+   "period": "2026-11",
+   "flag": "🇮🇩"
   }
  ]
 }

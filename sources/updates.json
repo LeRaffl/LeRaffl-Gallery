@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "time": "2026-12-24T16:49:41Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Indonesia",
+   "flag": "🇮🇩",
+   "slug": "indonesia",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Pickups, Trucks, Buses · 14 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Pickups",
+    "HDV",
+    "Buses"
+   ],
+   "source": "GAIKINDO",
+   "commit": "f2cb1f2afb05"
+  },
+  {
+   "date": "2026-12-24",
    "time": "2026-12-24T15:32:51Z",
    "type": "site",
    "kind": "site",
@@ -1141,23 +1160,6 @@
    ],
    "source": "TD first registrations (data.gov.hk)",
    "commit": "c384d0e3f455"
-  },
-  {
-   "date": "2026-12-08",
-   "time": "2026-12-08T18:56:57Z",
-   "type": "data",
-   "kind": "data",
-   "country": "China",
-   "flag": "🇨🇳",
-   "slug": "china",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Wholesale",
-   "variants": [
-    "Whole",
-    "Wholesale"
-   ],
-   "source": "CPCA",
-   "commit": "768714e94a01"
   }
  ]
 }
