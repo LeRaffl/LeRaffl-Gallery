@@ -30,6 +30,8 @@ checks = [
      and "source:'missing'" in HTML),
     ("unknown-TZ copy does not claim country isn't in the data",
      "We couldn’t guess your country from the time zone; Germany is shown for comparison." in HTML),
+    ("World and EU are dashed after the latest-data line, like every country",
+     "var lastX=r._agg ? edgeX : perToYear(r.data_per);" in HTML),
 ]
 bad = [n for n, ok in checks if not ok]
 for n, ok in checks:

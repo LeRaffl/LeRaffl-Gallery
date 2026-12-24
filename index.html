@@ -20877,7 +20877,9 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
     picks.forEach(function(r,i){
       var col = r.country==='World' ? '#4a5560' : (r.country==='EU' ? '#2c5f8a' : SERIES[i%SERIES.length]);
       var isHome=(r.country===hc);
-      var lastX=perToYear(r.data_per);
+      /* Welt und EU haben kein eigenes data_per; ihr Schnitt liegt auf der
+         Datenrand-Linie, sonst blieben sie bis 2030 durchgezogen. */
+      var lastX=r._agg ? edgeX : perToYear(r.data_per);
       var solid=[], dash=[], step=0.25, x, y, seenSolid=false;
       for(x=X0; x<=X1+1e-9; x+=step){
         y=shareAt(r,x);
