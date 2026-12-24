@@ -3,6 +3,18 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-24",
+   "time": "2026-12-24T15:32:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The home page chart no longer shades a range around World and EU and now dashes their projection.",
+   "title": "Home page chart: drop the World/EU range, dash their projection",
+   "pr": 602,
+   "prs": [
+    602
+   ]
+  },
+  {
    "date": "2026-12-23",
    "time": "2026-12-23T21:23:48Z",
    "type": "site",
@@ -1146,25 +1158,6 @@
    ],
    "source": "CPCA",
    "commit": "768714e94a01"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "2026-12-07T16:35:56Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Poland",
-   "flag": "🇵🇱",
-   "slug": "poland",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "PZPM (eRegistrations)",
-   "commit": "a2785dfc1eb2"
   }
  ]
 }
