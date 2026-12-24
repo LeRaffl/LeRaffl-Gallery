@@ -205,8 +205,9 @@ It has two parts, combined as a bound rather than a formal interval:
 
 Where it appears:
 
-- **Trends hero:** a light shaded ribbon around the World and EU curves.
 - **Shares, Modelled mode only:** World and EU are pinned as unnumbered rows above the country list, with the range written quietly under the share. They are not ranked, and they are hidden again in Observed mode and when the variant is not New Cars.
 - **Standings hero:** a small range next to the World TTM if the coverage bound is at least 0.3 percentage points. EU's observed number typically has no range (coverage is complete; there is no fit uncertainty on a TTM).
+
+The Trends hero draws the World and EU curves **without** a range. It had a shaded ribbon around both until December 2026; with up to ten curves in one small plot the overlapping ribbons cluttered the chart more than they informed.
 
 This is deliberately simpler than a new world-level profile-likelihood fit, and it is honest about what it does not cover: a policy shock, a stall that changes the S-shape, or countries whose BEV share sits outside the catalogued 0–p90 envelope.
