@@ -17311,7 +17311,7 @@ const FAQ_DATA = [
     ] },
   { tag: 'general', label: 'General', q: 'What is the approx. range around World and EU?',
     answers: [
-      'An <b>approximate range</b> around the live World and EU aggregates — on the Trends hero (shaded around those two curves), in Shares in Modelled mode (a quiet range on the pinned World and EU rows), and on the Standings summary for World as a small range next to the observed TTM. It is called a range, not a 90% band, on purpose: only the fit part is a 90% interval; the coverage part is a deterministic bound (0% to the 90th percentile of catalogued countries for the uncatalogued market), so the whole is not a confidence interval of a world fit.',
+      'An <b>approximate range</b> around the live World and EU aggregates — in Shares in Modelled mode (a quiet range on the pinned World and EU rows) and on the Standings summary for World as a small range next to the observed TTM. It is called a range, not a 90% band, on purpose: only the fit part is a 90% interval; the coverage part is a deterministic bound (0% to the 90th percentile of catalogued countries for the uncatalogued market), so the whole is not a confidence interval of a world fit.',
       '<b>Fit uncertainty.</b> For the modelled curve it reuses the existing per-country 95% confidence bands (the same files Builder and Compare use), scales them to 90%, and combines them with the same volume weights as the aggregate, treating members as independent — the same combination already used for an EU or World group in Builder.',
       '<b>Coverage uncertainty.</b> The catalogued New Cars weights cover only part of the 2025 world passenger-car market (the same ~91.7 million figure the Builder already prints, today a little under 80%). The uncatalogued share is placed at 0% on the low side and at the 90th percentile of catalogued country shares at that date on the high side. EU is treated as complete (all 27 member states are in the catalog), so this part is zero there. This part is a bound, not a probability.',
       '<b>Observed TTM</b> (the Standings number) has no fit uncertainty, only coverage. If that coverage bound is narrower than 0.3 percentage points it is omitted. World is wide enough to show; EU typically is not.',
@@ -17319,7 +17319,7 @@ const FAQ_DATA = [
     ],
     qDe: 'Was ist die ungefähre Spanne um Welt und EU?',
     answersDe: [
-      'Eine <b>ungefähre Spanne</b> um die Summen für Welt und EU: auf der Startseite (schattiert um diese zwei Kurven), unter Marktanteile in der Ansicht Modelled (eine dezente Spanne in den angehefteten Zeilen Welt und EU) und in der Übersicht der Rangliste für Welt als kleine Spanne neben dem gemessenen 12-Monats-Wert. Sie heißt mit Absicht Spanne und nicht 90%-Band: Nur der Teil aus der Kurve ist ein 90%-Intervall; der Teil für die Abdeckung ist eine feste Grenze (0% bis zum 90. Perzentil der erfassten Länder für den nicht erfassten Markt). Das Ganze ist also kein Konfidenzintervall einer Weltkurve.',
+      'Eine <b>ungefähre Spanne</b> um die Summen für Welt und EU: unter Marktanteile in der Ansicht Modelled (eine dezente Spanne in den angehefteten Zeilen Welt und EU) und in der Übersicht der Rangliste für Welt als kleine Spanne neben dem gemessenen 12-Monats-Wert. Sie heißt mit Absicht Spanne und nicht 90%-Band: Nur der Teil aus der Kurve ist ein 90%-Intervall; der Teil für die Abdeckung ist eine feste Grenze (0% bis zum 90. Perzentil der erfassten Länder für den nicht erfassten Markt). Das Ganze ist also kein Konfidenzintervall einer Weltkurve.',
       '<b>Unsicherheit der Kurve.</b> Für die Kurve nutzt sie die vorhandenen 95%-Konfidenzbänder der Länder (dieselben Dateien wie Baukasten und Vergleich), rechnet sie auf 90% um und legt sie mit denselben Gewichten zusammen wie die Summe, als wären die Länder unabhängig. Das ist dieselbe Rechnung wie für die Gruppen EU oder Welt im Baukasten.',
       '<b>Unsicherheit der Abdeckung.</b> Die erfassten Gewichte für Neue Pkw decken nur einen Teil des Weltmarkts für Pkw 2025 ab (dieselben ~91.7 Millionen, die auch der Baukasten nennt; heute knapp 80%). Der nicht erfasste Teil wird unten mit 0% angesetzt und oben mit dem 90. Perzentil der Anteile der erfassten Länder zum selben Datum. Die EU gilt als vollständig (alle 27 Mitgliedstaaten sind erfasst), dort ist dieser Teil also null. Er ist eine Grenze, keine Wahrscheinlichkeit.',
       'Der <b>gemessene 12-Monats-Wert</b> (die Zahl in der Rangliste) hat keine Unsicherheit aus der Kurve, nur die der Abdeckung. Ist diese Spanne schmaler als 0.3 Prozentpunkte, fällt sie weg. Für die Welt ist sie breit genug, für die EU meist nicht.',
@@ -20732,24 +20732,6 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
      der Fensterbreite abhaengig.
      ---------------------------------------------------------------------- */
   var LAST_ROWS=null;
-  var HERO_BAND = {};
-  var HERO_BAND_PENDING = {};
-  function ensureHeroBands(picks){
-    if (typeof window.__bevApproxWorldEuBand !== 'function') return;
-    var years=[], x;
-    for(x=X0; x<=X1+1e-9; x+=0.25) years.push(+x.toFixed(4));
-    var key=years[0]+':'+years.length;
-    picks.forEach(function(r){
-      if(!r._agg) return;
-      if(HERO_BAND[r.country] && HERO_BAND[r.country]._key===key) return;
-      if(HERO_BAND_PENDING[r.country]===key) return;
-      var shares=years.map(function(xx){ return shareAt(r, xx); });
-      HERO_BAND_PENDING[r.country]=key;
-      window.__bevApproxWorldEuBand(r.country, years, shares, {observed:false}).then(function(b){
-        if(b && b.ok){ b._key=key; HERO_BAND[r.country]=b; draw(null); }
-      }).catch(function(){ HERO_BAND_PENDING[r.country]=''; });
-    });
-  }
 
   function draw(rows){
     if(rows) LAST_ROWS=rows;
@@ -20895,7 +20877,9 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
     picks.forEach(function(r,i){
       var col = r.country==='World' ? '#4a5560' : (r.country==='EU' ? '#2c5f8a' : SERIES[i%SERIES.length]);
       var isHome=(r.country===hc);
-      var lastX=perToYear(r.data_per);
+      /* Welt und EU haben kein eigenes data_per; ihr Schnitt liegt auf der
+         Datenrand-Linie, sonst blieben sie bis 2030 durchgezogen. */
+      var lastX=r._agg ? edgeX : perToYear(r.data_per);
       var solid=[], dash=[], step=0.25, x, y, seenSolid=false;
       for(x=X0; x<=X1+1e-9; x+=step){
         y=shareAt(r,x);
@@ -20905,22 +20889,6 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
         else { if(seenSolid && dash.length===0 && solid.length) dash.push(solid[solid.length-1]); dash.push(pt); }
       }
       s.push('<g><title>'+esc(r.country)+'</title>');
-      var band = r._agg && HERO_BAND[r.country];
-      if(band && band.ok && band.years){
-        var up=[], dn=[];
-        var bi, bx;
-        for(bi=0; bi<band.years.length; bi++){
-          if(band.lo[bi]==null || band.hi[bi]==null) continue;
-          bx=band.years[bi];
-          if(bx<X0||bx>X1) continue;
-          up.push(sx(bx).toFixed(1)+','+sy(band.hi[bi]).toFixed(1));
-          dn.push(sx(bx).toFixed(1)+','+sy(band.lo[bi]).toFixed(1));
-        }
-        if(up.length>1){
-          var dnR=dn.slice().reverse();
-          s.push('<path fill="'+col+'" fill-opacity="0.16" stroke="none" d="M'+up.join(' L')+' L'+dnR.join(' L')+' Z"/>');
-        }
-      }
       var showSteps = isHome || r.country==='Norway' || r.country==='China';
       var obsPts = (!r._agg && showSteps) ? OBS[r.country] : null;
       if(obsPts&&obsPts.length>1){
@@ -21005,20 +20973,16 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
       var t=(r.source||'').split(/[(\\/&·]/)[0].trim().replace(/[,;]$/,'');
       if(t&&srcs.indexOf(t)<0) srcs.push(t);
     });
-    ensureHeroBands(picks);
-    var hasBand = picks.some(function(r){ return r._agg && HERO_BAND[r.country] && HERO_BAND[r.country].ok; });
     if(foot) foot.innerHTML = bevTr(
       '<b>Steps</b> observed trailing-12-month (TTM) BEV share — the share of new cars registered that are battery-electric — for Norway, China and the highlighted market, each dated at the '+
       '<b>centre</b> of its twelve-month window — which is why they end about half a year before the dotted '+
       '&ldquo;latest data&rdquo; line. <b>Solid</b> fitted trajectory, <b>dashed</b> projection. '+
-      (hasBand ? 'The shaded ribbon around World and EU is an <b>approx. range</b> — member-curve uncertainty (90%), plus (for World) coverage of the 2025 passenger-car market, not a formal CI. ' : '')+
       'Sources: '+(srcs.length===1?esc(srcs[0]):'national ministries')+
       (latest?' · Data through '+esc(monthName(latest)):'')+
       ' · Generalized S-curve fit.',
       '<b>Treppen</b>: der tatsächliche BEV-Anteil der letzten zwölf Monate – also wie viele der neu zugelassenen Autos rein elektrisch fahren – für Norwegen, China und deinen Markt. Jeder Wert steht in der '+
       '<b>Mitte</b> seines Zwölf-Monats-Fensters; deshalb enden die Treppen etwa ein halbes Jahr vor der gepunkteten Linie „neueste Daten“. '+
       '<b>Durchgezogen</b>: die Kurve, <b>gestrichelt</b>: die Kurve weitergedacht. '+
-      (hasBand ? 'Das schattierte Band um Welt und EU ist ein <b>ungefährer Bereich</b>: die Unsicherheit der einzelnen Länderkurven (90%), bei der Welt zusätzlich, wie viel des Pkw-Markts von 2025 abgedeckt ist. Kein formales Konfidenzintervall. ' : '')+
       'Quellen: '+(srcs.length===1?esc(srcs[0]):'nationale Behörden')+
       (latest?' · Daten bis '+esc(monthName(latest)):'')+
       ' · Angepasste S-Kurve.');

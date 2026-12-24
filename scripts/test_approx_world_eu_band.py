@@ -25,7 +25,8 @@ ok("aggRowHtml('EU'" in html, "EU pin missing")
 ok("mode !== 'modelled'" in html or "f.model && wholeOnly()" in html, "pins must be modelled-only")
 ok("{ observed: true }" in html, "Standings should request a coverage-only observed band")
 ok("order.push('World')" in html, "Trends hero should draw World")
-ok("HERO_BAND" in html, "Trends hero band cache missing")
+ok("HERO_BAND" not in html and "shaded ribbon around World and EU" not in html,
+   "Trends hero must stay free of the World/EU range")
 ok("What is the approx. range around World and EU?" in html, "FAQ entry missing")
 ok("## 11. Approximate range for World and EU" in doc, "docs §11 missing")
 ok("ySum" not in html[html.find("window.__bevApproxWorldEuBand"):html.find("window.__bevApproxWorldEuBand")+2500],
