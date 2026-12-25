@@ -15983,7 +15983,7 @@ function updateFleetCalibrationStatus(countries, options){
   const shown = have.slice(0, 6).map(({ c, a }) => {
     const t = fleetTurnover(c, options);
     const used = t && t.usedRate > 0
-      ? bevTr(` (modelled as ${pct(t.exitRate)} leaving, ${pct(t.usedRate)} net used imports)`, ` (gerechnet als ${pct(t.exitRate)} Abgang, ${pct(t.usedRate)} Gebrauchtimporte netto)`) : '';
+      ? bevTr(` (modelled as ${pct(t.exitRate)} leaving, ${pct(t.usedRate)} net used imports or cars never struck off)`, ` (gerechnet als ${pct(t.exitRate)} Abgang, ${pct(t.usedRate)} Gebrauchtimporte netto oder nie abgemeldete Autos)`) : '';
     return `${fleetDisplayName(c)} ${pct(a.rate)}${used}`;
   });
   const span = have.length ? `${Math.min(...have.map(h => h.a.from))}\u2013${Math.max(...have.map(h => h.a.to))}` : '';
@@ -15998,11 +15998,24 @@ function updateFleetCalibrationStatus(countries, options){
 /* Display label only (data keys stay as they are): the rest of the site says "UK". */
 function fleetDisplayName(name){ return name === 'United Kingdom' ? 'UK' : name; }
 
+/* What a reader must know about a country's passenger-car stock before reading
+   the chart, shown under the picker while that country is selected. India:
+   scripts/build_fleet_india.py. */
+const FLEET_STOCK_NOTES = {
+  India: () => bevTr(
+    '<b>India:</b> estimated. The last official count is from March 2022; newer years add the new registrations. It counts registered cars, including those no longer driven. Petrol, diesel, gas and hybrid cars are all in Other, because India publishes no fleet by fuel.',
+    '<b>India:</b> geschätzt. Die letzte amtliche Zählung ist vom März 2022, für neuere Jahre kommen die Neuzulassungen dazu. Gezählt werden zugelassene Autos, auch wenn sie nicht mehr fahren. Benziner, Diesel, Gasautos und Hybride stehen zusammen unter Sonstige, weil Indien keinen Bestand nach Kraftstoff veröffentlicht.')
+};
+
 function updateFleetUsedNote(){
   const sel = document.getElementById('fleetCountries');
   const names = [...(sel?.selectedOptions || [])].map(o => o.value).filter(Boolean);
-  renderUsedInWholeNote(document.getElementById('fleetUsedNote'),
-    names.map(c => ({ country: c, variant: 'whole' })));
+  const el = document.getElementById('fleetUsedNote');
+  renderUsedInWholeNote(el, names.map(c => ({ country: c, variant: 'whole' })));
+  const notes = fleetState.variant === 'whole' ? names.filter(c => FLEET_STOCK_NOTES[c]) : [];
+  if (!el || !notes.length) return;
+  el.innerHTML = [el.innerHTML, ...notes.map(c => FLEET_STOCK_NOTES[c]())].filter(Boolean).join('<br>');
+  el.hidden = false;
 }
 
 function populateFleetCountries() {
@@ -17667,14 +17680,14 @@ const FAQ_DATA = [
   { tag: 'model', label: 'Model', q: 'What does “Match each country’s observed turnover” do?',
     answers: [
       'With the switch on (default), the seven rates are multiplied by one factor per country so that the first projected year loses exactly the share that country has been losing. The boxes then only set how the categories differ from each other; the level comes from the data.',
-      'Where the observed figure is below 1% a year, no survival curve can reproduce it. The model then retires 1% of the fleet and books the rest as net used imports arriving in the current fleet’s own mix. The line under the switch says so for each such country.',
+      'Where the observed figure is below 1% a year, no survival curve can reproduce it. The model then retires 1% of the fleet and books the rest as cars arriving in the current fleet’s own mix. In most of these countries they are used imports. In Türkiye and India the register hardly ever strikes a car off. The line under the switch says so for each such country.',
       'With the switch off, the rates apply exactly as typed, the same for every country. For a country without an observed rate that is always the case.',
       '<b>Limits.</b> The calibration assumes the recent turnover carries on. For a fleet that has been growing fast it is a trend, not a saturation model: over long horizons such a fleet keeps growing in the projection.'
     ],
     qDe: 'Was macht „An den gemessenen Abgang jedes Landes anpassen“?',
     answersDe: [
       'Ist der Schalter an (Standard), werden die sieben Raten pro Land mit einem Faktor multipliziert, sodass das erste Jahr der Hochrechnung genau den Anteil verliert, den das Land bisher verloren hat. Die Felder legen dann nur fest, wie sich die Kategorien unterscheiden; das Niveau kommt aus den Daten.',
-      'Liegt der gemessene Wert unter 1% pro Jahr, kann ihn keine Überlebenskurve nachbilden. Das Modell nimmt dann 1% des Bestands heraus und bucht den Rest als Netto-Gebrauchtimporte, die im Mix des aktuellen Bestands ankommen. Die Zeile unter dem Schalter sagt das für jedes solche Land.',
+      'Liegt der gemessene Wert unter 1% pro Jahr, kann ihn keine Überlebenskurve nachbilden. Das Modell nimmt dann 1% des Bestands heraus und bucht den Rest als Autos, die im Mix des aktuellen Bestands dazukommen. Meist sind das Gebrauchtimporte. In der Türkei und in Indien streicht das Register dagegen kaum je ein Auto. Die Zeile unter dem Schalter sagt das für jedes solche Land.',
       'Ist der Schalter aus, gelten die Raten genau wie eingetippt, für jedes Land gleich. Für ein Land ohne gemessene Rate ist das immer so.',
       '<b>Grenzen.</b> Die Kalibrierung nimmt an, dass der Abgang der letzten Jahre so weitergeht. Für einen schnell wachsenden Bestand ist das eine Trendfortschreibung, kein Modell für Sättigung: Über lange Zeiträume wächst so ein Bestand in der Hochrechnung immer weiter.'
     ] },
