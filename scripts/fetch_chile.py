@@ -191,6 +191,8 @@ _TECH_CODE_RE = re.compile(
 # end of line so the last (grand-total) column wins; tolerant of the glued
 # "1.063100,0%" spacing pypdf sometimes emits.
 _GRAND_TOTAL_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*)\s*100,0?\s*%\s*$")
+# A table cell on a line of its own: "1.160" or "100,0%".
+_CELL_RE = re.compile(r"\d{1,3}(?:\.\d{3})*(?:,\d+\s*%|\s*%)?$")
 
 
 def _parse_tech_table(text: str) -> dict[str, int]:
@@ -215,18 +217,34 @@ def _parse_convencional_monthly(text: str) -> int | None:
     monthly figure is the grand total of the *monthly* per-brand ranking
     "RANKING DE VENTAS POR MARCA - HÍBRIDOS CONVENCIONALES - <Month> <Year>"
     (as opposed to its "... - ACUMULADO A <Month>" twin). We arm on that
-    header and read the next "Total …" grand-total row.
+    header and read the "Total …" grand-total row, until the next ranking.
+
+    Until Octubre-2026 the row was one line of text. In Noviembre-2026 every
+    cell is a line of its own, and so is the column header "Total", which has
+    no figures right behind it and is skipped.
     """
     armed = False
-    for line in text.split("\n"):
-        s = line.strip()
+    lines = [line.strip() for line in text.split("\n")]
+    for i, s in enumerate(lines):
         u = s.upper()
-        if "POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u:
-            armed = "ACUMULADO" not in u
+        if "RANKING" in u:
+            armed = ("POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u
+                     and "ACUMULADO" not in u)
             continue
         if armed and s.startswith("Total"):
             m = _GRAND_TOTAL_RE.search(s)
-            return int(m.group(1).replace(".", "")) if m else None
+            if m:
+                return int(m.group(1).replace(".", ""))
+            units = []
+            for cell in lines[i + 1:]:
+                if not _CELL_RE.match(cell):
+                    break
+                if not cell.endswith("%"):
+                    units.append(int(cell.replace(".", "")))
+            if units:
+                # One cell per line: the last one is the grand total only if
+                # the segments before it add up to it. Else a cell is missing.
+                return units[-1] if units[-1] == sum(units[:-1]) else None
     return None
 
 
@@ -256,20 +274,20 @@ def report_patterns(month_name: str, year: int) -> tuple[re.Pattern, re.Pattern]
       02-ANAC-Informe-Cero-y-Bajas-Emisiones-Febrero-202677.pdf
       Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf     (Agosto-2026 rename)
       ANAC_CyBE_Octubre_2026_Final.pdf                    (Octubre-2026 rename)
-    The leading "<MM>-" / "<MM>-ANAC-" prefix is optional, after the year a
-    versioning quirk may add trailing digits and/or "_", and the CyBE form
-    separates with "_" (or "-") and may end in "_Final".
+      Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf   (Noviembre-2026 rename)
+    What stays stable is the report's name, the month and the year. So for both
+    reports "-" and "_" are interchangeable, the "<MM>-" and "ANAC-" prefixes
+    are optional, and after the year a "_Final", trailing digits and/or "_" may
+    follow (versioning quirks).
     """
+    sep = "[-_]"
+    prefix = rf"(?:\d{{2}}{sep})?(?:ANAC{sep})?"
+    suffix = rf"{sep}{month_name}{sep}{year}(?:{sep}Final)?[\d_]*\.pdf"
     mercado = re.compile(
-        rf"(?:\d{{2}}-)?ANAC-Mercado-Automotor-{month_name}-{year}[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
+        rf"{prefix}Mercado{sep}Automotor{suffix}", re.IGNORECASE)
     emisiones = re.compile(
-        rf"(?:(?:\d{{2}}-ANAC-)?Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}"
-        rf"|(?:\d{{2}}[-_])?ANAC[-_]CyBE[-_]{month_name}[-_]{year}(?:[-_]Final)?)"
-        rf"[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
+        rf"{prefix}(?:(?:Informe{sep})?Cero{sep}y{sep}Bajas{sep}Emisiones|CyBE){suffix}",
+        re.IGNORECASE)
     return mercado, emisiones
 
 
@@ -286,12 +304,14 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     candidate filenames (newest known form first) that the caller probes in
     order until one resolves:
 
-    * Mercado Automotor keeps the historical "<MM>-ANAC-…" prefix.
-    * Cero y Bajas Emisiones was renamed twice: for Agosto-2026 the
+    * Mercado Automotor had the "<MM>-ANAC-…" prefix until Septiembre-2026 and
+      has been "ANAC-Mercado-Automotor-<Mes>-<Año>.pdf" since Octubre-2026.
+    * Cero y Bajas Emisiones was renamed three times: for Agosto-2026 the
       "<MM>-ANAC-" prefix was dropped and a trailing "_" added
       ("Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf"), for Octubre-2026 it
-      became "ANAC_CyBE_Octubre_2026_Final.pdf". We probe the newest form first,
-      then the older prefix-less forms and the legacy "<MM>-ANAC-…" form.
+      became "ANAC_CyBE_Octubre_2026_Final.pdf", for Noviembre-2026
+      "Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf". We probe the newest
+      form first, then the older ones and the legacy "<MM>-ANAC-…" form.
 
     Some months also carry a numeric version suffix on the filename
     (…-Abril-202634.pdf) that these canonical forms don't reproduce, so these
@@ -302,12 +322,15 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     base = f"https://www.anac.cl/wp-content/uploads/{pub_year}/{pub_month:02d}"
     mm = f"{month:02d}"
     mercado = [
+        f"{base}/ANAC-Mercado-Automotor-{month_name}-{year}.pdf",
         f"{base}/{mm}-ANAC-Mercado-Automotor-{month_name}-{year}.pdf",
         f"{base}/Mercado-Automotor-{month_name}-{year}_.pdf",
         f"{base}/Mercado-Automotor-{month_name}-{year}.pdf",
     ]
     emisiones = [
-        # Newest form (Octubre-2026 onward): "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
+        # Newest form (Noviembre-2026): underscores, no "ANAC".
+        f"{base}/Informe_Cero_y_Bajas_Emisiones_{month_name}_{year}.pdf",
+        # Octubre-2026: "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
         f"{base}/ANAC_CyBE_{month_name}_{year}_Final.pdf",
         f"{base}/ANAC_CyBE_{month_name}_{year}.pdf",
         # Agosto/Septiembre-2026: no "<MM>-ANAC-" prefix, trailing "_" (Agosto only).
