@@ -1112,11 +1112,14 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
     kicker = ("Region brief · the shift to battery-electric cars"
               if fm.get("region") else
               "Country brief · the shift to battery-electric cars")
+    # A region has no source page of its own (sources/<slug>.html).
+    sources_link = "" if fm.get("region") else (
+        f'<a href="../{esc(slug)}.html">{esc(country)}: sources and method</a>')
     return FLYER_TEMPLATE.format(
         country=esc(country), theme_href=theme_href, css=FLYER_CSS, flag=flag,
         through=esc(through), head=esc(head), follow=esc(follow), hero=hero,
         loc=loc, two=two, market=market_html,
-        curve=curve, foot=foot, compare=compare, slug=esc(slug),
+        curve=curve, foot=foot, compare=compare, sources_link=sources_link,
         kicker=esc(kicker), w=SHEET_W, h=SHEET_H)
 
 
@@ -1339,7 +1342,7 @@ FLYER_TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="fl-bar"><a href="./">← All country briefs</a>
-  <a href="../{slug}.html">{country}: sources and method</a>
+  {sources_link}
   <!--fl-nav-->
   <div class="fl-exports">
   <button type="button" class="fl-pdf" onclick="window.print()">Save as PDF</button>
