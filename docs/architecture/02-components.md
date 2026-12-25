@@ -374,13 +374,15 @@ A GitHub Action with two entry points and three inputs:
 2. Runs in the prebuilt R image `ghcr.io/leraffl/r-render` (R and the package set ggplot2, scales, grid, png, ggtext, viridis, showtext, sysfonts, glue are already installed — [63](63-r-render-image.md))
 3. (No per-job package install: R and the packages come with the image, frozen to a P3M snapshot date.)
 4. Builds the variant work-list (`variants` if set, else the single `variant`) and runs `Rscript R/render_country.R <country> <v>` for each entry **serially**, collecting any failures without aborting the rest (mirrors the old fail-fast:false matrix)
-5. Commits the resulting `images/<period>/*.png`, `params.csv` row updates, `weights.csv` row updates, `posts/<slug>.txt`, `posts/<slug>_<period>.txt` and `bands/<slug>.json` **once** for all rendered variants via `EndBug/add-and-commit`
+5. Commits the resulting `images/<period>/*.png`, `params.csv` row updates, `weights.csv` row updates, `posts/<slug>.txt`, `posts/<slug>_<period>.txt` and `bands/<slug>.json` **once** for all rendered variants via `scripts/commit_render.py`, which repeats a rejected push and merges the shared CSVs by row (see below)
 6. Dispatches `build-manifest.yml` explicitly so the generated images are indexed immediately (one dispatch per run, not per variant)
 7. Fails the run at the end if any variant failed — so a broken render shows as a red **"Render: X"** entry in the Actions list, while the variants that did render are still committed and deployed
 
 ### Why serial-in-one-run for multiple variants?
 
 Every render upserts the **shared** `params.csv`/`weights.csv` (and `heal_v1_zero_rows` rewrites them wholesale). Two renders for the same country running concurrently race on that commit — an earlier per-variant `gh workflow run` fan-out did exactly this and failed intermittently with "conflicting files". Rendering the variants serially inside a single run removes the race without a `max-parallel: 1` matrix, and keeps the whole country's refresh as one scannable run. The per-country `concurrency` group additionally prevents two runs for the *same* country from overlapping.
+
+Renders of **different** countries do run at the same time. `scripts/commit_render.py` commits, then fetches, rebases and pushes, up to 10 times with a random pause, so a commit that lands in between only costs another attempt. `params.csv`, `weights.csv` and `series_meta.csv` are merged by row (key `country,variant`) through a git merge driver that is set up for the job's clone only: git's own line merge calls two neighbouring rows a conflict even when they belong to different countries. The same row changed differently on both sides still fails the run and pushes nothing. Tests: `scripts/test_commit_render.py`.
 
 ### Why manual trigger only and not on `data/` push?
 
