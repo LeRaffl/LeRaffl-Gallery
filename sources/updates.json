@@ -1,7 +1,31 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-25",
+   "time": "2026-12-25T00:34:25Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "India's vehicle fleet now builds on official figures and updates itself.",
+   "title": "Fleet: derive India's stock from official and own data; Chile: read ANAC's November report",
+   "pr": 607,
+   "prs": [
+    607
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "time": "2026-12-25T00:34:25Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Chile's monthly report can be read again.",
+   "title": "Fleet: derive India's stock from official and own data; Chile: read ANAC's November report",
+   "pr": 607,
+   "prs": [
+    607
+   ]
+  },
   {
    "date": "2026-12-24",
    "time": "2026-12-24T16:49:41Z",
@@ -1126,40 +1150,6 @@
    ],
    "source": "lustat.statec.lu",
    "commit": "5bdcc59f6657"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "2026-12-09T19:14:09Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Brazil",
-   "flag": "🇧🇷",
-   "slug": "brazil",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANFAVEA",
-   "commit": "aaae319bd81b"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "2026-12-09T06:27:15Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Hong Kong",
-   "flag": "🇭🇰",
-   "slug": "hong_kong",
-   "headline": "Oct 2026 data",
-   "detail": "Cars, Used, Vans",
-   "variants": [
-    "Whole",
-    "Used",
-    "Vans"
-   ],
-   "source": "TD first registrations (data.gov.hk)",
-   "commit": "c384d0e3f455"
   }
  ]
 }
