@@ -183,12 +183,12 @@ or the maintainer confirms them at build time.
 
 | Country | Source (publisher / access) | Split | Extent | Quality | Flags / scope |
 |---|---|---|---|---|---|
-| **Netherlands** | RDW (Rijksdienst voor het Wegverkeer). Open Data `opendata.rdw.nl` (Socrata) / CBS StatLine motorvoertuigenpark; the repo already hits RDW via `duurzamemobiliteit.databank.nl` (see `10-source-netherlands.md`), and `fleet_observed.csv` is RDW. | BEV, PHEV; **HEV not split** | 2018–2025 | **High** — open, authoritative | `hev_in_ice` (full HEV in petrol/diesel). M1 personenauto's. |
-| **Norway** | SSB StatBank **table 07849** "Registered vehicles by type of transport and type of fuel", PxWebApi (JSON-stat2), annual `data.ssb.no/api/v0/en/table/07849`. PHEV/HEV split from **OFV** *bilparken*. | BEV, petrol, diesel, "other" from SSB; PHEV/HEV from OFV | SSB 2008– (fleet rows 2016–2025) | **High** (SSB official); OFV medium (report-based, no open API) | SSB fuel dimension is coarse pre-recode — **⚠ verify** whether 07849 now carries plug-in/hybrid petrol+diesel leaves; if not, PHEV/HEV need OFV. M1. |
+| **Netherlands** ✅ **built** | CBS StatLine **86402NED** "Personenauto's actief; type eigenaar, brandstof, leeftijd, 1 januari" (open OData API, built from the RDW register), fetched monthly by `scripts/fetch_fleet_netherlands.py`. | BEV, PHEV, **HEV**, petrol, diesel, LPG, CNG | 2018–2025 | **High** (official, provisional) | M1, cars allowed on the road (*actief*): no suspended cars, dealer stock or cars uninsured all year. Year = the 1 January (Y+1) figure. The rows typed in before had no source and full hybrids inside petrol; CBS counts 2.3–2.7 % fewer cars; BEV is 0.2–1.5 % higher now. |
+| **Norway** ✅ **built** | SSB StatBank **table 11823** "Registered vehicles, by region, euro classes, type of fuel", PxWebApi (JSON-stat2), `data.ssb.no/api/v0/en/table/11823`, fetched monthly by `scripts/fetch_fleet_norway.py`. | BEV, PHEV, HEV, petrol, diesel, gas | 2016–2025, stock at 31 December | **High** (official) | M1 (SSB *Personbil*). The rows typed in before agreed with the table in every fuel, except that gas (about 200 cars) stood in `OTHERS` and 2018 had 980 hybrids too many. No OFV figures needed. |
 | **Germany** ✅ **confirmed (§4b)** | KBA **FZ 27, sheet FZ 27.9** — Pkw stock by quarter & drivetrain, XLSX (`kba.de/.../FZ27/`). | BEV, PHEV, HEV(+MHEV), gas, FCEV/H₂; **petrol/diesel not split** (aggregate-ICE) | quarterly 2018-07 → now | **High** | Old `HYBRID` was PHEV+HEV lumped → now split. `mhev_in_hev`. Year `Y` = `01.01.(Y+1)` snapshot. **Cron candidate.** M1 Pkw. |
 | **Austria** | Statistik Austria "Kfz-Bestand" (Kraftfahrzeuge – Bestand), annual. `statistik.at`. | Combined hybrid only (today) | 2000–2025 (long) | **High** | `combined_hybrid` → `HEV`+note. **⚠ verify** whether STAT now splits PHEV/HEV (recent years likely do). M1. |
 | **Denmark** ✅ | Danmarks Statistik StatBank, API `api.statbank.dk`. Reg uses **BIL53**; stock is **BIL710** "Stock of passenger cars as per 1 January" (by propellant, 2018–), the curated rows match it to the vehicle; totals back to 1993 match **BIL8**. | BEV, PHEV; **HEV not split** | 1992–2025 (long) | **High** — open API | `hev_in_ice`. M1 personbiler. **Year = the 1 January (Y+1) table**, like KBA; until 2026-10 every row sat one year late (row Y held the stock on 1 January Y). |
-| **Finland** | Traficom vehicle register / Tilastokeskus **StatFin**, PxWeb API. Reg uses table **121d**; **stock table ⚠ verify** (Traficom *Ajoneuvokanta* by *käyttövoima*). | BEV, PHEV; **HEV not split / =0** | 1990–2025 (**longest**) | **High** — open API | `hev_in_ice`. M1 henkilöautot. |
+| **Finland** ✅ **built** | StatFin **11ie** "Cars by driving power" (`pxdata.stat.fi`, PxWeb), fetched monthly by `scripts/fetch_fleet_finland.py`. | BEV, PHEV; **HEV not split** | 1990–2025 (**longest**), 31 December | **High** (official) | `hev_in_ice`. **Every registered car, also those off the road:** 3,792,918 at the end of 2025, of which 2,696,432 in traffic. The table has both counts; the registered one is kept because the age bands and the vehicle-km per car (Eurostat) use it too. All 36 years equal the rows typed in before. |
 | **United Kingdom** | DfT **VEH0105 / VEH0203** "Licensed vehicles by body type & fuel", quarterly ODS, GB + UK. `gov.uk/.../vehicle-licensing-statistics-data-tables`. | BEV, PHEV, HEV split | 2014–2024 | **High** — open, authoritative | "**Licensed**" excludes SORN (off-road) vehicles — a scope difference vs ever-registered registers. Cars = M1. |
 | **New Zealand** | Ministry of Transport / NZTA Waka Kotahi fleet statistics; open dataset on `data.govt.nz` (see `19-source-new-zealand.md`). | BEV, PHEV, HEV, petrol, diesel | 2015–2025 | **High** — open | Light passenger fleet. Cross-check the light/heavy cut against the reg variant. |
 | **Canada** | Statistics Canada. Reg uses cube **20-10-0025** (new regs). **Stock cube ⚠ verify** — 20-10-0025 is *registrations*, not parc; confirm a stock-by-fuel cube exists (else this stays estimate-flagged). | BEV, PHEV, HEV split | 2017–2024 | **Medium** — stock source unconfirmed | If no true stock cube, rows are derived/estimated → flag `estimated` in `notes`. Light vehicles; confirm M1 cut. |
@@ -207,22 +207,16 @@ passenger cars (M1) · measure = stock/count at snapshot · fuel = the finest
 breakdown offered · time = all available years**. `✅` = confirmed identifier;
 `⚠` = navigate by the described selections and confirm the exact table.
 
-- **Netherlands — CBS StatLine (cleanest fuel×time) or RDW.**
-  `⚠` CBS `opendata.cbs.nl/statline` → search *"Personenauto's; brandstofsoort,
-  ..."* (motorvoertuigenpark, 1 januari). Filter: *Personenauto's* · brandstof =
-  **Benzine, Diesel, Elektriciteit, Plug-in hybride, (Overig)** · perioden = all
-  years → download CSV. Trap: CBS/RDW **do not split full HEV** — full hybrids
-  sit in Benzine → set `hev_in_ice`. (RDW Socrata alternative:
-  `opendata.rdw.nl` "Open Data RDW: Gekentekende_voertuigen" joined to the fuel
-  dataset — heavier, same HEV trap.)
+- **Netherlands — CBS StatLine 86402NED** ✅ **BUILT.**
+  `opendata.cbs.nl/ODataApi/odata/86402NED`, *Totaal* and every *Brandstof*
+  characteristic, all periods. It separates full hybrids (`HEV-Benzine`, …) from
+  plug-ins. New table since 2026-11-05; the older 85237NED is discontinued.
+  Automated by `scripts/fetch_fleet_netherlands.py`.
 
-- **Norway — SSB table 07849** ✅.
-  `data.ssb.no/api/v0/en/table/07849` (or the `ssb.no/en/statbank/table/07849`
-  UI → "Save/query as..."). Select: *type of transport = Passenger cars* ·
-  *type of fuel = ALL categories* · *contents = Registered vehicles* · *year =
-  all*. **Check whether the fuel list includes "Plug-in hybrid petrol/diesel"
-  and "Hybrid petrol/diesel"** — if yes, SSB alone gives the full split; if only
-  "Electricity / Other", take PHEV/HEV from **OFV** *bilparken* year-end reports.
+- **Norway — SSB table 11823** ✅ **BUILT.**
+  `data.ssb.no/api/v0/en/table/11823`, whole country, *Personbil*, all fuels,
+  all years: carries the plug-in / non-plug-in split for petrol and diesel
+  itself. Automated by `scripts/fetch_fleet_norway.py`.
 
 - **Germany — KBA FZ 13, sheet FZ 13.2.1** ✅ **BUILT (see §4b).**
   Overview `kba.de/.../fz13_b_uebersicht.html`; files `fz13_YYYY.xlsx` (annual,
@@ -247,11 +241,11 @@ breakdown offered · time = all available years**. `✅` = confirmed identifier;
   `hev_in_ice`. **BIL710 year Y is the stock on 1 January Y: write it as year
   Y − 1** (end of the previous year, the convention of every country here).
 
-- **Finland — Traficom / Tilastokeskus StatFin** `⚠`.
-  Traficom open data *"Ajoneuvokanta"* (vehicle stock) or StatFin (reg uses 121d;
-  stock is a sibling). Select: *henkilöautot* · käyttövoima = **sähkö (BEV),
-  ladattava hybridi (PHEV), bensiini, diesel, (muu)** · vuosi = all → CSV. HEV
-  folds into bensiini → `hev_in_ice`. Longest series (1990–).
+- **Finland — StatFin 11ie** ✅ **BUILT.**
+  `pxdata.stat.fi/PxWeb/api/v1/en/StatFin/mkan/11ie.px`, *Passenger cars*, all
+  driving powers, all years, *Number of all vehicles registered* (the other
+  choice, *In traffic*, is 29 % lower in 2025). The table also has vans, lorries
+  and buses. Automated by `scripts/fetch_fleet_finland.py`.
 
 - **Canada — Statistics Canada** `⚠` **(needs a stock cube, not 20-10-0025).**
   `www150.statcan.gc.ca` → search *"vehicle registrations by fuel type"*; confirm
@@ -285,7 +279,7 @@ breakdown offered · time = all available years**. `✅` = confirmed identifier;
 
 **Most useful files to send me first** (they resolve the open `⚠` points and let
 me test the migration against real columns before touching the frontend):
-**Netherlands, Norway, Denmark, Finland, Canada** (Germany is now confirmed —
+**Canada, Georgia, the UK, New Zealand** (Germany is now confirmed —
 §4b). Raw as downloaded (CSV/ODS/XLSX) is perfect — I map them, I don't need
 them pre-cleaned.
 
@@ -496,8 +490,17 @@ Everything above is annual (stock at 31 Dec). Four offices publish the same spli
 more often, so "cars on the road now" can be set against this year's registrations
 without waiting for the year-end. `scripts/fetch_fleet_periodic.py`
 (`.github/workflows/fetch-fleet-periodic.yml`, daily poll on the 10th–25th, no
-render) writes them to one separate file; `fleet_initial.csv` and the Fleet tab are
-untouched, and nothing reads the new file yet.
+render) writes them to one separate file. The Fleet tab does not read it.
+
+**Year-end stock of Denmark and Austria.** Their December month is the annual
+figure: no fuel is more than 100 cars off the curated rows for Denmark (2015–2025)
+or 11 cars for Austria (2024 and 2025, the only years both have). `scripts/build_fleet_yearend.py`, a step of
+`refresh-fleet-data.yml`, therefore adds each new year to `fleet_initial.csv`
+from this file. It never replaces a row from the final annual tables, refuses a
+year that jumps by more than 5 %, and warns from April on if the last December
+is missing. The rows name their origin in `source`. Before 2015 the two Danish
+tables differ by up to 55,000 cars in a fuel (2011, 2014), which is why older
+years stay as they are.
 
 Schema: `country,variant,period,time_interval,source,` the fuel columns of
 `fleet_initial.csv`, `TOTAL,notes`. `period` is YYYY-MM and names the month the stock
@@ -510,7 +513,7 @@ is counted at the **end** of (KBA "1 October" = 2026-09, as KBA "1 Jan 2026" is 
 | Germany | KBA FZ 27.2 (`fz27_YYYYMM.xlsx`, overview page `fz27_b_uebersicht.html`) | quarterly | 1 Oct 2026 | Full split from 2021-07 on; the 2021-01 and 2021-04 workbooks use a wide all-vehicle layout and are skipped. HEV = hybrid minus plug-in (MHEV inside), GAS = LPG + CNG. 1 Jan rows equal FZ 13.2.1. Earlier quarters (2018-07..) exist in FZ 27.9 as BEV/PHEV/HEV/gas only, no petrol/diesel split. |
 | Denmark | Statbank BIL52 (API) | monthly | end of Oct 2026 | "Hybrid/petrol" + "Hybrid/diesel" = plug-in hybrids (within 2 cars of BIL710 "Pluginhybrid"); full hybrids stay in PETROL/DIESEL. From 2011-01. |
 | Austria | Statistik Austria provisional monthly `.ods` (`BestandFahrzeuge<Monat><Jahr>VorlaeufigeDaten.ods`) | monthly | 31 Oct 2026 | From 2024-12. No PHEV split: HEV = both hybrid rows combined. Provisional, a few cars off the final annual figure. |
-| Finland | Traficom PxWeb `040_kanta_tau_104` (trafi2.stat.fi) | quarterly | 30 Sep 2026 | **In traffic** stock, about 3% below the registered stock in `fleet_initial.csv` (StatFin 121d): Dec 2025 BEV 164,705 vs 169,458. Compare within this file only. From 2008Q1. |
+| Finland | Traficom PxWeb `040_kanta_tau_104` (trafi2.stat.fi) | quarterly | 30 Sep 2026 | **In traffic** stock. `fleet_initial.csv` counts every registered car (StatFin 11ie), so at the end of 2025 it holds 41 % more cars (3,792,918 vs 2,696,432) but only 3 % more battery cars (169,458 vs 164,705): the cars off the road are almost all petrol or diesel. Compare within this file only. From 2008Q1. |
 
 Checked and **not** added: Sweden (Trafikanalys: monthly total only, fuel split
 annual), Norway (SSB/OFV annual), Netherlands (CBS annual; RVO dashboard monthly but
@@ -546,7 +549,7 @@ still driven is not published, so the fleet on the road, its fuel and its
 emissions are lower than shown, and the battery share is somewhat higher. The
 observed net attrition in §7.1 is 0.0 %: a statement about the register, as for
 Türkiye. The Fleet tab says so under the country picker (`FLEET_STOCK_NOTES` in
-`index.html`), and every row is marked `estimated` in `notes`.
+`index.html`; Finland has a note there too), and every row is marked `estimated` in `notes`.
 
 **Cross-check.** Every run compares the electric cars with the IEA's stock series
 (Global EV Outlook, via Our World in Data). They were 10 % (2024) and 12 % (2025)
@@ -646,9 +649,10 @@ result by very little.
 
 ## 6 · Open verification points
 
-- SSB 07849 fuel-leaf granularity (does it split plug-in/hybrid, or only "other"?).
-- Finland exact **stock** (not registration) table ID. (~~Denmark~~ —
-  **resolved**: BIL710, see §4a; it also showed the rows were one year late.)
+- ~~SSB 07849 fuel-leaf granularity~~ — **resolved**: table 11823 carries the
+  full split (§4).
+- ~~Finland's stock table~~ — **resolved**: StatFin 11ie (§4).
+- ~~Denmark~~ (**resolved**: BIL710, see §4a; it also showed the rows were one year late.)
 - Canada: whether a stock-by-fuel cube exists, or fleet rows are estimates.
 - Georgia: the actual publisher and its split capability. (Eurostat carries
   Geostat's figures within 3–4 % of the curated BEV values, §4c: a strong lead.)
@@ -684,7 +688,7 @@ wrong in ways that were visible in the default chart:
 
 | File | Kind | Written by | Holds |
 |---|---|---|---|
-| `fleet/fleet_initial.csv` | source of truth | `fetch_fleet_germany.py`, `fetch_fleet_eurostat.py`, `fetch_fleet_norway.py`, `build_fleet_india.py`, curated | stock by fuel |
+| `fleet/fleet_initial.csv` | source of truth | `fetch_fleet_germany.py`, `fetch_fleet_eurostat.py`, `fetch_fleet_norway.py`, `fetch_fleet_finland.py`, `fetch_fleet_netherlands.py`, `build_fleet_yearend.py`, `build_fleet_india.py`, curated | stock by fuel |
 | `fleet/fleet_age.csv` | fetched | `fetch_fleet_age.py` | stock by age band (Eurostat `road_eqs_carage`, 2013–) |
 | `fleet/registrations_history.csv` | fetched | `fetch_fleet_age.py` | all new passenger cars per year (Eurostat `road_eqr_carmot`, 1970–) |
 | `fleet/mileage.csv` | fetched | `fetch_fleet_mileage.py` | total km by fuel (Eurostat `road_tf_vehage` / `road_tf_veh`; SSB 12577 for Norway) |
@@ -746,7 +750,7 @@ used by the model.** It shows what a single rate hides — Germany loses 12 % of
 its battery cars a year (young used BEVs exported), the Netherlands 16 % of its
 diesels — and it is what a later per-category calibration would start from.
 Values beyond ±50 % are a scope mismatch and are left out. Where the stock keeps hybrids inside petrol (no HEV
-column, e.g. the Netherlands, Finland) the petrol row is compared with petrol
+column, e.g. Finland, Denmark) the petrol row is compared with petrol
 + HEV registrations, the same scope.
 
 **`inflow_mix`** — shares of the combustion side (`TOTAL − BEV − PHEV − EREV`)
@@ -896,7 +900,9 @@ that needs charging points per country and year, which the repo does not hold.
   a yearly stock refresh. A rate that moved by more than a point is a data
   question (a scope change, a revised stock year), not a model question.
 - `refresh-fleet-data.yml` (monthly, the 9th) re-fetches every open-API input
-  — stock by fuel (`fetch_fleet_eurostat.py`), India's derived rows
+  — stock by fuel (`fetch_fleet_eurostat.py`, and the national tables of
+  Norway, Finland and the Netherlands), the year-end rows of Denmark and Austria
+  (`build_fleet_yearend.py`, §4d), India's derived rows
   (`build_fleet_india.py`, §4e), stock by age and the registration
   history (`fetch_fleet_age.py`), vehicle-km by fuel (`fetch_fleet_mileage.py`:
   Eurostat and SSB), the grid
@@ -949,10 +955,9 @@ Not class-aware yet, on purpose:
 
 `scripts/fetch_fleet_norway.py`, SSB table 11823 (stock at 31 December by
 fuel, 2016–), run monthly by `refresh-fleet-data.yml`. Varebil → `Vans`,
-Lastebil → `HDV`, Buss → `Buses`; "combined vehicles" (Kombibil, about 7,500
-left) are in neither. The table's passenger-car rows equal the existing
-`Whole` rows to the vehicle, which is the check that the classes are cut from
-the same register.
+Lastebil → `HDV`, Buss → `Buses`, and since 2026-12 Personbil → `Whole`;
+"combined vehicles" (Kombibil, about 7,500 left) are in none of them. All four
+classes come from the same register.
 
 Observed net attrition, median of 2021–2025 (2022 is missing: the ACEA
 commercial-vehicle year is incomplete):

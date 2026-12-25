@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Fetch Norway's stock of VANS, TRUCKS and BUSES by fuel from Statistics Norway
-and upsert it into ``fleet/fleet_initial.csv`` (variants ``Vans``, ``HDV``,
-``Buses``).
+Fetch Norway's stock of CARS, VANS, TRUCKS and BUSES by fuel from Statistics
+Norway and upsert it into ``fleet/fleet_initial.csv`` (variants ``Whole``,
+``Vans``, ``HDV``, ``Buses``).
 
 The first country whose fleet goes beyond passenger cars: the pilot for
 docs/architecture/37-fleet-data-harmonization.md section 8. Norway is the
@@ -19,14 +19,16 @@ summed over the euro classes, stock at 31 December, 2016 onwards.
 
 Scope (SSB vehicle group -> variant, EU class)::
 
+    Personbil "Cars"    -> Whole  M1, passenger cars
     Varebil  "Vans"     -> Vans   N1, goods vehicles up to 3.5 t
     Lastebil "Lorries"  -> HDV    N2 + N3, goods vehicles over 3.5 t
     Buss     "Buses"    -> Buses  M2 + M3
 
 "Combined vehicles" (Kombibil, a class no longer registered, about 7,500 left)
-are in neither. The passenger-car rows of the same table are identical to the
-existing ``Whole`` rows (checked: 945,182 battery cars at the end of 2025) and
-are NOT written here: this script owns only the three variants above.
+are in none of them. Until 2026-12 the passenger-car rows were typed in by
+hand. Compared with this table they had every fuel right in every year except
+gas, which stood in ``OTHERS`` (about 200 cars), and 980 hybrids too many in
+2018.
 
 Mapping (SSB fuel -> column)::
 
@@ -61,10 +63,11 @@ URL = "https://data.ssb.no/api/v0/en/table/11823"
 
 FLEET_COLUMNS = ["country", "variant", "year", "source", "BEV", "PHEV", "EREV", "HEV", "MHEV",
                  "PETROL", "DIESEL", "GAS", "CNG", "LPG", "FLEXFUEL", "ETHANOL", "OTHERS", "TOTAL", "notes"]
-GROUPS = {"Varebil4": "Vans", "Lastebil6": "HDV", "Buss3": "Buses"}
+GROUPS = {"Personbil1": "Whole", "Varebil4": "Vans", "Lastebil6": "HDV", "Buss3": "Buses"}
 FUELS = {"5": "BEV", "14": "PHEV", "16": "PHEV", "15": "HEV", "17": "HEV",
          "1": "PETROL", "2": "DIESEL", "4": "GAS", "3": "OTHERS", "13": "OTHERS", "6": "OTHERS"}
-NOTES = {"Vans": "N1 (SSB Varebil); combined vehicles (Kombibil) not included",
+NOTES = {"Whole": "M1 (SSB Personbil)",
+         "Vans": "N1 (SSB Varebil); combined vehicles (Kombibil) not included",
          "HDV": "N2+N3 (SSB Lastebil)", "Buses": "M2+M3 (SSB Buss)"}
 QUERY = {"query": [
     {"code": "Region", "selection": {"filter": "item", "values": ["0"]}},
