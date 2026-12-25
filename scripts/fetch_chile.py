@@ -7,7 +7,8 @@ Usage
     python scripts/fetch_chile.py [--year YEAR] [--month MONTH] \
         [--mercado-url URL] [--emisiones-url URL] [--csv PATH] [--force]
 
-* --year / --month  Override the target month (default: previous calendar month).
+* --year / --month  Override the target month (default: previous calendar month,
+                    plus any of the six months before it that the CSV lacks).
 * --mercado-url     Direct URL/path to the Mercado Automotor PDF.
 * --emisiones-url   Direct URL/path to the Cero y Bajas Emisiones PDF.
 * --csv             Target CSV (default: data/Chile.csv).
@@ -186,11 +187,14 @@ _TECH_CODE_RE = re.compile(
     r"(\d{1,3}(?:\.\d{3})*)"              # <mes> monthly value (captured)
 )
 
-# Grand-total of a Power-BI ranking table, e.g. the trailing column of
-# "Total 18 100,0% 1.004 100,0% 41 100,0% 1.063 100,0%" → 1.063. Anchored at
-# end of line so the last (grand-total) column wins; tolerant of the glued
-# "1.063100,0%" spacing pypdf sometimes emits.
-_GRAND_TOTAL_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*)\s*100,0?\s*%\s*$")
+# Total row of a Power-BI ranking table: one "<units> 100,0%" pair per vehicle
+# segment, then the grand total, e.g.
+# "Total 18 100,0% 1.004 100,0% 41 100,0% 1.063 100,0%" → 18 + 1.004 + 41 = 1.063.
+# The row came on one line until Octubre-2026 and one cell per line since
+# Noviembre-2026, so any whitespace may separate the cells; tolerant of the
+# glued "1.063100,0%" spacing pypdf sometimes emits.
+_TOTAL_ROW_RE = re.compile(r"\bTotal((?:\s+\d{1,3}(?:\.\d{3})*?\s*100,0?\s*%)+)")
+_TOTAL_CELL_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*?)\s*100,0?\s*%")
 
 
 def _parse_tech_table(text: str) -> dict[str, int]:
@@ -214,20 +218,25 @@ def _parse_convencional_monthly(text: str) -> int | None:
     The new format has no summary row for convencionales; the only clean
     monthly figure is the grand total of the *monthly* per-brand ranking
     "RANKING DE VENTAS POR MARCA - HÍBRIDOS CONVENCIONALES - <Month> <Year>"
-    (as opposed to its "... - ACUMULADO A <Month>" twin). We arm on that
-    header and read the next "Total …" grand-total row.
+    (as opposed to its "... - ACUMULADO A <Month>" twin). We read the "Total …"
+    row between that header and the next ranking, and only trust it when the
+    vehicle segments add up to the grand total.
     """
-    armed = False
+    section: list[str] | None = None
     for line in text.split("\n"):
-        s = line.strip()
-        u = s.upper()
-        if "POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u:
-            armed = "ACUMULADO" not in u
-            continue
-        if armed and s.startswith("Total"):
-            m = _GRAND_TOTAL_RE.search(s)
-            return int(m.group(1).replace(".", "")) if m else None
-    return None
+        u = line.strip().upper()
+        if "RANKING DE VENTAS" in u:
+            if section is not None:
+                break
+            if "POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u and "ACUMULADO" not in u:
+                section = []
+        elif section is not None:
+            section.append(line)
+    m = _TOTAL_ROW_RE.search("\n".join(section or []))
+    if not m:
+        return None
+    *segments, total = [int(c.replace(".", "")) for c in _TOTAL_CELL_RE.findall(m.group(1))]
+    return total if not segments or sum(segments) == total else None
 
 
 def previous_month(today: date) -> tuple[int, int]:
@@ -237,12 +246,29 @@ def previous_month(today: date) -> tuple[int, int]:
     return today.year, today.month - 1
 
 
-def latest_period(csv_path: str) -> str | None:
+def periods_in_csv(csv_path: str) -> set[str]:
     if not Path(csv_path).exists():
-        return None
+        return set()
     with open(csv_path, newline="", encoding="utf-8") as f:
-        periods = [row["period"] for row in csv.DictReader(f)]
-    return max(periods) if periods else None
+        return {row["period"] for row in csv.DictReader(f)}
+
+
+def months_to_fetch(csv_path: str, today: date, look_back: int = 6) -> list[tuple[int, int]]:
+    """The months to try, oldest first: the previous calendar month, and any of
+    the `look_back` months before it that the CSV lacks although it has older ones.
+
+    The cron ends with the month. Without the look-back, a month whose reports
+    could not be read by then was never asked for again and stayed a hole.
+    """
+    have = periods_in_csv(csv_path)
+    y, m = previous_month(today)
+    out = [] if f"{y}-{m:02d}" in have else [(y, m)]
+    for _ in range(look_back):
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+        p = f"{y}-{m:02d}"
+        if p not in have and any(h < p for h in have):
+            out.append((y, m))
+    return out[::-1]
 
 
 def report_patterns(month_name: str, year: int) -> tuple[re.Pattern, re.Pattern]:
@@ -256,21 +282,19 @@ def report_patterns(month_name: str, year: int) -> tuple[re.Pattern, re.Pattern]
       02-ANAC-Informe-Cero-y-Bajas-Emisiones-Febrero-202677.pdf
       Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf     (Agosto-2026 rename)
       ANAC_CyBE_Octubre_2026_Final.pdf                    (Octubre-2026 rename)
-    The leading "<MM>-" / "<MM>-ANAC-" prefix is optional, after the year a
-    versioning quirk may add trailing digits and/or "_", and the CyBE form
-    separates with "_" (or "-") and may end in "_Final".
+      Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf   (Noviembre-2026 rename)
+    What stays the same is the report's title (long or "CyBE"), then the month,
+    then the year. Everything ANAC keeps changing is left open for both reports:
+    the "<MM>-" / "ANAC" prefix, "-" or "_" as separator, and after the year a
+    "Final" and/or trailing digits and "_".
     """
-    mercado = re.compile(
-        rf"(?:\d{{2}}-)?ANAC-Mercado-Automotor-{month_name}-{year}[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
-    emisiones = re.compile(
-        rf"(?:(?:\d{{2}}-ANAC-)?Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}"
-        rf"|(?:\d{{2}}[-_])?ANAC[-_]CyBE[-_]{month_name}[-_]{year}(?:[-_]Final)?)"
-        rf"[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
-    return mercado, emisiones
+    def report(title: str) -> re.Pattern:
+        return re.compile(
+            rf"(?<![a-z]){title}[-_]{month_name}[-_]{year}(?:[-_]Final)?[\d_]*\.pdf",
+            re.IGNORECASE,
+        )
+    return (report(r"Mercado[-_]Automotor"),
+            report(r"(?:Informe[-_]Cero[-_]y[-_]Bajas[-_]Emisiones|CyBE)"))
 
 
 def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
@@ -287,11 +311,12 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     order until one resolves:
 
     * Mercado Automotor keeps the historical "<MM>-ANAC-…" prefix.
-    * Cero y Bajas Emisiones was renamed twice: for Agosto-2026 the
+    * Cero y Bajas Emisiones was renamed three times: for Agosto-2026 the
       "<MM>-ANAC-" prefix was dropped and a trailing "_" added
       ("Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf"), for Octubre-2026 it
-      became "ANAC_CyBE_Octubre_2026_Final.pdf". We probe the newest form first,
-      then the older prefix-less forms and the legacy "<MM>-ANAC-…" form.
+      became "ANAC_CyBE_Octubre_2026_Final.pdf", for Noviembre-2026
+      "Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf". We probe the newest
+      form first, then the older ones.
 
     Some months also carry a numeric version suffix on the filename
     (…-Abril-202634.pdf) that these canonical forms don't reproduce, so these
@@ -307,7 +332,9 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
         f"{base}/Mercado-Automotor-{month_name}-{year}.pdf",
     ]
     emisiones = [
-        # Newest form (Octubre-2026 onward): "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
+        # Newest form (Noviembre-2026).
+        f"{base}/Informe_Cero_y_Bajas_Emisiones_{month_name}_{year}.pdf",
+        # Octubre-2026: "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
         f"{base}/ANAC_CyBE_{month_name}_{year}_Final.pdf",
         f"{base}/ANAC_CyBE_{month_name}_{year}.pdf",
         # Agosto/Septiembre-2026: no "<MM>-ANAC-" prefix, trailing "_" (Agosto only).
@@ -632,22 +659,35 @@ def main() -> int:
                         help="Re-process even if target period already exists")
     args = parser.parse_args()
 
-    # Determine target month (defaults to the calendar month before today)
-    if args.year and args.month:
-        target_year, target_month = args.year, args.month
-    elif args.year or args.month:
+    # Determine the target month(s): by default the calendar month before today,
+    # plus any earlier month the CSV is missing.
+    if bool(args.year) != bool(args.month):
         sys.exit("--year and --month must be given together")
+    if args.year:
+        targets = [(args.year, args.month)]
+    elif args.mercado_url or args.emisiones_url or args.force:
+        targets = [previous_month(date.today())]
     else:
-        target_year, target_month = previous_month(date.today())
+        targets = months_to_fetch(args.csv, date.today())
+        if not targets:
+            print("The CSV holds every month up to the last one — nothing to do.")
+            return 0
+    for i, (year, month) in enumerate(targets):
+        fetch_month(args, year, month, overdue=i < len(targets) - 1)
+    return 0
+
+
+def fetch_month(args: argparse.Namespace, target_year: int, target_month: int,
+                overdue: bool = False) -> None:
+    """Find, parse and store one month. `overdue`: a later month is due too, so
+    missing reports are worth a warning instead of a quiet "not yet"."""
     target_period = f"{target_year}-{target_month:02d}"
     print(f"Target period: {target_period} ({SPANISH_MONTHS[target_month]} {target_year})")
 
     # Short-circuit: if already in CSV and not forced, no-op.
-    if not args.force:
-        latest = latest_period(args.csv)
-        if latest and latest >= target_period:
-            print(f"Latest period in CSV is {latest} ≥ {target_period} — nothing to do.")
-            return 0
+    if not args.force and target_period in periods_in_csv(args.csv):
+        print(f"Period {target_period} already in CSV — nothing to do.")
+        return
 
     # Resolve PDF URLs
     if args.mercado_url and args.emisiones_url:
@@ -662,9 +702,10 @@ def main() -> int:
             missing = []
             if not mercado_url: missing.append("Mercado Automotor")
             if not emisiones_url: missing.append("Cero y Bajas Emisiones")
-            print(f"PDFs not yet published for {target_period}: missing {missing}. "
+            print(("::warning::Chile is missing a month. " if overdue else "")
+                  + f"PDFs not yet published for {target_period}: missing {missing}. "
                   "Will retry on next scheduled run.")
-            return 0
+            return
         print(f"Found Mercado:    {mercado_url}")
         print(f"Found Emisiones:  {emisiones_url}")
 
@@ -687,9 +728,6 @@ def main() -> int:
     row = build_row(target_period, total, fuels, mercado_url, emisiones_url)
     if upsert_row(args.csv, target_period, row, args.force):
         print(f"\nWrote {target_period} to {args.csv}")
-    else:
-        return 0
-    return 0
 
 
 if __name__ == "__main__":
