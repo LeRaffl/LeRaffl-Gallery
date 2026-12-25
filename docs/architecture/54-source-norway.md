@@ -36,12 +36,12 @@ variant_notes:
   Buses: New buses and coaches (M2+M3), quarterly, from ACEA's Commercial Vehicle report.
 hev_split: true
 hev_note: OFV publishes seven fuel rows. Elektrisitet is BEV; petrol and diesel plug-in hybrids are PHEV; petrol and diesel hybrids (not chargeable) are HEV; plain petrol and diesel are PETROL and DIESEL. OFV's hybrid rows are what ACEA reports as HEV for Norway — the 2026 year-to-date reconciles to one car — so HEV here means the same as in the other ACEA-anchored countries. Range extenders are registered as plug-in hybrids. Hydrogen and other rare fuels would go to OTHERS, as at ACEA (none in 2026).
-backfill: Whole is OFV's figures from 2005-01, transcribed by hand ("ofv.no & ACEA") to 2026-03, ACEA's republished OFV figures for 2026-04..08 (July derived from ACEA's year-to-date, as ACEA had no July release), and read automatically from OFV's release from 2026-09. Vans, HDV and Buses are ACEA's quarterly Commercial Vehicle figures.
+backfill: Whole is OFV's figures from 2005-01, transcribed by hand ("ofv.no & ACEA") to 2026-03, ACEA's republished OFV figures for 2026-04..08 (July from UNRAE's copy of ACEA's table, as ACEA had no July release), and read automatically from OFV's release from 2026-09. Vans, HDV and Buses are ACEA's quarterly Commercial Vehicle figures.
 scope_note: First registrations of new passenger cars in Norway as OFV counts them from the Statens vegvesen register — all brands, private and company buyers together. Used imports are a separate OFV count and not included.
 caveats:
 - 'Norway is almost fully electric: 95.9% of new cars were battery-electric in 2025 and 97.9% in January–September 2026. The curve is at its ceiling; what still moves is the last few per cent of hybrids and diesels (mostly four-wheel-drive and towing cars).'
 - 'OFV refreshes earlier months a little as late registrations and corrections arrive. The chart keeps every month as first published (OFV''s figures today differ from the stored ones by 0–85 cars a month in 2025–2026; 11 of the 17 months January 2025–September 2026 are identical).'
-- 'April and July 2026 come from ACEA: its April figure is 8 cars below OFV''s, and July — which ACEA never published on its own — was derived from ACEA''s year-to-date, so it is 8 cars too high. The two errors cancel over the year; the fuel split of the two months cannot be corrected, because OFV''s month-by-month fuel tables for that period are images.'
+- 'April 2026 comes from ACEA and is 8 cars below OFV''s figure; its fuel split cannot be corrected, because OFV''s month-by-month fuel tables for that period are images.'
 - 'Plug-in hybrids and hybrids are counted as OFV registers them. A December pull-forward ahead of a tax change (2022, 2025) makes single months spiky; read a month against the same month a year earlier.'
 - The brand and model tables on this page are every powertrain together — OFV's brand table has no fuel split — and both are OFV's monthly top 30, so the smallest brands are not ranked.
 processing:
@@ -162,7 +162,8 @@ or its recognised body, complete for the market, free.
   subscriptions (API keys); the free release and export carry everything the
   chart needs.
 - **Why not ACEA alone:** a secondary copy, three to four weeks late, with
-  gaps (no July 2026 release; the gallery's July row had to be derived).
+  gaps (no July 2026 release; the gallery's July row is UNRAE's copy of
+  ACEA's table).
   ACEA stays as the fallback writer: `fetch_acea.py` keeps Norway on its
   *conditional* list, so it fills a month only when the row is missing or
   already ACEA's, and never overwrites an OFV row.

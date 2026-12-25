@@ -7,9 +7,9 @@ acea.auto answers a release that isn't out yet with a 404, a 403 or an HTML
 page served as HTTP 200, depending on the day (issue #244, module docstring
 "What a download can return"). These cases pin how each answer is
 classified, when waiting for the release turns into a failed run, that a
-non-PDF page never reaches pdfplumber, and the parser against the two real
-releases in scripts/fixtures/ (March 2026: old generator, April 2026:
-Word export).
+non-PDF page never reaches pdfplumber, and the parser against the real
+releases in scripts/fixtures/ (March 2026: old generator, April 2026: Word
+export, July/August 2026: UNRAE's copy with Italian numbers, table pages only).
 """
 import contextlib
 import csv
@@ -185,6 +185,69 @@ def test_parse_fixtures():
                 assert parts == v["TOTAL"][i], (month, country, i)
 
 
+def test_number_format():
+    italian = "Malta 396 220 +80,0 1.523 0 0 7.073 4.920 -1.000,0"
+    assert fa._english_numbers(italian) == "Malta 396 220 +80.0 1,523 0 0 7,073 4,920 -1,000.0"
+    # ACEA's own pages, a page without percentages and a page that mixes the
+    # two formats (not something we know how to read) stay as they are.
+    for text in ("Malta 396 220 +80.0 1,523 7,073 4,920 +15,200.0",
+                 "Malta 1.523 7.073", "Malta 1.523 +80,0 7,073 -1.5"):
+        assert fa._english_numbers(text) == text, text
+    import pdfplumber
+    for month in ("March", "April"):
+        with pdfplumber.open(FIX / f"Press_release_car_registrations_{month}_2026.pdf") as pdf:
+            for page in pdf.pages:
+                text = page.extract_text() or ""
+                assert fa._english_numbers(text) == text, (month, page.page_number)
+
+
+UNRAE = FIX / "UNRAE_ACEA_car_registrations_July_August_2026.pdf"
+
+
+def test_unrae_july_2026():
+    # UNRAE's joint file: August's two tables, then July's, Italian numbers.
+    july, label = quiet(fa.parse_monthly_table, str(UNRAE), None, "July 2026")
+    assert label == "July 2026", label
+    assert set(july) == set(fa.ALL_COUNTRIES), set(fa.ALL_COUNTRIES) - set(july)
+    assert july["Malta"] == {"BEV": (396, 220), "PHEV": (48, 50), "HEV": (238, 149),
+                             "OTHERS": (0, 0), "PETROL": (64, 138), "DIESEL": (31, 37),
+                             "TOTAL": (777, 594)}, july["Malta"]
+    assert july["Hungary"]["TOTAL"] == (11664, 10812)
+    for country, v in july.items():
+        for i in (0, 1):
+            parts = sum(v[k][i] for k in ("BEV", "PHEV", "HEV", "OTHERS", "PETROL", "DIESEL"))
+            assert abs(parts - v["TOTAL"][i]) <= 1, (country, i, parts)
+    # Without a month, or with one the file does not have, the first table is
+    # returned under its own label, and main() refuses the mismatch.
+    assert quiet(fa.parse_monthly_table, str(UNRAE))[1] == "August 2026"
+    assert quiet(fa.parse_monthly_table, str(UNRAE), None, "June 2026")[1] == "August 2026"
+
+    eu7 = quiet(fa.parse_eu_rows, str(UNRAE), "July 2026")
+    eu8 = quiet(fa.parse_eu_rows, str(UNRAE), "August 2026")
+    assert (eu7["ytd_label"], eu8["ytd_label"]) == ("Jan-Jul", "Jan-Aug")
+    assert eu7["month"]["TOTAL"] == 941788
+    for f in fa.EU_FUELS:
+        assert eu7["ytd"][f] + eu8["month"][f] == eu8["ytd"][f], f
+    # Another month's table is never the cross-check.
+    assert "month" not in quiet(fa.parse_eu_rows, str(UNRAE), "June 2026")
+
+
+def test_source_url_is_recorded():
+    # A local copy (--pdf-url PATH) is recorded under --source-url, not under
+    # a path that exists on one machine.
+    with tempfile.TemporaryDirectory() as d:
+        for c in fa.ALL_COUNTRIES + fa.HEV_MERGE_COUNTRIES:
+            scratch_csv(d, c, [("2026-06", "ACEA")])
+        base = ["--year", "2026", "--month", "7", "--force", "--data-dir", d,
+                "--eu-reference", "", "--eu-monthly", "", "--github-output", ""]
+        assert run_main([*base, "--pdf-url", str(UNRAE), "--source-url", "https://x.example/a.pdf"],
+                        None) == 0
+        with open(Path(d) / "Malta.csv", encoding="utf-8", newline="") as fh:
+            row = {r["period"]: r for r in csv.DictReader(fh)}["2026-07"]
+        assert (row["BEV"], row["TOTAL"]) == ("396.0", "777.0"), row
+        assert row["notes"] == "https://x.example/a.pdf", row
+
+
 def test_eu_ytd_row():
     april = FIX / "Press_release_car_registrations_April_2026.pdf"
     units, label = quiet(fa.parse_eu_ytd, str(april))
@@ -315,7 +378,10 @@ def test_repo_eu_reference_file():
         total = int(r["TOTAL_units"])
         for k in ("BEV", "PHEV", "HEV"):
             assert r[f"{k}_share"] == f"{100 * int(r[f'{k}_units']) / total:.1f}", (r, k)
-        assert r["source_url"].startswith("https://www.acea.auto/files/"), r["source_url"]
+        # July 2026 has no ACEA release: UNRAE's copy of its tables.
+        host = ("https://unrae.it/files/" if r["period_to"] == "2026-07"
+                else "https://www.acea.auto/files/")
+        assert r["source_url"].startswith(host), r["source_url"]
 
 
 def main():

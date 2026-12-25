@@ -41,7 +41,7 @@ hev_note: DIV's fuel field has "Plug-in Hybrid Petrol / Gasoil / LPG" for plug-i
 backfill: Every variant is DIV from 2013-01 (the start of the history file). The former ACEA rows — Whole quarterly 2018-01…2022-09 and every ACEA row of Vans/HDV/Buses (yearly 2021–2022, then quarterly) — are kept in data/Belgium_legacy.csv. Whole's ACEA monthly rows 2022-10…2026-08 were replaced; each DIV row's note keeps ACEA's figure where it differed.
 scope_note: Registrations of new vehicles in the month as DIV booked them — a new car counts whether it got a new plate or a plate transferred from the keeper's previous car (Belgian plates follow the owner). Used-vehicle registrations are not written (see caveats).
 caveats:
-- 'Whole runs 86–251 cars (median 155, ~0.4%) above ACEA''s monthly figure in every month 2022-10 … 2026-08 but one; BEV agrees within 0–34 cars. PHEV is 1–13% below ACEA in 2025–2026 (ACEA''s July 2026 row is derived from a year-to-date difference and is 24% higher). Two of ACEA''s Belgian rows were plainly wrong (2023-02: 2,291, 2023-09: 2,965 against DIV 40,056 / 39,034) and are corrected.'
+- 'Whole runs 86–251 cars (median 155, ~0.4%) above ACEA''s monthly figure in every month 2022-10 … 2026-08 but one; BEV agrees within 0–34 cars. PHEV is 1–13% below ACEA in 2025–2026 (July 2026: against ACEA''s own table, 2,049, not our former year-to-date difference, 2,424). Two of ACEA''s Belgian rows were plainly wrong (2023-02: 2,291, 2023-09: 2,965 against DIV 40,056 / 39,034) and are corrected.'
 - 'April 2025 is the exception the other way: DIV''s 2025-04 file is about 13% short (32,737 cars against ACEA''s 37,812, which equals ACEA''s own year-to-date difference; FY2025 ACEA 414,770, DIV 411,384; the Vans / HDV / Buses quarter holding April 2025 is 3–5% low as well). The DIV rows are kept, because their HEV definition matches the rest of the series and the shares are usable, and their notes say CHECK. Volumes for that month are too low.'
 - 'HEV includes mild hybrids (see the hybrid note), so the HEV column is not comparable with ACEA-fed countries; the PHEV and BEV curves are.'
 - 'Private is "not VAT-registered", not strictly natural persons: DIV''s keeper type lumps natural persons with legal persons that have no VAT number (associations, some public bodies). Leased cars count by their keeper (the leasing company is VAT-registered, so leased cars are Industry).'
@@ -191,9 +191,10 @@ ACEA's monthly Belgian rows 2022-10 … 2026-08 (44 comparable months):
 | HEV | DIV ~2.5× higher (mild hybrids — ACEA files them under petrol/diesel) |
 
 Two ACEA rows in the repo were wrong and are corrected by DIV: 2023-02
-(2,291 — DIV 40,056) and 2023-09 (2,965 — DIV 39,034). 2026-07 is an ACEA
-row derived from a year-to-date difference (ACEA had no July release); its
-PHEV is 24% above DIV.
+(2,291 — DIV 40,056) and 2023-09 (2,965 — DIV 39,034). 2026-07 was a row
+derived from a year-to-date difference (ACEA had no July release); its
+PHEV (2,424) was far above DIV's 1,837. ACEA's own July table, on UNRAE's
+site, has 2,049.
 
 **2025-04 is a short DIV file, not an ACEA error.** DIV has 32,737 cars,
 ACEA 37,812 — and ACEA's figure is its own year-to-date difference
