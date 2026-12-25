@@ -191,6 +191,8 @@ _TECH_CODE_RE = re.compile(
 # end of line so the last (grand-total) column wins; tolerant of the glued
 # "1.063100,0%" spacing pypdf sometimes emits.
 _GRAND_TOTAL_RE = re.compile(r"(\d{1,3}(?:\.\d{3})*)\s*100,0?\s*%\s*$")
+# A table cell on a line of its own: "1.160" or "100,0%".
+_CELL_RE = re.compile(r"\d{1,3}(?:\.\d{3})*(?:,\d+\s*%|\s*%)?$")
 
 
 def _parse_tech_table(text: str) -> dict[str, int]:
@@ -215,18 +217,34 @@ def _parse_convencional_monthly(text: str) -> int | None:
     monthly figure is the grand total of the *monthly* per-brand ranking
     "RANKING DE VENTAS POR MARCA - HÍBRIDOS CONVENCIONALES - <Month> <Year>"
     (as opposed to its "... - ACUMULADO A <Month>" twin). We arm on that
-    header and read the next "Total …" grand-total row.
+    header and read the "Total …" grand-total row, until the next ranking.
+
+    Until Octubre-2026 the row was one line of text. In Noviembre-2026 every
+    cell is a line of its own, and so is the column header "Total", which has
+    no figures right behind it and is skipped.
     """
     armed = False
-    for line in text.split("\n"):
-        s = line.strip()
+    lines = [line.strip() for line in text.split("\n")]
+    for i, s in enumerate(lines):
         u = s.upper()
-        if "POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u:
-            armed = "ACUMULADO" not in u
+        if "RANKING" in u:
+            armed = ("POR MARCA" in u and "HÍBRIDOS CONVENCIONALES" in u
+                     and "ACUMULADO" not in u)
             continue
         if armed and s.startswith("Total"):
             m = _GRAND_TOTAL_RE.search(s)
-            return int(m.group(1).replace(".", "")) if m else None
+            if m:
+                return int(m.group(1).replace(".", ""))
+            units = []
+            for cell in lines[i + 1:]:
+                if not _CELL_RE.match(cell):
+                    break
+                if not cell.endswith("%"):
+                    units.append(int(cell.replace(".", "")))
+            if units:
+                # One cell per line: the last one is the grand total only if
+                # the segments before it add up to it. Else a cell is missing.
+                return units[-1] if units[-1] == sum(units[:-1]) else None
     return None
 
 
@@ -286,7 +304,8 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     candidate filenames (newest known form first) that the caller probes in
     order until one resolves:
 
-    * Mercado Automotor keeps the historical "<MM>-ANAC-…" prefix.
+    * Mercado Automotor had the "<MM>-ANAC-…" prefix until Septiembre-2026 and
+      has been "ANAC-Mercado-Automotor-<Mes>-<Año>.pdf" since Octubre-2026.
     * Cero y Bajas Emisiones was renamed three times: for Agosto-2026 the
       "<MM>-ANAC-" prefix was dropped and a trailing "_" added
       ("Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf"), for Octubre-2026 it
@@ -303,6 +322,7 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     base = f"https://www.anac.cl/wp-content/uploads/{pub_year}/{pub_month:02d}"
     mm = f"{month:02d}"
     mercado = [
+        f"{base}/ANAC-Mercado-Automotor-{month_name}-{year}.pdf",
         f"{base}/{mm}-ANAC-Mercado-Automotor-{month_name}-{year}.pdf",
         f"{base}/Mercado-Automotor-{month_name}-{year}_.pdf",
         f"{base}/Mercado-Automotor-{month_name}-{year}.pdf",
