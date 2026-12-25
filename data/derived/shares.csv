@@ -56,7 +56,7 @@ India,IN,Whole,whole,New Cars,New Cars,54,0.058541,2026-09,Sep 2026,true,0.00222
 Croatia,HR,Whole,whole,New Cars,New Cars,55,0.044174,2026-11,Nov 2026,false,0.002767,0.026858,false,,false,,"National registrations, aggregated by ACEA"
 Japan,JP,Whole,whole,New Cars,New Cars,56,0.043483,2026-11,Nov 2026,false,0.003323,0.028013,false,,false,,JADA — Japan Automobile Dealers Association
 Paraguay,PY,Whole,whole,New Cars,New Cars,57,0.040077,2026-11,Nov 2026,false,0.000756,0.014604,false,,false,,"SOFIA, the customs declaration system of the Dirección Nacional de Ingresos Tributarios (DNIT)"
-Chile,CL,Whole,whole,New Cars,New Cars,58,0.032656,2026-10,Oct 2026,true,0.001479,0.014564,false,,false,,ANAC — Asociación Nacional Automotriz de Chile
+Chile,CL,Whole,whole,New Cars,New Cars,58,0.035173,2026-11,Nov 2026,false,0.002517,0.017266,false,,false,,ANAC — Asociación Nacional Automotriz de Chile
 Argentina,AR,Whole,whole,New Cars,New Cars,59,0.020037,2026-11,Nov 2026,false,0.001022,0.017599,false,,false,,DNRPA — Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor
 South Africa,ZA,Whole,whole,New Cars,New Cars,60,0.005363,2026-08,Aug 2026,true,,0.00365,false,,false,,"naamsa (the Automotive Business Council) — new-vehicle sales reported by its member and reporting brands, compiled with Lightstone Auto"
 Peru,PE,Whole,whole,New Cars,New Cars,61,0.004404,2026-11,Nov 2026,false,-0.00014,-0.000349,false,,false,,"SUNARP vehicle register — first registrations (inmatriculaciones), compiled by AAP"

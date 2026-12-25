@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-25",
+   "time": "2026-12-25T15:48:07Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Chile",
+   "flag": "🇨🇱",
+   "slug": "chile",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANAC",
+   "commit": "4e25ce24d798"
+  },
+  {
+   "date": "2026-12-25",
    "time": "2026-12-25T11:48:59Z",
    "type": "data",
    "kind": "data",
@@ -1131,26 +1147,6 @@
    ],
    "source": "Statistik Austria (DE2/DE3/GE2)",
    "commit": "00865c09f872"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "2026-12-10T08:03:00Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks · 6 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV"
-   ],
-   "source": "api.statbank.dk (BIL53)",
-   "commit": "64b25dbfb379"
   }
  ]
 }
