@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-25T11:47:17Z
+generated_at: 2026-12-25T11:56:17Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -31,7 +31,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 15 | Luxembourg | LU | 0.3313 | Nov 2026 |  | 0.0085 | 0.0684 | STATEC / SNCA |
 | 16 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
 | 17 | Portugal | PT | 0.3098 | Nov 2026 |  | 0.0088 | 0.0789 | ACAP — Associação Automóvel de Portugal |
-| 18 | Thailand | TH | 0.3027 | Oct 2026 | yes | 0.0081 | 0.1217 | Thailand Automotive Institute (thaiauto) |
+| 18 | Thailand | TH | 0.3094 | Nov 2026 |  | 0.0067 | 0.1196 | Thailand Automotive Institute (thaiauto) |
 | 19 | Germany | DE | 0.2856 | Nov 2026 |  | 0.0136 | 0.1009 | KBA — Germany's federal motor-transport authority (the registry) |
 | 20 | Switzerland | CH | 0.2826 | Nov 2026 |  | 0.0089 | 0.0658 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
 | 21 | Ireland | IE | 0.2789 | Nov 2026 |  | -0.0001 | 0.0893 | SIMI — Society of the Irish Motor Industry |
@@ -89,7 +89,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Nepal | NP | 0.8171 | Dec 2026 |  | 0.0118 | 0.0357 | Department of Customs, ASYCUDA World customs records |
-| 2 | Thailand | TH | 0.3200 | Oct 2026 | yes | 0.0022 | 0.0723 | Thailand Automotive Institute (thaiauto) |
+| 2 | Thailand | TH | 0.3511 | Nov 2026 | yes | 0.0311 | 0.0435 | Thailand Automotive Institute (thaiauto) |
 
 ## New Buses
 
@@ -117,7 +117,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 20 | Spain | ES | 0.1062 | Nov 2026 |  | 0.0003 | -0.0035 | DGT — Dirección General de Tráfico |
 | 21 | Hungary | HU | 0.0732 | Aug 2026 |  |  | 0.0032 | National registrations, aggregated by ACEA |
 | 22 | Czechia | CZ | 0.0705 | Nov 2026 |  | -0.0007 | 0.0255 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
-| 23 | Thailand | TH | 0.0625 | Oct 2026 |  | 0.0069 | 0.0009 | Thailand Automotive Institute (thaiauto) |
+| 23 | Thailand | TH | 0.0541 | Nov 2026 |  | -0.0083 | -0.0208 | Thailand Automotive Institute (thaiauto) |
 | 24 | Albania † | AL | 0.0073 | Dec 2024 | yes | 0.0003 | 0.0073 | DPSHTRR — Albanian General Directorate of Road Transport Services |
 | 25 | Cyprus | CY | 0.0000 | Aug 2026 |  |  | 0.0000 | National registrations, aggregated by ACEA |
 
@@ -138,7 +138,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 11 | France | FR | 0.0520 | Aug 2026 | yes |  | 0.0180 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
 | 12 | Belgium | BE | 0.0318 | Nov 2026 |  | -0.0010 | -0.0058 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 13 | Finland | FI | 0.0315 | Nov 2026 |  | 0.0007 | 0.0019 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
-| 14 | Thailand | TH | 0.0170 | Oct 2026 | yes | 0.0009 | -0.0010 | Thailand Automotive Institute (thaiauto) |
+| 14 | Thailand | TH | 0.0177 | Nov 2026 |  | 0.0007 | 0.0029 | Thailand Automotive Institute (thaiauto) |
 | 15 | New Zealand | NZ | 0.0163 | Nov 2026 |  | 0.0017 | -0.0032 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 16 | Czechia | CZ | 0.0159 | Nov 2026 |  | 0.0008 | 0.0027 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 17 | Spain | ES | 0.0133 | Nov 2026 |  | -0.0006 | -0.0017 | DGT — Dirección General de Tráfico |

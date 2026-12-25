@@ -16,7 +16,7 @@ Malta,MT,Whole,whole,New Cars,New Cars,14,0.35766,2026-06,Jun 2026,true,0.004145
 Luxembourg,LU,Whole,whole,New Cars,New Cars,15,0.33131,2026-11,Nov 2026,false,0.008532,0.068359,false,,false,,STATEC / SNCA
 France,FR,Whole,whole,New Cars,New Cars,16,0.326325,2026-11,Nov 2026,false,0.018126,0.136079,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
 Portugal,PT,Whole,whole,New Cars,New Cars,17,0.3098,2026-11,Nov 2026,false,0.008757,0.078867,false,,false,,ACAP — Associação Automóvel de Portugal
-Thailand,TH,Whole,whole,New Cars,New Cars,18,0.302681,2026-10,Oct 2026,true,0.008095,0.121686,false,,false,,Thailand Automotive Institute (thaiauto)
+Thailand,TH,Whole,whole,New Cars,New Cars,18,0.30941,2026-11,Nov 2026,false,0.006729,0.119639,false,,false,,Thailand Automotive Institute (thaiauto)
 Germany,DE,Whole,whole,New Cars,New Cars,19,0.285613,2026-11,Nov 2026,false,0.01362,0.100862,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Switzerland,CH,Whole,whole,New Cars,New Cars,20,0.282611,2026-11,Nov 2026,false,0.008943,0.06584,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
 Ireland,IE,Whole,whole,New Cars,New Cars,21,0.278927,2026-11,Nov 2026,false,-9.7e-05,0.089295,false,,false,,SIMI — Society of the Irish Motor Industry
@@ -64,7 +64,7 @@ Switzerland,CH,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,1,0.056929,20
 Spain,ES,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,2,0.031963,2026-11,Nov 2026,false,-0.000484,-0.004574,false,,false,,DGT — Dirección General de Tráfico
 Albania,AL,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,3,0.010553,2024-12,Dec 2024,true,0.000185,-0.005549,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
 Nepal,NP,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,1,0.817117,2026-12,Dec 2026,false,0.011801,0.035679,false,,false,,"Department of Customs, ASYCUDA World customs records"
-Thailand,TH,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,2,0.32,2026-10,Oct 2026,true,0.002171,0.072294,false,,false,,Thailand Automotive Institute (thaiauto)
+Thailand,TH,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,2,0.351145,2026-11,Nov 2026,true,0.031145,0.043453,false,,false,,Thailand Automotive Institute (thaiauto)
 Romania,RO,Buses,buses,New Buses,New Buses,1,0.730458,2025-08,Aug 2025,true,,,false,,false,,"National registrations, aggregated by ACEA"
 Taiwan,TW,Buses,buses,New Buses,New Buses,2,0.620676,2026-11,Nov 2026,false,-0.016073,0.231723,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Norway,NO,Buses,buses,New Buses,New Buses,3,0.582168,2025-08,Aug 2025,true,,0.135627,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
@@ -87,7 +87,7 @@ France,FR,Buses,buses,New Buses,New Buses,19,0.129271,2026-08,Aug 2026,false,,0.
 Spain,ES,Buses,buses,New Buses,New Buses,20,0.106151,2026-11,Nov 2026,false,0.000293,-0.003474,false,,false,,DGT — Dirección General de Tráfico
 Hungary,HU,Buses,buses,New Buses,New Buses,21,0.073237,2026-08,Aug 2026,false,,0.003198,false,,false,,"National registrations, aggregated by ACEA"
 Czechia,CZ,Buses,buses,New Buses,New Buses,22,0.07048,2026-11,Nov 2026,false,-0.000727,0.025497,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Thailand,TH,Buses,buses,New Buses,New Buses,23,0.062451,2026-10,Oct 2026,false,0.006852,0.000897,false,,false,,Thailand Automotive Institute (thaiauto)
+Thailand,TH,Buses,buses,New Buses,New Buses,23,0.054139,2026-11,Nov 2026,false,-0.008312,-0.02077,false,,false,,Thailand Automotive Institute (thaiauto)
 Albania,AL,Buses,buses,New Buses,New Buses,24,0.007282,2024-12,Dec 2024,true,0.000338,0.007282,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
 Cyprus,CY,Buses,buses,New Buses,New Buses,25,0.0,2026-08,Aug 2026,false,,0.0,false,,false,,"National registrations, aggregated by ACEA"
 Denmark,DK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,1,0.323451,2026-11,Nov 2026,false,0.001417,0.062062,false,,false,,Danmarks Statistik / Motorregistret
@@ -103,7 +103,7 @@ Austria,AT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,10,0.076181,2026-11,Nov 202
 France,FR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,11,0.052009,2026-08,Aug 2026,true,,0.018046,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
 Belgium,BE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,12,0.031817,2026-11,Nov 2026,false,-0.000981,-0.005822,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Finland,FI,HDV,hdv,New Heavy Trucks,New Heavy Trucks,13,0.031515,2026-11,Nov 2026,false,0.000725,0.001929,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
-Thailand,TH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,14,0.016986,2026-10,Oct 2026,true,0.000945,-0.001024,false,,false,,Thailand Automotive Institute (thaiauto)
+Thailand,TH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,14,0.017715,2026-11,Nov 2026,false,0.000729,0.002857,false,,false,,Thailand Automotive Institute (thaiauto)
 New Zealand,NZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,15,0.016321,2026-11,Nov 2026,false,0.00167,-0.003185,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Czechia,CZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,16,0.015918,2026-11,Nov 2026,false,0.000814,0.002744,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Spain,ES,HDV,hdv,New Heavy Trucks,New Heavy Trucks,17,0.013286,2026-11,Nov 2026,false,-0.000591,-0.001689,false,,false,,DGT — Dirección General de Tráfico

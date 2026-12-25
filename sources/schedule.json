@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:46:19Z",
+ "generated": "2026-12-25T11:55:09Z",
  "today": "2026-12-25",
  "countries": [
   {
@@ -4231,11 +4231,11 @@
    "source_url": "https://aiu.thaiauto.or.th/",
    "cadence_text": "daily 04:40 UTC, from the 20th to the 10th of the next month (a month appears late in the following one)",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4282,38 +4282,38 @@
     ],
     "workflow": ".github/workflows/fetch-thailand.yml"
    },
-   "last_render": "2026-11-26",
+   "last_render": "2026-12-25",
    "flag": "🇹🇭",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "3-Wheelers",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }

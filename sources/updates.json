@@ -4,6 +4,25 @@
  "entries": [
   {
    "date": "2026-12-25",
+   "time": "2026-12-25T11:48:59Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Thailand",
+   "flag": "🇹🇭",
+   "slug": "thailand",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Trucks, Buses, 3-Wheelers",
+   "variants": [
+    "Whole",
+    "HDV",
+    "Buses",
+    "3-Wheelers"
+   ],
+   "source": "aiu.thaiauto.or.th (veh_reg_fuel)",
+   "commit": "f18624f31fcc"
+  },
+  {
+   "date": "2026-12-25",
    "time": "2026-12-25T00:34:25Z",
    "type": "site",
    "kind": "site",
@@ -1132,24 +1151,6 @@
    ],
    "source": "api.statbank.dk (BIL53)",
    "commit": "64b25dbfb379"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "2026-12-09T21:43:19Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Luxembourg",
-   "flag": "🇱🇺",
-   "slug": "luxembourg",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "lustat.statec.lu",
-   "commit": "5bdcc59f6657"
   }
  ]
 }

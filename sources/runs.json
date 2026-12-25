@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:46:19Z",
+ "generated": "2026-12-25T11:55:09Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10288,6 +10288,38 @@
    "slug": "indonesia",
    "period": "2026-11",
    "flag": "🇮🇩"
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Thailand",
+   "base": "Thailand",
+   "slug": "thailand",
+   "period": "2026-11",
+   "flag": "🇹🇭"
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Thailand (3-Wheelers)",
+   "base": "Thailand",
+   "slug": "thailand_3_wheelers",
+   "period": "2026-11",
+   "flag": "🇹🇭"
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Thailand (Buses)",
+   "base": "Thailand",
+   "slug": "thailand_buses",
+   "period": "2026-11",
+   "flag": "🇹🇭"
+  },
+  {
+   "date": "2026-12-25",
+   "label": "Thailand (HDV)",
+   "base": "Thailand",
+   "slug": "thailand_hdv",
+   "period": "2026-11",
+   "flag": "🇹🇭"
   }
  ]
 }
