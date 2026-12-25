@@ -256,20 +256,20 @@ def report_patterns(month_name: str, year: int) -> tuple[re.Pattern, re.Pattern]
       02-ANAC-Informe-Cero-y-Bajas-Emisiones-Febrero-202677.pdf
       Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf     (Agosto-2026 rename)
       ANAC_CyBE_Octubre_2026_Final.pdf                    (Octubre-2026 rename)
-    The leading "<MM>-" / "<MM>-ANAC-" prefix is optional, after the year a
-    versioning quirk may add trailing digits and/or "_", and the CyBE form
-    separates with "_" (or "-") and may end in "_Final".
+      Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf   (Noviembre-2026 rename)
+    What stays stable is the report's name, the month and the year. So for both
+    reports "-" and "_" are interchangeable, the "<MM>-" and "ANAC-" prefixes
+    are optional, and after the year a "_Final", trailing digits and/or "_" may
+    follow (versioning quirks).
     """
+    sep = "[-_]"
+    prefix = rf"(?:\d{{2}}{sep})?(?:ANAC{sep})?"
+    suffix = rf"{sep}{month_name}{sep}{year}(?:{sep}Final)?[\d_]*\.pdf"
     mercado = re.compile(
-        rf"(?:\d{{2}}-)?ANAC-Mercado-Automotor-{month_name}-{year}[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
+        rf"{prefix}Mercado{sep}Automotor{suffix}", re.IGNORECASE)
     emisiones = re.compile(
-        rf"(?:(?:\d{{2}}-ANAC-)?Informe-Cero-y-Bajas-Emisiones-{month_name}-{year}"
-        rf"|(?:\d{{2}}[-_])?ANAC[-_]CyBE[-_]{month_name}[-_]{year}(?:[-_]Final)?)"
-        rf"[\d_]*\.pdf",
-        re.IGNORECASE,
-    )
+        rf"{prefix}(?:(?:Informe{sep})?Cero{sep}y{sep}Bajas{sep}Emisiones|CyBE){suffix}",
+        re.IGNORECASE)
     return mercado, emisiones
 
 
@@ -287,11 +287,12 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
     order until one resolves:
 
     * Mercado Automotor keeps the historical "<MM>-ANAC-…" prefix.
-    * Cero y Bajas Emisiones was renamed twice: for Agosto-2026 the
+    * Cero y Bajas Emisiones was renamed three times: for Agosto-2026 the
       "<MM>-ANAC-" prefix was dropped and a trailing "_" added
       ("Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf"), for Octubre-2026 it
-      became "ANAC_CyBE_Octubre_2026_Final.pdf". We probe the newest form first,
-      then the older prefix-less forms and the legacy "<MM>-ANAC-…" form.
+      became "ANAC_CyBE_Octubre_2026_Final.pdf", for Noviembre-2026
+      "Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf". We probe the newest
+      form first, then the older ones and the legacy "<MM>-ANAC-…" form.
 
     Some months also carry a numeric version suffix on the filename
     (…-Abril-202634.pdf) that these canonical forms don't reproduce, so these
@@ -307,7 +308,9 @@ def canonical_urls(year: int, month: int) -> tuple[list[str], list[str]]:
         f"{base}/Mercado-Automotor-{month_name}-{year}.pdf",
     ]
     emisiones = [
-        # Newest form (Octubre-2026 onward): "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
+        # Newest form (Noviembre-2026): underscores, no "ANAC".
+        f"{base}/Informe_Cero_y_Bajas_Emisiones_{month_name}_{year}.pdf",
+        # Octubre-2026: "ANAC_CyBE_<Mes>_<Año>_Final.pdf".
         f"{base}/ANAC_CyBE_{month_name}_{year}_Final.pdf",
         f"{base}/ANAC_CyBE_{month_name}_{year}.pdf",
         # Agosto/Septiembre-2026: no "<MM>-ANAC-" prefix, trailing "_" (Agosto only).

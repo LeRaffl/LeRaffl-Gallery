@@ -3,7 +3,8 @@
 
 Run:  python scripts/test_fetch_chile.py
 
-ANAC renames its two monthly PDFs without notice (Agosto-2026, Octubre-2026).
+ANAC renames its two monthly PDFs without notice (Agosto-, Octubre- and
+Noviembre-2026).
 A missed rename kept the Chile run green for weeks while it waited for a file
 that was already online, so the filenames seen in the wild are pinned here, and
 a half-found month has to be loud. The filenames and the listing are real
@@ -34,6 +35,10 @@ SEEN = [
     (10, 2026, "ANAC-Mercado-Automotor-Octubre-2026.pdf",
      "ANAC_CyBE_Octubre_2026_Final.pdf"),
 ]
+
+# Noviembre-2026: only the renamed Emisiones file is pinned. The run that failed
+# on it (2026-12-24) had found Mercado, but its log does not print that name.
+NOV_EMISIONES = "Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf"
 
 
 def _page(*names, base=f"{UP}/2026/11"):
@@ -82,9 +87,31 @@ def test_cybe_pattern_variants_and_no_false_match():
         assert not e_re.search(bad), bad
 
 
-def test_canonical_fallback_probes_the_new_cybe_name_first():
+def test_separators_and_prefixes_are_interchangeable_in_both_names():
+    m_re, e_re = fc.report_patterns("Noviembre", 2026)
+    assert e_re.search(NOV_EMISIONES) and not m_re.search(NOV_EMISIONES)
+    for ok in ("ANAC_Mercado_Automotor_Noviembre_2026.pdf",
+               "Mercado-Automotor-Noviembre-2026_.pdf",
+               "11_ANAC_Mercado_Automotor_Noviembre_2026_Final.pdf"):
+        assert m_re.search(ok) and not e_re.search(ok), ok
+    for bad in ("Informe_Cero_y_Bajas_Emisiones_Octubre_2026.pdf",
+                "Informe_Cero_y_Bajas_Emisiones_Noviembre_2025.pdf"):
+        assert not e_re.search(bad), bad
+
+
+def test_discover_finds_the_november_rename_from_the_listing():
+    # the listing that failed the run of 2026-12-24
+    html = _page("ANAC-Mercado-Automotor-Noviembre-2026.pdf", NOV_EMISIONES,
+                 "ANAC_CyBE_Octubre_2026_Final.pdf", base=f"{UP}/2026/12")
+    got, err = _discover(html, 11, 2026)
+    assert err is None, err
+    assert got[1] == f"{UP}/2026/12/{NOV_EMISIONES}"
+
+
+def test_canonical_fallback_probes_the_newest_name_first():
+    assert fc.canonical_urls(2026, 11)[1][0] == f"{UP}/2026/12/{NOV_EMISIONES}"
     _, emisiones = fc.canonical_urls(2026, 10)
-    assert emisiones[0] == f"{UP}/2026/11/ANAC_CyBE_Octubre_2026_Final.pdf"
+    assert f"{UP}/2026/11/ANAC_CyBE_Octubre_2026_Final.pdf" in emisiones
     assert f"{UP}/2026/11/ANAC_CyBE_Octubre_2026.pdf" in emisiones
     # the older forms stay probed
     assert f"{UP}/2026/09/Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf" in \
