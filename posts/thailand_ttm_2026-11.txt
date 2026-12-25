@@ -1,0 +1,9 @@
+🇹🇭 Thailand - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++12.0pp  BEV   (19.0% → 30.9%)
++0.2pp  PHEV  (3.0% → 3.2%)
++0.8pp  HEV   (22.4% → 23.2%)
+−13.0pp  ICE   (55.6% → 42.6%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2027-05.
