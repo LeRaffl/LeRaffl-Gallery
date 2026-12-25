@@ -1948,7 +1948,134 @@
           "latest_data_per": "2026-10"
         }
       }
+    },
+    {
+      "date": "2026-12-25",
+      "file": "2026-12-25.csv",
+      "basis": "calendar_year",
+      "groups": {
+        "world": {
+          "n_countries": 61,
+          "total_weight": 71340189,
+          "latest_data_per": "2026-12"
+        },
+        "western_europe": {
+          "n_countries": 9,
+          "total_weight": 8440304,
+          "latest_data_per": "2026-11"
+        },
+        "northern_europe": {
+          "n_countries": 5,
+          "total_weight": 783755,
+          "latest_data_per": "2026-11"
+        },
+        "southern_europe": {
+          "n_countries": 7,
+          "total_weight": 4260196,
+          "latest_data_per": "2026-11"
+        },
+        "eastern_europe": {
+          "n_countries": 14,
+          "total_weight": 1869959,
+          "latest_data_per": "2026-11"
+        },
+        "eu": {
+          "n_countries": 27,
+          "total_weight": 11456292,
+          "latest_data_per": "2026-11"
+        },
+        "g7": {
+          "n_countries": 7,
+          "total_weight": 28568362,
+          "latest_data_per": "2026-11"
+        },
+        "north_america": {
+          "n_countries": 2,
+          "total_weight": 17408907,
+          "latest_data_per": "2026-11"
+        },
+        "south_america": {
+          "n_countries": 8,
+          "total_weight": 4376353,
+          "latest_data_per": "2026-11"
+        },
+        "americas": {
+          "n_countries": 10,
+          "total_weight": 21785260,
+          "latest_data_per": "2026-11"
+        },
+        "asia": {
+          "n_countries": 13,
+          "total_weight": 32203324,
+          "latest_data_per": "2026-12"
+        },
+        "oceania": {
+          "n_countries": 2,
+          "total_weight": 1345280,
+          "latest_data_per": "2026-11"
+        },
+        "oil_exporters": {
+          "n_countries": 7,
+          "total_weight": 21356762,
+          "latest_data_per": "2026-11"
+        },
+        "oil_exporters_ex_usa": {
+          "n_countries": 6,
+          "total_weight": 5371435,
+          "latest_data_per": "2026-11"
+        },
+        "oil_importers": {
+          "n_countries": 54,
+          "total_weight": 49983427,
+          "latest_data_per": "2026-12"
+        },
+        "small_markets": {
+          "n_countries": 9,
+          "total_weight": 238723,
+          "latest_data_per": "2026-12"
+        },
+        "medium_markets": {
+          "n_countries": 39,
+          "total_weight": 11148670,
+          "latest_data_per": "2026-11"
+        },
+        "big_markets": {
+          "n_countries": 13,
+          "total_weight": 59952796,
+          "latest_data_per": "2026-11"
+        },
+        "country_germany": {
+          "n_countries": 1,
+          "total_weight": 2984438,
+          "latest_data_per": "2026-11"
+        },
+        "country_china": {
+          "n_countries": 1,
+          "total_weight": 18963000,
+          "latest_data_per": "2026-11"
+        },
+        "country_norway": {
+          "n_countries": 1,
+          "total_weight": 186779,
+          "latest_data_per": "2026-11"
+        },
+        "country_usa": {
+          "n_countries": 1,
+          "total_weight": 15985327,
+          "latest_data_per": "2026-11"
+        },
+        "country_japan": {
+          "n_countries": 1,
+          "total_weight": 2582403,
+          "latest_data_per": "2026-11"
+        },
+        "country_france": {
+          "n_countries": 1,
+          "total_weight": 1737514,
+          "latest_data_per": "2026-11"
+        }
+      }
     }
   ],
-  "updated": "2026-11-25"
+  "updated": "2026-12-25"
 }
