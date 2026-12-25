@@ -59,9 +59,13 @@ it, because the cron stops at month end (from the 16th to publication
 there are always such days). If no always-list CSV has an ACEA row for it, that
 release never landed (it came out after the window closed, it was never
 readable, or ACEA published none). The run then fails and names the month,
-so it gets dispatched by hand, or derived from the next year-to-date table
-when there is no release. That happened with July 2026: ACEA went straight
-to a Jan–Aug release, and the July rows were derived in #249.
+so it gets dispatched by hand. ACEA published no July 2026 release (it went
+straight to Jan–Aug), but UNRAE, its Italian member, has the July tables in
+a joint July/August PDF: dispatch year=2026 month=7 with that PDF as
+pdf_url. The parser picks the July pages and reads the Italian number
+format (_target_first, _english_numbers). Before that file was found, the
+July rows were derived from year-to-date differences (#249); ACEA revises
+earlier months, so six of them were off.
 
 Data source
 -----------
@@ -192,7 +196,7 @@ every powertrain, shares, period Jan–<target month>, source URL, embargo
 and retrieval date, PDF sha256, parser used). From those rows the EU month
 is derived into reference/acea_eu_monthly.csv: January = YTD(January),
 month m = YTD(m) − YTD(m−1), so a revision ACEA makes to earlier months
-lands in month m. With no release for m−1 (summer break, July 2026), m is
+lands in month m. With no year-to-date row for m−1 (summer break), m is
 its MONTHLY table and m−1 = YTD(m) − YTD(m−2) − m. The EU brief's HEV row
 in "Who gained, who lost" sums 24 of those months; nothing in data/ is
 derived from them and no country CSV is touched. Same units = byte-for-byte
@@ -585,6 +589,54 @@ def load_pdf_bytes(url_or_path: str) -> bytes:
 _INT_RE = re.compile(r"^-?\d{1,3}(?:,\d{3})*$")
 
 
+# "+43,8" / "-1.000,0" against ACEA's own "+43.8" / "-1,000.0". The percentage
+# columns tell the two formats apart on every page: a share always has exactly
+# one decimal, a thousands group always three digits.
+_PCT_COMMA_RE = re.compile(r"[+-]\d[\d.]*,\d(?!\d)")
+_PCT_POINT_RE = re.compile(r"[+-]\d[\d,]*\.\d(?!\d)")
+_NUMBER_RE = re.compile(r"(?<![\w.,])[+-]?\d[\d.,]*")
+
+
+def _english_numbers(text: str) -> str:
+    """Page text with ACEA's number format ("1,234" and "+5.6").
+
+    UNRAE republishes ACEA's tables with Italian numbers ("1.234", "+5,6").
+    That is the only place we know ACEA's July 2026 tables from, and the parsers
+    below would drop every count of 1,000 or more as a percentage. A page is
+    converted only when all its percentages use the comma; anything else is
+    returned unchanged."""
+    if not _PCT_COMMA_RE.search(text) or _PCT_POINT_RE.search(text):
+        return text
+    swap = str.maketrans(".,", ",.")
+    return _NUMBER_RE.sub(lambda m: m.group(0).translate(swap), text)
+
+
+def _page_month(text: str) -> str | None:
+    """"July 2026" from a MONTHLY page's "July July % change" and
+    "2026 2025 26/25" header lines."""
+    mm = re.search(r"\b([A-Z][a-z]+)\s+[A-Z][a-z]+\s+% change\b", text)
+    ym = re.search(r"\b(\d{4})\s+\d{4}\s+\d{2}/\d{2}\b", text)
+    return f"{mm.group(1)} {ym.group(1)}" if mm and ym else None
+
+
+def _page_ytd_label(text: str) -> str | None:
+    """"Jan-Jul" from a YEAR TO DATE page's header."""
+    m = re.search(r"\b(Jan(?:uary)?\s*-\s*[A-Z][a-z]+)\b", text)
+    return re.sub(r"\s+", "", m.group(1)) if m else None
+
+
+def _target_first(pages: list[str], month: str | None) -> list[str]:
+    """`pages` with those of `month` ("July 2026") first. UNRAE's file holds
+    two releases (August, then July), and the parsers take the first page
+    that fits; an ACEA release has one month, so its order stays."""
+    if not month:
+        return pages
+    name = month.split()[0]
+    ytd = (f"Jan-{name[:3]}", f"January-{name}")
+    return sorted(pages, key=lambda t: _page_month(t) != month
+                  and _page_ytd_label(t) not in ytd)
+
+
 def _parse_country_pairs(rest: str) -> list[tuple[int, int]] | None:
     """Read 7 (current_year, prior_year) integer pairs from one data line
     (everything after the country name).
@@ -704,7 +756,7 @@ def _parse_cell(s: str) -> tuple[int, int] | None:
     return ints[0], ints[1]
 
 
-def _parse_via_text(pdf, wanted: set[str]) -> tuple[dict[str, dict[str, tuple[int, int]]], str | None]:
+def _parse_via_text(pdf, wanted: set[str], month: str | None = None) -> tuple[dict[str, dict[str, tuple[int, int]]], str | None]:
     """Text-layer parser for April 2026+ Word-generated PDFs.
 
     extract_tables() returns nothing on these files because the cell
@@ -712,18 +764,14 @@ def _parse_via_text(pdf, wanted: set[str]) -> tuple[dict[str, dict[str, tuple[in
     single line carrying 14 integers (7 fuel sections × {current, prior});
     we tokenise via extract_text() and read off pairs in PDF column order.
     """
-    for page in pdf.pages:
-        text = page.extract_text() or ""
+    texts = [_english_numbers(p.extract_text() or "") for p in pdf.pages]
+    for text in _target_first(texts, month):
         if "BY MARKET AND POWER SOURCE" not in text:
             continue
         if "YEAR TO DATE" in text or "MONTHLY" not in text:
             continue  # YTD page — same country list but cumulative
 
-        # Period label from "April April % change" + "2026 2025 26/25".
-        mm = re.search(r"\b([A-Z][a-z]+)\s+[A-Z][a-z]+\s+% change\b", text)
-        ym = re.search(r"\b(\d{4})\s+\d{4}\s+\d{2}/\d{2}\b", text)
-        period_label = (f"{mm.group(1)} {ym.group(1)}"
-                        if mm and ym else None)
+        period_label = _page_month(text)
 
         countries: dict[str, dict[str, tuple[int, int]]] = {}
         for line in text.split("\n"):
@@ -811,6 +859,7 @@ def _parse_via_tables(pdf, wanted: set[str]) -> tuple[dict[str, dict[str, tuple[
 
 
 def parse_monthly_table(pdf_path: str, countries: list[str] | None = None,
+                        month: str | None = None,
                         ) -> tuple[dict[str, dict[str, tuple[int, int]]], str | None]:
     """Returns ({country: {fuel: (curr, prev)}}, period_label).
 
@@ -823,10 +872,12 @@ def parse_monthly_table(pdf_path: str, countries: list[str] | None = None,
 
     `countries` defaults to the countries this fetcher writes; a caller that
     only reads the release (fetch_switzerland.py --acea-check) names its own.
+    `month` ("July 2026") picks the page in a file that holds several releases;
+    the caller still checks the returned label.
     """
     wanted = set(countries or ALL_COUNTRIES)
     with pdfplumber.open(pdf_path) as pdf:
-        countries, period_label = _parse_via_text(pdf, wanted)
+        countries, period_label = _parse_via_text(pdf, wanted, month)
         if countries:
             return countries, period_label
 
@@ -853,18 +904,21 @@ def _eu_units(line: str) -> dict[str, int] | None:
     return {f: cur for f, (cur, _prev) in zip(PDF_FUEL_ORDER, pairs)}
 
 
-def _eu_from_pages(pages: list[str], out: dict, method: str) -> None:
-    for text in pages:
+def _eu_from_pages(pages: list[str], out: dict, method: str,
+                   month: str | None = None) -> None:
+    for text in _target_first(pages, month):
         if "BY MARKET AND POWER SOURCE" not in text:
             continue
+        text = _english_numbers(text)
         kind = ("ytd" if re.search(r"YEAR[- ]TO[- ]DATE", text)
                 else "month" if "MONTHLY" in text else None)
         if kind is None or out.get(kind):
             continue
-        label = None
-        if kind == "ytd":
-            m = re.search(r"\b(Jan(?:uary)?\s*-\s*[A-Z][a-z]+)\b", text)
-            label = re.sub(r"\s+", "", m.group(1)) if m else None
+        # The monthly row is only a cross-check: another month's is no use.
+        # A year-to-date row keeps its label, which update_eu_files() checks.
+        if kind == "month" and month and _page_month(text) not in (None, month):
+            continue
+        label = _page_ytd_label(text) if kind == "ytd" else None
         for line in text.split("\n"):
             units = _eu_units(line)
             if units is not None:
@@ -874,17 +928,19 @@ def _eu_from_pages(pages: list[str], out: dict, method: str) -> None:
                 break
 
 
-def parse_eu_rows(pdf_path: str) -> dict:
+def parse_eu_rows(pdf_path: str, month: str | None = None) -> dict:
     """The EUROPEAN UNION rows of a release: {"ytd": {fuel: units}, "month":
     {fuel: units}, "ytd_label": "Jan-Sep", "<kind>_method": how it was read}.
-    A kind that could not be read is missing, never guessed.
+    A kind that could not be read is missing, never guessed. `month` as in
+    parse_monthly_table().
 
     pdfplumber's text layer first. Some releases (March 2026) draw the
     year-to-date table as rotated glyphs that pdfplumber reads one character
     per line; poppler's `pdftotext -layout`, when installed, reads those."""
     out: dict = {}
     with pdfplumber.open(pdf_path) as pdf:
-        _eu_from_pages([p.extract_text() or "" for p in pdf.pages], out, "pdfplumber text")
+        _eu_from_pages([p.extract_text() or "" for p in pdf.pages], out, "pdfplumber text",
+                       month)
     if not (out.get("ytd") and out.get("month")):
         import shutil
         import subprocess
@@ -892,7 +948,7 @@ def parse_eu_rows(pdf_path: str) -> dict:
             res = subprocess.run(["pdftotext", "-layout", pdf_path, "-"],
                                  capture_output=True, text=True, check=False)
             if res.returncode == 0:
-                _eu_from_pages(res.stdout.split("\f"), out, "pdftotext -layout")
+                _eu_from_pages(res.stdout.split("\f"), out, "pdftotext -layout", month)
     return out
 
 
@@ -1001,8 +1057,8 @@ def eu_month_rows(ytd_rows: list[dict], period: str,
 
     January: its own year-to-date. Other months: YTD(m) − YTD(m−1), so a
     revision ACEA makes to earlier months of the year lands in month m.
-    When YTD(m−1) has no release (ACEA's summer break: no July 2026
-    release), month m is its own monthly table and m−1 is
+    When there is no YTD(m−1) row (ACEA's summer break: July 2026, until
+    UNRAE's copy was read), month m is its own monthly table and m−1 is
     YTD(m) − YTD(m−2) − month m. Nothing else is filled: no row rather
     than a guess. `table` (the release's MONTHLY row) is kept beside the
     derived figure as a cross-check."""
@@ -1080,7 +1136,7 @@ def update_eu_files(pdf_path: str, pdf_bytes: bytes, period: str, source_url: st
     today = today or date.today()
     y, m = map(int, period.split("-"))
     month_name = ENGLISH_MONTHS[m - 1]
-    eu = parse_eu_rows(pdf_path)
+    eu = parse_eu_rows(pdf_path, f"{month_name} {y}")
     print(f"EU rows {period}: year-to-date via {eu.get('ytd_method') or 'NOT FOUND'}, "
           f"monthly via {eu.get('month_method') or 'NOT FOUND'}")
     if not eu.get("ytd"):
@@ -1323,8 +1379,9 @@ def release_unavailable(err: Exception, data_dir: Path, target_period: str,
             sys.exit(f"ACEA's {missed} release never landed: no always-list CSV "
                      f"has an ACEA row for {missed}. Dispatch fetch-acea.yml "
                      f"with year/month set to it. If ACEA published no release "
-                     f"for that month (July 2026), derive it from the next "
-                     f"year-to-date table as in #249.")
+                     f"for that month (July 2026), look for UNRAE's copy of the "
+                     f"table (unrae.it, a joint July/August PDF) and pass it as "
+                     f"pdf_url.")
     print("PDF not available yet — will retry next scheduled run.")
     return 0
 
@@ -1429,7 +1486,8 @@ def main() -> int:
 
     try:
         parsed_all, period_label = parse_monthly_table(
-            str(tmp_pdf), ALL_COUNTRIES + HEV_MERGE_COUNTRIES)
+            str(tmp_pdf), ALL_COUNTRIES + HEV_MERGE_COUNTRIES,
+            f"{month_name} {target_year}")
     except PdfminerException as e:
         # For a download, load_pdf_bytes already checked the %PDF- header, so
         # this is a broken PDF, not a "not published yet" page.
@@ -1464,7 +1522,8 @@ def main() -> int:
     for country in ALL_COUNTRIES:
         if country not in parsed_all:
             continue
-        if update_country(data_dir, country, parsed_all[country], target_period, pdf_url):
+        if update_country(data_dir, country, parsed_all[country], target_period,
+                          args.source_url or pdf_url):
             changed.append(country)
 
     if "Finland" in parsed_all:
