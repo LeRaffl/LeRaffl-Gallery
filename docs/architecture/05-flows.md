@@ -358,7 +358,7 @@ sequenceDiagram
 
 ## Flow I — ANAC ingest
 
-Chile follows the same `fetch-<country>` pattern as Brazil, with one twist: ANAC publishes **two** PDFs per month and they don't appear at the same time. The cron runs daily from the 14th onward and the script self-throttles via the CSV's latest period — most invocations are a no-op.
+Chile follows the same `fetch-<country>` pattern as Brazil, with one twist: ANAC publishes **two** PDFs per month and they don't appear at the same time. The cron runs daily from the 14th onward and the script self-throttles via the months the CSV already holds — most invocations are a no-op, and a month missed earlier is fetched later (item 8 below).
 
 ```mermaid
 sequenceDiagram
@@ -369,8 +369,8 @@ sequenceDiagram
     participant Render as render-country.yml
 
     Cron->>Job: workflow_dispatch OR cron (daily 14–31, 08:00 UTC)
-    Job->>CSV: read latest period
-    alt Latest period ≥ target month
+    Job->>CSV: read the months it holds
+    alt No month missing up to the previous one
         Job-->>Cron: Exit cleanly (no-op)
     else Target month missing
         Job->>Site: GET /category/estudio-de-mercado/ (browser UA)
@@ -408,6 +408,10 @@ sequenceDiagram
 5. **`0.0` PETROL/DIESEL suppressed the TTM chart from 2025-09 on.** Chile's TTM (trailing-12-month) shares chart silently stopped rendering: `render_country` produced every other Chile chart but no `chile_ttm_shares_*.png`. Root cause is a data-shape inconsistency, not the renderer. ANAC publishes no petrol/diesel split — all combustion sits in `ICE` — so `PETROL`/`DIESEL` had always been left **empty**; but from the 2025-09 row `build_row` started writing `0.0` there. `compute_ttm_long` (R/data.R) skips a fuel column only when it is *entirely* NA; the new `0.0`s made PETROL/DIESEL no longer all-NA, so they were kept, and the **strict** rolling window (a bar needs all 12 trailing months non-NA to hit 100%) never found a complete window — PETROL/DIESEL only had values for the trailing ~11 months — so *every* row was dropped and the function returned `NULL`. The chart worked before 2025-09 precisely because those columns were fully blank and thus skipped. Fix (two parts): `build_row` now writes `PETROL`/`DIESEL` as `""` (matching the pre-2025-09 history and the "no split" semantics), and the 11 stray `0.0` rows (2025-09…2026-07) in `data/Chile.csv` were blanked. Simulating the strict-window logic confirms the flip: 0 kept rows → 128 kept rows (2015-12…2026-07). A `render-country` dispatch for Chile regenerates the chart. **General gotcha:** for a source with no split for a fuel column, leave the cell empty — never `0.0` — or the TTM chart drops the whole series.
 
 6. **Octubre-2026 `ANAC_CyBE_Octubre_2026_Final.pdf` — a third rename left the run green for days.** ANAC's Mercado PDF for October was online on 2026-11-06; the Cero y Bajas Emisiones report followed on 2026-11-26 (the Emisiones report normally trails Mercado by about three weeks) under a new name, `ANAC_CyBE_Octubre_2026_Final.pdf`, instead of `…Informe-Cero-y-Bajas-Emisiones-<Mes>-<Año>….pdf`. Neither the listing regex nor the canonical candidates matched it, so every run from the 27th logged `missing ['Cero y Bajas Emisiones']` and exited 0 — indistinguishable from "not published yet". Nothing wrong was written (the parsers read the October PDFs correctly: total 27,687, BEV 995, PHEV 670, HEV 1,229); October was merely missing. Fix: `report_patterns()` (one place for both filename patterns, optional `<MM>-` prefix, `_`/`-` separators, optional `_Final`, trailing digits/`_`), the new name first in `canonical_urls()`, and a loud half-found month in `discover_pdfs()`: Mercado without Emisiones (or the reverse) is a `::warning::` annotation — normally just the three-week lag — but a PDF for the same month that is listed and matches **neither** pattern fails the run with `::error::` and names the file, so the next rename shows up the day it happens. `scripts/test_fetch_chile.py` pins every filename seen so far.
+
+7. **Noviembre-2026 `Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf` — a fourth rename, this time loud, and a new table layout behind it.** The long title came back with `_` instead of `-`. The check added after item 6 failed the runs of 2026-12-22 and 2026-12-24 and named the file; nothing was written. `report_patterns()` now builds both patterns from the one thing that has never changed (title, month, year, in that order) and leaves prefix, separators and the ending open, for Mercado as well as for Emisiones; a new title still fails the run. Reading the file then failed on HEV: its tables put one cell on each line, and the total row of the monthly brand ranking was matched on a single line. `_parse_convencional_monthly()` now reads that row across line breaks and only trusts it when the vehicle segments add up to the grand total (49 + 1,160 + 31 = 1,240). BEV and PHEV were not affected.
+
+8. **A month missed until its last day was lost for good.** The fetcher only ever asked for the previous calendar month, and the cron ends with the month, so a month whose reports could not be read by then would never have been asked for again. `months_to_fetch()` now also returns any of the six months before that the CSV lacks, oldest first; an overdue month that still cannot be found is a `::warning::` and does not hold up the next one. A manual dispatch with a year and month, URLs or `force` still means exactly one month.
 
 ## Flow J — JADA ingest
 

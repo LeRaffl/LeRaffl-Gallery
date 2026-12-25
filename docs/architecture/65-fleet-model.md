@@ -164,6 +164,7 @@ sections:
   - The split of the combustion side between hybrid, petrol and diesel stays as it is today.
   - One turnover level per country, not per fuel. Countries that export young battery cars keep them in the projection.
   - Used cars that arrive are assumed to look like the fleet they arrive in.
+  - India's fleet is an estimate. Its last official count of registered cars is from March 2022, and later years add the new registrations. The Indian register hardly ever strikes a car off, so fewer cars are on the road than shown.
   - One survival-curve shape for every country and every drivetrain.
   - Consumption per kilometre is one fleet-average value per drivetrain for every country. This is the least well-founded input left.
   - Countries without mileage statistics of their own use a median of European countries. That includes China, India and Canada.
@@ -171,9 +172,9 @@ sections:
   - Energy and CO2 are calculated for passenger cars only. Vans, trucks and buses can be picked as a vehicle class where a country publishes their stock by fuel (Norway so far); for them the tab shows vehicles, with turnover observed the same way, but not yet energy.
 - heading: Where the numbers come from
   text:
-  - Every file is fetched or derived by a script and refreshed monthly. Nothing is typed in by hand.
+  - Most of it is fetched or derived by a script and refreshed monthly. The passenger-car stock of ten countries is still entered by hand from published figures — Austria, Canada, China, Denmark, Finland, Georgia, the Netherlands, New Zealand, Norway and the UK.
   list:
-  - Stock by drivetrain — national registers (Germany's KBA and others) and Eurostat, "Passenger cars by type of motor energy".
+  - Stock by drivetrain — national registers (Germany's KBA and others) and Eurostat, "Passenger cars by type of motor energy". For India, the road ministry's count of registered cars plus the gallery's own registration data.
   - Stock by age and new registrations since 1970 — Eurostat, "Passenger cars by age" and "New passenger cars".
   - New registrations and the fitted adoption curves — the gallery's own country data.
   - Kilometres driven by fuel — Eurostat, "Road traffic performance by age of vehicle, type of vehicle and motor energy"; Statistics Norway for Norway.

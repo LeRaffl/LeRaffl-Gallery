@@ -193,7 +193,7 @@ or the maintainer confirms them at build time.
 | **New Zealand** | Ministry of Transport / NZTA Waka Kotahi fleet statistics; open dataset on `data.govt.nz` (see `19-source-new-zealand.md`). | BEV, PHEV, HEV, petrol, diesel | 2015–2025 | **High** — open | Light passenger fleet. Cross-check the light/heavy cut against the reg variant. |
 | **Canada** | Statistics Canada. Reg uses cube **20-10-0025** (new regs). **Stock cube ⚠ verify** — 20-10-0025 is *registrations*, not parc; confirm a stock-by-fuel cube exists (else this stays estimate-flagged). | BEV, PHEV, HEV split | 2017–2024 | **Medium** — stock source unconfirmed | If no true stock cube, rows are derived/estimated → flag `estimated` in `notes`. Light vehicles; confirm M1 cut. |
 | **China** | CPCA / CAAM / MIIT / 公安部 (traffic-police NEV ownership releases); report-derived, no single clean table (cf. `24-source-china.md` for the reg CPCA scrape). | BEV, PHEV; HEV & ICE **not split** | 2017–2025 | **Medium** — multi-report | Current `HYBRID` column is actually **PHEV** (China NEV = BEV+PHEV) → migrate to `PHEV`, not `HEV`. Non-plug HEV + all ICE sit in `OTHERS` (aggregate) → flag. Scope = NEV定义; huge absolute base. |
-| **India** | VAHAN dashboard, MoRTH (`vahan.parivahan.gov.in`; see `33-expansion-candidates.md`). | BEV; petrol/diesel; **no PHEV/HEV** | 2018–2024 | **Medium** — coverage gaps | VAHAN historically **excludes some states** (e.g. Telangana, parts of MP) → under-counts stock; scope caveat in `notes`. Registered motor vehicles, M1 slice. |
+| **India** ✅ | Official count of registered cars (MoRTH, 31 March, last for 2022) moved to 31 December with the VAHAN registrations in `data/India.csv` — built, see §4e. | BEV, PHEV; **petrol, diesel, gas and HEV not split** (all in `OTHERS`) | 2017– (each complete year of `data/India.csv`) | **Medium** — estimated, cross-checked with the IEA | Registered cars, not cars on the road: the register hardly ever strikes one off. |
 | **Georgia** | ⚠ **source unconfirmed** — likely Geostat (National Statistics Office of Georgia) or a customs/used-import-derived series. | Combined hybrid | 2017–2025 | **Low** — provenance unclear | `combined_hybrid`; heavily used-import-driven fleet. **Disambiguate: `Georgia` the country, not the US state; full-name migration removes the `GE`/`DE` collision.** Confirm publisher before the next refresh. Eurostat's Georgia rows (reported by Geostat) are within 3–4 % of these BEV figures (§4c). |
 | **22 more countries** ✅ | **Eurostat `road_eqs_carpda`**, built — see §4c for the list, mapping and per-country caveats. | mostly BEV/PHEV/HEV/petrol/diesel | 2013–2025 | **High** for most, caveats per country | One source, one fetcher: `scripts/fetch_fleet_eurostat.py`. |
 
@@ -275,10 +275,8 @@ breakdown offered · time = all available years**. `✅` = confirmed identifier;
   BEV+PHEV) → map to `PHEV`, not `HEV`; non-plug HEV + all ICE stay aggregate in
   `OTHERS`. Report-derived → cite the specific release in `source`.
 
-- **India — VAHAN** `⚠`.
-  `vahan.parivahan.gov.in` dashboard → vehicle class = **Motor Car / LMV** ·
-  fuel = Electric(BEV), Petrol, Diesel, ... · state = **All India** · year.
-  Caveat: some states join VAHAN late → older totals under-count; note it.
+- **India** — nothing to download by hand: built from the repo's own registrations
+  and the ministry's last count (§4e).
 
 - **Georgia — publisher unconfirmed** `⚠`.
   Try Geostat (`geostat.ge`) transport statistics; failing that the series is
@@ -523,6 +521,47 @@ for 19 January 2027.
 
 ---
 
+## 4e · India — BUILT from the official count and our own registrations
+
+India publishes no yearly stock by fuel. Until 2026-12 `fleet_initial.csv` held
+seven round rows for it (2018–2024) without a source. They had 120,000 battery
+cars at the end of 2024, less than half of the 259,000 that `data/India.csv`
+registers from 2017 to 2024. `scripts/build_fleet_india.py`, a step of `refresh-fleet-data.yml`
+(monthly), now derives the rows:
+
+| Column | How |
+|---|---|
+| `TOTAL` | The road ministry's count of registered "cars, jeeps and taxis" on 31 March 2022, 49,051,000 (MoRTH Annual Report 2024-25, Appendix 11, provisional), moved to each 31 December with the registrations in `data/India.csv`: added for later years, taken off for earlier ones. |
+| `BEV`, `PHEV` | Registrations summed since 2017, the first year of the series. BEV starts from the 4,800 electric cars the IEA counts at the end of 2016. |
+| `OTHERS` | The rest in one figure, as for China. `PETROL`, `DIESEL`, `HEV` stay empty: no source splits the stock by fuel, and the registrations only cover cars since 2017. |
+
+**Why adding registrations is enough.** The Indian register hardly ever strikes a
+car off. Counting back from March 2022 with new registrations alone gives
+33.67 million cars in March 2017; the ministry counted 33.69 million. In between
+the two stay within 1.5 %, except March 2019 (4.4 %), a year the ministry's own
+series makes up for with a jump of 5.2 million in the next.
+
+**What follows from that.** The figure is cars *registered*. How many of them are
+still driven is not published, so the fleet on the road, its fuel and its
+emissions are lower than shown, and the battery share is somewhat higher. The
+observed net attrition in §7.1 is 0.0 %: a statement about the register, as for
+Türkiye. The Fleet tab says so under the country picker (`FLEET_STOCK_NOTES` in
+`index.html`), and every row is marked `estimated` in `notes`.
+
+**Cross-check.** Every run compares the electric cars with the IEA's stock series
+(Global EV Outlook, via Our World in Data). They were 10 % (2024) and 12 % (2025)
+apart in 2026-12. More than 30 % in the latest common year stops the step and
+writes nothing; an unreachable table only warns.
+
+**Maintenance.** A new year appears by itself once `data/India.csv` holds its
+twelve months, and revised months are picked up. When the ministry publishes a
+newer count, add it to `OFFICIAL` in the script. Its reports are PDFs under
+unpredictable names, so that one number stays a manual step; a newer count
+replaces years of added registrations but, on the evidence above, moves the
+result by very little.
+
+---
+
 ## 5 · Status & what's next
 
 **Done (the Germany pilot):**
@@ -645,7 +684,7 @@ wrong in ways that were visible in the default chart:
 
 | File | Kind | Written by | Holds |
 |---|---|---|---|
-| `fleet/fleet_initial.csv` | source of truth | `fetch_fleet_germany.py`, `fetch_fleet_eurostat.py`, curated | stock by fuel |
+| `fleet/fleet_initial.csv` | source of truth | `fetch_fleet_germany.py`, `fetch_fleet_eurostat.py`, `fetch_fleet_norway.py`, `build_fleet_india.py`, curated | stock by fuel |
 | `fleet/fleet_age.csv` | fetched | `fetch_fleet_age.py` | stock by age band (Eurostat `road_eqs_carage`, 2013–) |
 | `fleet/registrations_history.csv` | fetched | `fetch_fleet_age.py` | all new passenger cars per year (Eurostat `road_eqr_carmot`, 1970–) |
 | `fleet/mileage.csv` | fetched | `fetch_fleet_mileage.py` | total km by fuel (Eurostat `road_tf_vehage` / `road_tf_veh`; SSB 12577 for Norway) |
@@ -693,7 +732,8 @@ with at least three of them. It is a **net** figure and it describes the
   of young used cars are high (Luxembourg 9.1 %, Belgium 6.1 %, Germany 5.1 %),
   importers low or negative (Lithuania −0.9 %, Romania −2.0 %, New Zealand
   1.1 %);
-- registries that rarely deregister (Finland 1.2 %, Türkiye 0.0 %) show low
+- registries that rarely deregister (Finland 1.2 %, Türkiye 0.0 %, India 0.0 %,
+  the last by construction since its rows are carried forward, §4e) show low
   values that say more about the register than about the cars. The calibration
   reproduces them on purpose: the projection continues the *published* series.
 - it also inherits any scope difference between a country's stock and
@@ -705,7 +745,7 @@ with at least three of them. It is a **net** figure and it describes the
 used by the model.** It shows what a single rate hides — Germany loses 12 % of
 its battery cars a year (young used BEVs exported), the Netherlands 16 % of its
 diesels — and it is what a later per-category calibration would start from.
-Values beyond ±50 % (India's BEV row) are a scope mismatch and are left out. Where the stock keeps hybrids inside petrol (no HEV
+Values beyond ±50 % are a scope mismatch and are left out. Where the stock keeps hybrids inside petrol (no HEV
 column, e.g. the Netherlands, Finland) the petrol row is compared with petrol
 + HEV registrations, the same scope.
 
@@ -758,7 +798,9 @@ share. The boxes then set how categories differ; the country's record sets the
 level. Bounds: the survival model is never asked for less than 1 % or more than
 15 % a year. Below 1 % — which no survival curve can produce — the model retires
 1 % and books the difference as **net used imports**, arriving each year in the
-current fleet's own mix and age structure. The line under the switch states the
+current fleet's own mix and age structure. For a register that hardly ever
+strikes a car off (Türkiye, India) the same term stands for cars that stay
+registered. The line under the switch states the
 figure for every selected country.
 
 **Weibull shape** — default **2.5**, fitted. `scripts/fit_fleet_survival.py`
@@ -854,7 +896,8 @@ that needs charging points per country and year, which the repo does not hold.
   a yearly stock refresh. A rate that moved by more than a point is a data
   question (a scope change, a revised stock year), not a model question.
 - `refresh-fleet-data.yml` (monthly, the 9th) re-fetches every open-API input
-  — stock by fuel (`fetch_fleet_eurostat.py`), stock by age and the registration
+  — stock by fuel (`fetch_fleet_eurostat.py`), India's derived rows
+  (`build_fleet_india.py`, §4e), stock by age and the registration
   history (`fetch_fleet_age.py`), vehicle-km by fuel (`fetch_fleet_mileage.py`:
   Eurostat and SSB), the grid
   (`fetch_grid_mix.py`) — then rebuilds the calibration and the survival fit and
