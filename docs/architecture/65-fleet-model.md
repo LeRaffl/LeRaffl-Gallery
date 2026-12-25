@@ -172,7 +172,7 @@ sections:
   - Energy and CO2 are calculated for passenger cars only. Vans, trucks and buses can be picked as a vehicle class where a country publishes their stock by fuel (Norway so far); for them the tab shows vehicles, with turnover observed the same way, but not yet energy.
 - heading: Where the numbers come from
   text:
-  - Most of it is fetched or derived by a script and refreshed monthly. The passenger-car stock of ten countries is still entered by hand from published figures — Austria, Canada, China, Denmark, Finland, Georgia, the Netherlands, New Zealand, Norway and the UK.
+  - Most of it is fetched or derived by a script and refreshed monthly. The passenger-car stock of five countries is still entered by hand from published figures — Canada, China, Georgia, New Zealand and the UK. For Denmark and Austria the years up to 2025 were entered by hand; later ones are added by a script.
   list:
   - Stock by drivetrain — national registers (Germany's KBA and others) and Eurostat, "Passenger cars by type of motor energy". For India, the road ministry's count of registered cars plus the gallery's own registration data.
   - Stock by age and new registrations since 1970 — Eurostat, "Passenger cars by age" and "New passenger cars".

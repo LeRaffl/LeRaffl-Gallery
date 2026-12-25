@@ -6,7 +6,10 @@ name: Refresh fleet data
 # step is idempotent (unchanged source -> unchanged file -> no commit).
 #
 #   fleet/fleet_initial.csv            stock by fuel, 22 countries   Eurostat road_eqs_carpda
-#                                      vans / trucks / buses, Norway SSB 11823
+#                                      cars / vans / trucks / buses, Norway SSB 11823
+#                                      cars, Finland                 StatFin 11ie
+#                                      cars, Netherlands             CBS 86402NED
+#                                      cars, Denmark and Austria    fleet_stock_periodic.csv, December (derived)
 #                                      cars, India                   data/India.csv + official count (derived)
 #   fleet/fleet_age.csv                stock by age band             Eurostat road_eqs_carage
 #   fleet/registrations_history.csv    new cars per year from 1970   Eurostat road_eqr_carmot
@@ -59,10 +62,26 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_fleet_eurostat.py
 
-      - name: Stock of vans, trucks and buses (Norway, SSB)
+      - name: Stock of cars, vans, trucks and buses (Norway, SSB)
         id: norway
         continue-on-error: true
         run: python3 scripts/fetch_fleet_norway.py
+
+      - name: Stock of cars (Finland, StatFin)
+        id: finland
+        continue-on-error: true
+        run: python3 scripts/fetch_fleet_finland.py
+
+      - name: Stock of cars (Netherlands, CBS)
+        id: netherlands
+        continue-on-error: true
+        run: python3 scripts/fetch_fleet_netherlands.py
+
+      # The December stock fetch-fleet-periodic.yml already keeps; no network.
+      - name: Year-end stock of Denmark and Austria (monthly stock)
+        id: yearend
+        continue-on-error: true
+        run: python3 scripts/build_fleet_yearend.py
 
       # Derived from data/India.csv, so it only needs the network for the
       # cross-check with the IEA; a failed check writes nothing.
@@ -104,13 +123,16 @@ jobs:
           pull: '--rebase --autostash'
 
       - name: Fail the run if a source could not be fetched
-        if: ${{ steps.stock.outcome == 'failure' || steps.norway.outcome == 'failure' || steps.india.outcome == 'failure' || steps.age.outcome == 'failure' || steps.mileage.outcome == 'failure' || steps.grid.outcome == 'failure' }}
+        if: ${{ steps.stock.outcome == 'failure' || steps.norway.outcome == 'failure' || steps.finland.outcome == 'failure' || steps.netherlands.outcome == 'failure' || steps.yearend.outcome == 'failure' || steps.india.outcome == 'failure' || steps.age.outcome == 'failure' || steps.mileage.outcome == 'failure' || steps.grid.outcome == 'failure' }}
         run: |
-          echo "::error::at least one fleet source could not be fetched (stock=$STOCK norway=$NORWAY india=$INDIA age=$AGE mileage=$MILEAGE grid=$GRID)"
+          echo "::error::at least one fleet source could not be fetched (stock=$STOCK norway=$NORWAY finland=$FINLAND netherlands=$NETHERLANDS yearend=$YEAREND india=$INDIA age=$AGE mileage=$MILEAGE grid=$GRID)"
           exit 1
         env:
           STOCK: ${{ steps.stock.outcome }}
           NORWAY: ${{ steps.norway.outcome }}
+          FINLAND: ${{ steps.finland.outcome }}
+          NETHERLANDS: ${{ steps.netherlands.outcome }}
+          YEAREND: ${{ steps.yearend.outcome }}
           INDIA: ${{ steps.india.outcome }}
           AGE: ${{ steps.age.outcome }}
           MILEAGE: ${{ steps.mileage.outcome }}

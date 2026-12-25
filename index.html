@@ -16000,11 +16000,14 @@ function fleetDisplayName(name){ return name === 'United Kingdom' ? 'UK' : name;
 
 /* What a reader must know about a country's passenger-car stock before reading
    the chart, shown under the picker while that country is selected. India:
-   scripts/build_fleet_india.py. */
+   scripts/build_fleet_india.py, Finland: scripts/fetch_fleet_finland.py. */
 const FLEET_STOCK_NOTES = {
   India: () => bevTr(
     '<b>India:</b> estimated. The last official count is from March 2022; newer years add the new registrations. It counts registered cars, including those no longer driven. Petrol, diesel, gas and hybrid cars are all in Other, because India publishes no fleet by fuel.',
-    '<b>India:</b> geschätzt. Die letzte amtliche Zählung ist vom März 2022, für neuere Jahre kommen die Neuzulassungen dazu. Gezählt werden zugelassene Autos, auch wenn sie nicht mehr fahren. Benziner, Diesel, Gasautos und Hybride stehen zusammen unter Sonstige, weil Indien keinen Bestand nach Kraftstoff veröffentlicht.')
+    '<b>India:</b> geschätzt. Die letzte amtliche Zählung ist vom März 2022, für neuere Jahre kommen die Neuzulassungen dazu. Gezählt werden zugelassene Autos, auch wenn sie nicht mehr fahren. Benziner, Diesel, Gasautos und Hybride stehen zusammen unter Sonstige, weil Indien keinen Bestand nach Kraftstoff veröffentlicht.'),
+  Finland: () => bevTr(
+    '<b>Finland:</b> counts every registered car. At the end of 2025, 1.1 million of the 3.8 million were off the road, almost all of them petrol or diesel. Among the cars in traffic, 6.1% were battery cars instead of 4.5%.',
+    '<b>Finland:</b> gezählt werden alle zugelassenen Autos. Ende 2025 waren 1.1 von 3.8 Millionen nicht in Betrieb, fast alle mit Benzin- oder Dieselmotor. Von den Autos in Betrieb waren 6.1% E-Autos statt 4.5%.')
 };
 
 function updateFleetUsedNote(){
