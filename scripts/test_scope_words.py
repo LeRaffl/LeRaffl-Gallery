@@ -49,4 +49,19 @@ for country in ("Albania", "Georgia", "USA"):
         if country in sw.FIRST_REG:
             check(f"{country} {name}: no 'new registrations'", not any(p in html for p in sw._REGISTRATIONS))
 
+# Segment briefs: the variant's vehicle replaces the car.
+check("segment: buses", sw.apply_variant(head, "Buses") == "About 1 in 8 new buses is battery electric.")
+check("segment: one truck", sw.apply_variant("Almost every new car is battery electric", "HDV")
+      == "Almost every new truck is battery electric")
+check("segment: all-vehicle source still names the vehicle",
+      sw.apply_variant(head, "Buses", "Chile") == "About 1 in 8 new buses is battery electric.")
+check("segment: after the all-vehicle swap",
+      sw.apply_variant(sw.apply(head, "Chile"), "Buses", "Chile") == "About 1 in 8 new buses is battery electric.")
+check("segment: after the first-registration swap",
+      sw.apply_variant(sw.apply(head, "Georgia"), "Vans", "Georgia")
+      == "About 1 in 8 newly registered vans is battery electric.")
+check("segment: first registrations kept",
+      sw.apply_variant(head, "Vans", "Georgia") == "About 1 in 8 newly registered vans is battery electric.")
+check("segment: buyer subsets get none", not sw.segment_variant("Private") and not sw.segment_variant("Whole"))
+
 sys.exit(1 if fails else 0)
