@@ -2030,6 +2030,84 @@ def build_flyer_page(fm: dict, params: dict, peers: list | None = None,
     return scope_words.apply(html, country)
 
 
+def segment_fm(fm: dict, variant: str) -> dict:
+    """The front-matter of a segment brief: the country's, pointed at one
+    vehicle-class variant (sources/flyer/<slug>-<variant>.html)."""
+    fm = apply_group_defaults(fm)
+    out = dict(fm)
+    one, many, label = scope_words.VARIANT_NOUNS[variant]
+    out["variant"] = variant
+    out["page_slug"] = fm.get("slug", "")
+    out["slug"] = segment_slug(fm.get("slug", ""), variant)
+    out["data_file"] = variant_file(fm, variant)
+    out["kicker"] = f"Segment brief · {label}"
+    # The country's scope note describes Whole; the variant's own note wins.
+    out["scope_note"] = (fm.get("variant_notes") or {}).get(variant) or ""
+    # Regions and reference markets are Whole figures: not comparable here.
+    out["compare_highlights"] = []
+    return out
+
+
+def segment_slug(slug: str, variant: str) -> str:
+    return f"{slug}-{mc.band_slug(variant).replace('_', '-')}"
+
+
+def segment_variants(fm: dict) -> list[str]:
+    """Vehicle-class variants of a country that hold a 12-month window."""
+    out = []
+    for v in fm.get("variants") or []:
+        if not scope_words.segment_variant(v):
+            continue
+        rows = mc.series_rows(variant_file(fm, v), v)
+        if mc.ttm_window(rows):
+            out.append(v)
+    return out
+
+
+def segment_peers(entries, params: dict, variant: str, level: float | None = None):
+    """(country, 12-month BEV share) or, with `level`, (country, fitted year)
+    for every country holding this variant: the segment brief's comparison."""
+    out = []
+    for fm, _ in entries:
+        fm = apply_group_defaults(fm)
+        if variant not in (fm.get("variants") or []):
+            continue
+        country = fm.get("country", "")
+        if level is None:
+            window = mc.ttm_window(mc.series_rows(variant_file(fm, variant), variant))
+            if window:
+                out.append((country, window["share"]))
+        else:
+            state = mc.model_state(params.get((country, variant)),
+                                   mc.load_bands(country, variant))
+            year = flyer.year_at(state, level)
+            if year is not None:
+                out.append((country, year))
+    return out
+
+
+def build_segment_page(fm: dict, variant: str, params: dict, peers: list | None = None,
+                       peer_years: list | None = None,
+                       peer_years_80: list | None = None) -> str:
+    """The one-page brief of one vehicle class, same layout as the country's."""
+    sfm = segment_fm(fm, variant)
+    country = sfm.get("country", "Unknown")
+    param = params.get((country, variant)) or {}
+    rows = mc.series_rows(sfm["data_file"], variant)
+    bands = mc.load_bands(country, variant)
+    shift = mc.powertrain_shift(rows, sfm.get("hev_split") is True)
+    figures = mc.key_figures(rows, shift, param,
+                             mc.read_keyed("weights.csv").get((country, variant)))
+    html = flyer.build_flyer(sfm, rows, shift, figures, mc.model_state(param, bands),
+                             bands, "../../assets/theme.css", peers, market=None,
+                             peer_years=peer_years, peer_years_80=peer_years_80)
+    ring = [{"slug": fm.get("slug", ""), "label": "Cars"}] + [
+        {"slug": segment_slug(fm.get("slug", ""), v), "label": scope_words.VARIANT_NOUNS[v][2]}
+        for v in segment_variants(fm)]
+    html = flyer.with_nav(html, flyer.segment_nav(ring, sfm["slug"]))
+    return scope_words.apply_variant(html, variant, country)
+
+
 def build_social_page(fm: dict, params: dict, peers: list | None = None,
                       weak_curve: bool = False) -> str:
     """The 1080x1350 social card, from the same figures as the brief."""
@@ -3106,6 +3184,21 @@ def main() -> int:
             "market": market_summary(fm),
             "is_stub": is_stub,
         })
+
+    # Segment briefs: one per vehicle-class variant (buses, trucks, ...),
+    # compared with the countries that hold the same variant.
+    segment_cache: dict[str, tuple] = {}
+    for fm, is_stub in entries:
+        for variant in segment_variants(fm):
+            if variant not in segment_cache:
+                segment_cache[variant] = (
+                    segment_peers(entries, params, variant),
+                    segment_peers(entries, params, variant, 0.5),
+                    segment_peers(entries, params, variant, 0.8))
+            v_peers, v_years, v_years_80 = segment_cache[variant]
+            (OUT_DIR / "flyer" / f"{segment_slug(fm['slug'], variant)}.html").write_text(
+                build_segment_page(fm, variant, params, v_peers, v_years, v_years_80),
+                encoding="utf-8")
 
     region_items = build_regions(peers, peer_years, peer_years_80)
     brief_items = [flyer_summary(fm, params) for fm, _ in entries]

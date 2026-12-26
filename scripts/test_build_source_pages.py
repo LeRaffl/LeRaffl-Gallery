@@ -714,3 +714,45 @@ if __name__ == "__main__":
         fn()
         print(f"ok  {name}")
     print(f"{len(tests)} tests passed")
+
+
+# --- segment briefs (one vehicle class of a country) ------------------------
+
+def test_segment_slug_and_variants():
+    assert bsp.segment_slug("thailand", "3-Wheelers") == "thailand-3-wheelers"
+    assert bsp.segment_slug("thailand", "HDV") == "thailand-hdv"
+    fm = {"variants": ["Whole", "Private", "Industry", "Used"], "data_file": "data/X.csv"}
+    assert bsp.segment_variants(fm) == []      # buyer subsets are still cars
+
+
+def _thailand():
+    entries, _ = bsp.collect_entries()
+    return entries, next(f for f, _ in entries if f.get("country") == "Thailand")
+
+
+def test_segment_brief_speaks_of_its_vehicle_and_links_the_country_page():
+    entries, fm = _thailand()
+    if "Buses" not in bsp.segment_variants(fm):
+        return
+    params = bsp.load_params()
+    html = bsp.build_segment_page(fm, "Buses", params,
+                                  bsp.segment_peers(entries, params, "Buses"))
+    text = re.sub(r"(?s)<(script|style)\b.*?</\1>", "", html)
+    text = re.sub(r"<[^>]+>", " ", text)
+    assert "Segment brief · Buses" in text
+    assert re.search(r"\bnew buses\b", text)
+    assert not re.search(r"\bnew cars?\b", text)
+    assert "countries in the Gallery with bus figures" in text
+    assert 'href="../thailand.html"' in html            # sources page: the country's
+    assert "sources/flyer/thailand-buses.html" in html  # QR: this brief
+    assert 'href="thailand.html">Cars</a>' in html      # ring back to the car brief
+    assert 'aria-current="page">Buses<' in html
+    assert flyer.NAV_SLOT not in html
+
+
+def test_segment_peers_only_hold_the_variant():
+    entries, fm = _thailand()
+    params = bsp.load_params()
+    peers = dict(bsp.segment_peers(entries, params, "HDV"))
+    holders = {f.get("country") for f, _ in entries if "HDV" in (f.get("variants") or [])}
+    assert set(peers) <= holders and "Thailand" in peers

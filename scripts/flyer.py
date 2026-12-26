@@ -970,6 +970,10 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                 weak_curve: bool = False) -> str:
     country = fm.get("country", "")
     slug = fm.get("slug", "")
+    # A segment brief (buses, trucks, ...) has its own slug but shares the
+    # country's sources page; page_slug is that page.
+    page_slug = fm.get("page_slug") or slug
+    variant = fm.get("variant") or "Whole"
     hev_full = fm.get("hev_split") is True
     head, follow = verdict(country, figures, shift)
     through = mc.period_label(rows[-1]["period"], long=True) if rows else ""
@@ -1060,7 +1064,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
 
     source = (fm.get("source_name") or "").split("—")[0].strip()
     brand_src = mstr.brand_source(fm, market)
-    url = f"{mc.SITE}/sources/{slug}.html"
+    url = f"{mc.SITE}/sources/{page_slug}.html"
     flyer_url = f"{mc.SITE}/sources/flyer/{slug}.html"
     if fm.get("region"):
         url = flyer_url = f"{mc.SITE}/sources/flyer/{slug}.html"
@@ -1070,7 +1074,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
         method = '<p>Scopes differ between countries.</p>'
         qr_cap = 'Current edition<br>and all countries'
     else:
-        scope = _clip(mc.footnote(country) or fm.get("scope_note") or "", 140)
+        scope = _clip(mc.footnote(country, variant) or fm.get("scope_note") or "", 140)
         source_line = f'<p><b>Source:</b> {esc(source)}.'
         if brand_src:
             source_line += f' Brands: {esc(brand_src)}.'
@@ -1078,7 +1082,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
             source_line += f' {esc(scope)}'
         source_line += '</p>'
         method = ('<p>Scopes differ between countries. Method and every number: '
-                  f'<a class="nw" href="../{esc(slug)}.html">{esc(url.replace("https://", ""))}</a></p>')
+                  f'<a class="nw" href="../{esc(page_slug)}.html">{esc(url.replace("https://", ""))}</a></p>')
         qr_cap = 'Current edition<br>and all countries'
     foot = (
         '<footer class="fl-foot"><div class="fl-foot-text">'
@@ -1109,14 +1113,15 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                             peer_years_80=peer_years_80,
                             own_year_80=year_at_80(curve_state))
 
-    kicker = ("Region brief · the shift to battery-electric cars"
-              if fm.get("region") else
-              "Country brief · the shift to battery-electric cars")
+    kicker = fm.get("kicker") or (
+        "Region brief · the shift to battery-electric cars"
+        if fm.get("region") else
+        "Country brief · the shift to battery-electric cars")
     return FLYER_TEMPLATE.format(
         country=esc(country), theme_href=theme_href, css=FLYER_CSS, flag=flag,
         through=esc(through), head=esc(head), follow=esc(follow), hero=hero,
         loc=loc, two=two, market=market_html,
-        curve=curve, foot=foot, compare=compare, slug=esc(slug),
+        curve=curve, foot=foot, compare=compare, slug=esc(slug), page_slug=esc(page_slug),
         kicker=esc(kicker), w=SHEET_W, h=SHEET_H)
 
 
@@ -1339,7 +1344,7 @@ FLYER_TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="fl-bar"><a href="./">← All country briefs</a>
-  <a href="../{slug}.html">{country}: sources and method</a>
+  <a href="../{page_slug}.html">{country}: sources and method</a>
   <!--fl-nav-->
   <div class="fl-exports">
   <button type="button" class="fl-pdf" onclick="window.print()">Save as PDF</button>
@@ -1446,6 +1451,20 @@ def nav_html(prev: dict, nxt: dict, pos: int, total: int, kind: str = "Country")
               'var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;'
               'var a=document.querySelector(e.key==="ArrowLeft"?".fl-nav-prev":e.key==="ArrowRight"?".fl-nav-next":null);'
               'if(a){e.preventDefault();location.href=a.href;}});</script>')
+
+
+def segment_nav(items: list[dict], current: str) -> str:
+    """Links between a country's brief and its segment briefs (buses,
+    trucks, ...): `items` = [{"slug", "label"}], the current one unlinked.
+    Hidden in print like the previous / next bar."""
+    parts = []
+    for it in items:
+        label = esc(it["label"])
+        if it["slug"] == current:
+            parts.append(f'<span class="fl-nav-pos" aria-current="page">{label}</span>')
+        else:
+            parts.append(f'<a href="{esc(it["slug"])}.html">{label}</a>')
+    return '<nav class="fl-nav" aria-label="This country\'s briefs">' + "".join(parts) + "</nav>"
 
 
 def with_nav(html: str, nav: str) -> str:
