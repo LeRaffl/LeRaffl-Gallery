@@ -2088,9 +2088,13 @@ def segment_peers(entries, params: dict, variant: str, level: float | None = Non
 
 def build_segment_page(fm: dict, variant: str, params: dict, peers: list | None = None,
                        peer_years: list | None = None,
-                       peer_years_80: list | None = None) -> str:
-    """The one-page brief of one vehicle class, same layout as the country's."""
+                       peer_years_80: list | None = None,
+                       qr_slug: str | None = None) -> str:
+    """The one-page brief of one vehicle class, same layout as the country's.
+    `qr_slug`: point the QR code at another brief (e.g. the live car brief)."""
     sfm = segment_fm(fm, variant)
+    if qr_slug:
+        sfm["qr_slug"] = qr_slug
     country = sfm.get("country", "Unknown")
     param = params.get((country, variant)) or {}
     rows = mc.series_rows(sfm["data_file"], variant)

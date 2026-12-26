@@ -1065,7 +1065,9 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
     source = (fm.get("source_name") or "").split("—")[0].strip()
     brand_src = mstr.brand_source(fm, market)
     url = f"{mc.SITE}/sources/{page_slug}.html"
-    flyer_url = f"{mc.SITE}/sources/flyer/{slug}.html"
+    # qr_slug: a segment brief exported before its page is published points
+    # its QR code at a brief that is live (export_post_kit --qr-car-brief).
+    flyer_url = f"{mc.SITE}/sources/flyer/{fm.get('qr_slug') or slug}.html"
     if fm.get("region"):
         url = flyer_url = f"{mc.SITE}/sources/flyer/{slug}.html"
         source_line = (

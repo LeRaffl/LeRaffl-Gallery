@@ -173,8 +173,9 @@ def export_segment(args) -> int:
     FLYER_DIR.mkdir(parents=True, exist_ok=True)
     html = FLYER_DIR / f".kit_{seg}_brief.html"
     try:
-        html.write_text(bsp.build_segment_page(fm, variant, params, peers, years_50, years_80),
-                        encoding="utf-8")
+        html.write_text(bsp.build_segment_page(
+            fm, variant, params, peers, years_50, years_80,
+            qr_slug=fm["slug"] if args.qr_car_brief else None), encoding="utf-8")
         pdf = out / f"{seg}_brief.pdf"
         print_pdf(chrome, html, pdf)
         png = out / f"{seg}_brief_a4.png"
@@ -209,6 +210,7 @@ def export_segment(args) -> int:
         "files": {"brief": png.name, "brief_pdf": pdf.name},
         "rank": rank,
         "brief_url": f"{mc.SITE}/sources/flyer/{seg}.html",
+        "qr_url": f"{mc.SITE}/sources/flyer/{fm['slug'] if args.qr_car_brief else seg}.html",
         "generated": mc.generated_line(last) if last else None,
     }
     (out / f"{seg}_kit.json").write_text(json.dumps(kit, indent=2, ensure_ascii=False) + "\n",
@@ -229,6 +231,9 @@ def main() -> int:
                     help="draw the dashed preliminary fit on the social card and brief when the fit is not stable")
     ap.add_argument("--variant", help="vehicle class (HDV, Buses, 3-Wheelers, Vans, ...): "
                                       "export only its segment brief")
+    ap.add_argument("--qr-car-brief", action="store_true",
+                    help="with --variant: QR code to the country's car brief "
+                         "(for a segment brief whose page is not published yet)")
     args = ap.parse_args()
     if args.variant:
         return export_segment(args)
