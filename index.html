@@ -2747,6 +2747,8 @@ a:focus-visible{
  padding:6px 15px;font-weight:700;font-size:13px;cursor:pointer}
 .fsub.is-on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .fsub-hint{font-size:11.5px;color:var(--muted);margin-left:6px}
+.fleet-share{margin-left:auto;padding:7px 12px;font-size:13px}
+@media (max-width:600px){.fsub-hint{order:1;margin-left:0}.fleet-share{margin-left:0}}
 .fm-proj{color:var(--muted);font-style:italic}
 @media(max-width:760px){#fleetMilesMount tbody tr{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 .fe-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
@@ -5621,6 +5623,7 @@ const VIEW_START_YEAR = 2015;
         <p class="chart-empty" id="builderEmpty" role="status" hidden></p>
         <div data-theme="light" id="builderPlot"></div>
         <button class="btn chart-dl" onclick="downloadPlotlyChart('builderPlot','builder_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
+      <button type="button" class="btn chart-dl" data-share-tab="builder" data-de="Link kopieren">Copy link</button>
       </div>
       <div id="builderDebug" class="small" style="margin-top:10px;opacity:.85"></div>
 
@@ -5755,6 +5758,7 @@ const VIEW_START_YEAR = 2015;
     <div class="card builder-card">
       <div data-theme="light" id="comparePlot"></div>
       <button class="btn chart-dl" onclick="downloadPlotlyChart('comparePlot','compare_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
+      <button type="button" class="btn chart-dl" data-share-tab="compare" data-de="Link kopieren">Copy link</button>
     </div>
     <div id="compareDebug" class="small" style="margin-top:10px;opacity:.85"></div>
   </div>
@@ -5820,6 +5824,7 @@ const VIEW_START_YEAR = 2015;
       <div class="rd-actions">
         <button class="btn" id="rdDlPng">↓ PNG</button>
         <button class="btn" id="rdDlCsv" aria-describedby="rdCsvHint">↓ CSV</button>
+        <button type="button" class="btn" data-share-tab="rawdata" data-de="Link kopieren">Copy link</button>
         <button class="btn" id="rdQrBtn">QR: on</button>
         <span style="color:var(--muted-2);font-size:12px;font-family:ui-monospace,monospace" id="rdStamp"></span>
       </div>
@@ -5916,6 +5921,7 @@ const VIEW_START_YEAR = 2015;
   <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
   <button class="fsub" data-view="miles" data-de="10% und 15% elektrisch">10% and 15% electric</button>
   <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
+  <button type="button" class="btn fleet-share" data-share-tab="fleet" data-de="Link kopieren">Copy link</button>
 </div>
 <div id="fleetPlotWrap">
   <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
@@ -6403,6 +6409,8 @@ const VIEW_START_YEAR = 2015;
 <script>
 // Generic trailing-edge debounce. Used to throttle expensive recomputes
 // (Plotly redraws, full-list DOM scans) when an input fires on every keystroke.
+// tab -> function giving the link to its current chart (see shareableTab)
+const SHARE_LINKS = {};
 function debounce(fn, ms = 150){
   let t;
   return function(...args){
@@ -7574,6 +7582,7 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
   // A search takes options out of the list, not out of the selection: without
   // this, Norway left the chart as soon as you searched for Germany to add it.
   Object.defineProperty(sel, 'selectedOptions', { get: () => sel.poolOptions().filter(o => o.selected) });
+  sel.updateCount = updateCount;
   sel.poolOptions = () => search.value.trim() ? optionPool : [...sel.options];
   // For code that sets the selection itself and needs every option in the list.
   sel.clearSearch = () => { if (search.value) { search.value = ''; applySearchFilter(); } };
@@ -7618,8 +7627,9 @@ window.addEventListener('DOMContentLoaded', () => {
 function loadFleetWhenActive() {
   const tab = document.getElementById('tab-fleet');
   if (!tab) return;
-  if (location.hash === '#fleet' || (!location.hash && tab.classList.contains('active'))) {
-    initFleetTab();
+  if ((location.hash || '').split('?')[0] === '#fleet' || (!location.hash && tab.classList.contains('active'))) {
+    // Once: a second start put the country choice back to Norway.
+    if (!fleetState.booted) initFleetTab();
   }
 }
 // Same deferred-init pattern for the World Map tab.
@@ -8586,16 +8596,24 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   // Keep the selection short enough to stay a small QR. Spelling out 51 country
   // names blows past what a version-10 code can hold, and a longer payload means
   // smaller modules at the same pixel size — the opposite of scannable.
+  // So a long selection is three characters per country, made from its name
+  // (`h…`), or the ones left out when that is shorter (`n…`). Until 2026-12 it
+  // was a bitmask over the sorted list (`b…`, still read): one new country
+  // moved every later one, and an old link opened the wrong countries.
+  function nameCode(name){
+    let h = 7;
+    for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 46656;   // 36^3
+    return h.toString(36).padStart(3, '0');
+  }
   function selToken(){
     if (S.c.length === NAMES.length) return '*';
     for (const r of REGION_NAMES){
       const g = NAMES.filter(n=>REGIONS[n]===r);
       if (g.length === S.c.length && g.every(n=>S.c.includes(n))) return '@'+r.replace(/ /g,'');
     }
-    if (S.c.length > 8){                       // bitmask over the sorted list, base36
-      let bits = 0n;
-      NAMES.forEach((n,i)=>{ if (S.c.includes(n)) bits |= 1n << BigInt(i); });
-      return 'b' + bits.toString(36);
+    if (S.c.length > 8){
+      const out = NAMES.filter(n=>!S.c.includes(n));
+      return S.c.length <= out.length ? 'h.' + S.c.map(nameCode).join('') : 'n.' + out.map(nameCode).join('');
     }
     return S.c.map(encodeURIComponent).join(',');
   }
@@ -9006,7 +9024,10 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     else if (c && c[0] === '@'){
       const want = c.slice(1);
       S.c = NAMES.filter(n2=>(REGIONS[n2]||'').replace(/ /g,'') === want);
-    } else if (c && c[0] === 'b'){
+    } else if (c && /^[hn]\./.test(c)){
+      const codes = new Set(c.slice(2).match(/.{3}/g));
+      S.c = NAMES.filter(n2=>codes.has(nameCode(n2)) === (c[0] === 'h'));
+    } else if (c && /^b[0-9a-z]+$/.test(c)){
       const bits = bigFromBase36(c.slice(1));
       S.c = NAMES.filter((n2,i)=>((bits >> BigInt(i)) & 1n) === 1n);
     } else if (c){
@@ -9019,6 +9040,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     for (const ch of s.toLowerCase()) v = v * 36n + BigInt(parseInt(ch, 36));
     return v;
   }
+  SHARE_LINKS.rawdata = () => 'https://' + shareURL();
   let hashWriting = false;
   function writeHash(){
     const hash = stateHash();
@@ -9156,6 +9178,61 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   window.addEventListener('hashchange', loadWhenActive);
   window.addEventListener('DOMContentLoaded', loadWhenActive);
 })();
+
+// -------- Links that open the same chart --------
+// `#builder?g=eu&v=vans`: a tool's settings travel in the hash, so a copied
+// address shows others exactly this chart. Raw Data has its own, older version
+// (stateHash / readHash); this one serves Builder, Compare and Fleet.
+//   read()    the settings as [key, value] pairs; what has a fixed default is
+//             left out while it stands there
+//   apply(p)  puts the settings of a URLSearchParams in place. What the link
+//             does not name goes to its default, never to what was set before.
+// A link is typed by anybody: apply() only picks among existing options.
+function shareQuery(pairs){
+  return pairs.map(([k, v]) => k + '=' + encodeURIComponent(v).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%40/g, '@')).join('&');
+}
+function shareableTab(tab, { read, apply }){
+  let ready = false, start = '';
+  const query = () => shareQuery(read());
+  // The query of the open address, null when another tab is open.
+  const inHash = () => { const [id, q] = location.hash.slice(1).split('?'); return id === tab ? q || '' : null; };
+  const write = () => {
+    const now = inHash(), q = query();
+    // An address without settings stays short until something is changed.
+    if(!ready || now === null || now === q || (!now && q === start)) return;
+    // location.href, not a bare hash: the page carries a <base href>.
+    try { history.replaceState(null, '', location.href.split('#')[0] + '#' + tab + '?' + q); } catch(e) {}
+  };
+  const follow = () => {
+    if(!ready || inHash() === null) return;
+    if(inHash() && inHash() !== query()) apply(new URLSearchParams(inHash()));
+    write();
+  };
+  window.addEventListener('hashchange', follow);
+  SHARE_LINKS[tab] = () => 'https://leraffl.github.io/LeRaffl-Gallery/#' + tab + '?' + query();
+  return { changed: write, start(){ if(!ready) start = query(); ready = true; follow(); } };
+}
+// The button next to the PNG: the share sheet on a phone, the clipboard elsewhere.
+const SHARE_SHEET = !!navigator.share && !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-share-tab]').forEach(btn => {
+    if(SHARE_SHEET) btn.textContent = bevTr('Share link', 'Link teilen');
+    const label = btn.textContent;
+    let timer = null;
+    const say = text => {
+      btn.textContent = text; clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = label; }, 1800);
+    };
+    btn.addEventListener('click', () => {
+      const url = SHARE_LINKS[btn.dataset.shareTab]?.();
+      if(!url) return;
+      if(SHARE_SHEET){ navigator.share({ url }).catch(() => {}); return; }
+      const failed = () => say(bevTr('Copy the address above', 'Kopier die Adresse oben'));
+      if(!navigator.clipboard) return failed();
+      navigator.clipboard.writeText(url).then(() => say(bevTr('Copied', 'Kopiert')), failed);
+    });
+  });
+});
 
 // -------- Plotly chart download helper --------
 // Returns "_YYYYMMDDHHMM" suffix for download filenames.
@@ -13753,7 +13830,41 @@ if (run === buildRun && stepTraces.length){
     window.addEventListener('hashchange', () => { if(!drawn) go(); });
     return changed;
   }
-  const builderChanged = liveChart('builder', () => build());
+  const drawBuilder = liveChart('builder', () => build());
+  const builderChanged = () => { drawBuilder(); builderLink.changed(); };
+  const pickOption = (sel, value, fallback) => {
+    if(sel) sel.value = [...sel.options].some(o => o.value === value) ? value : fallback;
+  };
+  const builderLink = shareableTab('builder', {
+    read(){
+      const g = document.getElementById('builderGroups'), band = document.getElementById('builderBand');
+      const chosen = [...document.getElementById('builderCountries').selectedOptions].map(o => o.value);
+      const key = [g.value, ...[...g.options].map(o => o.value)].find(k => chosen.length && builderGroupMatchesSelection(k, chosen));
+      const cls = [...document.querySelectorAll('#builderVehicles input:checked')].map(b => b.value);
+      const out = [key ? ['g', key] : ['c', chosen.join(',')]];
+      if(cls.join() !== 'whole') out.push(['v', cls.join(',')]);
+      if(band && band.value !== 'ci') out.push(['b', band.value]);
+      return out;
+    },
+    apply(p){
+      const boxes = [...document.querySelectorAll('#builderVehicles input')], want = (p.get('v') || 'whole').split(',');
+      const some = boxes.some(b => want.includes(b.value));
+      boxes.forEach(b => { b.checked = some ? want.includes(b.value) : b.value === 'whole'; });
+      boxes[0]?.dispatchEvent(new Event('change', { bubbles: true }));
+      pickOption(document.getElementById('builderBand'), p.get('b'), 'ci');
+      const g = document.getElementById('builderGroups'), sel = document.getElementById('builderCountries');
+      sel.clearSearch?.();
+      const names = (p.get('c') || '').split(',');
+      if([...sel.options].some(o => !o.disabled && names.includes(o.value))){
+        g.value = '';
+        [...sel.options].forEach(o => { o.selected = !o.disabled && names.includes(o.value); });
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        pickOption(g, p.get('g'), 'world');
+        applyBuilderGroup(g.value);
+      }
+    }
+  });
 
   function paintCountryCount(){
     const sel = document.getElementById('builderCountries'), out = document.getElementById('builderCountriesN');
@@ -13768,6 +13879,7 @@ if (run === buildRun && stepTraces.length){
       ]).then(([rows,weights])=>{
         WEIGHTS = weights;
         initBuilder(rows);
+        builderLink.start();
       }).catch(()=>console.warn('Builder: params / weights not loaded'));
 
     document.getElementById('builderCountries').addEventListener('change', () => { paintCountryCount(); builderChanged(); });
@@ -14298,7 +14410,7 @@ if (run === buildRun && stepTraces.length){
     '#1d4f91','#b5451b','#3f7d52','#6b5ea8','#9a7b22','#7d7a72',
     '#3a78b5','#8a3414','#2e8b57','#55534c','#1a4a6e','#a05a2c'
   ];
-  let COMPARE_SLOT_HTML = '';
+  let COMPARE_SLOT_HTML = '', COMPARE_START = [];
 
   function fillCompareSelect(sel, i){
     sel.innerHTML = COMPARE_SLOT_HTML;
@@ -14400,9 +14512,8 @@ if (run === buildRun && stepTraces.length){
       fillRegion.value = 'cont:Europe';
     }
     // Sensible defaults so the first paint shows something.
-    slots[0].value = 'group:eu';
-    slots[1].value = 'group:asia';
-    slots[2].value = 'country:Norway:' + (cvMap.get('Norway')?.[0] || 'Whole');
+    COMPARE_START = ['group:eu', 'group:asia', 'country:Norway:' + (cvMap.get('Norway')?.[0] || 'Whole')];
+    slots.forEach((sel, i) => { sel.value = COMPARE_START[i]; });
   }
 
   function pinnedSlotValues(){
@@ -14457,18 +14568,19 @@ if (run === buildRun && stepTraces.length){
                                `${regionName}: kein Land mit einer Reihe „${vName}“ und einem BEV-Anteil der letzten 12 Monate.`);
       return;
     }
-    const pinned = ['compareSlot1','compareSlot2','compareSlot3'].map(id => document.getElementById(id));
-    const mount = document.getElementById('compareExtras');
-    mount.replaceChildren(); mount.hidden = true;
-    for(let i = pinned.length; i < top.length; i++) addCompareExtra();
-    const targets = [...pinned, ...mount.querySelectorAll('.compare-slot')];
-    targets.forEach((sel, i) => {
-      const t = top[i];
-      sel.value = t ? `country:${t.country}:${t.variant}` : '';
-    });
+    setCompareSeries(top.map(t => `country:${t.country}:${t.variant}`));
     note.textContent = bevTr(`${regionName} · top ${top.length} by latest TTM BEV share: `, `${regionName} · die ${top.length} mit dem höchsten BEV-Anteil der letzten 12 Monate: `) +
       top.map(t => `${t.country} ${(t.ttm * 100).toFixed(1)}%`).join(', ');
     compareChanged();
+  }
+
+  // Replaces every series: the first three are the pins, the rest extras.
+  function setCompareSeries(values){
+    const pinned = ['compareSlot1','compareSlot2','compareSlot3'].map(id => document.getElementById(id));
+    const mount = document.getElementById('compareExtras');
+    mount.replaceChildren(); mount.hidden = true;
+    for(let i = pinned.length; i < values.length; i++) addCompareExtra();
+    [...pinned, ...mount.querySelectorAll('.compare-slot')].forEach((sel, i) => { sel.value = values[i] || ''; });
   }
 
   function addCompareExtra(){
@@ -14658,7 +14770,33 @@ if (run === buildRun && stepTraces.length){
              ?.selectedOptions[0]?.textContent || variant)}</strong>${bevTr(' series.', '.')}</div>`;
   }
 
-  const compareChanged = liveChart('compare', () => runCompare());
+  const drawCompare = liveChart('compare', () => runCompare());
+  const compareChanged = () => { drawCompare(); compareLink.changed(); };
+  // A series in a link: `@eu` a group, `Norway` its new cars, `Norway:Vans`.
+  const slotToken = v => v.startsWith('group:') ? '@' + v.slice(6)
+    : slotVariantCanon(v) === 'whole' ? compareCountriesFor(v)[0] : v.slice(8);
+  const compareLink = shareableTab('compare', {
+    read(){
+      const out = [['s', allCompareValues().map(slotToken).join(',')]];
+      const p = document.querySelector('input[name="comparePowertrain"]:checked')?.value || 'BEV';
+      const v = document.getElementById('compareVariant').value, b = document.getElementById('compareBand').value;
+      if(p !== 'BEV') out.push(['p', p]);
+      if(v !== 'whole') out.push(['v', v]);
+      if(b !== 'ci') out.push(['b', b]);
+      return out;
+    },
+    apply(p){
+      const radios = [...document.querySelectorAll('input[name="comparePowertrain"]')];
+      const on = radios.some(r => r.value === p.get('p')) ? p.get('p') : 'BEV';
+      radios.forEach(r => { r.checked = r.value === on; });
+      pickOption(document.getElementById('compareVariant'), p.get('v'), 'whole');
+      pickOption(document.getElementById('compareBand'), p.get('b'), 'ci');
+      const byToken = new Map([...document.getElementById('compareSlot1').options].filter(o => o.value).map(o => [slotToken(o.value), o.value]));
+      const values = [...new Set((p.get('s') || '').split(',').map(t => byToken.get(t)).filter(Boolean))];
+      setCompareSeries(values.length ? values : COMPARE_START);
+      compareChanged();
+    }
+  });
   let compareRun = 0;
   async function runCompare(){
     const run = ++compareRun;
@@ -14792,6 +14930,7 @@ if (run === buildRun && stepTraces.length){
         clearInterval(waitForRows);
         initCompare();
         compareChanged();
+        compareLink.start();
         window.__bevWeightedBevShare = function(countries, calYear, variantCanon){
           const vc = variantCanon || 'whole';
           const set = new Set(countries);
@@ -17100,7 +17239,7 @@ const updateFleetPlot = () => buildFleetPlot();
 // change it, or clear it for every observed year).
 {
   const el = document.getElementById('fleetStartYear');
-  if (el && el.value === '') el.value = String(VIEW_START_YEAR);
+  if (el) el.defaultValue = String(VIEW_START_YEAR);   // shows as the value until someone types
 }
 // Number inputs fire `input` on every keystroke; debounce so we don't rebuild
 // the Plotly chart five times while the user types "0.035".
@@ -17197,7 +17336,63 @@ document.getElementById("fleetCountries")?.addEventListener("change", () => {
   updateFleetPlot();
 });
 
+// The Fleet's settings in a link. Countries, vehicle class, view and hidden
+// drivetrains by name; every other input of the tab under its id, and only when
+// it differs from the value in the HTML, so a new assumption needs no line here.
+const FLEET_LINK_KEYS = { fleetMode: 'm', fleetStartYear: 'from', fleetProjectionEndYear: 'to', feGridScen: 'grid' };
+const fleetLinkInputs = () => [...document.querySelectorAll('#tab-fleet input[type="number"],#tab-fleet input[type="checkbox"],#tab-fleet input[type="radio"]')]
+  .filter(el => el.name !== 'fleetVariant' && !el.closest('#fleetCategoryContainer'))
+  .map(el => ({ el, key: FLEET_LINK_KEYS[el.name || el.id] || el.name || el.id }));
+const fleetLink = shareableTab('fleet', {
+  read(){
+    const out = [['c', [...document.getElementById('fleetCountries').selectedOptions].map(o => o.value).filter(Boolean).join(',')]];
+    if (fleetState.variant !== 'whole') out.push(['v', fleetState.variant]);
+    const off = [...document.querySelectorAll('#fleetCategoryContainer input:not(:checked)')].map(b => b.id.slice(9));
+    if (off.length) out.push(['hide', off.join(',')]);
+    fleetLinkInputs().forEach(({ el, key }) => {
+      if (el.type === 'radio') { if (el.checked && !el.defaultChecked) out.push([key, el.value]); }
+      else if (el.type === 'checkbox') { if (el.checked !== el.defaultChecked) out.push([key, el.checked ? '1' : '0']); }
+      else if (el.value !== el.defaultValue) out.push([key, el.value]);
+    });
+    const view = document.querySelector('#fleetSubnav .fsub.is-on')?.dataset.view;
+    if (view && view !== 'vehicles') out.push(['view', view]);
+    if (view === 'energy') out.push(['year', String(feSeries[+document.getElementById('feSlider').value]?.year ?? '')]);
+    return out;
+  },
+  apply(p){
+    applyFleetVariant(p.get('v'));
+    syncFleetVariantUI();
+    const sel = document.getElementById('fleetCountries'), names = (p.get('c') || 'Norway').split(',');
+    if ([...sel.options].some(o => !o.disabled && names.includes(o.value)))
+      [...sel.options].forEach(o => { o.selected = !o.disabled && names.includes(o.value); });
+    fleetLinkInputs().forEach(({ el, key }) => {
+      const v = p.get(key);
+      if (el.type === 'radio') {
+        const known = [...document.querySelectorAll('input[name="' + el.name + '"]')].some(r => r.value === v);
+        el.checked = known ? el.value === v : el.defaultChecked;
+      } else if (el.type === 'checkbox') el.checked = v === null ? el.defaultChecked : v === '1';
+      else {
+        const n = Number(v), ok = v !== null && (v === '' || (isFinite(n) && (el.min === '' || n >= +el.min) && (el.max === '' || n <= +el.max)));
+        el.value = ok ? v : el.defaultValue;
+      }
+    });
+    updateCategoryCheckboxes();
+    const off = (p.get('hide') || '').split(',');
+    document.querySelectorAll('#fleetCategoryContainer input').forEach(b => { b.checked = !off.includes(b.id.slice(9)); });
+    // Redraws, and the picker's count and the notes follow, without the
+    // drivetrains being ticked again.
+    paintFleetFolds(); updateFleetUsedNote(); sel.updateCount?.();
+    updateFleetPlotAndSync();
+    const view = document.querySelector('#fleetSubnav .fsub[data-view="' + (['energy', 'miles'].includes(p.get('view')) ? p.get('view') : 'vehicles') + '"]');
+    if (view && !view.disabled) view.click();
+    const at = feSeries.findIndex(e => String(e.year) === p.get('year'));
+    if (at >= 0) { document.getElementById('feSlider').value = at; feRender(at); }
+  }
+});
+['input', 'change', 'click'].forEach(type => document.getElementById('tab-fleet')?.addEventListener(type, debounce(fleetLink.changed, 250)));
+
 async function initFleetTab() {
+  fleetState.booted = true;
   const debug = document.getElementById("fleetDebugBox");
   if (debug) debug.textContent += "initFleetTab started\n";
   await ensurePlotly();
@@ -17211,6 +17406,8 @@ async function initFleetTab() {
   syncFleetSubStates();
   buildFleetPlot();
   if (debug) debug.textContent += "First plot called\n";
+  if (fleetState.countries.length) fleetLink.start();
+  else fleetState.booted = false;   // nothing loaded: try again on the next visit
   if (debug && fleetState.observed.length > 0) {
     setTimeout(() => { debug.style.display = 'none'; }, 60000);
   }

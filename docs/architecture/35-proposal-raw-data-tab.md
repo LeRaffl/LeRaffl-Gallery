@@ -981,8 +981,10 @@ survive it rather than assume two or three countries.
 - **The QR is drawn inside the chart's header band**, beside the tag and
   timestamp, never over the plotting area — the data is the subject, the QR is
   provenance. Keeping it small is only possible because the payload is kept
-  short: the selection encodes as `*` for all, `@Europe` for a region, or a
-  base-36 bitmask over the country list beyond eight picks. Spelling out 51
+  short: the selection encodes as `*` for all, `@Europe` for a region, or
+  beyond eight picks three characters per country made from its name (until
+  2026-12 a base-36 bitmask over the country list, which pointed at other
+  countries as soon as one was added). Spelling out 51
   names exceeds what a version-10 code holds at all.
 
 ## 6 · Phasing

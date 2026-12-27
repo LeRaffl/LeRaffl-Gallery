@@ -53,7 +53,7 @@ const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Elemen
 let exportedBlob=null,replacedURL='';
 const revoked=[];URL.createObjectURL=b=>{exportedBlob=b;return 'blob:test';};URL.revokeObjectURL=u=>{revoked.push(u);};
 const ctx={console,URL,URLSearchParams,Blob,Date,Math,Set,Map,BigInt,
- bevTr:en=>en,regionLabel:r=>r,
+ bevTr:en=>en,regionLabel:r=>r,SHARE_LINKS:{},
  tok:(_n,f)=>f,btoa:s=>Buffer.from(s,'binary').toString('base64'),unescape,encodeURIComponent,
  setTimeout:(f,ms)=>{timers.push(ms||0);f();return 0;},atob:s=>Buffer.from(s,'base64').toString('binary'),Uint8Array,clearTimeout:()=>{},
  location:{href:'https://example.test/index.html',hash:'#not-active'},
@@ -127,6 +127,16 @@ test('a same-tab default share link clears previous shared axes, quality and tim
 test('URL deduplicates future keys and rejects invalid tokens',()=>{
  ctx.location.hash='#rawdata?c=A&f=EXTRA,EXTRA,%3Cscript%3E';r.readHash();assert.deepEqual(plain(r.state().f),['EXTRA']);
  ctx.location.hash='#rawdata?c=A&f=*';r.readHash();assert.equal(r.state().f,null);});
+test('a link with many countries survives a new country',()=>{
+ const names=['Albania','Brazil','Chile','Denmark','Estonia','France','Greece','Hungary','Italy','Japan','Kenya','Latvia',
+  'Malta','Norway','Oman','Peru','Qatar','Romania','Spain','Turkey','Ukraine','Vietnam'];
+ const data=l=>Object.fromEntries(l.map(n=>[n,series({BEV:1,ICE:9})]));
+ for(const some of [names.slice(3,13),names.filter(n=>n!=='Chile'&&n!=='Peru')]){
+  r.setData(data(names));r.setState({c:some});const h=r.stateHash();ctx.location.hash=h;
+  r.setData(data(names.concat('Austria','Iceland')));r.readHash();
+  const extra=/c=n[.]/.test(h)?['Austria','Iceland']:[];   // "all but these" takes new ones in
+  assert.deepEqual(plain(r.state().c).sort(),some.concat(extra).sort());}
+ reset();});
 test('browser hash writer matches QR serializer',()=>{
  r.setState({f:['BEV']});ctx.location.hash='#rawdata';r.writeHash();
  assert.equal(replacedURL,'https://example.test/index.html'+r.stateHash());assert(r.shareURL().endsWith(r.stateHash()));});
