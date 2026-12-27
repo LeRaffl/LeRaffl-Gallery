@@ -2,6 +2,686 @@
   "updated": "2026-12-27",
   "images": [
     {
+      "country": "Austria",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "austria_ICE_BEV_20261227.png",
+      "url": "images/2026-11/austria_ICE_BEV_20261227.png",
+      "alt": "Austria ICE-BEV-Hybrid trajectory",
+      "country_slug": "austria"
+    },
+    {
+      "country": "Austria",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "austria_20261227.png",
+      "url": "images/2026-11/austria_20261227.png",
+      "alt": "Austria BEV trajectory",
+      "country_slug": "austria"
+    },
+    {
+      "country": "Austria",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "austria_time_20261227.png",
+      "url": "images/2026-11/austria_time_20261227.png",
+      "alt": "Austria Transition time curve",
+      "country_slug": "austria"
+    },
+    {
+      "country": "Austria",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "austria_ttm_shares_20261227.png",
+      "url": "images/2026-11/austria_ttm_shares_20261227.png",
+      "alt": "Austria TTM market split graph",
+      "country_slug": "austria"
+    },
+    {
+      "country": "Brazil",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "brazil_ICE_BEV_20261227.png",
+      "url": "images/2026-11/brazil_ICE_BEV_20261227.png",
+      "alt": "Brazil ICE-BEV-Hybrid trajectory",
+      "country_slug": "brazil"
+    },
+    {
+      "country": "Brazil",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "brazil_20261227.png",
+      "url": "images/2026-11/brazil_20261227.png",
+      "alt": "Brazil BEV trajectory",
+      "country_slug": "brazil"
+    },
+    {
+      "country": "Brazil",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "brazil_time_20261227.png",
+      "url": "images/2026-11/brazil_time_20261227.png",
+      "alt": "Brazil Transition time curve",
+      "country_slug": "brazil"
+    },
+    {
+      "country": "Brazil",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "brazil_ttm_shares_20261227.png",
+      "url": "images/2026-11/brazil_ttm_shares_20261227.png",
+      "alt": "Brazil TTM market split graph",
+      "country_slug": "brazil"
+    },
+    {
+      "country": "Bulgaria",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "bulgaria_ICE_BEV_20261227.png",
+      "url": "images/2026-11/bulgaria_ICE_BEV_20261227.png",
+      "alt": "Bulgaria ICE-BEV-Hybrid trajectory",
+      "country_slug": "bulgaria"
+    },
+    {
+      "country": "Bulgaria",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "bulgaria_20261227.png",
+      "url": "images/2026-11/bulgaria_20261227.png",
+      "alt": "Bulgaria BEV trajectory",
+      "country_slug": "bulgaria"
+    },
+    {
+      "country": "Bulgaria",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "bulgaria_time_20261227.png",
+      "url": "images/2026-11/bulgaria_time_20261227.png",
+      "alt": "Bulgaria Transition time curve",
+      "country_slug": "bulgaria"
+    },
+    {
+      "country": "Bulgaria",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "bulgaria_ttm_shares_20261227.png",
+      "url": "images/2026-11/bulgaria_ttm_shares_20261227.png",
+      "alt": "Bulgaria TTM market split graph",
+      "country_slug": "bulgaria"
+    },
+    {
+      "country": "Chile",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "chile_ICE_BEV_20261227.png",
+      "url": "images/2026-11/chile_ICE_BEV_20261227.png",
+      "alt": "Chile ICE-BEV-Hybrid trajectory",
+      "country_slug": "chile"
+    },
+    {
+      "country": "Chile",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "chile_20261227.png",
+      "url": "images/2026-11/chile_20261227.png",
+      "alt": "Chile BEV trajectory",
+      "country_slug": "chile"
+    },
+    {
+      "country": "Chile",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "chile_time_20261227.png",
+      "url": "images/2026-11/chile_time_20261227.png",
+      "alt": "Chile Transition time curve",
+      "country_slug": "chile"
+    },
+    {
+      "country": "Chile",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "chile_ttm_shares_20261227.png",
+      "url": "images/2026-11/chile_ttm_shares_20261227.png",
+      "alt": "Chile TTM market split graph",
+      "country_slug": "chile"
+    },
+    {
+      "country": "China",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "china_ICE_BEV_20261227.png",
+      "url": "images/2026-11/china_ICE_BEV_20261227.png",
+      "alt": "China ICE-BEV-Hybrid trajectory",
+      "country_slug": "china"
+    },
+    {
+      "country": "China",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "china_20261227.png",
+      "url": "images/2026-11/china_20261227.png",
+      "alt": "China BEV trajectory",
+      "country_slug": "china"
+    },
+    {
+      "country": "China",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "china_time_20261227.png",
+      "url": "images/2026-11/china_time_20261227.png",
+      "alt": "China Transition time curve",
+      "country_slug": "china"
+    },
+    {
+      "country": "China",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "china_ttm_shares_20261227.png",
+      "url": "images/2026-11/china_ttm_shares_20261227.png",
+      "alt": "China TTM market split graph",
+      "country_slug": "china"
+    },
+    {
+      "country": "Croatia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "croatia_ICE_BEV_20261227.png",
+      "url": "images/2026-11/croatia_ICE_BEV_20261227.png",
+      "alt": "Croatia ICE-BEV-Hybrid trajectory",
+      "country_slug": "croatia"
+    },
+    {
+      "country": "Croatia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "croatia_20261227.png",
+      "url": "images/2026-11/croatia_20261227.png",
+      "alt": "Croatia BEV trajectory",
+      "country_slug": "croatia"
+    },
+    {
+      "country": "Croatia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "croatia_time_20261227.png",
+      "url": "images/2026-11/croatia_time_20261227.png",
+      "alt": "Croatia Transition time curve",
+      "country_slug": "croatia"
+    },
+    {
+      "country": "Croatia",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "croatia_ttm_shares_20261227.png",
+      "url": "images/2026-11/croatia_ttm_shares_20261227.png",
+      "alt": "Croatia TTM market split graph",
+      "country_slug": "croatia"
+    },
+    {
+      "country": "Cyprus",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "cyprus_ICE_BEV_20261227.png",
+      "url": "images/2026-11/cyprus_ICE_BEV_20261227.png",
+      "alt": "Cyprus ICE-BEV-Hybrid trajectory",
+      "country_slug": "cyprus"
+    },
+    {
+      "country": "Cyprus",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "cyprus_20261227.png",
+      "url": "images/2026-11/cyprus_20261227.png",
+      "alt": "Cyprus BEV trajectory",
+      "country_slug": "cyprus"
+    },
+    {
+      "country": "Cyprus",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "cyprus_time_20261227.png",
+      "url": "images/2026-11/cyprus_time_20261227.png",
+      "alt": "Cyprus Transition time curve",
+      "country_slug": "cyprus"
+    },
+    {
+      "country": "Cyprus",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "cyprus_ttm_shares_20261227.png",
+      "url": "images/2026-11/cyprus_ttm_shares_20261227.png",
+      "alt": "Cyprus TTM market split graph",
+      "country_slug": "cyprus"
+    },
+    {
+      "country": "Estonia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "estonia_ICE_BEV_20261227.png",
+      "url": "images/2026-11/estonia_ICE_BEV_20261227.png",
+      "alt": "Estonia ICE-BEV-Hybrid trajectory",
+      "country_slug": "estonia"
+    },
+    {
+      "country": "Estonia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "estonia_20261227.png",
+      "url": "images/2026-11/estonia_20261227.png",
+      "alt": "Estonia BEV trajectory",
+      "country_slug": "estonia"
+    },
+    {
+      "country": "Estonia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "estonia_time_20261227.png",
+      "url": "images/2026-11/estonia_time_20261227.png",
+      "alt": "Estonia Transition time curve",
+      "country_slug": "estonia"
+    },
+    {
+      "country": "Estonia",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "estonia_ttm_shares_20261227.png",
+      "url": "images/2026-11/estonia_ttm_shares_20261227.png",
+      "alt": "Estonia TTM market split graph",
+      "country_slug": "estonia"
+    },
+    {
+      "country": "Germany",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "germany_ICE_BEV_20261227.png",
+      "url": "images/2026-11/germany_ICE_BEV_20261227.png",
+      "alt": "Germany ICE-BEV-Hybrid trajectory",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "germany_20261227.png",
+      "url": "images/2026-11/germany_20261227.png",
+      "alt": "Germany BEV trajectory",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "germany_time_20261227.png",
+      "url": "images/2026-11/germany_time_20261227.png",
+      "alt": "Germany Transition time curve",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Germany",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "germany_ttm_shares_20261227.png",
+      "url": "images/2026-11/germany_ttm_shares_20261227.png",
+      "alt": "Germany TTM market split graph",
+      "country_slug": "germany"
+    },
+    {
+      "country": "Greece",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "greece_ICE_BEV_20261227.png",
+      "url": "images/2026-11/greece_ICE_BEV_20261227.png",
+      "alt": "Greece ICE-BEV-Hybrid trajectory",
+      "country_slug": "greece"
+    },
+    {
+      "country": "Greece",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "greece_20261227.png",
+      "url": "images/2026-11/greece_20261227.png",
+      "alt": "Greece BEV trajectory",
+      "country_slug": "greece"
+    },
+    {
+      "country": "Greece",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "greece_time_20261227.png",
+      "url": "images/2026-11/greece_time_20261227.png",
+      "alt": "Greece Transition time curve",
+      "country_slug": "greece"
+    },
+    {
+      "country": "Greece",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "greece_ttm_shares_20261227.png",
+      "url": "images/2026-11/greece_ttm_shares_20261227.png",
+      "alt": "Greece TTM market split graph",
+      "country_slug": "greece"
+    },
+    {
+      "country": "Hungary",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "hungary_ICE_BEV_20261227.png",
+      "url": "images/2026-11/hungary_ICE_BEV_20261227.png",
+      "alt": "Hungary ICE-BEV-Hybrid trajectory",
+      "country_slug": "hungary"
+    },
+    {
+      "country": "Hungary",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "hungary_20261227.png",
+      "url": "images/2026-11/hungary_20261227.png",
+      "alt": "Hungary BEV trajectory",
+      "country_slug": "hungary"
+    },
+    {
+      "country": "Hungary",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "hungary_time_20261227.png",
+      "url": "images/2026-11/hungary_time_20261227.png",
+      "alt": "Hungary Transition time curve",
+      "country_slug": "hungary"
+    },
+    {
+      "country": "Hungary",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "hungary_ttm_shares_20261227.png",
+      "url": "images/2026-11/hungary_ttm_shares_20261227.png",
+      "alt": "Hungary TTM market split graph",
+      "country_slug": "hungary"
+    },
+    {
+      "country": "Iceland",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "iceland_ICE_BEV_20261227.png",
+      "url": "images/2026-11/iceland_ICE_BEV_20261227.png",
+      "alt": "Iceland ICE-BEV-Hybrid trajectory",
+      "country_slug": "iceland"
+    },
+    {
+      "country": "Iceland",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "iceland_20261227.png",
+      "url": "images/2026-11/iceland_20261227.png",
+      "alt": "Iceland BEV trajectory",
+      "country_slug": "iceland"
+    },
+    {
+      "country": "Iceland",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "iceland_time_20261227.png",
+      "url": "images/2026-11/iceland_time_20261227.png",
+      "alt": "Iceland Transition time curve",
+      "country_slug": "iceland"
+    },
+    {
+      "country": "Iceland",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "iceland_ttm_shares_20261227.png",
+      "url": "images/2026-11/iceland_ttm_shares_20261227.png",
+      "alt": "Iceland TTM market split graph",
+      "country_slug": "iceland"
+    },
+    {
+      "country": "Italy",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_ICE_BEV_20261227.png",
+      "url": "images/2026-11/italy_ICE_BEV_20261227.png",
+      "alt": "Italy ICE-BEV-Hybrid trajectory",
+      "country_slug": "italy"
+    },
+    {
+      "country": "Italy",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_20261227.png",
+      "url": "images/2026-11/italy_20261227.png",
+      "alt": "Italy BEV trajectory",
+      "country_slug": "italy"
+    },
+    {
+      "country": "Italy",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_time_20261227.png",
+      "url": "images/2026-11/italy_time_20261227.png",
+      "alt": "Italy Transition time curve",
+      "country_slug": "italy"
+    },
+    {
+      "country": "Italy",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_ttm_shares_20261227.png",
+      "url": "images/2026-11/italy_ttm_shares_20261227.png",
+      "alt": "Italy TTM market split graph",
+      "country_slug": "italy"
+    },
+    {
+      "country": "Italy (NonRental)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_nonrental_ICE_BEV_20261227.png",
+      "url": "images/2026-11/italy_nonrental_ICE_BEV_20261227.png",
+      "alt": "Italy (NonRental) ICE-BEV-Hybrid trajectory",
+      "country_slug": "italy_nonrental"
+    },
+    {
+      "country": "Italy (NonRental)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_nonrental_20261227.png",
+      "url": "images/2026-11/italy_nonrental_20261227.png",
+      "alt": "Italy (NonRental) BEV trajectory",
+      "country_slug": "italy_nonrental"
+    },
+    {
+      "country": "Italy (NonRental)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_nonrental_time_20261227.png",
+      "url": "images/2026-11/italy_nonrental_time_20261227.png",
+      "alt": "Italy (NonRental) Transition time curve",
+      "country_slug": "italy_nonrental"
+    },
+    {
+      "country": "Italy (NonRental)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_nonrental_ttm_shares_20261227.png",
+      "url": "images/2026-11/italy_nonrental_ttm_shares_20261227.png",
+      "alt": "Italy (NonRental) TTM market split graph",
+      "country_slug": "italy_nonrental"
+    },
+    {
+      "country": "Italy (Rental)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_rental_ICE_BEV_20261227.png",
+      "url": "images/2026-11/italy_rental_ICE_BEV_20261227.png",
+      "alt": "Italy (Rental) ICE-BEV-Hybrid trajectory",
+      "country_slug": "italy_rental"
+    },
+    {
+      "country": "Italy (Rental)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_rental_20261227.png",
+      "url": "images/2026-11/italy_rental_20261227.png",
+      "alt": "Italy (Rental) BEV trajectory",
+      "country_slug": "italy_rental"
+    },
+    {
+      "country": "Italy (Rental)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_rental_time_20261227.png",
+      "url": "images/2026-11/italy_rental_time_20261227.png",
+      "alt": "Italy (Rental) Transition time curve",
+      "country_slug": "italy_rental"
+    },
+    {
+      "country": "Italy (Rental)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "italy_rental_ttm_shares_20261227.png",
+      "url": "images/2026-11/italy_rental_ttm_shares_20261227.png",
+      "alt": "Italy (Rental) TTM market split graph",
+      "country_slug": "italy_rental"
+    },
+    {
+      "country": "Lithuania",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "lithuania_ICE_BEV_20261227.png",
+      "url": "images/2026-11/lithuania_ICE_BEV_20261227.png",
+      "alt": "Lithuania ICE-BEV-Hybrid trajectory",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "lithuania_20261227.png",
+      "url": "images/2026-11/lithuania_20261227.png",
+      "alt": "Lithuania BEV trajectory",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "lithuania_time_20261227.png",
+      "url": "images/2026-11/lithuania_time_20261227.png",
+      "alt": "Lithuania Transition time curve",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Lithuania",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "lithuania_ttm_shares_20261227.png",
+      "url": "images/2026-11/lithuania_ttm_shares_20261227.png",
+      "alt": "Lithuania TTM market split graph",
+      "country_slug": "lithuania"
+    },
+    {
+      "country": "Malta",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "malta_ICE_BEV_20261227.png",
+      "url": "images/2026-11/malta_ICE_BEV_20261227.png",
+      "alt": "Malta ICE-BEV-Hybrid trajectory",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "malta_20261227.png",
+      "url": "images/2026-11/malta_20261227.png",
+      "alt": "Malta BEV trajectory",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "malta_time_20261227.png",
+      "url": "images/2026-11/malta_time_20261227.png",
+      "alt": "Malta Transition time curve",
+      "country_slug": "malta"
+    },
+    {
+      "country": "Malta",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "malta_ttm_shares_20261227.png",
+      "url": "images/2026-11/malta_ttm_shares_20261227.png",
+      "alt": "Malta TTM market split graph",
+      "country_slug": "malta"
+    },
+    {
       "country": "Netherlands",
       "type": "ICE_BEV",
       "period": "2026-11",
@@ -120,6 +800,646 @@
       "url": "images/2026-11/netherlands_used_ttm_shares_20261227.png",
       "alt": "Netherlands (Used) TTM market split graph",
       "country_slug": "netherlands_used"
+    },
+    {
+      "country": "Norway",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "norway_ICE_BEV_20261227.png",
+      "url": "images/2026-11/norway_ICE_BEV_20261227.png",
+      "alt": "Norway ICE-BEV-Hybrid trajectory",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "norway_20261227.png",
+      "url": "images/2026-11/norway_20261227.png",
+      "alt": "Norway BEV trajectory",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "norway_time_20261227.png",
+      "url": "images/2026-11/norway_time_20261227.png",
+      "alt": "Norway Transition time curve",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Norway",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "norway_ttm_shares_20261227.png",
+      "url": "images/2026-11/norway_ttm_shares_20261227.png",
+      "alt": "Norway TTM market split graph",
+      "country_slug": "norway"
+    },
+    {
+      "country": "Poland",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "poland_ICE_BEV_20261227.png",
+      "url": "images/2026-11/poland_ICE_BEV_20261227.png",
+      "alt": "Poland ICE-BEV-Hybrid trajectory",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "poland_20261227.png",
+      "url": "images/2026-11/poland_20261227.png",
+      "alt": "Poland BEV trajectory",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "poland_time_20261227.png",
+      "url": "images/2026-11/poland_time_20261227.png",
+      "alt": "Poland Transition time curve",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Poland",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "poland_ttm_shares_20261227.png",
+      "url": "images/2026-11/poland_ttm_shares_20261227.png",
+      "alt": "Poland TTM market split graph",
+      "country_slug": "poland"
+    },
+    {
+      "country": "Portugal",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "portugal_ICE_BEV_20261227.png",
+      "url": "images/2026-11/portugal_ICE_BEV_20261227.png",
+      "alt": "Portugal ICE-BEV-Hybrid trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "portugal_20261227.png",
+      "url": "images/2026-11/portugal_20261227.png",
+      "alt": "Portugal BEV trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "portugal_time_20261227.png",
+      "url": "images/2026-11/portugal_time_20261227.png",
+      "alt": "Portugal Transition time curve",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "portugal_ttm_shares_20261227.png",
+      "url": "images/2026-11/portugal_ttm_shares_20261227.png",
+      "alt": "Portugal TTM market split graph",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Romania",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "romania_ICE_BEV_20261227.png",
+      "url": "images/2026-11/romania_ICE_BEV_20261227.png",
+      "alt": "Romania ICE-BEV-Hybrid trajectory",
+      "country_slug": "romania"
+    },
+    {
+      "country": "Romania",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "romania_20261227.png",
+      "url": "images/2026-11/romania_20261227.png",
+      "alt": "Romania BEV trajectory",
+      "country_slug": "romania"
+    },
+    {
+      "country": "Romania",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "romania_time_20261227.png",
+      "url": "images/2026-11/romania_time_20261227.png",
+      "alt": "Romania Transition time curve",
+      "country_slug": "romania"
+    },
+    {
+      "country": "Romania",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "romania_ttm_shares_20261227.png",
+      "url": "images/2026-11/romania_ttm_shares_20261227.png",
+      "alt": "Romania TTM market split graph",
+      "country_slug": "romania"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "ICE_BEV",
+      "period": "2026-09",
+      "date": "2026-12-27",
+      "filename": "romania_buses_ICE_BEV_20261227.png",
+      "url": "images/2026-09/romania_buses_ICE_BEV_20261227.png",
+      "alt": "Romania (Buses) ICE-BEV-Hybrid trajectory",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "share",
+      "period": "2026-09",
+      "date": "2026-12-27",
+      "filename": "romania_buses_20261227.png",
+      "url": "images/2026-09/romania_buses_20261227.png",
+      "alt": "Romania (Buses) BEV trajectory",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "time",
+      "period": "2026-09",
+      "date": "2026-12-27",
+      "filename": "romania_buses_time_20261227.png",
+      "url": "images/2026-09/romania_buses_time_20261227.png",
+      "alt": "Romania (Buses) Transition time curve",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Romania (Buses)",
+      "type": "ttm_shares",
+      "period": "2026-09",
+      "date": "2026-12-27",
+      "filename": "romania_buses_ttm_shares_20261227.png",
+      "url": "images/2026-09/romania_buses_ttm_shares_20261227.png",
+      "alt": "Romania (Buses) TTM market split graph",
+      "country_slug": "romania_buses"
+    },
+    {
+      "country": "Singapore",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "singapore_ICE_BEV_20261227.png",
+      "url": "images/2026-11/singapore_ICE_BEV_20261227.png",
+      "alt": "Singapore ICE-BEV-Hybrid trajectory",
+      "country_slug": "singapore"
+    },
+    {
+      "country": "Singapore",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "singapore_20261227.png",
+      "url": "images/2026-11/singapore_20261227.png",
+      "alt": "Singapore BEV trajectory",
+      "country_slug": "singapore"
+    },
+    {
+      "country": "Singapore",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "singapore_time_20261227.png",
+      "url": "images/2026-11/singapore_time_20261227.png",
+      "alt": "Singapore Transition time curve",
+      "country_slug": "singapore"
+    },
+    {
+      "country": "Singapore",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "singapore_ttm_shares_20261227.png",
+      "url": "images/2026-11/singapore_ttm_shares_20261227.png",
+      "alt": "Singapore TTM market split graph",
+      "country_slug": "singapore"
+    },
+    {
+      "country": "Slovakia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovakia_ICE_BEV_20261227.png",
+      "url": "images/2026-11/slovakia_ICE_BEV_20261227.png",
+      "alt": "Slovakia ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovakia"
+    },
+    {
+      "country": "Slovakia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovakia_20261227.png",
+      "url": "images/2026-11/slovakia_20261227.png",
+      "alt": "Slovakia BEV trajectory",
+      "country_slug": "slovakia"
+    },
+    {
+      "country": "Slovakia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovakia_time_20261227.png",
+      "url": "images/2026-11/slovakia_time_20261227.png",
+      "alt": "Slovakia Transition time curve",
+      "country_slug": "slovakia"
+    },
+    {
+      "country": "Slovakia",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovakia_ttm_shares_20261227.png",
+      "url": "images/2026-11/slovakia_ttm_shares_20261227.png",
+      "alt": "Slovakia TTM market split graph",
+      "country_slug": "slovakia"
+    },
+    {
+      "country": "Slovenia",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovenia_ICE_BEV_20261227.png",
+      "url": "images/2026-11/slovenia_ICE_BEV_20261227.png",
+      "alt": "Slovenia ICE-BEV-Hybrid trajectory",
+      "country_slug": "slovenia"
+    },
+    {
+      "country": "Slovenia",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovenia_20261227.png",
+      "url": "images/2026-11/slovenia_20261227.png",
+      "alt": "Slovenia BEV trajectory",
+      "country_slug": "slovenia"
+    },
+    {
+      "country": "Slovenia",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovenia_time_20261227.png",
+      "url": "images/2026-11/slovenia_time_20261227.png",
+      "alt": "Slovenia Transition time curve",
+      "country_slug": "slovenia"
+    },
+    {
+      "country": "Slovenia",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "slovenia_ttm_shares_20261227.png",
+      "url": "images/2026-11/slovenia_ttm_shares_20261227.png",
+      "alt": "Slovenia TTM market split graph",
+      "country_slug": "slovenia"
+    },
+    {
+      "country": "Switzerland",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "switzerland_ICE_BEV_20261227.png",
+      "url": "images/2026-11/switzerland_ICE_BEV_20261227.png",
+      "alt": "Switzerland ICE-BEV-Hybrid trajectory",
+      "country_slug": "switzerland"
+    },
+    {
+      "country": "Switzerland",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "switzerland_20261227.png",
+      "url": "images/2026-11/switzerland_20261227.png",
+      "alt": "Switzerland BEV trajectory",
+      "country_slug": "switzerland"
+    },
+    {
+      "country": "Switzerland",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "switzerland_time_20261227.png",
+      "url": "images/2026-11/switzerland_time_20261227.png",
+      "alt": "Switzerland Transition time curve",
+      "country_slug": "switzerland"
+    },
+    {
+      "country": "Switzerland",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "switzerland_ttm_shares_20261227.png",
+      "url": "images/2026-11/switzerland_ttm_shares_20261227.png",
+      "alt": "Switzerland TTM market split graph",
+      "country_slug": "switzerland"
+    },
+    {
+      "country": "Türkiye",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "tuerkiye_ICE_BEV_20261227.png",
+      "url": "images/2026-11/tuerkiye_ICE_BEV_20261227.png",
+      "alt": "Türkiye ICE-BEV-Hybrid trajectory",
+      "country_slug": "tuerkiye"
+    },
+    {
+      "country": "Türkiye",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "tuerkiye_20261227.png",
+      "url": "images/2026-11/tuerkiye_20261227.png",
+      "alt": "Türkiye BEV trajectory",
+      "country_slug": "tuerkiye"
+    },
+    {
+      "country": "Türkiye",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "tuerkiye_time_20261227.png",
+      "url": "images/2026-11/tuerkiye_time_20261227.png",
+      "alt": "Türkiye Transition time curve",
+      "country_slug": "tuerkiye"
+    },
+    {
+      "country": "Türkiye",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "tuerkiye_ttm_shares_20261227.png",
+      "url": "images/2026-11/tuerkiye_ttm_shares_20261227.png",
+      "alt": "Türkiye TTM market split graph",
+      "country_slug": "tuerkiye"
+    },
+    {
+      "country": "Ukraine",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_ICE_BEV_20261227.png",
+      "url": "images/2026-11/ukraine_ICE_BEV_20261227.png",
+      "alt": "Ukraine ICE-BEV-Hybrid trajectory",
+      "country_slug": "ukraine"
+    },
+    {
+      "country": "Ukraine",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_20261227.png",
+      "url": "images/2026-11/ukraine_20261227.png",
+      "alt": "Ukraine BEV trajectory",
+      "country_slug": "ukraine"
+    },
+    {
+      "country": "Ukraine",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_time_20261227.png",
+      "url": "images/2026-11/ukraine_time_20261227.png",
+      "alt": "Ukraine Transition time curve",
+      "country_slug": "ukraine"
+    },
+    {
+      "country": "Ukraine",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_ttm_shares_20261227.png",
+      "url": "images/2026-11/ukraine_ttm_shares_20261227.png",
+      "alt": "Ukraine TTM market split graph",
+      "country_slug": "ukraine"
+    },
+    {
+      "country": "Ukraine (Industry)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_industry_ICE_BEV_20261227.png",
+      "url": "images/2026-11/ukraine_industry_ICE_BEV_20261227.png",
+      "alt": "Ukraine (Industry) ICE-BEV-Hybrid trajectory",
+      "country_slug": "ukraine_industry"
+    },
+    {
+      "country": "Ukraine (Industry)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_industry_20261227.png",
+      "url": "images/2026-11/ukraine_industry_20261227.png",
+      "alt": "Ukraine (Industry) BEV trajectory",
+      "country_slug": "ukraine_industry"
+    },
+    {
+      "country": "Ukraine (Industry)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_industry_time_20261227.png",
+      "url": "images/2026-11/ukraine_industry_time_20261227.png",
+      "alt": "Ukraine (Industry) Transition time curve",
+      "country_slug": "ukraine_industry"
+    },
+    {
+      "country": "Ukraine (Industry)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_industry_ttm_shares_20261227.png",
+      "url": "images/2026-11/ukraine_industry_ttm_shares_20261227.png",
+      "alt": "Ukraine (Industry) TTM market split graph",
+      "country_slug": "ukraine_industry"
+    },
+    {
+      "country": "Ukraine (Private)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_private_ICE_BEV_20261227.png",
+      "url": "images/2026-11/ukraine_private_ICE_BEV_20261227.png",
+      "alt": "Ukraine (Private) ICE-BEV-Hybrid trajectory",
+      "country_slug": "ukraine_private"
+    },
+    {
+      "country": "Ukraine (Private)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_private_20261227.png",
+      "url": "images/2026-11/ukraine_private_20261227.png",
+      "alt": "Ukraine (Private) BEV trajectory",
+      "country_slug": "ukraine_private"
+    },
+    {
+      "country": "Ukraine (Private)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_private_time_20261227.png",
+      "url": "images/2026-11/ukraine_private_time_20261227.png",
+      "alt": "Ukraine (Private) Transition time curve",
+      "country_slug": "ukraine_private"
+    },
+    {
+      "country": "Ukraine (Private)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_private_ttm_shares_20261227.png",
+      "url": "images/2026-11/ukraine_private_ttm_shares_20261227.png",
+      "alt": "Ukraine (Private) TTM market split graph",
+      "country_slug": "ukraine_private"
+    },
+    {
+      "country": "Ukraine (Used)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_used_ICE_BEV_20261227.png",
+      "url": "images/2026-11/ukraine_used_ICE_BEV_20261227.png",
+      "alt": "Ukraine (Used) ICE-BEV-Hybrid trajectory",
+      "country_slug": "ukraine_used"
+    },
+    {
+      "country": "Ukraine (Used)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_used_20261227.png",
+      "url": "images/2026-11/ukraine_used_20261227.png",
+      "alt": "Ukraine (Used) BEV trajectory",
+      "country_slug": "ukraine_used"
+    },
+    {
+      "country": "Ukraine (Used)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_used_time_20261227.png",
+      "url": "images/2026-11/ukraine_used_time_20261227.png",
+      "alt": "Ukraine (Used) Transition time curve",
+      "country_slug": "ukraine_used"
+    },
+    {
+      "country": "Ukraine (Used)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_used_ttm_shares_20261227.png",
+      "url": "images/2026-11/ukraine_used_ttm_shares_20261227.png",
+      "alt": "Ukraine (Used) TTM market split graph",
+      "country_slug": "ukraine_used"
+    },
+    {
+      "country": "Ukraine (Vans)",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_vans_ICE_BEV_20261227.png",
+      "url": "images/2026-11/ukraine_vans_ICE_BEV_20261227.png",
+      "alt": "Ukraine (Vans) ICE-BEV-Hybrid trajectory",
+      "country_slug": "ukraine_vans"
+    },
+    {
+      "country": "Ukraine (Vans)",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_vans_20261227.png",
+      "url": "images/2026-11/ukraine_vans_20261227.png",
+      "alt": "Ukraine (Vans) BEV trajectory",
+      "country_slug": "ukraine_vans"
+    },
+    {
+      "country": "Ukraine (Vans)",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_vans_time_20261227.png",
+      "url": "images/2026-11/ukraine_vans_time_20261227.png",
+      "alt": "Ukraine (Vans) Transition time curve",
+      "country_slug": "ukraine_vans"
+    },
+    {
+      "country": "Ukraine (Vans)",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "ukraine_vans_ttm_shares_20261227.png",
+      "url": "images/2026-11/ukraine_vans_ttm_shares_20261227.png",
+      "alt": "Ukraine (Vans) TTM market split graph",
+      "country_slug": "ukraine_vans"
+    },
+    {
+      "country": "Vietnam",
+      "type": "ICE_BEV",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "vietnam_ICE_BEV_20261227.png",
+      "url": "images/2026-11/vietnam_ICE_BEV_20261227.png",
+      "alt": "Vietnam ICE-BEV-Hybrid trajectory",
+      "country_slug": "vietnam"
+    },
+    {
+      "country": "Vietnam",
+      "type": "share",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "vietnam_20261227.png",
+      "url": "images/2026-11/vietnam_20261227.png",
+      "alt": "Vietnam BEV trajectory",
+      "country_slug": "vietnam"
+    },
+    {
+      "country": "Vietnam",
+      "type": "time",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "vietnam_time_20261227.png",
+      "url": "images/2026-11/vietnam_time_20261227.png",
+      "alt": "Vietnam Transition time curve",
+      "country_slug": "vietnam"
+    },
+    {
+      "country": "Vietnam",
+      "type": "ttm_shares",
+      "period": "2026-11",
+      "date": "2026-12-27",
+      "filename": "vietnam_ttm_shares_20261227.png",
+      "url": "images/2026-11/vietnam_ttm_shares_20261227.png",
+      "alt": "Vietnam TTM market split graph",
+      "country_slug": "vietnam"
     },
     {
       "country": "Chile",
