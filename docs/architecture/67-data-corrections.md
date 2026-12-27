@@ -63,8 +63,8 @@ All in `reference/`, described in [`SOURCES.md`](../../reference/SOURCES.md):
 | **Türkiye** 2021 … 2022-06 | 5,277 hybrids sat in OTHERS (LPG); BEV summed to 4,051 instead of 3,575 | Year sums equal TÜİK's; months from TÜİK's cumulative shares of electric and hybrid cars |
 | **Chile** 2015–2022 | OTHERS repeated HEV, and ICE was short by it | OTHERS 0, ICE complete. BEV and PHEV of 2015–2018 split at a fixed ratio: marked |
 | **Brazil** 2012–2022 | PHEV "0" although plug-ins are inside HEV | PHEV empty. Fractional BEV (a fixed share of the electrified cars) marked as estimated |
-| **China** 2017–2020 | Year or quarter BEV and PHEV spread evenly, labelled as months | Same figures, marked `monthly_est` |
-| **Vietnam** 2023-08 … 2024-08 | VinFast's year remainder spread evenly | The same sum, following VinFast's quarterly deliveries; July 2024 from the press. October 2026 added |
+| **China** 2016-11 … 2020 | Year or quarter BEV and PHEV spread evenly, labelled as months | Same figures, marked `monthly_est` |
+| **Vietnam** 2023-08 … 2024-08 | VinFast's year remainder spread evenly | The same sum, following VinFast's quarterly deliveries; July 2024 from the press. October and November 2026 added |
 
 In the commercial vehicles only `Romania_Buses` was wrong: two quarters of 2023
 counted minibuses, two were missing, as was Q4 2025 ([38 § 2](38-source-acea-cv.md)).
