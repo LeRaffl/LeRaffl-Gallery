@@ -2,7 +2,7 @@
 
 **Generated, not hand-written** — `python3 scripts/build_series.py` rewrites this file on every build. Items disappear when the rows behind them are fixed, so `git diff` on this file is the progress report. Nothing here is a rendering bug: every entry is a statement about what is in `data/<Country>.csv`, phrased so it can be checked against the file.
 
-**Status:** 61 countries · 7,720 periods drawable · 196 held back · **49 of 61 files cost the chart nothing.**
+**Status:** 61 countries · 7,721 periods drawable · 196 held back · **51 of 61 files cost the chart nothing.**
 
 ---
 
@@ -43,18 +43,10 @@ Ordered by what it costs. A period lost at T1M costs up to twelve bars at T12M, 
 
 - [ ] **2 rows with an exactly-zero combustion side** — only the EV columns were filled and `TOTAL` computed from them · 2021-06, 2022-06
 
-### Malta  ·  costs 1 periods
-
-- [ ] **No rows for 2026-07…2026-07** — 1 periods the CSV says nothing about.
-→ *Symptom:* 1 visible gap in the chart, 1 months (worst 2026-07…2026-08).
-
 ### Costs no bars, but still wrong
 
 **Colombia**
 - [ ] `2020-04` — BEV drops to 0 between 110 and 51. The row still closes to `TOTAL`, so no sum check sees it.
-
-**Hungary**
-- [ ] `2026-07` — OTHERS drops to 0 between 135 and 135. The row still closes to `TOTAL`, so no sum check sees it.
 
 **Norway**
 - [ ] `2009-01` — BEV drops to 0 between 65 and 28. The row still closes to `TOTAL`, so no sum check sees it.
@@ -124,4 +116,4 @@ Real, and already handled by the pipeline. Listed so the provenance of each file
 
 ## Costs the chart nothing
 
-Albania, Argentina, Belgium, Brazil, Bulgaria, Canada, Chile, China, Croatia, Cyprus, Czechia, Denmark, Ecuador, Estonia, Finland, France, Georgia, Germany, Greece, Hong Kong, Iceland, India, Indonesia, Ireland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malaysia, Nepal, Netherlands, New Zealand, Paraguay, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Türkiye, UK, USA, Ukraine, Vietnam
+Albania, Argentina, Belgium, Brazil, Bulgaria, Canada, Chile, China, Croatia, Cyprus, Czechia, Denmark, Ecuador, Estonia, Finland, France, Georgia, Germany, Greece, Hong Kong, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malaysia, Malta, Nepal, Netherlands, New Zealand, Paraguay, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, Türkiye, UK, USA, Ukraine, Vietnam
