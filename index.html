@@ -8283,7 +8283,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   /* ---- fetching ---------------------------------------------------------- */
   // Per-country files (§ 4.8), so picking one country costs one request and a
   // single-country data update invalidates one cache entry. Mirrors
-  // COMPARE_OBS_CACHE's shape.
+  // OBS_CSV_CACHE's shape.
   // Optional breakdowns are subsets of an inclusive legacy parent, NEVER
   // extra addends in b. Null is unknown, including all pre-split history.
   function validateBreakdowns(s){
@@ -13332,7 +13332,9 @@ function marketBucket(rows, vars, test){
   function obsCounts(row, powertrain){
     const bev = normNumber(row.BEV)||0, phev = normNumber(row.PHEV)||0,
           erev = normNumber(row.EREV)||0, total = normNumber(row.TOTAL)||0;
-    if(!(total > 0)) return null;
+    // An empty BEV cell is unknown, not zero: ACEA's yearly rows for vans, trucks
+    // and buses (2021, 2022) carry the total only and drew as "0% BEV".
+    if(!(total > 0) || String(row.BEV ?? '').trim() === '') return null;
     if(powertrain === 'BEV')  return { num: bev,         den: total };
     if(powertrain === 'PHEV') return { num: phev + erev, den: total };
     return { num: Math.max(0, total - bev - phev - erev), den: total };
@@ -14331,7 +14333,7 @@ if (run === buildRun && stepTraces.length){
     });
 
     // Build variant-suffix lookup from what PARAM_ROWS actually contains.
-    // Used by fetchCompareObs to derive the data file path.
+    // Used by fetchObsCsv to derive the data file path.
     VARIANT_SUFFIX_MAP = {};
     PARAM_ROWS.forEach(r => {
       if(!r.variant) return;
@@ -14609,60 +14611,8 @@ if (run === buildRun && stepTraces.length){
     return { xs: grid.dates, ys, labels: grid.labels };
   }
 
-  // ---- Observed data points for the Compare overlay ----
-  // The fitted curves are volume-weighted least-squares fits to per-period
-  // BEV/ICE/PHEV shares (R/fit.R). To stay consistent with that — and to fold
-  // the heterogeneous reporting frequencies (monthly / quarterly / yearly, all
-  // stored in data/<Country>[_<Variant>].csv) into one comparable series — we
-  // aggregate observations to ANNUAL, volume-weighted shares:
-  //     share(year) = Σ numerator(rows in year) / Σ TOTAL(rows in year)
-  // For an aggregate slot (EU, World, …) the sums run across every member
-  // country — the same "add the counts, then divide" a real region-wide
-  // statistic uses. Per-period monthly points would be too noisy to compare
-  // (and ill-defined to merge across countries with different cadences), and
-  // the annual volume-weighted share is exactly the centre of mass the fit
-  // tracks. Each file is fetched once and cached.
-  const COMPARE_OBS_CACHE = OBS_CSV_CACHE;
   // VARIANT_SUFFIX_MAP is populated lazily by initCompare() from PARAM_ROWS.
   let VARIANT_SUFFIX_MAP = {};
-
-  function fetchCompareObs(country, variantCanon){
-    return fetchObsCsv(country, variantCanon);
-  }
-
-  // Counts for the selected powertrain, mirroring R's 3-curve rollup
-  // (EREV folds into PHEV; ICE = everything that is neither BEV nor PHEV).
-  function compareObsCounts(row, powertrain){
-    const bev = normNumber(row.BEV)||0, phev = normNumber(row.PHEV)||0,
-          erev = normNumber(row.EREV)||0, total = normNumber(row.TOTAL)||0;
-    if(!(total > 0)) return null;
-    if(powertrain === 'BEV')  return { num: bev,         den: total };
-    if(powertrain === 'PHEV') return { num: phev + erev, den: total };
-    return { num: Math.max(0, total - bev - phev - erev), den: total }; // ICE
-  }
-
-  async function compareObsPoints(slotValue, groupVariantCanon, powertrain){
-    const vc = slotVariantCanon(slotValue, groupVariantCanon);
-    const members = compareCountriesFor(slotValue);
-    if(!members.length) return null;
-    const perCountry = await Promise.all(members.map(c => fetchCompareObs(c, vc)));
-    const byYear = new Map();                          // year -> {num, den}
-    perCountry.forEach(rows => rows.forEach(row => {
-      const yr = parseInt(String(row.period||'').slice(0,4), 10);
-      if(!isFinite(yr)) return;
-      const c = compareObsCounts(row, powertrain);
-      if(!c) return;
-      const acc = byYear.get(yr) || { num:0, den:0 };
-      acc.num += c.num; acc.den += c.den;
-      byYear.set(yr, acc);
-    }));
-    const xs = [], ys = [], labels = [];
-    [...byYear.keys()].sort((a,b)=>a-b).forEach(yr => {
-      const { num, den } = byYear.get(yr);
-      if(den > 0){ xs.push(yr + 0.5); ys.push(100 * num / den); labels.push(String(yr)); }  // mid-year x
-    });
-    return xs.length ? { xs, ys, labels } : null;
-  }
 
   /* Country list under the Compare chart — the Builder has had one since day
      one and it is just as necessary here, where a single "Big Markets" or "EU"

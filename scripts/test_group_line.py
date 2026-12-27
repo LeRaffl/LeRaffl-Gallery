@@ -3,9 +3,9 @@
 
     python scripts/test_group_line.py
 
-Pins three rules: a month is drawn once 10% of the group's weight has reported
-it, it counts as settled from 80%, and a lone quarterly figure counts in each of
-its three months.
+Pins four rules: a month is drawn once 10% of the group's weight has reported
+it, it counts as settled from 80%, a lone quarterly figure counts in each of its
+three months, and a row without a BEV count is unknown, never 0%.
 """
 import json
 import re
@@ -26,7 +26,8 @@ js = consts + """
 const row = (period, BEV, TOTAL, time_interval = 'monthly') => ({ period, BEV, TOTAL, time_interval });
 const CSV = {
   // Quarterly, stamped with the middle month: 30 of 300 is 10 of 100 a month.
-  Q: [row('2026-02', 30, 300, 'quarterly'), row('2026-05', 60, 300, 'quarterly')],
+  // Before that a yearly row with the total only, as ACEA's for 2022.
+  Q: [row('2025-07', '', 1200, 'yearly'), row('2026-02', 30, 300, 'quarterly'), row('2026-05', 60, 300, 'quarterly')],
   M: ['01','02','03','04','05','06','07'].map(m => row('2026-' + m, 50, 100)),
   Tiny: [...['01','02','03','04','05','06','07'].map(m => row('2026-' + m, 1, 1)), row('2026-08', 1, 1)],
   // Labelled quarterly but one row a month: nothing to spread.
@@ -34,9 +35,9 @@ const CSV = {
 };
 const WEIGHTS = { 'Q|vans': 70, 'M|vans': 25, 'Tiny|vans': 5, 'Dense|vans': 70 };
 const fetchObsCsv = async c => CSV[c];
-const obsCounts = r => ({ num: r.BEV, den: r.TOTAL });
+const normNumber = v => v === '' || v == null ? null : +v;
 const periodToDateStr = p => p + '-01';
-""" + grab("  async function obsMonthlySteps(") + """
+""" + grab("  function obsCounts(") + grab("  async function obsMonthlySteps(") + """
 (async () => {
   const f = async (...a) => { const o = await obsMonthlySteps(...a, 'BEV'); return { ...o, ys: o.ys.map(y => +y.toFixed(1)) }; };
   console.log(JSON.stringify({ group: await f(['Q', 'M', 'Tiny'], ['vans']), dense: await f(['Dense', 'M'], 'vans'), one: await f(['Q'], 'vans') }));
@@ -61,5 +62,7 @@ check("a lone quarterly figure counts in all three months: no jump inside a quar
       (len(set(g["ys"][:3])), len(set(g["ys"][3:6]))), (1, 1))
 check("its size stays a third of the quarter", g["ys"][0], round(100 * (10 + 50 + 1) / 201, 1))
 check("monthly rows labelled quarterly stay as they are", r["dense"]["ys"][:3], [30.0, 35.0, 40.0])
+check("a row without a BEV count is left out, for a group and for one country",
+      [p for p in g["labels"] + r["one"]["labels"] if p < "2026"], [])
 check("a single country keeps its reported periods", (r["one"]["labels"], r["one"]["solid"]), (["2026-02", "2026-05"], 1))
 sys.exit(1 if fails else 0)
