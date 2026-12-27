@@ -81,12 +81,13 @@ on:
         default: ''
         type: string
   schedule:
-    # Daily 1st–15th at 06:30 UTC. RDW's publication date varies (sometime in
-    # the first half of the following month), so we poll daily until the
+    # Daily at 06:30 UTC. RDW's publication date varies: usually the first half
+    # of the following month, but November 2026 was not out on the 16th of
+    # December, and a cron that stopped on the 15th missed it. Poll daily until the
     # previous month's row materialises in the CSV, then idempotent re-fetches
     # produce no diff (no commit, no render trigger). 06:30 UTC keeps us clear
     # of fetch-brazil's 08:00 UTC slot and most country-side timezones.
-    - cron: '30 6 1-15 * *'
+    - cron: '30 6 * * *'
 
 # One run per fetcher at a time: a manual dispatch or a late cron tick
 # queues behind a running fetch instead of racing it to the same CSVs.
