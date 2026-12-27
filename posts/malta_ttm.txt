@@ -1,7 +1,7 @@
 🇲🇹 Malta - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Nov26
-−3.7pp  BEV   (40.1% → 36.4%)
-+1.6pp  PHEV  (6.3% → 7.8%)
-+6.8pp  HEV   (21.8% → 28.6%)
-−4.6pp  ICE   (31.8% → 27.2%)
+Dec24–Nov25  vs  Dec25–Nov26
+−3.3pp  BEV   (40.3% → 37.0%)
++1.5pp  PHEV  (6.4% → 7.9%)
++6.8pp  HEV   (22.5% → 29.3%)
+−4.9pp  ICE   (30.8% → 25.9%)
