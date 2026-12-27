@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T18:48:29Z",
+ "generated": "2026-12-27T19:07:27Z",
  "today": "2026-12-27",
  "countries": [
   {
@@ -2893,11 +2893,11 @@
    "source_url": "https://duurzamemobiliteit.databank.nl/",
    "cadence_text": "daily cron, 1st–15th of the month",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -2942,25 +2942,25 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2011-01",
-     "rows": 190,
+     "rows": 191,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2026-10",
+     "latest": "2026-11",
      "first": "2018-01",
-     "rows": 106,
+     "rows": 107,
      "cadence": "monthly",
      "in_repo": true
     }
