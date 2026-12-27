@@ -1,0 +1,8 @@
+🇳🇱 Netherlands (HDV) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++6.0pp  BEV   (7.0% → 13.0%)
++0.1pp  PHEV  (0.1% → 0.1%)
+−6.0pp  ICE   (92.9% → 86.9%)
+
+If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2033-10.
