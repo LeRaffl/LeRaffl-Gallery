@@ -12,7 +12,8 @@
   // Keep #-anchor clicks local to this preview file instead of jumping to the deployed origin.
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href*="#"]');
-    if(!a) return;
+    if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if(a.getAttribute('href').indexOf('#country?') === 0) return;   // opens the country card (end of the page)
     var url = new URL(a.getAttribute('href'), document.baseURI);
     var here = new URL(location.href);
     if(url.origin === 'https://leraffl.github.io' && url.pathname === '/LeRaffl-Gallery/' && url.hash){
@@ -561,6 +562,8 @@ th.sortable.desc::after{content:" ↓"}
     border-radius:2px;
   }
   .tablecard.scrolled-end::after{display:none}
+  /* Phone rows (≤700px) never scroll sideways: no fade over their figures. */
+  @media (max-width:700px){.tablecard:has(.rank-table)::after{display:none}}
 
   /* Tighter table cells on mobile */
   #tab-thresholds .tablecard th,
@@ -2411,51 +2414,30 @@ a:focus-visible{
   gap:10px 14px;
   margin:0 0 6px;
 }
-.wm-seg{
-  display:flex;
-  flex-wrap:wrap;        /* five vehicle classes are wider than a phone */
-  max-width:100%;
-  align-items:center;
-  gap:2px;
-  padding:3px;
-  background:var(--surface-2);
-  border-radius:2px;
-}
-.wm-tab{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 11px;
-  font-size:13px;
-  font-weight:500;
-  color:var(--muted);
-  cursor:pointer;
-  border:0;
-  border-radius:2px;
-  background:transparent;
-}
-.wm-tab:has(input:checked){
-  color:var(--text);
-  font-weight:600;
-  background:var(--bg);
-  box-shadow:0 0 0 1px var(--line);
-}
+/* Same switch as .seg (one choice of a few) and the same chips as in the
+   country card (vehicle class, map section). */
+.wm-seg{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid var(--line-3);border-radius:999px;background:var(--surface-2);overflow:hidden}
+.wm-tab{position:relative;display:inline-flex;align-items:center;min-height:32px;margin:0;padding:0 14px;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
+.wm-tab:hover{color:var(--text)}
+.wm-tab:has(input:checked){background:var(--text);color:var(--bg);font-weight:600;border-radius:999px}
+.wm-tab:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-3px}
 .wm-tab input{position:absolute;opacity:0;width:0;height:0}
-.wm-var{
-  white-space:nowrap;
-  border:0;
-  background:transparent;
-  padding:5px 11px;
-  font-size:13px;
-  font-weight:500;
-  color:var(--muted);
-  cursor:pointer;
-  border-radius:2px;
-}
-.wm-var.is-on{
-  color:var(--text);
-  font-weight:600;
-  background:var(--bg);
-  box-shadow:0 0 0 1px var(--line);
+#wmVarSeg,.wm-views{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;background:none;overflow:visible}
+.wm-var,.wm-views .wm-btn{white-space:nowrap;min-height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:500 13px/1.2 var(--font-ui);cursor:pointer}
+.wm-var:hover,.wm-views .wm-btn:hover{border-color:var(--text);background:none;color:var(--text)}
+.wm-var.is-on,.wm-views .wm-btn.is-active{border-color:var(--text);background:var(--text);color:var(--bg);font-weight:600}
+.wm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.wm-zoom{display:flex;gap:6px;margin-left:auto}
+.wm-zoom .wm-btn{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:15px}
+@media (max-width:700px){
+  .wm-tab,.wm-var,.wm-views .wm-btn{min-height:38px;font-size:14px}
+  /* One row that moves sideways, cut at the edge of the screen. */
+  #wmVarSeg,.wm-views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #wmVarSeg{max-width:none;margin:0 -14px;padding:0 14px}
+  .wm-strip{flex-wrap:nowrap}
+  .wm-views{margin-left:-12px;padding-left:12px;flex:1 1 0;min-width:0}
+  #wmVarSeg::-webkit-scrollbar,.wm-views::-webkit-scrollbar{display:none}
+  .wm-var,.wm-views .wm-btn{flex:none}
 }
 .wm-inline{
   display:flex;
@@ -2463,9 +2445,9 @@ a:focus-visible{
   gap:8px;
   font-size:13px;
   color:var(--muted);
-  padding:4px 10px;
+  padding:4px 14px;
   background:var(--surface-2);
-  border-radius:2px;
+  border-radius:999px;
 }
 .wm-inline label{margin:0;font-weight:500;color:var(--muted)}
 .wm-unit,.wm-year{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
@@ -2966,7 +2948,7 @@ select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{
   flex:0 0 auto;
   color:var(--text);
 }
-.gal-search input{
+#heroSearch{
   flex:1 1 0;
   min-width:0;
   width:auto;
@@ -2980,23 +2962,14 @@ select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{
   border:0;
   border-radius:0;
   padding:10px 0 12px;
-  transition:none;
-}
-.gal-search input::placeholder{color:var(--muted)}
-.gal-search:focus-within{border-bottom-color:var(--accent)}
-.gal-search input:focus{
-  outline:none;
-}
-.gal-search input:focus-visible{outline:none}
-.gal-search input::-webkit-search-decoration,
-.gal-search input::-webkit-search-cancel-button{-webkit-appearance:none}
-.gal-search-hint{
-  flex:1 1 100%;
-  margin:10px 0 0;
-  font-size:13px;
+  text-align:left;
   color:var(--muted);
+  cursor:text;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.gal-search-hint b{font-weight:600;color:var(--text)}
+.gal-search:hover,.gal-search:focus-within{border-bottom-color:var(--accent)}
 
 /* Ein dominanter Chart: freistehend, ohne Rahmen, ohne Schatten (Referenz). */
 .gal-hero{
@@ -3570,46 +3543,30 @@ section.tab#tab-compare .builder-card{padding:0;max-width:none}
   align-items:flex-end;
   gap:12px 16px;
 }
-#compareAddSlot{
-  flex:0 0 auto;
-  white-space:nowrap;
-  align-self:flex-end;
-}
-.compare-fill__row{display:flex;gap:6px;align-items:stretch}   /* Fill button as tall as the .country-field selects */
-.compare-fill__row select{min-width:0}
-#compareFillN{width:6.5em;flex:0 0 auto}
-#compareFillNote{margin:6px 0 2px;color:var(--muted)}
+/* Compare: one chip per series, in the colour of its curve. */
+.cmp-series{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.cmp-chip,.cmp-add,.cmp-clear{display:inline-flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:600 14px/1.2 var(--font-ui)}
+.cmp-chip i{flex:none;width:10px;height:10px;border-radius:50%}
+.cmp-chip .rank-flag{margin:0}
+.cmp-chip small{font-weight:400;color:var(--muted)}
+.cmp-chip.is-empty{color:var(--muted);border-style:dashed}
+.cmp-chip.is-empty i{opacity:.35}
+.cmp-chip button{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);font:400 12px/1 var(--font-ui);cursor:pointer}
+.cmp-chip button:hover{background:var(--surface-3,var(--surface-2));color:var(--text)}
+.cmp-add{padding:0 16px;border-color:var(--text);background:var(--text);color:var(--bg);cursor:pointer}
+.cmp-add:hover{opacity:.86}
+.cmp-clear{padding:0 8px;border-color:transparent;background:none;color:var(--muted);font-weight:500;cursor:pointer}
+.cmp-clear:hover{color:var(--text)}
+.cmp-fill{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.cmp-fill select{width:auto}
+.cmp-none{margin:0;padding:22vh 20px;text-align:center;color:var(--muted);font-size:15px}
+#compareFillNote{margin:8px 0 2px;color:var(--muted)}
 @media (max-width:600px){
-  #tab-compare .settings-strip .compare-fill{flex:1 1 100%;max-width:none;width:100%}
-  .compare-fill__row{flex-wrap:nowrap}
-  .compare-fill__row select#compareFillRegion{flex:1 1 0;width:auto;min-width:0}
-  .compare-fill__row select#compareFillN{flex:0 0 auto;width:5em;padding-left:8px;padding-right:20px}
-  .compare-fill__row .btn{flex:0 0 auto;width:auto;white-space:nowrap}
-}
-.compare-extras{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px 16px;
-  margin:8px 0 4px;
-}
-.compare-extra-row{
-  display:flex;
-  align-items:flex-end;
-  gap:6px;
-}
-.compare-extra-row .field{display:flex;flex-direction:column;gap:5px;margin:0}
-.compare-extra-row .compare-extra-lab{font-size:12px;color:var(--muted)}
-.compare-extra-row select{
-  min-width:12rem;
-}
-.compare-extra-row .compare-remove{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  cursor:pointer;
-  padding:6px 8px;
-  font-size:16px;
-  line-height:1;
+  .cmp-fill label{flex:1 1 100%}
+  .cmp-fill #compareFillRegion{flex:1 1 0;min-width:0}
+  #tab-compare .settings-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #tab-compare .settings-strip .field:first-child{grid-column:1 / -1}
+  #tab-compare .settings-strip select{width:100%;min-width:0}
 }
 
 /* ── Filter sidebar v2 (2026-10-17) ─────────────────────────────────── */
@@ -3797,12 +3754,10 @@ a.ghub-through:hover{color:var(--accent-deep);text-decoration:underline;text-und
    (.rd-picksum): Public Sans 13.5px, padding 7px 11px / line-height 1.5 (= 36.25px
    high on desktop and mobile), 1px --line-3 hairline, 2px radius, --surface-2 fill.
    Visual only — no markup or behaviour changes.
-   Applied to the Gallery country field, Compare slots (incl. the ones added
-   later), Submit-data country, the Hero "change" select (#galHeroHomeSel) and
+   Applied to the Gallery country field, Submit-data country, the Hero "change" select (#galHeroHomeSel) and
    the search box + list of the Builder / Fleet multi-select pickers (those
    are built by enhanceCountryMultiSelect, hence selector-based). */
 .country-field,
-.compare-slot,
 #countryPickSum,
 #sdCountry,
 #galHeroHomeSel,
@@ -3818,7 +3773,6 @@ a.ghub-through:hover{color:var(--accent-deep);text-decoration:underline;text-und
   box-sizing:border-box;
 }
 .country-field,
-.compare-slot,
 #countryPickSum,
 #sdCountry,
 #galHeroHomeSel,
@@ -3827,7 +3781,6 @@ a.ghub-through:hover{color:var(--accent-deep);text-decoration:underline;text-und
   padding:7px 11px;      /* = .rd-picksum: 7+20.25+7+2 = 36.25px */
 }
 select.country-field,
-.compare-slot,
 #sdCountry,
 #galHeroHomeSel{
   padding-right:34px;
@@ -3857,8 +3810,6 @@ select.country-field,
 @media (max-width:880px){
   #countryPickSum{ min-height:0; }
 }
-/* Compare: same minimum width as the Raw Data picker. */
-.compare-slot{ min-width:270px; max-width:100%; }
 /* Submit: three columns made the Country select ~111px wide on phones. */
 @media (max-width:600px){ .sd-grid{ grid-template-columns:1fr; } }
 
@@ -3955,8 +3906,8 @@ select.country-field,
 #sourcesHub th:nth-child(6){width:auto}
 #sourcesHub th:nth-child(7){width:178px}
 html[lang="de"] #sourcesHub th:nth-child(7){width:236px}
-#sourcesHub .src-name-link{color:inherit;text-decoration:none;font-weight:600}
-#sourcesHub .src-name-link:hover{color:var(--accent)}
+#sourcesHub .cc-link{font-weight:600}
+#sourcesHub .cc-link:hover{color:var(--accent)}
 #sourcesHub .src-country{overflow:hidden}
 #sourcesHub .src-vars{display:block;margin:1px 0 0 26px;font-size:11px;color:var(--muted);line-height:1.3}
 #sourcesHub .src-num{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;white-space:nowrap}
@@ -4170,23 +4121,47 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
     display:grid;
     align-items:center;
     column-gap:8px;
-    row-gap:4px;
-    padding:8px 0;
+    row-gap:7px;
+    padding:11px 0 12px;
     box-sizing:border-box;
     max-width:100%;
     border-bottom:1px solid var(--line-3, rgba(26,26,24,.08));
   }
   #sharesMount, #thresholdsMount, #durationsMount, #speedMount{overflow-x:hidden}
-  #sharesMount tbody tr{grid-template-columns:2.1rem minmax(7rem,1.2fr) minmax(4.5rem,1fr) 4.4rem}
-  #thresholdsMount tbody tr{grid-template-columns:1fr 1fr 1fr}
-  #thresholdsMount tbody td:nth-child(1){grid-column:1;grid-row:1;justify-self:start}
-  #thresholdsMount tbody td:nth-child(2){grid-column:2 / -1;grid-row:1;min-width:0}
-  #thresholdsMount tbody td:nth-child(3){grid-column:1;grid-row:2}
-  #thresholdsMount tbody td:nth-child(4){grid-column:2;grid-row:2}
-  #thresholdsMount tbody td:nth-child(5){grid-column:3;grid-row:2}
-
-  #durationsMount tbody tr{grid-template-columns:2.1rem minmax(6.5rem,1fr) auto}
-  #speedMount tbody tr{grid-template-columns:2.1rem 1fr}
+  /* One pattern for all four: place, flag and name, the figure at the right, a
+     chevron (the row opens the country card), then bar or boxes, then the tags. */
+  :is(#sharesMount,#thresholdsMount,#durationsMount,#speedMount) tbody tr::after{content:"";grid-column:-2;grid-row:1;justify-self:end;width:7px;height:7px;margin-right:3px;border:solid var(--muted-2,var(--muted));border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+  #sharesMount tbody tr.sh-agg::after{content:none}
+  .container.tablepad{margin-top:2px;padding-top:4px}
+  :is(#sharesMount,#thresholdsMount,#durationsMount,#speedMount) tbody td{padding:0 2px !important}
+  :is(#sharesMount,#thresholdsMount,#durationsMount,#speedMount) tbody td:nth-child(1){grid-column:1;grid-row:1;text-align:left}
+  :is(#sharesMount,#thresholdsMount,#durationsMount,#speedMount) tbody td:nth-child(2){grid-row:1;min-width:0}
+  #sharesMount,#thresholdsMount,#durationsMount,#speedMount{margin-top:4px !important}
+  .rank-table .rank-country{font-size:16px;font-weight:500}
+  #sharesMount tbody tr{grid-template-columns:1.7rem minmax(0,1fr) auto 14px}
+  #sharesMount tbody td:nth-child(2){grid-column:2}
+  #sharesMount tbody td:nth-child(3){grid-column:2 / -1;grid-row:2}
+  #sharesMount tbody td:nth-child(4){grid-column:3;grid-row:1;font-size:17px;font-weight:600}
+  #sharesMount tbody td:nth-child(4)::before{content:none}
+  #sharesMount .sh-policy{display:none}
+  #sharesMount tbody td.col-tags,#speedMount tbody td.col-tags{grid-column:2 / -1}
+  #thresholdsMount tbody tr{grid-template-columns:1.7rem minmax(0,3fr) repeat(2,minmax(0,4fr)) minmax(0,3.6fr) 14px;column-gap:6px}
+  #thresholdsMount tbody td:nth-child(2){grid-column:2 / 6}
+  #thresholdsMount tbody td:nth-child(n+3):nth-child(-n+6){grid-row:2}
+  #thresholdsMount tbody td:nth-child(3){grid-column:1 / 3;margin-right:0}
+  #thresholdsMount tbody td:nth-child(4){grid-column:3}
+  #thresholdsMount tbody td:nth-child(5){grid-column:4}
+  #thresholdsMount tbody td:nth-child(6){grid-column:5 / 7}
+  #durationsMount tbody tr{grid-template-columns:1.7rem minmax(0,3fr) minmax(0,4fr) minmax(0,3.6fr) 14px;column-gap:6px}
+  #durationsMount tbody td:nth-child(2){grid-column:2 / 4}
+  #durationsMount tbody td:nth-child(n+3):nth-child(-n+5){grid-row:2}
+  #durationsMount tbody td:nth-child(3){grid-column:1 / 3}
+  #durationsMount tbody td:nth-child(4){grid-column:3}
+  #durationsMount tbody td:nth-child(5){grid-column:4 / 6}
+  #durationsMount tbody td.rank-tempo{grid-column:4;grid-row:1;justify-self:end;font-size:13px;color:var(--muted)}
+  #speedMount tbody tr{grid-template-columns:1.7rem minmax(0,1fr) 14px}
+  #thresholdsMount td[data-label],#durationsMount td[data-label]{padding:6px 8px 7px !important;border-radius:9px;background-color:var(--surface-2);font-size:13px;white-space:nowrap}
+  #thresholdsMount td.past{background-color:var(--good-wash,rgba(61,154,104,.13))}
   #sharesMount td, #sharesMount th,
   #thresholdsMount td, #thresholdsMount th,
   #durationsMount td, #durationsMount th,
@@ -4230,18 +4205,20 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 .rank-filters{margin:16px 0 8px}
 .rank-filters > summary{
   cursor:pointer;list-style:none;width:fit-content;
-  font-size:14px;font-weight:500;color:var(--muted);
-  text-decoration:underline;text-underline-offset:2px;
-  padding:4px 0;
+  display:flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;
+  padding:0 14px;border:1px solid var(--line);border-radius:999px;
+  font-size:14px;font-weight:500;color:var(--text);
 }
+.rank-filters > summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.rank-filters[open] > summary::after{margin-top:3px;transform:rotate(-135deg)}
 .rank-filters > summary::-webkit-details-marker{display:none}
 .rank-filters .toolbar{margin:10px 0 0}
-@media (min-width:391px){
+@media (min-width:701px){
   .rank-filters{margin:0}
   .rank-filters > summary{display:none}
   .rank-filters > .toolbar{display:flex}
 }
-@media (max-width:390px){
+@media (max-width:700px){
   details.rank-filters:not([open]) > .toolbar{display:none}
 }
 .shares-seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -4393,7 +4370,7 @@ h2 .fb-ctx-cluster:focus-within{opacity:1}
   .info-tip::before{inset:-12px}
 }
 @media (max-width:760px){
-  .fb-fab{transition:transform .25s ease,opacity .25s ease}
+  .fb-fab{border-radius:50%;width:48px;height:48px;box-sizing:border-box;padding:0;justify-content:center;transition:transform .25s ease,opacity .25s ease}
   .fb-fab.is-away{transform:translateY(90px);opacity:0;pointer-events:none}
 }
 @media (max-width:700px){
@@ -4404,8 +4381,132 @@ h2 .fb-ctx-cluster:focus-within{opacity:1}
   .nav-sub .tablink,.nav-sub .tablink.active{padding:8px 5px 11px;margin-right:4px}
   .nav-sub .tablink:last-child{margin-right:0}
   .nav-sub .tablink.active::after{left:5px;right:5px}
+  /* Only the five areas stay in view; the row under them scrolls away. */
+  .tabs{display:contents}
+  .nav-primary{position:sticky;top:0;z-index:4;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-sub{padding:6px 14px 0;border-bottom:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){.fb-fab{transition:none}}
+
+/* A link without a style of its own: the page's accent, not the browser's blue. */
+:where(a){color:var(--accent);text-underline-offset:2px}
+
+/* One vehicle class picked: its column would repeat one pictogram. */
+.one-class .rank-class{display:none !important}
+@media (min-width:1100px){:is(#thresholdsMount,#durationsMount).one-class .col-tags{width:19.5rem !important}}
+
+/* ── Country card and search ─────────────────────────────────────────────
+   One place for a country, wherever its name is tapped: a sheet from below on
+   a phone, a panel at the side otherwise (the list stays usable next to it).
+   The search opens from every tab: the button in the header, "/" or Ctrl/⌘ K. */
+.cc,.fd{border:0;padding:0;margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);overscroll-behavior:contain}
+.cc:focus,.fd:focus{outline:none}
+.cc[open]{display:flex;flex-direction:column}
+.cc{position:fixed;inset:calc(var(--chrome-h,110px) + 12px) 16px auto auto;width:400px;max-width:none;max-height:calc(100vh - var(--chrome-h,110px) - 28px);z-index:30;
+  border:1px solid var(--line-3);border-radius:18px;box-shadow:0 18px 50px rgba(18,18,16,.18);animation:cc-side .22s ease-out}
+.cc-grab{display:none}
+.cc-head{display:flex;align-items:center;gap:10px;padding:14px 12px 10px 18px;flex:none}
+.cc-head h2{margin:0;flex:1;min-width:0;font-family:var(--font-display,inherit);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.cc-head .rank-flag{width:30px;height:20px;border-radius:3px;margin:0}
+.cc-btn{flex:none;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--surface-3,var(--surface-2));color:var(--text);font:600 13px/1 var(--font-ui);cursor:pointer}
+.cc-btn--x{width:32px;padding:0;font-size:14px;color:var(--muted)}
+.cc-btn:hover{background:var(--line)}
+.cc-body{overflow:auto;overscroll-behavior:contain;padding:0 18px 18px}
+.cc-vars{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cc-vars button,.cmp-top select,.cmp-add{font:500 13px/1.2 var(--font-ui)}
+.cc-vars button{min-height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.cc-vars button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+.cc-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cc-share{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.cc-delta{font-size:14px;font-weight:600;color:var(--good,#2f7a50)}
+.cc-delta.is-down{color:var(--bad,#a5431f)}
+.cc-what{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted);min-height:1.45em}
+.cc-chart{margin:12px 0 4px;touch-action:pan-y;cursor:crosshair;border-radius:6px}
+.cc-chart:focus{outline:none}
+.cc-chart:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cc-chart svg{display:block;width:100%;height:150px;overflow:visible;-webkit-user-select:none;user-select:none}
+.cc-chart text{font:500 10.5px var(--font-ui);fill:var(--muted)}
+.cc-chart .grid{stroke:var(--line);stroke-width:1}
+.cc-chart .area{fill:#3d9a68;opacity:.13}
+.cc-chart .line{fill:none;stroke:#3d9a68;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.cc-chart .at{stroke:var(--muted);stroke-width:1}
+.cc-chart .dot{fill:#3d9a68;stroke:var(--bg);stroke-width:2}
+.cc-h{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--text)}
+.cc-h small{font-weight:400;font-size:12px;color:var(--muted)}
+.cc-marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.cc-marks div{padding:9px 11px 10px;border-radius:12px;background:var(--surface-2)}
+.cc-marks dt{font-size:11.5px;color:var(--muted)}
+.cc-marks dd{margin:2px 0 0;font-size:14px;font-weight:600;white-space:nowrap}
+.cc-marks .is-done dd{color:var(--good,#2f7a50)}
+.cc-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.cc-body .tag-stack{margin:14px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.cc-body .sh-policy{max-width:none;margin:0;font-size:13px}
+.cc-list{list-style:none;margin:18px 0 0;padding:0;border-radius:12px;background:var(--surface-2);overflow:hidden}
+.cc-list li+li{border-top:1px solid var(--line)}
+.cc-list a,.cc-list button,.cc-list summary{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;margin:0;padding:8px 14px;border:0;background:none;color:var(--text);
+  font:500 14.5px/1.3 var(--font-ui);text-align:left;text-decoration:none;cursor:pointer;list-style:none}
+.cc-list summary::-webkit-details-marker{display:none}
+.cc-list a:hover,.cc-list button:hover,.cc-list summary:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
+.cc-list small{margin-left:auto;color:var(--muted);font-size:13px;font-weight:400;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-list a::after,.cc-list summary::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid var(--muted);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.cc-list small~*,.cc-list a:has(small)::after{margin-left:0}
+.cc-list a[target]::after{width:auto;height:auto;border:0;transform:none;content:"↗";color:var(--muted);font-size:13px}
+.cc-list details[open] summary::after{transform:rotate(135deg)}
+.cc-policy{padding:0 14px 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.cc-policy p{margin:0 0 6px}
+.cc-policy a{display:inline;padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline}
+.cc-policy a::after{content:none!important}
+.cc-link,.cc-link:visited{color:inherit;text-decoration:none}
+.cc-link:hover,.cc-link:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (hover:hover){tr[data-country]:has(.cc-link){cursor:pointer}
+  tbody tr[data-country]:has(.cc-link):hover>td{background-color:color-mix(in srgb,var(--text) 3%,transparent)}}
+tr.is-open>td{background-color:var(--accent-wash)!important}
+
+.fd[open]{display:flex;flex-direction:column}
+.fd{position:fixed;inset:11vh 0 auto;margin:0 auto;width:min(560px,94vw);max-height:min(620px,76vh);border-radius:18px;box-shadow:0 24px 70px rgba(18,18,16,.28);animation:fd-in .16s ease-out}
+.fd::backdrop,.cc::backdrop{background:rgba(18,18,16,.38);animation:cc-fade .2s ease-out}
+.fd-top{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);flex:none}
+.fd-top svg{flex:none;color:var(--muted)}
+.fd-top input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:400 18px/1.4 var(--font-ui);padding:8px 0;outline:none;-webkit-appearance:none;appearance:none}
+.fd-top input::-webkit-search-cancel-button{-webkit-appearance:none}
+.fd-list{overflow:auto;overscroll-behavior:contain;padding:6px 8px 12px;-webkit-overflow-scrolling:touch}
+.fd-h{margin:0;padding:12px 10px 5px;font-size:12px;font-weight:600;color:var(--muted)}
+.fd-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:44px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--text);font:500 15.5px/1.3 var(--font-ui);text-align:left;cursor:pointer}
+.fd-row .rank-flag{width:24px;height:16px;margin:0;flex:none}
+.fd-row .fd-ic{width:24px;flex:none;text-align:center;color:var(--muted)}
+.fd-row small{margin-left:auto;font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fd-row em{font-style:normal;font-weight:400;color:var(--muted)}
+.fd-row .fd-tick{flex:none;width:20px;color:var(--accent);font-weight:700;visibility:hidden}
+.fd-row[aria-checked="true"] .fd-tick{visibility:visible}
+.fd-row.is-at{background:var(--surface-2)}
+.fd-none{padding:22px 12px;color:var(--muted);font-size:14.5px}
+.find-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:28px;padding:5px 9px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--muted);font:500 13px/1 var(--font-ui);cursor:pointer}
+.find-toggle svg{width:15px;height:15px;display:block}
+.find-toggle:hover,.find-toggle:focus-visible{border-color:var(--accent);color:var(--text)}
+@keyframes cc-side{from{opacity:0;transform:translateX(18px)}}
+@keyframes cc-up{from{transform:translateY(100%)}}
+@keyframes cc-fade{from{opacity:0}}
+@keyframes fd-in{from{opacity:0;transform:scale(.98)}}
+@media (max-width:760px){
+  .cc{inset:auto 0 0;width:100%;max-height:92vh;max-height:92dvh;border:0;border-radius:18px 18px 0 0;animation:cc-up .28s cubic-bezier(.22,.8,.3,1);transition:transform .22s ease-out}
+  .cc.is-dragged{transition:none}
+  .cc-grab{display:block;flex:none;height:18px;position:relative}
+  .cc-grab::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--line-2,var(--line))}
+  .cc-head{padding:4px 12px 10px 18px}
+  .cc-body{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .cc-btn{min-height:36px}.cc-btn--x{width:36px}
+  .cc-vars{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
+  .cc-vars::-webkit-scrollbar{display:none}
+  .cc-vars button{flex:none;min-height:36px;padding:0 14px;font-size:14px}
+  .cc-list a,.cc-list button,.cc-list summary{min-height:48px;font-size:16px}
+  .fd{inset:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;animation-name:cc-fade}
+  .fd-top{padding-top:max(10px,env(safe-area-inset-top))}
+  .fd-row{min-height:50px;font-size:17px}
+  .find-toggle{min-width:36px}
+  .find-toggle span{display:none}
+  html:has(.cc:modal),html:has(.fd:modal){overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.cc,.fd,.cc::backdrop,.fd::backdrop{animation:none;transition:none}}
 </style>
 
 <script>
@@ -4481,6 +4582,10 @@ const VIEW_START_YEAR = 2015;
       </a>
       <div id="stats" aria-live="polite" class="small"></div>
       <div class="header-actions">
+      <button type="button" class="find-toggle" data-find aria-label="Search" data-de-aria="Suche" title="Search countries and pages ( / )" data-de-title="Länder und Seiten suchen ( / )">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <span data-de="Suche">Search</span>
+      </button>
       <button type="button" id="langToggle" class="lang-toggle" aria-pressed="false" title="Language: English. Switch to German." data-i18n-skip>EN</button>
       <button type="button" id="themeToggle" class="theme-toggle" title="Theme: Auto / Light / Dark" data-de-title="Darstellung: Auto / Hell / Dunkel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
@@ -4570,13 +4675,14 @@ const VIEW_START_YEAR = 2015;
       raf=0;
       // On a phone the wordmark scrolls away and only the tabs stay.
       root.style.setProperty('--header-h', (getComputedStyle(header).position==='sticky' ? Math.round(header.offsetHeight) : 0)+'px');
-      root.style.setProperty('--tabs-h', Math.round(tabs.offsetHeight)+'px');
+      var bar=getComputedStyle(tabs).display==='contents' ? tabs.querySelector('.nav-primary') : tabs;
+      root.style.setProperty('--tabs-h', Math.round(bar.offsetHeight)+'px');
     }
     function schedule(){ if(!raf) raf=requestAnimationFrame(sync); }
     sync();
     if(window.ResizeObserver){
       var ro=new ResizeObserver(schedule);
-      ro.observe(header); ro.observe(tabs);
+      ro.observe(header); ro.observe(tabs); ro.observe(tabs.querySelector('.nav-primary'));
     }
     window.addEventListener('resize', schedule, {passive:true});
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule);
@@ -4605,8 +4711,8 @@ const VIEW_START_YEAR = 2015;
          (activateTabByHash fällt ohne Hash auf #about). Oberfläche:
          Decide/Learn. Reihenfolge wie in der Referenz (Aussehen gilt
          vor dem Briefing-„kein Hero“): Frage, Lede, Suche, ein Chart.
-         #heroSearch schreibt nach #search und springt auf Enter in die
-         Gallery. IDs unverändert. -->
+         #heroSearch oeffnet die Suche der Seite (#finder), ein Treffer die
+         Laenderkarte. -->
     <div class="about-hero">
       <div class="about-hero-main">
         <h2 class="about-title" data-de="Wie schnell verabschiedet sich jedes Land vom Verbrenner?">How fast is each country replacing combustion cars?</h2>
@@ -4619,10 +4725,7 @@ const VIEW_START_YEAR = 2015;
     <div class="gal-lead">
       <div class="gal-search">
         <svg class="gal-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
-        <input id="heroSearch" type="search" autocomplete="off"
-               aria-label="Search charts by country — opens Charts" data-de-aria="Diagramme nach Land durchsuchen – öffnet die Diagramme"
-               placeholder="Search a country — Austria, Norway, Indonesia…" data-de-placeholder="Land suchen – Österreich, Norwegen, Indonesien…" />
-        <p class="gal-search-hint" id="galSearchHint" hidden></p>
+        <button type="button" id="heroSearch" data-find data-de="Land suchen, zum Beispiel Norwegen">Search a country, for example Norway</button>
       </div>
 
       <figure class="gal-hero" id="galHero">
@@ -4850,7 +4953,7 @@ const VIEW_START_YEAR = 2015;
     if(e.slug) meta.push('<a href="sources/'+encodeURIComponent(e.slug)+'.html">'+bevTr('Source', 'Quelle')+'</a>');
     return '<li class="upd-row"><time class="upd-date" datetime="'+esc(e.date)+'">'+esc(day(e.date,ref))+'</time>'+
       '<div class="upd-body"><div class="upd-line">'+(e.flag?'<span class="upd-flag" aria-hidden="true">'+esc(e.flag)+'</span>':'')+
-      '<a class="upd-country" href="#rawdata?c='+encodeURIComponent(e.country)+'">'+esc(e.country)+'</a>'+what+kind+'</div>'+
+      '<a class="upd-country" href="#country?c='+encodeURIComponent(e.country)+'">'+esc(e.country)+'</a>'+what+kind+'</div>'+
       '<div class="upd-meta">'+meta.join(' · ')+'</div></div></li>';
   }
   function siteRow(e, ref){
@@ -5740,9 +5843,17 @@ const VIEW_START_YEAR = 2015;
 <section id="tab-compare" class="tab">
   <div class="container">
     <h2 data-de="Vergleich">Compare</h2>
-    <p class="rank-lede" data-de="Die drei festen Reihen behalten ihre Beschriftung. Du kannst beliebig viele dazunehmen; ab der vierten gibt es nur noch die Kurven (keine Monatsstufen), und die Namen stehen im Tooltip.">
-      Three pinned series keep their labels. Add as many more as you like — past three, only fitted curves (no monthly steps), extras named on hover.
-    </p>
+    <p class="rank-lede" data-de="Leg Länder und Regionen übereinander. Bis drei Reihen siehst du auch die echten Monatswerte, ab der vierten nur noch die Kurven.">Lay countries and regions over each other. Up to three series also show the real monthly figures; from the fourth on, only the curves.</p>
+    <div class="cmp-series" id="compareSeries" role="group" aria-label="Series in the chart" data-de-aria="Reihen im Diagramm"></div>
+    <div class="cmp-fill" id="compareFill">
+      <label for="compareFillN" data-de="Oder gleich die Spitze:">Or straight to the top:</label>
+      <select id="compareFillN" class="country-field" aria-label="How many countries" data-de-aria="Wie viele Länder">
+        <option value="3" data-de="die 3 Ersten">the top 3</option><option value="5" selected data-de="die 5 Ersten">the top 5</option><option value="8" data-de="die 8 Ersten">the top 8</option><option value="10" data-de="die 10 Ersten">the top 10</option><option value="12" data-de="die 12 Ersten">the top 12</option>
+      </select>
+      <select id="compareFillRegion" class="country-field" aria-label="Region to fill from" data-de-aria="Region, aus der gefüllt wird"></select>
+      <button type="button" id="compareFillBtn" class="btn" title="The countries of this region with the highest BEV share over the last 12 months. Replaces the series above." data-de-title="Die Länder dieser Region mit dem höchsten BEV-Anteil der letzten 12 Monate. Ersetzt die Reihen oben." data-de="Zeigen">Show</button>
+    </div>
+    <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
     <div class="toolbar settings-strip">
       <div class="field settings-block is-compact">
         <label id="comparePowertrainLabel" data-de="Antrieb">Powertrain</label>
@@ -5753,7 +5864,7 @@ const VIEW_START_YEAR = 2015;
         </div>
       </div>
       <div class="field settings-block is-compact">
-        <label for="compareVariant" data-de-html="Fahrzeugklasse <span style='font-size:.85em'>(Gruppen)</span>">Variant <span style="font-size:.85em">(groups)</span></label>
+        <label for="compareVariant" data-de="Fahrzeugklasse">Vehicle class</label>
         <select id="compareVariant">
           <option value="whole" selected data-de="&#x1F697;&nbsp;Neue Pkw">&#x1F697;&nbsp;New Cars</option>
           <option value="hdv" data-de="&#x1F69B;&nbsp;Neue schwere Lkw">&#x1F69B;&nbsp;New Heavy Trucks</option>
@@ -5770,42 +5881,14 @@ const VIEW_START_YEAR = 2015;
           <option value="ti" data-de="Toleranz (TI)">Tolerance (TI)</option>
         </select>
       </div>
-      <span class="strip-break" aria-hidden="true"></span>
-      <div class="field settings-block is-compact">
-        <label for="compareSlot1" data-de="Fest 1">Pin 1</label>
-        <select id="compareSlot1" class="compare-slot country-field"></select>
-      </div>
-      <div class="field settings-block is-compact">
-        <label for="compareSlot2" data-de="Fest 2">Pin 2</label>
-        <select id="compareSlot2" class="compare-slot country-field"></select>
-      </div>
-      <div class="field settings-block is-compact">
-        <label for="compareSlot3" data-de="Fest 3">Pin 3</label>
-        <select id="compareSlot3" class="compare-slot country-field"></select>
-      </div>
-      <span class="strip-break" aria-hidden="true"></span>
-      <div class="field settings-block is-compact compare-fill" id="compareFill">
-        <label for="compareFillRegion" data-de="Mit den Spitzenreitern einer Region füllen">Fill with region top-N</label>
-        <div class="compare-fill__row">
-          <select id="compareFillRegion" class="country-field" aria-label="Region to fill from" data-de-aria="Region, aus der gefüllt wird"></select>
-          <select id="compareFillN" class="country-field" aria-label="How many countries" data-de-aria="Wie viele Länder">
-            <option>3</option><option selected>5</option><option>8</option><option>10</option><option>12</option>
-          </select>
-          <button type="button" id="compareFillBtn" class="btn"
-                  title="Fills the pins and extra series with the N countries of the chosen region that have the highest latest TTM BEV share (trailing 12 months, params.csv ttm_bev_share; only countries with a series for the chosen Variant). Replaces all current series and runs Compare." data-de-title="Füllt die festen und weiteren Reihen mit den N Ländern der gewählten Region, die zuletzt den höchsten BEV-Anteil der letzten 12 Monate hatten (nur Länder mit einer Reihe für die gewählte Fahrzeugklasse). Ersetzt alle bisherigen Reihen und startet den Vergleich." data-de="Füllen">Fill</button>
-        </div>
-      </div>
-      <button type="button" id="compareAddSlot" class="btn" data-de="Reihe hinzufügen">Add series</button>
     </div>
-    <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
-    <p class="small" style="margin:8px 0 0"><a href="sources/flyer/oil_trade_social.html" data-de="Fertige Karte: Ölexporteure und Ölimporteure im Vergleich (auf Englisch) →">Ready-made card: oil exporters and oil importers compared →</a></p>
-    <div id="compareExtras" class="compare-extras" hidden></div>
     <div class="card builder-card">
       <div data-theme="light" id="comparePlot"></div>
       <button class="btn chart-dl" onclick="downloadPlotlyChart('comparePlot','compare_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
       <button type="button" class="btn chart-dl" data-share-tab="compare" data-de="Link kopieren">Copy link</button>
     </div>
     <div id="compareDebug" class="small" style="margin-top:10px;opacity:.85"></div>
+    <p class="small" style="margin:12px 0 0"><a href="sources/flyer/oil_trade_social.html" data-de="Fertige Karte: Ölexporteure und Ölimporteure im Vergleich (auf Englisch) →">Ready-made card: oil exporters and oil importers compared →</a></p>
   </div>
 </section>
 
@@ -6371,20 +6454,21 @@ const VIEW_START_YEAR = 2015;
     <p class="wm-note" id="wmExplainer"></p>
 
     <div class="card" style="padding:0;">
-      <div id="wmRegionBar" style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 6px; align-items:center; border-bottom:1px solid var(--line);">
-        <span class="small" style="margin-right:4px; opacity:0.8;" data-de="Ausschnitt">View</span>
-        <button class="wm-btn" data-region="world" data-de="🌍 Welt">🌍 World</button>
+      <div id="wmRegionBar" class="wm-strip">
+        <div class="wm-views" role="group" aria-label="View" data-de-aria="Ausschnitt">
+        <button class="wm-btn" data-region="world" data-de="Welt">World</button>
         <button class="wm-btn" data-region="europe" data-de="Europa">Europe</button>
         <button class="wm-btn" data-region="namerica" data-de="Nordamerika">N. America</button>
         <button class="wm-btn" data-region="samerica" data-de="Südamerika">S. America</button>
         <button class="wm-btn" data-region="asia" data-de="Asien">Asia</button>
         <button class="wm-btn" data-region="africa" data-de="Afrika">Africa</button>
         <button class="wm-btn" data-region="oceania" data-de="Ozeanien">Oceania</button>
-        <span style="flex:1"></span>
-        <span class="small" style="margin-right:4px; opacity:0.8;">Zoom</span>
+        </div>
+        <div class="wm-zoom" role="group" aria-label="Zoom">
         <button class="wm-btn wm-btn-zoom" data-zoom="-1" title="Zoom out" data-de-title="Herauszoomen">−</button>
         <button class="wm-btn wm-btn-zoom" data-zoom="+1" title="Zoom in" data-de-title="Hineinzoomen">+</button>
         <button class="wm-btn wm-btn-zoom" data-zoom="reset" title="Reset view" data-de-title="Ansicht zurücksetzen">⟲</button>
+        </div>
       </div>
       <div class="wm-stage">
         <div class="wm-figcap wm-figcap--above">
@@ -6622,6 +6706,8 @@ function activateTabByHash(){
     history.replaceState(null, '', u.href);
   }
   const hash = location.hash || '#about';
+  // `#country?c=Germany` opens the country card over whatever tab is open.
+  if (openTab && hash.startsWith('#country?')) return;
   document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tablink').forEach(a => a.classList.remove('active'));
   // A tab may carry state in a query string — `#rawdata?c=Germany&n=12`, which
@@ -6928,7 +7014,7 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
       : bevTr(`Fitted S-curve at today's date${r._fit === 'provisional' ? ' (provisional fit)' : ''}: an extrapolation, not a forecast`, `Angepasste S-Kurve am heutigen Tag${r._fit === 'provisional' ? ' (vorläufige Kurve)' : ''}: die Kurve weitergedacht, keine Prognose`);
     const ttmNote = (r._ttmPer && r._ttmPer !== r._lastPer) ? `<small class="src-sub">${bevTr('to', 'bis')} ${esc(monthLabel(r._ttmPer))}</small>` : '';
     return `<tr data-country="${esc(r.country)}">`
-      + `<td class="src-country"><a href="${page}" class="src-name-link">${country}</a>`
+      + `<td class="src-country">${country}`
       +   (lag.length ? `<span class="src-vars" title="${esc(bevTr('Variants behind the headline series: ', 'Varianten hinter der Hauptreihe: ') + lag.join(', '))}">${lag.slice(0,2).join(' · ')}${lag.length > 2 ? ' · +' + (lag.length - 2) : ''}</span>` : '') + `</td>`
       + `<td class="src-num src-ttm" data-label="${bevTr('12 months', '12 Monate')}">${pct(r._ttm)}${ttmNote}</td>`
       + `<td class="src-num src-last" data-label="${bevTr('Latest', 'Neuester')}${r._lastQ ? bevTr(' quarter', ' Quartal') : ''}">${pct(r._last)}<small class="src-sub">${esc(monthLabel(r._lastPer || r.latest_period))}</small></td>`
@@ -9852,7 +9938,7 @@ function compareItems(a,b,field,dir){ const sgn=dir==='asc'?1:-1; if(field==='cr
 // inserted into the upper sections pushed everything down and the view
 // appeared to jump. Paging state is reset by every filter/sort change.
 function buildCard(it){
-  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.__chart={it,alt:img.alt}; img.addEventListener('click',()=>lbOpen(img)); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const drawn=it.date?bevTr(`drawn ${it.date}`, `erstellt ${it.date}`):''; const right=`<span title="${drawn}">${it.period?prettyPeriod(it.period):''}</span>${drawn?`<span class="drawn"> · ${drawn}</span>`:''}`; meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
+  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.__chart={it,alt:img.alt}; img.addEventListener('click',()=>lbOpen(img)); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const drawn=it.date?bevTr(`drawn ${it.date}`, `erstellt ${it.date}`):''; const right=`<span title="${drawn}">${it.period?prettyPeriod(it.period):''}</span>${drawn?`<span class="drawn"> · ${drawn}</span>`:''}`; meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${countryLink(it.country.replace(/\s*\(.*\)\s*$/, ''), (it.country.match(/\(([^)]*)\)\s*$/) || [])[1], it.country)}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
 let galleryView = null;   // { byType, sections: {type: {col, more, list}} }
 function galleryStepRows(){
   // About one screenful (~GALLERY_STEP cards) per click, spread over the visible sections.
@@ -10793,11 +10879,17 @@ function rankFlagHtml(country){
   const slug = rankFlagSlug(country);
   return slug ? smallFlagImg(slug, 'rank-flag') : '';
 }
-function rankCountryCell(country, extraHtml){
+// A country's name opens its card (script at the end of the page).
+function countryLink(country, variant, inner){
+  const v = normalizeBase(variant);
+  return '<a class="cc-link" href="#country?c=' + encodeURIComponent(country).replace(/'/g, '%27')
+    + (v && v !== 'whole' ? '&amp;v=' + encodeURIComponent(v) : '') + '">' + inner + '</a>';
+}
+function rankCountryCell(country, extraHtml, variant){
   const esc = (typeof escapeHtml === 'function')
     ? escapeHtml
     : (s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));
-  return '<span class="rank-country">' + rankFlagHtml(country) + esc(rankNbsp(country)) + (extraHtml || '') + '</span>';
+  return '<span class="rank-country">' + rankFlagHtml(country) + countryLink(country, variant, esc(rankNbsp(country))) + (extraHtml || '') + '</span>';
 }
 
 function fillRankRegionSelect(sel, rows){
@@ -11389,7 +11481,7 @@ function enhanceMultiSelect(sel){
       const rank = rec ? (frame.rows.indexOf(rec) + 1) : null;
       const date = rec && !rec.current ? ('<span class="st-hero-date">' + esc(monthLabel(rec.asOf).replace(' ', '\u00A0')) + '</span>') : '';
       paintTile('standingsHeroHome', bevTr('Your country', 'Dein Land'),
-        '<span class="st-hero-name">' + (rec ? flagHtml(rec.c) : flagHtml(home)) + esc(home) + '</span>'
+        '<span class="st-hero-name">' + (rec ? flagHtml(rec.c) : flagHtml(home)) + countryLink(home, '', esc(home)) + '</span>'
         + (rank ? ('<span class="st-hero-home-rank">#' + rank + '</span>') : '')
         + (rec ? ('<span class="st-hero-pct">' + pct(rec.bev) + '</span>') : '<span class="st-hero-pct">—</span>')
         + date);
@@ -11714,7 +11806,7 @@ function enhanceMultiSelect(sel){
     if (lede){
       lede.textContent = f.model
         ? bevTr('Fitted battery-electric share of {class}, {month}. Extrapolation of the fitted curve — the same S-curve the map and the hero chart use — not a forecast, and not a count.', 'Wie hoch der rein elektrische Anteil der {class} im {month} laut Kurve wäre – dieselbe S-Kurve wie auf der Weltkarte und der Startseite, einfach weitergedacht. Keine Prognose und keine echten Zahlen.').replace('{class}', cls).replace('{month}', monthLabel(f.key))
-        : bevTr('Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A quieter date marks a series whose latest full window is earlier.', 'Wie viel Prozent der {class} in den zwölf Monaten bis {month} rein elektrisch waren – echte Zahlen, nicht die Kurve. Ein blasseres Datum heißt: Für dieses Land liegen die letzten vollen zwölf Monate früher.').replace('{class}', cls).replace('{month}', monthLabel(f.key));
+        : bevTr('Observed trailing-12-month share of {class} that are battery-electric, to {month}. Not the fitted curve. A date in a row means that series ends earlier.', 'Wie viel Prozent der {class} in den zwölf Monaten bis {month} rein elektrisch waren – echte Zahlen, nicht die Kurve. Steht in einer Zeile ein Datum, enden die Daten dort früher.').replace('{class}', cls).replace('{month}', monthLabel(f.key));
     }
     if (legend){
       legend.innerHTML = f.model
@@ -11754,7 +11846,7 @@ function enhanceMultiSelect(sel){
     return smallFlagImg(String(c.flag).replace(/\.png$/, ''), 'rank-flag sh-flag');
   }
 
-  function policyHtml(country){
+  function policyHtml(country, bare){
     const rec = (POLICY && POLICY.countries && POLICY.countries[country]) || null;
     const incentive = rec && rec.incentives;
     const charging = rec && rec.charging;
@@ -11771,8 +11863,10 @@ function enhanceMultiSelect(sel){
     if (charging) body += '<p>' + escPolicy(charging) + '</p>';
     else body += '<p>' + bevTr('Charging: unknown.', 'Ladeinfrastruktur: noch unbekannt.') + '</p>';
     const empty = !incentive && !charging;
+    if (bare) return empty ? '' : body;
     return '<details class="sh-policy' + (empty ? ' is-empty' : '') + '"><summary>' + bevTr('Policy', 'Politik') + '</summary>' + body + '</details>';
   }
+  window.__bevPolicy = country => policyHtml(country, true);
   function escPolicy(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
@@ -11799,7 +11893,7 @@ function enhanceMultiSelect(sel){
       const estMark = estHit
         ? ' <abbr class="sh-est" title="' + esc(bevTr('This window\'s BEV share includes an estimated part (for example brands that publish no monthly figures). The source page explains the method.', 'Ein Teil dieses BEV-Anteils ist geschätzt, etwa für Marken, die keine Monatszahlen veröffentlichen. Wie genau, steht auf der Quellenseite.')) + '">' + esc(bevTr('est.', 'gesch.')) + '</abbr>'
         : '';
-      const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + esc(rankNbsp(r.c.country))
+      const countryCell = '<span class="rank-country sh-country">' + flagHtml(r.c) + countryLink(r.c.country, vkey, esc(rankNbsp(r.c.country)))
         + dagger + estMark
         + (showVar ? '<span class="sh-variant rank-variant">' + esc(compact) + '</span>' : '')
         + '</span>'
@@ -12175,7 +12269,7 @@ function enhanceMultiSelect(sel){
 
 
 (function(){
-  const mq = window.matchMedia('(max-width: 390px)');
+  const mq = window.matchMedia('(max-width: 700px)');
   function apply(){
     document.querySelectorAll('details.rank-filters').forEach(d => {
       if (mq.matches){
@@ -12353,7 +12447,7 @@ function headerHTML(){
     <th class="sortable rank-col-point" data-key="val80">80%</th>
     <th class="sortable rank-col-secondary" data-key="custom">${bevTr('Custom', 'Eigener Wert')}</th>
     <th class="sortable rank-col-secondary" data-key="data_per">${bevTr('Data per', 'Daten bis')}</th>
-    <th class="sortable rank-col-secondary" data-key="variant">${bevTr('Variant', 'Klasse')}</th>
+    <th class="sortable rank-col-secondary rank-class" data-key="variant">${bevTr('Variant', 'Klasse')}</th>
     <th class="col-tags">Tags</th>
   </tr></thead>`;
 }
@@ -12380,20 +12474,17 @@ function bodyHTML(){
   return `<tbody>${filtered.map((r,i)=>{
     const v = String(r.variant || '').trim();
     const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
-    const more = [
-      r.custom && r.custom !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.custom) : '',
-      r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : '',
-      (r.variant && String(r.variant).toLowerCase() !== 'whole') ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country) : ''
-    ].filter(Boolean).join(' · ');
+    const more = v && v.toLowerCase() !== 'whole'
+      ? compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country) : '';
     return `<tr data-country="${escapeHtml(r.country)}">
     <td class="rank-num num">${i+1}</td>
-    <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant))}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
+    <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant), r.variant)}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
     ${tdWithClass(r.val20, r._v20, false, 'rank-col-point', '20%')}
     ${tdWithClass(r.val50, r._v50, false, '', '50%')}
     ${tdWithClass(r.val80, r._v80, true, 'rank-col-point', '80%')}
-    ${tdWithClass(r.custom, r._vc, false, 'rank-col-secondary', bevTr('Custom', 'Eigener Wert'))}
+    ${tdWithClass(r.custom, r._vc, false, '', customPctEl.value + '%')}
     <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-    <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country)}</td>
+    <td class="variant-col rank-col-secondary rank-variant rank-class">${compactVariantLabel(r.variantBaseCanonical || r.variant, getSelectedCanonicals(), r.country)}</td>
     <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
   </tr>`;}).join('')}</tbody>`;
 }
@@ -12403,6 +12494,7 @@ function renderTable(){
   doSort();
 
   mount.classList.add('tablecard');
+  mount.classList.toggle('one-class', getSelectedCanonicals().length === 1);
   mount.innerHTML = `<table class="tablecard__table rank-table">${headerHTML()}${bodyHTML()}</table>`;
   if (typeof window.__bevMarkRankHome === 'function') {
     try { window.__bevMarkRankHome(mount); } catch (e) {}
@@ -12545,32 +12637,28 @@ renderTable();
       <th class="sortable rank-col-secondary" data-k="_dC">${bevTr('Custom', 'Eigener Wert')}</th>
       <th class="sortable rank-col-secondary" data-k="_speed" title="${bevTr('Steepest slope of the fitted curve, in percentage points (pp) of BEV share per year — the speed at the inflection point.', 'Steilste Stelle der Kurve, in Prozentpunkten (Pp.) BEV-Anteil pro Jahr: das Tempo am Wendepunkt.')}">${bevTr('Numerical speed', 'Tempo')}</th>
       <th class="sortable rank-col-secondary" data-k="_periodSort">${bevTr('Data per', 'Daten bis')}</th>
-      <th class="sortable rank-col-secondary" data-k="variant">${bevTr('Variant', 'Klasse')}</th>
+      <th class="sortable rank-col-secondary rank-class" data-k="variant">${bevTr('Variant', 'Klasse')}</th>
       <th class="col-tags">Tags</th>
     </tr></thead>`; }
     function body(arr){ 
       return `<tbody>${arr.map((r,i)=>{
         const v = String(r.variant || '').trim();
         const key = (!v || v.toLowerCase() === 'whole') ? r.country : `${r.country} (${v})`;
-        const more = [
-          r.d1090_text && r.d1090_text !== '—' ? '10→90% · ' + rankCellText(r.d1090_text) : '',
-          r.dC_text && r.dC_text !== '—' ? bevTr('Custom · ', 'Eigener Wert · ') + rankCellText(r.dC_text) : '',
-          r.speed_text && r.speed_text !== '—' ? rankCellText(r.speed_text) : '',
-          r.data_per ? bevTr('As of ', 'Stand ') + rankMonthLabel(r.data_per) : ''
-        ].filter(Boolean).join(' · ');
+        const more = v && v.toLowerCase() !== 'whole'
+          ? compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country) : '';
         return `<tr data-country="${escapeHtml(r.country)}">
         <td class="rank-num num">${i+1}</td>
-        <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant))}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
+        <td>${rankCountryCell(r.country, usedInWholeMark(r.country, r.variant), r.variant)}${more ? `<div class="rank-row-more">${escapeHtml(more)}</div>` : ''}</td>
         <td class="rank-date" data-label="20→80%">${rankNbsp(rankCellText(r.d2080_text))}</td>
-        <td class="rank-col-secondary rank-date" data-label="10→90%">${rankNbsp(rankCellText(r.d1090_text))}</td>
-        <td class="rank-col-secondary rank-date" data-label="${bevTr('Custom', 'Eigener Wert')}">${rankNbsp(rankCellText(r.dC_text))}</td>
-        <td class="rank-col-secondary rank-date" data-label="${bevTr('Speed', 'Tempo')}">${rankNbsp(rankCellText(r.speed_text))}</td>
+        <td class="rank-date" data-label="10→90%">${rankNbsp(rankCellText(r.d1090_text))}</td>
+        <td class="rank-date" data-label="${document.getElementById('customFrom').value}→${document.getElementById('customTo').value}%">${rankNbsp(rankCellText(r.dC_text))}</td>
+        <td class="rank-date rank-tempo">${rankNbsp(rankCellText(r.speed_text))}</td>
         <td class="data-per-col rank-col-secondary rank-date">${r.data_per ? rankNbsp(rankMonthLabel(r.data_per)) : ''}</td>
-        <td class="variant-col rank-col-secondary rank-variant">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country)}</td>
+        <td class="variant-col rank-col-secondary rank-variant rank-class">${compactVariantLabel(r.variantBaseCanonical || r.variant, [...selected()], r.country)}</td>
         <td class="col-tags"><div class="tag-stack" data-tag-country="${key.replace(/"/g,'&quot;')}"></div></td>
       </tr>`;}).join('')}</tbody>`; 
     }
-    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.innerHTML=`<table class="tablecard__table rank-table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); if (typeof window.__bevMarkRankHome === 'function') { try { window.__bevMarkRankHome(mount); } catch (e) {} } const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
+    function draw(){ data=computeDurations(rows); const arr=sortNow(); mount.classList.toggle('one-class', selected().size === 1); mount.innerHTML=`<table class="tablecard__table rank-table">${head()}${body(arr)}</table>`; mount.classList.add('tablecard'); if (typeof window.__bevMarkRankHome === 'function') { try { window.__bevMarkRankHome(mount); } catch (e) {} } const sb=selected(); const inRegionNote=rankRegionMatcher(regionEl?regionEl.value:''); renderHiddenFitsNote(document.getElementById('durationsHiddenNote'), rows, r=>sb.has(normalizeBase(extractVariantParts(r.variant||'').base||'')) && inRegionNote(r.country)); renderUsedInWholeNote(document.getElementById('durationsUsedNote'), arr); mount.querySelectorAll('th.sortable').forEach(th=>{ th.classList.remove('asc','desc'); const k=th.dataset.k; if(k===sortKey) th.classList.add(sortAsc?'asc':'desc'); th.onclick=()=>{ if(sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=true; } draw(); }; }); }
     document.getElementById('applyDurBtn').addEventListener('click', draw); sel.addEventListener('change', draw);
     if(regionEl) regionEl.addEventListener('change', draw);
     ['customFrom','customTo'].forEach(id => document.getElementById(id).addEventListener('change', draw));
@@ -12885,7 +12973,7 @@ renderTable();
       + '<th class="sortable rank-date rank-col-secondary" data-k="mid">'+bevTr('Mid', 'Mitte')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="end">'+bevTr('To', 'Bis')+'</th>'
       + '<th class="sortable rank-date rank-col-secondary" data-k="duration">'+bevTr('Duration', 'Dauer')+'</th>'
-      + '<th class="rank-col-secondary">'+bevTr('Variant', 'Klasse')+'</th>'
+      + '<th class="rank-col-secondary rank-class">'+bevTr('Variant', 'Klasse')+'</th>'
       + '<th class="col-tags">Tags</th>'
       + '</tr></thead>';
     const body = '<tbody>' + sorted.map((d,i) => {
@@ -12910,17 +12998,18 @@ renderTable();
       ].join(' · ');
       return '<tr data-country="'+esc(d.country)+'">'
         + '<td class="rank-num num">'+(i+1)+'</td>'
-        + '<td>'+rankCountryCell(d.country, usedInWholeMark(d.country, d.baseCanon))
+        + '<td>'+rankCountryCell(d.country, usedInWholeMark(d.country, d.baseCanon), d.baseCanon)
         + '<div class="rank-row-more">'+esc(more)+'</div></td>'
         + '<td class="speed-interval">'+track+'</td>'
         + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('From', 'Von')+'">'+fmtYearMonth(d.yStart)+'</td>'
         + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('Mid', 'Mitte')+'">'+fmtYearMonth(d.yMid)+'</td>'
         + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('To', 'Bis')+'">'+fmtYearMonth(d.yEnd)+(truncated?' ➜':'')+'</td>'
         + '<td class="rank-date rank-col-secondary" data-label="'+bevTr('Duration', 'Dauer')+'">'+fmtDurationYears(d.duration)+'</td>'
-        + '<td class="rank-col-secondary rank-variant">'+esc(compact)+'</td>'
+        + '<td class="rank-col-secondary rank-variant rank-class">'+esc(compact)+'</td>'
         + '<td class="col-tags"><div class="tag-stack" data-tag-country="'+esc(tagKey)+'"></div></td>'
         + '</tr>';
     }).join('') + '</tbody>';
+    mount.classList.toggle('one-class', (canons.size || canons.length) === 1);
     mount.innerHTML = '<div class="speed-axis-wrap">'+axis+'</div><table class="tablecard__table rank-table" aria-label="'+bevTr('Modelled transition interval from '+esc(String(opts.fromPct))+' to '+esc(String(opts.toPct))+' percent', 'Umstiegszeitraum laut Modell von '+esc(String(opts.fromPct))+' bis '+esc(String(opts.toPct))+' Prozent')+'">'+head+body+'</table>';
     if (typeof window.__bevMarkRankHome === 'function') {
       try { window.__bevMarkRankHome(mount); } catch (e) {}
@@ -13606,6 +13695,7 @@ function marketBucket(rows, vars, test){
 
   function initBuilder(rows){
     PARAM_ROWS = rows;
+    window.__bevParamRow = (country, vkey) => PARAM_ROWS.find(r => r.country === country && (normalizeBase(r.variant) || 'whole') === vkey);
     const groupSel = document.getElementById('builderGroups');
     if(groupSel){ groupSel.onchange = e => applyBuilderGroup(e.target.value); }
     const sel = document.getElementById('builderCountries');
@@ -14671,17 +14761,12 @@ if (run === buildRun && stepTraces.length){
     '#1d4f91','#b5451b','#3f7d52','#6b5ea8','#9a7b22','#7d7a72',
     '#3a78b5','#8a3414','#2e8b57','#55534c','#1a4a6e','#a05a2c'
   ];
-  let COMPARE_SLOT_HTML = '', COMPARE_START = [];
-
-  function fillCompareSelect(sel, i){
-    sel.innerHTML = COMPARE_SLOT_HTML;
-    const first = sel.querySelector('option');
-    if(first) first.textContent = i === 0 ? bevTr('— Choose —', '— Wählen —') : bevTr('— None —', '— Keine —');
-  }
+  // The series in the chart, in order: `group:eu` or `country:Norway:Vans`. The
+  // first three keep their label at the end of the curve when there are more.
+  let compareValues = [], compareItems = [], compareClass = 'whole', COMPARE_START = [], COMPARE_GROUP_LABELS = {};
 
   function initCompare(){
-    const slots = ['compareSlot1','compareSlot2','compareSlot3'].map(id => document.getElementById(id));
-    if(!slots[0]) return;
+    if(!document.getElementById('compareSeries')) return;
 
     // Build ordered country → [variant, …] map from params.csv rows.
     // Whole (canonical) is always listed first; others follow in insertion order.
@@ -14732,40 +14817,13 @@ if (run === buildRun && stepTraces.length){
       medium_markets:bevTr('Medium Markets (50k–1M units/year)', 'Mittlere Märkte (50k bis 1 Mio./Jahr)'),
       big_markets:bevTr('Big Markets (>1M units/year)', 'Große Märkte (über 1 Mio./Jahr)')
     };
-    slots.forEach((sel, i) => {
-      sel.innerHTML = '';
-      const noneOpt = document.createElement('option');
-      noneOpt.value = '';
-      noneOpt.textContent = i === 0 ? bevTr('— Choose —', '— Wählen —') : bevTr('— None —', '— Keine —');
-      sel.appendChild(noneOpt);
-
-      const grpAgg = document.createElement('optgroup');
-      grpAgg.label = bevTr('Regions and groups', 'Regionen und Gruppen');
-      Object.keys(groupLabels).forEach(key => {
-        const o = document.createElement('option');
-        o.value = 'group:' + key;
-        o.textContent = groupLabels[key];
-        grpAgg.appendChild(o);
-      });
-      sel.appendChild(grpAgg);
-
-      const grpC = document.createElement('optgroup');
-      grpC.label = bevTr('Countries', 'Länder');
-      sortedCountries.forEach(c => {
-        const variants = cvMap.get(c);
-        const multi = variants.length > 1;
-        variants.forEach(v => {
-          const o = document.createElement('option');
-          o.value = 'country:' + c + ':' + v;
-          // Single-variant country → just the country name.
-          // Multi-variant Whole → "Country · Whole"; others → "Country · Variant".
-          o.textContent = multi ? c + ' · ' + v : c;
-          grpC.appendChild(o);
-        });
-      });
-      sel.appendChild(grpC);
-    });
-    COMPARE_SLOT_HTML = slots[0].innerHTML;
+    COMPARE_GROUP_LABELS = groupLabels;
+    // What the search offers: groups first, then every country and class.
+    compareItems = Object.keys(groupLabels).map(key => ({ value: 'group:' + key, label: groupLabels[key], words: key.replace(/_/g, ' '),
+        flag: key === 'eu' || key === 'world' ? rankFlagHtml(key) : '', icon: '◍', group: bevTr('Regions and groups', 'Regionen und Gruppen') }))
+      .concat(sortedCountries.flatMap(c => cvMap.get(c).map(v => ({ value: 'country:' + c + ':' + v, label: c, vkey: normalizeBase(v),
+        sub: normalizeBase(v) === 'whole' ? '' : variantUiLabel(v), flag: rankFlagHtml(c), words: searchAliasesFor(c),
+        group: bevTr('Countries', 'Länder') }))));
     const fillRegion = document.getElementById('compareFillRegion');
     if(fillRegion && !fillRegion.options.length){
       fillRankRegionSelect(fillRegion, PARAM_ROWS);
@@ -14774,27 +14832,11 @@ if (run === buildRun && stepTraces.length){
     }
     // Sensible defaults so the first paint shows something.
     COMPARE_START = ['group:eu', 'group:asia', 'country:Norway:' + (cvMap.get('Norway')?.[0] || 'Whole')];
-    slots.forEach((sel, i) => { sel.value = COMPARE_START[i]; });
+    setCompareSeries(COMPARE_START);
   }
 
-  function pinnedSlotValues(){
-    return ['compareSlot1','compareSlot2','compareSlot3']
-      .map(id => document.getElementById(id)?.value)
-      .filter(Boolean);
-  }
-  function extraSlotValues(){
-    return [...document.querySelectorAll('#compareExtras .compare-slot')]
-      .map(s => s.value)
-      .filter(Boolean);
-  }
-  function allCompareValues(){
-    const seen = new Set();
-    const out = [];
-    [...pinnedSlotValues(), ...extraSlotValues()].forEach(v => {
-      if (v && !seen.has(v)){ seen.add(v); out.push(v); }
-    });
-    return out;
-  }
+  const pinnedSlotValues = () => compareValues.slice(0, 3);
+  const allCompareValues = () => compareValues.slice();
   // "Fill with region top-N": the N countries of a region with the highest
   // LATEST TTM BEV share. "Top" = params.csv ttm_bev_share (trailing 12
   // months up to the latest data period, see data_per), taken from the row of
@@ -14816,7 +14858,7 @@ if (run === buildRun && stepTraces.length){
   function fillCompareWithRegionTopN(){
     const regionSel = document.getElementById('compareFillRegion');
     const note = document.getElementById('compareFillNote');
-    if(!regionSel || !COMPARE_SLOT_HTML) return;
+    if(!regionSel || !compareItems.length) return;
     const n = parseInt(document.getElementById('compareFillN').value, 10) || 5;
     const variant = document.getElementById('compareVariant').value || 'whole';
     const vc = normalizeBase(variant);
@@ -14835,47 +14877,44 @@ if (run === buildRun && stepTraces.length){
     compareChanged();
   }
 
-  // Replaces every series: the first three are the pins, the rest extras.
   function setCompareSeries(values){
-    const pinned = ['compareSlot1','compareSlot2','compareSlot3'].map(id => document.getElementById(id));
-    const mount = document.getElementById('compareExtras');
-    mount.replaceChildren(); mount.hidden = true;
-    for(let i = pinned.length; i < values.length; i++) addCompareExtra();
-    [...pinned, ...mount.querySelectorAll('.compare-slot')].forEach((sel, i) => { sel.value = values[i] || ''; });
+    compareValues = [...new Set(values.filter(Boolean))];
+    paintCompareSeries();
   }
-
-  function addCompareExtra(){
-    const mount = document.getElementById('compareExtras');
-    if(!mount || !COMPARE_SLOT_HTML) return;
-    const row = document.createElement('div');
-    row.className = 'compare-extra-row';
-    const n = 3 + mount.children.length + 1;
-    const lab = document.createElement('label');
-    lab.className = 'compare-extra-lab';
-    lab.textContent = bevTr('Series ', 'Reihe ') + n;
-    const sel = document.createElement('select');
-    sel.className = 'compare-slot country-field';
-    sel.id = 'compareExtra' + n;
-    lab.htmlFor = sel.id;
-    fillCompareSelect(sel, 1);
-    const rm = document.createElement('button');
-    rm.type = 'button';
-    rm.className = 'compare-remove';
-    rm.setAttribute('aria-label', bevTr('Remove series', 'Reihe entfernen'));
-    rm.textContent = '×';
-    rm.addEventListener('click', () => {
-      row.remove();
-      mount.hidden = !mount.children.length;
-      compareChanged();
+  function compareSlotRows(sv){
+    const vc = slotVariantCanon(sv, document.getElementById('compareVariant').value || 'whole');
+    const set = new Set(compareCountriesFor(sv));
+    return PARAM_ROWS.filter(r => set.has(r.country) && normalizeBase(r.variant) === vc);
+  }
+  // One chip per series, in the colour of its curve; a country's name opens its card.
+  function paintCompareSeries(){
+    const mount = document.getElementById('compareSeries');
+    mount.innerHTML = compareValues.map((sv, i) => {
+      const label = compareLabelFor(sv), none = !compareSlotRows(sv).length, country = sv.startsWith('country:') && compareCountriesFor(sv)[0];
+      return `<span class="cmp-chip${none ? ' is-empty' : ''}"><i style="background:${COMPARE_PALETTE[i % COMPARE_PALETTE.length]}"></i>`
+        + `${country ? rankFlagHtml(country) + countryLink(country, slotVariantCanon(sv), escapeHtml(label)) : escapeHtml(label)}`
+        + (none ? ` <small>${bevTr('no data', 'keine Daten')}</small>` : '')
+        + `<button type="button" data-i="${i}" aria-label="${escapeHtml(bevTr('Remove ', 'Entfernen: ') + label)}">✕</button></span>`;
+    }).join('') + `<button type="button" class="cmp-add" id="compareAddSlot">+ ${bevTr('Add', 'Hinzufügen')}</button>`
+      + (compareValues.length > 3 ? `<button type="button" class="cmp-clear" id="compareClear">${bevTr('Remove all', 'Alle entfernen')}</button>` : '');
+  }
+  // The class of the chart: groups and countries follow it together. A country
+  // without that class keeps its chip, greyed, and comes back with the old one.
+  function changeCompareClass(){
+    const next = document.getElementById('compareVariant').value || 'whole';
+    const raw = (VARIANT_SUFFIX_MAP[next] || '').slice(1) || 'Whole';
+    const values = compareValues.map(sv => sv.startsWith('country:') && slotVariantCanon(sv) === compareClass
+      ? `country:${compareCountriesFor(sv)[0]}:${raw}` : sv);
+    compareClass = next;
+    setCompareSeries(values);
+  }
+  function openCompareSearch(){
+    window.__bevFinder({
+      placeholder: bevTr('Country or region', 'Land oder Region'),
+      items: compareItems.map(it => ({ ...it, typed: !!it.vkey && it.vkey !== compareClass })),
+      isOn: v => compareValues.includes(v),
+      pick: v => { setCompareSeries(compareValues.includes(v) ? compareValues.filter(x => x !== v) : [...compareValues, v]); compareChanged(); }
     });
-    const field = document.createElement('div');
-    field.className = 'field';
-    field.appendChild(lab);
-    field.appendChild(sel);
-    row.appendChild(field);
-    row.appendChild(rm);
-    mount.appendChild(row);
-    mount.hidden = false;
   }
 
   // Parse slot value: country:Name:Variant  or  group:key
@@ -14915,13 +14954,11 @@ if (run === buildRun && stepTraces.length){
       if(colon === -1) return rest;
       const country = rest.slice(0, colon);
       const variant = rest.slice(colon + 1);
-      return normalizeBase(variant) === 'whole' ? country : country + ' · ' + variant;
+      return normalizeBase(variant) === 'whole' ? country : country + ' · ' + variantUiLabel(variant);
     }
     if(slotValue.startsWith('group:')){
       const key = slotValue.slice(6);
-      const sel = document.getElementById('compareSlot1');
-      const opt = sel.querySelector(`option[value="group:${key}"]`);
-      return opt ? opt.textContent : key;
+      return COMPARE_GROUP_LABELS[key] || key;
     }
     return '';
   }
@@ -15052,7 +15089,8 @@ if (run === buildRun && stepTraces.length){
       radios.forEach(r => { r.checked = r.value === on; });
       pickOption(document.getElementById('compareVariant'), p.get('v'), 'whole');
       pickOption(document.getElementById('compareBand'), p.get('b'), 'ci');
-      const byToken = new Map([...document.getElementById('compareSlot1').options].filter(o => o.value).map(o => [slotToken(o.value), o.value]));
+      compareClass = document.getElementById('compareVariant').value;
+      const byToken = new Map(compareItems.map(it => [slotToken(it.value), it.value]));
       const values = [...new Set((p.get('s') || '').split(',').map(t => byToken.get(t)).filter(Boolean))];
       setCompareSeries(values.length ? values : COMPARE_START);
       compareChanged();
@@ -15064,7 +15102,13 @@ if (run === buildRun && stepTraces.length){
     const variant = document.getElementById('compareVariant').value || 'whole';
     const powertrain = (document.querySelector('input[name="comparePowertrain"]:checked')||{}).value || 'BEV';
     const slotValues = allCompareValues();
-    if(slotValues.length < 1) return;
+    if(!slotValues.length){
+      if(window.Plotly) Plotly.purge('comparePlot');
+      document.getElementById('comparePlot').innerHTML = `<p class="cmp-none">${bevTr('Add a country or a region to draw its curve.', 'Füg ein Land oder eine Region hinzu, dann erscheint die Kurve.')}</p>`;
+      document.getElementById('compareDebug').innerHTML = '';
+      return;
+    }
+    document.querySelector('#comparePlot .cmp-none')?.remove();
     await loadEvLabelKeys();   // cheap after the first call; only marks the list
     if(run !== compareRun) return;
     renderCompareDebug(slotValues, variant, powertrain);
@@ -15171,19 +15215,20 @@ if (run === buildRun && stepTraces.length){
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Pins, extra series, variant, powertrain and band: the chart follows.
+    // Series, class, powertrain and band: the chart follows.
     document.getElementById('tab-compare')?.addEventListener('change', e => {
-      if(e.target.closest('.compare-fill')) return;   // takes effect with "Fill"
+      if(e.target.closest('.cmp-fill')) return;   // takes effect with "Show"
+      if(e.target.id === 'compareVariant') changeCompareClass();
       compareChanged();
     });
-    document.getElementById('compareFillBtn')?.addEventListener('click', () => {
-      if(!COMPARE_SLOT_HTML && PARAM_ROWS && PARAM_ROWS.length) initCompare();
-      fillCompareWithRegionTopN();
-    });
-    document.getElementById('compareAddSlot')?.addEventListener('click', () => {
-      if(!COMPARE_SLOT_HTML && PARAM_ROWS && PARAM_ROWS.length) initCompare();
-      addCompareExtra();
+    document.getElementById('compareFillBtn')?.addEventListener('click', fillCompareWithRegionTopN);
+    document.getElementById('compareSeries')?.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if(!b) return;
+      if(b.id === 'compareAddSlot') return openCompareSearch();
+      setCompareSeries(b.id === 'compareClear' ? [] : compareValues.filter((v, i) => i !== +b.dataset.i));
       compareChanged();
+      document.getElementById('compareAddSlot').focus({ preventScroll: true });
     });
     // Initialise slot options once params are loaded.
     const waitForRows = setInterval(() => {
@@ -19058,6 +19103,13 @@ function wmRender(){
   Plotly.newPlot('worldMapPlot', [traceNormal, tracePioneer, traceStalled, traceHidden], layout, {
     responsive: true, displaylogo: false, ...(TOUCH && { displayModeBar: false })
   });
+  // A tap on a country opens its card.
+  const plot = document.getElementById('worldMapPlot');
+  plot.removeAllListeners && plot.removeAllListeners('plotly_click');
+  plot.on('plotly_click', ev => {
+    const c = ev.points && ev.points[0] && ev.points[0].location;
+    if (c && rows.some(r => r.country === c)) window.__bevCountryCard(c, WORLDMAP_STATE.variant);
+  });
 
   const cap = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
   cap('wmFigTitle', figureTitle);
@@ -21393,7 +21445,7 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
       s.push('<ul class="gal-hero-legend">');
       labels.forEach(function(l){
         s.push('<li><span class="gal-hero-swatch" style="background:'+l.col+'"></span>'+
-               '<b'+(l.home?' class="is-home"':'')+'>'+esc(l.name)+'</b>'+
+               '<b'+(l.home?' class="is-home"':'')+'>'+(/^(World|EU)$/.test(l.name)?esc(l.name):countryLink(l.name,'',esc(l.name)))+'</b>'+
                (l.home?' <span class="gal-hero-you">('+homeTag+')</span>':'')+
                (isFinite(l.val)?' <span>'+(l.val*100).toFixed(1)+'%</span>':'')+'</li>');
       });
@@ -21490,72 +21542,6 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start);
   else start();
   window.__bevRedrawHero = function(){ draw(null); };
-})();
-
-/* ------------------------------------------------------------------------
-   VISUAL REDESIGN (2026-09), Phase 5 — die Suche auf der Landeseite nutzbar
-   machen.
-
-   Ausgangslage: #search ist dasselbe Element wie vorher und filtert weiterhin
-   die Kachelliste im Gallery-Tab (searchInput -> resetDebounced ->
-   applyFilters). Seit es auf der Landeseite steht, passiert beim Tippen aber
-   sichtbar nichts — das Ergebnis liegt auf einem anderen Tab.
-
-   Zwei Zutaten, bewusst beide klein:
-   1. Die Trefferzahl erscheint live unter dem Feld. Sie wird NICHT neu
-      berechnet, sondern von #stats abgelesen — das ist dieselbe Zahl, die der
-      Gallery-Tab anzeigt, und kann deshalb nicht von ihr abweichen.
-   2. Enter springt auf #gallery. Absichtlich Enter und nicht das erste
-      Zeichen: ein Tabwechsel beim Tippen wuerde das Feld unter dem Cursor
-      wegziehen und den Fokus verlieren.
-   ------------------------------------------------------------------------ */
-(function(){
-  'use strict';
-  var input=document.getElementById('heroSearch');
-  var hint =document.getElementById('galSearchHint');
-  var stats=document.getElementById('stats');
-  var target=document.getElementById('search');   // das echte Filterfeld
-  if(!input||!hint||!target) return;
-
-  function refresh(){
-    var q=input.value.trim();
-    if(!q){ hint.hidden=true; hint.textContent=''; return; }
-    var txt=(stats&&stats.textContent||'').trim();
-    var m=/(?:of|von)\s+([\d,.]+)/.exec(txt);
-    hint.hidden=false;
-    if(m) hint.innerHTML='<b>'+m[1]+'</b> '+(m[1]==='1'
-      ? bevTr('chart matches. Press Enter to open it.', 'Diagramm passt. Enter öffnet es.')
-      : bevTr('charts match. Press Enter to open them.', 'Diagramme passen. Enter öffnet sie.'));
-    else hint.textContent=bevTr('No match yet.', 'Noch kein Treffer.');
-  }
-
-  /* Die Eingabe wird in #search gespiegelt und dort ein 'input'-Ereignis
-     ausgeloest — damit laeuft genau der bestehende Filterpfad
-     (resetDebounced -> applyFilters), kein zweiter daneben. Die Trefferzahl
-     kommt anschliessend aus #stats, also aus derselben Quelle wie im
-     Gallery-Tab und kann nicht abweichen. */
-  input.addEventListener('input', function(){
-    if(target.value!==input.value){
-      target.value=input.value;
-      target.dispatchEvent(new Event('input',{bubbles:true}));
-    }
-    setTimeout(refresh,220);
-  });
-  input.addEventListener('keydown', function(e){
-    if(e.key==='Enter'&&input.value.trim()){
-      e.preventDefault();
-      if(target.value!==input.value){
-        target.value=input.value;
-        target.dispatchEvent(new Event('input',{bubbles:true}));
-      }
-      location.hash='#gallery';
-      /* Der Fokus wandert mit: wer per Tastatur sucht, will im Zielfeld
-         weitertippen koennen und nicht auf der Landeseite zurueckbleiben. */
-      setTimeout(function(){ try{ target.focus(); }catch(err){} }, 60);
-    }
-  });
-  if(stats&&window.MutationObserver)
-    new MutationObserver(refresh).observe(stats,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 
@@ -21685,8 +21671,19 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
     };
     const toggle = () => { if (isOpen()) close(); else open(); };
 
+    // `#gallery?c=Germany` shows one country's charts (link in the country card).
+    const followLink = () => {
+      const [id, q] = location.hash.slice(1).split('?');
+      const want = id === 'gallery' && q && new URLSearchParams(q).get('c');
+      if (!want || ![...sel.options].some(o => o.value === want)) return;
+      const searchEl = $('search'); if (searchEl) searchEl.value = '';
+      if (regionSel) regionSel.value = '';
+      setCountry(want);
+      try { history.replaceState(history.state, '', location.href.split('#')[0] + '#gallery'); } catch(e) {}
+    };
+    window.addEventListener('hashchange', followLink);
     // Options arrive after manifest load — rebuild when #countrySelect fills.
-    new MutationObserver(() => { if (isOpen()) paintList(); paintSum(); })
+    new MutationObserver(() => { if (isOpen()) paintList(); paintSum(); followLink(); })
       .observe(sel, { childList: true });
     paintSum();
 
@@ -21822,6 +21819,429 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
       const ps = $('periodSelect'), lo = $('latestOnly'), nco2 = $('newCarsOnly'); ps.value = ''; lo.checked = true; if (nco2) nco2.checked = true; fire(lo);
     });
     if (window.__fxRefresh) window.__fxRefresh();
+  });
+})();
+</script>
+
+<!-- Country card and search (script below, styles "Country card and search"). -->
+<dialog id="countryCard" class="cc" aria-labelledby="ccName" tabindex="-1">
+  <div class="cc-grab" aria-hidden="true"></div>
+  <div class="cc-head">
+    <span id="ccFlag"></span><h2 id="ccName" data-i18n-skip></h2>
+    <button type="button" class="cc-btn" data-share-tab="country" data-de="Link kopieren">Copy link</button>
+    <button type="button" class="cc-btn cc-btn--x" id="ccClose" aria-label="Close" data-de-aria="Schließen">✕</button>
+  </div>
+  <div class="cc-body" id="ccBody"></div>
+</dialog>
+<dialog id="finder" class="fd" aria-label="Search" data-de-aria="Suche">
+  <div class="fd-top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+    <input id="finderQ" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="finderList" aria-label="Search" data-de-aria="Suche">
+    <button type="button" class="cc-btn" id="finderClose" data-de="Fertig">Done</button>
+  </div>
+  <div class="fd-list" id="finderList" role="listbox" aria-label="Results" data-de-aria="Treffer"></div>
+</dialog>
+<script>
+/* Country card and search. Everything shown is already on the site: the
+   observed 12-month shares (sources/shares.json), the curve's dates (the same
+   functions as Thresholds) and the links into the tabs for that country.
+   docs/architecture/02-components.md, "Country card and search". */
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const card = $('countryCard'), finder = $('finder');
+  const phone = window.matchMedia('(max-width:760px)');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  // location.href, not a bare hash: the page carries a <base href>.
+  const here = hash => location.href.split('#')[0] + hash;
+
+  /* A sheet on a phone gets a history entry, so the back gesture closes it
+     instead of leaving the page (as the large view of a chart does). The search
+     hands its entry on to the card it opens. */
+  function layer(){
+    if (!phone.matches || (history.state && history.state.layer)) return;
+    try { history.pushState({ ...history.state, layer: true }, '', location.href); } catch(e) {}
+  }
+  function onClose(){
+    if (card.open || finder.open) return;
+    if (history.state && history.state.layer) history.back();
+    // A shared link: back to the tab that lies underneath.
+    else if (deepLink()) try { history.replaceState(history.state, '', here('#' + (openTab || 'about'))); } catch(e) {}
+  }
+  card.addEventListener('close', () => { markRow(); onClose(); });
+  finder.addEventListener('close', onClose);
+  window.addEventListener('popstate', () => {
+    if (history.state && history.state.layer) return;
+    if (finder.open) finder.close();
+    if (card.open && !deepLink()) card.close();
+  });
+
+  /* ---- the card -------------------------------------------------------- */
+  let DATA = null, FLEET = null, shown = null;
+  const load = () => Promise.all([
+    DATA || loadSharesJson().then(d => { DATA = d; }),
+    FLEET || fetch('fleet/fleet_initial.csv').then(r => r.ok ? r.text() : '').then(t => {
+      FLEET = new Set(t.split('\n').slice(1).map(l => l.split(',')[0]));
+    }).catch(() => { FLEET = new Set(); }),
+    Object.keys(COUNTRY_BRIEFS).length ? 0 : loadSourcePages()
+  ]);
+  const keyOf = c => c.variant_key || normalizeBase(c.variant) || 'whole';
+  const seriesOf = country => DATA.countries.filter(c => c.country === country && c.obs && c.obs.length
+    && !isHiddenLeftoverSeries(c.country, c.variant));
+  const pct = x => x >= .9995 ? '100%' : (x * 100).toFixed(1) + '%';
+  const month = key => rankMonthLabel(key).replace(' ', '\u00a0');
+  const monthNo = key => +key.slice(0, 4) * 12 + (+key.slice(5, 7)) - 1;
+  const monthKey = n => Math.floor(n / 12) + '-' + String(n % 12 + 1).padStart(2, '0');
+
+  // Same order as the Shares table: the class's common month, or a country's
+  // last full window before it.
+  function rankOf(rec){
+    const vkey = keyOf(rec);
+    const want = (Object.entries(DATA.latest_by_variant || {}).find(([v]) => normalizeBase(v) === vkey) || [])[1] || DATA.latest;
+    const rows = DATA.countries.filter(c => keyOf(c) === vkey && !isHiddenLeftoverSeries(c.country, c.variant)).map(c => {
+      const at = (c.obs || []).filter(o => o[0] <= want).pop();
+      return at && { c, bev: at[1] };
+    }).filter(Boolean).sort((a, b) => (b.bev - a.bev) || a.c.country.localeCompare(b.c.country));
+    const i = rows.findIndex(r => r.c === rec);
+    return i < 0 ? null : { place: i + 1, of: rows.length };
+  }
+  function change(obs){
+    const last = obs[obs.length - 1], before = obs.find(o => o[0] === monthKey(monthNo(last[0]) - 12));
+    return before ? (last[1] - before[1]) * 100 : null;
+  }
+
+  function marksHtml(country, vkey){
+    const r = window.__bevParamRow && window.__bevParamRow(country, vkey);
+    if (!r) return '';
+    const head = `<h3 class="cc-h">${bevTr('When the curve gets there', 'Wann die Kurve so weit ist')} <small>${bevTr('calculated, not a forecast', 'gerechnet, keine Prognose')}</small></h3>`;
+    if (rowHasNoTransition(r)) return head + `<p class="cc-note">${bevTr('The curve shows no transition yet.', 'Die Kurve zeigt bisher keinen Umstieg.')}</p>`;
+    if (rowIsUnreliableFit(r)) return head + `<p class="cc-note">${bevTr('There is no reliable curve for this series yet.', 'Für diese Reihe gibt es noch keine verlässliche Kurve.')}</p>`;
+    const today = new Date().toISOString().slice(0, 10);
+    const cells = [20, 50, 80].map(p => {
+      const x = inv_x_years(p / 100, normNumber(r.v1), normNumber(r.v2), getT0Years(r));
+      const day = x && isFinite(x.x) ? yearsIndexToDate(x.x, r.baseline_date || '', calendarYearOrNaN(r.baseline_year)) : '';
+      return `<div${day && day <= today ? ' class="is-done"' : ''}><dt>${p}%</dt><dd>${day ? esc(month(day)) : '—'}</dd></div>`;
+    }).join('');
+    return head + `<dl class="cc-marks">${cells}</dl>` + (fitReliability(r).status === 'provisional'
+      ? `<p class="cc-note">${bevTr('This curve is still provisional: new months can move it a lot.', 'Diese Kurve ist noch vorläufig: Neue Monate können sie deutlich verschieben.')}</p>` : '');
+  }
+
+  function chartHtml(obs){
+    const W = 364, H = 150, L = 2, R = 34, T = 8, B = 20;
+    const rows = obs.filter(o => o[0] >= VIEW_START_YEAR + '-01');
+    const pts = rows.length > 1 ? rows : obs;
+    const a = monthNo(pts[0][0]), z = Math.max(a + 1, monthNo(pts[pts.length - 1][0]));
+    const max = Math.max(...pts.map(p => p[1])) * 100;
+    const top = [1, 2, 5, 10, 20, 40, 60, 80, 100].find(v => v >= max * 1.02) || 100;
+    const x = key => L + (monthNo(key) - a) / (z - a) * (W - L - R), y = v => T + (1 - v * 100 / top) * (H - T - B);
+    let line = '', area = '', run = [];
+    const flush = () => {
+      if (!run.length) return;
+      const d = run.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+      line += d; area += d + `L${x(run[run.length - 1][0]).toFixed(1)} ${H - B}L${x(run[0][0]).toFixed(1)} ${H - B}Z`; run = [];
+    };
+    // A year without any window is a gap, not a straight line.
+    pts.forEach((p, i) => { if (i && monthNo(p[0]) - monthNo(pts[i - 1][0]) > 12) flush(); run.push(p); });
+    flush();
+    const grid = [0, .5, 1].map(f => `<line class="grid" x1="0" x2="${W - R + 4}" y1="${y(top * f / 100)}" y2="${y(top * f / 100)}"/><text x="${W}" y="${y(top * f / 100) + 3.5}" text-anchor="end">${top * f}%</text>`).join('');
+    const y0 = Math.ceil(a / 12), y1 = Math.floor(z / 12), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 5));
+    let years = '';
+    for (let yr = y1; yr >= y0; yr -= step) {
+      const px = x(yr + '-01');
+      if (px > 10 && px < W - R - 6) years += `<text x="${px.toFixed(1)}" y="${H - 4}" text-anchor="middle">${yr}</text>`;
+    }
+    const last = pts[pts.length - 1];
+    return { pts, x, y, W, html: `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${years}<path class="area" d="${area}"/><path class="line" d="${line}"/>`
+      + `<line class="at" y1="${T}" y2="${H - B}" visibility="hidden"/><circle class="dot" r="5" cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}"/></svg>` };
+  }
+
+  // Reading the chart: a finger or the pointer moves the headline through the months.
+  function wireChart(box, ch, say){
+    const at = box.querySelector('.at'), dot = box.querySelector('.dot'), end = ch.pts.length - 1;
+    let i = end;
+    const show = (n, live) => {
+      i = Math.max(0, Math.min(end, n));
+      const p = ch.pts[i], px = ch.x(p[0]).toFixed(1);
+      dot.setAttribute('cx', px); dot.setAttribute('cy', ch.y(p[1]).toFixed(1));
+      at.setAttribute('x1', px); at.setAttribute('x2', px); at.setAttribute('visibility', live ? 'visible' : 'hidden');
+      box.setAttribute('aria-valuenow', i);
+      box.setAttribute('aria-valuetext', rankMonthLabel(p[0]) + ': ' + pct(p[1]));
+      say(live ? p : null);
+    };
+    const move = e => {
+      const b = box.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * ch.W;
+      let best = 0;
+      ch.pts.forEach((p, n) => { if (Math.abs(ch.x(p[0]) - px) < Math.abs(ch.x(ch.pts[best][0]) - px)) best = n; });
+      show(best, true);
+    };
+    box.addEventListener('pointerdown', move);
+    box.addEventListener('pointermove', move);
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(t => box.addEventListener(t, () => show(end, false)));
+    box.addEventListener('keydown', e => {
+      const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -12, PageUp: 12 }[e.key];
+      if (d) { e.preventDefault(); show(i + d, true); }
+    });
+    box.setAttribute('aria-valuemin', 0); box.setAttribute('aria-valuemax', end);
+    show(end, false);
+  }
+
+  function rowsHtml(country, rec, vkey){
+    const slug = SOURCE_PAGES[country], b = COUNTRY_BRIEFS[country] || {}, enc = encodeURIComponent(country);
+    const whole = vkey === 'whole', label = whole ? country : `${country} (${rec.variant})`;
+    const eu = galleryRegionName(country) && rankRegionOf(galleryRegionName(country)) === 'Europe';
+    const link = (href, text, note, out) => `<li><a href="${esc(href)}"${out ? ' target="_blank" rel="noopener"' : ''}>${text}${note ? `<small>${esc(note)}</small>` : ''}</a></li>`;
+    const out = [
+      link('#gallery?c=' + encodeURIComponent(label), bevTr('Charts', 'Diagramme')),
+      link(`#compare?s=${eu ? '@eu' : '@world'},${enc}${whole ? '' : ':' + encodeURIComponent(rec.variant)}${['vans', 'hdv', 'buses'].includes(vkey) ? '&v=' + vkey : ''}`,
+        eu ? bevTr('Compare with the EU', 'Mit der EU vergleichen') : bevTr('Compare with the world', 'Mit der Welt vergleichen')),
+      link('#rawdata?c=' + enc, bevTr('Raw data', 'Rohdaten')),
+      whole && FLEET.has(country) ? link('#fleet?c=' + enc, bevTr('Cars on the road', 'Autos auf der Straße')) : '',
+      slug ? link(new URL(`sources/flyer/${slug}.html`, document.baseURI).href, bevTr('Country brief', 'Steckbrief'), bevTr('one page, saves as PDF', 'eine Seite, auch als PDF'), true) : '',
+      slug ? link(new URL(`sources/${slug}.html`, document.baseURI).href, bevTr('Source', 'Quelle'), String(b.source || '').split(/\s+[—–-]\s+/)[0].trim(), true) : ''
+    ];
+    const policy = window.__bevPolicy && window.__bevPolicy(country);
+    if (policy) out.push(`<li><details><summary>${bevTr('Incentives and charging', 'Förderung und Laden')}</summary><div class="cc-policy">${policy}</div></details></li>`);
+    const mine = window.__bevHomeInfo && window.__bevHomeInfo().country === country;
+    out.push(`<li><button type="button" id="ccHome" aria-pressed="${mine}">${mine ? '★ ' + bevTr('Your country', 'Dein Land') : '☆ ' + bevTr('Make this my country', 'Als mein Land merken')}</button></li>`);
+    return `<ul class="cc-list">${out.join('')}</ul>`;
+  }
+
+  function markRow(){
+    document.querySelectorAll('tr.is-open').forEach(tr => tr.classList.remove('is-open'));
+    if (card.open && shown) document.querySelectorAll('tr[data-country]').forEach(tr =>
+      tr.classList.toggle('is-open', tr.dataset.country === shown.country && (tr.dataset.variant || 'whole') === shown.v));
+  }
+
+  function draw(){
+    const all = seriesOf(shown.country), rec = all.find(c => keyOf(c) === shown.v) || all[0];
+    if (!rec) return false;
+    const vkey = shown.v = keyOf(rec), obs = rec.obs, last = obs[obs.length - 1];
+    const order = v => { const i = ['whole', 'private', 'industry', 'nonrental', 'rental', 'vans', 'hdv', 'buses'].indexOf(v); return i < 0 ? 99 : i; };
+    const vars = all.length < 2 ? '' : `<div class="cc-vars" role="group" aria-label="${bevTr('Vehicle class', 'Fahrzeugklasse')}">`
+      + all.slice().sort((a, b) => order(keyOf(a)) - order(keyOf(b))).map(c =>
+        `<button type="button" data-v="${esc(keyOf(c))}" aria-pressed="${c === rec}">${esc(variantUiLabel(c.variant))}</button>`).join('') + '</div>';
+    const d = change(obs), rank = rankOf(rec), ch = chartHtml(obs);
+    const what = `${bevTr('battery electric, 12 months to', 'rein elektrisch, 12 Monate bis')} ${month(last[0])}`
+      + (rank ? ' · ' + bevTr(`no. ${rank.place} of ${rank.of}`, `Platz ${rank.place} von ${rank.of}`) : '');
+    const est = (rec.est || []).some(r => last[0] >= r[0] && last[0] <= r[1]);
+    $('ccFlag').innerHTML = rankFlagHtml(shown.country);
+    $('ccName').textContent = shown.country;
+    $('ccBody').innerHTML = vars
+      + `<div class="cc-big"><span class="cc-share">${pct(last[1])}</span>`
+      + (d == null ? '' : `<span class="cc-delta${d < -.05 ? ' is-down' : ''}">${d < -.05 ? '−' : '+'}${Math.abs(d).toFixed(1)} ${bevTr('points in a year', 'Punkte in einem Jahr')}</span>`) + '</div>'
+      + `<p class="cc-what" aria-live="off">${esc(what)}</p>`
+      + `<div class="cc-chart" tabindex="0" role="slider" aria-label="${bevTr('Battery-electric share over time', 'Anteil reiner E-Autos im Lauf der Zeit')}">${ch.html}</div>`
+      + marksHtml(shown.country, vkey)
+      + `<div class="tag-stack" data-tag-country="${esc(vkey === 'whole' ? shown.country : `${shown.country} (${rec.variant})`)}"></div>`
+      + rowsHtml(shown.country, rec, vkey)
+      + (usedInWholeMark(shown.country, vkey) ? usedInWholeNote([shown.country]) : '')
+      + (est ? `<p class="cc-note">${bevTr('Part of this share is estimated, for example for brands that publish no monthly figures. The source page says how.', 'Ein Teil dieses Anteils ist geschätzt, etwa für Marken ohne Monatszahlen. Wie genau, steht auf der Quellenseite.')}</p>` : '');
+    const big = card.querySelector('.cc-share'), line = card.querySelector('.cc-what'), delta = card.querySelector('.cc-delta');
+    wireChart(card.querySelector('.cc-chart'), ch, p => {
+      big.textContent = pct((p || last)[1]);
+      line.textContent = p ? bevTr('12 months to ', '12 Monate bis ') + month(p[0]) : what;
+      if (delta) delta.style.visibility = p ? 'hidden' : '';
+    });
+    try { window.__bevPaintTags(); } catch(e) {}
+    return true;
+  }
+
+  function openCard(country, v){
+    if (!country) return;
+    shown = { country, v: normalizeBase(v) || 'whole' };
+    load().then(() => {
+      if (!draw()) return;
+      $('ccBody').scrollTop = 0;
+      if (!card.open) {
+        layer();
+        card.style.transform = '';
+        if (phone.matches) card.showModal(); else card.show();
+        card.focus({ preventScroll: true });
+      }
+      if (finder.open) finder.close();
+      markRow();
+    }).catch(() => {});
+  }
+  window.__bevCountryCard = openCard;
+  const query = hash => { const p = new URLSearchParams(hash.split('?')[1] || ''); return [p.get('c'), p.get('v')]; };
+  const deepLink = () => /^#country\?/.test(location.hash);
+  const cardHash = (c, v) => '#country?c=' + encodeURIComponent(c).replace(/'/g, '%27') + (v && v !== 'whole' ? '&v=' + encodeURIComponent(v) : '');
+  SHARE_LINKS.country = () => 'https://leraffl.github.io/LeRaffl-Gallery/' + cardHash(shown.country, shown.v);
+
+  card.addEventListener('click', e => {
+    if (e.target === card && card.matches(':modal') && e.clientY < card.getBoundingClientRect().top) return card.close();
+    const v = e.target.closest('.cc-vars button'), a = e.target.closest('a[href^="#"]');
+    if (v) {
+      shown.v = v.dataset.v; draw(); markRow();
+      card.querySelector('.cc-vars [aria-pressed="true"]').focus({ preventScroll: true });
+    } else if (e.target.closest('#ccHome')) {
+      window.__bevSetHomePref($('ccHome').getAttribute('aria-pressed') === 'true' ? window.__bevHomeNone : shown.country);
+      draw(); $('ccHome').focus({ preventScroll: true });
+    } else if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      // The tab takes the place of the sheet's history entry.
+      e.preventDefault(); go(a.getAttribute('href'));
+    }
+  });
+  function go(hash){
+    if (history.state && history.state.layer) location.replace(here(hash)); else location.href = here(hash);
+    if (finder.open) finder.close();
+    if (card.open) card.close();
+  }
+  $('ccClose').addEventListener('click', () => card.close());
+  card.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.matches(':modal')) card.close(); });
+
+  // Pull the sheet down to close it, from the handle or when its content is at the top.
+  let pull = null;
+  card.addEventListener('touchstart', e => {
+    if (!card.matches(':modal') || e.touches.length > 1 || e.target.closest('.cc-chart')) { pull = null; return; }
+    if ($('ccBody').scrollTop > 0 && e.target.closest('.cc-body')) { pull = null; return; }
+    pull = { y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), on: false, d: 0 };
+  }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (!pull) return;
+    const d = e.touches[0].clientY - pull.y, dx = Math.abs(e.touches[0].clientX - pull.x);
+    if (!pull.on) {
+      if (d < 0 || dx > Math.abs(d)) { if (Math.abs(d) + dx > 8) pull = null; return; }
+      if (d < 6) return;
+      pull.on = true; card.classList.add('is-dragged');
+    }
+    if (e.cancelable) e.preventDefault();
+    pull.d = Math.max(0, d); card.style.transform = `translateY(${pull.d}px)`;
+  }, { passive: false });
+  ['touchend', 'touchcancel'].forEach(t => card.addEventListener(t, () => {
+    if (!pull || !pull.on) { pull = null; return; }
+    const fast = pull.d / Math.max(1, Date.now() - pull.t) > .5 && pull.d > 40, off = pull.d > 130 || fast;
+    pull = null; card.classList.remove('is-dragged');
+    if (off && t === 'touchend') { card.style.transform = 'translateY(100%)'; setTimeout(() => { if (card.open) card.close(); card.style.transform = ''; }, 200); }
+    else card.style.transform = '';
+  }));
+
+  // Country names anywhere, and the ranking row around them.
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    let a = e.target.closest('a[href^="#country?"]');
+    if (!a) {
+      const tr = e.target.closest('tr[data-country]');
+      if (!tr || e.target.closest('a,button,summary,details,input,select,label,abbr,[data-tag]') || String(window.getSelection())) return;
+      a = tr.querySelector('a.cc-link');
+      if (!a) return;
+    }
+    e.preventDefault();
+    const [c, v] = query(a.getAttribute('href'));
+    if (card.open && shown && !card.contains(a) && shown.country === c && shown.v === (normalizeBase(v) || 'whole')) return card.close();
+    openCard(c, v);
+  });
+  window.addEventListener('hashchange', () => {
+    if (deepLink()) openCard(...query(location.hash));
+    else if (card.open && !card.matches(':modal')) card.close();
+  });
+  document.addEventListener('DOMContentLoaded', () => { if (deepLink()) whenRows(() => openCard(...query(location.hash))); });
+  window.addEventListener('bev-home-change', () => { if (card.open) draw(); });
+  // The curve's dates need params.csv, which the Builder loads with the page.
+  function whenRows(f, n){ if (window.__bevParamRow || n > 40) f(); else setTimeout(whenRows, 100, f, (n || 0) + 1); }
+
+  /* ---- the search ------------------------------------------------------ */
+  const AREAS = [
+    ['gallery', '📈', 'Charts', 'Diagramme', 'gallery galerie bilder'],
+    ['shares', '🏁', 'Shares ranking', 'Rangliste: Marktanteile', 'standings market share anteil'],
+    ['thresholds', '🏁', 'Thresholds ranking', 'Rangliste: Meilensteine', '20 50 80 milestones'],
+    ['durations', '🏁', 'Durations ranking', 'Rangliste: Zeitspannen', 'dauer speed'],
+    ['speed', '🏁', 'Time Interval ranking', 'Rangliste: Time Interval', 'zeitraum tempo'],
+    ['worldmap', '🗺️', 'World Map', 'Weltkarte', 'map karte'],
+    ['compare', '⚖️', 'Compare countries', 'Länder vergleichen', 'vergleich'],
+    ['builder', '🧩', 'Builder', 'Baukasten', 'eigene gruppe region own group'],
+    ['fleet', '🚗', 'Fleet', 'Fahrzeugbestand', 'cars on the road stock autos strasse co2 strom'],
+    ['rawdata', '📊', 'Raw Data', 'Rohdaten', 'csv download zahlen'],
+    ['sources', '🔎', 'Sources and freshness', 'Quellen und Datenstand', 'aktuell steckbrief brief'],
+    ['faq', '❓', 'Questions and answers', 'Fragen und Antworten', 'faq hilfe help methode'],
+    ['submit', '✍️', 'Submit data', 'Daten beisteuern', ''],
+    ['feedback', '💬', 'Feedback', 'Feedback', 'kontakt fehler melden']
+  ];
+  let mode = null, at = 0, hits = [];
+  const plain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function siteItems(){
+    const home = window.__bevHomeInfo && window.__bevHomeInfo().country;
+    const countries = DATA.countries.filter(c => keyOf(c) === 'whole' && c.obs && c.obs.length && !isHiddenLeftoverSeries(c.country, c.variant))
+      .sort((a, b) => a.country.localeCompare(b.country))
+      .map(c => ({ value: c.country, label: c.country, flag: rankFlagHtml(c.country), note: pct(c.obs[c.obs.length - 1][1]),
+        group: c.country === home ? bevTr('Your country', 'Dein Land') : bevTr('Countries', 'Länder'), words: searchAliasesFor(c.country) }));
+    return countries.filter(c => c.value === home).concat(countries.filter(c => c.value !== home),
+      AREAS.map(a => ({ value: '#' + a[0], label: bevTr(a[2], a[3]), icon: a[1], group: bevTr('On this site', 'Auf dieser Seite'), words: a[2] + ' ' + a[3] + ' ' + a[4] })));
+  }
+  // Every typed word has to match. A name counts more than a vehicle class
+  // ("schw" is Schweden before schwere Lkw), the start of a word more than its middle.
+  function score(item, q){
+    const label = plain(item.label), name = ' ' + label + ' ' + plain(item.words), kind = ' ' + plain(item.sub);
+    let named = false, classed = false, inner = false;
+    for (const w of q.split(/\s+/)) {
+      if (name.includes(' ' + w)) named = true;
+      else if (kind.includes(' ' + w)) classed = true;
+      else if (w.length > 2 && (name + kind).includes(w)) inner = true;
+      else return 9;
+    }
+    return (label.startsWith(q) ? 0 : inner ? 3 : named ? 1 : 2) + (item.typed && !classed ? .5 : 0);
+  }
+  function paint(){
+    const q = plain($('finderQ').value.trim()), list = $('finderList');
+    hits = q ? mode.items.map((item, i) => [score(item, q), i, item]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(h => h[2])
+      : mode.items.filter(i => !i.typed);
+    at = Math.min(at, Math.max(0, hits.length - 1));
+    let group = null;
+    list.innerHTML = hits.map((h, i) => {
+      const head = !q && h.group !== group ? `<p class="fd-h" role="presentation">${esc(group = h.group)}</p>` : '';
+      return head + `<button type="button" class="fd-row" role="option" id="fdRow${i}" data-i="${i}" tabindex="-1" aria-selected="${i === at}"`
+        + (mode.isOn ? ` aria-checked="${!!mode.isOn(h.value)}"` : '') + '>'
+        + (h.flag || `<span class="fd-ic" aria-hidden="true">${h.icon || ''}</span>`)
+        + `<span>${esc(h.label)}${h.sub ? ` <em>${esc(h.sub)}</em>` : ''}</span>`
+        + (h.note ? `<small>${esc(h.note)}</small>` : '') + (mode.isOn ? '<span class="fd-tick" aria-hidden="true">✓</span>' : '') + '</button>';
+    }).join('') || `<p class="fd-none">${bevTr('Nothing found. Try the country in English or German.', 'Nichts gefunden. Probier das Land auf Deutsch oder Englisch.')}</p>`;
+    aim(at, false);
+  }
+  function aim(i, scroll){
+    const list = $('finderList');
+    list.querySelector('.is-at')?.classList.remove('is-at');
+    at = Math.max(0, Math.min(hits.length - 1, i));
+    const row = $('fdRow' + at);
+    if (!row) { $('finderQ').removeAttribute('aria-activedescendant'); return; }
+    row.classList.add('is-at'); $('finderQ').setAttribute('aria-activedescendant', row.id);
+    if (scroll) row.scrollIntoView({ block: 'nearest' });
+  }
+  function pick(i){
+    const h = hits[i];
+    if (!h) return;
+    if (mode.pick) { mode.pick(h.value); const top = $('finderList').scrollTop; paint(); $('finderList').scrollTop = top; aim(i, false); return; }
+    if (h.value[0] === '#') go(h.value); else openCard(h.value);
+  }
+  function openFinder(opts){
+    mode = opts || {}; at = 0;
+    $('finderQ').value = '';
+    $('finderQ').placeholder = mode.placeholder || bevTr('Country or page', 'Land oder Seite');
+    $('finderClose').textContent = mode.pick ? bevTr('Done', 'Fertig') : bevTr('Cancel', 'Abbrechen');
+    layer();
+    // Open and focus at once: only then does a phone bring up its keyboard.
+    finder.showModal(); $('finderQ').focus();
+    if (mode.items) paint();
+    else { $('finderList').innerHTML = ''; load().then(() => { mode.items = siteItems(); paint(); }).catch(() => {}); }
+  }
+  window.__bevFinder = openFinder;
+  $('finderQ').addEventListener('input', () => { at = 0; if (mode.items) paint(); $('finderList').scrollTop = 0; });
+  finder.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); aim(at + (e.key === 'ArrowDown' ? 1 : -1), true); }
+    if (e.key === 'Enter' && e.target.id === 'finderQ') { e.preventDefault(); pick(at); }
+  });
+  $('finderList').addEventListener('click', e => { const r = e.target.closest('.fd-row'); if (r) pick(+r.dataset.i); });
+  $('finderClose').addEventListener('click', () => finder.close());
+  finder.addEventListener('click', e => {
+    const b = finder.getBoundingClientRect();
+    if (e.target === finder && (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right)) finder.close();
+  });
+  document.querySelectorAll('[data-find]').forEach(b => b.addEventListener('click', () => openFinder()));
+  document.addEventListener('keydown', e => {
+    const k = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+    if (!k && (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]'))) return;
+    if (document.querySelector('dialog:modal')) return;
+    e.preventDefault(); openFinder();
   });
 })();
 </script>

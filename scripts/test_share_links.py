@@ -29,7 +29,7 @@ def grab(start, end="\n}\n"):
 for tab in ("builder", "compare", "fleet", "rawdata"):
     check(f"{tab}: has the button", H.count(f'data-share-tab="{tab}"') == 1)
     check(f"{tab}: has a link behind it", f"shareableTab('{tab}'" in H or f"SHARE_LINKS.{tab} =" in H)
-check("the button's text stands in both languages", H.count('data-de="Link kopieren">Copy link<') == 4)
+check("the button's text stands in both languages", H.count('data-de="Link kopieren">Copy link<') == 5)
 check("the Fleet starts from an address with settings", "split('?')[0] === '#fleet'" in H)
 
 countries = json.loads((ROOT / "series" / "index.json").read_text(encoding="utf-8"))["countries"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""At 390px, Standings filters collapse behind a Filters toggle."""
+"""At 700px, Standings filters collapse behind a Filters toggle."""
 from pathlib import Path
 import sys, re
 
@@ -25,17 +25,17 @@ for tab in ("tab-shares", "tab-thresholds", "tab-durations", "tab-speed"):
           and 'class="toolbar"' in chunk_txt
           and chunk_txt.find("class=\"rank-filters\"") < chunk_txt.find("class=\"toolbar\""))
 
-check("390px media hides the open stack behind the summary",
-      "@media (max-width:390px)" in H or "max-width: 390px" in H)
+check("700px media hides the open stack behind the summary",
+      "@media (max-width:700px)" in H or "max-width: 700px" in H)
 css = " ".join(H.split())
 check("desktop keeps filters visible and hides the summary",
-      "@media (min-width:391px)" in H and ".rank-filters > summary { display: none }" in css or "summary{display:none}" in css.replace(" ", ""))
-check("closed filters hide the toolbar at 390px",
-      "max-width:390px" in H.replace(" ", "") or "@media (max-width: 390px)" in H)
-check("closed toolbar is display:none at 390px", "display:none" in H and "rank-filters:not([open])" in H)
+      "@media (min-width:701px)" in H and ".rank-filters > summary { display: none }" in css or "summary{display:none}" in css.replace(" ", ""))
+check("closed filters hide the toolbar at 700px",
+      "max-width:700px" in H.replace(" ", "") or "@media (max-width: 700px)" in H)
+check("closed toolbar is display:none at 700px", "display:none" in H and "rank-filters:not([open])" in H)
 
-check("JS closes filters at 390px and opens them on wider viewports",
-      "max-width: 390px" in H and "details.rank-filters" in H)
+check("JS closes filters at 700px and opens them on wider viewports",
+      "max-width: 700px" in H and "details.rank-filters" in H)
 
 if fails:
     print(f"\n{len(fails)} failed:")
