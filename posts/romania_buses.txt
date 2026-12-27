@@ -3,6 +3,5 @@
 42.9% ICE
 
 Trailing 4 quarters are:
-81.7% EV
-0.3% Hybrid
-18.0% ICE
+81.3% EV
+18.7% ICE

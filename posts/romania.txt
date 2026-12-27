@@ -1,9 +1,9 @@
 🇷🇴 Romania - November 26 - BEV Trajectory
 13.6% BEV
-55.3% Hybrid
-31.1% ICE
+14.9% PHEV
+71.5% ICE (of which 40.3%p were HEV)
 
 Trailing 12 months are:
 8.8% BEV
-55.6% Hybrid
-35.6% ICE
+11.9% PHEV
+79.4% ICE (of which 43.7%p were HEV)
