@@ -246,6 +246,28 @@ def test_repair_fixes_existing_negatives_and_nothing_else():
         assert legacy.read_text(encoding="utf-8") == legacy_text          # archives are frozen
 
 
+def test_scope_jump_is_reported_and_romanias_buses_add_up():
+    import csv
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "Romania_Buses.csv"
+        path.write_text("period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes\n"
+                        "2023-02,quarterly,Buses,ACEA,48.0,,23.0,0.0,39.0,12.0,122.0,x\n", encoding="utf-8")
+        def run(total, diesel):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                fc.handle_checkpoint(Path(d), "Romania", "Buses", 2023, 1,
+                                     {"BEV": 48.0, "HEV": 23.0, "PETROL": 0.0, "DIESEL": diesel,
+                                      "OTHERS": 12.0, "TOTAL": total}, "u", "new")
+            return out.getvalue()
+        assert "::warning" not in run(130.0, 47.0)
+        assert "TOTAL 130 becomes 571" in run(571.0, 488.0)
+    rows = list(csv.DictReader(open(Path(__file__).resolve().parents[1] / "data/Romania_Buses.csv", encoding="utf-8")))
+    year = lambda y, k: sum(float(r[k]) for r in rows                                  # noqa: E731
+                            if r["period"][:4] == y and r["time_interval"] == "quarterly")
+    assert (year("2023", "TOTAL"), year("2023", "BEV")) == (600, 363)
+    assert (year("2025", "TOTAL"), year("2025", "BEV")) == (390, 287)
+
+
 def main():
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, fn in tests:

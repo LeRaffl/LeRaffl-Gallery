@@ -20,5 +20,15 @@ ok(!.pt_hev_estimated(last("TOTAL/BEV/PHEV/DIESEL/OTHERS StatFin 121d; HEV/PETRO
    "the register's counted share is quoted")
 ok(!.pt_hev_estimated(last("")), "no note")
 ok(!.pt_hev_estimated(data.frame(period = "2026-10", notes = "HEV estimated ...")[0, , drop = FALSE]), "no rows")
+
+# A row whose source counted BEV together with the hybrids (BEV empty, HEV
+# filled) says nothing about the BEV share and must not become a 0 % point.
+tmp <- tempfile(fileext = ".csv")
+write.csv(data.frame(period = c("2012-06", "2013-06"), time_interval = "yearly", variant = "Whole",
+                     BEV = c(NA, 37), PHEV = NA, HEV = c(168, 210), PETROL = 100, TOTAL = c(66789, 57700)),
+          tmp, row.names = FALSE, na = "")
+ok(identical(load_country_csv(tmp)$period, "2013-06"), "BEV inside the hybrids: row not used")
+unlink(tmp)
+
 if (fails > 0) { cat(fails, "failure(s)\n"); quit(status = 1) }
 cat("post text HEV estimate detection: all checks passed\n")

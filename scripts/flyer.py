@@ -970,7 +970,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                 weak_curve: bool = False) -> str:
     country = fm.get("country", "")
     slug = fm.get("slug", "")
-    hev_full = fm.get("hev_split") is True
+    hev_full = mc.hev_full(fm)
     head, follow = verdict(country, figures, shift)
     through = mc.period_label(rows[-1]["period"], long=True) if rows else ""
 

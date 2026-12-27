@@ -534,6 +534,14 @@ _COMBUSTION = (
 )
 
 
+def hev_full(fm: dict) -> bool:
+    """True where the HEV column is known to hold full hybrids only
+    (`hev_full: true` in the source doc). Everywhere else the word is just
+    "Hybrid": ACEA and the registers that use the EU type-approval class count
+    mild hybrids in the same figure."""
+    return fm.get("hev_full") is True
+
+
 def powertrain_shift(rows: list[dict], hev_full: bool = False) -> dict | None:
     """Share of each powertrain in the two windows, and the change.
 
@@ -680,7 +688,7 @@ def build_shift(shift: dict | None) -> str:
     keys = {row["key"] for row in rows}
     folded = (" This source does not split hybrids out, so they are inside the "
               "combustion rows." if "HEV" not in keys and "PETROL" in keys else "")
-    est = (" Some months in these windows are estimated from annual data."
+    est = (" Some months in these windows are partly estimated."
            if shift["estimated"] else "")
     return (
         '<section id="shift"><h2>Who gained, who lost</h2>'
@@ -966,19 +974,19 @@ def build_latest_table(rows: list[dict], hev_full: bool, count: int = 13) -> str
             if key == "PHEV":
                 value += num(row, "EREV") or 0.0
             named += value
-            cells.append(f'<td class="num">{share(100 * value / total)[:-2]}</td>')
+            cells.append(f'<td class="num">{share(100 * value / total).rstrip("%")}</td>')
         mark = ""
         if is_estimated(row):
             mark, flagged = '<sup title="partly estimated">e</sup>', True
         rest = ("—" if bev is None else
-                share(max(0.0, 100 * (total - named) / total))[:-2])
+                share(max(0.0, 100 * (total - named) / total)).rstrip("%"))
         body.append(
             f'<tr><th>{esc(row_label(row))}{mark}</th>'
             f'<td class="num">{total:,.0f}</td>'
             f'<td class="num">{"—" if bev is None else f"{bev:,.0f}"}</td>{"".join(cells)}'
             f'<td class="num">{rest}</td></tr>')
     head = "".join(f'<th class="num">{esc(label)}%</th>' for _, label in cols)
-    note = ("<sup>e</sup> partly estimated from annual data, see the row's "
+    note = ("<sup>e</sup> partly estimated, see the row's "
             "<code>notes</code> in the CSV. " if flagged else "")
     rest = "All other" if len(cols) == 3 else "Everything else"
     return (

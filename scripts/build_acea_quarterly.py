@@ -16,7 +16,16 @@ of that quarter exists (2014, and 2018 Q1 from the 2019 Q1 file). The
 2015-2017 alternative-fuel releases have HEV but no petrol/diesel split, and
 merge BEV and PHEV for some countries, so only their HEV is kept.
 
-    python scripts/build_acea_quarterly.py [--cache DIR] [--out PATH]
+reference/acea_quarterly_columns.csv — the same files, unmerged: one row per
+(country, quarter, column, release), with both columns of every release, the
+other alternative fuels (OTHERS = "AFV other than electric", from 2021 NGV +
+"LPG + Other") and the 2015 releases' combined plug-ins (EV). A cell ACEA
+prints as "-" or "N/A" is empty here, a printed 0 stays 0. The first quarters
+of 2018 and 2017 come from the Q2 2018 release (half year minus Q2). The prior-year
+columns are ACEA's revised figures; scripts/backfill_fuel_corrections.py
+names the column it takes for each country.
+
+    python scripts/build_acea_quarterly.py [--cache DIR] [--out PATH] [--columns-out PATH]
 """
 from __future__ import annotations
 
@@ -29,6 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reference" / "acea_country_quarterly.csv"
+COLUMNS_OUT = ROOT / "reference" / "acea_quarterly_columns.csv"
 BASE = "https://www.acea.auto/files/"
 # One release per quarter (found through the site's media library; the
 # 2018-2019 posts themselves only embed charts).
@@ -70,6 +80,14 @@ RELEASES = [
 SHEETS = {"BEV": "BEV", "PHEV": "PHEV", "HEV": "HEV", "HEVs": "HEV",
           "Petrol": "PETROL", "Diesel": "DIESEL"}
 FIELDS = ["country", "quarter", "BEV", "PHEV", "HEV", "PETROL", "DIESEL", "release", "column"]
+# The unmerged table: sheet name (stripped) -> column; two sheets may add up
+# to one column (NGV and "LPG + Other" in 2021-2022).
+WIDE_SHEETS = {**SHEETS, "EV": "EV", "EVs": "EV",
+               "Other AFV": "OTHERS", "Other AFVs": "OTHERS", "AFV other than electric": "OTHERS",
+               "APV other than electric": "OTHERS", "NGV": "OTHERS", "Other": "OTHERS",
+               "LPG + Other": "OTHERS"}
+WIDE_FUELS = ["BEV", "PHEV", "EV", "HEV", "OTHERS", "PETROL", "DIESEL"]
+WIDE_FIELDS = ["country", "quarter", "column", "release_quarter", *WIDE_FUELS]
 ALIASES = {"CZECH REPUBLIC": "Czechia", "CZECHIA": "Czechia"}
 NOT_COUNTRIES = ("EUROPEAN UNION", "EU", "EFTA", "EU + EFTA", "EU + EFTA + UK", "CHANGE", "UNITS",
                  "TOTAL", "EU14", "EU13", "EU12", "EU11", "EU28", "EU27")
@@ -133,19 +151,81 @@ def parse_release(data: bytes, name: str) -> list[dict]:
     return rows
 
 
-def build(cache: Path | None) -> list[dict]:
+def parse_wide_sheet(rows, at: tuple[int, ...] = (1, 2)) -> dict[str, tuple[str, ...]]:
+    """{country: (this quarter, same quarter a year earlier)}, read by
+    position: the cells `at` that many places right of the country name.
+    Unlike parse_sheet, a "-" or "N/A" in one of them does not shift the
+    other."""
+    out = {}
+    for row in rows:
+        for i, cell in enumerate(row):
+            name = country_name(cell) if isinstance(cell, str) else None
+            if not name:
+                continue
+            cells = [row[i + k] if i + k < len(row) else None for k in at]
+            out.setdefault(name, tuple(str(int(c)) if isinstance(c, (int, float)) else ""
+                                       for c in cells))
+            break
+    return out
+
+
+def parse_wide(data: bytes, name: str) -> list[dict]:
+    """Every fuel sheet of one release, both columns, nothing merged away."""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    y, q = release_quarter(name)
+    # Columns 4 and 5 are the year to date, this year and the year before.
+    cells: dict[tuple[str, int], dict[str, str]] = {}
+    for sheet in wb.sheetnames:
+        col = WIDE_SHEETS.get(sheet.strip())
+        if col is None:
+            continue
+        for c, four in parse_wide_sheet(wb[sheet].iter_rows(values_only=True),
+                                        at=(1, 2, 4, 5)).items():
+            for which, v in enumerate(four):
+                rec = cells.setdefault((c, which), {})
+                if v != "" and rec.get(col, "") != "":      # NGV + LPG/other
+                    v = str(int(rec[col]) + int(v))
+                rec[col] = v if v != "" else rec.get(col, "")
+    out = [{"country": c, "quarter": f"{y - which}-Q{q}",
+            "column": ("quarter", "prior-year")[which], "release_quarter": f"{y}-Q{q}",
+            **{f: rec.get(f, "") for f in WIDE_FUELS}}
+           for (c, which), rec in cells.items() if which < 2 and any(rec.values())]
+    if (y, q) == (2018, 2):
+        # The first fuel-type release: no Q1 file exists, so the first quarter
+        # of 2018 and of 2017 is the half year minus the second quarter.
+        for c in {c for c, _ in cells}:
+            for which in (0, 1):
+                half, quarter = cells.get((c, which + 2), {}), cells.get((c, which), {})
+                rec = {f: str(int(half[f]) - int(quarter[f]))
+                       if half.get(f) and quarter.get(f) else "" for f in WIDE_FUELS}
+                if any(rec.values()):
+                    out.append({"country": c, "quarter": f"{y - which}-Q1",
+                                "column": ("quarter", "prior-year")[which],
+                                "release_quarter": f"{y}-Q{q}", **rec})
+    return out
+
+
+def release_bytes(name: str, cache: Path | None) -> bytes:
+    path = cache / name if cache else None
+    if path and path.exists():
+        return path.read_bytes()
     import requests
+    r = requests.get(BASE + name, timeout=120)
+    r.raise_for_status()
+    if path:
+        path.write_bytes(r.content)
+    return r.content
+
+
+def build_wide(releases: dict[str, bytes]) -> list[dict]:
+    rows = [r for name, data in releases.items() for r in parse_wide(data, name)]
+    return sorted(rows, key=lambda r: (r["country"], r["quarter"], r["release_quarter"]))
+
+
+def build(releases: dict[str, bytes]) -> list[dict]:
     by_key: dict[tuple[str, str], dict] = {}
-    for name in RELEASES:
-        path = cache / name if cache else None
-        if path and path.exists():
-            data = path.read_bytes()
-        else:
-            r = requests.get(BASE + name, timeout=120)
-            r.raise_for_status()
-            data = r.content
-            if path:
-                path.write_bytes(data)
+    for name, data in releases.items():
         for rec in parse_release(data, name):
             key = (rec["country"], rec["quarter"])
             # A quarter's own release wins over a later prior-year column.
@@ -160,14 +240,17 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", type=Path, help="directory with the XLSX files (downloaded if missing)")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--columns-out", type=Path, default=COLUMNS_OUT)
     args = ap.parse_args()
-    rows = build(args.cache)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-    print(f"{args.out}: {len(rows)} country-quarters", file=sys.stderr)
+    releases = {name: release_bytes(name, args.cache) for name in RELEASES}
+    for path, fields, rows in ((args.out, FIELDS, build(releases)),
+                               (args.columns_out, WIDE_FIELDS, build_wide(releases))):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"{path}: {len(rows)} country-quarters", file=sys.stderr)
 
 
 if __name__ == "__main__":

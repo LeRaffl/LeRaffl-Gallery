@@ -19,7 +19,7 @@ variant_notes:
   Vans: Lorries N1, up to 3.5 t.
   Resale: Every used passenger-car registration (Pkw Gebrauchtzulassungen) - owner changes within Austria plus used imports, no split published. Was called Used until 2026-10.
 hev_split: true
-backfill: Whole from 2012-01; HDV/Vans from 2024 (annual) + 2025-01 onward; Resale from 2019-01
+backfill: Whole from 2012-01 (totals are ACEA's monthly registrations to 2017; the fuels are Eurostat's years 2013 and 2014 and ACEA's quarters 2015 to 2017, spread by month and labelled monthly_est; 2012 has BEV only); HDV/Vans from 2024 (annual) + 2025-01 onward; Resale from 2019-01
 scope_note: Whole = Pkw (M1); HDV = Lkw N2+N3+articulated; Vans = Lkw N1; Resale = Pkw used registrations (owner changes + used imports).
 caveats:
 - The source blocks datacenter IPs; data is routed through a Cloudflare Worker relay.

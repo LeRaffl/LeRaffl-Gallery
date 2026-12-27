@@ -25,6 +25,7 @@ variant_notes:
   Private: Whole where the first owner is a natural person (persona física).
   Industry: Whole where the first owner is a legal person (persona jurídica); Private + Industry = Whole.
 hev_split: true
+hev_full: true
 hev_note: HEV, PHEV, EREV and MHEV are separate columns, classified from the model designation.
 backfill: record-level microdata from 2018-01; nothing earlier carries models
 scope_note: Registry-side new registrations only; classic cars, auctions and court-ordered registrations excluded.

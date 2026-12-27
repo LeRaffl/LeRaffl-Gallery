@@ -1,6 +1,6 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2021-07,yearly,Vans,ACEA,,,,,,,16168.0,https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf (pre-fuel-split ACEA CV release: TOTAL only)
-2022-07,yearly,Vans,ACEA,,,,,,,13583.0,https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf (pre-fuel-split ACEA CV release: TOTAL only)
+2021-07,yearly,Vans,ACEA,,,,,,,16168.0,https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf (pre-fuel-split ACEA CV release: TOTAL only; excl. minibuses up to 3.5 t: not comparable with the quarters)
+2022-07,yearly,Vans,ACEA,,,,,,,13583.0,https://www.acea.auto/files/20230125_PRCV_2212_FINAL.pdf (pre-fuel-split ACEA CV release: TOTAL only; excl. minibuses up to 3.5 t: not comparable with the quarters)
 2023-02,quarterly,Vans,ACEA,173.0,,37.0,110.0,3696.0,8.0,4024.0,https://www.acea.auto/files/Press_release_commercial_vehicle_registrations_Q1-2024.pdf | later ACEA restatement: BEV 65 moved to Q2
 2022-02,quarterly,Vans,ACEA,48.0,,21.0,113.0,3229.0,3.0,3414.0,https://www.acea.auto/files/20230407_PRCV_Q1-2023_FINAL.pdf
 2023-05,quarterly,Vans,ACEA,0.0,,5.0,377.0,3961.0,8.0,4351.0,https://www.acea.auto/files/Press_release_commercial_vehicle_registrations_H1-2024.pdf | restatement carried back: BEV 65 to Q1

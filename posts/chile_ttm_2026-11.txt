@@ -1,0 +1,9 @@
+🇨🇱 Chile - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++1.7pp  BEV   (1.8% → 3.5%)
++1.7pp  PHEV  (1.0% → 2.7%)
++0.6pp  HEV   (4.7% → 5.3%)
+−4.1pp  ICE   (92.6% → 88.5%)
+
+If the changes from the last 6 months continued linearly, BEV would overtake HEV in 2027-04.

@@ -56,6 +56,7 @@ jobs:
     permissions:
       contents: write
       packages: read   # pull the R image from GHCR
+      actions: write   # dispatch deploy-site.yml after the commit
     concurrency:
       group: snapshot-builder-${{ github.ref }}
       cancel-in-progress: false
@@ -131,3 +132,14 @@ jobs:
           # Rebase onto the remote tip before pushing so a concurrent push
           # doesn't reject this one with a non-fast-forward error.
           pull: '--rebase --autostash'
+
+      # Bot commits start no workflow, so ask for the deploy. It covers every
+      # commit up to here (this snapshot) and does nothing when the
+      # live site is current. Missed ones: deploy-site.yml's hourly run.
+      - name: Trigger site deploy
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-site.yml --ref master \
+            || echo "::warning::Could not dispatch deploy-site.yml; its hourly run will publish this."
