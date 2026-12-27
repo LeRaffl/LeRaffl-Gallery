@@ -8,8 +8,7 @@ left alone. The corrections are code: one function per country in
 [`scripts/backfill_fuel_corrections.py`](../../scripts/backfill_fuel_corrections.py),
 run once, reproducible, and without effect when run again
 (`scripts/test_backfill_fuel_corrections.py`). Vietnam is corrected in its own
-components file ([64 § 2a](64-source-vietnam.md)), Romania from 2022 by its own
-fetcher ([68](68-source-romania.md)).
+components file ([64 § 2a](64-source-vietnam.md)).
 
 Invariant 3 ("don't rewrite the past") protects old labels and definitions. It
 does not protect wrong numbers; the owner asked for these corrections.
@@ -49,7 +48,7 @@ All in `reference/`, described in [`SOURCES.md`](../../reference/SOURCES.md):
 | **Slovenia** 2015–2021 | 2018–2021 without petrol and diesel, HEV a fixed fraction of PHEV; TOTAL 2015–2017 belonged to other years | Eurostat's years 2015–2017; ACEA's quarters from 2018, counted BEV, PHEV and TOTAL kept |
 | **Poland** 2011–2021 | 2015's TOTAL 21 % too high; hybrids at a fixed ratio; "0" hybrids 2011–2013 | ACEA's monthly TOTAL; ACEA's quarters from 2014. 2011–2013 HEV empty |
 | **Portugal** 2010–2022-07 | Quarter figures pasted on months, hybrids at a fixed ratio, "0" hybrids 2010–2011; a typo in 2019-06 (TOTAL 1,000 too high) | ACEA's quarters from 2014. 2010–2013 HEV empty |
-| **Romania** 2010–2026 | 2010 and 2011 counted used imports; BEV 2012–2015 held the hybrids; 2018–2021 was a year divided by twelve; plug-ins 0 from 2022 | See § 4 |
+| **Romania** 2010–2021 | 2010 and 2011 counted used imports; BEV 2012–2015 held the hybrids; 2018–2021 was a year divided by twelve | 2010–2011 ACEA's TOTAL only; 2012 one figure for BEV and hybrids, in HEV; Eurostat's BEV 2013–2015; ACEA's months and quarters from 2018. From 2022 see § 4 |
 | **Austria** 2012–2017 | One twelfth of the year each month, no fuel split, "0" hybrids | ACEA's monthly TOTAL. Eurostat's fuels 2013–2014, ACEA's quarters 2015–2017 |
 | **Germany** 2012–2015 | More plug-ins than KBA counted (2013: 10,842 instead of 1,385) | KBA's plug-in counts; 2012 has one hybrid figure, in HEV |
 | **Italy** 2015-01 … 2017-01 | PHEV and HEV swapped, at one fixed ratio | ACEA's quarterly PHEV share of the month's hybrids. `Rental` / `NonRental` follow |
@@ -73,9 +72,10 @@ counted minibuses, two were missing, as was Q4 2025 ([38 § 2](38-source-acea-cv
 
 ACEA prints a dash for Romania's plug-in hybrids and counts them among the
 hybrids. 2018 to 2021 the plug-ins the CSV already had are taken out of HEV.
-From 2022 they are the monthly counts of APIA, the importers' association,
-which `scripts/fetch_romania.py` now reads every month:
-[68](68-source-romania.md).
+From 2022 the rows stay as ACEA prints them: PHEV `0.0`, HEV including the
+plug-ins. The footnote of the charts says so. Eurostat's yearly split is no way
+out: its 2023 falls by 12 % in a year in which the importers' association
+APIA reports growth every month.
 
 ## 5. Checked and left alone
 

@@ -362,7 +362,7 @@ def romania(t: Tables, own: dict) -> dict:
             out[p] = {"BEV": bev[i], "PHEV": phev[i], **rec, "TOTAL": tot[p], "time_interval": "monthly",
                       "note": note_pool(q, f"; TOTAL = ACEA's month ({M_FILE}); PHEV taken out of ACEA's "
                                            "hybrids, which include them")}
-    # From 2022 the plug-ins are APIA's: scripts/fetch_romania.py.
+    # From 2022 the rows stay as ACEA prints them (plug-ins inside HEV).
     return out
 
 

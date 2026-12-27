@@ -21,19 +21,6 @@ ok(!.pt_hev_estimated(last("TOTAL/BEV/PHEV/DIESEL/OTHERS StatFin 121d; HEV/PETRO
 ok(!.pt_hev_estimated(last("")), "no note")
 ok(!.pt_hev_estimated(data.frame(period = "2026-10", notes = "HEV estimated ...")[0, , drop = FALSE]), "no rows")
 
-# Romania: ACEA counts plug-ins among the hybrids and the CSV splits them by an
-# estimated share ("PHEV estimated: ..."). Posts quote the published total.
-p <- format(seq(as.Date("2024-01-01"), as.Date("2025-12-01"), by = "month"), "%Y-%m")
-ro <- data.frame(period = p, time_interval = "monthly", BEV = 10, PHEV = 15, HEV = 45,
-                 PETROL = 20, DIESEL = 10, TOTAL = 100, notes = "PHEV estimated: x", stringsAsFactors = FALSE)
-ro$year <- period_to_year(ro$period)
-post <- build_post_text(ro, "Romania")
-ok(grepl("60.0% Hybrid", post, fixed = TRUE) && !grepl("PHEV", post), "one hybrid line with the published sum")
-ttm <- build_ttm_post_text(ro, "Romania")
-ok(grepl("Hybrid", ttm) && !grepl("PHEV", ttm), "same in the market-split post")
-counted <- ro; counted$notes <- ""
-ok(grepl("15.0% PHEV", build_post_text(counted, "Romania"), fixed = TRUE), "a counted split is quoted")
-
 # A row whose source counted BEV together with the hybrids (BEV empty, HEV
 # filled) says nothing about the BEV share and must not become a 0 % point.
 tmp <- tempfile(fileext = ".csv")

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T13:40:56Z",
+ "generated": "2026-12-27T11:25:16Z",
  "today": "2026-12-27",
  "countries": [
   {
@@ -3456,9 +3456,9 @@
    "country": "Romania",
    "slug": "romania",
    "method": "pdf",
-   "source_name": "APIA — monthly press release (apia.ro), and ACEA — monthly registrations",
-   "source_url": "https://www.apia.ro/comunicate-de-presa",
-   "cadence_text": "daily from the 2nd to the 22nd, 12:40 UTC — APIA's release comes out around the 9th; ACEA's figures replace the provisional ones around the 25th",
+   "source_name": "ACEA — monthly registrations",
+   "source_url": "https://www.acea.auto/",
+   "cadence_text": "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week",
    "interval": "monthly",
    "latest_period": "2026-11",
    "expected_period": "2026-11",
@@ -3469,27 +3469,22 @@
    "schedule": {
     "enabled": true,
     "days": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15,
      16,
      17,
      18,
      19,
      20,
      21,
-     22
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
     ],
     "months": [
      1,
@@ -3506,9 +3501,9 @@
      12
     ],
     "times": [
-     "12:40"
+     "08:40"
     ],
-    "workflow": ".github/workflows/fetch-romania.yml"
+    "workflow": ".github/workflows/fetch-acea.yml"
    },
    "last_render": "2026-12-23",
    "flag": "🇷🇴",
@@ -3584,7 +3579,7 @@
      "name": "Whole",
      "latest": "2026-11",
      "first": "2016-01",
-     "rows": 131,
+     "rows": 120,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4742,11 +4737,11 @@
    "source_url": "http://vama.org.vn/en/sales-report.html",
    "cadence_text": "twice daily on the 8th–28th (04:05 and 10:05 UTC) — VinFast and TC Group publish around the 10th, VAMA in the middle of the month; a month is written once all three are in",
    "interval": "monthly",
-   "latest_period": "2026-10",
+   "latest_period": "2026-09",
    "expected_period": "2026-11",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 2,
+   "behind_now": 2,
+   "status": "late",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4798,9 +4793,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-10",
+     "latest": "2026-09",
      "first": "2021-01",
-     "rows": 70,
+     "rows": 69,
      "cadence": "monthly",
      "in_repo": true
     }
