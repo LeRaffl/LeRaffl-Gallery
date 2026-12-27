@@ -5125,7 +5125,7 @@ const VIEW_START_YEAR = 2015;
 
     <div id="fbList" class="fb-list" aria-live="polite"></div>
     <div id="fbEmpty" class="fb-empty" hidden data-de="Keine Diskussion passt zu deinen Filtern.">No discussions match your current filters.</div>
-    <div id="fbError" class="fb-empty" hidden data-de-html="Die Diskussionen lassen sich gerade nicht laden. <a href='https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden' target='_blank' rel='noopener'>Auf GitHub</a> kannst du sie trotzdem lesen.">The discussions could not be loaded just now. You can still read them <a href="https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden" target="_blank" rel="noopener">on GitHub</a>.</div>
+    <div id="fbLoadError" class="fb-empty" hidden data-de-html="Die Diskussionen lassen sich gerade nicht laden. <a href='https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden' target='_blank' rel='noopener'>Auf GitHub</a> kannst du sie trotzdem lesen.">The discussions could not be loaded just now. You can still read them <a href="https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden" target="_blank" rel="noopener">on GitHub</a>.</div>
   </div>
 </section>
 
@@ -19612,7 +19612,7 @@ function fbRender(){
   rows.sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0));
 
   const failed = FB_STATE.failed && !FB_STATE.issues.length;
-  document.getElementById('fbError').hidden = !failed;
+  document.getElementById('fbLoadError').hidden = !failed;
   empty.hidden = failed || rows.length > 0;
   mount.innerHTML = rows.map(fbRenderThread).join('');
   mount.querySelectorAll('.fb-thread-head').forEach(h => {

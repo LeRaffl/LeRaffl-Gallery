@@ -17,6 +17,8 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
 
 SRC = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
@@ -106,6 +108,17 @@ for en, de in (("Petrol", "Benzin"), ("Other", "Sonstige"), ("Fuels: ", "Antrieb
     check(f"Raw Data: {en.strip()} has its German", f"bevTr('{en}', '{de}')" in raw)
 
 # 6 ── feedback list
+class Ids(HTMLParser):
+    found = []
+
+    def handle_starttag(self, tag, attrs):
+        self.found += [v for k, v in attrs if k == "id"]
+
+
+Ids().feed(SRC)
+twice = [i for i, n in Counter(Ids.found).items() if n > 1]
+# #fbError belongs to the form: a second one takes the messages of a failed submission.
+check("no id is used twice", len(Ids.found) > 300 and not twice, str(twice))
 if shutil.which("node"):
     out = node("""
 const FB_API = 'x', els = {}, console_ = console;
@@ -116,7 +129,7 @@ let answer;
 const fetch = async () => { if (!answer) throw new Error('offline'); return answer; };
 console = {...console, warn() {}};
 """.replace("console = ", "globalThis.console = ") + grab("fbLoad") + "\n" + grab("fbRender") + """
-const shown = () => ['fbError', 'fbEmpty'].filter(id => !document.getElementById(id).hidden);
+const shown = () => ['fbLoadError', 'fbEmpty'].filter(id => !document.getElementById(id).hidden);
 async function load(a, cat) {
   answer = a;
   Object.assign(FB_STATE, {issues: [], loaded: false, failed: false, sort: 'newest', filters: {cat, status: 'all', search: ''}});
@@ -133,7 +146,7 @@ const one = {ok: true, json: async () => ({issues: [{number: 1, title: 'a', body
   console_.log(JSON.stringify(r));
 })();""")
     check("a failed load shows the error, not the empty filter text",
-          out["bad"] == ["fbError"] and out["offline"] == ["fbError"], str(out))
+          out["bad"] == ["fbLoadError"] and out["offline"] == ["fbLoadError"], str(out))
     check("a topic sent after a failed load is shown", out["sentAfterFailure"] == [], str(out))
     check("filters without a match still say so", out["filtered"] == ["fbEmpty"] and out["fine"] == [], str(out))
 else:
