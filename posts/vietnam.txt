@@ -1,9 +1,9 @@
-🇻🇳 Vietnam - September 26 - BEV Trajectory
-46.3% BEV
-4.3% Hybrid
-49.4% ICE
+🇻🇳 Vietnam - November 26 - BEV Trajectory
+47.5% BEV
+4.2% Hybrid
+48.3% ICE
 
 Trailing 12 months are:
-43.7% BEV
-3.2% Hybrid
-53.1% ICE
+45.9% BEV
+3.6% Hybrid
+50.5% ICE
