@@ -33,6 +33,10 @@ check("spot checks", names.get("Austria") == "Österreich" and names.get("Norway
 check("umlauts may be typed as ae, oe, ue", "'ae'" in H.split("Object.entries(COUNTRY_NAMES_DE)", 1)[1][:600])
 check("Charts, its country picker and Sources ask searchAliasesFor()",
       H.count("searchAliasesFor(") >= 5)
+check("region chips go by the country, not by its search words",
+      "opts.nameOf || (o => o.value || o.textContent)" in H)
+check("searching in a picker keeps what is already selected",
+      "Object.defineProperty(sel, 'selectedOptions'" in H)
 if fails:
     print(f"\n{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

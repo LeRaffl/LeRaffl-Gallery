@@ -836,34 +836,7 @@ th.sortable.desc::after{content:" ↓"}
   display: block;
 }
 
-/* Form sections — labelled cards inside the Fleet projection controls. */
-.fc-section {
-  border: 1px solid var(--line-2);
-  border-radius:2px;
-  background: var(--surface-2); /* Phase 3: war dunkel, rgba statt Hex */
-  padding: 14px 16px 12px;
-  margin-bottom: 14px;
-}
-.fc-section:last-child { margin-bottom: 0; }
-.fc-section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: -4px 0 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed var(--line-2);
-}
-.fc-section-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.fc-section-hint {
-  font-size: 12px;
-  color: var(--muted);
-}
+/* Fleet: rows of number fields inside the folded assumptions. */
 .fc-row {
   display: flex;
   flex-wrap: wrap;
@@ -911,23 +884,6 @@ th.sortable.desc::after{content:" ↓"}
   opacity: 0.6;
   filter: saturate(0.6);
 }
-
-/* Collapsible fleet control cards */
-.fc-collapse-btn {
-  margin-left: auto;
-  background: none;
-  border: 1px solid var(--line-2);
-  border-radius:2px;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 13px;
-  padding: 2px 8px;
-  line-height: 1.4;
-  transition: color .15s, border-color .15s;
-  flex-shrink: 0;
-}
-.fc-collapse-btn:hover { color: var(--muted); border-color: var(--muted-2); }
-.fc-collapsible-body.fc-body-hidden { display: none; }
 
 /* World-map region / zoom buttons */
 .wm-btn{
@@ -1615,7 +1571,6 @@ section.tab .container > h2{
 .fb-modal,
 .sd-row,
 .sd-rows,
-.fc-section,
 .fc-sub{
   border-color:var(--line);
   border-radius:var(--radius);
@@ -2261,10 +2216,9 @@ a:focus-visible{
 .rd-win{display:flex;align-items:center;gap:12px}
 .rd-win input[type=range]{width:180px;accent-color:var(--accent-2);padding:0}
 .rd-winval{font-family:ui-monospace,monospace;font-size:13.5px;min-width:118px;font-variant-numeric:tabular-nums}
-.rd-seg{display:inline-flex;border:1px solid var(--line-3);border-radius:2px;overflow:hidden}
-.rd-seg button{border:0;background:var(--surface-2);color:var(--muted);font:inherit;font-size:13px;padding:7px 13px;cursor:pointer}
-.rd-seg button.on{background:var(--accent-wash);color:var(--accent);font-weight:600}
-.rd-seg button+button{border-left:1px solid var(--line-3)}
+.rd-seg{display:inline-flex;border:1px solid var(--line-3);border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.rd-seg button{border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:7px 13px;cursor:pointer}
+.rd-seg button.on{background:var(--text);color:var(--bg);font-weight:600}
 .rd-fuels{flex:1 0 100%;min-width:0;border:0;padding:0;margin:0}
 .rd-fuels legend{font-size:12px;color:var(--muted);margin-bottom:7px;padding:0}
 .rd-fuel-actions,.rd-fuel-list{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -2380,6 +2334,7 @@ a:focus-visible{
   height:8.5em;
   max-height:8.5em;
 }
+.country-picker--compact:has(.rank-popwrap) .country-picker__top{display:none}
 .country-picker--compact .country-picker__hint{
   display:none;
 }
@@ -2430,23 +2385,6 @@ a:focus-visible{
 
 .tablecard tbody tr:hover{
   background:var(--accent-wash);
-}
-
-.fc-section{
-  padding:16px;
-}
-
-.fc-section-head{
-  margin:0 0 12px;
-  border-bottom-color:var(--line-soft);
-}
-
-.fc-section-title{
-  color:var(--text);
-}
-
-.fc-section-hint{
-  color:var(--muted-2);
 }
 
 .builder-card,
@@ -2805,9 +2743,9 @@ a:focus-visible{
 .about-gh{font-size:13px;padding:7px 0;white-space:nowrap;border:0;background:transparent;color:var(--accent)}
 
 .fleet-subnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
-.fsub{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:2px;
+.fsub{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
  padding:6px 15px;font-weight:700;font-size:13px;cursor:pointer}
-.fsub.is-on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.fsub.is-on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .fsub-hint{font-size:11.5px;color:var(--muted);margin-left:6px}
 .fm-proj{color:var(--muted);font-style:italic}
 @media(max-width:760px){#fleetMilesMount tbody tr{grid-template-columns:1.6fr 1fr 1fr 1fr}}
@@ -2944,7 +2882,7 @@ section.tab .container > h2{
 /* Uppercase system markers — mono/tracked, the impeccable "eyebrow" voice. */
 .tab-group-label,.side h2,.side label.small,.field label,.fb-field label,
 .about-section-label,.fe-k,.fe-hd,.rd-field>label,.rd-sumhead .l,
-.fc-section-title,.sched-chip .l{
+.sched-chip .l{
   font-family:var(--font-ui);
 }
 
@@ -3329,7 +3267,6 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 .fb-modal,
 .sd-row,
 .sd-rows,
-.fc-section,
 .fc-sub{
   background:var(--surface);
   border:1px solid var(--line);
@@ -3572,6 +3509,26 @@ h2 .fb-ctx-btn{
 .seg .chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-3px}
 @media (max-width:880px){.seg .chip{min-height:40px;padding:0 12px}}
 .strip-break{flex-basis:100%;height:0;margin:0}
+.fold .settings-block{max-width:520px}
+.fold-row > .fold[hidden]{display:none}
+.fold-row{display:flex;flex-wrap:wrap;gap:0 28px}
+.fold-row > .fold{flex:0 0 auto;max-width:100%}
+.fold-row > .fold[open]{flex:1 0 100%}
+.fleet-strip{align-items:flex-start;gap:16px 20px}
+.fleet-strip .settings-block{flex:0 0 auto;min-width:0;padding:0}
+section.tab#tab-rawdata .rd-toolbar{margin-top:20px;padding:0;border:0;background:transparent}
+.fleet-years{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.fleet-years input{width:84px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fleet-cats{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
+section.tab#tab-fleet .card{padding:0;border:0;background:transparent;max-width:none}
+#tab-fleet .fleet-assume{margin:34px 0 0;font-size:18px}
+#tab-fleet .fleet-switch{width:max-content;margin:10px 0 6px;padding:0;border:0;background:transparent;font-size:13px;font-weight:500}
+#tab-fleet .fleet-switch:has(input:checked){background:transparent;color:var(--text)}
+.fc-fold{margin:0;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.fc-fold .fc-fold-title{margin-right:6px}
+.fc-fold > summary{white-space:normal}
+.fc-fold-body{padding:10px 0 14px;color:var(--text)}
 section.tab#tab-builder .builder-card,
 section.tab#tab-compare .builder-card{padding:0;max-width:none}
 #tab-builder .settings-strip{
@@ -5807,7 +5764,7 @@ const VIEW_START_YEAR = 2015;
 <section id="tab-rawdata" class="tab">
   <div class="container">
     <h2 data-de="Rohdaten">Raw Data</h2>
-    <p class="small" style="margin:-4px 0 14px;max-width:74ch" data-de-html="Die Länder-CSVs als Diagramm. Ein Balken pro Zeitraum, jeweils die Summe der letzten <em>N</em> Monate bis dahin, also rollierend wie in den 12-Monats-Diagrammen. „T12M“ heißt 12 Monate, „T3M“ drei und so weiter. Hier ist nichts modelliert: Jede Zahl steht genau so in <code>data/&amp;lt;Country&amp;gt;.csv</code> oder ist eine Summe solcher Zahlen.">
+    <p class="rank-lede" data-de-html="Die Länder-CSVs als Diagramm. Ein Balken pro Zeitraum, jeweils die Summe der letzten <em>N</em> Monate bis dahin, also rollierend wie in den 12-Monats-Diagrammen. „T12M“ heißt 12 Monate, „T3M“ drei und so weiter. Hier ist nichts modelliert: Jede Zahl steht genau so in <code>data/&amp;lt;Country&amp;gt;.csv</code> oder ist eine Summe solcher Zahlen.">
       The country CSVs, drawn. One bar per period, each summing the trailing
       <em>N</em> months ending there — rolling, the way the trailing-12-months (TTM) charts roll. “T12M” means 12 months, “T3M” three, and so on.
       Nothing here is modelled: every number is a number that is in
@@ -5898,7 +5855,7 @@ const VIEW_START_YEAR = 2015;
         <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
       </span>
     </h2>
-    <p class="small" id="fleetHowLine" style="margin:-4px 0 12px;">
+    <p class="rank-lede" id="fleetHowLine">
       <span data-de-html="Pkw auf der Straße nach Antrieb, in die Zukunft hochgerechnet und in Energie und CO<span class='fe-sub'>2</span> umgerechnet. Wo es Statistiken gibt, ist jede Eingabe pro Land gemessen.">Cars on the road by drivetrain, projected forward and converted into energy and CO<span class="fe-sub">2</span>.
       Every input is observed per country where statistics exist.</span>
       <a href="sources/fleet.html" id="fleetHowLink" data-de="So wird gerechnet (auf Englisch) →">How this is calculated &rarr;</a>
@@ -5909,101 +5866,156 @@ const VIEW_START_YEAR = 2015;
          style="white-space:pre-wrap; display:none; margin-bottom:10px;">
     </div>
     
-<div class="field" hidden style="margin:0 0 12px;">
+<div class="toolbar settings-strip fleet-strip">
+<div class="field settings-block" hidden>
   <div style="display:flex; align-items:center; gap:6px;">
-    <label data-de="Fahrzeugklasse">Vehicle class</label>
-    <span class="info-tip" data-tip="One class at a time. Cars = passenger cars (EU class M1), Vans = goods vehicles up to 3.5 t (N1), Heavy Trucks = goods vehicles over 3.5 t (N2 + N3), Buses = M2 + M3. The number is how many countries have stock data for the class. Stock, new registrations, the fitted curves and the observed turnover are all read for the class you pick. Energy and CO2 are calculated for cars only so far." data-de-tip="Immer eine Klasse. Pkw = Personenwagen (EU-Klasse M1), Transporter = Güterfahrzeuge bis 3.5 t (N1), schwere Lkw = Güterfahrzeuge über 3.5 t (N2 + N3), Busse = M2 + M3. Die Zahl sagt, für wie viele Länder es Bestandsdaten zu der Klasse gibt. Bestand, Neuzulassungen, Kurven und gemessener Abgang gelten alle für die Klasse, die du wählst. Energie und CO2 gibt es bisher nur für Pkw.">i</span>
+    <span class="field-label" id="fleetVariantLabel" data-de="Fahrzeuge">Vehicles</span>
+    <span class="info-tip" data-tip="One class at a time. Cars = passenger cars (EU class M1), Vans = goods vehicles up to 3.5 t (N1), Heavy Trucks = goods vehicles over 3.5 t (N2 + N3), Buses = M2 + M3. Most countries publish stock data for cars only. Stock, new registrations, the fitted curves and the observed turnover are all read for the class you pick. Energy and CO2 are calculated for cars only so far." data-de-tip="Immer eine Klasse. Pkw = Personenwagen (EU-Klasse M1), Transporter = Güterfahrzeuge bis 3.5 t (N1), schwere Lkw = Güterfahrzeuge über 3.5 t (N2 + N3), Busse = M2 + M3. Die meisten Länder veröffentlichen Bestandsdaten nur für Pkw. Bestand, Neuzulassungen, Kurven und gemessener Abgang gelten alle für die Klasse, die du wählst. Energie und CO2 gibt es bisher nur für Pkw.">i</span>
   </div>
-  <div id="fleetVariantChips" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+  <div class="seg" id="fleetVariantChips" role="group" aria-labelledby="fleetVariantLabel"></div>
+</div>
+  <div class="field settings-block">
+    <span class="field-label" id="fleetModeLabel" data-de="Ansicht">View</span>
+    <div class="seg" role="group" aria-labelledby="fleetModeLabel">
+      <label class="chip"><input type="radio" name="fleetMode" value="absolute" checked> <span data-de="Anzahl">Number</span></label>
+      <label class="chip"><input type="radio" name="fleetMode" value="relative"> <span data-de="Anteil">Share</span></label>
+      <label class="chip" title="One BEV-share line per selected country instead of one combined fleet (#288)" data-de-title="Eine BEV-Linie pro Land statt eines gemeinsamen Bestands"><input type="radio" name="fleetMode" value="compare"> <span data-de="Länder vergleichen">Compare countries</span></label>
+    </div>
+  </div>
+  <div class="field settings-block">
+    <div style="display:flex; align-items:center; gap:6px;"><label for="fleetStartYear" data-de="Zeitraum">Period</label>
+      <span class="info-tip" data-tip="First and last year of the chart. The first only changes the view: clear it to show every observed year (Denmark goes back to 1993, Finland to 1990). The last is how far the projection runs. It starts after the last observed year that the selected countries share." data-de-tip="Erstes und letztes Jahr im Diagramm. Das erste ändert nur die Ansicht: Lass es leer, dann siehst du alle gemessenen Jahre (Dänemark reicht bis 1993 zurück, Finnland bis 1990). Das letzte sagt, wie weit hochgerechnet wird. Die Hochrechnung beginnt nach dem letzten gemessenen Jahr, das alle gewählten Länder gemeinsam haben.">i</span></div>
+    <div class="fleet-years">
+      <input id="fleetStartYear" type="number" min="1990" max="2100" step="1" placeholder="all" data-de-placeholder="alle">
+      <span aria-hidden="true">–</span>
+      <input id="fleetProjectionEndYear" type="number" min="2025" max="2100" step="1" value="2035" aria-label="Last year" data-de-aria="Letztes Jahr">
+    </div>
+  </div>
 </div>
 
-<div class="toolbar settings-strip" style="gap: 20px; flex-wrap: wrap; align-items: flex-start;">
-  <!-- Zeile 1: Countries – schmal & fix (max 340px) -->
-  <div class="field settings-block is-primary" style="flex: 1 1 360px; max-width: 460px;">
-    <label for="fleetCountries" data-de="Länder (Mehrfachauswahl)">Countries (multi-select)</label>
-    <select id="fleetCountries" multiple size="6"></select>
-    <p id="fleetUsedNote" class="rank-hidden-note" hidden></p>
+<div class="fold-row">
+  <details class="fold" id="fleetCountriesFold">
+    <summary><span data-de="Länder">Countries</span> <span class="fold-n" id="fleetCountriesN"></span></summary>
+    <div class="field settings-block is-primary">
+      <label for="fleetCountries" class="sr-only" data-de="Länder">Countries</label>
+      <select id="fleetCountries" multiple size="6"></select>
+    </div>
+  </details>
+  <details class="fold" id="fleetCategoriesFold">
+    <summary><span data-de="Antriebe">Drivetrains</span> <span class="fold-n" id="fleetCategoriesN"></span></summary>
+    <div id="fleetCategoryContainer" class="fleet-cats"></div>
+  </details>
+</div>
+<p id="fleetUsedNote" class="rank-hidden-note" hidden></p>
+
+<div class="card" style="margin-top:8px;">
+
+<!-- ── Fleet sub-tabs: vehicles vs energy ───────────────────────── -->
+<div class="fleet-subnav" id="fleetSubnav">
+  <button class="fsub is-on" data-view="vehicles" data-de="Fahrzeuge">Vehicles</button>
+  <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
+  <button class="fsub" data-view="miles" data-de="10% und 15% elektrisch">10% and 15% electric</button>
+  <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
+</div>
+<div id="fleetPlotWrap">
+  <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
+  <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
+</div>
+<div id="fleetMilesView" hidden>
+  <p class="small" style="margin:0 0 10px;" data-de="Ab wann fährt ein nennenswerter Teil aller zugelassenen Fahrzeuge rein elektrisch? Die Tabelle zeigt für jedes Land das erste Jahr, an dessen Ende mindestens 10% und 15% des Bestands batterieelektrisch sind. Die Länderauswahl oben spielt hier keine Rolle, die Einstellungen der Hochrechnung schon.">When does a noticeable part of all vehicles on the road run on batteries? For each country, the first year that ends with at least 10% and 15% of the fleet battery electric. The country selection above does not matter here; the projection settings do.</p>
+  <div id="fleetMilesMount" class="tablecard"></div>
+  <p id="fleetMilesNote" class="rank-hidden-note"></p>
+</div>
+<div id="fleetEnergyView" hidden>
+  <div class="fe-kpis">
+    <div class="fe-kpi"><div class="fe-k" data-de="Primärenergie">Primary energy</div><div class="fe-v" id="feK1">&mdash;</div><div class="fe-s" data-de="TWh pro Jahr">TWh per year</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Kommt am Rad an">Reaches the wheel</div><div class="fe-v fe-ok" id="feK2">&mdash;</div><div class="fe-s" data-de="der Rest wird Wärme">the rest becomes heat</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Pro Auto">Per car</div><div class="fe-v" id="feK3">&mdash;</div><div class="fe-s" id="feK3s" data-de="kWh pro Auto und Jahr">kWh per car per year</div></div>
+    <div class="fe-kpi"><div class="fe-k" data-de="Bestand">Fleet</div><div class="fe-v" id="feK4">&mdash;</div><div class="fe-s" data-de="Millionen Autos">million cars</div></div>
   </div>
+  <div class="fe-ctl">
+    <span class="fe-year" id="feYear">&mdash;</span>
+    <span class="fe-badge" id="feBadge" data-de="gemessen">observed</span>
+    <input type="range" id="feSlider" min="0" max="0" step="1" value="0" aria-label="Year" data-de-aria="Jahr">
+    <button class="btn" id="fePlay">&#9654; Play</button>
+  </div>
+  <div id="feSankey"></div>
+  <div id="feLegend" class="fe-legend"></div>
+  <div class="fe-expl" id="feExpl"></div>
 
-
-  <!-- Zeile 2: View Mode untereinander + Build – schlank, aber lesbar -->
-  <div class="settings-block is-compact" style="display: flex; flex-direction: column; gap: 12px; min-width: 180px; max-width: 220px; flex: 0 0 220px;">
-    <div class="field">
-      <label data-de="Ansicht">View Mode</label>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <label class="chip">
-          <input type="radio" name="fleetMode" value="absolute" checked> <span data-de="Absolut">Absolute</span>
-        </label>
-        <label class="chip">
-          <input type="radio" name="fleetMode" value="relative"> <span data-de="Relativ (%)">Relative (%)</span>
-        </label>
-        <label class="chip" title="One BEV-share line per selected country instead of one combined fleet (#288)" data-de-title="Eine BEV-Linie pro Land statt eines gemeinsamen Bestands">
-          <input type="radio" name="fleetMode" value="compare"> <span data-de="BEV-Anteil vergleichen">Compare BEV share</span>
-        </label>
+  <!-- ── Emissions on the timeline: CO2e per selected region ─────── -->
+  <div class="fe-co2">
+    <div class="fe-co2-head">
+      <div>
+        <div class="fe-co2-title" data-de-html="CO<span class='fe-sub'>2</span>e-Emissionen über die Jahre">CO<span class="fe-sub">2</span>e emissions over time</div>
+        <div class="fe-co2-sub" data-de="Well-to-Wheel · nur Nutzung · gleiche Länder und Hochrechnung wie oben">well-to-wheel &middot; use phase &middot; same countries &amp; projection as above</div>
+      </div>
+      <div class="fe-co2-now">
+        <span class="fe-co2-val" id="feCo2Val">&mdash;</span>
+        <span class="fe-co2-unit" data-de-html="Mt CO<span class='fe-sub'>2</span>e / Jahr">Mt CO<span class="fe-sub">2</span>e / yr</span>
+        <div class="fe-co2-meta" id="feCo2Meta">&mdash;</div>
       </div>
     </div>
-    <div class="field">
-      <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetStartYear" data-de="Startjahr">Start year</label>
-        <span class="info-tip" data-tip="First year shown in the chart (default 2015). Clear the field to show every observed year (Denmark goes back to 1993, Finland to 1990). Only the view changes; the projection still starts from the last observed year." data-de-tip="Erstes Jahr im Diagramm (Standard 2015). Lass das Feld leer, dann siehst du alle gemessenen Jahre (Dänemark reicht bis 1993 zurück, Finnland bis 1990). Das ändert nur die Ansicht; die Hochrechnung startet weiter ab dem letzten gemessenen Jahr.">i</span>
-      </div>
-      <input id="fleetStartYear" type="number" min="1990" max="2100" step="1" placeholder="all years" data-de-placeholder="alle Jahre">
+    <div class="fe-co2-scen" id="feGridScen">
+      <span class="fe-co2-scen-lbl" data-de="Stromnetz">Power grid</span>
+      <label title="Each country's own grid, its ten-year trend in CO2e per kWh continued" data-de-title="Das Netz jedes Landes, sein Zehnjahrestrend bei CO2e pro kWh fortgeschrieben"><input type="radio" name="feGridScen" value="trend" checked> <span data-de="Trend der letzten Jahre geht weiter">recent trend continues</span></label>
+      <label title="Linear to about 20 gCO2e/kWh by 2040, the IEA Net Zero by 2050 path. A normative scenario, not a forecast." data-de-title="Linear auf etwa 20 gCO2e/kWh bis 2040, der Pfad aus IEA Net Zero by 2050. Ein Zielszenario, keine Prognose."><input type="radio" name="feGridScen" value="nze"> <span data-de="Netto-Null-Pfad (IEA NZE → 2040)">net-zero path (IEA&nbsp;NZE &rarr; 2040)</span></label>
+      <label title="Each country's last observed grid, held forever" data-de-title="Das zuletzt gemessene Netz jedes Landes, für immer gehalten"><input type="radio" name="feGridScen" value="constant"> <span data-de="Netz von heute bleibt">today&#39;s grid held</span></label>
     </div>
-    <div class="field">
-      <label> </label>
-      <button id="fleetBuild" class="btn primary" style="width: 100%; padding: 10px 12px; font-size: 14px;" data-de="Berechnen">Build</button>
-    </div>
+    <div id="feCo2Chart" data-theme="light"></div>
+    <div id="feCo2Legend" class="fe-legend"></div>
   </div>
+
+  <p class="small fe-intro" data-de-html="<b>Was du hier siehst.</b> Derselbe Bestand und dieselbe Hochrechnung wie unter Fahrzeuge, umgerechnet in die Energie, die er braucht. Von links nach rechts: was aus dem Boden kommt, was im Tank oder Akku landet, welche Autos es verbrauchen, was wirklich an den Rädern ankommt und wofür diese Arbeit draufgeht. Verluste zweigen dort ab, wo sie entstehen. So siehst du, dass ein Verbrenner rund drei Viertel seines Kraftstoffs verliert, bevor sich die Räder drehen, ein E-Auto etwa ein Fünftel. Genau deshalb ändert die Elektrifizierung die Summe.<br><br><b>Hier wird kein Verhalten geraten.</b> Energie geht nicht verloren, und jeder Umwandlungsschritt hat einen gemessenen Wirkungsgrad, das Diagramm geht also von selbst auf. Gerechnet wird nach der <b>IEA-Methode für den physikalischen Energiegehalt</b>. E-Autos laden aus dem <b>Netz ihres eigenen Landes</b>: mit dem Strommix jedes erfassten Jahres (Ember, in <code>fleet/grid_mix.csv</code>). Nach dem letzten erfassten Jahr bleibt dieser Mix stehen, der Stromsektor wird also nicht sauberer; der elektrische Verkehr steht in diesem Diagramm so schlecht da wie möglich. Die <b>Fahrleistung</b> kommt je Kraftstoff und Land von Eurostat oder dem nationalen Amt, wo es sie veröffentlicht (<code>fleet/mileage.csv</code>: 16 Länder, für den Rest der Median der Länder mit Angaben je Kraftstoff). Die Kilometer pro Auto bleiben in der Hochrechnung gleich, die Elektrifizierung bringt also keine zusätzlichen Fahrten. Verbrauch und Wirkungsgrad sind für jedes Land dieselben Mittelwerte. Faktoren und Quellen stehen in <code>energy_factors.csv</code>. Die ganze Rechnung mit den Daten hinter jedem Schritt steht auf <a href='sources/fleet.html'>So rechnet der Tab Fahrzeugbestand</a> (auf Englisch; Kilometer: <a href='sources/fleet.html#mileage'>nach Land und Kraftstoff</a>; Strom: <a href='sources/fleet.html#grid'>nach Land</a>), die Beschreibung für Entwickler in <code>architecture/energy-view-methodology.md</code>.<br><br><b>Der Emissionsstreifen</b> zeigt denselben Bestand als CO<span class='fe-sub'>2</span>-Äquivalent, <b>Well-to-Wheel</b>: die Treibhausgase dafür, Kraftstoff oder Strom zum Auto zu bringen und zu nutzen, nach Quelle über die Jahre gestapelt, damit du siehst, wie sie sich entwickeln, während der Bestand elektrisch wird. Für Kraftstoffe gelten die Well-to-Wheel-Werte von JEC. Strom zählt mit der Netzintensität des jeweiligen Landes (Ember: etwa 30&amp;nbsp;gCO<span class='fe-sub'>2</span>e/kWh in Norwegen, 330 in Deutschland, 525 in China), Jahr für Jahr, so weit die Daten reichen. Für die Jahre danach wählst du das Szenario: <b>Trend der letzten Jahre geht weiter</b>, jedes Netz wird im eigenen Tempo der letzten zehn Jahre sauberer, nicht schneller; <b>Netto-Null-Pfad</b>, jedes Netz fällt linear auf etwa 20&amp;nbsp;g bis 2040, das Szenario IEA Net Zero by 2050, ein Ziel und keine Prognose; oder <b>Netz von heute bleibt</b>, der schlechteste Fall für die elektrische Seite. Gezählt wird <b>nur die Nutzung</b>; der Bau von Auto oder Akku ist eine eigene Frage.">
+    <b>What this shows.</b> The same fleet and the same projection as the Vehicles view,
+    converted into the energy it needs. Reading left to right: what comes out of the ground,
+    what reaches the tank or battery, which cars burn it, what actually arrives at the wheels,
+    and what that work is spent on. Losses branch off where they happen, so you can see that a
+    combustion car wastes roughly three quarters of its fuel before the wheels turn, while an
+    electric one wastes about a fifth &mdash; the single reason electrification changes the total.
+    <br><br>
+    <b>Nothing here is inferred behaviour.</b> Energy is conserved and every conversion step has a
+    measured efficiency, so the chart balances by construction. Accounting follows the
+    <b>IEA physical energy content</b> method. Electric cars are charged from <b>their own
+    country's grid</b>: the generation mix of each year on record (Ember, in
+    <code>fleet/grid_mix.csv</code>), and after the last year on record that mix is held, which
+    credits the power sector with no future improvement &mdash; in this chart electrified
+    transport is shown at its worst. <b>Mileage</b> is by fuel and by country where Eurostat or
+    the national office publishes it (<code>fleet/mileage.csv</code>: 16 countries, the median of
+    those reporting by fuel for the rest); each country's kilometres per car are held constant in the
+    projection, so electrification does not add driving. Consumption and efficiency are single
+    fleet-average values for every country. Factors and their sources live in
+    <code>energy_factors.csv</code>. The whole calculation, with the data behind each step, is on
+    <a href="sources/fleet.html">How the Fleet tab is calculated</a> (kilometres:
+    <a href="sources/fleet.html#mileage">by country and fuel</a>; electricity:
+    <a href="sources/fleet.html#grid">by country</a>); the developer write-up is
+    <code>architecture/energy-view-methodology.md</code>.
+    <br><br>
+    <b>The emissions strip</b> reads the same fleet as CO<span class="fe-sub">2</span> equivalent,
+    <b>well-to-wheel</b>: the greenhouse gas of getting the fuel or electricity to the car and using it,
+    stacked by source across the years so you can watch it develop as the fleet electrifies. Fuels use JEC
+    well-to-wheel CO<span class="fe-sub">2</span>e. Electricity is counted at each country's own grid
+    intensity (Ember: about 30&nbsp;gCO<span class="fe-sub">2</span>e/kWh in Norway, 330 in Germany, 525 in China),
+    year by year as far as the record goes. For the years after it you pick the scenario:
+    <b>recent trend continues</b> &mdash; each grid keeps improving at its own pace of the last ten years, no faster;
+    <b>net-zero path</b> &mdash; every grid falls linearly to about 20&nbsp;g by 2040, the IEA Net Zero by 2050
+    scenario, which is a target and not a forecast; or <b>today's grid held</b>, the worst case for the
+    electrified side. It counts the <b>use phase only</b> &mdash; building the car or its battery is a
+    separate, embodied question.
+  </p>
+</div>
 
 </div>
 
-<!-- Section 1: Projection (collapsible, starts open) -->
-<div class="fc-section" id="fleetProjectionControls" style="margin: 14px 0 0;">
-  <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyProjection','fcBtnProjection')">
-    <span class="fc-section-title" data-de="Hochrechnung">Projection</span>
-    <span class="fc-section-hint" data-de="Ob und wie weit in die Zukunft gerechnet wird">When does the projection run, and how far?</span>
-    <button class="fc-collapse-btn" id="fcBtnProjection" tabindex="-1" data-de="▾ ausblenden">▾ hide</button>
-  </div>
-  <div id="fcBodyProjection" class="fc-collapsible-body">
-  <div class="fc-row">
-    <div class="field" style="min-width:200px;">
-      <label>
-        <span data-de="Ein">Enable</span>
-        <span class="info-tip" data-tip="Turns future fleet projection on or off. If disabled, only observed historical fleet data is shown." data-de-tip="Schaltet die Hochrechnung ein oder aus. Ohne sie siehst du nur den gemessenen Bestand.">i</span>
-      </label>
-      <label class="chip">
-        <input type="checkbox" id="fleetEnableProjection" checked>
-        <span data-de="Zukunft hochrechnen">Enable future projection</span>
-      </label>
-    </div>
-    <div class="field" style="min-width:140px;">
-      <div style="display:flex; align-items:center; gap:6px;">
-        <label for="fleetProjectionEndYear" data-de="Hochrechnen bis">Project until</label>
-        <span class="info-tip" data-tip="Last year shown in the fleet projection. Projection starts after the last common observed year across the selected countries." data-de-tip="Letztes Jahr der Hochrechnung. Sie beginnt nach dem letzten Jahr, das alle gewählten Länder gemeinsam haben.">i</span>
-      </div>
-      <input id="fleetProjectionEndYear" type="number" min="2025" max="2100" step="1" value="2035">
-    </div>
-    <div class="field">
-      <label data-de="Kategorien">Categories</label>
-      <div id="fleetCategoryContainer" style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <label class="chip"><input type="checkbox" id="fleetShowBEV"    checked> BEV</label>
-        <label class="chip"><input type="checkbox" id="fleetShowPHEV"   checked> PHEV</label>
-        <label class="chip"><input type="checkbox" id="fleetShowHEV"    checked> HEV</label>
-        <label class="chip"><input type="checkbox" id="fleetShowOTHERS" checked> <span data-de="Sonstige">Other</span></label>
-      </div>
-    </div>
-  </div>
-  </div><!-- /fcBodyProjection -->
-</div><!-- /Section 1: Projection -->
+<h3 class="fleet-assume" data-de="Annahmen der Hochrechnung">What the projection assumes</h3>
+<label class="chip fleet-switch" title="Off: only the observed fleet is shown" data-de-title="Aus: Du siehst nur den gemessenen Bestand">
+  <input type="checkbox" id="fleetEnableProjection" checked> <span data-de="Zukunft hochrechnen">Project into the future</span>
+</label>
 
 <!-- Section 2: Inflow (collapsible, starts collapsed) -->
-<div class="fc-section" style="margin: 8px 0 0;">
-  <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyInflow','fcBtnInflow')">
-    <span class="fc-section-title" data-de="Zugang an Neufahrzeugen">Inflow of new vehicles</span>
-    <span class="fc-section-hint" data-de="Wie viele neue Autos pro Jahr dazukommen, und in welchem Mix">How many new cars are sold each year, and what mix?</span>
-    <button class="fc-collapse-btn" id="fcBtnInflow" tabindex="-1" data-de="▸ einblenden">▸ show</button>
-  </div>
-  <div id="fcBodyInflow" class="fc-collapsible-body fc-body-hidden">
+<details class="fold fc-fold">
+  <summary><span class="fc-fold-title" data-de="Zugang an Neufahrzeugen">Inflow of new vehicles</span> <span class="fold-n" data-de="Wie viele neue Autos pro Jahr dazukommen, und in welchem Mix">How many new cars are sold each year, and what mix?</span></summary>
+  <div class="fc-fold-body">
   <div class="fc-row">
     <div class="field" style="min-width:160px;">
       <div style="display:flex; align-items:center; gap:6px;">
@@ -6065,17 +6077,13 @@ const VIEW_START_YEAR = 2015;
       </div>
     </div>
   </div>
-  </div><!-- /fcBodyInflow -->
-</div><!-- /Section 2: Inflow -->
+  </div>
+</details><!-- /Section 2: Inflow -->
 
 <!-- Section 3: Hazard / attrition (collapsible, starts collapsed) -->
-<div class="fc-section" style="margin: 8px 0 0;">
-  <div class="fc-section-head" style="cursor:pointer; user-select:none;" onclick="fcToggle('fcBodyHazard','fcBtnHazard')">
-    <span class="fc-section-title" data-de="Abgang aus dem Bestand">Hazard &amp; attrition</span>
-    <span class="fc-section-hint" data-de="Wie viele Fahrzeuge jedes Jahr aus dem Bestand gehen, pro Land kalibriert">How many vehicles leave the fleet each year, calibrated per country</span>
-    <button class="fc-collapse-btn" id="fcBtnHazard" tabindex="-1" data-de="▸ einblenden">▸ show</button>
-  </div>
-  <div id="fcBodyHazard" class="fc-collapsible-body fc-body-hidden">
+<details class="fold fc-fold">
+  <summary><span class="fc-fold-title" data-de="Abgang aus dem Bestand">Hazard &amp; attrition</span> <span class="fold-n" data-de="Wie viele Fahrzeuge jedes Jahr aus dem Bestand gehen, pro Land kalibriert">How many vehicles leave the fleet each year, calibrated per country</span></summary>
+  <div class="fc-fold-body">
 
   <div class="fc-row" style="align-items:center;">
     <div class="field" style="min-width:140px;">
@@ -6246,110 +6254,11 @@ const VIEW_START_YEAR = 2015;
       </div>
     </div>
   </div>
-  </div><!-- /fcBodyHazard -->
-</div><!-- /Section 3: Hazard -->
-
-<div class="card" style="margin-top:8px;">
-
-<!-- ── Fleet sub-tabs: vehicles vs energy ───────────────────────── -->
-<div class="fleet-subnav" id="fleetSubnav">
-  <button class="fsub is-on" data-view="vehicles" data-de="Fahrzeuge">Vehicles</button>
-  <button class="fsub" data-view="energy" data-de="Energie">Energy</button>
-  <button class="fsub" data-view="miles" data-de="10% und 15% elektrisch">10% and 15% electric</button>
-  <span class="fsub-hint" data-de="Gleiche Länder, gleiche Einstellungen: gezählt als Autos oder als die Energie, die sie brauchen.">Same countries, same projection settings &mdash; counted as cars, or as the energy they need.</span>
-</div>
-<div id="fleetPlotWrap">
-  <div data-theme="light" id="fleetPlot" style="height:520px;"></div>
-  <button class="btn chart-dl" onclick="downloadPlotlyChart('fleetPlot','fleet_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
-</div>
-<div id="fleetMilesView" hidden>
-  <p class="small" style="margin:0 0 10px;" data-de="Ab wann fährt ein nennenswerter Teil aller zugelassenen Fahrzeuge rein elektrisch? Die Tabelle zeigt für jedes Land das erste Jahr, an dessen Ende mindestens 10% und 15% des Bestands batterieelektrisch sind. Die Länderauswahl oben spielt hier keine Rolle, die Einstellungen der Hochrechnung schon.">When does a noticeable part of all vehicles on the road run on batteries? For each country, the first year that ends with at least 10% and 15% of the fleet battery electric. The country selection above does not matter here; the projection settings do.</p>
-  <div id="fleetMilesMount" class="tablecard"></div>
-  <p id="fleetMilesNote" class="rank-hidden-note"></p>
-</div>
-<div id="fleetEnergyView" hidden>
-  <div class="fe-kpis">
-    <div class="fe-kpi"><div class="fe-k" data-de="Primärenergie">Primary energy</div><div class="fe-v" id="feK1">&mdash;</div><div class="fe-s" data-de="TWh pro Jahr">TWh per year</div></div>
-    <div class="fe-kpi"><div class="fe-k" data-de="Kommt am Rad an">Reaches the wheel</div><div class="fe-v fe-ok" id="feK2">&mdash;</div><div class="fe-s" data-de="der Rest wird Wärme">the rest becomes heat</div></div>
-    <div class="fe-kpi"><div class="fe-k" data-de="Pro Auto">Per car</div><div class="fe-v" id="feK3">&mdash;</div><div class="fe-s" id="feK3s" data-de="kWh pro Auto und Jahr">kWh per car per year</div></div>
-    <div class="fe-kpi"><div class="fe-k" data-de="Bestand">Fleet</div><div class="fe-v" id="feK4">&mdash;</div><div class="fe-s" data-de="Millionen Autos">million cars</div></div>
   </div>
-  <div class="fe-ctl">
-    <span class="fe-year" id="feYear">&mdash;</span>
-    <span class="fe-badge" id="feBadge" data-de="gemessen">observed</span>
-    <input type="range" id="feSlider" min="0" max="0" step="1" value="0" aria-label="Year" data-de-aria="Jahr">
-    <button class="btn" id="fePlay">&#9654; Play</button>
-  </div>
-  <div id="feSankey"></div>
-  <div id="feLegend" class="fe-legend"></div>
-  <div class="fe-expl" id="feExpl"></div>
+</details><!-- /Section 3: Hazard -->
 
-  <!-- ── Emissions on the timeline: CO2e per selected region ─────── -->
-  <div class="fe-co2">
-    <div class="fe-co2-head">
-      <div>
-        <div class="fe-co2-title" data-de-html="CO<span class='fe-sub'>2</span>e-Emissionen über die Jahre">CO<span class="fe-sub">2</span>e emissions over time</div>
-        <div class="fe-co2-sub" data-de="Well-to-Wheel · nur Nutzung · gleiche Länder und Hochrechnung wie oben">well-to-wheel &middot; use phase &middot; same countries &amp; projection as above</div>
-      </div>
-      <div class="fe-co2-now">
-        <span class="fe-co2-val" id="feCo2Val">&mdash;</span>
-        <span class="fe-co2-unit" data-de-html="Mt CO<span class='fe-sub'>2</span>e / Jahr">Mt CO<span class="fe-sub">2</span>e / yr</span>
-        <div class="fe-co2-meta" id="feCo2Meta">&mdash;</div>
-      </div>
-    </div>
-    <div class="fe-co2-scen" id="feGridScen">
-      <span class="fe-co2-scen-lbl" data-de="Stromnetz">Power grid</span>
-      <label title="Each country's own grid, its ten-year trend in CO2e per kWh continued" data-de-title="Das Netz jedes Landes, sein Zehnjahrestrend bei CO2e pro kWh fortgeschrieben"><input type="radio" name="feGridScen" value="trend" checked> <span data-de="Trend der letzten Jahre geht weiter">recent trend continues</span></label>
-      <label title="Linear to about 20 gCO2e/kWh by 2040, the IEA Net Zero by 2050 path. A normative scenario, not a forecast." data-de-title="Linear auf etwa 20 gCO2e/kWh bis 2040, der Pfad aus IEA Net Zero by 2050. Ein Zielszenario, keine Prognose."><input type="radio" name="feGridScen" value="nze"> <span data-de="Netto-Null-Pfad (IEA NZE → 2040)">net-zero path (IEA&nbsp;NZE &rarr; 2040)</span></label>
-      <label title="Each country's last observed grid, held forever" data-de-title="Das zuletzt gemessene Netz jedes Landes, für immer gehalten"><input type="radio" name="feGridScen" value="constant"> <span data-de="Netz von heute bleibt">today&#39;s grid held</span></label>
-    </div>
-    <div id="feCo2Chart" data-theme="light"></div>
-    <div id="feCo2Legend" class="fe-legend"></div>
-  </div>
-
-  <p class="small fe-intro" data-de-html="<b>Was du hier siehst.</b> Derselbe Bestand und dieselbe Hochrechnung wie unter Fahrzeuge, umgerechnet in die Energie, die er braucht. Von links nach rechts: was aus dem Boden kommt, was im Tank oder Akku landet, welche Autos es verbrauchen, was wirklich an den Rädern ankommt und wofür diese Arbeit draufgeht. Verluste zweigen dort ab, wo sie entstehen. So siehst du, dass ein Verbrenner rund drei Viertel seines Kraftstoffs verliert, bevor sich die Räder drehen, ein E-Auto etwa ein Fünftel. Genau deshalb ändert die Elektrifizierung die Summe.<br><br><b>Hier wird kein Verhalten geraten.</b> Energie geht nicht verloren, und jeder Umwandlungsschritt hat einen gemessenen Wirkungsgrad, das Diagramm geht also von selbst auf. Gerechnet wird nach der <b>IEA-Methode für den physikalischen Energiegehalt</b>. E-Autos laden aus dem <b>Netz ihres eigenen Landes</b>: mit dem Strommix jedes erfassten Jahres (Ember, in <code>fleet/grid_mix.csv</code>). Nach dem letzten erfassten Jahr bleibt dieser Mix stehen, der Stromsektor wird also nicht sauberer; der elektrische Verkehr steht in diesem Diagramm so schlecht da wie möglich. Die <b>Fahrleistung</b> kommt je Kraftstoff und Land von Eurostat oder dem nationalen Amt, wo es sie veröffentlicht (<code>fleet/mileage.csv</code>: 16 Länder, für den Rest der Median der Länder mit Angaben je Kraftstoff). Die Kilometer pro Auto bleiben in der Hochrechnung gleich, die Elektrifizierung bringt also keine zusätzlichen Fahrten. Verbrauch und Wirkungsgrad sind für jedes Land dieselben Mittelwerte. Faktoren und Quellen stehen in <code>energy_factors.csv</code>. Die ganze Rechnung mit den Daten hinter jedem Schritt steht auf <a href='sources/fleet.html'>So rechnet der Tab Fahrzeugbestand</a> (auf Englisch; Kilometer: <a href='sources/fleet.html#mileage'>nach Land und Kraftstoff</a>; Strom: <a href='sources/fleet.html#grid'>nach Land</a>), die Beschreibung für Entwickler in <code>architecture/energy-view-methodology.md</code>.<br><br><b>Der Emissionsstreifen</b> zeigt denselben Bestand als CO<span class='fe-sub'>2</span>-Äquivalent, <b>Well-to-Wheel</b>: die Treibhausgase dafür, Kraftstoff oder Strom zum Auto zu bringen und zu nutzen, nach Quelle über die Jahre gestapelt, damit du siehst, wie sie sich entwickeln, während der Bestand elektrisch wird. Für Kraftstoffe gelten die Well-to-Wheel-Werte von JEC. Strom zählt mit der Netzintensität des jeweiligen Landes (Ember: etwa 30&amp;nbsp;gCO<span class='fe-sub'>2</span>e/kWh in Norwegen, 330 in Deutschland, 525 in China), Jahr für Jahr, so weit die Daten reichen. Für die Jahre danach wählst du das Szenario: <b>Trend der letzten Jahre geht weiter</b>, jedes Netz wird im eigenen Tempo der letzten zehn Jahre sauberer, nicht schneller; <b>Netto-Null-Pfad</b>, jedes Netz fällt linear auf etwa 20&amp;nbsp;g bis 2040, das Szenario IEA Net Zero by 2050, ein Ziel und keine Prognose; oder <b>Netz von heute bleibt</b>, der schlechteste Fall für die elektrische Seite. Gezählt wird <b>nur die Nutzung</b>; der Bau von Auto oder Akku ist eine eigene Frage.">
-    <b>What this shows.</b> The same fleet and the same projection as the Vehicles view,
-    converted into the energy it needs. Reading left to right: what comes out of the ground,
-    what reaches the tank or battery, which cars burn it, what actually arrives at the wheels,
-    and what that work is spent on. Losses branch off where they happen, so you can see that a
-    combustion car wastes roughly three quarters of its fuel before the wheels turn, while an
-    electric one wastes about a fifth &mdash; the single reason electrification changes the total.
-    <br><br>
-    <b>Nothing here is inferred behaviour.</b> Energy is conserved and every conversion step has a
-    measured efficiency, so the chart balances by construction. Accounting follows the
-    <b>IEA physical energy content</b> method. Electric cars are charged from <b>their own
-    country's grid</b>: the generation mix of each year on record (Ember, in
-    <code>fleet/grid_mix.csv</code>), and after the last year on record that mix is held, which
-    credits the power sector with no future improvement &mdash; in this chart electrified
-    transport is shown at its worst. <b>Mileage</b> is by fuel and by country where Eurostat or
-    the national office publishes it (<code>fleet/mileage.csv</code>: 16 countries, the median of
-    those reporting by fuel for the rest); each country's kilometres per car are held constant in the
-    projection, so electrification does not add driving. Consumption and efficiency are single
-    fleet-average values for every country. Factors and their sources live in
-    <code>energy_factors.csv</code>. The whole calculation, with the data behind each step, is on
-    <a href="sources/fleet.html">How the Fleet tab is calculated</a> (kilometres:
-    <a href="sources/fleet.html#mileage">by country and fuel</a>; electricity:
-    <a href="sources/fleet.html#grid">by country</a>); the developer write-up is
-    <code>architecture/energy-view-methodology.md</code>.
-    <br><br>
-    <b>The emissions strip</b> reads the same fleet as CO<span class="fe-sub">2</span> equivalent,
-    <b>well-to-wheel</b>: the greenhouse gas of getting the fuel or electricity to the car and using it,
-    stacked by source across the years so you can watch it develop as the fleet electrifies. Fuels use JEC
-    well-to-wheel CO<span class="fe-sub">2</span>e. Electricity is counted at each country's own grid
-    intensity (Ember: about 30&nbsp;gCO<span class="fe-sub">2</span>e/kWh in Norway, 330 in Germany, 525 in China),
-    year by year as far as the record goes. For the years after it you pick the scenario:
-    <b>recent trend continues</b> &mdash; each grid keeps improving at its own pace of the last ten years, no faster;
-    <b>net-zero path</b> &mdash; every grid falls linearly to about 20&nbsp;g by 2040, the IEA Net Zero by 2050
-    scenario, which is a target and not a forecast; or <b>today's grid held</b>, the worst case for the
-    electrified side. It counts the <b>use phase only</b> &mdash; building the car or its battery is a
-    separate, embodied question.
-  </p>
-</div>
-
-</div>
-
-<p class="small" style="margin-top:12px;" data-de-html="Gemessener Bestand (auf der Straße) nach Antrieb. Die Hochrechnung nutzt modellierten Zugang und Abgang (siehe Einstellungen oben); standardmäßig ist der Abgang an die eigenen Zahlen jedes Landes aus den letzten fünf Jahren angepasst.<br>Bei mehreren Ländern werden die Kategorien gestapelt. Fehlt einem Land die Trennung PHEV/HEV, stehen beide unter HYBRID; fehlt die Trennung Benzin/Diesel, stehen beide unter OTHERS.">
-  Observed fleet stock (on the road) by drivetrain. Projections use modeled inflow &amp; attrition (see controls above); by default attrition is calibrated to each country's own record of the last five years.
+<p class="small" style="margin-top:12px;" data-de-html="Gemessener Bestand (auf der Straße) nach Antrieb. Die Hochrechnung nutzt modellierten Zugang und Abgang (siehe Annahmen); standardmäßig ist der Abgang an die eigenen Zahlen jedes Landes aus den letzten fünf Jahren angepasst.<br>Bei mehreren Ländern werden die Kategorien gestapelt. Fehlt einem Land die Trennung PHEV/HEV, stehen beide unter Hybrid; fehlt die Trennung Benzin/Diesel, stehen beide unter Sonstige.">
+  Observed fleet stock (on the road) by drivetrain. Projections use modeled inflow &amp; attrition (see the assumptions); by default attrition is calibrated to each country's own record of the last five years.
   <br>When multiple countries are selected they are stacked by category. If a country lacks a PHEV/HEV split, both appear under HYBRID; if PETROL/DIESEL detail is missing they appear under OTHERS.
 </p>
 </div>
@@ -7505,7 +7414,8 @@ function regionOfCountryName(name){
 }
 const REGION_PRESET_ORDER = ['Europe','North America','South America','Asia','Oceania','Africa'];
 function regionPresets(sel, container, opts = {}){
-  const nameOf = opts.nameOf || (o => o.dataset.search || o.textContent);
+  // The value is the country; dataset.search also holds aliases and German names.
+  const nameOf = opts.nameOf || (o => o.value || o.textContent);
   const onChange = opts.onChange || (() => {});
   const bar = document.createElement('div');
   bar.className = 'region-presets';
@@ -7513,9 +7423,10 @@ function regionPresets(sel, container, opts = {}){
   bar.setAttribute('aria-label', bevTr('Region presets', 'Regionen'));
   container.appendChild(bar);
 
-  const options = () => [...sel.options].filter(o => !o.disabled);
+  const options = () => (sel.poolOptions ? sel.poolOptions() : [...sel.options]).filter(o => !o.disabled);
   const apply = (names, add) => {
     const want = new Set(names);
+    sel.clearSearch?.();
     options().forEach(o => {
       const hit = want.has(nameOf(o));
       o.selected = add ? (o.selected || hit) : hit;
@@ -7660,6 +7571,12 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
     sel.replaceChildren(frag);
   };
   search.addEventListener('input', () => { applySearchFilter(); updateCount(); });
+  // A search takes options out of the list, not out of the selection: without
+  // this, Norway left the chart as soon as you searched for Germany to add it.
+  Object.defineProperty(sel, 'selectedOptions', { get: () => sel.poolOptions().filter(o => o.selected) });
+  sel.poolOptions = () => search.value.trim() ? optionPool : [...sel.options];
+  // For code that sets the selection itself and needs every option in the list.
+  sel.clearSearch = () => { if (search.value) { search.value = ''; applySearchFilter(); } };
 
   sel.addEventListener('change', updateCount);
   /* Der Zaehler wurde bisher nur bei 'change' aktualisiert. Die Variantenfilter
@@ -10978,12 +10895,13 @@ function enhanceMultiSelect(sel){
   const panel = wrap.querySelector('.rank-panel');
   const caption = () => {
     const opts = [...sel.selectedOptions];
-    if(!opts.length) return 'Variant';
+    if(!opts.length) return bevTr('Choose', 'Wählen');
     const canons = opts.map(o => o.value);
     const labels = canons.map(v => compactVariantLabel(v, canons));
-    if(labels.length === 1) return labels[0];
+    // One class: spell it out, there is room and a lone 🚗 says little.
+    if(opts.length === 1) return `${variantEmoji(opts[0].value)} ${opts[0].textContent}`.trim();
     if(labels.length <= 3) return labels.join(' · ');
-    return opts.length + ' variants';
+    return opts.length + bevTr(' classes', ' Klassen');
   };
   panel.innerHTML = '';
   [...sel.options].forEach(opt => {
@@ -13277,6 +13195,7 @@ function marketBucket(rows, vars, test){
     let applyingBuilderGroup = false;
     function applyBuilderGroup(key){
       const sel = document.getElementById('builderCountries');
+      sel.clearSearch?.();
       if(!BUILDER_GROUPS[key]) return;
       const wanted = new Set(BUILDER_GROUPS[key](PARAM_ROWS));
       applyingBuilderGroup = true;
@@ -13418,48 +13337,81 @@ function marketBucket(rows, vars, test){
     if(powertrain === 'PHEV') return { num: phev + erev, den: total };
     return { num: Math.max(0, total - bev - phev - erev), den: total };
   }
-  /* Monthly volume-weighted share, dated ON the reporting month
-     (YYYY-MM → 1st of that month, same instant the S-curve is sampled). */
-  async function obsMonthlySteps(members, vc, powertrain){
-    if(!members || !members.length) return null;
-    const perCountry = await Promise.all(members.map(c => fetchObsCsv(c, vc)));
+  /* Observed volume-weighted share, dated ON the reporting month (YYYY-MM → 1st
+     of that month, same instant the S-curve is sampled). For a group:
+     - A quarter reported as one figure (stamped Feb/May/Aug/Nov) counts in each
+       of its three months, a lone yearly figure in all twelve. Counted only in
+       the stamped month, EU vans jumped every third month.
+     - A month is drawn once countries with GROUP_MIN_COVERAGE of the weight have
+       reported it. `solid` is the last month with BAND_MIN_COVERAGE; what comes
+       after is drawn dotted, because the countries still missing will move it. */
+  async function obsMonthlySteps(members, variants, powertrain){
+    const vcs = [].concat(variants);
+    const series = (members || []).flatMap(c => vcs.map(vc => ({ c, vc })));
+    if(!series.length) return null;
+    const all = await Promise.all(series.map(s => fetchObsCsv(s.c, s.vc)));
+    const group = series.length > 1;
     const byPer = new Map();
-    perCountry.forEach(rows => rows.forEach(row => {
-      const p = String(row.period||'').slice(0,7);
-      if(!/^\d{4}-\d{2}$/.test(p)) return;
-      const c = obsCounts(row, powertrain);
-      if(!c) return;
-      const acc = byPer.get(p) || { num:0, den:0 };
-      acc.num += c.num; acc.den += c.den;
-      byPer.set(p, acc);
-    }));
-    const xs = [], ys = [], labels = [];
-    // A group's line stops where too few of its countries have reported.
-    const set = new Set(members);
-    const last = members.length > 1
-      ? maxDataPer((PARAM_ROWS||[]).filter(r => set.has(r.country) && normalizeBase(r.variant) === vc)) : '';
-    [...byPer.keys()].sort().forEach(p => {
-      if(last && p > last) return;
-      const { num, den } = byPer.get(p);
-      if(!(den > 0)) return;
-      const d = periodToDateStr(p);
-      if(!d) return;
-      xs.push(d);
-      ys.push(100 * num / den);
-      labels.push(p);
+    let total = 0;
+    series.forEach((s, i) => {
+      const rows = all[i].filter(r => /^\d{4}-\d{2}/.test(String(r.period || '')) && obsCounts(r, powertrain));
+      if(!rows.length) return;
+      const w = +(WEIGHTS && WEIGHTS[`${s.c}|${s.vc}`]) || 0;
+      total += w;
+      const months = rows.map(r => +r.period.slice(0,4) * 12 + (+r.period.slice(5,7) - 1));
+      rows.forEach((row, k) => {
+        const m = months[k], c = obsCounts(row, powertrain);
+        const span = { quarterly: 3, yearly: 12 }[row.time_interval] || 1;
+        const first = m - m % span;
+        // Some files label a monthly row "quarterly": spread only a lone figure.
+        const lone = group && span > 1 && months.filter(x => x >= first && x < first + span).length === 1;
+        for(let j = lone ? first : m; j < (lone ? first + span : m + 1); j++){
+          const p = `${Math.floor(j / 12)}-${String(j % 12 + 1).padStart(2, '0')}`;
+          const acc = byPer.get(p) || { num:0, den:0, w:0 };
+          acc.num += c.num / (lone ? span : 1); acc.den += c.den / (lone ? span : 1); acc.w += w;
+          byPer.set(p, acc);
+        }
+      });
     });
-    return xs.length ? { xs, ys, labels } : null;
+    const out = { xs: [], ys: [], labels: [], cov: [], solid: -1 };
+    [...byPer.keys()].sort().forEach(p => {
+      const { num, den, w } = byPer.get(p);
+      const cov = group && total > 0 ? w / total : 1;
+      const d = periodToDateStr(p);
+      if(!(den > 0) || !d || cov < GROUP_MIN_COVERAGE) return;
+      out.xs.push(d); out.ys.push(100 * num / den); out.labels.push(p); out.cov.push(cov);
+      if(cov >= BAND_MIN_COVERAGE) out.solid = out.xs.length - 1;
+    });
+    if(out.solid < 0) out.solid = out.xs.length - 1;
+    return out.xs.length ? out : null;
+  }
+  // The thin step line of the observed months, its early end dotted.
+  function obsStepTraces(obs, color, name, group){
+    if(!obs) return [];
+    const part = (from, to, dash, text) => ({
+      x: obs.xs.slice(from, to), y: obs.ys.slice(from, to),
+      mode: 'lines',
+      line: { width: dash ? 1.4 : 1.05, color, shape: 'hv', simplify: false, dash: dash || 'solid' },
+      opacity: 0.82, name, legendgroup: group, showlegend: false,
+      hovertemplate: obs.xs.slice(from, to).map((_, i) => text(from + i))
+    });
+    const measured = '%{y:.1f}% ' + bevTr('observed', 'gemessen');
+    const out = [part(0, obs.solid + 1, '', () => measured + '<extra></extra>')];
+    if(obs.solid < obs.xs.length - 1) out.push(part(obs.solid, obs.xs.length, 'dot', i => i === obs.solid ? '<extra></extra>'
+      : measured + bevTr(`, ${Math.round(100 * obs.cov[i])}% of the market so far`, `, bisher ${Math.round(100 * obs.cov[i])}% des Marktes`) + '<extra></extra>'));
+    return out;
   }
   function formatSourceLine(rows){
     const srcs = [...new Set((rows||[]).map(r => String(r.source||'').trim()).filter(Boolean))];
     if (srcs.length === 1) return srcs[0];
     return bevTr('national ministries', 'nationale Ministerien');
   }
-  /* Newest month that covers the market: countries carrying at least 80 % of
-     the weight have reported it (same bar as BAND_MIN_COVERAGE). The first few
-     reports of a month are not the region: with only Nepal in, "World" stood at
-     78 % in December 2026. One series: simply its newest month. */
-  function maxDataPer(rows){
+  /* Newest month that countries carrying at least `min` of the weight have
+     reported (owner 2026-12-27: 10 % of the volume). Without a bar the first
+     reporter was the region: with only Nepal in, "World" stood at 78 % in
+     December 2026. One series: simply its newest month. */
+  const GROUP_MIN_COVERAGE = 0.1;
+  function maxDataPer(rows, min = GROUP_MIN_COVERAGE){
     const list = (rows||[]).map(r => {
       const w = WEIGHTS && WEIGHTS[`${r.country}|${normalizeBase(r.variant)}`];
       return { p: String(r.data_per||'').slice(0,7), w: isFinite(w) ? w : 0 };
@@ -13469,7 +13421,7 @@ function marketBucket(rows, vars, test){
     let seen = 0;
     for(const x of list){
       seen += x.w;
-      if(seen >= BAND_MIN_COVERAGE * total) return x.p;
+      if(seen >= min * total) return x.p;
     }
     return list.at(-1).p;
   }
@@ -13483,6 +13435,7 @@ function marketBucket(rows, vars, test){
     const dataPer = meta && meta.dataPer;
     const footParts = [
       dataPer ? (bevTr('Data through ', 'Daten bis ') + dataPer) : null,
+      meta && meta.early ? bevTr('dotted: part of the market', 'gepunktet: erst ein Teil des Marktes') : null,
       bevTr('Sources: ', 'Quellen: ') + sources,
       bevTr('Generated ', 'Erstellt ') + generated,
       '@LeRaffl'
@@ -13565,6 +13518,7 @@ function marketBucket(rows, vars, test){
     displaylogo: false,
     modeBarButtonsToRemove: ['lasso2d','select2d','autoScale2d']
   };
+  Object.assign(window, { publicationLayout, PLOTLY_PUB_CFG });   // the Fleet charts share the look
 
   // The chart follows every setting; a newer run makes older ones stop.
   let buildRun = 0;
@@ -13767,47 +13721,15 @@ const where = builderTitleWhere(chosen);
 const vLab = (vSels||[]).map(v => bevTr(displayVariantLabel(v === 'whole' ? 'Whole' : v.replace(/^\w/, c => c.toUpperCase())), VARIANT_DISPLAY_DE[v])).join(', ');
 const layout = publicationLayout(
   bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where + (vLab ? ' · ' + vLab : ''),
-  { sources: formatSourceLine(rows), dataPer: maxDataPer(rows) }
+  { sources: formatSourceLine(rows), dataPer: maxDataPer(rows),
+    early: rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, BAND_MIN_COVERAGE) }
 );
 if (bandOn) traces.unshift(...bandTraces(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
 await Plotly.newPlot('builderPlot', traces, layout, PLOTLY_PUB_CFG);
 if(run !== buildRun) return;
 
-const vc = vSels[0] || 'whole';
-const stepTraces = [];
-const bevObs = await obsMonthlySteps(chosen, vc, 'BEV');
-if (bevObs) stepTraces.push({
-  x: bevObs.xs, y: bevObs.ys,
-  mode: 'lines',
-  line: { width: 1.05, color: COLORS.BEV, shape: 'hv', simplify: false },
-  opacity: 0.82,
-  name: 'BEV',
-  legendgroup: 'BEV',
-  showlegend: false,
-  hovertemplate: '%{y:.1f}% monthly<extra></extra>'
-});
-const iceObs = await obsMonthlySteps(chosen, vc, 'ICE');
-const phevObs = await obsMonthlySteps(chosen, vc, 'PHEV');
-if (iceObs) stepTraces.push({
-  x: iceObs.xs, y: iceObs.ys,
-  mode: 'lines',
-  line: { width: 1.05, color: COLORS.ICE, shape: 'hv', simplify: false },
-  opacity: 0.82,
-  name: 'ICE',
-  legendgroup: 'ICE',
-  showlegend: false,
-  hovertemplate: '%{y:.1f}% monthly<extra></extra>'
-});
-if (phevObs) stepTraces.push({
-  x: phevObs.xs, y: phevObs.ys,
-  mode: 'lines',
-  line: { width: 1.05, color: COLORS.PHEV, shape: 'hv', simplify: false },
-  opacity: 0.82,
-  name: 'PHEV',
-  legendgroup: 'PHEV',
-  showlegend: false,
-  hovertemplate: '%{y:.1f}% monthly<extra></extra>'
-});
+const stepTraces = (await Promise.all(['BEV', 'ICE', 'PHEV'].map(async pt =>
+  obsStepTraces(await obsMonthlySteps(chosen, vSels, pt), COLORS[pt], pt, pt)))).flat();
 if (run === buildRun && stepTraces.length){
   const plot = document.getElementById('builderPlot');
   if (plot && plot.data) Plotly.addTraces('builderPlot', stepTraces);
@@ -14870,7 +14792,12 @@ if (run === buildRun && stepTraces.length){
     });
     const layout = publicationLayout(bevTr(`${powertrain} share`, `${powertrain}-Anteil`), {
       sources: formatSourceLine(srcRows),
-      dataPer: maxDataPer(srcRows)
+      dataPer: maxDataPer(srcRows),
+      early: !crowded && slotValues.some(sv => {
+        const vc = slotVariantCanon(sv, variant), set = new Set(compareCountriesFor(sv));
+        const rows = PARAM_ROWS.filter(r => set.has(r.country) && normalizeBase(r.variant) === vc);
+        return rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, BAND_MIN_COVERAGE);
+      })
     });
     if (crowded) {
       layout.legend = { ...layout.legend, visible: false };
@@ -14885,17 +14812,7 @@ if (run === buildRun && stepTraces.length){
     const pointTraces = [];
     await Promise.all(slotValues.map(async (sv, i) => {
       const pts = await obsMonthlySteps(compareCountriesFor(sv), slotVariantCanon(sv, variant), powertrain);
-      if(!pts) return;
-      pointTraces.push({
-        x: pts.xs, y: pts.ys,
-        mode: 'lines',
-        line: { width: 1.05, color: COMPARE_PALETTE[i % COMPARE_PALETTE.length], shape: 'hv', simplify: false },
-        opacity: 0.82,
-        name: compareLabelFor(sv),
-        legendgroup: 'slot' + i,
-        showlegend: false,
-        hovertemplate: '%{y:.1f}% monthly<extra></extra>'
-      });
+      pointTraces.push(...obsStepTraces(pts, COMPARE_PALETTE[i % COMPARE_PALETTE.length], compareLabelFor(sv), 'slot' + i));
     }));
     // Ignore if a newer run started while we were fetching.
     const plot = document.getElementById('comparePlot');
@@ -15045,13 +14962,6 @@ function effectiveHazard(curve, cat, projectionAge){
 // existing `inflowMultiplier`. floor = 1 disables the decay (default).
 // Toggle a collapsible fleet control section.
 // btnId text switches between "▸ show" and "▾ hide".
-function fcToggle(bodyId, btnId) {
-  const body = document.getElementById(bodyId);
-  const btn  = document.getElementById(btnId);
-  if (!body) return;
-  const isHidden = body.classList.toggle('fc-body-hidden');
-  if (btn) btn.textContent = isHidden ? bevTr('▸ show', '▸ einblenden') : bevTr('▾ hide', '▾ ausblenden');
-}
 
 function readInflowDecay(){
   return {
@@ -15384,12 +15294,12 @@ function syncFleetVariantUI(){
     const avail = FLEET_VARIANTS.filter(v => fleetVariantCountries(v[0]).size > 0);
     box.parentElement.hidden = avail.length < 2;
     box.innerHTML = avail.map(([v, label]) =>
-      `<label class="chip"><input type="radio" name="fleetVariant" value="${v}"${v === fleetState.variant ? ' checked' : ''}> ${label}`
-      + (v === 'whole' ? '' : ` <span class="small">(${fleetVariantCountries(v).size})</span>`) + '</label>').join('');
+      `<label class="chip" title="${bevTr(`Countries with data: ${fleetVariantCountries(v).size}`, `Länder mit Daten: ${fleetVariantCountries(v).size}`)}"><input type="radio" name="fleetVariant" value="${v}"${v === fleetState.variant ? ' checked' : ''}> <span>${label}</span></label>`).join('');
     box.querySelectorAll('input').forEach(r => r.addEventListener('change', () => setFleetVariant(r.value)));
   }
   const sel = document.getElementById('fleetCountries');
   if (sel) {
+    sel.clearSearch?.();
     const have = fleetVariantCountries(fleetState.variant);
     [...sel.options].forEach(o => {
       if (!o.value) return;
@@ -16278,9 +16188,21 @@ const container = document.getElementById('fleetCategoryContainer');
     container.appendChild(label);
   });
 
-  document.querySelectorAll('.chip input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener('change', updateFleetPlot);
+  container.querySelectorAll('input').forEach(cb => {
+    cb.addEventListener('change', () => { paintFleetFolds(); updateFleetPlot(); });
   });
+  paintFleetFolds();
+}
+// What the two folded lists hold: names while they fit, else a count.
+function paintFleetFolds(){
+  const names = [...(document.getElementById('fleetCountries')?.selectedOptions || [])].filter(o => o.value).map(o => fleetDisplayName(o.value));
+  const n = document.getElementById('fleetCountriesN');
+  if (n) n.textContent = names.length <= 3 ? names.join(', ') : names.length;
+  // Comparing countries draws BEV only.
+  document.getElementById('fleetCategoriesFold').hidden = document.querySelector('input[name="fleetMode"]:checked')?.value === 'compare';
+  const boxes = [...document.querySelectorAll('#fleetCategoryContainer input')], on = boxes.filter(b => b.checked);
+  const c = document.getElementById('fleetCategoriesN');
+  if (c) c.textContent = on.length === boxes.length ? bevTr('all', 'alle') : on.map(b => b.parentElement.textContent.trim()).join(', ') || bevTr('none', 'keine');
 }
 
 
@@ -16981,7 +16903,7 @@ function buildFleetPlot() {
   if (!commonYears.length) {
     document.getElementById("fleetPlot").innerHTML = `
       <div style="padding: 40px; text-align:center; color:#ffaaaa;">
-        No common historical years across selected countries.
+        ${bevTr('These countries have no year of fleet data in common.', 'Diese Länder haben kein gemeinsames Jahr mit Bestandsdaten.')}
       </div>`;
     return;
   }
@@ -17096,89 +17018,14 @@ function buildFleetPlot() {
   [...document.getElementById("fleetCountries").selectedOptions]
   .map(o => o.value);
 
-  const countryLabel =
-    selectedCountries.length <= 8
-      ? selectedCountries.map(fleetDisplayName).join(", ")
-      : selectedCountries.slice(0, 8).map(fleetDisplayName).join(", ") + " +" + (selectedCountries.length - 8);
-  
-  const layout = {
-    hovermode: "x", //closest = show one bar value  and x or x unified = show all bars of the year
-    barmode: "stack",
-    margin: { t: 30, r: 20, l: 100, b: 110 },
-    title: {
-      text: bevTr("Fleet", "Bestand"),
-      x: 0
-    },
-    yaxis: {
-      title: mode === 'absolute' ? bevTr("Vehicles", "Fahrzeuge") : bevTr("Share (%)", "Anteil (%)"),
-      range: mode === 'absolute' ? [0, null] : [0, 100],
-      tickformat: mode === 'absolute' ? ',.0f' : '.0f',
-      ticksuffix: mode === 'absolute' ? '' : '%',
-      dtick: mode === 'absolute' ? null : 10,
-      gridcolor: tok('--line-2','#e8e6e1'),
-      zerolinecolor: tok('--line','#e4e2dd'),
-      automargin: true,
-      tickfont: { size: 12 }
-    },
-    xaxis: {
-      title: bevTr("Year", "Jahr"),
-      gridcolor: tok('--line-2','#e8e6e1'),
-      zeroline: false
-    },
-    legend: {
-      orientation: 'h',
-      y: -0.3,
-      x: 0.5,
-      xanchor: 'center',
-      bgcolor: 'rgba(255,255,255,0.9)',
-      bordercolor: tok('--line-2','#e8e6e1'),
-      borderwidth: 1,
-      font: { size: 12 }
-    },
-    shapes: projectedSeries.length ? [{
-      type: 'line',
-      x0: lastObservedYear + 0.5,
-      x1: lastObservedYear + 0.5,
-      y0: 0,
-      y1: 1,
-      yref: 'paper',
-      line: { color: tok('--muted-2','#8a877e'), width: 2, dash: 'dot' }
-    }] : [],
-    annotations: [
-      ...(projectedSeries.length ? [{
-        x: lastObservedYear + 0.5,
-        y: 1.04,
-        yref: 'paper',
-        text: bevTr('projection starts', 'ab hier hochgerechnet'),
-        showarrow: false,
-        font: { size: 12, color: tok('--muted','#55534c') }
-      }] : []),
-      {
-        x: 0.5,
-        y: -0.24,
-        xref: 'paper',
-        yref: 'paper',
-        text: bevTr('Countries: ', 'Länder: ') + countryLabel,
-        showarrow: false,
-        align: 'center',
-        font: { size: 12, color: tok('--muted','#55534c') }
-      },
-      // Author tag — visible on screenshots shared without context.
-      {
-        x: 0.995, y: 0.02,
-        xref: 'paper', yref: 'paper',
-        xanchor: 'right', yanchor: 'bottom',
-        text: '@LeRaffl',
-        showarrow: false,
-        font: { size: 11, color: tok('--muted-2','#8a877e') }
-      }
-    ],
-    plot_bgcolor: tok('--surface','#ffffff'),
-    paper_bgcolor: tok('--bg','#fdfdfc'),
-    font: { color: tok('--text','#1a1a18') }
-  };
+  const countryLabel = selectedCountries.length <= (window.innerWidth < 600 ? 3 : 6)
+    ? selectedCountries.map(fleetDisplayName).join(', ')
+    : selectedCountries.length + bevTr(' countries', ' Länder');
+  const layout = fleetLayout(bevTr('Fleet: ', 'Bestand: ') + countryLabel, {
+    share: mode !== 'absolute', bars: true, start: projectedSeries.length ? lastObservedYear + 0.5 : null
+  });
 
-  Plotly.newPlot("fleetPlot", traces, layout, { responsive: true });
+  Plotly.newPlot("fleetPlot", traces, layout, PLOTLY_PUB_CFG);
 
   const debug = document.getElementById("fleetDebugBox");
   if (debug) {
@@ -17196,7 +17043,32 @@ function buildFleetPlot() {
   }
 }
 
-// "Compare BEV share" view (#288). Selecting several countries normally sums
+// Same look as the Builder (publicationLayout), but over years: vehicles or
+// percent on the y axis, the line where the projection starts, no data month.
+function fleetLayout(title, { share, bars, start, foot }) {
+  const cls = fleetState.variant === 'whole' ? '' : ' · ' + FLEET_VARIANTS.find(v => v[0] === fleetState.variant)[1];
+  const base = publicationLayout(title + cls, {});
+  const narrow = window.innerWidth < 600;
+  const mute = tok('--muted','#55534c');
+  const note = (foot ? foot + (narrow ? '<br>' : '  ·  ') : '') + '@LeRaffl';
+  return {
+    ...base,
+    hovermode: bars ? 'x' : 'closest',
+    ...(bars ? { barmode: 'stack', bargap: 0.18 } : {}),
+    margin: { ...base.margin, l: narrow ? 46 : 78 },
+    xaxis: { ...base.xaxis, type: 'linear', range: undefined, autorange: true, tickformat: 'd', tick0: 2015, dtick: narrow ? 5 : undefined, hoverformat: undefined },
+    yaxis: { ...base.yaxis, range: share && bars ? [0, 100] : undefined, rangemode: 'tozero', dtick: share && bars ? 25 : undefined,
+      ticksuffix: share ? '%' : '', tickformat: share ? '' : narrow ? '~s' : ',.0f', ticks: '' },
+    shapes: start ? [{ type: 'line', x0: start, x1: start, y0: 0, y1: 1, yref: 'paper', line: { color: mute, width: 1, dash: 'dot' } }] : [],
+    annotations: [
+      { ...base.annotations[0], y: narrow ? base.annotations[0].y : -0.1, text: note },
+      ...(start ? [{ x: start, y: 1, yref: 'paper', xanchor: 'left', yanchor: 'bottom', xshift: 4,
+        text: bevTr('projected →', 'hochgerechnet →'), showarrow: false, font: { size: 11, color: mute } }] : [])
+    ]
+  };
+}
+
+// "Compare countries" view (#288). Selecting several countries normally sums
 // them into one fleet; here every country keeps its own line: BEV share of
 // its own fleet, observed years solid, its own projection dashed. Each
 // country uses ALL of its observed years and projects from its own last
@@ -17265,40 +17137,12 @@ function buildFleetCompareLines(countries, cfg) {
     showFleetNoDataFrom(viewStartYear, lastShownYear);
     return;
   }
-  const layout = {
-    hovermode: 'closest',
-    margin: { t: 30, r: 20, l: 100, b: 110 },
-    title: { text: bevTr('Fleet · BEV share by country', 'Bestand · BEV-Anteil nach Land'), x: 0 },
-    yaxis: {
-      title: bevTr('BEV share of fleet (%)', 'BEV-Anteil am Bestand (%)'), rangemode: 'tozero', ticksuffix: '%',
-      gridcolor: tok('--line-2','#e8e6e1'), zerolinecolor: tok('--line','#e4e2dd'),
-      automargin: true, tickfont: { size: 12 }
-    },
-    xaxis: { title: bevTr('Year', 'Jahr'), gridcolor: tok('--line-2','#e8e6e1'), zeroline: false },
-    legend: {
-      orientation: 'h', y: -0.3, x: 0.5, xanchor: 'center',
-      bgcolor: 'rgba(255,255,255,0.9)', bordercolor: tok('--line-2','#e8e6e1'),
-      borderwidth: 1, font: { size: 12 }
-    },
-    annotations: [
-      {
-        x: 0.5, y: -0.24, xref: 'paper', yref: 'paper',
-        text: bevTr('Solid = observed · dashed = projected (each country from its own last observed year)', 'Durchgezogen = gemessen · gestrichelt = hochgerechnet (jedes Land ab seinem letzten gemessenen Jahr)')
-          + (skipped.length ? bevTr(' · no fleet data: ', ' · keine Bestandsdaten: ') + skipped.join(', ') : ''),
-        showarrow: false, align: 'center',
-        font: { size: 12, color: tok('--muted','#55534c') }
-      },
-      {
-        x: 0.995, y: 0.02, xref: 'paper', yref: 'paper',
-        xanchor: 'right', yanchor: 'bottom', text: '@LeRaffl', showarrow: false,
-        font: { size: 11, color: tok('--muted-2','#8a877e') }
-      }
-    ],
-    plot_bgcolor: tok('--surface','#ffffff'),
-    paper_bgcolor: tok('--bg','#fdfdfc'),
-    font: { color: tok('--text','#1a1a18') }
-  };
-  Plotly.newPlot('fleetPlot', traces, layout, { responsive: true });
+  const layout = fleetLayout(bevTr('BEV share of the fleet by country', 'BEV-Anteil am Bestand nach Land'), {
+    share: true, start: null,
+    foot: bevTr('Solid: observed. Dashed: projected, from each country’s own last observed year.', 'Durchgezogen: gemessen. Gestrichelt: hochgerechnet, jedes Land ab seinem letzten gemessenen Jahr.')
+      + (skipped.length ? bevTr(' No fleet data: ', ' Keine Bestandsdaten: ') + skipped.join(', ') : '')
+  });
+  Plotly.newPlot('fleetPlot', traces, layout, PLOTLY_PUB_CFG);
 }
 
 const updateFleetPlot = () => buildFleetPlot();
@@ -17355,10 +17199,8 @@ function syncFleetSubStates(){
 const updateFleetPlotAndSync = () => { syncFleetSubStates(); updateFleetPlot(); };
 const updateFleetPlotAndSyncDebounced = debounce(updateFleetPlotAndSync, 200);
 
-document.getElementById("fleetBuild")?.addEventListener("click", updateFleetPlot);
-
 document.querySelectorAll('input[name="fleetMode"]').forEach(radio => {
-  radio.addEventListener('change', updateFleetPlot);
+  radio.addEventListener('change', () => { paintFleetFolds(); updateFleetPlot(); });
 });
 
 // Calibration on/off -> immediate redraw.
@@ -17428,9 +17270,7 @@ async function initFleetTab() {
     if (plot) {
       plot.innerHTML = `
         <div style="padding: 40px; text-align: center; color: var(--muted); font-size: 16px;">
-          Select one or more countries,<br>
-          enable the categories and wait for the update,<br>
-          or click "Build".
+          ${bevTr('Pick a country.', 'Wähl ein Land.')}
         </div>`;
     }
   }
