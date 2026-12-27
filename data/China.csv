@@ -81,8 +81,8 @@ period,time_interval,variant,source,BEV,PHEV,EREV,OTHERS,ICE,TOTAL,notes
 2016-08,yearly,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2307833.3333333335,2335833.3333333335,
 2016-09,yearly,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2307833.3333333335,2335833.3333333335,
 2016-10,yearly,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2307833.3333333335,2335833.3333333335,
-2016-11,monthly,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2349673.0,2377673.0,
-2016-12,monthly,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2673388.0,2701388.0,
+2016-11,monthly_est,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2349673.0,2377673.0,BEV/PHEV are the year figure spread evenly; TOTAL is the month's
+2016-12,monthly_est,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),21416.666666666668,6583.333333333333,0.0,,2673388.0,2701388.0,BEV/PHEV are the year figure spread evenly; TOTAL is the month's
 2017-01,monthly_est,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),39000.0,9250.0,0.0,,2027974.0,2076224.0,BEV/PHEV are the year figure spread evenly; TOTAL is the month's
 2017-02,monthly_est,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),39000.0,9250.0,0.0,,1399999.0,1448249.0,BEV/PHEV are the year figure spread evenly; TOTAL is the month's
 2017-03,monthly_est,Whole,CPCA (PHEV excludes EREV from 2025-01-01 onwards if not specified differently),39000.0,9250.0,0.0,,1858745.0,1906995.0,BEV/PHEV are the year figure spread evenly; TOTAL is the month's

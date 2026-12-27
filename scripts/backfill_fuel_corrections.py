@@ -667,8 +667,10 @@ def turkiye(t: Tables, own: dict) -> dict:
 
 def china(t: Tables, own: dict) -> dict:
     out = {}
-    ps = months("2017-01", "2020-12")
+    ps = months("2016-01", "2020-12")
     for p in ps:
+        if own[p]["time_interval"] == "yearly":     # 2016-01 to -10 already say so
+            continue
         same = [q for q in ps if q[:4] == p[:4] and num(own[q]["BEV"]) == num(own[p]["BEV"])]
         if len(same) >= 3:
             out[p] = {"time_interval": "monthly_est", "keep": True,
