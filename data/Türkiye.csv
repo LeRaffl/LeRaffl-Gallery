@@ -59,24 +59,24 @@ period,time_interval,variant,source,BEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
 2020-10,monthly,Whole,data.tuik.gov.tr/,76.0,3560.0,37162.0,27240.0,2896.0,70934.0,
 2020-11,monthly,Whole,data.tuik.gov.tr/,255.0,3948.0,31693.0,28443.0,2226.0,66565.0,
 2020-12,monthly,Whole,data.tuik.gov.tr/,274.0,3758.0,28745.0,19379.0,2332.0,54488.0,
-2021-01,monthly,Whole,data.tuik.gov.tr/,83.0,3467.0,39474.0,26732.0,4749.0,74505.0,
-2021-02,monthly,Whole,data.tuik.gov.tr/,55.0,3834.0,23693.0,13072.0,2075.0,42729.0,
-2021-03,monthly,Whole,data.tuik.gov.tr/,174.0,5423.0,50915.0,18500.0,4990.0,80002.0,
-2021-04,monthly,Whole,data.tuik.gov.tr/,132.0,2377.0,33870.0,13361.0,5993.0,55733.0,
-2021-05,monthly,Whole,data.tuik.gov.tr/,173.0,4356.0,23939.0,9368.0,492.0,38328.0,
-2021-06,monthly,Whole,data.tuik.gov.tr/,515.2039637592432,4138.796036240757,32724.0,11673.0,2842.0,51893.0,
-2021-07,monthly,Whole,data.tuik.gov.tr/,680.5883935246593,5496.411606475341,41468.0,12339.0,3234.0,63218.0,
-2021-08,monthly,Whole,data.tuik.gov.tr/,177.0,3229.0,30430.0,7810.0,4562.0,46208.0,
-2021-09,monthly,Whole,data.tuik.gov.tr/,364.0,3939.0,28660.0,7749.0,3776.0,44488.0,
-2021-10,monthly,Whole,data.tuik.gov.tr/,427.0,3486.0,28447.0,8686.0,2492.0,43538.0,
-2021-11,monthly,Whole,data.tuik.gov.tr/,839.0575861987718,4370.0,27946.0,9588.0,1093.942414,43837.0,
-2021-12,monthly,Whole,data.tuik.gov.tr/,431.0,3339.0,19407.0,5762.0,619.0,29558.0,
-2022-01,monthly,Whole,data.tuik.gov.tr/,335.5,3553.5,29967.0,7387.0,596.0,41839.0,
-2022-02,monthly,Whole,data.tuik.gov.tr/,335.5,3270.5,24686.0,5447.0,682.0,34421.0,
-2022-03,monthly,Whole,data.tuik.gov.tr/,335.5,5496.5,34261.0,8061.0,1707.0,49861.0,
-2022-04,monthly,Whole,data.tuik.gov.tr/,335.5,5396.5,35366.0,9278.0,1550.0,51926.0,
-2022-05,monthly,Whole,data.tuik.gov.tr/,335.5,4667.5,32879.0,7588.0,1156.0,46626.0,
-2022-06,monthly,Whole,data.tuik.gov.tr/,335.5,3735.5,30320.0,8118.0,776.0,43285.0,
+2021-01,monthly_est,Whole,data.tuik.gov.tr/,73.0,3848.0,39474.0,26732.0,4378.0,74505.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-02,monthly_est,Whole,data.tuik.gov.tr/,49.0,4246.0,23693.0,13072.0,1669.0,42729.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-03,monthly_est,Whole,data.tuik.gov.tr/,153.0,6029.0,50915.0,18500.0,4405.0,80002.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-04,monthly_est,Whole,data.tuik.gov.tr/,117.0,5470.0,33870.0,13361.0,2915.0,55733.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-05,monthly_est,Whole,data.tuik.gov.tr/,153.0,2874.0,23939.0,9368.0,1994.0,38328.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-06,monthly_est,Whole,data.tuik.gov.tr/,454.0,4200.0,32724.0,11673.0,2842.0,51893.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-07,monthly_est,Whole,data.tuik.gov.tr/,601.0,5576.0,41468.0,12339.0,3234.0,63218.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-08,monthly_est,Whole,data.tuik.gov.tr/,156.0,4473.0,30430.0,7810.0,3339.0,46208.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-09,monthly_est,Whole,data.tuik.gov.tr/,321.0,4340.0,28660.0,7749.0,3418.0,44488.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-10,monthly_est,Whole,data.tuik.gov.tr/,377.0,3861.0,28447.0,8686.0,2167.0,43538.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-11,monthly_est,Whole,data.tuik.gov.tr/,741.0,4901.0,27946.0,9588.0,661.0,43837.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2021-12,monthly_est,Whole,data.tuik.gov.tr/,380.0,3390.0,19407.0,5762.0,619.0,29558.0,"BEV/HEV estimated: TÜİK gave electric and hybrid cars as one share of the year so far; the year adds up to its count, BEV 3,575, HEV 53,208 (reference/eurostat_car_fuels.csv)"
+2022-01,monthly_est,Whole,data.tuik.gov.tr/,357.0,3532.0,29967.0,7387.0,596.0,41839.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
+2022-02,monthly_est,Whole,data.tuik.gov.tr/,331.0,3275.0,24686.0,5447.0,682.0,34421.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
+2022-03,monthly_est,Whole,data.tuik.gov.tr/,535.0,5297.0,34261.0,8061.0,1707.0,49861.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
+2022-04,monthly_est,Whole,data.tuik.gov.tr/,526.0,5206.0,35366.0,9278.0,1550.0,51926.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
+2022-05,monthly_est,Whole,data.tuik.gov.tr/,459.0,4544.0,32879.0,7588.0,1156.0,46626.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
+2022-06,monthly_est,Whole,data.tuik.gov.tr/,374.0,3697.0,30320.0,8118.0,776.0,43285.0,"BEV estimated: TÜİK's 2022 count (8,312, reference/eurostat_car_fuels.csv) less July to December, spread by the month's electric and hybrid cars, one figure at TÜİK until June 2022"
 2022-07,monthly,Whole,data.tuik.gov.tr/,456.0,3893.0,38918.0,10657.0,619.0,54543.0,
 2022-08,monthly,Whole,data.tuik.gov.tr/,601.0,2704.0,33813.0,10152.0,911.0,48181.0,
 2022-09,monthly,Whole,data.tuik.gov.tr/,920.0,2748.0,27903.0,7504.0,756.0,39831.0,

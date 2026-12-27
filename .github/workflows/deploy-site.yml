@@ -1,0 +1,109 @@
+name: Deploy site
+
+# Publishes the gallery to GitHub Pages from a built folder instead of the
+# whole branch: scripts/build_site.py leaves out the archived charts, which are
+# served from the repository, so the site stays under the 1 GB Pages allows
+# (docs/architecture/02-components.md § 2.8).
+#
+# Needs repo Settings -> Pages -> Source = "GitHub Actions". Until that is set,
+# GitHub keeps publishing the branch itself and this workflow does nothing but
+# say so. Switching the setting back to "Deploy from a branch" is the rollback.
+#
+# Triggers: a push by a person (merges), and a dispatch at the end of the
+# workflows whose bot commits have to go live (build-source-pages.yml closes
+# every render, build-series.yml, snapshot-builder.yml), because commits pushed
+# with GITHUB_TOKEN start no workflow. The hourly run picks up every other bot
+# commit and stops at once when the live site already is the newest commit.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '26 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Deploy even if the live site already is the newest commit'
+        type: boolean
+        default: false
+  # Builds the site as a check, never deploys.
+  pull_request:
+    paths:
+      - 'scripts/build_site.py'
+      - 'scripts/test_build_site.py'
+      - '404.html'
+      - '.github/workflows/deploy-site.yml'
+
+permissions:
+  contents: read
+
+# One deploy at a time. A burst of dispatches collapses into the one waiting
+# run, which checks out the newest master when its turn comes.
+concurrency:
+  group: deploy-site-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - name: Decide what to do
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          say() { echo "build=$1" >> "$GITHUB_OUTPUT"; echo "deploy=$2" >> "$GITHUB_OUTPUT"; }
+          if [ "$EVENT" = pull_request ]; then say true false; exit 0; fi
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || echo unknown)
+          if [ "$source" != workflow ]; then
+            echo "::notice::Pages source is '$source', not GitHub Actions: nothing deployed. Set it under Settings, Pages, Source."
+            say false false; exit 0
+          fi
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          live=$(curl -fsS --max-time 20 "https://leraffl.github.io/LeRaffl-Gallery/site-build.json?run=$GITHUB_RUN_ID" | jq -r .commit || true)
+          if [ "$FORCE" != true ] && [ "$live" = "$head" ]; then
+            echo "The live site already is $head."
+            say false false; exit 0
+          fi
+          say true true
+
+      # Without images/: build_site.py fetches the charts it publishes.
+      - uses: actions/checkout@v5
+        if: steps.decide.outputs.build == 'true'
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'master' }}
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/images/
+          sparse-checkout-cone-mode: false
+
+      - name: Build the site
+        if: steps.decide.outputs.build == 'true'
+        run: python3 scripts/build_site.py --out _site
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.decide.outputs.deploy == 'true'
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

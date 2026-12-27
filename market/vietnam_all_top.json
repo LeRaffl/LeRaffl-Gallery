@@ -3,165 +3,413 @@
  "country": "Vietnam",
  "variant": "Whole",
  "source": "VAMA + VinFast + TC Group",
- "as_of": "2026-09",
+ "as_of": "2026-11",
  "window": {
-  "from": "2025-10",
-  "to": "2026-09",
+  "from": "2025-12",
+  "to": "2026-11",
   "months": 12
  },
- "total_registrations": 570295,
+ "total_registrations": 550682,
  "unit": "sales (VAMA member models; VinFast and Hyundai from their own releases; non-member imports are one row; Lexus and BMW/MINI, filed by VAMA in separate sheets, count in the totals only)",
  "classes": {
   "ALL": {
-   "units": 570295,
+   "units": 550682,
    "share_of_market": 1.0,
    "brands": [
     {
      "brand": "VINFAST",
-     "units": 248912,
-     "share_of_class": 0.4365
+     "units": 247677,
+     "share_of_class": 0.4498
     },
     {
      "brand": "TOYOTA",
-     "units": 71122,
-     "share_of_class": 0.1247
+     "units": 66129,
+     "share_of_class": 0.1201
     },
     {
      "brand": "MITSUBISHI",
-     "units": 46017,
-     "share_of_class": 0.0807
-    },
-    {
-     "brand": "HYUNDAI",
-     "units": 38365,
-     "share_of_class": 0.0673
+     "units": 41503,
+     "share_of_class": 0.0754
     },
     {
      "brand": "OTHER IMPORTS (ALL BRANDS)",
-     "units": 35386,
-     "share_of_class": 0.062
+     "units": 36951,
+     "share_of_class": 0.0671
     },
     {
-     "brand": "MAZDA",
-     "units": 33143,
-     "share_of_class": 0.0581
+     "brand": "HYUNDAI",
+     "units": 35474,
+     "share_of_class": 0.0644
     },
     {
      "brand": "KIA",
-     "units": 32820,
-     "share_of_class": 0.0575
+     "units": 33509,
+     "share_of_class": 0.0609
+    },
+    {
+     "brand": "MAZDA",
+     "units": 32246,
+     "share_of_class": 0.0586
     },
     {
      "brand": "FORD",
-     "units": 27167,
-     "share_of_class": 0.0476
+     "units": 24548,
+     "share_of_class": 0.0446
     },
     {
      "brand": "HONDA",
-     "units": 26827,
-     "share_of_class": 0.047
+     "units": 22684,
+     "share_of_class": 0.0412
     },
     {
      "brand": "SUZUKI",
-     "units": 3987,
-     "share_of_class": 0.007
+     "units": 3696,
+     "share_of_class": 0.0067
     }
    ],
    "models": [
     {
      "brand": "VINFAST",
      "model": "LIMO GREEN",
-     "units": 56169,
-     "share_of_class": 0.0985
+     "units": 54199,
+     "share_of_class": 0.0984
     },
     {
      "brand": "VINFAST",
      "model": "VF 3",
-     "units": 54798,
-     "share_of_class": 0.0961
+     "units": 49484,
+     "share_of_class": 0.0899
     },
     {
      "brand": "VINFAST",
      "model": "VF 5 / HERIO GREEN",
-     "units": 46539,
-     "share_of_class": 0.0816
+     "units": 41975,
+     "share_of_class": 0.0762
     },
     {
      "brand": "VINFAST",
      "model": "VF 6",
-     "units": 29002,
-     "share_of_class": 0.0509
-    },
-    {
-     "brand": "MITSUBISHI",
-     "model": "XPANDER",
-     "units": 17949,
-     "share_of_class": 0.0315
+     "units": 33905,
+     "share_of_class": 0.0616
     },
     {
      "brand": "MAZDA",
      "model": "CX-5",
-     "units": 17849,
-     "share_of_class": 0.0313
+     "units": 17583,
+     "share_of_class": 0.0319
+    },
+    {
+     "brand": "VINFAST",
+     "model": "VF 2 / MINIO GREEN",
+     "units": 17207,
+     "share_of_class": 0.0312
     },
     {
      "brand": "MITSUBISHI",
      "model": "XFORCE",
-     "units": 16676,
-     "share_of_class": 0.0292
+     "units": 14756,
+     "share_of_class": 0.0268
+    },
+    {
+     "brand": "MITSUBISHI",
+     "model": "XPANDER",
+     "units": 14537,
+     "share_of_class": 0.0264
     },
     {
      "brand": "TOYOTA",
      "model": "YARIS CROSS",
-     "units": 15450,
-     "share_of_class": 0.0271
+     "units": 14022,
+     "share_of_class": 0.0255
     },
     {
      "brand": "FORD",
      "model": "TERRITORY",
-     "units": 13649,
-     "share_of_class": 0.0239
+     "units": 12415,
+     "share_of_class": 0.0225
     },
     {
      "brand": "FORD",
      "model": "EVEREST",
-     "units": 13427,
-     "share_of_class": 0.0235
+     "units": 12043,
+     "share_of_class": 0.0219
     },
     {
-     "brand": "VINFAST",
-     "model": "VF 7",
-     "units": 12412,
-     "share_of_class": 0.0218
+     "brand": "MITSUBISHI",
+     "model": "DESTINATOR",
+     "units": 10776,
+     "share_of_class": 0.0196
     },
     {
-     "brand": "TOYOTA",
-     "model": "VIOS",
-     "units": 11859,
-     "share_of_class": 0.0208
+     "brand": "KIA",
+     "model": "SELTOS",
+     "units": 10723,
+     "share_of_class": 0.0195
     },
     {
      "brand": "VINFAST",
      "model": "VF MPV 7",
      "units": 10648,
-     "share_of_class": 0.0187
+     "share_of_class": 0.0193
     },
     {
      "brand": "TOYOTA",
-     "model": "VELOZ CROSS",
-     "units": 10090,
-     "share_of_class": 0.0177
-    },
-    {
-     "brand": "HONDA",
-     "model": "CITY",
-     "units": 9974,
-     "share_of_class": 0.0175
+     "model": "VIOS",
+     "units": 10191,
+     "share_of_class": 0.0185
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 41935,
+   "classes": {
+    "ALL": {
+     "units": 41935,
+     "share_of_market": 1.0,
+     "brands": [
+      {
+       "brand": "VINFAST",
+       "units": 19435,
+       "share_of_class": 0.4635
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 4392,
+       "share_of_class": 0.1047
+      },
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3727,
+       "share_of_class": 0.0889
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2879,
+       "share_of_class": 0.0687
+      },
+      {
+       "brand": "KIA",
+       "units": 2730,
+       "share_of_class": 0.0651
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2711,
+       "share_of_class": 0.0646
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2412,
+       "share_of_class": 0.0575
+      },
+      {
+       "brand": "HONDA",
+       "units": 1500,
+       "share_of_class": 0.0358
+      },
+      {
+       "brand": "FORD",
+       "units": 1454,
+       "share_of_class": 0.0347
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 237,
+       "share_of_class": 0.0057
+      }
+     ],
+     "models": [
+      {
+       "brand": "VINFAST",
+       "model": "VF 6",
+       "units": 6512,
+       "share_of_class": 0.1553
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 2 / MINIO GREEN",
+       "units": 5330,
+       "share_of_class": 0.1271
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 8",
+       "units": 2233,
+       "share_of_class": 0.0532
+      },
+      {
+       "brand": "VINFAST",
+       "model": "LIMO GREEN",
+       "units": 2190,
+       "share_of_class": 0.0522
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 5 / HERIO GREEN",
+       "units": 2172,
+       "share_of_class": 0.0518
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1477,
+       "share_of_class": 0.0352
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1363,
+       "share_of_class": 0.0325
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1159,
+       "share_of_class": 0.0276
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 930,
+       "share_of_class": 0.0222
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 860,
+       "share_of_class": 0.0205
+      }
+     ]
+    }
+   }
+  },
+  {
+   "period": "2026-10",
+   "total_registrations": 45995,
+   "classes": {
+    "ALL": {
+     "units": 45995,
+     "share_of_market": 1.0,
+     "brands": [
+      {
+       "brand": "VINFAST",
+       "units": 22896,
+       "share_of_class": 0.4978
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 5191,
+       "share_of_class": 0.1129
+      },
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3644,
+       "share_of_class": 0.0792
+      },
+      {
+       "brand": "KIA",
+       "units": 3085,
+       "share_of_class": 0.0671
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2704,
+       "share_of_class": 0.0588
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2384,
+       "share_of_class": 0.0518
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2003,
+       "share_of_class": 0.0435
+      },
+      {
+       "brand": "FORD",
+       "units": 1767,
+       "share_of_class": 0.0384
+      },
+      {
+       "brand": "HONDA",
+       "units": 1657,
+       "share_of_class": 0.036
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 179,
+       "share_of_class": 0.0039
+      }
+     ],
+     "models": [
+      {
+       "brand": "VINFAST",
+       "model": "VF 3",
+       "units": 3960,
+       "share_of_class": 0.0861
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 6",
+       "units": 3716,
+       "share_of_class": 0.0808
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 5 / HERIO GREEN",
+       "units": 3706,
+       "share_of_class": 0.0806
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 2 / MINIO GREEN",
+       "units": 3405,
+       "share_of_class": 0.074
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 8",
+       "units": 1903,
+       "share_of_class": 0.0414
+      },
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1617,
+       "share_of_class": 0.0352
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1273,
+       "share_of_class": 0.0277
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1053,
+       "share_of_class": 0.0229
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 924,
+       "share_of_class": 0.0201
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 836,
+       "share_of_class": 0.0182
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-09",
    "total_registrations": 51013,
@@ -1397,254 +1645,6 @@
        "model": "EVEREST",
        "units": 1847,
        "share_of_class": 0.0268
-      }
-     ]
-    }
-   }
-  },
-  {
-   "period": "2025-11",
-   "total_registrations": 56020,
-   "classes": {
-    "ALL": {
-     "units": 56020,
-     "share_of_market": 1.0,
-     "brands": [
-      {
-       "brand": "VINFAST",
-       "units": 23186,
-       "share_of_class": 0.4139
-      },
-      {
-       "brand": "TOYOTA",
-       "units": 7330,
-       "share_of_class": 0.1308
-      },
-      {
-       "brand": "MITSUBISHI",
-       "units": 4587,
-       "share_of_class": 0.0819
-      },
-      {
-       "brand": "HYUNDAI",
-       "units": 4257,
-       "share_of_class": 0.076
-      },
-      {
-       "brand": "HONDA",
-       "units": 3986,
-       "share_of_class": 0.0712
-      },
-      {
-       "brand": "MAZDA",
-       "units": 3199,
-       "share_of_class": 0.0571
-      },
-      {
-       "brand": "FORD",
-       "units": 2988,
-       "share_of_class": 0.0533
-      },
-      {
-       "brand": "KIA",
-       "units": 2861,
-       "share_of_class": 0.0511
-      },
-      {
-       "brand": "OTHER IMPORTS (ALL BRANDS)",
-       "units": 2633,
-       "share_of_class": 0.047
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 384,
-       "share_of_class": 0.0069
-      }
-     ],
-     "models": [
-      {
-       "brand": "VINFAST",
-       "model": "VF 3",
-       "units": 4655,
-       "share_of_class": 0.0831
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 5 / HERIO GREEN",
-       "units": 3072,
-       "share_of_class": 0.0548
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 6",
-       "units": 2801,
-       "share_of_class": 0.05
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XPANDER",
-       "units": 2234,
-       "share_of_class": 0.0399
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XFORCE",
-       "units": 2203,
-       "share_of_class": 0.0393
-      },
-      {
-       "brand": "MAZDA",
-       "model": "CX-5",
-       "units": 1766,
-       "share_of_class": 0.0315
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS",
-       "units": 1663,
-       "share_of_class": 0.0297
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VIOS",
-       "units": 1554,
-       "share_of_class": 0.0277
-      },
-      {
-       "brand": "HONDA",
-       "model": "CITY",
-       "units": 1550,
-       "share_of_class": 0.0277
-      },
-      {
-       "brand": "FORD",
-       "model": "TERRITORY",
-       "units": 1539,
-       "share_of_class": 0.0275
-      }
-     ]
-    }
-   }
-  },
-  {
-   "period": "2025-10",
-   "total_registrations": 51523,
-   "classes": {
-    "ALL": {
-     "units": 51523,
-     "share_of_market": 1.0,
-     "brands": [
-      {
-       "brand": "VINFAST",
-       "units": 20380,
-       "share_of_class": 0.3956
-      },
-      {
-       "brand": "TOYOTA",
-       "units": 7246,
-       "share_of_class": 0.1406
-      },
-      {
-       "brand": "MITSUBISHI",
-       "units": 4641,
-       "share_of_class": 0.0901
-      },
-      {
-       "brand": "HYUNDAI",
-       "units": 3897,
-       "share_of_class": 0.0756
-      },
-      {
-       "brand": "HONDA",
-       "units": 3314,
-       "share_of_class": 0.0643
-      },
-      {
-       "brand": "OTHER IMPORTS (ALL BRANDS)",
-       "units": 3173,
-       "share_of_class": 0.0616
-      },
-      {
-       "brand": "FORD",
-       "units": 2852,
-       "share_of_class": 0.0554
-      },
-      {
-       "brand": "MAZDA",
-       "units": 2814,
-       "share_of_class": 0.0546
-      },
-      {
-       "brand": "KIA",
-       "units": 2265,
-       "share_of_class": 0.044
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 323,
-       "share_of_class": 0.0063
-      }
-     ],
-     "models": [
-      {
-       "brand": "VINFAST",
-       "model": "VF 5 / HERIO GREEN",
-       "units": 7370,
-       "share_of_class": 0.143
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 3",
-       "units": 4619,
-       "share_of_class": 0.0896
-      },
-      {
-       "brand": "VINFAST",
-       "model": "LIMO GREEN",
-       "units": 4160,
-       "share_of_class": 0.0807
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XPANDER",
-       "units": 2644,
-       "share_of_class": 0.0513
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 6",
-       "units": 2524,
-       "share_of_class": 0.049
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XFORCE",
-       "units": 1854,
-       "share_of_class": 0.036
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS",
-       "units": 1748,
-       "share_of_class": 0.0339
-      },
-      {
-       "brand": "MAZDA",
-       "model": "CX-5",
-       "units": 1594,
-       "share_of_class": 0.0309
-      },
-      {
-       "brand": "FORD",
-       "model": "TERRITORY",
-       "units": 1429,
-       "share_of_class": 0.0277
-      },
-      {
-       "brand": "FORD",
-       "model": "EVEREST",
-       "units": 1415,
-       "share_of_class": 0.0275
       }
      ]
     }

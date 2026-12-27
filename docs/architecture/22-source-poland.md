@@ -20,7 +20,7 @@ variant_notes:
   HDV: Trucks over 3.5 t (SAMOCHODY CIEZAROWE POW. 3,5T, N2/N3).
   Buses: Buses (AUTOBUSY, M2/M3).
 hev_split: true
-backfill: workbook holds the current month only; Whole history to 2010 retained from the prior ACEA pipeline
+backfill: workbook holds the current month only; Whole history from 2011 is ACEA's (2011 to 2017 partly estimated from quarters, labelled monthly_est)
 scope_note: Whole = passenger (OSOBOWE); Vans, HDV (>3.5t) and Buses are separate variants.
 caveats:
 - Full hybrids (HEV) are reported natively for Whole and Buses.
@@ -217,13 +217,12 @@ to auto-render still needs a one-off `render-country.yml` dispatch (October
   monthly HEV cell is empty. Keep writing HEV empty for PZPM months; do not copy
   ACEA's quarterly HEV into them, and do not write a single monthly HEV value
   either, which would start a half-filled column inside the window.
-- **Whole: `OTHERS` history is mixed** (#432). Quarterly rows 2011..2017 have
-  `OTHERS` empty (no residual split). From 2018 the ACEA-era rows mix whole
-  numbers, `0` and fractional quarterly averages (e.g. 2019-07 `1544.593244`).
-  These are inherited from the ACEA history, not written by this fetcher, and
-  have not been checked against PZPM or ACEA yet. Do not fill the early empties
-  with 0, and do not rewrite the 2018–2020 values without the source tables
-  (invariant 3).
+- **Whole: the rows before 2022 were corrected in December 2026** (#432,
+  [67](67-data-corrections.md)). TOTAL is ACEA's month throughout (2015 had been
+  21 % too high). 2014–2016 follow ACEA's quarters and have no petrol/diesel
+  split; 2017 has every fuel; from 2018 BEV and PHEV are monthly counts and the
+  other fuels, `OTHERS` included, are split by ACEA's quarters. 2011–2013 have
+  BEV and TOTAL only: hybrids are not known and stay empty.
 - **Slow server / read timeouts.** `www.pzpm.org.pl` is a low-traffic association
   site. A 30 s timeout produced `requests.exceptions.ReadTimeout` in CI (observed
   2026-06-09). The fetcher now uses a 60 s read timeout and `urllib3.Retry(total=4,

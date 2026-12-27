@@ -3,27 +3,27 @@
  "country": "Vietnam",
  "variant": "Whole",
  "source": "VAMA + VinFast + TC Group",
- "as_of": "2026-09",
+ "as_of": "2026-11",
  "window": {
-  "from": "2025-10",
-  "to": "2026-09",
+  "from": "2025-12",
+  "to": "2026-11",
   "months": 12
  },
- "total_registrations": 570295,
+ "total_registrations": 550682,
  "unit": "sales (VAMA member models; VinFast and Hyundai from their own releases; non-member imports are one row; Lexus and BMW/MINI, filed by VAMA in separate sheets, count in the totals only)",
  "classes": {
   "BEV": {
-   "units": 249003,
-   "share_of_market": 0.43662,
+   "units": 247767,
+   "share_of_market": 0.44993,
    "brands": [
     {
      "brand": "VINFAST",
-     "units": 248912,
+     "units": 247677,
      "share_of_class": 0.9996
     },
     {
      "brand": "FORD",
-     "units": 91,
+     "units": 90,
      "share_of_class": 0.0004
     }
    ],
@@ -31,161 +31,161 @@
     {
      "brand": "VINFAST",
      "model": "LIMO GREEN",
-     "units": 56169,
-     "share_of_class": 0.2256
+     "units": 54199,
+     "share_of_class": 0.2187
     },
     {
      "brand": "VINFAST",
      "model": "VF 3",
-     "units": 54798,
-     "share_of_class": 0.2201
+     "units": 49484,
+     "share_of_class": 0.1997
     },
     {
      "brand": "VINFAST",
      "model": "VF 5 / HERIO GREEN",
-     "units": 46539,
-     "share_of_class": 0.1869
+     "units": 41975,
+     "share_of_class": 0.1694
     },
     {
      "brand": "VINFAST",
      "model": "VF 6",
-     "units": 29002,
-     "share_of_class": 0.1165
+     "units": 33905,
+     "share_of_class": 0.1368
     },
     {
      "brand": "VINFAST",
-     "model": "VF 7",
-     "units": 12412,
-     "share_of_class": 0.0498
+     "model": "VF 2 / MINIO GREEN",
+     "units": 17207,
+     "share_of_class": 0.0694
     },
     {
      "brand": "VINFAST",
      "model": "VF MPV 7",
      "units": 10648,
-     "share_of_class": 0.0428
+     "share_of_class": 0.043
     },
     {
      "brand": "VINFAST",
-     "model": "VF 2 / MINIO GREEN",
-     "units": 8472,
-     "share_of_class": 0.034
+     "model": "VF 7",
+     "units": 9997,
+     "share_of_class": 0.0403
+    },
+    {
+     "brand": "VINFAST",
+     "model": "VF 8",
+     "units": 6464,
+     "share_of_class": 0.0261
     },
     {
      "brand": "VINFAST",
      "model": "EC VAN",
      "units": 3093,
-     "share_of_class": 0.0124
-    },
-    {
-     "brand": "VINFAST",
-     "model": "VF 8",
-     "units": 2328,
-     "share_of_class": 0.0093
+     "share_of_class": 0.0125
     },
     {
      "brand": "FORD",
      "model": "MACH-E",
-     "units": 91,
+     "units": 90,
      "share_of_class": 0.0004
     }
    ]
   },
   "HEV": {
-   "units": 18450,
-   "share_of_market": 0.03235,
+   "units": 19800,
+   "share_of_market": 0.03596,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 14032,
-     "share_of_class": 0.7605
+     "units": 15322,
+     "share_of_class": 0.7738
     },
     {
      "brand": "HONDA",
-     "units": 4380,
-     "share_of_class": 0.2374
+     "units": 4460,
+     "share_of_class": 0.2253
     },
     {
      "brand": "KIA",
-     "units": 38,
-     "share_of_class": 0.0021
+     "units": 18,
+     "share_of_class": 0.0009
     }
    ],
    "models": [
     {
      "brand": "TOYOTA",
      "model": "COROLLA CROSS HYBRID",
-     "units": 5148,
-     "share_of_class": 0.279
+     "units": 5555,
+     "share_of_class": 0.2806
     },
     {
      "brand": "TOYOTA",
      "model": "INNOVA CROSS HYBRID",
-     "units": 4787,
-     "share_of_class": 0.2595
+     "units": 5090,
+     "share_of_class": 0.2571
     },
     {
      "brand": "HONDA",
      "model": "CR-V HYBRID",
-     "units": 2747,
-     "share_of_class": 0.1489
+     "units": 2980,
+     "share_of_class": 0.1505
     },
     {
      "brand": "TOYOTA",
      "model": "YARIS CROSS HYBRID",
-     "units": 2142,
-     "share_of_class": 0.1161
+     "units": 2674,
+     "share_of_class": 0.1351
     },
     {
      "brand": "TOYOTA",
      "model": "CAMRY HYBRID",
-     "units": 1523,
-     "share_of_class": 0.0825
+     "units": 1425,
+     "share_of_class": 0.072
     },
     {
      "brand": "HONDA",
      "model": "HR-V HYBRID",
-     "units": 1225,
-     "share_of_class": 0.0664
+     "units": 1131,
+     "share_of_class": 0.0571
     },
     {
      "brand": "HONDA",
      "model": "CIVIC HYBRID",
-     "units": 408,
-     "share_of_class": 0.0221
+     "units": 349,
+     "share_of_class": 0.0176
     },
     {
      "brand": "TOYOTA",
      "model": "ALPHARD HYBRID",
-     "units": 307,
-     "share_of_class": 0.0166
+     "units": 316,
+     "share_of_class": 0.016
     },
     {
      "brand": "TOYOTA",
      "model": "LANDCRUISER HYBRID",
-     "units": 116,
-     "share_of_class": 0.0063
+     "units": 259,
+     "share_of_class": 0.0131
     },
     {
      "brand": "KIA",
      "model": "NEW SORENTO HEV/PHEV",
-     "units": 38,
-     "share_of_class": 0.0021
+     "units": 18,
+     "share_of_class": 0.0009
     },
     {
      "brand": "TOYOTA",
      "model": "COROLLA HYBRID",
-     "units": 9,
-     "share_of_class": 0.0005
+     "units": 3,
+     "share_of_class": 0.0002
     }
    ]
   },
   "MHEV": {
-   "units": 2109,
-   "share_of_market": 0.0037,
+   "units": 1872,
+   "share_of_market": 0.0034,
    "brands": [
     {
      "brand": "SUZUKI",
-     "units": 2109,
+     "units": 1872,
      "share_of_class": 1.0
     }
    ],
@@ -193,166 +193,166 @@
     {
      "brand": "SUZUKI",
      "model": "XL7 HYBRID",
-     "units": 2109,
+     "units": 1872,
      "share_of_class": 1.0
     }
    ]
   },
   "ICE": {
-   "units": 265347,
-   "share_of_market": 0.46528,
+   "units": 244292,
+   "share_of_market": 0.44362,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 57090,
-     "share_of_class": 0.2152
+     "units": 50807,
+     "share_of_class": 0.208
     },
     {
      "brand": "MITSUBISHI",
-     "units": 46017,
-     "share_of_class": 0.1734
+     "units": 41503,
+     "share_of_class": 0.1699
     },
     {
      "brand": "HYUNDAI",
-     "units": 38365,
-     "share_of_class": 0.1446
-    },
-    {
-     "brand": "MAZDA",
-     "units": 33143,
-     "share_of_class": 0.1249
+     "units": 35474,
+     "share_of_class": 0.1452
     },
     {
      "brand": "KIA",
-     "units": 32782,
-     "share_of_class": 0.1235
+     "units": 33491,
+     "share_of_class": 0.1371
+    },
+    {
+     "brand": "MAZDA",
+     "units": 32246,
+     "share_of_class": 0.132
     },
     {
      "brand": "FORD",
-     "units": 27076,
-     "share_of_class": 0.102
+     "units": 24458,
+     "share_of_class": 0.1001
     },
     {
      "brand": "HONDA",
-     "units": 22447,
-     "share_of_class": 0.0846
+     "units": 18224,
+     "share_of_class": 0.0746
     },
     {
      "brand": "SUZUKI",
-     "units": 1878,
-     "share_of_class": 0.0071
+     "units": 1824,
+     "share_of_class": 0.0075
     },
     {
      "brand": "PEUGEOT",
-     "units": 1568,
-     "share_of_class": 0.0059
+     "units": 1303,
+     "share_of_class": 0.0053
     },
     {
      "brand": "ISUZU",
-     "units": 238,
+     "units": 210,
      "share_of_class": 0.0009
     }
    ],
    "models": [
     {
-     "brand": "MITSUBISHI",
-     "model": "XPANDER",
-     "units": 17949,
-     "share_of_class": 0.0676
-    },
-    {
      "brand": "MAZDA",
      "model": "CX-5",
-     "units": 17849,
-     "share_of_class": 0.0673
+     "units": 17583,
+     "share_of_class": 0.072
     },
     {
      "brand": "MITSUBISHI",
      "model": "XFORCE",
-     "units": 16676,
-     "share_of_class": 0.0628
+     "units": 14756,
+     "share_of_class": 0.0604
+    },
+    {
+     "brand": "MITSUBISHI",
+     "model": "XPANDER",
+     "units": 14537,
+     "share_of_class": 0.0595
     },
     {
      "brand": "TOYOTA",
      "model": "YARIS CROSS",
-     "units": 15450,
-     "share_of_class": 0.0582
+     "units": 14022,
+     "share_of_class": 0.0574
     },
     {
      "brand": "FORD",
      "model": "TERRITORY",
-     "units": 13649,
-     "share_of_class": 0.0514
+     "units": 12415,
+     "share_of_class": 0.0508
     },
     {
      "brand": "FORD",
      "model": "EVEREST",
-     "units": 13427,
-     "share_of_class": 0.0506
-    },
-    {
-     "brand": "TOYOTA",
-     "model": "VIOS",
-     "units": 11859,
-     "share_of_class": 0.0447
-    },
-    {
-     "brand": "TOYOTA",
-     "model": "VELOZ CROSS",
-     "units": 10090,
-     "share_of_class": 0.038
-    },
-    {
-     "brand": "HONDA",
-     "model": "CITY",
-     "units": 9974,
-     "share_of_class": 0.0376
+     "units": 12043,
+     "share_of_class": 0.0493
     },
     {
      "brand": "MITSUBISHI",
      "model": "DESTINATOR",
-     "units": 9826,
-     "share_of_class": 0.037
+     "units": 10776,
+     "share_of_class": 0.0441
     },
     {
      "brand": "KIA",
      "model": "SELTOS",
-     "units": 9740,
-     "share_of_class": 0.0367
+     "units": 10723,
+     "share_of_class": 0.0439
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "VIOS",
+     "units": 10191,
+     "share_of_class": 0.0417
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "VELOZ CROSS",
+     "units": 9393,
+     "share_of_class": 0.0384
     },
     {
      "brand": "HYUNDAI",
      "model": "CRETA",
-     "units": 8545,
-     "share_of_class": 0.0322
-    },
-    {
-     "brand": "KIA",
-     "model": "SONET",
-     "units": 8145,
-     "share_of_class": 0.0307
+     "units": 9329,
+     "share_of_class": 0.0382
     },
     {
      "brand": "HYUNDAI",
      "model": "TUCSON",
-     "units": 8117,
-     "share_of_class": 0.0306
+     "units": 8918,
+     "share_of_class": 0.0365
+    },
+    {
+     "brand": "KIA",
+     "model": "SONET",
+     "units": 8394,
+     "share_of_class": 0.0344
+    },
+    {
+     "brand": "HONDA",
+     "model": "CITY",
+     "units": 8035,
+     "share_of_class": 0.0329
     },
     {
      "brand": "TOYOTA",
      "model": "INNOVA CROSS",
-     "units": 6858,
-     "share_of_class": 0.0258
+     "units": 6891,
+     "share_of_class": 0.0282
     }
    ]
   },
   "OTHERS": {
-   "units": 35386,
-   "share_of_market": 0.06205,
+   "units": 36951,
+   "share_of_market": 0.0671,
    "brands": [
     {
      "brand": "OTHER IMPORTS (ALL BRANDS)",
-     "units": 35386,
+     "units": 36951,
      "share_of_class": 1.0
     }
    ],
@@ -360,6 +360,540 @@
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 41935,
+   "classes": {
+    "BEV": {
+     "units": 19435,
+     "share_of_market": 0.46346,
+     "brands": [
+      {
+       "brand": "VINFAST",
+       "units": 19435,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "VINFAST",
+       "model": "VF 6",
+       "units": 6512,
+       "share_of_class": 0.3351
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 2 / MINIO GREEN",
+       "units": 5330,
+       "share_of_class": 0.2742
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 8",
+       "units": 2233,
+       "share_of_class": 0.1149
+      },
+      {
+       "brand": "VINFAST",
+       "model": "LIMO GREEN",
+       "units": 2190,
+       "share_of_class": 0.1127
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 5 / HERIO GREEN",
+       "units": 2172,
+       "share_of_class": 0.1118
+      }
+     ]
+    },
+    "HEV": {
+     "units": 1743,
+     "share_of_market": 0.04156,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 1395,
+       "share_of_class": 0.8003
+      },
+      {
+       "brand": "HONDA",
+       "units": 348,
+       "share_of_class": 0.1997
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "COROLLA CROSS HYBRID",
+       "units": 414,
+       "share_of_class": 0.2375
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS HYBRID",
+       "units": 400,
+       "share_of_class": 0.2295
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "INNOVA CROSS HYBRID",
+       "units": 387,
+       "share_of_class": 0.222
+      },
+      {
+       "brand": "HONDA",
+       "model": "CR-V HYBRID",
+       "units": 275,
+       "share_of_class": 0.1578
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "CAMRY HYBRID",
+       "units": 107,
+       "share_of_class": 0.0614
+      },
+      {
+       "brand": "HONDA",
+       "model": "HR-V HYBRID",
+       "units": 73,
+       "share_of_class": 0.0419
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "LANDCRUISER HYBRID",
+       "units": 73,
+       "share_of_class": 0.0419
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "ALPHARD HYBRID",
+       "units": 14,
+       "share_of_class": 0.008
+      }
+     ]
+    },
+    "MHEV": {
+     "units": 146,
+     "share_of_market": 0.00348,
+     "brands": [
+      {
+       "brand": "SUZUKI",
+       "units": 146,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "SUZUKI",
+       "model": "XL7 HYBRID",
+       "units": 146,
+       "share_of_class": 1.0
+      }
+     ]
+    },
+    "ICE": {
+     "units": 16884,
+     "share_of_market": 0.40262,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 2997,
+       "share_of_class": 0.1775
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2879,
+       "share_of_class": 0.1705
+      },
+      {
+       "brand": "KIA",
+       "units": 2730,
+       "share_of_class": 0.1617
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2711,
+       "share_of_class": 0.1606
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2412,
+       "share_of_class": 0.1429
+      },
+      {
+       "brand": "FORD",
+       "units": 1454,
+       "share_of_class": 0.0861
+      },
+      {
+       "brand": "HONDA",
+       "units": 1152,
+       "share_of_class": 0.0682
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 91,
+       "share_of_class": 0.0054
+      },
+      {
+       "brand": "ISUZU",
+       "units": 22,
+       "share_of_class": 0.0013
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1477,
+       "share_of_class": 0.0875
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 1363,
+       "share_of_class": 0.0807
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1159,
+       "share_of_class": 0.0686
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 930,
+       "share_of_class": 0.0551
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 860,
+       "share_of_class": 0.0509
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 810,
+       "share_of_class": 0.048
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "TUCSON",
+       "units": 801,
+       "share_of_class": 0.0474
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "CRETA",
+       "units": 784,
+       "share_of_class": 0.0464
+      },
+      {
+       "brand": "HYUNDAI",
+       "model": "PALISADE",
+       "units": 685,
+       "share_of_class": 0.0406
+      },
+      {
+       "brand": "KIA",
+       "model": "SONET",
+       "units": 679,
+       "share_of_class": 0.0402
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3727,
+     "share_of_market": 0.08888,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3727,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
+    }
+   }
+  },
+  {
+   "period": "2026-10",
+   "total_registrations": 45995,
+   "classes": {
+    "BEV": {
+     "units": 22903,
+     "share_of_market": 0.49795,
+     "brands": [
+      {
+       "brand": "VINFAST",
+       "units": 22896,
+       "share_of_class": 0.9997
+      },
+      {
+       "brand": "FORD",
+       "units": 7,
+       "share_of_class": 0.0003
+      }
+     ],
+     "models": [
+      {
+       "brand": "VINFAST",
+       "model": "VF 3",
+       "units": 3960,
+       "share_of_class": 0.1729
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 6",
+       "units": 3716,
+       "share_of_class": 0.1622
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 5 / HERIO GREEN",
+       "units": 3706,
+       "share_of_class": 0.1618
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 2 / MINIO GREEN",
+       "units": 3405,
+       "share_of_class": 0.1487
+      },
+      {
+       "brand": "VINFAST",
+       "model": "VF 8",
+       "units": 1903,
+       "share_of_class": 0.0831
+      },
+      {
+       "brand": "FORD",
+       "model": "MACH-E",
+       "units": 7,
+       "share_of_class": 0.0003
+      }
+     ]
+    },
+    "HEV": {
+     "units": 1896,
+     "share_of_market": 0.04122,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 1548,
+       "share_of_class": 0.8165
+      },
+      {
+       "brand": "HONDA",
+       "units": 348,
+       "share_of_class": 0.1835
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "COROLLA CROSS HYBRID",
+       "units": 587,
+       "share_of_class": 0.3096
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "INNOVA CROSS HYBRID",
+       "units": 467,
+       "share_of_class": 0.2463
+      },
+      {
+       "brand": "HONDA",
+       "model": "CR-V HYBRID",
+       "units": 277,
+       "share_of_class": 0.1461
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS HYBRID",
+       "units": 274,
+       "share_of_class": 0.1445
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "CAMRY HYBRID",
+       "units": 126,
+       "share_of_class": 0.0665
+      },
+      {
+       "brand": "HONDA",
+       "model": "HR-V HYBRID",
+       "units": 71,
+       "share_of_class": 0.0374
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "LANDCRUISER HYBRID",
+       "units": 70,
+       "share_of_class": 0.0369
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "ALPHARD HYBRID",
+       "units": 24,
+       "share_of_class": 0.0127
+      }
+     ]
+    },
+    "MHEV": {
+     "units": 65,
+     "share_of_market": 0.00141,
+     "brands": [
+      {
+       "brand": "SUZUKI",
+       "units": 65,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "SUZUKI",
+       "model": "XL7 HYBRID",
+       "units": 65,
+       "share_of_class": 1.0
+      }
+     ]
+    },
+    "ICE": {
+     "units": 17487,
+     "share_of_market": 0.38019,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 3643,
+       "share_of_class": 0.2083
+      },
+      {
+       "brand": "KIA",
+       "units": 3085,
+       "share_of_class": 0.1764
+      },
+      {
+       "brand": "MAZDA",
+       "units": 2704,
+       "share_of_class": 0.1546
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 2384,
+       "share_of_class": 0.1363
+      },
+      {
+       "brand": "MITSUBISHI",
+       "units": 2003,
+       "share_of_class": 0.1145
+      },
+      {
+       "brand": "FORD",
+       "units": 1760,
+       "share_of_class": 0.1006
+      },
+      {
+       "brand": "HONDA",
+       "units": 1309,
+       "share_of_class": 0.0749
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 114,
+       "share_of_class": 0.0065
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 96,
+       "share_of_class": 0.0055
+      },
+      {
+       "brand": "ISUZU",
+       "units": 12,
+       "share_of_class": 0.0007
+      }
+     ],
+     "models": [
+      {
+       "brand": "MAZDA",
+       "model": "CX-5",
+       "units": 1617,
+       "share_of_class": 0.0925
+      },
+      {
+       "brand": "KIA",
+       "model": "SELTOS",
+       "units": 1273,
+       "share_of_class": 0.0728
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "YARIS CROSS",
+       "units": 1053,
+       "share_of_class": 0.0602
+      },
+      {
+       "brand": "FORD",
+       "model": "TERRITORY",
+       "units": 924,
+       "share_of_class": 0.0528
+      },
+      {
+       "brand": "FORD",
+       "model": "EVEREST",
+       "units": 836,
+       "share_of_class": 0.0478
+      },
+      {
+       "brand": "KIA",
+       "model": "SONET",
+       "units": 774,
+       "share_of_class": 0.0443
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XFORCE",
+       "units": 774,
+       "share_of_class": 0.0443
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VIOS",
+       "units": 659,
+       "share_of_class": 0.0377
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "INNOVA CROSS",
+       "units": 611,
+       "share_of_class": 0.0349
+      },
+      {
+       "brand": "MITSUBISHI",
+       "model": "XPANDER",
+       "units": 606,
+       "share_of_class": 0.0347
+      }
+     ]
+    },
+    "OTHERS": {
+     "units": 3644,
+     "share_of_market": 0.07923,
+     "brands": [
+      {
+       "brand": "OTHER IMPORTS (ALL BRANDS)",
+       "units": 3644,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": []
+    }
+   }
+  },
   {
    "period": "2026-09",
    "total_registrations": 51013,
@@ -3200,573 +3734,6 @@
       {
        "brand": "OTHER IMPORTS (ALL BRANDS)",
        "units": 1701,
-       "share_of_class": 1.0
-      }
-     ],
-     "models": []
-    }
-   }
-  },
-  {
-   "period": "2025-11",
-   "total_registrations": 56020,
-   "classes": {
-    "BEV": {
-     "units": 23186,
-     "share_of_market": 0.41389,
-     "brands": [
-      {
-       "brand": "VINFAST",
-       "units": 23186,
-       "share_of_class": 1.0
-      }
-     ],
-     "models": [
-      {
-       "brand": "VINFAST",
-       "model": "VF 3",
-       "units": 4655,
-       "share_of_class": 0.2008
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 5 / HERIO GREEN",
-       "units": 3072,
-       "share_of_class": 0.1325
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 6",
-       "units": 2801,
-       "share_of_class": 0.1208
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 7",
-       "units": 1225,
-       "share_of_class": 0.0528
-      }
-     ]
-    },
-    "HEV": {
-     "units": 1141,
-     "share_of_market": 0.02037,
-     "brands": [
-      {
-       "brand": "TOYOTA",
-       "units": 831,
-       "share_of_class": 0.7283
-      },
-      {
-       "brand": "HONDA",
-       "units": 300,
-       "share_of_class": 0.2629
-      },
-      {
-       "brand": "KIA",
-       "units": 10,
-       "share_of_class": 0.0088
-      }
-     ],
-     "models": [
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA CROSS HYBRID",
-       "units": 324,
-       "share_of_class": 0.284
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "INNOVA CROSS HYBRID",
-       "units": 264,
-       "share_of_class": 0.2314
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "CAMRY HYBRID",
-       "units": 173,
-       "share_of_class": 0.1516
-      },
-      {
-       "brand": "HONDA",
-       "model": "CR-V HYBRID",
-       "units": 141,
-       "share_of_class": 0.1236
-      },
-      {
-       "brand": "HONDA",
-       "model": "HR-V HYBRID",
-       "units": 133,
-       "share_of_class": 0.1166
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS HYBRID",
-       "units": 57,
-       "share_of_class": 0.05
-      },
-      {
-       "brand": "HONDA",
-       "model": "CIVIC HYBRID",
-       "units": 26,
-       "share_of_class": 0.0228
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD HYBRID",
-       "units": 11,
-       "share_of_class": 0.0096
-      },
-      {
-       "brand": "KIA",
-       "model": "NEW SORENTO HEV/PHEV",
-       "units": 10,
-       "share_of_class": 0.0088
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA HYBRID",
-       "units": 2,
-       "share_of_class": 0.0018
-      }
-     ]
-    },
-    "MHEV": {
-     "units": 199,
-     "share_of_market": 0.00355,
-     "brands": [
-      {
-       "brand": "SUZUKI",
-       "units": 199,
-       "share_of_class": 1.0
-      }
-     ],
-     "models": [
-      {
-       "brand": "SUZUKI",
-       "model": "XL7 HYBRID",
-       "units": 199,
-       "share_of_class": 1.0
-      }
-     ]
-    },
-    "ICE": {
-     "units": 28861,
-     "share_of_market": 0.51519,
-     "brands": [
-      {
-       "brand": "TOYOTA",
-       "units": 6499,
-       "share_of_class": 0.2252
-      },
-      {
-       "brand": "MITSUBISHI",
-       "units": 4587,
-       "share_of_class": 0.1589
-      },
-      {
-       "brand": "HYUNDAI",
-       "units": 4257,
-       "share_of_class": 0.1475
-      },
-      {
-       "brand": "HONDA",
-       "units": 3686,
-       "share_of_class": 0.1277
-      },
-      {
-       "brand": "MAZDA",
-       "units": 3199,
-       "share_of_class": 0.1108
-      },
-      {
-       "brand": "FORD",
-       "units": 2988,
-       "share_of_class": 0.1035
-      },
-      {
-       "brand": "KIA",
-       "units": 2851,
-       "share_of_class": 0.0988
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 185,
-       "share_of_class": 0.0064
-      },
-      {
-       "brand": "PEUGEOT",
-       "units": 178,
-       "share_of_class": 0.0062
-      },
-      {
-       "brand": "ISUZU",
-       "units": 29,
-       "share_of_class": 0.001
-      }
-     ],
-     "models": [
-      {
-       "brand": "MITSUBISHI",
-       "model": "XPANDER",
-       "units": 2234,
-       "share_of_class": 0.0774
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XFORCE",
-       "units": 2203,
-       "share_of_class": 0.0763
-      },
-      {
-       "brand": "MAZDA",
-       "model": "CX-5",
-       "units": 1766,
-       "share_of_class": 0.0612
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS",
-       "units": 1663,
-       "share_of_class": 0.0576
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VIOS",
-       "units": 1554,
-       "share_of_class": 0.0538
-      },
-      {
-       "brand": "HONDA",
-       "model": "CITY",
-       "units": 1550,
-       "share_of_class": 0.0537
-      },
-      {
-       "brand": "FORD",
-       "model": "TERRITORY",
-       "units": 1539,
-       "share_of_class": 0.0533
-      },
-      {
-       "brand": "FORD",
-       "model": "EVEREST",
-       "units": 1449,
-       "share_of_class": 0.0502
-      },
-      {
-       "brand": "HONDA",
-       "model": "HR-V",
-       "units": 1141,
-       "share_of_class": 0.0395
-      },
-      {
-       "brand": "KIA",
-       "model": "SELTOS",
-       "units": 817,
-       "share_of_class": 0.0283
-      }
-     ]
-    },
-    "OTHERS": {
-     "units": 2633,
-     "share_of_market": 0.047,
-     "brands": [
-      {
-       "brand": "OTHER IMPORTS (ALL BRANDS)",
-       "units": 2633,
-       "share_of_class": 1.0
-      }
-     ],
-     "models": []
-    }
-   }
-  },
-  {
-   "period": "2025-10",
-   "total_registrations": 51523,
-   "classes": {
-    "BEV": {
-     "units": 20388,
-     "share_of_market": 0.39571,
-     "brands": [
-      {
-       "brand": "VINFAST",
-       "units": 20380,
-       "share_of_class": 0.9996
-      },
-      {
-       "brand": "FORD",
-       "units": 8,
-       "share_of_class": 0.0004
-      }
-     ],
-     "models": [
-      {
-       "brand": "VINFAST",
-       "model": "VF 5 / HERIO GREEN",
-       "units": 7370,
-       "share_of_class": 0.3615
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 3",
-       "units": 4619,
-       "share_of_class": 0.2266
-      },
-      {
-       "brand": "VINFAST",
-       "model": "LIMO GREEN",
-       "units": 4160,
-       "share_of_class": 0.204
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 6",
-       "units": 2524,
-       "share_of_class": 0.1238
-      },
-      {
-       "brand": "VINFAST",
-       "model": "VF 7",
-       "units": 1190,
-       "share_of_class": 0.0584
-      },
-      {
-       "brand": "FORD",
-       "model": "MACH-E",
-       "units": 8,
-       "share_of_class": 0.0004
-      }
-     ]
-    },
-    "HEV": {
-     "units": 1148,
-     "share_of_market": 0.02228,
-     "brands": [
-      {
-       "brand": "TOYOTA",
-       "units": 822,
-       "share_of_class": 0.716
-      },
-      {
-       "brand": "HONDA",
-       "units": 316,
-       "share_of_class": 0.2753
-      },
-      {
-       "brand": "KIA",
-       "units": 10,
-       "share_of_class": 0.0087
-      }
-     ],
-     "models": [
-      {
-       "brand": "TOYOTA",
-       "model": "INNOVA CROSS HYBRID",
-       "units": 287,
-       "share_of_class": 0.25
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA CROSS HYBRID",
-       "units": 270,
-       "share_of_class": 0.2352
-      },
-      {
-       "brand": "HONDA",
-       "model": "CR-V HYBRID",
-       "units": 178,
-       "share_of_class": 0.1551
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "CAMRY HYBRID",
-       "units": 158,
-       "share_of_class": 0.1376
-      },
-      {
-       "brand": "HONDA",
-       "model": "HR-V HYBRID",
-       "units": 105,
-       "share_of_class": 0.0915
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS HYBRID",
-       "units": 85,
-       "share_of_class": 0.074
-      },
-      {
-       "brand": "HONDA",
-       "model": "CIVIC HYBRID",
-       "units": 33,
-       "share_of_class": 0.0287
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD HYBRID",
-       "units": 18,
-       "share_of_class": 0.0157
-      },
-      {
-       "brand": "KIA",
-       "model": "NEW SORENTO HEV/PHEV",
-       "units": 10,
-       "share_of_class": 0.0087
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA HYBRID",
-       "units": 4,
-       "share_of_class": 0.0035
-      }
-     ]
-    },
-    "MHEV": {
-     "units": 249,
-     "share_of_market": 0.00483,
-     "brands": [
-      {
-       "brand": "SUZUKI",
-       "units": 249,
-       "share_of_class": 1.0
-      }
-     ],
-     "models": [
-      {
-       "brand": "SUZUKI",
-       "model": "XL7 HYBRID",
-       "units": 249,
-       "share_of_class": 1.0
-      }
-     ]
-    },
-    "ICE": {
-     "units": 26565,
-     "share_of_market": 0.51559,
-     "brands": [
-      {
-       "brand": "TOYOTA",
-       "units": 6424,
-       "share_of_class": 0.2418
-      },
-      {
-       "brand": "MITSUBISHI",
-       "units": 4641,
-       "share_of_class": 0.1747
-      },
-      {
-       "brand": "HYUNDAI",
-       "units": 3897,
-       "share_of_class": 0.1467
-      },
-      {
-       "brand": "HONDA",
-       "units": 2998,
-       "share_of_class": 0.1129
-      },
-      {
-       "brand": "FORD",
-       "units": 2844,
-       "share_of_class": 0.1071
-      },
-      {
-       "brand": "MAZDA",
-       "units": 2814,
-       "share_of_class": 0.1059
-      },
-      {
-       "brand": "KIA",
-       "units": 2255,
-       "share_of_class": 0.0849
-      },
-      {
-       "brand": "PEUGEOT",
-       "units": 183,
-       "share_of_class": 0.0069
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 74,
-       "share_of_class": 0.0028
-      },
-      {
-       "brand": "ISUZU",
-       "units": 33,
-       "share_of_class": 0.0012
-      }
-     ],
-     "models": [
-      {
-       "brand": "MITSUBISHI",
-       "model": "XPANDER",
-       "units": 2644,
-       "share_of_class": 0.0995
-      },
-      {
-       "brand": "MITSUBISHI",
-       "model": "XFORCE",
-       "units": 1854,
-       "share_of_class": 0.0698
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "YARIS CROSS",
-       "units": 1748,
-       "share_of_class": 0.0658
-      },
-      {
-       "brand": "MAZDA",
-       "model": "CX-5",
-       "units": 1594,
-       "share_of_class": 0.06
-      },
-      {
-       "brand": "FORD",
-       "model": "TERRITORY",
-       "units": 1429,
-       "share_of_class": 0.0538
-      },
-      {
-       "brand": "FORD",
-       "model": "EVEREST",
-       "units": 1415,
-       "share_of_class": 0.0533
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VIOS",
-       "units": 1402,
-       "share_of_class": 0.0528
-      },
-      {
-       "brand": "HONDA",
-       "model": "CITY",
-       "units": 1287,
-       "share_of_class": 0.0484
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VELOZ CROSS",
-       "units": 817,
-       "share_of_class": 0.0308
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "COROLLA CROSS",
-       "units": 750,
-       "share_of_class": 0.0282
-      }
-     ]
-    },
-    "OTHERS": {
-     "units": 3173,
-     "share_of_market": 0.06158,
-     "brands": [
-      {
-       "brand": "OTHER IMPORTS (ALL BRANDS)",
-       "units": 3173,
        "share_of_class": 1.0
       }
      ],

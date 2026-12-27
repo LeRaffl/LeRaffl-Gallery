@@ -42,7 +42,7 @@ h <- w[w$month == "2022-12", ]
 zero_or_absent <- function(x) is.null(x) || all(x == 0)
 ok(zero_or_absent(h$value.HEV) && zero_or_absent(h$value.MHEV) && abs(h$value.ICE - 0.90) < 1e-9, "partial HEV window folded into ICE")
 ok(all(abs(rowSums(w[, -1]) - 1) < 1e-9), "shares add up to 100 %")
-# monthly_est: a month estimated from annual data counts as a month everywhere.
+# monthly_est: a month partly estimated from a year or quarter counts as a month everywhere.
 tmp <- tempfile(fileext = ".csv")
 e <- data.frame(period = p[1:24], time_interval = "monthly", variant = "Whole",
                 BEV = 10, ICE = 90, TOTAL = 100, notes = "", stringsAsFactors = FALSE)

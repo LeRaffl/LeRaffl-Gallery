@@ -49,7 +49,7 @@ The maintainer's per-country scripts pull `gert` (Git ops), `readxl`, `tidyr`, `
 ## Frontend dependencies
 
 The page intentionally has **zero JS dependencies**. No React, Vue, jQuery, lodash, d3. Implementation:
-- Plotly is loaded **on demand** for the Builder/Fleet tabs only, from a CDN, with `loading="lazy"`-style late inclusion.
+- Plotly is loaded **on demand** from a CDN: `ensurePlotly()` adds the script the first time a view needs it (Builder, Compare, Fleet, …). Home, Charts, Standings and Sources never load it.
 - All other interactivity is hand-rolled vanilla DOM manipulation.
 
 CDN inclusions (current):
@@ -109,6 +109,7 @@ workflow.
   `pull: '--rebase --autostash'`: CI pushes its own commits (manifest, source pages, renders,
   other fetchers) to the same branch, so a job that pushes without rebasing first can lose the
   race and drop the commit it just built — see [05-flows.md § Issues hit in production](05-flows.md).
+  `render-country.yml` uses `scripts/commit_render.py` instead, because many renders push at once.
 
 ## Hosting / SaaS
 

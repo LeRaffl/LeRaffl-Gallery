@@ -172,3 +172,31 @@ it came from, and each source doc records the seam to the counted months.
 
 Nothing keeps these files current: they are the record of a one-off fill.
 New months get HEV from the country's write path.
+
+## Tables behind the corrections of December 2026
+
+Used by `scripts/backfill_fuel_corrections.py`; what was corrected and why:
+[67](../docs/architecture/67-data-corrections.md). One-off records, nothing
+keeps them current.
+
+- **`acea_quarterly_columns.csv`** (`scripts/build_acea_quarterly.py
+  --columns-out`): the same XLSX releases as `acea_country_quarterly.csv`,
+  2014 Q1 – 2022 Q4, but with every fuel ACEA prints and both prints of a
+  quarter: `quarter` (first print) and `prior-year` (the column of the release
+  a year later, revised). `EV` is ACEA's plug-in total where BEV and PHEV are
+  not separate. The first quarters of 2017 and 2018 are the half year less the
+  second quarter from the Q2 2018 release.
+- **`acea_monthly_totals.csv`** (`scripts/build_acea_monthly_totals.py`):
+  ACEA's new passenger cars by country and month, 2009 – August 2022, first
+  print and revision, from its press-release workbooks.
+- **`eurostat_car_fuels.csv`**: Eurostat `road_eqr_carpda` (new passenger cars
+  by motor energy), only the country-years the corrections use. BEV `ELC`,
+  PHEV `ELC_PET_PI` + `ELC_DIE_PI`, HEV `ELC_PET_HYB` + `ELC_DIE_HYB`.
+  Romania 2022 – 2025 is kept for comparison only ([68](../docs/architecture/68-source-romania.md) § 2).
+  Retrieved 2026-12-27.
+- **`singapore_lta_months.csv`**: LTA via data.gov.sg. New cars by make and
+  fuel (`d_d3f4d708e1d0a37b4365414e2fad3a07`): petrol, diesel, others, and the
+  `Others` of the electric-only makes; car stock by fuel
+  (`d_b876ece1b4a3bb5ebdc33c4394a236a2`, `d_7a0847fef60362e46e59d0f844c938ba`):
+  electric and plug-in cars at month end, to January 2020. Singapore Open Data
+  Licence.

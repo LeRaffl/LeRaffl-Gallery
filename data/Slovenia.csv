@@ -1,55 +1,55 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2015-06,yearly,Whole,ACEA,123.0,20.52020353,1060.964083,29038.0,31031.0,240.0,72710.0,
-2016-06,yearly,Whole,ACEA,151.0,37.47545645,215.4797965,31429.0,32589.0,299.0,53367.0,
-2017-06,yearly,Whole,ACEA,297.0,101.0359174,393.5245435,38229.0,32410.0,379.0,53428.0,
-2018-01,monthly,Whole,ACEA,29.0,26.0,0.0,,,,6958.0,
-2018-02,monthly,Whole,ACEA,26.0,21.0,1.460594839,,,,5726.0,
-2018-03,monthly,Whole,ACEA,55.0,30.0,2.086564055,,,,8003.0,
-2018-04,monthly,Whole,ACEA,81.0,9.0,0.6259692165,,,,6827.0,
-2018-05,monthly,Whole,ACEA,37.0,23.0,1.599699109,,,,7554.0,
-2018-06,monthly,Whole,ACEA,33.0,30.0,2.086564055,,,,7580.0,
-2018-07,monthly,Whole,ACEA,32.0,14.0,0.9737298924,,,,6407.0,
-2018-08,monthly,Whole,ACEA,24.0,18.0,1.251938433,,,,5784.0,
-2018-09,monthly,Whole,ACEA,50.0,8.0,0.5564170814,,,,5001.0,
-2018-10,monthly,Whole,ACEA,49.0,10.0,0.6955213517,,,,5647.0,
-2018-11,monthly,Whole,ACEA,35.0,18.0,1.251938433,,,,5324.0,
-2018-12,monthly,Whole,ACEA,29.0,9.0,0.6259692165,,,,3707.0,
-2019-01,monthly,Whole,ACEA,24.0,10.0,0.6955213517,,,,6760.0,
-2019-02,monthly,Whole,ACEA,25.0,13.0,0.9041777572,,,,6162.0,
-2019-03,monthly,Whole,ACEA,86.0,8.0,0.5564170814,,,,7266.0,
-2019-04,monthly,Whole,ACEA,55.0,5.0,0.3477606758,,,,6350.0,
-2019-05,monthly,Whole,ACEA,28.0,8.0,0.5564170814,,,,7422.0,
-2019-06,monthly,Whole,ACEA,72.0,4.0,0.2782085407,,,,6927.0,
-2019-07,monthly,Whole,ACEA,34.0,1.0,0.06955213517,,,,5929.0,
-2019-08,monthly,Whole,ACEA,24.0,4.0,0.2782085407,,,,5011.0,
-2019-09,monthly,Whole,ACEA,55.0,7.0,0.4868649462,,,,5273.0,
-2019-10,monthly,Whole,ACEA,93.0,14.0,0.9737298924,,,,5958.0,
-2019-11,monthly,Whole,ACEA,70.0,6.0,0.417312811,,,,5202.0,
-2019-12,monthly,Whole,ACEA,13.0,4.0,0.2782085407,,,,4450.0,
-2020-01,monthly,Whole,ACEA,116.0,8.0,0.5564170814,,,,6196.0,
-2020-02,monthly,Whole,ACEA,167.0,5.0,0.3477606758,,,,5524.0,
-2020-03,monthly,Whole,ACEA,105.0,5.0,0.3477606758,,,,2717.0,
-2020-04,monthly,Whole,ACEA,80.0,5.0,0.3477606758,,,,1830.0,
-2020-05,monthly,Whole,ACEA,101.0,7.0,0.4868649462,,,,5065.0,
-2020-06,monthly,Whole,ACEA,135.0,24.0,1.669251244,,,,6499.0,
-2020-07,monthly,Whole,ACEA,144.0,3.0,0.2086564055,,,,6360.0,
-2020-08,monthly,Whole,ACEA,69.0,11.0,0.7650734869,,,,4341.0,
-2020-09,monthly,Whole,ACEA,165.0,15.0,1.043282028,,,,4418.0,
-2020-10,monthly,Whole,ACEA,212.0,12.0,0.834625622,,,,4526.0,
-2020-11,monthly,Whole,ACEA,135.0,8.0,0.5564170814,,,,3549.0,
-2020-12,monthly,Whole,ACEA,238.0,15.0,1.043282028,,,,2342.0,
-2021-01,monthly,Whole,ACEA,59.0,10.0,0.6955213517,,,,4371.0,
-2021-02,monthly,Whole,ACEA,110.0,15.0,1.043282028,,,,4826.0,
-2021-03,monthly,Whole,ACEA,167.0,11.0,0.7650734869,,,,7029.0,
-2021-04,monthly,Whole,ACEA,96.0,12.0,0.834625622,,,,4211.0,
-2021-05,monthly,Whole,ACEA,121.0,29.0,2.01701192,,,,5237.0,
-2021-06,monthly,Whole,ACEA,139.0,38.0,2.642981136,,,,5128.0,
-2021-07,monthly,Whole,ACEA,93.0,30.0,2.086564055,,,,4372.0,
-2021-08,monthly,Whole,ACEA,154.0,22.0,1.530146974,,,,3529.0,
-2021-09,monthly,Whole,ACEA,170.0,39.0,2.712533272,,,,4060.0,
-2021-10,monthly,Whole,ACEA,237.0,37.0,2.573429001,,,,4168.0,
-2021-11,monthly,Whole,ACEA,228.0,18.0,1.251938433,,,,4007.0,
-2021-12,monthly,Whole,ACEA,114.0,23.0,1.599699109,,,,2490.0,
+2015-06,yearly,Whole,ACEA,123.0,20.52020353,216.0,29038.0,31031.0,239.0,60668.0,"HEV, OTHERS and TOTAL corrected: ACEA's 2015 quarters (reference/acea_quarterly_columns.csv), Eurostat's 2015 total (reference/eurostat_car_fuels.csv)"
+2016-06,yearly,Whole,ACEA,151.0,37.47545645,394.0,31429.0,32589.0,299.0,64899.0,"HEV, OTHERS and TOTAL corrected: ACEA's 2016 quarters (reference/acea_quarterly_columns.csv), Eurostat's 2016 total (reference/eurostat_car_fuels.csv)"
+2017-06,yearly,Whole,ACEA,297.0,101.0359174,1062.0,38229.0,32410.0,378.0,72477.0,"HEV, OTHERS and TOTAL corrected: ACEA's 2017 quarters (reference/acea_quarterly_columns.csv), Eurostat's 2017 total (reference/eurostat_car_fuels.csv)"
+2018-01,monthly,Whole,ACEA,29.0,26.0,138.0,4439.0,2307.0,19.0,6958.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-02,monthly,Whole,ACEA,26.0,21.0,114.0,3652.0,1897.0,16.0,5726.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-03,monthly,Whole,ACEA,55.0,30.0,159.0,5091.0,2646.0,22.0,8003.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-04,monthly,Whole,ACEA,81.0,9.0,109.0,4592.0,2019.0,17.0,6827.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-05,monthly,Whole,ACEA,37.0,23.0,121.0,5108.0,2247.0,18.0,7554.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-06,monthly,Whole,ACEA,33.0,30.0,121.0,5124.0,2253.0,19.0,7580.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-07,monthly,Whole,ACEA,32.0,14.0,153.0,4236.0,1959.0,13.0,6407.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-08,monthly,Whole,ACEA,24.0,18.0,138.0,3824.0,1769.0,11.0,5784.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-09,monthly,Whole,ACEA,50.0,8.0,119.0,3292.0,1522.0,10.0,5001.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-10,monthly,Whole,ACEA,49.0,10.0,123.0,3842.0,1602.0,21.0,5647.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2018-11,monthly,Whole,ACEA,35.0,18.0,117.0,3622.0,1512.0,20.0,5324.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2018-12,monthly,Whole,ACEA,29.0,9.0,81.0,2522.0,1052.0,14.0,3707.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-01,monthly,Whole,ACEA,24.0,10.0,143.0,4481.0,2092.0,10.0,6760.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-02,monthly,Whole,ACEA,25.0,13.0,130.0,4081.0,1904.0,9.0,6162.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-03,monthly,Whole,ACEA,86.0,8.0,153.0,4778.0,2230.0,11.0,7266.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-04,monthly,Whole,ACEA,55.0,5.0,233.0,4055.0,1990.0,12.0,6350.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv)
+2019-05,monthly,Whole,ACEA,28.0,8.0,274.0,4762.0,2336.0,14.0,7422.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv)
+2019-06,monthly,Whole,ACEA,72.0,4.0,255.0,4417.0,2167.0,12.0,6927.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv)
+2019-07,monthly,Whole,ACEA,34.0,1.0,220.0,3976.0,1687.0,11.0,5929.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-08,monthly,Whole,ACEA,24.0,4.0,186.0,3363.0,1426.0,8.0,5011.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-09,monthly,Whole,ACEA,55.0,7.0,194.0,3516.0,1491.0,10.0,5273.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-10,monthly,Whole,ACEA,93.0,14.0,218.0,3834.0,1793.0,6.0,5958.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-11,monthly,Whole,ACEA,70.0,6.0,190.0,3359.0,1571.0,6.0,5202.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-12,monthly,Whole,ACEA,13.0,4.0,165.0,2904.0,1359.0,5.0,4450.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-01,monthly,Whole,ACEA,116.0,8.0,244.0,3771.0,2055.0,2.0,6196.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-02,monthly,Whole,ACEA,167.0,5.0,215.0,3324.0,1812.0,1.0,5524.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-03,monthly,Whole,ACEA,105.0,5.0,105.0,1618.0,883.0,1.0,2717.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-04,monthly,Whole,ACEA,80.0,5.0,42.0,1101.0,596.0,6.0,1830.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-05,monthly,Whole,ACEA,101.0,7.0,119.0,3126.0,1695.0,17.0,5065.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-06,monthly,Whole,ACEA,135.0,24.0,153.0,3997.0,2167.0,23.0,6499.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-07,monthly,Whole,ACEA,144.0,3.0,174.0,3936.0,2079.0,24.0,6360.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-08,monthly,Whole,ACEA,69.0,11.0,119.0,2699.0,1426.0,17.0,4341.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-09,monthly,Whole,ACEA,165.0,15.0,119.0,2684.0,1418.0,17.0,4418.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-10,monthly,Whole,ACEA,212.0,12.0,183.0,2533.0,1553.0,33.0,4526.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-11,monthly,Whole,ACEA,135.0,8.0,144.0,2005.0,1230.0,27.0,3549.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-12,monthly,Whole,ACEA,238.0,15.0,89.0,1230.0,754.0,16.0,2342.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-01,monthly,Whole,ACEA,59.0,10.0,354.0,2615.0,1300.0,33.0,4371.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-02,monthly,Whole,ACEA,110.0,15.0,388.0,2855.0,1421.0,37.0,4826.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-03,monthly,Whole,ACEA,167.0,11.0,564.0,4165.0,2070.0,52.0,7029.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-04,monthly,Whole,ACEA,96.0,12.0,488.0,2478.0,1092.0,45.0,4211.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-05,monthly,Whole,ACEA,121.0,29.0,605.0,3071.0,1354.0,57.0,5237.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-06,monthly,Whole,ACEA,139.0,38.0,589.0,2989.0,1318.0,55.0,5128.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-07,monthly,Whole,ACEA,93.0,30.0,565.0,2710.0,922.0,52.0,4372.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-08,monthly,Whole,ACEA,154.0,22.0,446.0,2138.0,727.0,42.0,3529.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-09,monthly,Whole,ACEA,170.0,39.0,513.0,2455.0,836.0,47.0,4060.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-10,monthly,Whole,ACEA,237.0,37.0,547.0,2477.0,815.0,55.0,4168.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-11,monthly,Whole,ACEA,228.0,18.0,529.0,2391.0,787.0,54.0,4007.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-12,monthly,Whole,ACEA,114.0,23.0,331.0,1496.0,493.0,33.0,2490.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
 2022-01,monthly,Whole,ACEA,140.0,51.0,600.0,2687.0,768.0,74.0,4320.0,
 2022-02,monthly,Whole,ACEA,145.0,62.0,434.0,2521.0,609.0,42.0,3813.0,
 2022-03,monthly,Whole,ACEA,256.0,59.0,569.0,2850.0,838.0,55.0,4627.0,

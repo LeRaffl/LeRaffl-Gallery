@@ -200,6 +200,7 @@ def params_keys() -> set[str]:
 CHECKS = {
     "sd_countries": "listed in SD_COUNTRIES (index.html) — Submit-Data tab",
     "flag_png": "assets/flags/<slug>.png exists, slug as R/render_country.R derives it",
+    "flag_small": "assets/flags/small/<slug>.webp exists (scripts/build_flag_thumbs.py) — lists on the site",
     "flag_emoji": "flag emoji in R/post_text.R (.pt_flag) — post text",
     "region_color": "in COUNTRY_REGION (index.html) — continent colour in Compare / map",
     "geo_group": "in a geographic BUILDER_GROUPS group (index.html + snapshot_builder.py) — Builder / Time-lapse regional curves",
@@ -282,6 +283,8 @@ def run(only: str | None) -> int:
         slug = r_slug(c)
         if not (REPO / f"assets/flags/{slug}.png").exists():
             failures["flag_png"] = f"assets/flags/{slug}.png missing"
+        elif not (REPO / f"assets/flags/small/{slug}.webp").exists():
+            failures["flag_small"] = "run python3 scripts/build_flag_thumbs.py"
         if c not in flags:
             failures["flag_emoji"] = "add the regional-indicator pair to the map in R/post_text.R"
         if c not in region:

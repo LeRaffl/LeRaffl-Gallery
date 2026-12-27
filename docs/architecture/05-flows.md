@@ -19,12 +19,12 @@ End-to-end sequence diagrams for every meaningful user journey or background pro
 | K | [Auto-ingest multi-country from ACEA](#flow-k--acea-ingest) | Daily cron (16th–end of month, 08:40 UTC) or manual dispatch | Updated `data/<Country>.csv` for ≤21 countries → sequential Flow B for each |
 | L | [Snapshot Builder curves](#flow-l--snapshot-builder) | Monthly cron (25th, 09:00 UTC) or manual dispatch | New `builder_history/<date>.csv` + updated `index.json`, **and** a new `backtest/` month with `backtest/series/` + GIFs rebuilt |
 | L₀ | [Fleet data refresh](37-fleet-data-harmonization.md#74-maintenance) | Monthly cron (9th, 06:30 UTC) or manual dispatch | Re-fetched `fleet/*.csv` inputs (Eurostat, SSB, Ember) + rebuilt `fleet/fleet_calibration.json` and `fleet/survival_fit.csv` |
-| L₀′ | [Periodic fleet stock](37-fleet-data-harmonization.md) (§4d) | Daily cron (10th–25th, 07:40 UTC) or manual dispatch | Updated `fleet/fleet_stock_periodic.csv` (Germany, Denmark, Austria, Finland; no render, nothing reads it yet) |
+| L₀′ | [Periodic fleet stock](37-fleet-data-harmonization.md) (§4d) | Daily cron (10th–25th, 07:40 UTC) or manual dispatch | Updated `fleet/fleet_stock_periodic.csv` (Germany, Denmark, Austria, Finland; no render; `build_fleet_yearend.py` takes Denmark's and Austria's December from it) |
 | L₁ | [Fleet calibration](37-fleet-data-harmonization.md#7--calibration--what-the-projection-is-fitted-to) | Monthly cron (10th, 06:30 UTC), manual dispatch, or a push changing `fleet/fleet_initial.csv` | Rebuilt `fleet/fleet_calibration.json` (no render: the Fleet tab reads it directly) |
 | L₂ | [Auto-ingest Uruguay from ACAU](#flow-l--acau-ingest) | Daily cron (1st–end of month, 08:10 UTC) or manual dispatch | Updated `data/Uruguay.csv` → triggers Flow B for Uruguay |
 | M | [Auto-ingest Türkiye from TÜİK](#flow-m--tuik-ingest) | Daily cron (15th–end of month, 08:30 UTC) or manual dispatch | Updated `data/Türkiye.csv` → triggers Flow B for Türkiye |
 | N | [Auto-ingest USA from ANL](#flow-n--anl-ingest) | Daily cron (10th–end of month, 10:30 UTC) or manual dispatch (`months=0` = full refresh) | Updated `data/USA.csv` (trailing 3-month window, sanity-checked) → triggers Flow B for USA |
-| O | [Auto-ingest Netherlands from RDW/Swing](#flow-o--rdw-swing-ingest) | Daily cron (1st–15th, 06:30 UTC) or manual dispatch | Updated `data/Netherlands.csv` / `Netherlands_Used.csv` / `Netherlands_HDV.csv` → per-variant Flow B |
+| O | [Auto-ingest Netherlands from RDW/Swing](#flow-o--rdw-swing-ingest) | Daily cron (06:30 UTC) or manual dispatch | Updated `data/Netherlands.csv` / `Netherlands_Used.csv` / `Netherlands_HDV.csv` → per-variant Flow B |
 | P | [Auto-ingest China from CPCA](#flow-p--cpca-ingest) | Daily cron (1st–end of month, 11:00 UTC) or manual dispatch | Updated `data/China.csv` (+ `China_Wholesale.csv`) → triggers Flow B for China |
 | Q | [Auto-ingest Denmark from Statbank](#flow-q--statbank-ingest) | Daily cron (1st–15th, 05:15 and 07:20 UTC) or manual dispatch | Updated `data/Denmark.csv` and four variant CSVs → per-variant Flow B |
 | R | [Auto-ingest Finland from PxWeb](#flow-r--pxweb-ingest) | Daily cron (1st–15th, 04:40 UTC) or manual dispatch | Updated `data/Finland.csv` and five variant CSVs → per-variant Flow B |
@@ -122,14 +122,15 @@ sequenceDiagram
 
     Runner->>Repo: git add images/ params.csv weights.csv posts/ bands/
     Runner->>Repo: git commit -m "chore: render Germany (Whole)"
-    Runner->>Repo: git push origin master
+    Runner->>Repo: fetch, rebase, git push origin master (scripts/commit_render.py, repeated if rejected)
     Runner->>Repo: gh workflow run build-manifest.yml
 
-    Repo->>Pages: deploy hook
+    Note over Repo: build-manifest → build-source-pages → deploy-site
+    Repo->>Pages: deploy-site.yml (scripts/build_site.py)
     Pages->>Pages: serve updated assets
 ```
 
-After this, Flow E (manifest rebuild) is explicitly dispatched by the Render-country workflow. Direct maintainer pushes to `images/**` still trigger Flow E through the path filter. The manifest commit then pushes to `master`, which GitHub Pages auto-deploys (Pages-from-branch; no separate Pages workflow exists or is needed). Flow E ends with an explicit dispatch of `build-source-pages.yml` (master only), so the source pages and country briefs show the new month once it has finished. The same run rebuilds `sources/updates.json` from the data commits, so the new month also appears under **Latest updates** on the home page ([66](66-latest-updates.md)).
+After this, Flow E (manifest rebuild) is explicitly dispatched by the Render-country workflow. Direct maintainer pushes to `images/**` still trigger Flow E through the path filter. The manifest commit then pushes to `master`, which goes live with the deploy at the end of the chain. Flow E ends with an explicit dispatch of `build-source-pages.yml` (master only), so the source pages and country briefs show the new month once it has finished. The same run rebuilds `sources/updates.json` from the data commits, so the new month also appears under **Latest updates** on the home page ([66](66-latest-updates.md)). Its last step dispatches `deploy-site.yml`, which publishes everything up to there ([02 § 2.8](02-components.md#28-github-pages)); bot commits start no workflow by themselves.
 
 **Performance notes:**
 - Cold runner: ~2 min including R-package install
@@ -251,6 +252,8 @@ sequenceDiagram
     par (in parallel for each visible card)
         Browser->>Pages: GET images/<period>/<slug>_*.png
         Pages-->>Browser: PNG
+        Browser->>Repo: archived chart: GET raw.githubusercontent.com/…
+        Repo-->>Browser: PNG
     end
     par (on tab switch)
         Browser->>Pages: GET params.csv (Builder/Thresholds/Durations/TimeInterval/Map)
@@ -358,7 +361,7 @@ sequenceDiagram
 
 ## Flow I — ANAC ingest
 
-Chile follows the same `fetch-<country>` pattern as Brazil, with one twist: ANAC publishes **two** PDFs per month and they don't appear at the same time. The cron runs daily from the 14th onward and the script self-throttles via the CSV's latest period — most invocations are a no-op.
+Chile follows the same `fetch-<country>` pattern as Brazil, with one twist: ANAC publishes **two** PDFs per month and they don't appear at the same time. The cron runs daily from the 14th onward and the script self-throttles via the months the CSV already holds — most invocations are a no-op, and a month missed earlier is fetched later (item 8 below).
 
 ```mermaid
 sequenceDiagram
@@ -369,8 +372,8 @@ sequenceDiagram
     participant Render as render-country.yml
 
     Cron->>Job: workflow_dispatch OR cron (daily 14–31, 08:00 UTC)
-    Job->>CSV: read latest period
-    alt Latest period ≥ target month
+    Job->>CSV: read the months it holds
+    alt No month missing up to the previous one
         Job-->>Cron: Exit cleanly (no-op)
     else Target month missing
         Job->>Site: GET /category/estudio-de-mercado/ (browser UA)
@@ -408,6 +411,10 @@ sequenceDiagram
 5. **`0.0` PETROL/DIESEL suppressed the TTM chart from 2025-09 on.** Chile's TTM (trailing-12-month) shares chart silently stopped rendering: `render_country` produced every other Chile chart but no `chile_ttm_shares_*.png`. Root cause is a data-shape inconsistency, not the renderer. ANAC publishes no petrol/diesel split — all combustion sits in `ICE` — so `PETROL`/`DIESEL` had always been left **empty**; but from the 2025-09 row `build_row` started writing `0.0` there. `compute_ttm_long` (R/data.R) skips a fuel column only when it is *entirely* NA; the new `0.0`s made PETROL/DIESEL no longer all-NA, so they were kept, and the **strict** rolling window (a bar needs all 12 trailing months non-NA to hit 100%) never found a complete window — PETROL/DIESEL only had values for the trailing ~11 months — so *every* row was dropped and the function returned `NULL`. The chart worked before 2025-09 precisely because those columns were fully blank and thus skipped. Fix (two parts): `build_row` now writes `PETROL`/`DIESEL` as `""` (matching the pre-2025-09 history and the "no split" semantics), and the 11 stray `0.0` rows (2025-09…2026-07) in `data/Chile.csv` were blanked. Simulating the strict-window logic confirms the flip: 0 kept rows → 128 kept rows (2015-12…2026-07). A `render-country` dispatch for Chile regenerates the chart. **General gotcha:** for a source with no split for a fuel column, leave the cell empty — never `0.0` — or the TTM chart drops the whole series.
 
 6. **Octubre-2026 `ANAC_CyBE_Octubre_2026_Final.pdf` — a third rename left the run green for days.** ANAC's Mercado PDF for October was online on 2026-11-06; the Cero y Bajas Emisiones report followed on 2026-11-26 (the Emisiones report normally trails Mercado by about three weeks) under a new name, `ANAC_CyBE_Octubre_2026_Final.pdf`, instead of `…Informe-Cero-y-Bajas-Emisiones-<Mes>-<Año>….pdf`. Neither the listing regex nor the canonical candidates matched it, so every run from the 27th logged `missing ['Cero y Bajas Emisiones']` and exited 0 — indistinguishable from "not published yet". Nothing wrong was written (the parsers read the October PDFs correctly: total 27,687, BEV 995, PHEV 670, HEV 1,229); October was merely missing. Fix: `report_patterns()` (one place for both filename patterns, optional `<MM>-` prefix, `_`/`-` separators, optional `_Final`, trailing digits/`_`), the new name first in `canonical_urls()`, and a loud half-found month in `discover_pdfs()`: Mercado without Emisiones (or the reverse) is a `::warning::` annotation — normally just the three-week lag — but a PDF for the same month that is listed and matches **neither** pattern fails the run with `::error::` and names the file, so the next rename shows up the day it happens. `scripts/test_fetch_chile.py` pins every filename seen so far.
+
+7. **Noviembre-2026 `Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf` — a fourth rename, this time loud, and a new table layout behind it.** The long title came back with `_` instead of `-`. The check added after item 6 failed the runs of 2026-12-22 and 2026-12-24 and named the file; nothing was written. `report_patterns()` now builds both patterns from the one thing that has never changed (title, month, year, in that order) and leaves prefix, separators and the ending open, for Mercado as well as for Emisiones; a new title still fails the run. Reading the file then failed on HEV: its tables put one cell on each line, and the total row of the monthly brand ranking was matched on a single line. `_parse_convencional_monthly()` now reads that row across line breaks and only trusts it when the vehicle segments add up to the grand total (49 + 1,160 + 31 = 1,240). BEV and PHEV were not affected.
+
+8. **A month missed until its last day was lost for good.** The fetcher only ever asked for the previous calendar month, and the cron ends with the month, so a month whose reports could not be read by then would never have been asked for again. `months_to_fetch()` now also returns any of the six months before that the CSV lacks, oldest first; an overdue month that still cannot be found is a `::warning::` and does not hold up the next one. A manual dispatch with a year and month, URLs or `force` still means exactly one month.
 
 ## Flow J — JADA ingest
 
@@ -566,7 +573,8 @@ Before drafting the per-country rules we read every existing `data/<Country>.csv
 
 | Country | Most recent source | Notes |
 |---|---|---|
-| Bulgaria, Croatia, Cyprus, Iceland, Romania, Slovakia, Slovenia | `ACEA` | Pure ACEA-sourced — natural fit for the always-list. (France, Greece, Lithuania, Latvia, Estonia and Belgium were here too until they moved to SDES, SEAA, Regitra, CSDD, Transpordiamet and DIV.) |
+| Romania | `ACEA / APIA` (from 2022-01) | **Since 2026-12** `scripts/fetch_romania.py` ([68](68-source-romania.md)) writes the month from APIA's press release about two weeks before ACEA (source `APIA`, provisional). ACEA then overwrites it and keeps APIA's plug-in count, because its own hybrid figure includes the plug-ins (`split_plugins()`). |
+| Bulgaria, Croatia, Cyprus, Iceland, Slovakia, Slovenia | `ACEA` | Pure ACEA-sourced — natural fit for the always-list. (France, Greece, Lithuania, Latvia, Estonia and Belgium were here too until they moved to SDES, SEAA, Regitra, CSDD, Transpordiamet and DIV.) |
 | Latvia | `CSDD` (from 2015-01) | **Since 2026-10** on the conditional list: `scripts/fetch_latvia.py` ([58](58-source-latvia.md)) writes each month from the vehicle register's first-registration records about ten days after month end, before ACEA. CSDD is ACEA's source for Latvia and the two agree to the car; ACEA writes only a month CSDD has not published yet, and the next CSDD run replaces it. |
 | Estonia | `Transpordiamet` (from 2021-01), `ACEA` before | **Since 2026-10** on the conditional list: `scripts/fetch_estonia.py` ([57](57-source-estonia.md)) writes each month from the traffic register's monthly workbook in the first days of the next month, about three weeks before ACEA. ACEA writes only a month the workbook has not delivered yet; the next Transpordiamet run replaces it and keeps ACEA's figure in the row's notes. |
 | Belgium | `DIV` (from 2013-01) | **Since 2026-10** on the conditional list: `scripts/fetch_belgium.py` ([59](59-source-belgium.md)) writes each month from the FPS Mobility's monthly registration CSV, published on the 2nd of the next month — about three weeks before ACEA. DIV is ACEA's source for Belgium (DIV ~0.4 % above ACEA); ACEA writes only a month DIV has not published yet, and the next DIV run replaces it. |
@@ -596,7 +604,7 @@ The maintainer maintains the gallery for a ~50-country roster; ACEA only covers 
 
 | Bucket | Countries | When ACEA writes |
 |---|---|---|
-| Always-list (10) | Bulgaria, Croatia, Cyprus, Czechia, Hungary, Iceland, Malta, Romania, Slovakia, Slovenia (France left for SDES, [36](36-source-france.md)) | Always overwrites the current-month row, source becomes `ACEA`. For Czechia that row was written ~3 weeks earlier from the RSV register ([51](51-source-czechia.md)); ACEA's figure replaces it. |
+| Always-list (10) | Bulgaria, Croatia, Cyprus, Czechia, Hungary, Iceland, Malta, Romania, Slovakia, Slovenia (France left for SDES, [36](36-source-france.md)) | Always overwrites the current-month row, source becomes `ACEA`. For Czechia that row was written ~3 weeks earlier from the RSV register ([51](51-source-czechia.md)); ACEA's figure replaces it. Romania's was written ~2 weeks earlier from APIA's release ([68](68-source-romania.md)); PHEV stays APIA's, source `ACEA / APIA`. |
 | Conditional-list (8) | Lithuania (Regitra from 2026-10, [55](55-source-lithuania.md)), Latvia (CSDD from 2026-10, [58](58-source-latvia.md)), Estonia (Transpordiamet from 2026-10, [57](57-source-estonia.md)), Belgium (DIV from 2026-10, [59](59-source-belgium.md)), Luxembourg, Norway, Poland (PZPM fallback; Switzerland until 2026-09), Greece (SEAA fallback since 2026-10 — on a `SEAA` row ACEA only replaces the derived HEV/PETROL/DIESEL with its counts, source `SEAA / ACEA`, [53](53-source-greece.md) §3) | Writes the current-month row only if the existing row's `source` is exactly `ACEA` or no row exists — or is a national fetcher's provisional row (`Regitra (provisional)`: Lithuania's estimated PHEV/HEV split, which ACEA's counted split replaces). Mixed-source rows (e.g. `ofv.no & ACEA`) are left untouched — and Luxembourg, Norway and Poland sit on blended or national sources, so for them the practical effect is "never write". For Greece it is "write a month SEAA has not published yet": ACEA usually publishes after SEAA, and if not, its row is replaced by SEAA's next run; for Lithuania it is "fill a month Regitra has not reached, or replace its provisional row". The branch is kept so a future maintainer reset of any of these CSVs to pure `ACEA` would let the fetcher resume writing it. (Spain was here until it moved to its own DGT fetcher and was removed from ACEA entirely; Poland is likewise handled by PZPM.) |
 
 ACEA's PDF also covers Austria, Germany, Ireland, Italy, Portugal, the United Kingdom, plus Denmark, Finland, Netherlands and Sweden — none are in this fetcher's scope. Ireland and Portugal now have their own workflows ([Flow T](#flow-t--simi-ingest), [Flow U](#flow-u--acap-ingest)); Austria/Germany/Italy/UK get their own (more granular) per-country workflows planned for later; Denmark/Finland/Netherlands/Sweden are fed from national databases that expose richer splits than ACEA (Private / Industry / Used / HDV / native HEV / flexifuel) and have their own workflows ([Flow Q](#flow-q--statbank-ingest), [Flow R](#flow-r--pxweb-ingest), [Flow O](#flow-o--rdw-swing-ingest), [Flow S](#flow-s--scb-ingest)). The ACEA fetcher script skips all of them silently regardless.
@@ -673,7 +681,7 @@ ACEA's March 2026 release went out on **23 April 2026** (the embargo line on pag
 
 4. **`workflow_dispatch` boolean inputs arrive as strings.** GitHub Actions sometimes serialises `boolean`-typed inputs as the string `'true'` / `'false'` rather than JSON `true` / `false`, depending on the caller path (UI vs API vs `workflow_call`). The expression `inputs.force_render == true` silently evaluated to `false` on the string form, so ticking the checkbox had no effect and the `--force-render` flag was never passed to the Python script. Fix: `(inputs.force_render == true || inputs.force_render == 'true') && '1' || ''` — accept both the JSON boolean and the string representation. Applied to both `force` and `force_render` inputs in `fetch-acea.yml`.
 
-5. **Race condition: `build-manifest.yml` commits between sequential render checkouts.** Each render's `EndBug/add-and-commit` push triggers `build-manifest.yml` asynchronously. With `max-parallel: 1` the renders are serial, but the manifest run dispatched by render N completes and commits `manifest.json` to the branch while render N+1's R script is still running. When render N+1 then calls `EndBug/add-and-commit`, it tries to push its render outputs against a remote that has advanced past its checkout SHA — non-fast-forward error. The `concurrency: cancel-in-progress: true` group on `build-manifest.yml` only coalesces triggers; it doesn't prevent the manifest commit from landing before N+1 pushes. Fix: `pull: '--rebase --autostash'` on the `EndBug/add-and-commit@v9` step in `render-country.yml`. The add-and-commit action pulls and rebases before pushing, absorbing any intervening manifest commits cleanly. The final manifest is still built once after all renders complete.
+5. **Race condition: `build-manifest.yml` commits between sequential render checkouts.** Each render's `EndBug/add-and-commit` push triggers `build-manifest.yml` asynchronously. With `max-parallel: 1` the renders are serial, but the manifest run dispatched by render N completes and commits `manifest.json` to the branch while render N+1's R script is still running. When render N+1 then calls `EndBug/add-and-commit`, it tries to push its render outputs against a remote that has advanced past its checkout SHA — non-fast-forward error. The `concurrency: cancel-in-progress: true` group on `build-manifest.yml` only coalesces triggers; it doesn't prevent the manifest commit from landing before N+1 pushes. Fix: `pull: '--rebase --autostash'` on the `EndBug/add-and-commit@v9` step in `render-country.yml`. The add-and-commit action pulls and rebases before pushing, absorbing any intervening manifest commits cleanly. The final manifest is still built once after all renders complete. **That was not enough for renders of several countries at once (2026-12):** a commit landing between the action's pull and its push still rejected the push (`cannot lock ref`, e.g. Cyprus and Greece on 2026-12-23), and two renders changing neighbouring rows of `params.csv` / `weights.csv` stopped with "conflicting files" (e.g. Latvia on 2026-12-12). Either way the finished render was thrown away and had to be started again by hand. `render-country.yml` now commits through `scripts/commit_render.py`, which repeats the push and merges those CSVs by row ([02 § 2.5](02-components.md)).
 
 6. **The same race, on a fetcher: a data commit built and then thrown away.** Immediately after a PR merge, `build-source-pages.yml` and `build-manifest.yml` both pushed to `master` inside the ~70 s between `fetch-colombia.yml` checking out and pushing. The fetch itself succeeded and the commit was *created* (`summary: { changes: 1, insertions: 1 }`), but the push was rejected non-fast-forward and the commit discarded — `committed: true, pushed: false`, the step red, the new month absent. Issue 5 had already found this fix for `render-country.yml`, and `fetch-israel.yml`, `fetch-nepal.yml`, `build-manifest.yml` and `snapshot-builder.yml` had each acquired it after being bitten in turn; the remaining 33 workflows were one unlucky window away from the same thing. Fix: `pull: '--rebase --autostash'` on **every** `EndBug/add-and-commit@v9` step in the repo, so this is now an invariant rather than a patch applied per incident. Any new workflow that commits back to the branch must carry it.
 
@@ -1085,7 +1093,7 @@ sequenceDiagram
     participant CSVs as data/Netherlands{,_Used,_HDV}.csv
     participant Render as render-country.yml
 
-    Cron->>Job: workflow_dispatch OR cron (daily 1–15, 06:30 UTC)
+    Cron->>Job: workflow_dispatch OR cron (daily, 06:30 UTC)
     loop per variant in {Whole, Used, HDV}
         Job->>Swing: GET /viewer?workspace_guid=<TEMPLATE> (via relay)
         Swing-->>Job: HTML with Globals.workspaceId = "<session workspace>"
@@ -1120,7 +1128,7 @@ sequenceDiagram
 
 **Why a separate `Used Imports` variant:** the Dutch market includes a sizeable parallel-import stream (used cars imported from Germany/Belgium and re-registered). RDW publishes this as its own dimension; we surface it so the maintainer can compare the new-registration trajectory against the used-import trajectory in the gallery's variant picker.
 
-**Why daily 1st–15th at 06:30 UTC:** RDW publishes the previous month sometime in the first half of the following month — exact day varies. We poll daily and the script self-throttles once the previous month's row exists in all three CSVs (no diff, no commit, no render trigger). 06:30 UTC sits clear of the 08:00 UTC slot used by Brazil/Chile/Japan/Türkiye/Uruguay/ACEA and most country-side timezones.
+**Why daily at 06:30 UTC:** RDW publishes the previous month usually in the first half of the following month, sometimes later (November 2026 was not out on 16 December). We poll daily and the script self-throttles once the previous month's row exists in all three CSVs (no diff, no commit, no render trigger). 06:30 UTC sits clear of the 08:00 UTC slot used by Brazil/Chile/Japan/Türkiye/Uruguay/ACEA and most country-side timezones.
 
 **Why Swing-permalinks instead of a documented API:** the Swing viewer exposes only its SPA's own undocumented REST endpoints (`presentationfromurl`, `presentation/<id>`), which need a session workspace bootstrapped from the permalink page and a POST. (Until 2026-09 it was `GetTableStart` / `GetTableRows` on a server-rendered page — [10 § 2](10-source-netherlands.md#2-the-swing-endpoint-flow).) Reverse-engineering and replaying this is the only path; the alternative is a once-a-month manual CSV download, which contradicts the project's automation goal.
 

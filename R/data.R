@@ -29,7 +29,7 @@ load_country_csv <- function(path) {
   # "yearly"; normalise here so fit.R/upsert.R yearly handling applies.
   df$time_interval[df$time_interval %in% "annual"] <- "yearly"
   # "monthly_est" = a monthly row whose values are partly estimated from an
-  # annual figure (docs/architecture/03-data-objects.md). Everything numeric
+  # annual or quarterly figure (docs/architecture/03-data-objects.md). Everything numeric
   # treats it as monthly (TTM, fit, post texts, upsert); only the charts
   # look at `estimated` and draw those points hollow.
   df$estimated <- df$time_interval %in% "monthly_est"
@@ -41,6 +41,12 @@ load_country_csv <- function(path) {
                        "CNG", "LPG", "FLEXFUEL", "ETHANOL", "OTHERS", "ICE"), names(df))
   empty <- vapply(df[fuels], function(x) is.na(x) | trimws(as.character(x)) == "", logical(nrow(df)))
   silent <- rowSums(!matrix(empty, nrow = nrow(df))) == 0
+  # Same for a row whose source counted BEV together with the hybrids (BEV
+  # empty, HEV filled; Romania 2012): BEV is unknown there, not zero.
+  if (all(c("BEV", "HEV") %in% fuels)) {
+    e <- matrix(empty, nrow = nrow(df), dimnames = list(NULL, fuels))
+    silent <- silent | (e[, "BEV"] & !e[, "HEV"])
+  }
   if (any(!silent)) df <- df[!silent, , drop = FALSE]
   df$year <- period_to_year(df$period)
   df$overall <- as.numeric(df$TOTAL)
@@ -66,15 +72,17 @@ load_country_csv <- function(path) {
 # (factor), value (share 0..1). Stack order matches the historical plot.
 # Countries whose TTM runs on the calendar month grid (`calendar = TRUE`
 # below). Opt-in because switching it on everywhere re-shapes ~26 other
-# series (Singapore, China, Greece, ... would gain their coarse history; a few
-# with month gaps would lose a stretch) -- that is a separate decision.
+# series (China, Greece, ... would gain their coarse history; a few with month
+# gaps would lose a stretch) -- that is a separate decision.
 TTM_CALENDAR_COUNTRIES <- c("Vietnam")
 
 # Countries whose source counts plug-ins as hybrids in the months without a
 # plug-in figure (PHEV empty, HEV filled). ACAU's 2024 file for Uruguay has no
 # plug-in code, and its revised 2025 file shows that they sit in "H" (doc 25).
+# Brazil (to 2022), Lithuania (to 2020) and Slovakia (2018) published one hybrid
+# figure (docs/architecture/67-data-corrections.md).
 # Opt-in: elsewhere an empty PHEV cell can also mean "not known".
-TTM_PHEV_IN_HEV_COUNTRIES <- c("Uruguay")
+TTM_PHEV_IN_HEV_COUNTRIES <- c("Uruguay", "Brazil", "Lithuania", "Slovakia")
 
 # Smallest share (0..1) of a hybrid-type band (HEV/MHEV/EREV/PHEV) that is still
 # shown anywhere: 0.05%, the least one printed decimal can express ("0.1%").

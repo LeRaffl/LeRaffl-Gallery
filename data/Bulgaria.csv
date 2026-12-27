@@ -1,52 +1,52 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2018-01,monthly,Whole,ACEA,16.0,2.0,112.0,1515.0,1603.0,0.0,3249.0,
-2018-02,monthly,Whole,ACEA,16.0,2.0,112.0,1515.0,1603.0,0.0,3249.0,
-2018-03,monthly,Whole,ACEA,16.0,2.0,112.0,1515.0,1603.0,0.0,3249.0,
-2018-04,monthly,Whole,ACEA,5.0,2.0,124.0,1848.0,1797.0,0.0,3778.0,
-2018-05,monthly,Whole,ACEA,5.0,2.0,124.0,1848.0,1797.0,0.0,3778.0,
-2018-06,monthly,Whole,ACEA,5.0,2.0,124.0,1848.0,1797.0,0.0,3778.0,
-2018-07,monthly,Whole,ACEA,15.0,2.0,131.0,1677.0,1775.0,80.0,3683.0,
-2018-08,monthly,Whole,ACEA,15.0,2.0,131.0,1677.0,1775.0,80.0,3683.0,
-2018-09,monthly,Whole,ACEA,15.0,2.0,131.0,1677.0,1775.0,80.0,3683.0,
-2018-10,monthly,Whole,ACEA,28.0,1.0,165.0,1224.0,1392.0,16.0,2828.0,
-2018-11,monthly,Whole,ACEA,28.0,1.0,165.0,1224.0,1392.0,16.0,2828.0,
-2018-12,monthly,Whole,ACEA,28.0,1.0,165.0,1224.0,1392.0,16.0,2828.0,
-2019-01,monthly,Whole,ACEA,31.0,6.0,124.0,1744.0,1312.0,58.0,3275.0,
-2019-02,monthly,Whole,ACEA,31.0,6.0,124.0,1744.0,1312.0,58.0,3275.0,
-2019-03,monthly,Whole,ACEA,31.0,6.0,124.0,1744.0,1312.0,58.0,3275.0,
-2019-04,monthly,Whole,ACEA,15.0,2.0,173.0,2006.0,1330.0,267.0,3796.0,
-2019-05,monthly,Whole,ACEA,15.0,2.0,173.0,2006.0,1330.0,267.0,3796.0,
-2019-06,monthly,Whole,ACEA,15.0,2.0,173.0,2006.0,1330.0,267.0,3796.0,
-2019-07,monthly,Whole,ACEA,13.0,4.0,159.0,1575.0,1342.0,274.0,3369.0,
-2019-08,monthly,Whole,ACEA,13.0,4.0,159.0,1575.0,1342.0,274.0,3369.0,
-2019-09,monthly,Whole,ACEA,13.0,4.0,159.0,1575.0,1342.0,274.0,3369.0,
-2019-10,monthly,Whole,ACEA,0.0,5.0,201.0,1748.0,1249.0,139.0,3345.0,
-2019-11,monthly,Whole,ACEA,0.0,5.0,201.0,1748.0,1249.0,139.0,3345.0,
-2019-12,monthly,Whole,ACEA,0.0,5.0,201.0,1748.0,1249.0,139.0,3345.0,
-2020-01,monthly,Whole,ACEA,49.0,21.0,167.0,954.3333333,779.6666667,28.66666667,1999.666667,
-2020-02,monthly,Whole,ACEA,49.0,21.0,167.0,954.3333333,779.6666667,28.66666667,1999.666667,
-2020-03,monthly,Whole,ACEA,49.0,21.0,167.0,954.3333333,779.6666667,28.66666667,1999.666667,
-2020-04,monthly,Whole,ACEA,34.0,8.666666667,70.66666667,1323.333333,499.6666667,8.0,1944.333333,
-2020-05,monthly,Whole,ACEA,34.0,8.666666667,70.66666667,1323.333333,499.6666667,8.0,1944.333333,
-2020-06,monthly,Whole,ACEA,34.0,8.666666667,70.66666667,1323.333333,499.6666667,8.0,1944.333333,
-2020-07,monthly,Whole,ACEA,8.666666667,3.666666667,40.0,1940.0,303.3333333,0.0,2295.666667,
-2020-08,monthly,Whole,ACEA,8.666666667,3.666666667,40.0,1940.0,303.3333333,0.0,2295.666667,
-2020-09,monthly,Whole,ACEA,8.666666667,3.666666667,40.0,1940.0,303.3333333,0.0,2295.666667,
-2020-10,monthly,Whole,ACEA,20.0,4.0,38.0,1478.666667,225.6666667,11.66666667,1778.0,
-2020-11,monthly,Whole,ACEA,20.0,4.0,38.0,1478.666667,225.6666667,11.66666667,1778.0,
-2020-12,monthly,Whole,ACEA,20.0,4.0,38.0,1478.666667,225.6666667,11.66666667,1778.0,
-2021-01,monthly,Whole,ACEA,37.0,26.33333333,170.0,990.3333333,643.6666667,17.66666667,1885.0,
-2021-02,monthly,Whole,ACEA,37.0,26.33333333,170.0,990.3333333,643.6666667,17.66666667,1885.0,
-2021-03,monthly,Whole,ACEA,37.0,26.33333333,170.0,990.3333333,643.6666667,17.66666667,1885.0,
-2021-04,monthly,Whole,ACEA,59.0,23.0,140.0,1324.0,895.0,9.0,2450.0,
-2021-05,monthly,Whole,ACEA,58.0,22.0,139.0,1323.0,895.0,9.0,2446.0,
-2021-06,monthly,Whole,ACEA,58.0,22.0,139.0,1323.0,895.0,9.0,2446.0,
-2021-07,monthly,Whole,ACEA,32.0,6.0,55.0,1833.0,296.0,2.0,2224.0,
-2021-08,monthly,Whole,ACEA,32.0,6.0,55.0,1833.0,296.0,2.0,2224.0,
-2021-09,monthly,Whole,ACEA,32.0,6.0,55.0,1833.0,296.0,2.0,2224.0,
-2021-10,monthly,Whole,ACEA,43.0,7.0,50.0,1350.666667,258.0,7.0,1715.666667,
-2021-11,monthly,Whole,ACEA,43.0,7.0,50.0,1350.666667,258.0,7.0,1715.666667,
-2021-12,monthly,Whole,ACEA,43.0,7.0,50.0,1350.666667,258.0,7.0,1715.666667,
+2018-01,monthly_est,Whole,ACEA,14.0,2.0,99.0,1345.0,1005.0,0.0,2465.0,"Estimated from quarterly data: ACEA's 2018-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-02,monthly_est,Whole,ACEA,15.0,2.0,104.0,1394.0,1044.0,0.0,2559.0,"Estimated from quarterly data: ACEA's 2018-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-03,monthly_est,Whole,ACEA,19.0,3.0,133.0,1807.0,1350.0,0.0,3312.0,"Estimated from quarterly data: ACEA's 2018-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-04,monthly_est,Whole,ACEA,5.0,2.0,109.0,1623.0,1113.0,0.0,2852.0,"Estimated from quarterly data: ACEA's 2018-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-05,monthly_est,Whole,ACEA,5.0,3.0,126.0,1883.0,1291.0,0.0,3308.0,"Estimated from quarterly data: ACEA's 2018-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-06,monthly_est,Whole,ACEA,6.0,3.0,137.0,2040.0,1400.0,0.0,3586.0,"Estimated from quarterly data: ACEA's 2018-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-07,monthly_est,Whole,ACEA,15.0,3.0,128.0,1479.0,1012.0,79.0,2716.0,"Estimated from quarterly data: ACEA's 2018-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-08,monthly_est,Whole,ACEA,16.0,2.0,137.0,1574.0,1075.0,83.0,2887.0,"Estimated from quarterly data: ACEA's 2018-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-09,monthly_est,Whole,ACEA,15.0,3.0,130.0,1502.0,1028.0,80.0,2758.0,"Estimated from quarterly data: ACEA's 2018-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-10,monthly_est,Whole,ACEA,27.0,1.0,161.0,1193.0,1164.0,16.0,2562.0,"Estimated from quarterly data: ACEA's 2018-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-11,monthly_est,Whole,ACEA,30.0,1.0,175.0,1287.0,1257.0,18.0,2768.0,"Estimated from quarterly data: ACEA's 2018-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2018-12,monthly_est,Whole,ACEA,27.0,1.0,161.0,1192.0,1162.0,16.0,2559.0,"Estimated from quarterly data: ACEA's 2018-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-01,monthly_est,Whole,ACEA,26.0,5.0,104.0,1457.0,704.0,48.0,2344.0,"Estimated from quarterly data: ACEA's 2019-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-02,monthly_est,Whole,ACEA,32.0,6.0,124.0,1745.0,844.0,58.0,2809.0,"Estimated from quarterly data: ACEA's 2019-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-03,monthly_est,Whole,ACEA,36.0,7.0,144.0,2030.0,981.0,68.0,3266.0,"Estimated from quarterly data: ACEA's 2019-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-04,monthly_est,Whole,ACEA,14.0,2.0,158.0,1828.0,762.0,244.0,3008.0,"Estimated from quarterly data: ACEA's 2019-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-05,monthly_est,Whole,ACEA,18.0,3.0,191.0,2212.0,922.0,295.0,3641.0,"Estimated from quarterly data: ACEA's 2019-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-06,monthly_est,Whole,ACEA,15.0,3.0,171.0,1978.0,824.0,264.0,3255.0,"Estimated from quarterly data: ACEA's 2019-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-07,monthly_est,Whole,ACEA,15.0,5.0,174.0,1719.0,907.0,300.0,3120.0,"Estimated from quarterly data: ACEA's 2019-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-08,monthly_est,Whole,ACEA,13.0,4.0,163.0,1616.0,852.0,281.0,2929.0,"Estimated from quarterly data: ACEA's 2019-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-09,monthly_est,Whole,ACEA,12.0,4.0,141.0,1390.0,733.0,242.0,2522.0,"Estimated from quarterly data: ACEA's 2019-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-10,monthly_est,Whole,ACEA,0.0,6.0,200.0,1731.0,723.0,138.0,2798.0,"Estimated from quarterly data: ACEA's 2019-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-11,monthly_est,Whole,ACEA,0.0,5.0,201.0,1744.0,729.0,140.0,2819.0,"Estimated from quarterly data: ACEA's 2019-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2019-12,monthly_est,Whole,ACEA,0.0,6.0,204.0,1770.0,739.0,141.0,2860.0,"Estimated from quarterly data: ACEA's 2019-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); that release counted light vans too, the excess over ACEA's car total is taken off DIESEL"
+2020-01,monthly_est,Whole,ACEA,57.0,24.0,195.0,1113.0,908.0,33.0,2330.0,"Estimated from quarterly data: ACEA's 2020-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-02,monthly_est,Whole,ACEA,49.0,21.0,166.0,947.0,776.0,29.0,1988.0,"Estimated from quarterly data: ACEA's 2020-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-03,monthly_est,Whole,ACEA,39.0,17.0,134.0,769.0,627.0,23.0,1609.0,"Estimated from quarterly data: ACEA's 2020-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-04,monthly_est,Whole,ACEA,20.0,5.0,41.0,458.0,293.0,7.0,824.0,"Estimated from quarterly data: ACEA's 2020-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-05,monthly_est,Whole,ACEA,27.0,7.0,57.0,627.0,400.0,9.0,1127.0,"Estimated from quarterly data: ACEA's 2020-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-06,monthly_est,Whole,ACEA,55.0,14.0,115.0,1269.0,812.0,18.0,2283.0,"Estimated from quarterly data: ACEA's 2020-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-07,monthly_est,Whole,ACEA,12.0,5.0,54.0,2643.0,413.0,0.0,3127.0,"Estimated from quarterly data: ACEA's 2020-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-08,monthly_est,Whole,ACEA,7.0,3.0,34.0,1620.0,254.0,0.0,1918.0,"Estimated from quarterly data: ACEA's 2020-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-09,monthly_est,Whole,ACEA,7.0,3.0,32.0,1541.0,240.0,0.0,1823.0,"Estimated from quarterly data: ACEA's 2020-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-10,monthly_est,Whole,ACEA,23.0,5.0,45.0,1736.0,265.0,14.0,2088.0,"Estimated from quarterly data: ACEA's 2020-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-11,monthly_est,Whole,ACEA,18.0,3.0,33.0,1284.0,196.0,10.0,1544.0,"Estimated from quarterly data: ACEA's 2020-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2020-12,monthly_est,Whole,ACEA,19.0,4.0,36.0,1420.0,217.0,11.0,1707.0,"Estimated from quarterly data: ACEA's 2020-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-01,monthly_est,Whole,ACEA,18.0,9.0,48.0,1508.0,182.0,4.0,1769.0,"Estimated from quarterly data: ACEA's 2021-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-02,monthly_est,Whole,ACEA,17.0,9.0,45.0,1415.0,171.0,3.0,1660.0,"Estimated from quarterly data: ACEA's 2021-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-03,monthly_est,Whole,ACEA,22.0,11.0,58.0,1838.0,221.0,5.0,2155.0,"Estimated from quarterly data: ACEA's 2021-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-04,monthly_est,Whole,ACEA,37.0,10.0,57.0,2116.0,180.0,0.0,2400.0,"Estimated from quarterly data: ACEA's 2021-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-05,monthly_est,Whole,ACEA,30.0,8.0,47.0,1755.0,149.0,0.0,1989.0,"Estimated from quarterly data: ACEA's 2021-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-06,monthly_est,Whole,ACEA,45.0,12.0,69.0,2605.0,222.0,0.0,2953.0,"Estimated from quarterly data: ACEA's 2021-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-07,monthly_est,Whole,ACEA,54.0,14.0,76.0,2417.0,202.0,0.0,2763.0,"Estimated from quarterly data: ACEA's 2021-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-08,monthly_est,Whole,ACEA,38.0,10.0,53.0,1665.0,139.0,0.0,1905.0,"Estimated from quarterly data: ACEA's 2021-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-09,monthly_est,Whole,ACEA,28.0,7.0,40.0,1265.0,106.0,0.0,1446.0,"Estimated from quarterly data: ACEA's 2021-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-10,monthly_est,Whole,ACEA,62.0,9.0,55.0,1328.0,348.0,0.0,1802.0,"Estimated from quarterly data: ACEA's 2021-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-11,monthly_est,Whole,ACEA,66.0,9.0,59.0,1411.0,370.0,0.0,1915.0,"Estimated from quarterly data: ACEA's 2021-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2021-12,monthly_est,Whole,ACEA,62.0,9.0,55.0,1311.0,343.0,0.0,1780.0,"Estimated from quarterly data: ACEA's 2021-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
 2022-01,monthly,Whole,ACEA,34.0,7.0,62.0,1572.0,346.0,8.0,2029.0,
 2022-02,monthly,Whole,ACEA,51.0,5.0,59.0,1433.0,383.0,0.0,1931.0,
 2022-03,monthly,Whole,ACEA,52.0,9.0,67.0,1926.0,169.0,1.0,2224.0,

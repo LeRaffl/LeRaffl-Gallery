@@ -1,0 +1,9 @@
+🇳🇱 Netherlands - November 26 - BEV Trajectory
+58.2% BEV
+16.1% PHEV
+25.7% ICE (of which 19.7%p were HEV)
+
+Trailing 12 months are:
+47.3% BEV
+19.1% PHEV
+33.6% ICE (of which 26.0%p were HEV)

@@ -306,7 +306,10 @@ def build_bars(shift: dict, limit: int = 6) -> str:
     return head + "".join(out)
 
 
-def build_miles(state: dict) -> str:
+def build_miles(state: dict, observed: float | None = None) -> str:
+    """The years in which the curve reaches 20, 50, 80 and 90%. A level is
+    "passed" only when the last twelve months (`observed`, in %) got there too;
+    when only the curve did, the row gives the observed share instead."""
     idx = mc.month_index(state["data_per"])
     today = idx / 12 if idx is not None else math.inf
     rows = []
@@ -317,6 +320,9 @@ def build_miles(state: dict) -> str:
         ci = ""
         if c["ci"] and not past:
             ci = f'<span class="fm-ci">{esc(mc._ci_text(c["ci"]))}</span>'
+        elif past and (observed is None or observed < 100 * c["level"]):
+            ci = "" if observed is None else (
+                f'<span class="fm-ci">observed {esc(mc.share(observed))}</span>')
         elif past:
             ci = '<span class="fm-ci">passed</span>'
         rows.append(f'<div class="fm-row{" fm-past" if past else ""}">'
@@ -970,7 +976,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                 weak_curve: bool = False) -> str:
     country = fm.get("country", "")
     slug = fm.get("slug", "")
-    hev_full = fm.get("hev_split") is True
+    hev_full = mc.hev_full(fm)
     head, follow = verdict(country, figures, shift)
     through = mc.period_label(rows[-1]["period"], long=True) if rows else ""
 
@@ -1028,8 +1034,8 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                                  weak_fit=weak_curve and not state["quotable"],
                                  zoom_weak=True)
         if svg and state["quotable"]:
-            shown_ci = state["band_ok"] and '"fm-ci">passed' not in build_miles(state).replace(
-                '<span class="fm-ci">passed</span>', "", 3) and "–" in build_miles(state)
+            miles = build_miles(state, (figures.get("ttm") or {}).get("share"))
+            shown_ci = state["band_ok"] and "–" in miles
             band = ('<p class="fm-note">95% confidence band.</p>' if shown_ci else "")
             if state["rel"]["status"] == "provisional":
                 # Same caveat as the source page: the dates still move.
@@ -1041,7 +1047,7 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
                 f'<p class="fl-sub">{esc(CURVE_MODEL_NOTE)}</p>'
                 f'<div class="fl-curve"><div>{svg}{mc.chart_legend(state, model_note=False)}</div>'
                 '<div class="fm-side"><div class="fm-head">The curve reaches</div>'
-                f'<div class="fm">{build_miles(state)}</div>{band}</div></div></section>')
+                f'<div class="fm">{miles}</div>{band}</div></div></section>')
         elif svg:
             why = ("The share is still too low and too flat to fit a curve that means "
                    "anything." if state["flat"] else
@@ -1112,11 +1118,14 @@ def build_flyer(fm: dict, rows: list[dict], shift: dict | None, figures: dict,
     kicker = ("Region brief · the shift to battery-electric cars"
               if fm.get("region") else
               "Country brief · the shift to battery-electric cars")
+    # A region has no source page of its own (sources/<slug>.html).
+    sources_link = "" if fm.get("region") else (
+        f'<a href="../{esc(slug)}.html">{esc(country)}: sources and method</a>')
     return FLYER_TEMPLATE.format(
         country=esc(country), theme_href=theme_href, css=FLYER_CSS, flag=flag,
         through=esc(through), head=esc(head), follow=esc(follow), hero=hero,
         loc=loc, two=two, market=market_html,
-        curve=curve, foot=foot, compare=compare, slug=esc(slug),
+        curve=curve, foot=foot, compare=compare, sources_link=sources_link,
         kicker=esc(kicker), w=SHEET_W, h=SHEET_H)
 
 
@@ -1339,7 +1348,7 @@ FLYER_TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="fl-bar"><a href="./">← All country briefs</a>
-  <a href="../{slug}.html">{country}: sources and method</a>
+  {sources_link}
   <!--fl-nav-->
   <div class="fl-exports">
   <button type="button" class="fl-pdf" onclick="window.print()">Save as PDF</button>
