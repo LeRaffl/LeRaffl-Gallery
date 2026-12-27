@@ -163,13 +163,15 @@ BEV, PHEV×2, HEV×2, PETROL, DIESEL.
 A Google Sheet was a one-time import. `data/Portugal.csv` is the record.
 Do not pull the sheet again. Months motordata no longer serves stay in the CSV.
 
-The sheet's petrol/diesel/others for 2018-01…2022-07 is a quarterly figure
-pasted onto each month. Those CSV rows keep that mix, scaled to
-`TOTAL − BEV − PHEV − HEV`, and the note starts with
-`PETROL/DIESEL/OTHERS estimated`. The scheduled fetch does not read the sheet. A manual `--sheet` run would paste the quarterly figure back.
-BEV, PHEV, HEV and TOTAL there are the monthly ACAP figures, not an
+The sheet's hybrids, petrol, diesel and others for 2018-01…2022-07 are
+quarterly figures pasted onto each month. Since December 2026 those rows split
+`TOTAL − BEV − PHEV` by ACEA's quarterly counts, and the note starts with
+`HEV estimated`; 2014–2017 follow ACEA's quarters too and are labelled
+`monthly_est`, 2010–2013 have no hybrid count
+([67](67-data-corrections.md)). The scheduled fetch does not read the sheet. A manual `--sheet` run would paste the quarterly figure back.
+BEV, PHEV and TOTAL there are the monthly ACAP figures, not an
 estimate, so the rows stay `monthly` (a `monthly_est` mark would hollow
-the BEV points). 2017 has no mix to scale and is unchanged.
+the BEV points).
 
 ## 5. The four variants (`list_catveiculo`)
 

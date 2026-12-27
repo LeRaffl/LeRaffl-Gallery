@@ -31,7 +31,7 @@ column_map:
   Overig + FCEV: OTHERS
 caveats:
 - Swing doesn't split hybrids out of petrol. For Whole from 2023-07 its petrol is split by the HEV share the RDW register counts record by record; the share, not the register's absolute counts, because cars exported or scrapped since have left the register.
-- "2018-01 to 2023-06 HEV is an estimate: Swing petrol × the register's HEV share of HEV + petrol in the month (reference/nl_register_fuel_split.csv). 2011–2017 rows have no petrol/diesel split, so their HEV = TOTAL × the register's HEV share of all the month's cars, and petrol and diesel stay blank."
+- "2018-01 to 2023-06 HEV is an estimate: Swing petrol × the register's HEV share of HEV + petrol in the month (reference/nl_register_fuel_split.csv). 2011–2017 rows have no petrol/diesel split, and BEV/PHEV of 2011–2016 are year figures placed by the register's months (monthly_est), so their HEV = TOTAL × the register's HEV share of all the month's cars, and petrol and diesel stay blank."
 - "HEV is RDW's NOVC-HEV class from the type approval, full and mild hybrids together (as ACEA's HEV, and as Switzerland's and Estonia's register HEV here). Checked 2026-11-21 by electric power, under 25 kW being a mild hybrid. That was 19% of the class in 2019-06, 54% in 2022-06 and 40% in 2026-09 (Suzuki, Mazda, Audi 12 V, VW eTSI, Ford EcoBoost Hybrid, the Stellantis 48 V Hybrid). ACEA's 2018–2019 NL count did not include them yet: the register runs 13–30% above it then, within 5% from 2020."
 - Publication date varies within the first half of the month.
 - The portal blocks GitHub Actions and Cloudflare IPs; data is fetched via a Deno Deploy relay.
@@ -325,13 +325,17 @@ flagged estimate from the same register (`scripts/backfill_hev_history.py
   2020–2022 except 2022-Q3 (ACEA 3.5 higher), and 0.5–2.8 points above ACEA
   in 2018–2019.
 - **2011-01 – 2017-12**: these rows (the maintainer's sheet) have BEV, PHEV
-  and TOTAL only, and their BEV / PHEV are smoothed over the year. HEV =
+  and TOTAL only. Their BEV and PHEV are year figures: smoothed over the year
+  until December 2026, from 2011 to 2016 now placed by the RDW register's
+  months and labelled `monthly_est`. PHEV 2014 was the plug-in stock at year end
+  (36,936) and is now ACEA's count (11,732); seven TOTALs were corrected
+  ([67](67-data-corrections.md)). HEV =
   TOTAL × the register's HEV share of *all* the month's cars, the
   since-exported plates included (`--cohort with_exports`: many 2015–16
   plug-ins left the country). Petrol and diesel stay blank (invariant 4).
   Not the share of TOTAL − BEV − PHEV: the December 2015 plug-in rush (27%
-  of the register's cars that month) is missing from the smoothed PHEV and
-  would inflate HEV to 13.5% of the month instead of 9.7%.
+  of the register's cars that month) was missing from the smoothed PHEV and
+  would have inflated HEV to 13.5% of the month instead of 9.7%.
 
 How close to ACEA (HEV count per year, ACEA's quarterly releases):
 

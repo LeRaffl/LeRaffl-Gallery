@@ -167,7 +167,7 @@ FUEL_COLUMNS = [
 ]
 
 CADENCE_ORDER = {"monthly": 0, "quarterly": 1, "annual": 2, "yearly": 2}
-# A monthly row estimated from annual data (docs/architecture/03) is a month
+# A monthly row partly estimated from a year or quarter (docs/architecture/03) is a month
 # for cadence purposes; the coverage caption names it separately.
 ESTIMATED_CADENCES = {"monthly_est": "monthly"}
 
@@ -254,7 +254,7 @@ def read_variant_facts(path: str | None) -> dict | None:
         "cadence_mismatch": bool(
             observed and uniform and set(labelled) - {observed}),
         "present": present,
-        # Periods labelled monthly_est (months estimated from annual data).
+        # Periods labelled monthly_est (months partly estimated).
         "estimated": sorted(estimated),
         "filled": filled,
         "nonzero": nonzero,
@@ -632,7 +632,7 @@ def build_coverage(variant_facts: list[tuple[str, dict | None]]) -> str:
         notes += ". " + "; ".join(
             f"{esc(v)}: {len(ps)} month{'s' if len(ps) != 1 else ''} "
             f"({esc(month_runs(ps))}) carry <code>monthly_est</code> — monthly "
-            f"figures estimated from annual data, drawn as hollow points in the charts"
+            f"figures partly estimated from a year or a quarter, drawn as hollow points in the charts"
             for v, ps in est)
 
     return (

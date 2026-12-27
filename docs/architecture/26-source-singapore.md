@@ -17,11 +17,13 @@ variants:
 variant_notes:
   Whole: All new car registrations, summed from the per-make totals by fuel type.
 hev_split: true
-backfill: none
+backfill: "2016-01 to 2022-06 was rebuilt in December 2026. Until January 2020 BEV and PHEV are the monthly change of LTA's car stock by fuel. From February 2020 to June 2022 they are LTA's published counts for each period, spread over its months, and those rows are labelled monthly_est (hollow points). Petrol, diesel and totals are LTA's monthly registrations by make throughout."
 scope_note: All cars — the sum of per-make Totals grouped by fuel type.
 caveats:
 - Parsed positionally from a monthly PDF (Make × Importer × Fuel Type).
 - Each fetch reads a rolling ~6-month window; older months persist via upsert.
+- "February 2020 to June 2022: LTA published electric-car counts for whole periods only (92 for the rest of 2020, 339 and 1,400 for the two halves of 2021, 1,118 for January to May 2022, 370 for June 2022). The month-to-month pattern inside a period is an estimate, the sum is LTA's. Cars of the electric-only makes are placed in the month they were registered."
+- "Until January 2020 the electric count is a net change of the car stock, so a car scrapped or exported in the same month is missing. The numbers are small (0 to 221 a month)."
 fetcher: scripts/fetch_singapore.py
 workflow: .github/workflows/fetch-singapore.yml
 fragility_doc: docs/architecture/26-source-singapore.md
@@ -64,8 +66,8 @@ Investigated and rejected:
 
 * **data.gov.sg** "New Registration of Cars by Make" (`d_d3f4d708…`) — has a
   fuel-type column and a clean CKAN JSON API, but is **frozen at 2025-05**.
-  Useful for the past: it covers 2016-01 to 2025-05 without a gap and
-  reproduces these figures (§ 6, "Filled and corrected in 2026-12").
+  Useful for the past: it covers 2016-01 to 2025-05 without a gap and is the
+  base of the rows before 2022-07 (§ 6, "History before 2022-07").
 * **SingStat Table Builder M650281** — current, but only the VQS categories
   (A/B/C/D); **no fuel/BEV split**.
 * **Robbie Andrew's `singapore_carsales_monthly.csv`** — this same LTA data,
@@ -150,8 +152,9 @@ latest month is present. `--since YYYY-MM` limits the upsert to recent months.
   robbieandrew` string; normalised to the single primary host for consistency.)
 * **`footnotes.csv`** (`Singapore,Whole`): rendered as a second caption line on
   the image —
-  > Monthly BEV/PHEV/HEV split reported by LTA from Jul 2022; earlier
-  > electrified cars sit in 'Others'. Pre-automation series compiled by R. Andrew.
+  > LTA reports BEV/PHEV/HEV per month from Jul 2022. Before that: change of LTA's
+  > car stock (to Jan 2020), then LTA's counts per period spread over the months
+  > (hollow points). Pre-automation series compiled by R. Andrew.
 
   This is where **R. Andrew** is credited (he compiled the pre-automation
   monthly series this gallery still uses for the older months) and where the
@@ -159,26 +162,29 @@ latest month is present. `--since YYYY-MM` limits the upsert to recent months.
 
 ## 6. Peculiarities to know about
 
-* **Fuel split starts ~2022-07.** Before that LTA's microdata had no
-  BEV/PHEV/HEV breakdown, so early months show electrified cars inside
-  `OTHERS`/`PETROL`/`DIESEL` and the BEV share reads ~0. Don't mistake this for
-  a real "no EVs" period. (Mirrored in the footnote above.)
-* **BEV before 2022-07 is a lower bound.** The rows hold a yearly number spread
-  evenly over the months, and that number counts the all-electric brands only:
-  Tesla, BYD, Bluecar and Polestar add up to exactly our 1,053 for 2021. LTA
-  books every electric car of that time under `Others`. January to June 2022
-  carries on the average of 2021 (87.75 a month, 527 in all), although those four
-  brands alone had 771. LTA's stock of electric cars grew by 560 in 2019, against
-  our 287. A better series needs LTA's yearly registrations by fuel.
-* **BEV counted twice before 2022-07.** In most of those rows BEV stands beside an
-  `OTHERS` that already contains it, so `TOTAL` is too high by the BEV figure
-  (2.3 % in 2021, below 0.4 % before). The rows of the next point have it taken
-  out of `OTHERS`, with LTA's own total.
-* **Filled and corrected in 2026-12.** From data.gov.sg `d_d3f4d708…`, noted in the
-  rows: 2019-02 to 2019-12 were missing; 2020-07 to 2020-12 held only about 70 %
-  of the registrations. The months now add up to LTA's yearly totals (72,344 for
-  2019 and 44,465 for 2020 in data.gov.sg `d_2fcb043ef09016ae757bc396cd8f5027`),
-  apart from the double count above.
+* **History before 2022-07.** LTA's registrations by make book every electrified
+  car of that time under `Others`, so the split comes from two other LTA sources.
+  Built by `singapore()` in `scripts/backfill_fuel_corrections.py` from
+  `reference/singapore_lta_months.csv`; every row says so in `notes`.
+  - **2016-01 to 2020-01, `monthly`:** BEV and PHEV are the monthly change of
+    LTA's car stock by fuel (data.gov.sg `d_b876ece1…`, `d_7a0847fe…`). HEV is the
+    rest of `Others`. A net change misses a car that left the register in the
+    same month; the largest month is 221 cars.
+  - **2020-02 to 2022-06, `monthly_est`:** the public stock series stops, but LTA
+    published counts per period: 92 electric cars for February to December 2020,
+    339 and 1,400 for the halves of 2021, 1,118 for January to May 2022 and 370
+    for June 2022
+    ([LTA stock table](https://www.lta.gov.sg/content/dam/ltagov/who_we_are/statistics_and_publications/statistics/pdf/MVP01-4_MVP_by_fuel.pdf),
+    [JETRO](https://www.jetro.go.jp/biz/areareports/special/2022/0302/eef67dd74d7fb734.html),
+    [Mothership](https://mothership.sg/2022/07/electric-vehicle-sold-tesla),
+    [paultan.org](https://paultan.org/2022/06/15/evs-made-up-8-4-of-new-cars-registered-in-singapore-from-jan-may-2022)).
+    Cars of the electric-only makes (Tesla, BYD, Bluecar, Polestar) stand in their
+    real month; the rest follows the month's `Others`. The note gives the
+    estimated part as `BEV incl. est. N`.
+  - PETROL, DIESEL and TOTAL are LTA's monthly registrations by make in every row.
+  - What this replaced: a year figure of the electric-only makes spread evenly
+    (1,053 for 2021, against 1,739 counted), which was also still contained in
+    `OTHERS`, so TOTAL was too high.
 * **Rolling half-year file.** M03 only ever holds the current half-year, so a
   single fetch refreshes ~6 months. There is **no archive URL** for older
   half-years on the statistics page; historical months already in the CSV are

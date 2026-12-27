@@ -191,6 +191,19 @@ class HeldBackRows(unittest.TestCase):
         self.assertAlmostEqual(sum(s["t"]), sum(total))
         self.assertEqual(s["dropped"], 0)
 
+    def test_one_hybrid_figure_still_leaves_a_combustion_remainder(self):
+        # Germany 2012: PHEV empty, HEV holds both. Both empty: the remainder
+        # would hold an unknown number of hybrids, so the row waits.
+        periods = months(2019, count=24)
+        cols = dict(BEV=[wobble2(i, 5) for i in range(24)],
+                    PHEV=[None] * 12 + [wobble2(i, 90) for i in range(12)],
+                    TOTAL=[wobble(i, 5000) for i in range(24)])
+        hev = [wobble2(i) for i in range(24)]
+        s = self.build("Testland", periods, HEV=hev, **cols)
+        self.assertEqual(len(s["m"]), 24)
+        s = self.build("Testland", periods, HEV=[None] * 12 + hev[12:], **cols)
+        self.assertEqual(s["m"], [bs.midx(p) for p in periods[12:]])
+
     def test_a_closed_registry_is_a_zero(self):
         periods = months(2019) + [p for p in months(2020) if p != "2020-04"]
         ice = [wobble(i) for i in range(23)]

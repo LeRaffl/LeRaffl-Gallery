@@ -680,7 +680,7 @@ def build_shift(shift: dict | None) -> str:
     keys = {row["key"] for row in rows}
     folded = (" This source does not split hybrids out, so they are inside the "
               "combustion rows." if "HEV" not in keys and "PETROL" in keys else "")
-    est = (" Some months in these windows are estimated from annual data."
+    est = (" Some months in these windows are partly estimated."
            if shift["estimated"] else "")
     return (
         '<section id="shift"><h2>Who gained, who lost</h2>'
@@ -978,7 +978,7 @@ def build_latest_table(rows: list[dict], hev_full: bool, count: int = 13) -> str
             f'<td class="num">{"—" if bev is None else f"{bev:,.0f}"}</td>{"".join(cells)}'
             f'<td class="num">{rest}</td></tr>')
     head = "".join(f'<th class="num">{esc(label)}%</th>' for _, label in cols)
-    note = ("<sup>e</sup> partly estimated from annual data, see the row's "
+    note = ("<sup>e</sup> partly estimated, see the row's "
             "<code>notes</code> in the CSV. " if flagged else "")
     rest = "All other" if len(cols) == 3 else "Everything else"
     return (

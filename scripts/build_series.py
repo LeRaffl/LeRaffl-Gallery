@@ -249,7 +249,7 @@ def label_mismatches(rows):
             idx[i] - idx[i - 1] if i else None)
         want = {1: "monthly", 3: "quarterly", 12: "yearly"}.get(gap)
         got = (r.get("time_interval") or "").strip().lower()
-        # monthly_est is a monthly row estimated from annual data (doc 03):
+        # monthly_est is a monthly row partly estimated from a year or quarter (doc 03):
         # its spacing is monthly, so it is not a mislabel.
         if got == "monthly_est":
             got = "monthly"
@@ -360,7 +360,9 @@ def build_country(country, rows):
     for i, v in enumerate(vals):
         if total[i] <= 0 or any(c in v for c in ICE_COLS):
             continue
-        if not all(c in v for c in ev_cols):
+        # PHEV empty beside a filled HEV: one hybrid figure that holds both
+        # (Germany 2012), so the remainder is still combustion only.
+        if not all(c in v or (c == "PHEV" and v.get("HEV")) for c in ev_cols):
             continue
         rest = total[i] - sum(v.values())
         if rest / total[i] > RESIDUAL_MIN:

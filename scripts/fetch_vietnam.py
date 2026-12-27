@@ -47,8 +47,8 @@ History (2021-01 .. 2024-08) was assembled once from VAMA's archive, the
 VinFast and TC releases and VinFast's SEC filings; it lives in the same
 components file. Before 2024 VAMA had no Hybrid block, so HEV / MHEV are
 empty there (inside ICE). Months whose VinFast figure is a yearly residual
-(vinfast_kind=estimate) are labelled `monthly_est` (a monthly row estimated
-from annual data: counted as monthly, drawn hollow), see the source page.
+(vinfast_kind=estimate) are labelled `monthly_est` (a monthly row partly
+estimated: counted as monthly, drawn hollow), see the source page.
 
 The PC-block exceptions and the mild hybrids come from the Detail sheet. VAMA
 has uploaded the previous month's Detail under a new month's name (2025-05,
@@ -805,9 +805,9 @@ def compose(row: dict, est: dict | None = None) -> dict:
     still sold ICE cars until Nov 2022 (`vinfast_ice`, booked to ICE), and
     VAMA had no Hybrid block before HYBRID_FROM — hybrids sat in its PC block,
     so HEV / MHEV stay empty (inside ICE). A VinFast `estimate` is a yearly
-    figure minus the published months, spread evenly: the row is labelled
-    `monthly_est` (monthly, estimated from annual data — counted as a month,
-    drawn hollow); VAMA and Hyundai in it are still the real monthly figures."""
+    figure minus the published months, spread by VinFast's quarterly
+    deliveries (doc 64 §2a): the row is labelled `monthly_est` (counted as a
+    month, drawn hollow); VAMA and Hyundai in it are still the real monthly figures."""
     vf, vf_ice = _f(row, "vinfast"), _f(row, "vinfast_ice")
     bev = vf - vf_ice + _i(row, "vama_members_bev") + _i(row, "vama_bev_in_pc")
     mhev = _i(row, "vama_mhev")
@@ -1154,13 +1154,39 @@ def find_tc(session, period: str, args, notes: list[str] | None = None) -> tuple
     return {}, ""
 
 
-def backlog_periods(comp: dict[str, dict], target: str, n: int = BACKLOG_MONTHS) -> list[str]:
-    """The up to n months before target that are still incomplete, oldest
-    first. Months before FIRST_PERIOD are never fetched."""
+def fill_previous_tc(prev: dict | None, tc: dict, ref: str) -> bool:
+    """Take the previous month's Hyundai figures from this release's
+    previous-month column where that month's own release was never read
+    (thanhcong.vn answers runners with a bot check now and then). A stored
+    figure is never replaced. True if anything was filled."""
+    if not prev:
+        return False
+    filled = False
+    if (not (prev.get("tc_total") or "").strip() and tc.get("prev_total")
+            and tc.get("prev_commercial") is not None):
+        prev.update(tc_total=str(tc["prev_total"]), tc_commercial=str(tc["prev_commercial"]),
+                    src_tc=src_of(ref, prev.get("src_tc", "")))
+        print(f"  TC Group {prev.get('period')}: total {tc['prev_total']:,}, commercial "
+              f"{tc['prev_commercial']:,} from this release's previous-month column")
+        filled = True
+    pm = tc.get("prev_models") or {}
+    if pm and not prev.get("hyundai_models") and sum(pm.values()) <= _i(prev, "tc_total") - _i(prev, "tc_commercial"):
+        prev["hyundai_models"] = fmt_models(pm)
+        filled = True
+    return filled
+
+
+def backlog_periods(comp: dict[str, dict], target: str, n: int = BACKLOG_MONTHS,
+                    stored: set[str] | None = None) -> list[str]:
+    """The up to n months before target that are still incomplete, or whose
+    models are not in the brand store (`stored`) because the last figure came
+    from the next release or by hand; oldest first. Months before
+    FIRST_PERIOD are never fetched."""
     out, p = [], target
     for _ in range(n):
         p = prev_period(p)
-        if p >= FIRST_PERIOD and not complete(comp.get(p) or {}):
+        if p >= FIRST_PERIOD and (not complete(comp.get(p) or {})
+                                  or (stored is not None and p not in stored)):
             out.append(p)
     return out[::-1]
 
@@ -1205,13 +1231,14 @@ def main(argv=None) -> int:
     if args.period:
         return emit(args, run_period(args, args.period))
     target = default_target()
-    backlog = backlog_periods(comp, target)
+    stored = set(market_top.load_store(market_top.MARKET_DIR / f"{ALL_SLUG}_months.json"))
+    backlog = backlog_periods(comp, target, stored=stored or None)
     changed: list[str] = []
     if backlog:
         print(f"Incomplete earlier month(s), retried first: {', '.join(backlog)}")
         # Hand-given URLs belong to the target month only.
         bargs = argparse.Namespace(**{**vars(args), "vama_cover": "", "vama_detail": "",
-                                      "vinfast_url": "", "tc_url": ""})
+                                      "vinfast_url": "", "tc_url": "", "force": True})
         for p in backlog:
             changed += [v for v in run_period(bargs, p) if v not in changed]
     changed += [v for v in run_period(args, target) if v not in changed]
@@ -1294,14 +1321,9 @@ def run_period(args, period: str) -> list[str]:
                    hyundai_models=fmt_models(tc.get("models", {})),
                    src_tc=src_of(ref, row.get("src_tc", "")))
         print(f"  TC Group: total {tc['total']:,}, commercial {tc['commercial']:,}")
-        # a month whose release had no model table takes it from this
-        # release's previous-month column
-        prev = comp.get(prev_period(period))
-        if prev and tc.get("prev_models") and not prev.get("hyundai_models"):
-            pm = tc["prev_models"]
-            if sum(pm.values()) <= _i(prev, "tc_total") - _i(prev, "tc_commercial"):
-                prev["hyundai_models"] = fmt_models(pm)
-                hyundai_prev = True
+        # a month whose release was not read, or had no model table, takes
+        # both from this release's previous-month column
+        hyundai_prev = fill_previous_tc(comp.get(prev_period(period)), tc, row["src_tc"])
     else:
         print("  TC Group: release not found yet (thanhcong.vn)"
               + (f" — {'; '.join(tc_notes)}" if tc_notes else ""))
@@ -1319,8 +1341,10 @@ def run_period(args, period: str) -> list[str]:
     write_components(comp)
     if not complete(row):
         missing = [k for k in ("vama_ti_pc", "vinfast", "tc_total") if not row.get(k)]
-        print(f"{period} incomplete (missing {missing}) — components saved, data/Vietnam.csv unchanged.")
-        return []
+        print(f"{period} incomplete (missing {missing}) — components saved.")
+        if not hyundai_prev or not complete(comp[prev_period(period)]):
+            return []
+        # ... but this release completed the month before it
     changed = write_csv(comp)
     print(f"data/Vietnam.csv: changed {changed or 'nothing'}")
     prevp = prev_period(period)

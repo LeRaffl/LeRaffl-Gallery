@@ -290,6 +290,29 @@ def test_backlog_periods():
     eq(fv.backlog_periods({**comp, "2026-10": dict(done, period="2026-10")}, "2026-11"), [],
        "complete months are not retried")
     eq(fv.backlog_periods({}, "2021-02"), ["2021-01"], "never before FIRST_PERIOD")
+    full = {**comp, "2026-10": dict(done, period="2026-10")}
+    eq(fv.backlog_periods(full, "2026-11", stored={"2026-09"}), ["2026-10"],
+       "a month completed by hand or by the next release still gets its models")
+    eq(fv.backlog_periods(full, "2026-11", stored={"2026-09", "2026-10"}), [], "stored: nothing to do")
+
+
+def test_previous_month_filled_from_the_next_release():
+    """October 2026: thanhcong.vn answered the runner with a bot check for the
+    whole window; November's table carries October next to November."""
+    tc = fv.parse_tc(tc_table(TC_ROWS), "2026-09")
+    eq((tc["prev_total"], tc["prev_commercial"]), (2928, 995), "previous-month column of the totals")
+    prev = {"period": "2026-08", "vama_ti_pc": "1", "vama_members_pc": "1", "vama_members_hybrid": "1",
+            "vinfast": "1", "tc_total": "", "tc_commercial": ""}
+    check(fv.fill_previous_tc(prev, tc, "https://thanhcong.vn/sep.html"), "missing month filled")
+    eq((prev["tc_total"], prev["tc_commercial"], prev["src_tc"]), ("2928", "995", "https://thanhcong.vn/sep.html"),
+       "figures and where they came from")
+    check(fv.complete(prev), "and the month is complete")
+    check("TUCSON:607" in prev["hyundai_models"], "its models too")
+    own = dict(prev, tc_total="3000", tc_commercial="900", hyundai_models="X:1")
+    check(not fv.fill_previous_tc(own, tc, "u") and own["tc_total"] == "3000", "a stored figure is never replaced")
+    check(not fv.fill_previous_tc(None, tc, "u"), "no month before")
+    check(not fv.fill_previous_tc(dict(prev, tc_total="", hyundai_models=""), {"total": 5}, "u"),
+          "a release without a table fills nothing")
 
 # One fixed "today" clock for every backlog test in this group: the target
 # is the previous month (checked for 12.12.2026 -> 2026-11).

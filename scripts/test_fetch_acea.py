@@ -302,6 +302,45 @@ def test_repo_eu_monthly_matches_ytd_file():
                 assert sum(int(m[f"{f}_units"]) for m in ms) == int(r[f"{f}_units"]), (r["period_to"], f)
 
 
+def test_romania_plugins_are_split_out_of_the_hybrids():
+    fields = ["period", "time_interval", "variant", "source", "BEV", "PHEV", "HEV",
+              "PETROL", "DIESEL", "OTHERS", "TOTAL", "notes"]
+
+    def row(period, phev, hev, total, notes=""):
+        return dict(zip(fields, (period, "monthly", "Whole", "ACEA", "100.0", phev, hev,
+                                 "300.0", "50.0", "10.0", total, notes)))
+
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "Romania.csv"
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fields, lineterminator="\n")
+            w.writeheader()
+            w.writerows([row("2025-12", "50.0", "150.0", "660.0", "PHEV estimated: by Eurostat"),
+                         row("2026-10", "40.0", "160.0", "660.0", "PHEV estimated: x"),
+                         row("2026-11", "60.0", "140.0", "660.0", "PHEV estimated: APIA")])
+        def release(hev, hev_prev, phev=0):
+            total = 460 + hev + phev
+            return {"BEV": (100, 100), "PHEV": (phev, 0), "HEV": (hev, hev_prev), "PETROL": (300, 300),
+                    "DIESEL": (50, 50), "OTHERS": (10, 10), "TOTAL": (total, 460 + hev_prev)}
+        def read(period):
+            return next(r for r in fa.load_csv(path)[1] if r["period"] == period)
+        # A new month: the share of the last months with a split (25 % here);
+        # the year-earlier row has the same total and keeps its own split.
+        assert fa.update_country(Path(d), "Romania", release(400, 200), "2026-12", "https://acea/dec")
+        new, old = read("2026-12"), read("2025-12")
+        assert (float(new["PHEV"]), float(new["HEV"])) == (100, 300), new
+        assert new["notes"].startswith("PHEV estimated: ACEA's hybrids (400)") and "https://acea/dec" in new["notes"]
+        assert (old["PHEV"], old["HEV"], old["notes"]) == ("50.0", "150.0", "PHEV estimated: by Eurostat"), old
+        # The same release again changes nothing; a revised year-earlier total keeps the share.
+        assert not fa.update_country(Path(d), "Romania", release(400, 200), "2026-12", "https://acea/dec")
+        assert fa.update_country(Path(d), "Romania", release(400, 240), "2026-12", "https://acea/dec")
+        assert (float(read("2025-12")["PHEV"]), float(read("2025-12")["HEV"])) == (60, 180)
+        # Once ACEA counts plug-ins itself, its own figures stand.
+        assert fa.update_country(Path(d), "Romania", release(280, 240, 120), "2026-12", "https://acea/dec")
+        assert (float(read("2026-12")["PHEV"]), float(read("2026-12")["HEV"])) == (120, 280)
+        assert not read("2026-12")["notes"].startswith("PHEV estimated")
+
+
 def test_repo_eu_reference_file():
     # The committed file has the header main() writes, so the first
     # automatic run does not rewrite the rows it already has.
