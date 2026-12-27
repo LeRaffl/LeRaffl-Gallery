@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:27:17Z",
+ "generated": "2026-12-27T19:46:12Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10331,6 +10331,142 @@
   },
   {
    "date": "2026-12-27",
+   "label": "Austria",
+   "base": "Austria",
+   "slug": "austria",
+   "period": "2026-11",
+   "flag": "🇦🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Brazil",
+   "base": "Brazil",
+   "slug": "brazil",
+   "period": "2026-11",
+   "flag": "🇧🇷"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Bulgaria",
+   "base": "Bulgaria",
+   "slug": "bulgaria",
+   "period": "2026-11",
+   "flag": "🇧🇬"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Chile",
+   "base": "Chile",
+   "slug": "chile",
+   "period": "2026-11",
+   "flag": "🇨🇱"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "China",
+   "base": "China",
+   "slug": "china",
+   "period": "2026-11",
+   "flag": "🇨🇳"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Croatia",
+   "base": "Croatia",
+   "slug": "croatia",
+   "period": "2026-11",
+   "flag": "🇭🇷"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Cyprus",
+   "base": "Cyprus",
+   "slug": "cyprus",
+   "period": "2026-11",
+   "flag": "🇨🇾"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Estonia",
+   "base": "Estonia",
+   "slug": "estonia",
+   "period": "2026-11",
+   "flag": "🇪🇪"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Germany",
+   "base": "Germany",
+   "slug": "germany",
+   "period": "2026-11",
+   "flag": "🇩🇪"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Greece",
+   "base": "Greece",
+   "slug": "greece",
+   "period": "2026-11",
+   "flag": "🇬🇷"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Hungary",
+   "base": "Hungary",
+   "slug": "hungary",
+   "period": "2026-11",
+   "flag": "🇭🇺"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Iceland",
+   "base": "Iceland",
+   "slug": "iceland",
+   "period": "2026-11",
+   "flag": "🇮🇸"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Italy",
+   "base": "Italy",
+   "slug": "italy",
+   "period": "2026-11",
+   "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Italy (NonRental)",
+   "base": "Italy",
+   "slug": "italy_nonrental",
+   "period": "2026-11",
+   "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Italy (Rental)",
+   "base": "Italy",
+   "slug": "italy_rental",
+   "period": "2026-11",
+   "flag": "🇮🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Lithuania",
+   "base": "Lithuania",
+   "slug": "lithuania",
+   "period": "2026-11",
+   "flag": "🇱🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Malta",
+   "base": "Malta",
+   "slug": "malta",
+   "period": "2026-11",
+   "flag": "🇲🇹"
+  },
+  {
+   "date": "2026-12-27",
    "label": "Netherlands",
    "base": "Netherlands",
    "slug": "netherlands",
@@ -10352,6 +10488,134 @@
    "slug": "netherlands_used",
    "period": "2026-11",
    "flag": "🇳🇱"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Norway",
+   "base": "Norway",
+   "slug": "norway",
+   "period": "2026-11",
+   "flag": "🇳🇴"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Poland",
+   "base": "Poland",
+   "slug": "poland",
+   "period": "2026-11",
+   "flag": "🇵🇱"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Portugal",
+   "base": "Portugal",
+   "slug": "portugal",
+   "period": "2026-11",
+   "flag": "🇵🇹"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Romania",
+   "base": "Romania",
+   "slug": "romania",
+   "period": "2026-11",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Romania (Buses)",
+   "base": "Romania",
+   "slug": "romania_buses",
+   "period": "2026-09",
+   "flag": "🇷🇴"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Singapore",
+   "base": "Singapore",
+   "slug": "singapore",
+   "period": "2026-11",
+   "flag": "🇸🇬"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Slovakia",
+   "base": "Slovakia",
+   "slug": "slovakia",
+   "period": "2026-11",
+   "flag": "🇸🇰"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Slovenia",
+   "base": "Slovenia",
+   "slug": "slovenia",
+   "period": "2026-11",
+   "flag": "🇸🇮"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Switzerland",
+   "base": "Switzerland",
+   "slug": "switzerland",
+   "period": "2026-11",
+   "flag": "🇨🇭"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Türkiye",
+   "base": "Türkiye",
+   "slug": "tuerkiye",
+   "period": "2026-11",
+   "flag": "🇹🇷"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Ukraine",
+   "base": "Ukraine",
+   "slug": "ukraine",
+   "period": "2026-11",
+   "flag": "🇺🇦"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Ukraine (Industry)",
+   "base": "Ukraine",
+   "slug": "ukraine_industry",
+   "period": "2026-11",
+   "flag": "🇺🇦"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Ukraine (Private)",
+   "base": "Ukraine",
+   "slug": "ukraine_private",
+   "period": "2026-11",
+   "flag": "🇺🇦"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Ukraine (Used)",
+   "base": "Ukraine",
+   "slug": "ukraine_used",
+   "period": "2026-11",
+   "flag": "🇺🇦"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Ukraine (Vans)",
+   "base": "Ukraine",
+   "slug": "ukraine_vans",
+   "period": "2026-11",
+   "flag": "🇺🇦"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Vietnam",
+   "base": "Vietnam",
+   "slug": "vietnam",
+   "period": "2026-11",
+   "flag": "🇻🇳"
   }
  ]
 }

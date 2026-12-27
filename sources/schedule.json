@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:27:17Z",
+ "generated": "2026-12-27T19:46:12Z",
  "today": "2026-12-27",
  "countries": [
   {
@@ -259,7 +259,7 @@
     ],
     "workflow": ".github/workflows/fetch-austria.yml"
    },
-   "last_render": "2026-12-16",
+   "last_render": "2026-12-27",
    "flag": "🇦🇹",
    "variants": [
     {
@@ -443,7 +443,7 @@
     ],
     "workflow": ".github/workflows/fetch-brazil.yml"
    },
-   "last_render": "2026-12-09",
+   "last_render": "2026-12-27",
    "flag": "🇧🇷",
    "variants": [
     {
@@ -509,7 +509,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇧🇬",
    "variants": [
     {
@@ -648,7 +648,7 @@
     ],
     "workflow": ".github/workflows/fetch-chile.yml"
    },
-   "last_render": "2026-12-25",
+   "last_render": "2026-12-27",
    "flag": "🇨🇱",
    "variants": [
     {
@@ -718,7 +718,7 @@
     ],
     "workflow": ".github/workflows/fetch-china.yml"
    },
-   "last_render": "2026-12-08",
+   "last_render": "2026-12-27",
    "flag": "🇨🇳",
    "variants": [
     {
@@ -863,7 +863,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇭🇷",
    "variants": [
     {
@@ -929,7 +929,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇨🇾",
    "variants": [
     {
@@ -1270,7 +1270,7 @@
     ],
     "workflow": ".github/workflows/fetch-estonia.yml"
    },
-   "last_render": "2026-12-12",
+   "last_render": "2026-12-27",
    "flag": "🇪🇪",
    "variants": [
     {
@@ -1611,7 +1611,7 @@
     ],
     "workflow": ".github/workflows/fetch-germany.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇩🇪",
    "variants": [
     {
@@ -1685,7 +1685,7 @@
     ],
     "workflow": ".github/workflows/fetch-greece.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇬🇷",
    "variants": [
     {
@@ -1839,7 +1839,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇭🇺",
    "variants": [
     {
@@ -1905,7 +1905,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇮🇸",
    "variants": [
     {
@@ -2250,7 +2250,7 @@
     ],
     "workflow": ".github/workflows/fetch-italy.yml"
    },
-   "last_render": "2026-12-02",
+   "last_render": "2026-12-27",
    "flag": "🇮🇹",
    "variants": [
     {
@@ -2537,7 +2537,7 @@
     ],
     "workflow": ".github/workflows/fetch-lithuania.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇱🇹",
    "variants": [
     {
@@ -2783,14 +2783,14 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇲🇹",
    "variants": [
     {
      "name": "Whole",
      "latest": "2026-11",
      "first": "2022-01",
-     "rows": 58,
+     "rows": 59,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -3124,7 +3124,7 @@
     ],
     "workflow": ".github/workflows/fetch-norway.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇳🇴",
    "variants": [
     {
@@ -3351,7 +3351,7 @@
     ],
     "workflow": ".github/workflows/fetch-poland.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇵🇱",
    "variants": [
     {
@@ -3431,7 +3431,7 @@
     ],
     "workflow": ".github/workflows/fetch-portugal.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇵🇹",
    "variants": [
     {
@@ -3526,7 +3526,7 @@
     ],
     "workflow": ".github/workflows/fetch-romania.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇷🇴",
    "variants": [
     {
@@ -3593,7 +3593,7 @@
     ],
     "workflow": ".github/workflows/fetch-singapore.yml"
    },
-   "last_render": "2026-12-16",
+   "last_render": "2026-12-27",
    "flag": "🇸🇬",
    "variants": [
     {
@@ -3659,7 +3659,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇸🇰",
    "variants": [
     {
@@ -3725,7 +3725,7 @@
     ],
     "workflow": ".github/workflows/fetch-acea.yml"
    },
-   "last_render": "2026-12-23",
+   "last_render": "2026-12-27",
    "flag": "🇸🇮",
    "variants": [
     {
@@ -4099,7 +4099,7 @@
     ],
     "workflow": ".github/workflows/fetch-switzerland.yml"
    },
-   "last_render": "2026-12-02",
+   "last_render": "2026-12-27",
    "flag": "🇨🇭",
    "variants": [
     {
@@ -4394,7 +4394,7 @@
     ],
     "workflow": ".github/workflows/fetch-turkey.yml"
    },
-   "last_render": "2026-12-15",
+   "last_render": "2026-12-27",
    "flag": "🇹🇷",
    "variants": [
     {
@@ -4616,7 +4616,7 @@
     ],
     "workflow": ".github/workflows/fetch-ukraine.yml"
    },
-   "last_render": "2026-09-24",
+   "last_render": "2026-12-27",
    "flag": "🇺🇦",
    "variants": [
     {
@@ -4809,7 +4809,7 @@
     ],
     "workflow": ".github/workflows/fetch-vietnam.yml"
    },
-   "last_render": "2026-10-26",
+   "last_render": "2026-12-27",
    "flag": "🇻🇳",
    "variants": [
     {
