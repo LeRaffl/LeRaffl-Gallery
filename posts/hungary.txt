@@ -5,5 +5,5 @@
 
 Trailing 12 months are:
 9.7% BEV
-9.5% PHEV
-80.9% ICE (of which 49.9%p were HEV)
+9.7% PHEV
+80.6% ICE (of which 49.2%p were HEV)
