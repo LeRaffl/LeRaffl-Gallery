@@ -24,7 +24,7 @@ End-to-end sequence diagrams for every meaningful user journey or background pro
 | L₂ | [Auto-ingest Uruguay from ACAU](#flow-l--acau-ingest) | Daily cron (1st–end of month, 08:10 UTC) or manual dispatch | Updated `data/Uruguay.csv` → triggers Flow B for Uruguay |
 | M | [Auto-ingest Türkiye from TÜİK](#flow-m--tuik-ingest) | Daily cron (15th–end of month, 08:30 UTC) or manual dispatch | Updated `data/Türkiye.csv` → triggers Flow B for Türkiye |
 | N | [Auto-ingest USA from ANL](#flow-n--anl-ingest) | Daily cron (10th–end of month, 10:30 UTC) or manual dispatch (`months=0` = full refresh) | Updated `data/USA.csv` (trailing 3-month window, sanity-checked) → triggers Flow B for USA |
-| O | [Auto-ingest Netherlands from RDW/Swing](#flow-o--rdw-swing-ingest) | Daily cron (1st–15th, 06:30 UTC) or manual dispatch | Updated `data/Netherlands.csv` / `Netherlands_Used.csv` / `Netherlands_HDV.csv` → per-variant Flow B |
+| O | [Auto-ingest Netherlands from RDW/Swing](#flow-o--rdw-swing-ingest) | Daily cron (06:30 UTC) or manual dispatch | Updated `data/Netherlands.csv` / `Netherlands_Used.csv` / `Netherlands_HDV.csv` → per-variant Flow B |
 | P | [Auto-ingest China from CPCA](#flow-p--cpca-ingest) | Daily cron (1st–end of month, 11:00 UTC) or manual dispatch | Updated `data/China.csv` (+ `China_Wholesale.csv`) → triggers Flow B for China |
 | Q | [Auto-ingest Denmark from Statbank](#flow-q--statbank-ingest) | Daily cron (1st–15th, 05:15 and 07:20 UTC) or manual dispatch | Updated `data/Denmark.csv` and four variant CSVs → per-variant Flow B |
 | R | [Auto-ingest Finland from PxWeb](#flow-r--pxweb-ingest) | Daily cron (1st–15th, 04:40 UTC) or manual dispatch | Updated `data/Finland.csv` and five variant CSVs → per-variant Flow B |
@@ -1092,7 +1092,7 @@ sequenceDiagram
     participant CSVs as data/Netherlands{,_Used,_HDV}.csv
     participant Render as render-country.yml
 
-    Cron->>Job: workflow_dispatch OR cron (daily 1–15, 06:30 UTC)
+    Cron->>Job: workflow_dispatch OR cron (daily, 06:30 UTC)
     loop per variant in {Whole, Used, HDV}
         Job->>Swing: GET /viewer?workspace_guid=<TEMPLATE> (via relay)
         Swing-->>Job: HTML with Globals.workspaceId = "<session workspace>"
@@ -1127,7 +1127,7 @@ sequenceDiagram
 
 **Why a separate `Used Imports` variant:** the Dutch market includes a sizeable parallel-import stream (used cars imported from Germany/Belgium and re-registered). RDW publishes this as its own dimension; we surface it so the maintainer can compare the new-registration trajectory against the used-import trajectory in the gallery's variant picker.
 
-**Why daily 1st–15th at 06:30 UTC:** RDW publishes the previous month sometime in the first half of the following month — exact day varies. We poll daily and the script self-throttles once the previous month's row exists in all three CSVs (no diff, no commit, no render trigger). 06:30 UTC sits clear of the 08:00 UTC slot used by Brazil/Chile/Japan/Türkiye/Uruguay/ACEA and most country-side timezones.
+**Why daily at 06:30 UTC:** RDW publishes the previous month usually in the first half of the following month, sometimes later (November 2026 was not out on 16 December). We poll daily and the script self-throttles once the previous month's row exists in all three CSVs (no diff, no commit, no render trigger). 06:30 UTC sits clear of the 08:00 UTC slot used by Brazil/Chile/Japan/Türkiye/Uruguay/ACEA and most country-side timezones.
 
 **Why Swing-permalinks instead of a documented API:** the Swing viewer exposes only its SPA's own undocumented REST endpoints (`presentationfromurl`, `presentation/<id>`), which need a session workspace bootstrapped from the permalink page and a POST. (Until 2026-09 it was `GetTableStart` / `GetTableRows` on a server-rendered page — [10 § 2](10-source-netherlands.md#2-the-swing-endpoint-flow).) Reverse-engineering and replaying this is the only path; the alternative is a once-a-month manual CSV download, which contradicts the project's automation goal.
 
