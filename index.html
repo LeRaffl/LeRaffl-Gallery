@@ -13772,16 +13772,19 @@ function marketBucket(rows, vars, test){
      - A quarter reported as one figure (stamped Feb/May/Aug/Nov) counts in each
        of its three months, a lone yearly figure in all twelve. Counted only in
        the stamped month, EU vans jumped every third month.
+     - A country that has not reported yet counts with the average of its last
+       three months, for at most GROUP_CARRY_MONTHS. Left out, it moved the group:
+       without India "Asia" jumped from 34 to 39 % in October 2026.
      - A month is drawn once countries with GROUP_MIN_COVERAGE of the weight have
-       reported it. `solid` is the last month with BAND_MIN_COVERAGE; what comes
-       after is drawn dotted, because the countries still missing will move it. */
+       reported it. `solid` is the last month with GROUP_SETTLED_COVERAGE; what
+       comes after is dotted, because the figures still missing will move it. */
   async function obsMonthlySteps(members, variants, powertrain){
     const vcs = [].concat(variants);
     const series = (members || []).flatMap(c => vcs.map(vc => ({ c, vc })));
     if(!series.length) return null;
     const all = await Promise.all(series.map(s => fetchObsCsv(s.c, s.vc)));
     const group = series.length > 1;
-    const byPer = new Map();
+    const byPer = new Map(), owed = [];
     let total = 0;
     series.forEach((s, i) => {
       const rows = all[i].filter(r => /^\d{4}-\d{2}/.test(String(r.period || '')) && obsCounts(r, powertrain));
@@ -13789,6 +13792,7 @@ function marketBucket(rows, vars, test){
       const w = +(WEIGHTS && WEIGHTS[`${s.c}|${s.vc}`]) || 0;
       total += w;
       const months = rows.map(r => +r.period.slice(0,4) * 12 + (+r.period.slice(5,7) - 1));
+      const own = new Map();   // this series' months, for the ones it still owes
       rows.forEach((row, k) => {
         const m = months[k], c = obsCounts(row, powertrain);
         const span = { quarterly: 3, yearly: 12 }[row.time_interval] || 1;
@@ -13798,19 +13802,26 @@ function marketBucket(rows, vars, test){
         for(let j = lone ? first : m; j < (lone ? first + span : m + 1); j++){
           const p = `${Math.floor(j / 12)}-${String(j % 12 + 1).padStart(2, '0')}`;
           const acc = byPer.get(p) || { num:0, den:0, w:0 };
-          acc.num += c.num / (lone ? span : 1); acc.den += c.den / (lone ? span : 1); acc.w += w;
+          const num = c.num / (lone ? span : 1), den = c.den / (lone ? span : 1);
+          acc.num += num; acc.den += den; acc.w += w;
           byPer.set(p, acc);
+          own.set(j, { num, den });
         }
       });
+      if(!group) return;
+      const last = Math.max(...own.keys()), recent = [...own.keys()].sort((a, b) => b - a).slice(0, 3).map(j => own.get(j));
+      owed.push({ last, num: recent.reduce((t, x) => t + x.num, 0) / recent.length, den: recent.reduce((t, x) => t + x.den, 0) / recent.length });
     });
     const out = { xs: [], ys: [], labels: [], cov: [], solid: -1 };
     [...byPer.keys()].sort().forEach(p => {
-      const { num, den, w } = byPer.get(p);
+      const m = +p.slice(0,4) * 12 + (+p.slice(5,7) - 1), w = byPer.get(p).w;
+      let { num, den } = byPer.get(p);
+      owed.forEach(o => { if(m > o.last && m <= o.last + GROUP_CARRY_MONTHS){ num += o.num; den += o.den; } });
       const cov = group && total > 0 ? w / total : 1;
       const d = periodToDateStr(p);
       if(!(den > 0) || !d || cov < GROUP_MIN_COVERAGE) return;
       out.xs.push(d); out.ys.push(100 * num / den); out.labels.push(p); out.cov.push(cov);
-      if(cov >= BAND_MIN_COVERAGE) out.solid = out.xs.length - 1;
+      if(cov >= GROUP_SETTLED_COVERAGE) out.solid = out.xs.length - 1;
     });
     if(out.solid < 0) out.solid = out.xs.length - 1;
     return out.xs.length ? out : null;
@@ -13828,7 +13839,8 @@ function marketBucket(rows, vars, test){
     const measured = '%{y:.1f}% ' + bevTr('observed', 'gemessen');
     const out = [part(0, obs.solid + 1, '', () => measured + '<extra></extra>')];
     if(obs.solid < obs.xs.length - 1) out.push(part(obs.solid, obs.xs.length, 'dot', i => i === obs.solid ? '<extra></extra>'
-      : measured + bevTr(`, ${Math.round(100 * obs.cov[i])}% of the market so far`, `, bisher ${Math.round(100 * obs.cov[i])}% des Marktes`) + '<extra></extra>'));
+      : measured + bevTr(`, ${Math.round(100 * obs.cov[i])}% of the market reported, the rest carried forward`,
+                         `, ${Math.round(100 * obs.cov[i])}% des Marktes gemeldet, der Rest fortgeschrieben`) + '<extra></extra>'));
     return out;
   }
   function formatSourceLine(rows){
@@ -13841,6 +13853,8 @@ function marketBucket(rows, vars, test){
      reporter was the region: with only Nepal in, "World" stood at 78 % in
      December 2026. One series: simply its newest month. */
   const GROUP_MIN_COVERAGE = 0.1;
+  const GROUP_SETTLED_COVERAGE = 0.95;   // from here on the line is solid
+  const GROUP_CARRY_MONTHS = 12;         // a country silent for longer drops out
   function maxDataPer(rows, min = GROUP_MIN_COVERAGE){
     const list = (rows||[]).map(r => {
       const w = WEIGHTS && WEIGHTS[`${r.country}|${normalizeBase(r.variant)}`];
@@ -13865,7 +13879,7 @@ function marketBucket(rows, vars, test){
     const dataPer = meta && meta.dataPer;
     const footParts = [
       dataPer ? (bevTr('Data through ', 'Daten bis ') + dataPer) : null,
-      meta && meta.early ? bevTr('dotted: part of the market', 'gepunktet: erst ein Teil des Marktes') : null,
+      meta && meta.early ? bevTr('dotted: missing countries carried forward', 'gepunktet: fehlende Länder fortgeschrieben') : null,
       bevTr('Sources: ', 'Quellen: ') + sources,
       bevTr('Generated ', 'Erstellt ') + generated,
       '@LeRaffl'
@@ -14153,7 +14167,7 @@ const vLab = (vSels||[]).map(v => bevTr(displayVariantLabel(v === 'whole' ? 'Who
 const layout = publicationLayout(
   bevTr('BEV, ICE & PHEV share — ', 'Anteil BEV, ICE und PHEV: ') + where + (vLab ? ' · ' + vLab : ''),
   { sources: formatSourceLine(rows), dataPer: maxDataPer(rows),
-    early: rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, BAND_MIN_COVERAGE) }
+    early: rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, GROUP_SETTLED_COVERAGE) }
 );
 if (bandOn) traces.unshift(...bandTraces(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
 await Plotly.newPlot('builderPlot', traces, layout, PLOTLY_PUB_CFG);
@@ -15190,7 +15204,7 @@ if (run === buildRun && stepTraces.length){
       early: !crowded && slotValues.some(sv => {
         const vc = slotVariantCanon(sv, variant), set = new Set(compareCountriesFor(sv));
         const rows = PARAM_ROWS.filter(r => set.has(r.country) && normalizeBase(r.variant) === vc);
-        return rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, BAND_MIN_COVERAGE);
+        return rows.length > 1 && maxDataPer(rows) > maxDataPer(rows, GROUP_SETTLED_COVERAGE);
       })
     });
     if (crowded) {
