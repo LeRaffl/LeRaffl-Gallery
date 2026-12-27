@@ -974,12 +974,12 @@ def build_latest_table(rows: list[dict], hev_full: bool, count: int = 13) -> str
             if key == "PHEV":
                 value += num(row, "EREV") or 0.0
             named += value
-            cells.append(f'<td class="num">{share(100 * value / total)[:-2]}</td>')
+            cells.append(f'<td class="num">{share(100 * value / total).rstrip("%")}</td>')
         mark = ""
         if is_estimated(row):
             mark, flagged = '<sup title="partly estimated">e</sup>', True
         rest = ("—" if bev is None else
-                share(max(0.0, 100 * (total - named) / total))[:-2])
+                share(max(0.0, 100 * (total - named) / total)).rstrip("%"))
         body.append(
             f'<tr><th>{esc(row_label(row))}{mark}</th>'
             f'<td class="num">{total:,.0f}</td>'
