@@ -1,8 +1,6 @@
 🇺🇦 Ukraine (Industry) - TTM Market Split
 
-Sep24–Aug25  vs  Sep25–Aug26
-+2.7pp  BEV     (5.6% → 8.3%)
-+1.9pp  Hybrid  (24.3% → 26.2%)
-−4.7pp  ICE     (70.1% → 65.5%)
-
-Graphs are available in the Gallery: https://leraffl.github.io/LeRaffl-Gallery/
+Dec24–Nov25  vs  Dec25–Nov26
++0.6pp  BEV     (6.6% → 7.3%)
++1.6pp  Hybrid  (24.9% → 26.5%)
+−2.2pp  ICE     (68.5% → 66.3%)

@@ -1,0 +1,6 @@
+🇺🇦 Ukraine (Used) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−3.7pp  BEV     (24.7% → 21.0%)
++3.2pp  Hybrid  (5.1% → 8.3%)
++0.5pp  ICE     (70.2% → 70.7%)

@@ -1,0 +1,6 @@
+🇺🇦 Ukraine (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
+−2.4pp  BEV     (4.3% → 1.9%)
++0.6pp  Hybrid  (0.0% → 0.6%)
++1.8pp  ICE     (95.7% → 97.5%)
