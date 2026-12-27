@@ -729,16 +729,6 @@ def test_hero_windows_are_labelled():
     assert "Single month ·" in social
 
 
-if __name__ == "__main__":
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
-    for name, fn in tests:
-        fn()
-        print(f"ok  {name}")
-    print(f"{len(tests)} tests passed")
-
-
-# --- segment briefs (one vehicle class of a country) ------------------------
-
 def test_segment_slug_and_variants():
     assert bsp.segment_slug("thailand", "3-Wheelers") == "thailand-3-wheelers"
     assert bsp.segment_slug("thailand", "HDV") == "thailand-hdv"
@@ -777,3 +767,14 @@ def test_segment_peers_only_hold_the_variant():
     peers = dict(bsp.segment_peers(entries, params, "HDV"))
     holders = {f.get("country") for f, _ in entries if "HDV" in (f.get("variants") or [])}
     assert set(peers) <= holders and "Thailand" in peers
+
+
+if __name__ == "__main__":
+    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
+    for name, fn in tests:
+        fn()
+        print(f"ok  {name}")
+    print(f"{len(tests)} tests passed")
+
+
+# --- segment briefs (one vehicle class of a country) ------------------------
