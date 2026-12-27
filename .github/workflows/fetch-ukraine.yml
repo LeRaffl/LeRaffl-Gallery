@@ -20,13 +20,13 @@ name: Fetch Ukraine data (MIA register)
 # market/ukraine_used_top.json (the same for Used).
 # Full method, governance checks and caveats: docs/architecture/40-source-ukraine.md.
 #
-# The MIA re-uploads the current year's zip at the start of each month, cut at
-# the previous month end (2026-08 landed 2026-09-01, ~11:00 UTC). Polled twice
-# daily all month (the MIA has not re-uploaded since 2026-09-01 — a late upload
-# must not wait for the next 1st); the script self-throttles via the CSVs, so
+# The MIA replaces the current year's file at the start of each month (2026-11
+# landed 2026-12-03, ~13:30 UTC; since 2026-10 in a dataset of its own, the
+# earlier years stay in the old one). Polled twice daily all month, so a late
+# upload does not wait for the next 1st; the script self-throttles via the CSVs, so
 # once the month is in, runs are a no-op without any HTTP, and while the portal
 # file predates the month end they only ask package_show and skip the download. A normal run reads the
-# current and previous yearly file (~160 MB) so corrections to either land;
+# current and previous yearly file (~700 MB) so corrections to either land;
 # `backfill` re-derives everything from 2018-09.
 #
 # Rendering: dispatches render-country.yml ONCE with the pipe-separated list

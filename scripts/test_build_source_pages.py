@@ -280,6 +280,16 @@ def test_card_latest_table_shows_an_empty_bev_cell_as_unknown():
     assert newest.count(">—<") == 3 and "0.0" not in newest
 
 
+def test_card_latest_table_prints_the_share_with_its_decimal():
+    # The percent sign is in the column's head; cutting it off once took the
+    # decimal with it, and 13.6 read "13.".
+    rows = _rows(13, TOTAL=lambda i: 1000, BEV=lambda i: 136, HEV=lambda i: 4)
+    html = mc.build_latest_table(rows, hev_full=False)
+    newest = html.split("<tr>")[2]
+    assert all(f'<td class="num">{v}</td>' in newest for v in ("13.6", "0.40", "86.0")), newest
+    assert "Hybrid%" in html and "HEV%" in mc.build_latest_table(rows, hev_full=True)
+
+
 def test_card_shift_refuses_overlapping_columns():
     rows = _rows(24, TOTAL=lambda i: 100, BEV=lambda i: 10, HEV=lambda i: 50,
                  MHEV=lambda i: 45)

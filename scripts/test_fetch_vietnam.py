@@ -74,6 +74,31 @@ def test_vama_listing():
     check("detail" not in got["2024-12"], "no detail attachment → none")
 
 
+def test_vama_listing_survives_a_new_title():
+    # 2026-11: "Sales report - November 2026", which the parser once skipped
+    # and reported as "not published yet" for weeks.
+    d = "/Data/upload/files/2026/BCBH/"
+    cover = d + "Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(ENG).pdf"
+    att = d + "Edit/VAMA%20sales%20report%20November%202026%20-%20%20Detail.pdf"
+
+    def page(title):
+        return (f'<a href="{cover}">{title}</a><a href="{cover}">Download</a>'
+                f'<a href="{att}">* VAMA sales report November 2026 - Detail.pdf</a><a href="{att}">Download</a>')
+    for title in ("Sales report - November 2026", "Sales report November, 2026", "Báo cáo bán hàng tháng 11"):
+        got = fv.vama_listing(page(title) + LISTING)
+        eq(sorted(got), ["2024-12", "2026-09", "2026-11"], f"{title}: periods")
+        check(got["2026-11"]["cover"].endswith("November%202026%20(ENG).pdf"), f"{title}: cover")
+        check(got["2026-11"]["detail"].endswith("November%202026%20-%20%20Detail.pdf"), f"{title}: detail")
+        check("September" in got["2026-09"]["detail"], "the older month keeps its own sheet")
+
+
+def test_overdue():
+    import datetime as dt
+    check(not fv.overdue("2026-11", dt.date(2026, 12, 17)), "the 17th is not overdue")
+    check(fv.overdue("2026-11", dt.date(2026, 12, 18)), "the 18th is")
+    check(not fv.overdue("2026-12", dt.date(2026, 12, 28)), "a running month never is")
+
+
 def test_cover_fixture():
     f = fv.parse_cover(fv.pdf_text((FIX / "vama-cover-2026-09.pdf").read_bytes()))
     eq(f["period"], "2026-09", "cover period")
