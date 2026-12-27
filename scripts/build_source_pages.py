@@ -46,6 +46,7 @@ import flyer
 import market_structure
 import model_card as mc
 import oil_card
+import page_head
 import region_card
 import scope_words
 import snippet_card
@@ -3152,6 +3153,9 @@ def main() -> int:
     (OUT_DIR / "sources.json").write_text(
         json.dumps(slug_map, ensure_ascii=False, indent=0, sort_keys=True),
         encoding="utf-8")
+
+    # Preview image and address in every page's head, and sitemap.xml.
+    page_head.finish(OUT_DIR)
 
     n_full = sum(1 for b in built if not b["is_stub"])
     print(f"  ✓ {len(built)} pages ({n_full} full, {len(built) - n_full} stub) "

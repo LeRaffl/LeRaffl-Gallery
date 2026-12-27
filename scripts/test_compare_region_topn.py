@@ -26,7 +26,7 @@ check("region filter uses the shared matcher", "rankRegionMatcher(regionKey)" in
 check("uses the chosen Variant", "normalizeBase(document.getElementById('compareVariant')" not in H and "const vc = normalizeBase(variant)" in H)
 check("extras are rebuilt via addCompareExtra", "addCompareExtra();" in H.split("function fillCompareWithRegionTopN(")[1][:2500]
       if "function fillCompareWithRegionTopN(" in H else False)
-check("fill runs Compare", "getElementById('compareBuild')?.click()" in H)
+check("fill redraws Compare", "compareChanged();" in H.split("function fillCompareWithRegionTopN(")[1][:2500])
 check("button click wired", "getElementById('compareFillBtn')?.addEventListener('click'" in H)
 check("note states the ranking basis", "by latest TTM BEV share:" in H)
 check("percent shown in fixed international format", "(t.ttm * 100).toFixed(1)" in H)

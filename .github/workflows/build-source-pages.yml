@@ -27,6 +27,8 @@ on:
       - 'scripts/flyer.py'           # sources/flyer/<slug>.html
       - 'scripts/oil_card.py'        # sources/flyer/oil_trade_social.html
       - 'scripts/scope_words.py'     # "new cars" / "newly registered vehicles"
+      - 'scripts/page_head.py'       # link previews in the pages' heads, sitemap.xml
+      - 'scripts/build_og_cards.py'  # assets/og/<slug>.png, assets/og-image.png
       - 'scripts/locator_map.py'
       - 'assets/maps/**'
       - 'reference/**'               # ACEA's EU shares on the EU brief
@@ -53,6 +55,8 @@ on:
       - 'scripts/model_card.py'
       - 'scripts/flyer.py'
       - 'scripts/scope_words.py'
+      - 'scripts/page_head.py'
+      - 'scripts/build_og_cards.py'
       - 'scripts/market_structure.py'  # brand block on the brief
       - 'scripts/social_card.py'       # social cards (sources/flyer/<slug>_social.html)
       - 'scripts/snippet_card.py'      # post-kit snippets of the brief (exported on demand)
@@ -115,7 +119,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install deps
-        run: pip install pyyaml segno==1.6.6   # segno: QR code on the country briefs
+        run: pip install pyyaml segno==1.6.6 Pillow==13.0.0   # segno: QR code on the country briefs; Pillow: preview images
 
       # On pull requests, only validate the content model — never commit.
       - name: Validate front-matter + stubs
@@ -163,6 +167,11 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python3 scripts/build_theme.py
 
+      # Before the pages: their preview tags name the newest month in this feed.
+      - name: Build Shares table
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/build_shares.py
+
       - name: Build source pages
         if: github.event_name != 'pull_request'
         run: python3 scripts/build_source_pages.py
@@ -183,9 +192,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/build_updates.py || echo "::warning::build_updates.py failed; the home page keeps the previous feed."
 
-      - name: Build Shares table
+      # What a shared link shows: flag, current share, path so far. Reads the
+      # Shares feed above; files change only when the picture does.
+      - name: Build preview images
         if: github.event_name != 'pull_request'
-        run: python3 scripts/build_shares.py
+        run: python3 scripts/build_og_cards.py
 
       - name: Commit regenerated pages
         if: github.event_name != 'pull_request'
@@ -193,7 +204,10 @@ jobs:
         with:
           add: |
             sources
+            sitemap.xml
             assets/theme.css
+            assets/og
+            assets/og-image.png
             data/derived
           message: 'chore: rebuild source pages (CI)'
           default_author: github_actions

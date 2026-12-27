@@ -22,10 +22,10 @@
     }
   });
 </script>
-<!-- ─── proposed: title + meta refresh ─── -->
-<title>BEV Trajectories — Gallery</title>
+<title>BEV Trajectories: how fast each country is going electric</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a18'/%3E%3Cpath d='M6.5 23.5c3.6 0 4.4-5.6 8-10.2C17.8 9.2 20.2 7.4 26 7' fill='none' stroke='%23fdfdfc' stroke-width='2.15' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="description" content="Gallery, thresholds, durations and fleet projections for BEV registrations.">
+<meta name="description" content="Battery-electric, plug-in and combustion shares of new vehicle registrations for more than 60 countries, from official sources: charts, trends, standings and open data.">
+<link rel="canonical" href="https://leraffl.github.io/LeRaffl-Gallery/">
 <!-- VISUAL REDESIGN (2026-09), Phase 2. Kann kein Token lesen (Meta-Tag wird
      vom Browser vor dem CSS ausgewertet), muss deshalb per Hand mit --bg
      gleichgezogen werden. Bleibt er dunkel, faerbt Mobile-Safari die
@@ -156,9 +156,16 @@
 })();
 </script>
 
-<meta property="og:title" content="BEV Trajectories">
-<meta property="og:description" content="BEV registration trajectories per country.">
+<meta property="og:title" content="How fast is each country replacing combustion cars?">
+<meta property="og:description" content="Battery-electric share of new cars for more than 60 countries, from official figures.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="BEV Trajectories">
+<meta property="og:url" content="https://leraffl.github.io/LeRaffl-Gallery/">
+<meta property="og:image" content="https://leraffl.github.io/LeRaffl-Gallery/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Battery-electric share of new cars in five countries, last twelve months">
+<meta name="twitter:card" content="summary_large_image">
 <!-- VISUAL REDESIGN (2026-09), Phase 4. Schriftpaar getauscht.
      Vorher Alumni Sans (display) + Albert Sans (UI). Jetzt Source Serif 4 fuer
      Ueberschriften und Public Sans fuer alles andere — Serifen nur in
@@ -2905,13 +2912,6 @@ header h1::before{
   width:0;height:0;
   background:none;
 }
-#buildCurve{
-  flex:0 0 auto;
-  width:auto;
-  min-width:10rem;
-  white-space:nowrap;
-  align-self:flex-end;
-}
 #stats{
   font-family:var(--mono);
   font-size:12px;
@@ -3236,6 +3236,53 @@ select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{
   .card.g .footer .btn{min-height:44px}
   .card.g .footer a.btn[download]{width:44px}
 }
+
+/* ---- Charts tab: as many columns as there are chart types ---------------
+   Four fixed columns left three quarters of the page empty since the tab
+   opens with one type. One type is now a grid of its cards, two or three
+   share the full width. White space separates the cards, not lines. */
+.col .meta .type{display:none}            /* the section heading says it */
+.cols:not(.all-renders) .meta .drawn{display:none}   /* stays in the title */
+.card.g,.card.g:hover{border-top:0;background:transparent}
+.thumbbox{border:1px solid var(--line-soft);border-radius:4px;background:#fdfdfc}
+.thumbbox:hover{border-color:var(--line-2)}
+.thumb{cursor:zoom-in}
+/* Name and month on one line, then tags, source and actions, all starting at
+   the same left edge. */
+.card.g .meta{
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"country date" "scope scope" "stack stack";
+  align-items:baseline;
+  gap:7px 10px;
+  padding:11px 0 0;
+}
+.card.g .meta .country{font-size:15px;font-weight:600}
+.card.g .meta .date{font-size:12.5px;color:var(--muted);opacity:1;margin:0;text-align:right}
+.card.g .meta .scope-badge{grid-area:scope}
+.card.g .tag-stack{
+  flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;
+  align-self:stretch;gap:4px;margin:0;
+}
+.card.g .src-inline{padding:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.card.g .footer{padding:2px 0 0;column-gap:16px}
+.card.g .footer a.btn[download]{width:auto;min-width:24px;justify-content:flex-start}
+.col h3{padding-inline:0}
+@media (min-width:901px){
+  .cols[data-types="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols[data-types="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.cols[data-types="1"]{grid-template-columns:minmax(0,1fr)}
+@media (min-width:601px){
+  .cols[data-types="1"] > .col{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(258px,1fr));
+    gap:30px 28px;
+    align-items:start;
+  }
+  .cols[data-types="1"] > .col > h3,
+  .cols[data-types="1"] > .col > .col-more{grid-column:1/-1}
+  .cols[data-types="1"] > .col > h3{margin-bottom:-14px}
+}
 .col h3{
   font-family:var(--font-ui);
   font-size:12px;
@@ -3501,9 +3548,32 @@ h2 .fb-ctx-btn{
   padding:0;
 }
 
-/* Builder: Chart is the job. Groups/weights/build on one row,
-   country list full-width underneath and short — World already
-   selects everyone, the list is for exceptions. */
+/* Builder: the chart is the job. Region, vehicles and band sit on one row and
+   the chart follows every change, so there is no button to press. The country
+   list is folded: World already selects everyone, the list is for exceptions. */
+.fold{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.fold > summary{cursor:pointer;width:max-content;max-width:100%;padding:6px 0;list-style:none;color:var(--text);font-weight:500}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 9px;
+  border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.fold[open] > summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.fold-n{color:var(--muted);font-weight:400}
+.weight-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:8px 0 10px}
+.chart-empty{margin:0;padding:72px 16px;text-align:center;color:var(--muted);font-size:15px}
+.field-label{font-size:12px;font-weight:600;color:var(--muted)}
+#tab-builder .builder-vehicles{flex:0 0 auto;min-width:0;order:1}
+/* Segmented control with checkboxes or radios inside; looks like .shares-seg. */
+.seg{display:inline-flex;align-items:stretch;border:1px solid var(--line-3);border-radius:999px;background:var(--surface-2);overflow:hidden;width:max-content;max-width:100%}
+.seg .chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0;padding:0 14px;
+  border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;width:auto}
+.seg .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg .chip:hover{color:var(--text)}
+.seg .chip:has(input:checked){background:var(--text);color:var(--bg);font-weight:600}
+.seg .chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-3px}
+@media (max-width:880px){.seg .chip{min-height:40px;padding:0 12px}}
+.strip-break{flex-basis:100%;height:0;margin:0}
+section.tab#tab-builder .builder-card,
+section.tab#tab-compare .builder-card{padding:0;max-width:none}
 #tab-builder .settings-strip{
   display:flex;
   flex-wrap:wrap;
@@ -3517,14 +3587,6 @@ h2 .fb-ctx-btn{
 }
 #tab-builder .settings-block.is-compact:last-of-type{
   order:2;
-}
-/* #buildCurve is a direct flex child with no order of its own, so it defaults
-   to order:0 and lands LEFT of the two selects — the action before the inputs
-   it acts on, and against the "Groups/weights/build" order this block's own
-   comment states. Give it an explicit order so the row reads left to right in
-   the sequence you actually use it. */
-#tab-builder .settings-strip > #buildCurve{
-  order:3;
 }
 #tab-builder .settings-block.is-primary{
   flex:1 1 100%;
@@ -3545,11 +3607,6 @@ h2 .fb-ctx-btn{
   gap:12px 16px;
 }
 #compareAddSlot{
-  flex:0 0 auto;
-  white-space:nowrap;
-  align-self:flex-end;
-}
-#compareBuild{
   flex:0 0 auto;
   white-space:nowrap;
   align-self:flex-end;
@@ -3713,10 +3770,7 @@ h2 .fb-ctx-btn{
    never drift from what opens. Brief and card stay light (they are paper). */
 .ghub{margin:0 0 18px;border:1px solid var(--line-3);background:var(--surface);border-radius:2px}
 .ghub[hidden]{display:none}
-.ghub--strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;font-size:13px;color:var(--muted)}
-.ghub--strip b{color:var(--text);font-weight:600}
-.ghub--strip .ghub-ico{font-size:16px;line-height:1}
-.ghub--strip .ghub-tip{flex:1 1 220px}
+.ghub--strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:0;border:0;background:none;font-size:13px;color:var(--muted)}
 .ghub--strip a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .ghub--strip a:hover,.ghub--strip a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .ghub--full{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;padding:18px 20px}
@@ -4411,7 +4465,6 @@ const VIEW_START_YEAR = 2015;
 <!--
   Plotly v3.5.0 (latest stable as of April 2026).
 -->
-<script src="https://cdn.plot.ly/plotly-3.5.0.min.js" defer></script>
 <script src="assets/tag_boxplots.js" defer></script>
 </head>
 <body>
@@ -4565,7 +4618,7 @@ const VIEW_START_YEAR = 2015;
         <svg class="gal-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
         <input id="heroSearch" type="search" autocomplete="off"
                aria-label="Search charts by country — opens Charts" data-de-aria="Diagramme nach Land durchsuchen – öffnet die Diagramme"
-               placeholder="Search a country — Austria, Norway, Indonesia…" data-de-placeholder="Land auf Englisch suchen – Austria, Norway, Indonesia…" />
+               placeholder="Search a country — Austria, Norway, Indonesia…" data-de-placeholder="Land suchen – Österreich, Norwegen, Indonesien…" />
         <p class="gal-search-hint" id="galSearchHint" hidden></p>
       </div>
 
@@ -5524,19 +5577,12 @@ const VIEW_START_YEAR = 2015;
           <button class="fb-ctx-btn" data-cat="comment"  title="Leave a comment" data-de-title="Kommentar schreiben">💬</button>
         </span>
       </h2>
-      <p class="rank-lede" data-de-html="Die BEV-Kurven der Länder, zu einer Kurve für eine Region oder die ganze Welt zusammengelegt und nach Marktgröße aus <code>weights.csv</code> gewichtet: Große Märkte geben den Ton an, kleine zählen anteilig mit. Hat ein Land keine Kurve für Lkw oder Transporter, nimmt der Baukasten die Pkw; gibt es die Klasse (wie bei den Ranglisten), nimmt er sie. Kleine Rundungsfehler sind normal, das Ganze läuft auf deinem Gerät.">
-        National BEV curves stacked into one regional or global trajectory, weighted by market size from <code>weights.csv</code> — large markets dominate, small ones contribute in proportion. Defaults to New Cars when a country has no HDV or Vans parameters; if the variant exists (as in Rankings), the builder uses it. Rounding artefacts are expected: this runs on your device.
-      </p>
+      <p class="rank-lede" data-de="Wähl eine Region oder einzelne Länder und sieh ihre Kurven als eine, gewichtet nach Marktgröße. Länder ohne eigene Kurve für die gewählten Fahrzeuge zählen nicht mit.">Pick a region or any set of countries and see their curves as one, weighted by market size. Countries without a curve of their own for the chosen vehicles are left out.</p>
       <div class="toolbar settings-strip">
-        <div class="field settings-block is-primary">
-          <label for="builderCountries" data-de="Länder">Countries</label>
-          <select id="builderCountries" multiple size="8"></select>
-        </div>
         <div class="field settings-block is-compact">
-          <label for="builderGroups" data-de="Schnellauswahl">Quick groups</label>
+          <label for="builderGroups">Region</label>
             <select id="builderGroups">
-              <option value="" data-de="— Gruppe wählen —">— select group —</option>
-              <option value="none" data-de="Keine">None</option>
+              <option value="" data-de="Eigene Auswahl">Your selection</option>
               <option value="world" data-de="Welt">World</option>
               <optgroup label="Europe" data-de-label="Europa">
                 <option value="western_europe" data-de="Westeuropa">Western Europe</option>
@@ -5567,9 +5613,16 @@ const VIEW_START_YEAR = 2015;
               </optgroup>
             </select>
         </div>
-        <div class="field settings-block is-compact">
-          <label for="builderWeightVariant" data-de="Fahrzeugklasse">Weights variant</label>
-          <select id="builderWeightVariant" multiple size="4">
+        <div class="field settings-block builder-vehicles">
+          <span class="field-label" id="builderVehiclesLabel" data-de="Fahrzeuge">Vehicles</span>
+          <div class="seg" id="builderVehicles" role="group" aria-labelledby="builderVehiclesLabel">
+            <label class="chip"><input type="checkbox" value="whole" checked> <span data-de="Pkw">Cars</span></label>
+            <label class="chip"><input type="checkbox" value="vans"> <span data-de="Transporter">Vans</span></label>
+            <label class="chip"><input type="checkbox" value="hdv"> <span data-de="Lkw">Trucks</span></label>
+            <label class="chip"><input type="checkbox" value="buses"> <span data-de="Busse">Buses</span></label>
+          </div>
+          <!-- Source of truth for getSelectedWeightVariants(); the chips drive it. -->
+          <select id="builderWeightVariant" multiple size="4" hidden aria-hidden="true" tabindex="-1">
             <option value="whole" selected data-de="&#x1F697;&nbsp;Neue Pkw">&#x1F697;&nbsp;New Cars</option>
             <!--
               Legacy option intentionally kept as a disabled reminder, do NOT delete.
@@ -5600,9 +5653,15 @@ const VIEW_START_YEAR = 2015;
             <option value="ti" data-de="Toleranz (TI)">Tolerance (TI)</option>
           </select>
         </div>
-        <button type="button" id="buildCurve" class="btn primary" data-de="Kurve bauen">Build curve</button>
       </div>
+      <details class="fold" id="builderCountriesFold">
+        <summary><span data-de="Länder">Countries</span> <span class="fold-n" id="builderCountriesN"></span></summary>
+        <div class="field settings-block is-primary">
+          <select id="builderCountries" multiple size="8" aria-label="Countries" data-de-aria="Länder"></select>
+        </div>
+      </details>
       <div class="card builder-card">
+        <p class="chart-empty" id="builderEmpty" role="status" hidden></p>
         <div data-theme="light" id="builderPlot"></div>
         <button class="btn chart-dl" onclick="downloadPlotlyChart('builderPlot','builder_chart.png')" data-de="↓ PNG herunterladen">↓ Download PNG</button>
       </div>
@@ -5682,7 +5741,7 @@ const VIEW_START_YEAR = 2015;
     <div class="toolbar settings-strip">
       <div class="field settings-block is-compact">
         <label id="comparePowertrainLabel" data-de="Antrieb">Powertrain</label>
-        <div class="settings-actions" role="group" aria-labelledby="comparePowertrainLabel">
+        <div class="seg" role="group" aria-labelledby="comparePowertrainLabel">
           <label class="chip"><input type="radio" name="comparePowertrain" value="BEV" checked> BEV</label>
           <label class="chip"><input type="radio" name="comparePowertrain" value="ICE"> ICE</label>
           <label class="chip"><input type="radio" name="comparePowertrain" value="PHEV"> PHEV</label>
@@ -5706,6 +5765,7 @@ const VIEW_START_YEAR = 2015;
           <option value="ti" data-de="Toleranz (TI)">Tolerance (TI)</option>
         </select>
       </div>
+      <span class="strip-break" aria-hidden="true"></span>
       <div class="field settings-block is-compact">
         <label for="compareSlot1" data-de="Fest 1">Pin 1</label>
         <select id="compareSlot1" class="compare-slot country-field"></select>
@@ -5718,6 +5778,7 @@ const VIEW_START_YEAR = 2015;
         <label for="compareSlot3" data-de="Fest 3">Pin 3</label>
         <select id="compareSlot3" class="compare-slot country-field"></select>
       </div>
+      <span class="strip-break" aria-hidden="true"></span>
       <div class="field settings-block is-compact compare-fill" id="compareFill">
         <label for="compareFillRegion" data-de="Mit den Spitzenreitern einer Region füllen">Fill with region top-N</label>
         <div class="compare-fill__row">
@@ -5730,7 +5791,6 @@ const VIEW_START_YEAR = 2015;
         </div>
       </div>
       <button type="button" id="compareAddSlot" class="btn" data-de="Reihe hinzufügen">Add series</button>
-      <button type="button" id="compareBuild" class="btn primary" data-de="Vergleichen">Compare</button>
     </div>
     <div id="compareFillNote" class="small" aria-live="polite" hidden></div>
     <p class="small" style="margin:8px 0 0"><a href="sources/flyer/oil_trade_social.html" data-de="Fertige Karte: Ölexporteure und Ölimporteure im Vergleich (auf Englisch) →">Ready-made card: oil exporters and oil importers compared →</a></p>
@@ -6468,6 +6528,14 @@ async function ensurePlotly() {
       resolve(true);
       return;
     }
+    // Loaded with the first chart that needs it (Builder, Compare, Map, Fleet):
+    // the home page, Charts and Standings do without its 1.5 MB.
+    if (!document.getElementById('plotlyJs')) {
+      const js = document.createElement('script');
+      js.id = 'plotlyJs';
+      js.src = 'https://cdn.plot.ly/plotly-3.5.0.min.js';
+      document.head.append(js);
+    }
     const interval = setInterval(() => {
       if (window.Plotly) {
         clearInterval(interval);
@@ -7087,7 +7155,7 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
   // the calendar too rather than only the table.
   function calFilter(){
     const q = (document.getElementById('sourcesSearch').value || '').toLowerCase().trim();
-    return q ? (name => String(name||'').toLowerCase().includes(q)) : (() => true);
+    return q ? (name => (String(name||'') + ' ' + searchAliasesFor(name)).toLowerCase().includes(q)) : (() => true);
   }
 
   function dropsByDate(year, month, pass){
@@ -7235,7 +7303,7 @@ window.addEventListener('DOMContentLoaded', activateTabByHash);
     const q = (document.getElementById('sourcesSearch').value || '').toLowerCase().trim();
     let rows = DATA.countries.slice();
     if(statusFilter) rows = rows.filter(r => r.status === statusFilter);
-    if(q) rows = rows.filter(r => [r.country, r.slug, r.source_name, r.cadence_text, r.method, r.interval, regionOf(r), regionLabel(regionOf(r))]
+    if(q) rows = rows.filter(r => [r.country, searchAliasesFor(r.country), r.slug, r.source_name, r.cadence_text, r.method, r.interval, regionOf(r), regionLabel(regionOf(r))]
       .join(' ').toLowerCase().includes(q));
     const order = regionOrder();
     const regionIdx = r => { const i = order.indexOf(regionOf(r)); return i === -1 ? 99 : i; };
@@ -7622,7 +7690,7 @@ function enhanceCountryMultiSelect(selectOrId, opts = {}){
    Selects sofort aus) — die Optionen selbst werden spaeter von
    makeVariantOptions() gefuellt, was die Huelle nicht beruehrt. */
 window.addEventListener('DOMContentLoaded', () => {
-  ['variantMulti','variantMultiD','speedVariantMulti','variantShares','builderWeightVariant']
+  ['variantMulti','variantMultiD','speedVariantMulti','variantShares']
     .forEach(id => enhanceCountryMultiSelect(id, {compact:true}));
 });
 // Lazy-load the Fleet tab: only run initFleetTab() when the tab is
@@ -9206,7 +9274,7 @@ function downloadPlotlyChart(plotId, filename){
   Plotly.relayout(gd, { annotations: [
     { x:0.012, y:0.985, xref:'paper', yref:'paper', xanchor:'left', yanchor:'top', showarrow:false, align:'left',
       text: `<b>${title}</b><br><span style="font-size:12px">${sub}</span>`,
-      font:{ family:'Source Serif 4, Georgia, serif', size:18, color:ink } },
+      font:{ family:'"Source Serif 4", Georgia, serif', size:18, color:ink } },
     { x:0.012, y:0.015, xref:'paper', yref:'paper', xanchor:'left', yanchor:'bottom', showarrow:false,
       text: note, font:{ size:11, color:mute } },
     { x:0.988, y:0.015, xref:'paper', yref:'paper', xanchor:'right', yanchor:'bottom', showarrow:false,
@@ -9504,6 +9572,8 @@ const showAllBtn    = document.getElementById('showAll');
 // INITIAL_ROWS cards per type section on first paint; each "Show more" adds
 // about GALLERY_STEP cards (one screenful).
 const INITIAL_ROWS = 6, GALLERY_STEP = 24; let rowsShown = {};
+// One type on its own is a grid across the page, not a single column.
+const INITIAL_ROWS_SINGLE = 12;
 const TYPE_LABEL = { share:bevTr('BEV trajectory', 'BEV-Verlauf'), ICE_BEV:bevTr('ICE↔BEV trajectory', 'Verlauf ICE↔BEV'),
   ttm_shares:bevTr('Trailing 12 months (TTM) market split', 'Marktanteile der letzten 12 Monate'), time:bevTr('Transition time curve', 'Umstiegsdauer') };
 const TYPE_ORDER = ['share','ICE_BEV','ttm_shares','time'];
@@ -9528,7 +9598,7 @@ function compareItems(a,b,field,dir){ const sgn=dir==='asc'?1:-1; if(field==='cr
 // inserted into the upper sections pushed everything down and the view
 // appeared to jump. Paging state is reset by every filter/sort change.
 function buildCard(it){
-  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.addEventListener('click',()=>{ lbImg.src=it.url; lbImg.alt=img.alt; lbDl.href=it.url; lbDl.download=it.filename||'chart.png'; lb.showModal(); }); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const right=[it.period||'', it.date||''].filter(Boolean).join(' • '); meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry,it.country===baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
+  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.addEventListener('click',()=>{ lbImg.src=it.url; lbImg.alt=img.alt; lbDl.href=it.url; lbDl.download=it.filename||'chart.png'; lb.showModal(); }); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const drawn=it.date?bevTr(`drawn ${it.date}`, `erstellt ${it.date}`):''; const right=`<span title="${drawn}">${it.period?prettyPeriod(it.period):''}</span>${drawn?`<span class="drawn"> · ${drawn}</span>`:''}`; meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
 let galleryView = null;   // { byType, sections: {type: {col, more, list}} }
 function galleryStepRows(){
   // About one screenful (~GALLERY_STEP cards) per click, spread over the visible sections.
@@ -9553,8 +9623,12 @@ function renderColumns(items){
     col.append(more);
     galleryView.sections[t] = { col, more, list, shown: 0 };
     frag.append(col); }
+  const types = Object.keys(galleryView.sections);
+  cols.dataset.types = types.length;
+  // Every render of a month is listed: only then the date of each one matters.
+  cols.classList.toggle('all-renders', !(latestOnly && latestOnly.checked) || !!periodSelect.value);
   cols.replaceChildren(frag);
-  for (const t of Object.keys(galleryView.sections)) appendCards(t, rowsShown[t] ?? INITIAL_ROWS);
+  for (const t of types) appendCards(t, rowsShown[t] ?? (types.length === 1 ? INITIAL_ROWS_SINGLE : INITIAL_ROWS));
   updatePager();
 }
 // Append cards to section t until it shows `upto` cards; returns the first new card.
@@ -9620,6 +9694,37 @@ const SEARCH_ALIASES = {
   'South Korea':'korea',
   'Netherlands':'holland'
 };
+/* German names, for searching only: the site shows country names in English in
+   both languages. Every search box reads SEARCH_ALIASES, so they work in all of
+   them, also typed without umlauts (Osterreich, Oesterreich). A country that is
+   missing here fails scripts/test_country_search.py. */
+const COUNTRY_NAMES_DE = {
+  'Albania':'Albanien', 'Argentina':'Argentinien', 'Australia':'Australien', 'Austria':'Österreich',
+  'Belgium':'Belgien', 'Brazil':'Brasilien', 'Bulgaria':'Bulgarien', 'Canada':'Kanada', 'Chile':'Chile',
+  'China':'China', 'Colombia':'Kolumbien', 'Croatia':'Kroatien', 'Cyprus':'Zypern', 'Czechia':'Tschechien',
+  'Denmark':'Dänemark', 'Ecuador':'Ecuador', 'Estonia':'Estland', 'Finland':'Finnland', 'France':'Frankreich',
+  'Georgia':'Georgien', 'Germany':'Deutschland', 'Greece':'Griechenland', 'Hong Kong':'Hongkong',
+  'Hungary':'Ungarn', 'Iceland':'Island', 'India':'Indien', 'Indonesia':'Indonesien', 'Ireland':'Irland',
+  'Israel':'Israel', 'Italy':'Italien', 'Japan':'Japan', 'Latvia':'Lettland', 'Lithuania':'Litauen',
+  'Luxembourg':'Luxemburg', 'Malaysia':'Malaysia', 'Malta':'Malta', 'Nepal':'Nepal',
+  'Netherlands':'Niederlande', 'New Zealand':'Neuseeland', 'Norway':'Norwegen', 'Paraguay':'Paraguay',
+  'Peru':'Peru', 'Poland':'Polen', 'Portugal':'Portugal', 'Romania':'Rumänien', 'Singapore':'Singapur',
+  'Slovakia':'Slowakei', 'Slovenia':'Slowenien', 'South Africa':'Südafrika', 'South Korea':'Südkorea',
+  'Spain':'Spanien', 'Sweden':'Schweden', 'Switzerland':'Schweiz', 'Taiwan':'Taiwan', 'Thailand':'Thailand',
+  'Türkiye':'Türkei', 'UK':'Vereinigtes Königreich Großbritannien', 'USA':'Vereinigte Staaten Amerika',
+  'Ukraine':'Ukraine', 'Uruguay':'Uruguay', 'Vietnam':'Vietnam'
+};
+for (const [name, de] of Object.entries(COUNTRY_NAMES_DE)) {
+  const low = de.toLowerCase().replace(/ß/g, 'ss');
+  const plain = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const long = low.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+  SEARCH_ALIASES[name] = [...new Set([SEARCH_ALIASES[name], de.toLowerCase(), low, plain, long])].filter(Boolean).join(' ');
+}
+// Aliases for a chart label: "Norway (HDV)" is found by Norway's names too.
+function searchAliasesFor(label){
+  const base = String(label || '').replace(/\s*\(.*\)\s*$/, '').trim();
+  return SEARCH_ALIASES[label] || SEARCH_ALIASES[base] || '';
+}
 /* Manifest filenames occasionally split the variant suffix wrongly, which
    leaves series under names like "Hong (Kong Used)" or "India-Wheelers" (the
    latter is really the India Whole run of 2026-03-15). The region filter reads
@@ -9671,7 +9776,7 @@ function isGalleryVariantCountry(country){
   const c = String(country || '').trim();
   return c.replace(/\s*\(.*\)\s*$/, '').trim() !== c;
 }
-function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(newCarsOnly && newCarsOnly.checked && !isGalleryVariantCountry(country) && isGalleryVariantCountry(it.country)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${SEARCH_ALIASES[it.country]||''} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
+function applyFilters(all, tagOverride){ const q=searchInput.value.trim().toLowerCase(); const allowed=new Set(typeChecks.filter(c=>c.checked).map(c=>c.value)); const country=countrySelect.value; const inRegion=rankRegionMatcher(regionGal?regionGal.value:''); const period=periodSelect.value; const tagF=tagOverride||getActiveTagFilters(); let out=all.filter(it=>{ if(isHiddenLeftoverSeries(it.country)) return false; if(country&&it.country!==country) return false; if(!inRegion(galleryRegionName(it.country))) return false; if(!allowed.has(it.type)) return false; if(newCarsOnly && newCarsOnly.checked && !isGalleryVariantCountry(country) && isGalleryVariantCountry(it.country)) return false; if(period&&it.period!==period) return false; if(!passesTagFilter(it.country, tagF)) return false; const hay=`${it.country} ${searchAliasesFor(it.country)} ${it.type} ${it.date} ${it.period} ${it.filename}`.toLowerCase(); return q===''||hay.includes(q);}); if(latestOnly && latestOnly.checked && !period) out=latestByKey(out); return out; }
 // Tag filters — logic in assets/tag_system.js (tagFilterValue/Passes/Counts);
 // these two read the chip state and look up a chart's tags.
 function getActiveTagFilters(){
@@ -9836,7 +9941,7 @@ let COUNTRY_BRIEFS = {};
 // One source line, same words on every chart card: "Source: KBA · data through
 // Nov 2026", linking to that country's row in the Sources tab (where the
 // official link, freshness and the A4 brief live). Built from briefs.json.
-function sourceInlineLine(country, headline){
+function sourceInlineLine(country){
   const b = COUNTRY_BRIEFS[country];
   if (!b || !b.source || !SOURCE_PAGES[country]) return null;
   const short = String(b.source).split(/\s+[—–-]\s+/)[0].trim();
@@ -9847,7 +9952,6 @@ function sourceInlineLine(country, headline){
   a.title = bevTr(`Where ${country}'s data comes from, how fresh it is, official source and brief`, `Woher die Daten für ${country} kommen, wie aktuell sie sind, offizielle Quelle und Steckbrief`) + ': ' + b.source;
   a.innerHTML = 'ⓘ ' + bevTr('Source', 'Quelle') + ': <b></b>';
   a.querySelector('b').textContent = short;
-  if (headline && b.through) a.append(' · ' + bevTr('data through ', 'Daten bis ') + b.through);
   el.append(a);
   return el;
 }
@@ -9887,11 +9991,10 @@ function renderCountryHub(hasCharts){
   hub.hidden = false;
   if (!slug){
     hub.className = 'ghub ghub--strip';
-    hub.innerHTML = `<span class="ghub-ico" aria-hidden="true">📄</span>`
-      + bevTr(`<span class="ghub-tip"><b>Country briefs</b>: every country on one page, ready to save as PDF. Pick a country to see its brief and sources here.</span>`,
-              `<span class="ghub-tip"><b>Länder-Steckbriefe</b>: jedes Land auf einer Seite, fertig zum Speichern als PDF. Wähl ein Land, dann siehst du hier seinen Steckbrief und die Quellen.</span>`)
-      + `<a href="#sources">${bevTr(`All ${nPages} briefs →`, `Alle ${nPages} Steckbriefe →`)}</a>`
-      + `<a href="#sources">${bevTr('All data sources →', 'Alle Datenquellen →')}</a>`;
+    hub.innerHTML =
+      bevTr(`<span class="ghub-tip">Every country also comes as a one-page brief. Pick one to see it here.</span>`,
+            `<span class="ghub-tip">Jedes Land gibt es auch als Steckbrief auf einer Seite. Wähl eins, dann siehst du ihn hier.</span>`)
+      + `<a href="#sources">${bevTr(`All ${nPages} briefs and sources →`, `Alle ${nPages} Steckbriefe und Quellen →`)}</a>`;
     return;
   }
   const b = COUNTRY_BRIEFS[base] || {};
@@ -9917,15 +10020,15 @@ function renderCountryHub(hasCharts){
       +   `<span>${bevTr('Social card', 'Social-Card')}<small>1080×1350 · 4:5</small></span></a>`
     + `</div>`
     + `<div class="ghub-body">`
-    +   `<div class="ghub-head"><img class="ghub-flag" src="assets/flags/${esc(slug)}.png" alt="" onerror="this.remove()">`
+    +   `<div class="ghub-head">${smallFlagImg(esc(slug), 'ghub-flag')}`
     +     `<h2 class="ghub-title"><span class="ghub-kicker">${bevTr('Country brief &amp; sources', 'Steckbrief &amp; Quellen')}</span>${esc(base)}</h2>`
     +     (b.through ? `<a class="ghub-through" href="#sources?c=${encodeURIComponent(base)}" title="${bevTr('Freshness and official source', 'Datenstand und offizielle Quelle')}">${bevTr('Data through', 'Daten bis')} <b>${esc(b.through)}</b></a>` : '')
     +   `</div>`
     +   (b.head ? `<p class="ghub-verdict">${esc(b.head)}</p>` : '')
     +   stats + srcLine
     +   `<div class="ghub-actions">`
-    +     `<a class="ghub-act ghub-act--primary" href="${brief}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">📄</span>${bevTr('Open brief (PDF)', 'Steckbrief öffnen (PDF)')}</a>`
-    +     `<a class="ghub-act" href="${card}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">▣</span>${bevTr('Social card', 'Social-Card')}</a>`
+    +     `<a class="ghub-act ghub-act--primary" href="${brief}" target="_blank" rel="noopener">${bevTr('Open brief (PDF)', 'Steckbrief öffnen (PDF)')}</a>`
+    +     `<a class="ghub-act" href="${card}" target="_blank" rel="noopener">${bevTr('Social card', 'Social-Card')}</a>`
     +     `<a class="ghub-act" href="${src}" target="_blank" rel="noopener"><span class="ghub-i" aria-hidden="true">ⓘ</span>${bevTr('Sources &amp; method', 'Quellen &amp; Methode')}</a>`
     +     csv
     +   `</div>`
@@ -10407,17 +10510,34 @@ function rankMonthLabel(key){
     : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return months[+m[2]-1] + ' ' + m[1];
 }
+/* sources/shares.json feeds the numbers above Standings and the Shares table:
+   fetched once, parsed for each reader so that nobody edits another's copy.
+   Two candidates as in loadSchedule(): the page's <base href> points at the
+   published site, so a local preview needs the address of the page itself. */
+function loadSharesJson(){
+  const get = url => fetch(url, { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  loadSharesJson.text = loadSharesJson.text
+    || get(new URL('sources/shares.json', location.href).href).catch(() => get('sources/shares.json'));
+  return loadSharesJson.text.then(JSON.parse);
+}
 function rankFlagSlug(country){
   const pairs = [['ü','ue'],['ö','oe'],['ä','ae'],['ß','ss'],['Ü','Ue'],['Ö','Oe'],['Ä','Ae'],['ı','i'],['İ','I'],['ş','s'],['Ş','S'],['ğ','g'],['Ğ','G'],['ç','c'],['Ç','C']];
   let text = String(country || '');
   pairs.forEach(([a, b]) => { text = text.split(a).join(b); });
   return text.replace(/[^A-Za-z0-9]+/g, '_').toLowerCase().replace(/^_|_$/g, '');
 }
+/* Lists use the small copies (scripts/build_flag_thumbs.py), a hundredth of the
+   size; if one is missing the original steps in, and without that no flag.
+   Exported cards keep the originals (sharesCardFlagUrl). */
+function smallFlagImg(slug, cls){
+  const url = f => new URL('assets/flags/' + f, location.href).href;
+  return '<img class="' + cls + '" alt="" loading="lazy" src="' + url('small/' + slug + '.webp')
+    + '" onerror="this.onerror=function(){this.remove()};this.src=\'' + url(slug + '.png') + '\'">';
+}
 function rankFlagHtml(country){
   const slug = rankFlagSlug(country);
-  if (!slug) return '';
-  const src = new URL('assets/flags/' + slug + '.png', location.href).href;
-  return '<img class="rank-flag" alt="" src="' + src + '" onerror="this.remove()">';
+  return slug ? smallFlagImg(slug, 'rank-flag') : '';
 }
 function rankCountryCell(country, extraHtml){
   const esc = (typeof escapeHtml === 'function')
@@ -10915,8 +11035,7 @@ function enhanceMultiSelect(sel){
     const country = (c && c.country) ? c.country : c;
     if (typeof rankFlagHtml === 'function' && country) return rankFlagHtml(country);
     if (!c || !c.flag) return '';
-    const src = new URL('assets/flags/' + c.flag, location.href).href;
-    return '<img class="rank-flag" alt="" src="' + src + '">';
+    return smallFlagImg(String(c.flag).replace(/\.png$/, ''), 'rank-flag');
   }
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
@@ -11068,17 +11187,7 @@ function enhanceMultiSelect(sel){
     return false;
   }
   function load(){
-    const urls = [
-      new URL('sources/shares.json', location.href).href,
-      'sources/shares.json'
-    ];
-    (function next(i){
-      if (i >= urls.length) return;
-      fetch(urls[i], { cache:'no-store' }).then(r => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }).then(data => { DATA = data; paint(); hookLiveAgg(); }).catch(() => next(i+1));
-    })(0);
+    loadSharesJson().then(data => { DATA = data; paint(); hookLiveAgg(); }).catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', () => {
     load();
@@ -11387,10 +11496,7 @@ function enhanceMultiSelect(sel){
   }
   function flagHtml(c){
     if (!c.flag) return '';
-    // Resolve against location.href, not <base href>, so a local preview
-    // does not go looking on the published site (see loadSchedule).
-    const src = new URL('assets/flags/' + c.flag, location.href).href;
-    return '<img class="rank-flag sh-flag" alt="" src="' + src + '">';
+    return smallFlagImg(String(c.flag).replace(/\.png$/, ''), 'rank-flag sh-flag');
   }
 
   function policyHtml(country){
@@ -11791,24 +11897,10 @@ function enhanceMultiSelect(sel){
   }
 
   function load(){
-    // Same two-candidate dance as loadSchedule(): the page's <base href>
-    // points at the published site, so a bare relative fetch 404s on a
-    // local preview (and would miss this PR's new file until it lands).
-    const urls = [
-      new URL('sources/shares.json', location.href).href,
-      'sources/shares.json',
-    ];
-    (function next(i){
-      if (i >= urls.length){
-        const m = $('sharesMount');
-        if (m){ m.classList.remove('tablecard'); m.innerHTML = '<div class="error">Could not load sources/shares.json.</div>'; }
-        return;
-      }
-      fetch(urls[i], { cache: 'no-store' })
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(init)
-        .catch(() => next(i + 1));
-    })(0);
+    loadSharesJson().then(init).catch(() => {
+      const m = $('sharesMount');
+      if (m){ m.classList.remove('tablecard'); m.innerHTML = '<div class="error">Could not load sources/shares.json.</div>'; }
+    });
     const policyUrls = [
       new URL('sources/policy-context.json', location.href).href,
       'sources/policy-context.json',
@@ -13342,7 +13434,12 @@ function marketBucket(rows, vars, test){
       byPer.set(p, acc);
     }));
     const xs = [], ys = [], labels = [];
+    // A group's line stops where too few of its countries have reported.
+    const set = new Set(members);
+    const last = members.length > 1
+      ? maxDataPer((PARAM_ROWS||[]).filter(r => set.has(r.country) && normalizeBase(r.variant) === vc)) : '';
     [...byPer.keys()].sort().forEach(p => {
+      if(last && p > last) return;
       const { num, den } = byPer.get(p);
       if(!(den > 0)) return;
       const d = periodToDateStr(p);
@@ -13358,8 +13455,23 @@ function marketBucket(rows, vars, test){
     if (srcs.length === 1) return srcs[0];
     return bevTr('national ministries', 'nationale Ministerien');
   }
+  /* Newest month that covers the market: countries carrying at least 80 % of
+     the weight have reported it (same bar as BAND_MIN_COVERAGE). The first few
+     reports of a month are not the region: with only Nepal in, "World" stood at
+     78 % in December 2026. One series: simply its newest month. */
   function maxDataPer(rows){
-    return (rows||[]).map(r => String(r.data_per||'').slice(0,7)).filter(p => /^\d{4}-\d{2}$/.test(p)).sort().at(-1) || '';
+    const list = (rows||[]).map(r => {
+      const w = WEIGHTS && WEIGHTS[`${r.country}|${normalizeBase(r.variant)}`];
+      return { p: String(r.data_per||'').slice(0,7), w: isFinite(w) ? w : 0 };
+    }).filter(x => /^\d{4}-\d{2}$/.test(x.p)).sort((a, b) => b.p.localeCompare(a.p));
+    if(!list.length) return '';
+    const total = list.reduce((sum, x) => sum + x.w, 0);
+    let seen = 0;
+    for(const x of list){
+      seen += x.w;
+      if(seen >= BAND_MIN_COVERAGE * total) return x.p;
+    }
+    return list.at(-1).p;
   }
   function publicationLayout(title, meta){
     const ink  = tok('--text','#1a1a18');
@@ -13369,14 +13481,20 @@ function marketBucket(rows, vars, test){
     const generated = (meta && meta.generated) || new Date().toISOString().slice(0,10);
     const sources = (meta && meta.sources) || bevTr('national statistical offices', 'nationale Statistikämter');
     const dataPer = meta && meta.dataPer;
-    const foot = [
+    const footParts = [
       dataPer ? (bevTr('Data through ', 'Daten bis ') + dataPer) : null,
       bevTr('Sources: ', 'Quellen: ') + sources,
       bevTr('Generated ', 'Erstellt ') + generated,
       '@LeRaffl'
-    ].filter(Boolean).join('  ·  ');
+    ].filter(Boolean);
+    const foot = window.innerWidth < 600
+      ? footParts.slice(0, 2).join('  ·  ') + '<br>' + footParts.slice(2).join('  ·  ')
+      : footParts.join('  ·  ');
+    // Phone: footer, then the legend (it may wrap) under the plot, a tick
+    // every five years, smaller type.
+    const narrow = window.innerWidth < 600;
     return {
-      margin: { t: 64, r: 28, b: 72, l: 56 },
+      margin: narrow ? { t: 40, r: 14, b: 104, l: 40 } : { t: 64, r: 28, b: 72, l: 56 },
       paper_bgcolor: paper,
       plot_bgcolor: paper,
       font: { family: 'Public Sans, Helvetica Neue, sans-serif', size: 13, color: ink },
@@ -13385,14 +13503,15 @@ function marketBucket(rows, vars, test){
       title: {
         text: title || bevTr('Registration share', 'Anteil an den Zulassungen'),
         x: 0, xanchor: 'left', y: 0.98, yanchor: 'top',
-        font: { family: 'Source Serif 4, Georgia, serif', size: 18, color: ink },
+        font: { family: '"Source Serif 4", Georgia, serif', size: narrow ? 15.5 : 18, color: ink },
         pad: { t: 0, b: 8 }
       },
       xaxis: {
         type: 'date',
         range: [`${VIEW_START_YEAR}-01-01`, '2040-01-01'],
         tickformat: '%Y',
-        dtick: 'M12',
+        tick0: '2015-01-01',
+        dtick: narrow ? 'M60' : 'M12',
         hoverformat: '%Y-%m',
         showgrid: false,
         zeroline: false,
@@ -13421,18 +13540,18 @@ function marketBucket(rows, vars, test){
       },
       legend: {
         orientation: 'h',
-        y: 1.02,
-        yanchor: 'bottom',
-        x: 1,
-        xanchor: 'right',
+        y: narrow ? -0.27 : 1.02,
+        yanchor: narrow ? 'top' : 'bottom',
+        x: narrow ? 0 : 1,
+        xanchor: narrow ? 'left' : 'right',
         bgcolor: 'rgba(0,0,0,0)',
         font: { size: 12, color: ink },
         traceorder: 'normal',
         itemsizing: 'constant'
       },
       annotations: [{
-        x: 0, y: -0.16, xref: 'paper', yref: 'paper',
-        xanchor: 'left', yanchor: 'top',
+        x: 0, y: narrow ? -0.12 : -0.16, xref: 'paper', yref: 'paper',
+        xanchor: 'left', yanchor: 'top', align: 'left',
         text: foot,
         showarrow: false,
         font: { size: 10.5, color: mute }
@@ -13441,22 +13560,37 @@ function marketBucket(rows, vars, test){
   }
   const PLOTLY_PUB_CFG = {
     responsive: true,
+    // On a phone the toolbar would sit on the title all the time.
+    displayModeBar: window.matchMedia && matchMedia('(hover: none)').matches ? false : 'hover',
     displaylogo: false,
     modeBarButtonsToRemove: ['lasso2d','select2d','autoScale2d']
   };
 
+  // The chart follows every setting; a newer run makes older ones stop.
+  let buildRun = 0;
+  function showBuilderEmpty(text){
+    const msg = document.getElementById('builderEmpty'), plot = document.getElementById('builderPlot');
+    msg.textContent = text || '';
+    msg.hidden = !text;
+    plot.hidden = !!text;
+    document.querySelector('#tab-builder .chart-dl').hidden = !!text;
+    if(text) document.getElementById('builderDebug').innerHTML = '';
+  }
   async function build(){
+    const run = ++buildRun;
     const showICE = true;
     await loadEvLabelKeys();   // cheap after the first call; only marks the list
+    if(run !== buildRun) return;
     const sel = document.getElementById('builderCountries');
     const chosen = [...sel.selectedOptions].map(o=>o.value);
-    if(!chosen.length) return;
+    if(!chosen.length){ showBuilderEmpty(bevTr('Pick a region or a country.', 'Wähl eine Region oder ein Land.')); return; }
     const vSels = getSelectedWeightVariants(); // ['whole','4-wheelers',...]
     const rows = PARAM_ROWS.filter(r =>
       chosen.includes(r.country) &&
       vSels.includes(normalizeBase(r.variant))
     );
-    if(!rows.length) return;
+    if(!rows.length){ showBuilderEmpty(bevTr('None of these countries has a curve for these vehicles.', 'Keines dieser Länder hat eine Kurve für diese Fahrzeuge.')); return; }
+    showBuilderEmpty('');
   // From here on: build the aggregated BEV curve with Plotly, using the
   // per-country weights from weights.csv.
 
@@ -13504,29 +13638,21 @@ function marketBucket(rows, vars, test){
     ? 100 * total / WORLD_2025_REF
     : NaN;
 
-  const coverageLine = isFinite(coveragePct)
-    ? `<span style="opacity:0.75">` + bevTr(`
-         (worldwide ~${(WORLD_2025_REF / 1e6).toFixed(1)}M in 2025 –
-          model reflects ~${coveragePct.toFixed(1)}% of the market)`,
-         `(weltweit ~${(WORLD_2025_REF / 1e6).toFixed(1)} Mio. in 2025, die Auswahl deckt ~${coveragePct.toFixed(1)}% des Markts ab)`) + `
-       </span>`
-    : '';
-
-  document.getElementById('builderDebug').innerHTML = `
-    <div style="
-      display:grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap:6px 16px;
-      margin-bottom:10px;
-    ">
-      ${lines.map(l => `<div>${l}</div>`).join('')}
-    </div>
-
-    <strong>${bevTr('Total', 'Gesamt')}:</strong> ${fmtInt(total)}
-    <br>
-    ${coverageLine}
-    ${evLabelNote(evMarked, 'BEV')}
-    ${usedInWholeNote(usedMarked)}
+  const nCountries = new Set(rows.map(r => r.country)).size;
+  const sumLine = [
+    `${nCountries} ${nCountries === 1 ? bevTr('country', 'Land') : bevTr('countries', 'Länder')}`,
+    `${fmtInt(total)} ${bevTr('vehicles a year', 'Fahrzeuge im Jahr')}`,
+    isFinite(coveragePct) ? bevTr(`about ${Math.round(coveragePct)}% of the world market`, `etwa ${Math.round(coveragePct)}% des Weltmarkts`) : ''
+  ].filter(Boolean).join(' · ');
+  const debug = document.getElementById('builderDebug');
+  const wasOpen = !!(debug.querySelector('details') || {}).open;
+  debug.innerHTML = `
+    <details class="fold"${wasOpen ? ' open' : ''}>
+      <summary>${sumLine}</summary>
+      <div class="weight-list">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+      ${evLabelNote(evMarked, 'BEV')}
+      ${usedInWholeNote(usedMarked)}
+    </details>
   `;
     // -------- PLOT (restored) --------
   const grid = monthGrid(2015, 2050);
@@ -13603,6 +13729,7 @@ function marketBucket(rows, vars, test){
   const bandKind = (document.getElementById('builderBand') || {}).value || 'off';
   const band = bandKind === 'off' ? null
     : await aggregateBand(rows, weightForRow, bandKind, grid.model, ys);
+  if(run !== buildRun) return;
   const bandOn = !!(band && band.ok);
   document.getElementById('builderDebug').insertAdjacentHTML('beforeend', bandNoteHtml(band, bandKind));
 
@@ -13644,6 +13771,7 @@ const layout = publicationLayout(
 );
 if (bandOn) traces.unshift(...bandTraces(xs, band, COLORS.BEV, bandKind, { legendgroup: 'BEV', showlegend: true }));
 await Plotly.newPlot('builderPlot', traces, layout, PLOTLY_PUB_CFG);
+if(run !== buildRun) return;
 
 const vc = vSels[0] || 'whole';
 const stepTraces = [];
@@ -13680,34 +13808,53 @@ if (phevObs) stepTraces.push({
   showlegend: false,
   hovertemplate: '%{y:.1f}% monthly<extra></extra>'
 });
-if (stepTraces.length){
+if (run === buildRun && stepTraces.length){
   const plot = document.getElementById('builderPlot');
   if (plot && plot.data) Plotly.addTraces('builderPlot', stepTraces);
 }
 
 }
 
-  document.addEventListener('DOMContentLoaded',()=>{
-    // Ensure plot mount has a height (some browsers collapse empty divs)
-    const mount = document.getElementById('builderPlot');
+  const isOpenTab = id => (location.hash || '').split('?')[0] === '#' + id;
+  /* Draw once a tab is open and again after each change, a moment later so that
+     a burst of clicks costs one chart. Nothing loads for a tab nobody opens. */
+  function liveChart(tab, draw){
+    let timer = null, drawn = false;
+    const go = () => {
+      if(!isOpenTab(tab) || !PARAM_ROWS || !PARAM_ROWS.length) return;
+      drawn = true;
+      ensurePlotly().then(ok => { if(ok) draw(); });
+    };
+    const changed = () => { drawn = false; clearTimeout(timer); timer = setTimeout(go, 180); };
+    window.addEventListener('hashchange', () => { if(!drawn) go(); });
+    return changed;
+  }
+  const builderChanged = liveChart('builder', () => build());
 
+  function paintCountryCount(){
+    const sel = document.getElementById('builderCountries'), out = document.getElementById('builderCountriesN');
+    // A search in the picker takes options out of the list, so count on idle only.
+    if(sel && out) out.textContent = sel.selectedOptions.length;
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
       Promise.all([
-        ensurePlotly(),
         loadParamsForBuilder(),
         loadWeights()
-      ]).then(([,rows,weights])=>{
+      ]).then(([rows,weights])=>{
         WEIGHTS = weights;
         initBuilder(rows);
-      }).catch(()=>console.warn('Builder: Plotly / params / weights not loaded'));
+      }).catch(()=>console.warn('Builder: params / weights not loaded'));
 
-
-    document.getElementById('buildCurve')
-      .addEventListener('click', ()=>ensurePlotly().then(build));
-    // Switching the band redraws an existing chart; before the first build it
-    // only sets what the next build shows.
-    document.getElementById('builderBand')?.addEventListener('change', () => {
-      const p = document.getElementById('builderPlot');
-      if (p && p.data) ensurePlotly().then(build);
+    document.getElementById('builderCountries').addEventListener('change', () => { paintCountryCount(); builderChanged(); });
+    document.getElementById('builderBand')?.addEventListener('change', builderChanged);
+    const chips = document.getElementById('builderVehicles'), vSel = document.getElementById('builderWeightVariant');
+    chips.addEventListener('change', e => {
+      const boxes = [...chips.querySelectorAll('input')];
+      if(!boxes.some(b => b.checked)) e.target.checked = true;   // never none
+      const on = new Set(boxes.filter(b => b.checked).map(b => b.value));
+      [...vSel.options].forEach(o => { o.selected = on.has(o.value); });
+      builderChanged();
     });
   });
 
@@ -14232,7 +14379,7 @@ if (stepTraces.length){
   function fillCompareSelect(sel, i){
     sel.innerHTML = COMPARE_SLOT_HTML;
     const first = sel.querySelector('option');
-    if(first) first.textContent = i === 0 ? '— Choose —' : '— None —';
+    if(first) first.textContent = i === 0 ? bevTr('— Choose —', '— Wählen —') : bevTr('— None —', '— Keine —');
   }
 
   function initCompare(){
@@ -14273,30 +14420,30 @@ if (stepTraces.length){
     });
 
     const groupLabels = {
-      world:'World', eu:'EU', g7:'G7',
-      western_europe:'Western Europe', northern_europe:'Northern Europe',
-      southern_europe:'Southern Europe', eastern_europe:'Eastern Europe',
-      north_america:'North America', south_america:'South America', americas:'Americas (all)',
-      asia:'Asia', oceania:'Oceania',
+      world:bevTr('World', 'Welt'), eu:'EU', g7:'G7',
+      western_europe:bevTr('Western Europe', 'Westeuropa'), northern_europe:bevTr('Northern Europe', 'Nordeuropa'),
+      southern_europe:bevTr('Southern Europe', 'Südeuropa'), eastern_europe:bevTr('Eastern Europe', 'Osteuropa'),
+      north_america:bevTr('North America', 'Nordamerika'), south_america:bevTr('South America', 'Südamerika'), americas:bevTr('Americas (all)', 'Amerika (ganz)'),
+      asia:bevTr('Asia', 'Asien'), oceania:bevTr('Oceania', 'Ozeanien'),
       oil_exporters:bevTr('Oil exporters', 'Ölexporteure'),
       oil_exporters_ex_usa:bevTr('Oil exporters without USA', 'Ölexporteure ohne USA'),
       oil_importers:bevTr('Oil importers', 'Ölimporteure'),
       // Thresholds always read the passenger-car market (MARKET_SIZE_VARIANTS),
       // so the label says so — the bucket does not change with the Variant
       // dropdown next to it.
-      small_markets:'Small Markets (<50k units/year)',
-      medium_markets:'Medium Markets (50k–1M units/year)',
-      big_markets:'Big Markets (>1M units/year)'
+      small_markets:bevTr('Small Markets (<50k units/year)', 'Kleine Märkte (unter 50k/Jahr)'),
+      medium_markets:bevTr('Medium Markets (50k–1M units/year)', 'Mittlere Märkte (50k bis 1 Mio./Jahr)'),
+      big_markets:bevTr('Big Markets (>1M units/year)', 'Große Märkte (über 1 Mio./Jahr)')
     };
     slots.forEach((sel, i) => {
       sel.innerHTML = '';
       const noneOpt = document.createElement('option');
       noneOpt.value = '';
-      noneOpt.textContent = i === 0 ? '— Choose —' : '— None —';
+      noneOpt.textContent = i === 0 ? bevTr('— Choose —', '— Wählen —') : bevTr('— None —', '— Keine —');
       sel.appendChild(noneOpt);
 
       const grpAgg = document.createElement('optgroup');
-      grpAgg.label = 'Aggregates';
+      grpAgg.label = bevTr('Regions and groups', 'Regionen und Gruppen');
       Object.keys(groupLabels).forEach(key => {
         const o = document.createElement('option');
         o.value = 'group:' + key;
@@ -14306,7 +14453,7 @@ if (stepTraces.length){
       sel.appendChild(grpAgg);
 
       const grpC = document.createElement('optgroup');
-      grpC.label = 'Countries';
+      grpC.label = bevTr('Countries', 'Länder');
       sortedCountries.forEach(c => {
         const variants = cvMap.get(c);
         const multi = variants.length > 1;
@@ -14397,7 +14544,7 @@ if (stepTraces.length){
     });
     note.textContent = bevTr(`${regionName} · top ${top.length} by latest TTM BEV share: `, `${regionName} · die ${top.length} mit dem höchsten BEV-Anteil der letzten 12 Monate: `) +
       top.map(t => `${t.country} ${(t.ttm * 100).toFixed(1)}%`).join(', ');
-    document.getElementById('compareBuild')?.click();
+    compareChanged();
   }
 
   function addCompareExtra(){
@@ -14422,6 +14569,7 @@ if (stepTraces.length){
     rm.addEventListener('click', () => {
       row.remove();
       mount.hidden = !mount.children.length;
+      compareChanged();
     });
     const field = document.createElement('div');
     field.className = 'field';
@@ -14629,19 +14777,25 @@ if (stepTraces.length){
           </div>
         </div>`;
     }).filter(Boolean);
+    const wasOpen = !!(mount.querySelector('details') || {}).open;
     mount.innerHTML = blocks.length
-      ? blocks.join('') + evLabelNote(evMarked, powertrain) + usedInWholeNote(usedMarked)
+      ? `<details class="fold"${wasOpen ? ' open' : ''}><summary>${bevTr('Countries and their weight', 'Länder und ihr Gewicht')}</summary><div style="margin-top:8px">`
+        + blocks.join('') + evLabelNote(evMarked, powertrain) + usedInWholeNote(usedMarked) + '</div></details>'
       : `<div style="opacity:.75">${bevTr('No fitted series for this combination — none of the selected countries has a', 'Für diese Kombination gibt es keine Kurve: Keines der gewählten Länder hat eine Reihe')}
            <strong>${escapeHtml(document.getElementById('compareVariant')
              ?.selectedOptions[0]?.textContent || variant)}</strong>${bevTr(' series.', '.')}</div>`;
   }
 
+  const compareChanged = liveChart('compare', () => runCompare());
+  let compareRun = 0;
   async function runCompare(){
+    const run = ++compareRun;
     const variant = document.getElementById('compareVariant').value || 'whole';
     const powertrain = (document.querySelector('input[name="comparePowertrain"]:checked')||{}).value || 'BEV';
     const slotValues = allCompareValues();
     if(slotValues.length < 1) return;
     await loadEvLabelKeys();   // cheap after the first call; only marks the list
+    if(run !== compareRun) return;
     renderCompareDebug(slotValues, variant, powertrain);
     const pinned = new Set(pinnedSlotValues());
     const crowded = slotValues.length > 3;
@@ -14723,11 +14877,11 @@ if (stepTraces.length){
       layout.margin = { ...layout.margin, r: 88 };
       layout.annotations = (layout.annotations || []).concat(endAnns);
     }
+    if(run !== compareRun) return;
     Plotly.newPlot('comparePlot', bandAreas.concat(traces), layout, PLOTLY_PUB_CFG);
 
     if (crowded) return;
 
-    const reqToken = (runCompare._token = (runCompare._token || 0) + 1);
     const pointTraces = [];
     await Promise.all(slotValues.map(async (sv, i) => {
       const pts = await obsMonthlySteps(compareCountriesFor(sv), slotVariantCanon(sv, variant), powertrain);
@@ -14745,23 +14899,16 @@ if (stepTraces.length){
     }));
     // Ignore if a newer run started while we were fetching.
     const plot = document.getElementById('comparePlot');
-    if(reqToken === runCompare._token && pointTraces.length && plot && plot.data){
+    if(run === compareRun && pointTraces.length && plot && plot.data){
       Plotly.addTraces('comparePlot', pointTraces);
     }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('compareBuild');
-    if(!btn) return;
-    const trigger = () => ensurePlotly().then(() => {
-      if(!PARAM_ROWS || !PARAM_ROWS.length) return;
-      if(!document.getElementById('compareSlot1').options.length) initCompare();
-      runCompare();
-    });
-    btn.addEventListener('click', trigger);
-    document.getElementById('compareBand')?.addEventListener('change', () => {
-      const p = document.getElementById('comparePlot');
-      if (p && p.data) trigger();
+    // Pins, extra series, variant, powertrain and band: the chart follows.
+    document.getElementById('tab-compare')?.addEventListener('change', e => {
+      if(e.target.closest('.compare-fill')) return;   // takes effect with "Fill"
+      compareChanged();
     });
     document.getElementById('compareFillBtn')?.addEventListener('click', () => {
       if(!COMPARE_SLOT_HTML && PARAM_ROWS && PARAM_ROWS.length) initCompare();
@@ -14770,12 +14917,14 @@ if (stepTraces.length){
     document.getElementById('compareAddSlot')?.addEventListener('click', () => {
       if(!COMPARE_SLOT_HTML && PARAM_ROWS && PARAM_ROWS.length) initCompare();
       addCompareExtra();
+      compareChanged();
     });
     // Initialise slot options once params are loaded.
     const waitForRows = setInterval(() => {
       if(PARAM_ROWS && PARAM_ROWS.length){
         clearInterval(waitForRows);
         initCompare();
+        compareChanged();
         window.__bevWeightedBevShare = function(countries, calYear, variantCanon){
           const vc = variantCanon || 'whole';
           const set = new Set(countries);
@@ -21111,11 +21260,12 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
     var q=input.value.trim();
     if(!q){ hint.hidden=true; hint.textContent=''; return; }
     var txt=(stats&&stats.textContent||'').trim();
-    var m=/of\s+([\d,.]+)/.exec(txt);
-    var shown=/^Showing\s+([\d,.]+)/.exec(txt);
+    var m=/(?:of|von)\s+([\d,.]+)/.exec(txt);
     hint.hidden=false;
-    if(shown&&m) hint.innerHTML='<b>'+shown[1]+'</b> of '+m[1]+' charts match — press Enter to open the gallery.';
-    else hint.textContent='Press Enter to open the gallery.';
+    if(m) hint.innerHTML='<b>'+m[1]+'</b> '+(m[1]==='1'
+      ? bevTr('chart matches. Press Enter to open it.', 'Diagramm passt. Enter öffnet es.')
+      : bevTr('charts match. Press Enter to open them.', 'Diagramme passen. Enter öffnet sie.'));
+    else hint.textContent=bevTr('No match yet.', 'Noch kein Treffer.');
   }
 
   /* Die Eingabe wird in #search gespiegelt und dort ein 'input'-Ereignis
@@ -21220,8 +21370,7 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
       const q = (qIn.value || '').trim().toLowerCase();
       const names = visibleCountries().filter(n => {
         if (!q) return true;
-        const alias = (typeof SEARCH_ALIASES !== 'undefined' && SEARCH_ALIASES[n]) || '';
-        return (n + ' ' + alias).toLowerCase().includes(q);
+        return (n + ' ' + searchAliasesFor(n)).toLowerCase().includes(q);
       });
       const groups = groupCountries(names);
       let html = '';
