@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:07:27Z",
+ "generated": "2026-12-27T19:10:33Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10328,6 +10328,30 @@
    "slug": "thailand_hdv",
    "period": "2026-11",
    "flag": "🇹🇭"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Netherlands",
+   "base": "Netherlands",
+   "slug": "netherlands",
+   "period": "2026-11",
+   "flag": "🇳🇱"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Netherlands (HDV)",
+   "base": "Netherlands",
+   "slug": "netherlands_hdv",
+   "period": "2026-11",
+   "flag": "🇳🇱"
+  },
+  {
+   "date": "2026-12-27",
+   "label": "Netherlands (Used)",
+   "base": "Netherlands",
+   "slug": "netherlands_used",
+   "period": "2026-11",
+   "flag": "🇳🇱"
   }
  ]
 }
