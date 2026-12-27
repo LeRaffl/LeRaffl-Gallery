@@ -64,8 +64,8 @@ Investigated and rejected:
 
 * **data.gov.sg** "New Registration of Cars by Make" (`d_d3f4d708…`) — has a
   fuel-type column and a clean CKAN JSON API, but is **frozen at 2025-05**.
-  Useful only as a historical cross-check (it reproduces these figures exactly
-  for the overlap).
+  Useful for the past: it covers 2016-01 to 2025-05 without a gap and
+  reproduces these figures (§ 6, "Filled and corrected in 2026-12").
 * **SingStat Table Builder M650281** — current, but only the VQS categories
   (A/B/C/D); **no fuel/BEV split**.
 * **Robbie Andrew's `singapore_carsales_monthly.csv`** — this same LTA data,
@@ -163,6 +163,22 @@ latest month is present. `--since YYYY-MM` limits the upsert to recent months.
   BEV/PHEV/HEV breakdown, so early months show electrified cars inside
   `OTHERS`/`PETROL`/`DIESEL` and the BEV share reads ~0. Don't mistake this for
   a real "no EVs" period. (Mirrored in the footnote above.)
+* **BEV before 2022-07 is a lower bound.** The rows hold a yearly number spread
+  evenly over the months, and that number counts the all-electric brands only:
+  Tesla, BYD, Bluecar and Polestar add up to exactly our 1,053 for 2021. LTA
+  books every electric car of that time under `Others`. January to June 2022
+  carries on the average of 2021 (87.75 a month, 527 in all), although those four
+  brands alone had 771. LTA's stock of electric cars grew by 560 in 2019, against
+  our 287. A better series needs LTA's yearly registrations by fuel.
+* **BEV counted twice before 2022-07.** In most of those rows BEV stands beside an
+  `OTHERS` that already contains it, so `TOTAL` is too high by the BEV figure
+  (2.3 % in 2021, below 0.4 % before). The rows of the next point have it taken
+  out of `OTHERS`, with LTA's own total.
+* **Filled and corrected in 2026-12.** From data.gov.sg `d_d3f4d708…`, noted in the
+  rows: 2019-02 to 2019-12 were missing; 2020-07 to 2020-12 held only about 70 %
+  of the registrations. The months now add up to LTA's yearly totals (72,344 for
+  2019 and 44,465 for 2020 in data.gov.sg `d_2fcb043ef09016ae757bc396cd8f5027`),
+  apart from the double count above.
 * **Rolling half-year file.** M03 only ever holds the current half-year, so a
   single fetch refreshes ~6 months. There is **no archive URL** for older
   half-years on the statistics page; historical months already in the CSV are

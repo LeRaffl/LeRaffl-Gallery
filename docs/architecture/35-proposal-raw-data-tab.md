@@ -267,12 +267,12 @@ data:
   7–18× returned 92 rows in 14 countries, and most of them were seasonality.
 - **Spacing alone** ("rows 12 months apart are annual") needs a run to establish
   a cadence, so it misses Greece's single row and Uruguay's pair, and it cannot
-  tell a yearly stamp from a hole — Singapore's 2019 is one surviving month
-  inside a monthly file, not an annual figure.
+  tell a yearly stamp from a hole — Singapore's 2019 was one surviving month
+  inside a monthly file (until the rest was added in 2026-12), not an annual figure.
 
 Trusting the label only when it is the *whole story for that cycle* is what keeps
 it safe. Singapore's 2018 is labelled `yearly` for twelve rows of genuinely
-monthly totals; 2019-01, its one surviving row, is labelled `monthly`. Neither
+monthly totals; 2019-01, then its one surviving row, is labelled `monthly`. Neither
 is touched by this rule. It fires on **108 rows in 7 countries**, all verified
 against the files, and Romania and Greece go from 8 dropped periods each to zero.
 
