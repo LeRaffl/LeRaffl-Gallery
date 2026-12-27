@@ -9,7 +9,7 @@ name: Build source pages
 # brands/models summaries other fetchers write, scripts/market_top.py).
 # Commits the regenerated HTML back to the branch.
 #
-# The generated HTML lives in the repo because GitHub Pages serves it directly,
+# The generated HTML lives in the repo because the published site is built from it,
 # so it must be committed to go live. This workflow does NOT trigger on
 # sources/** changes, so its own commit can't retrigger it.
 
@@ -88,6 +88,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read   # Release: lines of merged PRs for sources/updates.json
+      actions: write        # dispatch deploy-site.yml after the commit
     concurrency:
       group: source-pages-${{ github.ref }}
       cancel-in-progress: true
@@ -200,6 +201,17 @@ jobs:
           # doc push) that landed on the branch while this job ran, instead of
           # failing the push with non-fast-forward and dropping the commit.
           pull: '--rebase --autostash'
+
+      # Bot commits start no workflow, so ask for the deploy. It covers every
+      # commit up to here (the render, the manifest, these pages) and does nothing when the
+      # live site is current. Missed ones: deploy-site.yml's hourly run.
+      - name: Trigger site deploy
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-site.yml --ref master \
+            || echo "::warning::Could not dispatch deploy-site.yml; its hourly run will publish this."
 
       # Daily on master too: fails the run (after the pages are committed)
       # when ACEA's EU figure stopped updating, so it shows up before a

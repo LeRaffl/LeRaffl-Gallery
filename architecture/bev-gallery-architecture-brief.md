@@ -136,7 +136,7 @@
   - `fetch-vietnam.yml` — zweimal täglich 04:05 & 10:05, 8.→28. Vietnam (Pkw-**Verkäufe** ≈ M1, keine Zulassungen: VAMA-Begleitschreiben + Detail-Blatt als PDF, VinFasts Monatsmeldung auf vingroup.net, TC Groups Hyundai-Tabelle — die Summe ist genau die Marktzahl der Presse; BEV = VinFast + VAMA-BEV, HEV/MHEV je Modell, Nicht-Mitglieder-Importe = OTHERS; schreibt auch `market/vietnam_top.json`, `vietnam_all_top.json` und `vietnam_checks.json` — Abgleich mit den von Hand gepflegten Referenzzahlen in `checks/vietnam_reference.csv`; `vietnam-reference-reminder.yml` hält ein Issue offen, solange eine Referenzzahl fällig ist. Siehe [64-source-vietnam.md](../docs/architecture/64-source-vietnam.md)).
 
 ### 3.6 GitHub Pages
-- **Rolle:** Static Hosting für die Gallery. Auto-Deploy auf jeden Push zu `master`.
+- **Rolle:** Static Hosting für die Gallery. `deploy-site.yml` baut die Seite mit `scripts/build_site.py` und veröffentlicht sie. Wegen der 1-GB-Grenze von Pages liegen nur die aktuellen Charts auf der Seite; ältere lädt die Galerie aus dem Repository, sie bleiben alle anzeigbar. Details: [02-components.md § 2.8](../docs/architecture/02-components.md#28-github-pages).
 
 ### 3.7 Cloudflare Workers Builds — Auto-Deploy-Pipeline für den Worker
 - **Rolle:** Cloudflare-seitige CI/CD-Integration, die `worker/index.js` + `worker/wrangler.toml` bei jedem Push zu `master` automatisch deployt. Ersetzt den vorherigen rein-lokalen `wrangler deploy`-Pfad als Default; der lokale CLI-Pfad bleibt Fallback.
@@ -199,7 +199,7 @@
 5. Runner: committet `images/` + `params.csv` + `weights.csv` + `posts/` + `bands/`.
 6. Push auf master triggert Build-manifest Action.
 7. Build-manifest scannt `images/`, schreibt `manifest.json`, committet.
-8. Push triggert GitHub Pages Deploy → Page aktualisiert sich nach wenigen Sekunden.
+8. Build-manifest dispatcht `build-source-pages.yml`, das am Ende `deploy-site.yml` startet → die Seite ist nach wenigen Minuten aktuell.
 
 ### Flow C: Lokales Rendern durch Maintainer (retired)
 

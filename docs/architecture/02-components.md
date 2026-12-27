@@ -488,11 +488,28 @@ Per-flow design notes, sequence diagrams, and validation tables live in [05-flow
 
 ### What it is
 
-A built-in GitHub feature that serves `master:/index.html` (and any referenced static asset) at `https://leraffl.github.io/LeRaffl-Gallery/`. Configured in repo Settings → Pages.
+A built-in GitHub feature that serves `master:/index.html` (and any referenced static asset) at `https://leraffl.github.io/LeRaffl-Gallery/`. Configured in repo Settings → Pages, Source = **GitHub Actions**.
+
+### How it is published
+
+[`deploy-site.yml`](../../.github/workflows/deploy-site.yml) builds a folder with [`scripts/build_site.py`](../../scripts/build_site.py) and deploys it. Pages allows a site of at most 1 GB; `images/` alone was 1.87 GB in December 2026 and grows by 200–350 MB a month. So the site carries everything in the repo except the **archived** charts (428 MB at the switch):
+
+| | On the site | From the repository (`raw.githubusercontent.com`) |
+|---|---|---|
+| Newest render of every chart (country + type) | ✓ | |
+| Charts a page embeds (`sources/`, `articles/`) | ✓ | |
+| The render before the newest, for 2 days after a new one | ✓ | |
+| Every older chart | | ✓ |
+
+**Every chart stays viewable in the Gallery.** The site's copy of `manifest.json` lists all of them; for an archived one `url` is the repository copy and `archived` is `true`. The `manifest.json` in the repo keeps its plain `images/…` paths. A direct link to an old chart on the site lands on `404.html`, which forwards to the same file in the repository. Only an old chart *embedded* on another website by its site address breaks. So never delete old files from `images/`: they are the archive.
+
+The build fails when a listed chart is in neither place, or above 950 MB, and warns above 700 MB. `site-build.json` on the site names the deployed commit.
+
+**Rollback:** set Source back to "Deploy from a branch" (`master`, `/`). The workflow then does nothing, and the branch is published as before.
 
 ### What it serves
 
-The entire repo content is technically reachable, but the page only references:
+The page references:
 - `index.html` (entry)
 - `manifest.json`
 - `params.csv`, `weights.csv`

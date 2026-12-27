@@ -345,7 +345,7 @@ Same as params.csv — rewritten line-level by `R/upsert.R::upsert_weights` on e
 
 - **Author**: R Render Pipeline (via the Action) or Legacy Local R (via the maintainer's Mac).
 - **Created**: One quartet per render run. Old PNGs from previous run-days stay in the `images/<period>/` folder as historical record (you can `git log` them to see how the curve shifted).
-- **Read by**: GitHub Pages (the Gallery), externally embedded by anyone who links to a chart.
+- **Read by**: the Gallery (current charts from GitHub Pages, older ones from the repository, [02 § 2.8](02-components.md#28-github-pages)), externally embedded by anyone who links to a chart.
 
 ### Why include the render-day in the filename?
 

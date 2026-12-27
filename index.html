@@ -9231,6 +9231,18 @@ function saveBlobAs(blob, filename){
   setTimeout(() => a.remove(), 100);
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
+// Archived charts come from the repository, another host, and there a browser
+// ignores the download attribute and opens the picture instead. Fetch it and
+// save it like every other export; if that fails, open it in a new tab.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[download]');
+  if (!a || !a.href.startsWith('https://raw.githubusercontent.com/')) return;
+  e.preventDefault();
+  const name = a.getAttribute('download') || decodeURIComponent(a.href.split('/').pop());
+  fetch(a.href).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => saveBlobAs(b, name))
+    .catch(() => window.open(a.href, '_blank', 'noopener'));
+});
 function dataUrlToBlob(dataUrl){
   const i = dataUrl.indexOf(',');
   const head = dataUrl.slice(0, i), body = dataUrl.slice(i + 1);

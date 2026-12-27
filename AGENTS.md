@@ -125,8 +125,10 @@ Use this when you (the owner, or a dev agent) are editing or extending the repo.
 once with the touched variants** (it renders them serially in one run and
 commits `images/`+`params.csv`+`weights.csv`+`posts/`) → `build-manifest.yml`
 reindexes, then dispatches `build-source-pages.yml` (country briefs and source
-pages) → GitHub Pages redeploys. `fetch-acea.yml` is the one multi-**country**
-fetcher and fans render-country out via a `workflow_call` matrix instead.
+pages) → `deploy-site.yml` publishes (current charts only; older ones are served
+from the repo, so never delete files in `images/`). `fetch-acea.yml` is the one
+multi-**country** fetcher and fans render-country out via a `workflow_call`
+matrix instead.
 
 ### Invariants — never break these
 
@@ -173,6 +175,7 @@ fetcher and fans render-country out via a `workflow_call` matrix instead.
 - **Policy notes on the Shares rows** → `sources/policy-context.json` only (schema `03-data-objects.md` §3.19). Official public sources only, every entry with `source`, https `url` and `as_of`; no entry means unknown. Review it when a national incentive starts or ends, bump `updated`, and run `scripts/test_policy_context.py`.
 - **UI text (EN/DE)** → every string a reader sees in `index.html` exists in English **and** German, side by side: static markup carries the German next to the English (`data-de`, `data-de-html`, `data-de-title`, `-placeholder`, `-aria`, `-label`, `-tip`), script-built text is `bevTr('English', 'Deutsch')`, FAQ entries have `qDe` / `answersDe`. Write the German as natural everyday German that addresses the reader with **du**, never "Sie", not as a word-for-word translation. Data, numbers, country names, the gallery's chart images, CSV exports, PNG social cards, the World Map GIF and article titles stay English (charts drawn in the page follow its language); so do the names *Time Interval* and *Modelled*. Language order: `?lang=`, then localStorage `bev-lang`, then the browser language; switching reloads. Text a script fills, or that stays English on purpose, gets `data-i18n-skip`. `scripts/test_german_ui.py` fails on visible English without German.
 - **Frontend / UI** → `index.html` (single file; the country registry `SD_COUNTRIES` and fuel order `SD_FUEL_ORDER` live there).
+- **What the published site contains** → `scripts/build_site.py` **and** `scripts/test_build_site.py` **and** `docs/architecture/02-components.md` § 2.8. A workflow whose bot commit has to go live dispatches `deploy-site.yml`.
 - **The palette or type stack** → edit `index.html`'s `:root` block only (and
   its dark twin `:root[data-theme="dark"]` — a new colour token needs a value
   in both), then re-run `scripts/build_theme.py`. Charts stay light in dark
