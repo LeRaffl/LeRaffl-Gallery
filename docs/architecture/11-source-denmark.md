@@ -254,7 +254,7 @@ needs HEV in all 24 months of its two windows, shows HEV at once.
 |---|---|---|
 | 2022-01 – 2022-12 | quarterly fuel releases (`reference/acea_country_quarterly.csv`), the quarter's shares | estimate |
 | 2023-01 – 2023-12 | monthly releases; before November 2023 their tables are images and some releases are refused from CI-like IPs, so most months come from the 2024 releases' prior-year columns or YTD differences (`reference/acea_denmark_hev.csv`, `scripts/extract_acea_denmark.py`); 2023-01/02, 04/05 and 08/09 only as two-month spans | month, or span estimate |
-| 2024-01 – 2026-09 | monthly releases (own or prior-year column); 2026-07 (no release) from the August YTD minus June YTD minus August | month |
+| 2024-01 – 2026-09 | monthly releases (own or prior-year column); 2026-07 (no release) from the August YTD minus June YTD minus August; ACEA's own July table on UNRAE's site has the same figures | month |
 
 Every unit passed the same gates as a live month (TOTAL within 1.5%, BEV
 within 2%; quarters BEV and the combustion pool within 3%). Rows that
@@ -488,7 +488,7 @@ its scope is ACEA's, 0.1–1.0% below Statbank's. Not proposed as a feed.
 
 ### 12.4 Reconciliation (Statbank BIL53 vs ACEA vs Mobility Denmark)
 
-Monthly, ACEA's release vs the CSV (ACEA has no July release):
+Monthly, ACEA's release vs the CSV (ACEA had no July 2026 release):
 
 | Month | TOTAL SB | TOTAL ACEA | Δ | BEV SB | BEV ACEA | Δ | PHEV SB | PHEV ACEA | Petrol+diesel SB | HEV+petrol+diesel ACEA | Δ | HEV ACEA | HEV by §3 | Diesel SB → split |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

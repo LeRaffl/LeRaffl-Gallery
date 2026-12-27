@@ -210,8 +210,8 @@ HEV/PETROL/DIESEL are ACEA's; OTHERS is TOTAL − BEV − PHEV − HEV − PETRO
 row always sums to SEAA's TOTAL. The merge is refused, and the derived split stays, when
 ACEA's TOTAL is more than 1% or its BEV/PHEV more than 2% (at least 5 cars) off SEAA's —
 not the same month (2022-12, 2023-07) — or OTHERS would be negative. The run log says
-which. ACEA publishes no July release, so a July keeps the derived split (2026-07 has ACEA's
-split only because that row was derived by hand from ACEA's year-to-date sums).
+which. ACEA published no July 2026 release; that month's split is ACEA's July table as UNRAE
+republished it ([05-flows](05-flows.md)).
 
 ## 4. Check against ACEA
 
@@ -229,8 +229,9 @@ Every SEAA month 2022-01..2026-08 against the ACEA row it replaced
 - **2022-12** — ACEA 8,001 cars; SEAA 6,486, and SEAA's year-to-date columns of
   November and December differ by exactly that.
 - **2023-07** — ACEA 8,342; SEAA 12,380, again consistent with its year-to-date.
-- **2026-07** — ACEA publishes no July; our row was derived by hand from year-to-date
-  sums (13,220). SEAA counts 13,252.
+- **2026-07** — ACEA published no July release; our old row was derived by hand from
+  year-to-date sums (13,220). SEAA counts 13,252, and so does ACEA's own July table
+  (found on UNRAE's site in 2026-12), with the same BEV and PHEV.
 
 So in 49 of 56 months the row is identical in every column to the old ACEA row. Before
 the merge, the derived columns differed from ACEA's by the rounding of the shares (§3).

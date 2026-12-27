@@ -66,10 +66,18 @@ def test_a_role_without_data_is_empty_not_half_drawn():
     ctx = _ctx("turkiye")
     assert "brands" not in sc.available(ctx)          # no market file
     assert sc.build_page(ctx, "brands", THEME) == ""
-    # Malta has no full 12-month window: no headline number, so no mix
-    malta = _ctx("malta")
-    assert "mix" not in sc.available(malta)
-    assert sc.build_page(malta, "mix", THEME) == ""
+    # A month missing from the last twelve (as Malta 2026-07 once was): no
+    # headline number, so no mix
+    assert "mix" in sc.available(ctx)
+    real = bsp.mc.whole_rows
+    bsp.mc.whole_rows = lambda *a, **k: (lambda r: r[:-4] + r[-3:])(real(*a, **k))
+    try:
+        gap = _ctx("turkiye")
+    finally:
+        bsp.mc.whole_rows = real
+    assert len(gap["rows"]) == len(ctx["rows"]) - 1
+    assert "mix" not in sc.available(gap)
+    assert sc.build_page(gap, "mix", THEME) == ""
 
 
 def test_rank_figures_are_the_briefs_figures():

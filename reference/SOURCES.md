@@ -30,8 +30,8 @@ members' national data. ACEA's HEV is never mixed into them.
   - **January:** YTD(January) (`ytd_january`).
   - **Other months:** YTD(m) − YTD(m−1) (`ytd_diff`). The December
     release's year-to-date table is the full year.
-  - **No release for m−1:** ACEA's summer break means there is no July
-    2026 release. Month m is then its own MONTHLY table
+  - **No year-to-date row for m−1** (ACEA's summer break): month m is
+    then its own MONTHLY table
     (`monthly_table`), and m−1 = YTD(m) − YTD(m−2) − m
     (`ytd_diff_less_next_month`). Their sum is exact.
   - **Cross-check:** `table_HEV_units` and `table_TOTAL_units` keep the
@@ -56,7 +56,10 @@ members' national data. ACEA's HEV is never mixed into them.
 
 The 24 releases from September 2024 to September 2026 were read with
 `scripts/fetch_acea.py --eu-only --pdf-url <local copy> --source-url <URL>`.
-There is no July 2026 release, because of ACEA's summer break. This gives
+There is no July 2026 release, because of ACEA's summer break. Its tables
+were added on 2026-12-25 from UNRAE's joint July/August PDF (`Source: ACEA`,
+Italian number format); `source_url` and `pdf_sha256` name that file. July
+plus August equals ACEA's January–August for every row checked. This gives
 months October 2024 to September 2026, enough for Oct 2025–Sep 2026
 against Oct 2024–Sep 2025.
 
@@ -84,8 +87,8 @@ against Oct 2024–Sep 2025.
 | 2026-04 | pdfplumber text | pdfplumber text | ytd_diff |
 | 2026-05 | pdfplumber text | pdfplumber text | ytd_diff |
 | 2026-06 | pdfplumber text | pdfplumber text | ytd_diff |
-| (2026-07) | no release (summer break) | — | ytd_diff_less_next_month |
-| 2026-08 | pdfplumber text | pdfplumber text | monthly_table (Aug) |
+| 2026-07 (UNRAE) | pdfplumber text | pdfplumber text | ytd_diff |
+| 2026-08 | pdfplumber text | pdfplumber text | ytd_diff |
 | 2026-09 | pdfplumber text | pdfplumber text | ytd_diff |
 
 Every year-to-date row's parts add up to its TOTAL; the parser refuses a

@@ -158,8 +158,9 @@ Run:       ~1–2 h streaming (101 min for the 2026-10-01 extract), once a month
 
 Before 2026-10 every Czechia CSV came from ACEA: `Whole` from the monthly car press
 release (an "always" country in `fetch_acea.py`), `Vans`/`HDV`/`Buses` from the quarterly
-commercial-vehicle release with BEV and PHEV merged. ACEA is three weeks late and has **no
-July release** — the 2026-07 row had to be derived by hand from year-to-date sums.
+commercial-vehicle release with BEV and PHEV merged. ACEA is three weeks late and had **no
+July 2026 release** — that row was first derived by hand from year-to-date sums; ACEA's own
+July table, found on UNRAE's site in 2026-12, has the same figures.
 
 ACEA's Czech figures are SDA's (Svaz dovozců automobilů), and SDA counts the register.
 SDA's own monthly tables (`portal.sda-cia.cz/stat.php`, HTML under

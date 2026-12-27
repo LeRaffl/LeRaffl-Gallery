@@ -214,8 +214,9 @@ it one of the gallery's most hand-held countries:
 - **BFS's table is gone** from PxWeb (the API lists no `px-x-1103…` database any more), so
   the BFS rows stopped in 2026-03 and ACEA took over. BFS also counted something else than
   ACEA: since 2026-10 its months from 2022 on are replaced by register counts (§7).
-- **ACEA is three weeks late** and **has no July release** — the 2026-07 row had to be derived
-  by hand from year-to-date sums (and was off: PHEV 2,413 vs the register's 2,599).
+- **ACEA is three weeks late** and **had no July 2026 release** — the 2026-07 row had to be
+  derived by hand from year-to-date sums (and was off: PHEV 2,413 vs the register's 2,599).
+  Since 2026-12 it is ACEA's own July table from UNRAE's site (PHEV 2,595).
 - **Vans/HDV/Buses** were quarterly ACEA commercial-vehicle figures with BEV and PHEV merged.
 
 ASTRA's register extracts are the primary source behind every one of those numbers
@@ -276,9 +277,10 @@ never revises them.
 | Aug | +86 | +216 | −102 | +43 | −27 | +216 (+0.14%) |
 
 The positive remainder is late registrations keyed in after ACEA's cut-off. The PHEV/HEV
-swing in July–August (about 200 cars) is classification: ACEA counts some July 2026
-plug-ins (new models on a national type approval, e.g. Leapmotor B10 range extenders) as
-HEV. It has no July release to compare against month by month.
+swing between June and August is mostly a revision: with its July year-to-date ACEA moved
+182 cars of January–June 2026 from PHEV to HEV (new models on a national type approval,
+e.g. Leapmotor B10 range extenders, are the likely ones). ACEA's July month itself agrees
+with the register (PHEV 2,595 vs 2,599).
 
 **Commercial vehicles, cumulative checkpoints (Total; BEV+PHEV within ±10 at every checkpoint except Vans FY 2025, −31):**
 
@@ -343,7 +345,7 @@ January–April 2025 is 435 below ACEA's (with it: −36).
 
 - **`data/Switzerland.csv`**: BFS 2010-01 … 2021-12 (`pxweb.bfs.admin.ch / ACEA`), ASTRA
   2022-01 … 2026-03 (rebuilt, by registration month), ACEA 2026-04 … 2026-08 (2026-07
-  derived), ASTRA live from 2026-09.
+  from UNRAE's copy of ACEA's table), ASTRA live from 2026-09.
 - **Why 2022–2026-03 was rebuilt (2026-10, a deliberate exception to invariant 3, approved by
   the maintainer).** BFS's "new registrations" are vehicles put on the road in Switzerland for
   the first time, *including used imports*, dated by their first registration anywhere. A car
