@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T11:25:16Z",
+ "generated": "2026-12-27T18:48:29Z",
  "today": "2026-12-27",
  "countries": [
   {
@@ -3579,7 +3579,7 @@
      "name": "Whole",
      "latest": "2026-11",
      "first": "2016-01",
-     "rows": 120,
+     "rows": 131,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4528,15 +4528,15 @@
    "country": "Ukraine",
    "slug": "ukraine",
    "method": "file",
-   "source_name": "data.gov.ua — MIA «Відомості про транспортні засоби та їх власників»",
-   "source_url": "https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0",
-   "cadence_text": "twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA re-uploads the current year around the 1st of M+1",
+   "source_name": "data.gov.ua — MIA «Інформація про зареєстровані транспортні засоби»",
+   "source_url": "https://data.gov.ua/dataset/00a6c5c6-ff57-406c-a6e5-795acbaca5c3",
+   "cadence_text": "twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA replaces the current year's file around the 3rd of M+1",
    "interval": "monthly",
-   "latest_period": "2026-08",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 3,
-   "behind_now": 3,
-   "status": "late",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4600,41 +4600,41 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-08",
+     "latest": "2026-11",
      "first": "2018-09",
-     "rows": 96,
+     "rows": 99,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Private",
-     "latest": "2026-08",
+     "latest": "2026-11",
      "first": "2018-09",
-     "rows": 96,
+     "rows": 99,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Industry",
-     "latest": "2026-08",
+     "latest": "2026-11",
      "first": "2018-09",
-     "rows": 96,
+     "rows": 99,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Used",
-     "latest": "2026-08",
+     "latest": "2026-11",
      "first": "2018-09",
-     "rows": 96,
+     "rows": 99,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2026-08",
+     "latest": "2026-11",
      "first": "2018-09",
-     "rows": 96,
+     "rows": 99,
      "cadence": "monthly",
      "in_repo": true
     }
@@ -4737,11 +4737,11 @@
    "source_url": "http://vama.org.vn/en/sales-report.html",
    "cadence_text": "twice daily on the 8th–28th (04:05 and 10:05 UTC) — VinFast and TC Group publish around the 10th, VAMA in the middle of the month; a month is written once all three are in",
    "interval": "monthly",
-   "latest_period": "2026-09",
+   "latest_period": "2026-11",
    "expected_period": "2026-11",
-   "behind": 2,
-   "behind_now": 2,
-   "status": "late",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -4793,9 +4793,9 @@
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-09",
+     "latest": "2026-11",
      "first": "2021-01",
-     "rows": 69,
+     "rows": 71,
      "cadence": "monthly",
      "in_repo": true
     }
