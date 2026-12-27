@@ -10,8 +10,9 @@ name: Fetch periodic fleet stock (KBA, DST, Statistik Austria, Traficom)
 #     Finland   Traficom PxWeb     quarterly (vehicles in traffic)
 #
 # See scripts/fetch_fleet_periodic.py and docs/architecture/37-fleet-data-harmonization.md
-# (section 4d). Fleet-side fetcher: it does NOT trigger a render, nothing reads
-# the file yet. Idempotent: an unchanged source gives an unchanged file, no
+# (section 4d). Fleet-side fetcher: it does NOT trigger a render. No page reads
+# the file; build_fleet_yearend.py takes Denmark's and Austria's December from it.
+# Idempotent: an unchanged source gives an unchanged file, no
 # commit. One source being down does not block the others; the run is marked
 # failed after the commit.
 #
