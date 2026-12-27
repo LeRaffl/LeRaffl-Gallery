@@ -232,7 +232,7 @@
    "head": "About 1 in 3 new cars is battery electric.",
    "last": [
     "2026-11",
-    39.3
+    40.2
    ],
    "model": [
     [
@@ -290,7 +290,7 @@
      2014.0
     ]
    ],
-   "share": 29.7,
+   "share": 30.5,
    "slug": "western_europe",
    "through": "Nov 2026"
   },
@@ -472,11 +472,11 @@
   },
   {
    "country": "World",
-   "delta": 4.6,
+   "delta": 4.7,
    "head": "About 1 in 4 new cars is battery electric.",
    "last": [
     "2026-11",
-    27.9
+    28.1
    ],
    "model": [
     [
@@ -846,7 +846,7 @@
      2020.0
     ]
    ],
-   "share": 22.5,
+   "share": 22.6,
    "slug": "world",
    "through": "Nov 2026"
   },

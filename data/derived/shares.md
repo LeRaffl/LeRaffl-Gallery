@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-27T19:01:25Z
+generated_at: 2026-12-27T19:10:25Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -22,7 +22,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 6 | Iceland | IS | 0.5540 | Nov 2026 |  | -0.0007 | 0.1659 | National registrations, aggregated by ACEA |
 | 7 | Finland | FI | 0.5190 | Nov 2026 |  | 0.0161 | 0.1594 | Tilastokeskus (Statistics Finland) / Traficom vehicle register |
 | 8 | Uruguay | UY | 0.4944 | Nov 2026 |  | 0.0255 | 0.2248 | ACAU — Asociación del Comercio Automotor del Uruguay |
-| 9 | Netherlands | NL | 0.4646 | Oct 2026 | yes | 0.0128 | 0.0859 | RDW — Rijksdienst voor het Wegverkeer |
+| 9 | Netherlands | NL | 0.4732 | Nov 2026 |  | 0.0086 | 0.0859 | RDW — Rijksdienst voor het Wegverkeer |
 | 10 | Vietnam est. | VN | 0.4590 | Nov 2026 |  | 0.0052 | 0.0924 | VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records |
 | 11 | Sweden | SE | 0.4299 | Nov 2026 |  | 0.0105 | 0.0769 | SCB — Statistics Sweden |
 | 12 | Belgium | BE | 0.4060 | Nov 2026 |  | 0.0067 | 0.0652 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
@@ -131,7 +131,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 4 | Norway | NO | 0.2426 | Aug 2026 | yes |  | 0.1108 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 5 | Sweden | SE | 0.1848 | Aug 2026 | yes |  | 0.0391 | SCB — Statistics Sweden |
 | 6 | Greece | GR | 0.1755 | Aug 2026 | yes |  | 0.0791 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
-| 7 | Netherlands | NL | 0.1268 | Oct 2026 | yes | 0.0081 | 0.0666 | RDW — Rijksdienst voor het Wegverkeer |
+| 7 | Netherlands | NL | 0.1300 | Nov 2026 |  | 0.0031 | 0.0596 | RDW — Rijksdienst voor het Wegverkeer |
 | 8 | Luxembourg | LU | 0.1201 | Nov 2026 |  | 0.0019 | 0.0004 | STATEC / SNCA |
 | 9 | Germany | DE | 0.0914 | Aug 2026 | yes |  | 0.0359 | KBA — Germany's federal motor-transport authority (the registry) |
 | 10 | Austria | AT | 0.0762 | Nov 2026 |  | -0.0036 |  | Statistik Austria |
@@ -215,8 +215,8 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 2 | Estonia | EE | 0.1128 | Nov 2026 |  | 0.0020 | 0.0075 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 3 | Switzerland | CH | 0.1054 | Nov 2026 |  | 0.0024 | 0.0221 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
 | 4 | Latvia | LV | 0.1048 | Nov 2026 |  | 0.0058 | 0.0268 | Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija) |
-| 5 | Czechia | CZ | 0.0839 | Nov 2026 |  | 0.0024 | 0.0274 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
-| 6 | Netherlands | NL | 0.0792 | Oct 2026 | yes | 0.0069 | 0.0388 | RDW — Rijksdienst voor het Wegverkeer |
+| 5 | Netherlands | NL | 0.0868 | Nov 2026 |  | 0.0076 | 0.0479 | RDW — Rijksdienst voor het Wegverkeer |
+| 6 | Czechia | CZ | 0.0839 | Nov 2026 |  | 0.0024 | 0.0274 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 7 | Lithuania | LT | 0.0433 | Nov 2026 |  | 0.0011 | 0.0126 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 8 | New Zealand | NZ | 0.0419 | Nov 2026 |  | 0.0013 | 0.0221 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 9 | Spain | ES | 0.0265 | Nov 2026 |  | -0.0014 | -0.0081 | DGT — Dirección General de Tráfico |

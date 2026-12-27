@@ -411,11 +411,11 @@
   "delta": 8.6,
   "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 46.5,
+  "share": 47.3,
   "slug": "netherlands",
   "source": "RDW — Rijksdienst voor het Wegverkeer",
   "source_url": "https://duurzamemobiliteit.databank.nl/",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "New Zealand": {
   "data_file": "data/New Zealand.csv",

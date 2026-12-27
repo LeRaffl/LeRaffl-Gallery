@@ -1,9 +1,10 @@
 🇳🇱 Netherlands - TTM Market Split
 
-Nov24–Oct25  vs  Nov25–Oct26
-+8.6pp  BEV   (37.9% → 46.5%)
-+1.0pp  PHEV  (18.1% → 19.1%)
-−1.0pp  HEV   (27.5% → 26.5%)
-−8.5pp  ICE   (16.5% → 8.0%)
+Dec24–Nov25  vs  Dec25–Nov26
++8.6pp  BEV   (38.7% → 47.3%)
++0.8pp  PHEV  (18.3% → 19.1%)
+−1.5pp  HEV   (27.5% → 26.0%)
+−7.8pp  ICE   (15.5% → 7.6%)
 
-HEV peaked at 29.2% in 2024-11 (declining for 23 months).
+PHEV peaked at 20.1% in 2026-05 (declining for 6 months).
+HEV peaked at 28.7% in 2025-03 (declining for 20 months).

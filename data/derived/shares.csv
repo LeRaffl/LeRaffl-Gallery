@@ -7,7 +7,7 @@ Singapore,SG,Whole,whole,New Cars,New Cars,5,0.613079,2026-11,Nov 2026,false,0.0
 Iceland,IS,Whole,whole,New Cars,New Cars,6,0.554009,2026-11,Nov 2026,false,-0.000734,0.165864,false,,false,,"National registrations, aggregated by ACEA"
 Finland,FI,Whole,whole,New Cars,New Cars,7,0.51902,2026-11,Nov 2026,false,0.016074,0.159352,false,,false,,Tilastokeskus (Statistics Finland) / Traficom vehicle register
 Uruguay,UY,Whole,whole,New Cars,New Cars,8,0.494375,2026-11,Nov 2026,false,0.025518,0.22476,false,,false,,ACAU — Asociación del Comercio Automotor del Uruguay
-Netherlands,NL,Whole,whole,New Cars,New Cars,9,0.464572,2026-10,Oct 2026,true,0.01282,0.085883,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Netherlands,NL,Whole,whole,New Cars,New Cars,9,0.47315,2026-11,Nov 2026,false,0.008574,0.085893,false,,false,,RDW — Rijksdienst voor het Wegverkeer
 Vietnam,VN,Whole,whole,New Cars,New Cars,10,0.45895,2026-11,Nov 2026,false,0.005226,0.092367,false,,true,"Window includes 5,206 estimated BEV units (2.1% of the window's BEV) in 12 of 12 months. See the CSV notes and the source page.",VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records
 Sweden,SE,Whole,whole,New Cars,New Cars,11,0.429928,2026-11,Nov 2026,false,0.010473,0.076905,false,,false,,SCB — Statistics Sweden
 Belgium,BE,Whole,whole,New Cars,New Cars,12,0.40598,2026-11,Nov 2026,false,0.006715,0.065231,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
@@ -96,7 +96,7 @@ Switzerland,CH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,3,0.295389,2026-11,Nov 
 Norway,NO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,4,0.242635,2026-08,Aug 2026,true,,0.110787,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
 Sweden,SE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,5,0.184844,2026-08,Aug 2026,true,,0.039081,false,,false,,SCB — Statistics Sweden
 Greece,GR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,6,0.17551,2026-08,Aug 2026,true,,0.079105,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
-Netherlands,NL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,7,0.126829,2026-10,Oct 2026,true,0.008085,0.066573,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Netherlands,NL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,7,0.129956,2026-11,Nov 2026,false,0.003116,0.059574,false,,false,,RDW — Rijksdienst voor het Wegverkeer
 Luxembourg,LU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,8,0.120114,2026-11,Nov 2026,false,0.001919,0.000449,false,,false,,STATEC / SNCA
 Germany,DE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,9,0.091361,2026-08,Aug 2026,true,,0.035926,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Austria,AT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,10,0.076181,2026-11,Nov 2026,false,-0.003642,,false,,false,,Statistik Austria
@@ -145,8 +145,8 @@ Ukraine,UA,Used,used,Used Cars (imports),Used Cars (imports),1,0.209659,2026-11,
 Estonia,EE,Used,used,Used Cars (imports),Used Cars (imports),2,0.11278,2026-11,Nov 2026,false,0.002045,0.007483,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Switzerland,CH,Used,used,Used Cars (imports),Used Cars (imports),3,0.105362,2026-11,Nov 2026,false,0.002371,0.022102,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
 Latvia,LV,Used,used,Used Cars (imports),Used Cars (imports),4,0.104767,2026-11,Nov 2026,false,0.005786,0.026807,false,,false,,"Latvian vehicle register (Transportlīdzekļu un to vadītāju valsts reģistrs), kept by CSDD (Ceļu satiksmes drošības direkcija)"
-Czechia,CZ,Used,used,Used Cars (imports),Used Cars (imports),5,0.083902,2026-11,Nov 2026,false,0.002406,0.027362,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
-Netherlands,NL,Used,used,Used Cars (imports),Used Cars (imports),6,0.079228,2026-10,Oct 2026,true,0.006948,0.038823,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Netherlands,NL,Used,used,Used Cars (imports),Used Cars (imports),5,0.086826,2026-11,Nov 2026,false,0.007598,0.047865,false,,false,,RDW — Rijksdienst voor het Wegverkeer
+Czechia,CZ,Used,used,Used Cars (imports),Used Cars (imports),6,0.083902,2026-11,Nov 2026,false,0.002406,0.027362,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.043279,2026-11,Nov 2026,false,0.001108,0.012575,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 New Zealand,NZ,Used,used,Used Cars (imports),Used Cars (imports),8,0.041896,2026-11,Nov 2026,false,0.001312,0.022069,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Spain,ES,Used,used,Used Cars (imports),Used Cars (imports),9,0.026543,2026-11,Nov 2026,false,-0.00142,-0.008126,false,,false,,DGT — Dirección General de Tráfico

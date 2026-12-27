@@ -17,8 +17,9 @@ same split much more often, so a post can set "cars on the road today" against
     Finland   Traficom 040_kanta_tau_104      quarterly  30 Sep 2026
 
 The annual file stays the Fleet tab's input (it is harmonised for 34 countries);
-this file is read by nothing yet and is meant for analysis and posts. Nothing
-here touches ``fleet_initial.csv``.
+no page reads this file, it is meant for analysis and posts. Nothing here touches
+``fleet_initial.csv``; ``build_fleet_yearend.py`` copies the December stock of
+Denmark and Austria over.
 
 Schema
 ------
@@ -51,8 +52,8 @@ Austria  Provisional monthly workbooks BestandFahrzeuge<Monat><Jahr>VorlaeufigeD
 Finland  PxWeb table 040_kanta_tau_104 (trafi2.stat.fi), passenger cars in traffic,
          mainland, 2008Q1 onward. Plug-in hybrids are the two "/Electricity (plug-in
          hybrid)" fuels; bi-fuel petrol/CNG/LPG/ethanol cars count as PETROL. This is
-         the *in traffic* stock, about 3% below the registered stock of
-         fleet_initial.csv (StatFin 121d): Dec 2025 BEV 164,705 here, 169,458 there.
+         the *in traffic* stock. fleet_initial.csv counts every registered car
+         (StatFin 11ie): Dec 2025 2,696,432 cars here, 3,792,918 there.
          Compare Finland within this file, not against the annual file.
 
 Every row is checked: the fuel columns must add up to TOTAL, else the run fails
@@ -431,7 +432,7 @@ def parse_fi_quarterly(doc: dict) -> list[dict]:
         out.append(make_row(
             "Finland", f"{m.group(1)}-{int(m.group(2)) * 3:02d}", "quarterly", "Traficom 040_kanta_tau_104",
             "in traffic (liikennekäytössä), end of quarter; HEV folded into PETROL/DIESEL; "
-            "about 3% below the registered stock of fleet_initial.csv (StatFin 121d)",
+            "without the registered cars off the road that fleet_initial.csv counts (StatFin 11ie)",
             TOTAL=total, **acc))
     return out
 

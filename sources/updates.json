@@ -4,6 +4,61 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "time": "2026-12-27T19:06:40Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The car fleets of Norway, Finland, the Netherlands, Denmark and Austria now update themselves.",
+   "title": "Fleet: fetch the car stock of Norway, Finland and the Netherlands, take over year-ends for Denmark and Austria",
+   "pr": 608,
+   "prs": [
+    608
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:06:32Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Region briefs no longer link to a missing page, and the incentives article shows a preview image when shared.",
+   "title": "fix(pages): remove links to files that do not exist",
+   "pr": 605,
+   "prs": [
+    605
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:05:28Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Chart updates no longer get lost when several countries are refreshed at the same time.",
+   "title": "fix(render): stop losing renders when several countries push at once",
+   "pr": 604,
+   "prs": [
+    604
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:03:32Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Netherlands",
+   "flag": "🇳🇱",
+   "slug": "netherlands",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Trucks · 120 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Used",
+    "HDV"
+   ],
+   "source": "duurzamemobiliteit.databank.nl",
+   "commit": "f437d5b9b3ec",
+   "pr": 610
+  },
+  {
+   "date": "2026-12-27",
    "time": "2026-12-27T18:47:51Z",
    "type": "site",
    "kind": "site",
@@ -1044,64 +1099,6 @@
    ],
    "source": "Statistik Austria (DE2/DE3/GE2)",
    "commit": "f2ccff80e73f"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "2026-12-16T03:18:31Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Singapore",
-   "flag": "🇸🇬",
-   "slug": "singapore",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "lta.gov.sg (M03)",
-   "commit": "d1abcb20a4e1"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "2026-12-16T02:59:54Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Spain",
-   "flag": "🇪🇸",
-   "slug": "spain",
-   "headline": "Figures revised",
-   "detail": "8 periods",
-   "variants": [],
-   "source": "DGT",
-   "commit": "05ef372a72af"
-  },
-  {
-   "date": "2026-12-15",
-   "time": "2026-12-15T22:15:53Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Türkiye",
-   "flag": "🇹🇷",
-   "slug": "turkiye",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "TÜİK",
-   "commit": "de2d2d60b91e"
-  },
-  {
-   "date": "2026-12-15",
-   "time": "2026-12-15T22:08:56Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Türkiye fetch no longer fails its output check on the ü in the file name.",
-   "title": "fix: let the fetch output guard open non-ASCII data files",
-   "pr": 583,
-   "prs": [
-    583
-   ]
   }
  ]
 }
