@@ -487,11 +487,11 @@
   "data_file": "data/Romania.csv",
   "delta": 2.9,
   "head": "About 1 in 11 new cars is battery electric.",
-  "is_stub": true,
+  "is_stub": false,
   "share": 8.8,
   "slug": "romania",
-  "source": "National registrations, aggregated by ACEA",
-  "source_url": "https://www.acea.auto/",
+  "source": "Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile)",
+  "source_url": "https://www.apia.ro/comunicate-de-presa",
   "through": "Nov 2026"
  },
  "Singapore": {

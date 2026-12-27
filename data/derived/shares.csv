@@ -41,7 +41,7 @@ Canada,CA,Whole,whole,New Cars,New Cars,39,0.10333,2026-08,Aug 2026,true,,0.0144
 Bulgaria,BG,Whole,whole,New Cars,New Cars,40,0.101242,2026-11,Nov 2026,false,0.01011,0.052056,false,,false,,"National registrations, aggregated by ACEA"
 Lithuania,LT,Whole,whole,New Cars,New Cars,41,0.097706,2026-11,Nov 2026,false,0.005973,0.029423,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 Hungary,HU,Whole,whole,New Cars,New Cars,42,0.096629,2026-11,Nov 2026,false,0.001127,0.014894,false,,false,,"National registrations, aggregated by ACEA"
-Romania,RO,Whole,whole,New Cars,New Cars,43,0.087834,2026-11,Nov 2026,false,0.006254,0.028523,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,Whole,whole,New Cars,New Cars,43,0.087834,2026-11,Nov 2026,false,0.006254,0.028523,false,,false,,"Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile)"
 Greece,GR,Whole,whole,New Cars,New Cars,44,0.086614,2026-11,Nov 2026,false,0.00574,0.024542,false,,false,,"ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων)"
 Estonia,EE,Whole,whole,New Cars,New Cars,45,0.084605,2026-11,Nov 2026,false,0.005781,0.029191,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Italy,IT,Whole,whole,New Cars,New Cars,46,0.079767,2026-11,Nov 2026,false,-0.003699,0.021993,false,,false,,UNRAE / Ministero delle Infrastrutture e dei Trasporti
@@ -65,7 +65,7 @@ Spain,ES,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,2,0.031963,2026-11,
 Albania,AL,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,3,0.010553,2024-12,Dec 2024,true,0.000185,-0.005549,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
 Nepal,NP,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,1,0.817117,2026-12,Dec 2026,false,0.011801,0.035679,false,,false,,"Department of Customs, ASYCUDA World customs records"
 Thailand,TH,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,2,0.351145,2026-11,Nov 2026,true,0.031145,0.043453,false,,false,,Thailand Automotive Institute (thaiauto)
-Romania,RO,Buses,buses,New Buses,New Buses,1,0.812665,2026-08,Aug 2026,false,,0.082207,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,Buses,buses,New Buses,New Buses,1,0.812665,2026-08,Aug 2026,false,,0.082207,false,,false,,"Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile)"
 Taiwan,TW,Buses,buses,New Buses,New Buses,2,0.620676,2026-11,Nov 2026,false,-0.016073,0.231723,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Norway,NO,Buses,buses,New Buses,New Buses,3,0.582168,2025-08,Aug 2025,true,,0.135627,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
 Switzerland,CH,Buses,buses,New Buses,New Buses,4,0.514963,2026-11,Nov 2026,false,0.013067,0.061062,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
@@ -112,7 +112,7 @@ Hungary,HU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,19,0.008916,2026-08,Aug 202
 Slovakia,SK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,20,0.00695,2026-08,Aug 2026,true,,-0.002931,false,,false,,"National registrations, aggregated by ACEA"
 Poland,PL,HDV,hdv,New Heavy Trucks,New Heavy Trucks,21,0.006242,2026-02,Feb 2026,true,,0.002598,false,,false,,PZPM — Polish Automotive Industry Association (CEP register)
 Estonia,EE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,22,0.00534,2026-11,Nov 2026,false,-8e-06,0.001017,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
-Romania,RO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,23,0.00412,2026-08,Aug 2026,true,,-0.000983,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,HDV,hdv,New Heavy Trucks,New Heavy Trucks,23,0.00412,2026-08,Aug 2026,true,,-0.000983,false,,false,,"Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile)"
 Croatia,HR,HDV,hdv,New Heavy Trucks,New Heavy Trucks,24,0.003659,2026-08,Aug 2026,true,,0.002557,false,,false,,"National registrations, aggregated by ACEA"
 Taiwan,TW,HDV,hdv,New Heavy Trucks,New Heavy Trucks,25,0.002802,2026-11,Nov 2026,false,0.000661,-0.000199,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Ireland,IE,HDV,hdv,New Heavy Trucks,New Heavy Trucks,26,0.002211,2026-11,Nov 2026,false,2.8e-05,-0.002647,false,,false,,SIMI — Society of the Irish Motor Industry
@@ -170,7 +170,7 @@ Czechia,CZ,Vans,vans,New Vans,New Vans,16,0.096733,2026-11,Nov 2026,false,0.0030
 Luxembourg,LU,Vans,vans,New Vans,New Vans,17,0.09157,2026-11,Nov 2026,false,0.004318,0.007579,false,,false,,STATEC / SNCA
 Belgium,BE,Vans,vans,New Vans,New Vans,18,0.076512,2026-11,Nov 2026,false,0.000724,0.018834,false,,false,,"Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport"
 Israel,IL,Vans,vans,New Vans,New Vans,19,0.069642,2026-11,Nov 2026,false,0.005718,0.023282,false,,false,,Ministry of Transport and Road Safety — vehicle licensing database
-Romania,RO,Vans,vans,New Vans,New Vans,20,0.06503,2026-08,Aug 2026,true,,-0.030541,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,Vans,vans,New Vans,New Vans,20,0.06503,2026-08,Aug 2026,true,,-0.030541,false,,false,,"Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile)"
 Estonia,EE,Vans,vans,New Vans,New Vans,21,0.064506,2026-11,Nov 2026,false,0.007244,0.021343,false,,false,,"Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration)"
 Spain,ES,Vans,vans,New Vans,New Vans,22,0.062863,2026-11,Nov 2026,false,-9.7e-05,0.006733,false,,false,,DGT — Dirección General de Tráfico
 Ireland,IE,Vans,vans,New Vans,New Vans,23,0.061397,2026-11,Nov 2026,false,-0.003464,0.001682,false,,false,,SIMI — Society of the Irish Motor Industry

@@ -4,6 +4,35 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "time": "2026-12-27T19:26:31Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Romania now counts plug-in hybrids separately and gets each new month about two weeks earlier.",
+   "title": "Romania: plug-in hybrids and the newest month from APIA",
+   "pr": 611,
+   "prs": [
+    611
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:26:30Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Romania",
+   "flag": "🇷🇴",
+   "slug": "romania",
+   "headline": "Q4 2025 data",
+   "detail": "Buses · 121 earlier periods revised",
+   "variants": [
+    "Buses"
+   ],
+   "source": "",
+   "commit": "0d7a7dd4023f",
+   "pr": 611
+  },
+  {
+   "date": "2026-12-27",
    "time": "2026-12-27T19:08:52Z",
    "type": "site",
    "kind": "site",
@@ -380,23 +409,6 @@
    "prs": [
     610
    ]
-  },
-  {
-   "date": "2026-12-27",
-   "time": "2026-12-27T18:47:50Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Romania",
-   "flag": "🇷🇴",
-   "slug": "romania",
-   "headline": "Q4 2025 data",
-   "detail": "Buses · 62 earlier periods revised",
-   "variants": [
-    "Buses"
-   ],
-   "source": "",
-   "commit": "2a3c61a91fc3",
-   "pr": 610
   },
   {
    "date": "2026-12-27",
@@ -1068,24 +1080,6 @@
    "variants": [],
    "source": "dpshtrr.al",
    "commit": "ec1575bbd9c7"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "2026-12-17T13:45:59Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Canada",
-   "flag": "🇨🇦",
-   "slug": "canada",
-   "headline": "Q3 2026 data",
-   "detail": "Cars, Vans, Pickups · 3 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Vans",
-    "Pickups"
-   ],
-   "source": "150.statcan.gc.ca",
-   "commit": "5718d93a721f"
   }
  ]
 }

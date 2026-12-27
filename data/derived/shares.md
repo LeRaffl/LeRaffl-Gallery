@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-27T19:18:33Z
+generated_at: 2026-12-27T19:28:46Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -56,7 +56,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 40 | Bulgaria | BG | 0.1012 | Nov 2026 |  | 0.0101 | 0.0521 | National registrations, aggregated by ACEA |
 | 41 | Lithuania | LT | 0.0977 | Nov 2026 |  | 0.0060 | 0.0294 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 42 | Hungary | HU | 0.0966 | Nov 2026 |  | 0.0011 | 0.0149 | National registrations, aggregated by ACEA |
-| 43 | Romania | RO | 0.0878 | Nov 2026 |  | 0.0063 | 0.0285 | National registrations, aggregated by ACEA |
+| 43 | Romania | RO | 0.0878 | Nov 2026 |  | 0.0063 | 0.0285 | Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile) |
 | 44 | Greece | GR | 0.0866 | Nov 2026 |  | 0.0057 | 0.0245 | ELSTAT (Hellenic Statistical Authority) registration records of new vehicles, processed and published by SEAA (Σύνδεσμος Εισαγωγέων Αντιπροσώπων Αυτοκινήτων) |
 | 45 | Estonia | EE | 0.0846 | Nov 2026 |  | 0.0058 | 0.0292 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 46 | Italy | IT | 0.0798 | Nov 2026 |  | -0.0037 | 0.0220 | UNRAE / Ministero delle Infrastrutture e dei Trasporti |
@@ -95,7 +95,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Romania | RO | 0.8127 | Aug 2026 |  |  | 0.0822 | National registrations, aggregated by ACEA |
+| 1 | Romania | RO | 0.8127 | Aug 2026 |  |  | 0.0822 | Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile) |
 | 2 | Taiwan | TW | 0.6207 | Nov 2026 |  | -0.0161 | 0.2317 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 3 | Norway | NO | 0.5822 | Aug 2025 | yes |  | 0.1356 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 4 | Switzerland | CH | 0.5150 | Nov 2026 |  | 0.0131 | 0.0611 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
@@ -147,7 +147,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 20 | Slovakia | SK | 0.0069 | Aug 2026 | yes |  | -0.0029 | National registrations, aggregated by ACEA |
 | 21 | Poland | PL | 0.0062 | Feb 2026 | yes |  | 0.0026 | PZPM — Polish Automotive Industry Association (CEP register) |
 | 22 | Estonia | EE | 0.0053 | Nov 2026 |  | -0.0000 | 0.0010 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
-| 23 | Romania | RO | 0.0041 | Aug 2026 | yes |  | -0.0010 | National registrations, aggregated by ACEA |
+| 23 | Romania | RO | 0.0041 | Aug 2026 | yes |  | -0.0010 | Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile) |
 | 24 | Croatia | HR | 0.0037 | Aug 2026 | yes |  | 0.0026 | National registrations, aggregated by ACEA |
 | 25 | Taiwan | TW | 0.0028 | Nov 2026 |  | 0.0007 | -0.0002 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 26 | Ireland | IE | 0.0022 | Nov 2026 |  | 0.0000 | -0.0026 | SIMI — Society of the Irish Motor Industry |
@@ -245,7 +245,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 17 | Luxembourg | LU | 0.0916 | Nov 2026 |  | 0.0043 | 0.0076 | STATEC / SNCA |
 | 18 | Belgium | BE | 0.0765 | Nov 2026 |  | 0.0007 | 0.0188 | Belgian vehicle register (Directie Inschrijving van de Voertuigen / Direction pour l'Immatriculation des Véhicules — DIV), FPS Mobility and Transport |
 | 19 | Israel | IL | 0.0696 | Nov 2026 |  | 0.0057 | 0.0233 | Ministry of Transport and Road Safety — vehicle licensing database |
-| 20 | Romania | RO | 0.0650 | Aug 2026 | yes |  | -0.0305 | National registrations, aggregated by ACEA |
+| 20 | Romania | RO | 0.0650 | Aug 2026 | yes |  | -0.0305 | Romanian vehicle register (DGPCI), processed by APIA (Asociația Producătorilor și Importatorilor de Automobile) |
 | 21 | Estonia | EE | 0.0645 | Nov 2026 |  | 0.0072 | 0.0213 | Estonian traffic register (liiklusregister), kept by Transpordiamet (Estonian Transport Administration) |
 | 22 | Spain | ES | 0.0629 | Nov 2026 |  | -0.0001 | 0.0067 | DGT — Dirección General de Tráfico |
 | 23 | Ireland | IE | 0.0614 | Nov 2026 |  | -0.0035 | 0.0017 | SIMI — Society of the Irish Motor Industry |
