@@ -108,7 +108,7 @@ def test_published_figures():
             ("Türkiye", "2022", "BEV", 8312),          # TÜİK, Eurostat
             ("Germany", "2013", "PHEV", 1385), ("Germany", "2014", "PHEV", 4527),  # KBA
             ("Slovenia", "2016", "TOTAL", 64899),      # Eurostat
-            ("Romania", "2024", "PHEV", 6801),         # Eurostat
+            ("Romania", "2024", "PHEV", 6338),         # APIA
             ("Austria", "2016", "DIESEL", 188823)):    # ACEA, four quarters
         eq(round(year(name, y, col)), want, f"{name} {y} {col}")
     eq(sum(b.num(rows("Singapore")[f"2022-{m:02d}"]["BEV"]) for m in range(1, 7)), 1488,
@@ -133,10 +133,8 @@ def test_unknown_is_empty():
 
 def test_romania_keeps_aceas_hybrids():
     r = rows("Romania")
-    for p, both in (("2025-12", None), ("2026-10", 6635), ("2026-11", 8448)):
-        if both:
-            eq(b.num(r[p]["PHEV"]) + b.num(r[p]["HEV"]), both, f"{p}: PHEV + HEV = ACEA's hybrids")
-        check("PHEV estimated: " in r[p]["notes"], f"{p}: flagged")
+    for p, both in (("2025-12", 10628), ("2026-10", 6635), ("2026-11", 8448)):
+        eq(b.num(r[p]["PHEV"]) + b.num(r[p]["HEV"]), both, f"{p}: PHEV + HEV = ACEA's hybrids")
 
 
 def test_reference_tables():

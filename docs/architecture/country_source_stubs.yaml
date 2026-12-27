@@ -143,24 +143,9 @@ stubs:
     workflow: ".github/workflows/fetch-acea.yml"
     data_file: "data/Malta.csv"
 
-  - country: Romania
-    slug: romania
-    method: pdf
-    source_group: acea
-    summary: "New passenger-car registrations for Romania, via ACEA's monthly figures."
-    source_name: "ACEA — monthly registrations"
-    source_url: "https://www.acea.auto/"
-    underlying: "National registrations, aggregated by ACEA"
-    variants: [Whole]
-    variant_notes:
-      Whole: "New passenger-car registrations as reported by ACEA."
-    cadence: "daily cron, 16th–end of month, 08:40 UTC — ACEA publishes in the third to fourth week"
-    fetcher: "scripts/fetch_acea.py"
-    workflow: ".github/workflows/fetch-acea.yml"
-    data_file: "data/Romania.csv"
-    caveats:
-      - "Plug-in hybrids are an estimate. ACEA counts Romania's plug-ins among the hybrids; Eurostat's figures for 2022 to 2025 confirm that. We split the published hybrids by Eurostat's plug-in share for 2022 to 2025 and by APIA's share as reported in the press for 2026. A new month takes the share of the three months before it. BEV, petrol, diesel and the total are ACEA's counts."
-      - "2010 and 2011 have a total only: the older fuel figures counted used imports. 2012 has one figure for electric and hybrid cars together, so its BEV share is unknown."
+  # Romania: migrated off the ACEA stub (APIA's release first, ACEA's counts
+  # after it) — driven by the front-matter in
+  # docs/architecture/68-source-romania.md (scripts/fetch_romania.py).
 
   - country: Slovakia
     slug: slovakia

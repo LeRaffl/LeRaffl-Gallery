@@ -103,7 +103,8 @@ Cell formatting quirks
 * Some countries report a dash glyph (U+A7F7 "ꟷ", or a regular em/en-dash)
   instead of "0" — Latvia HEV, Romania PHEV historically. Treated as 0 by
   the parser, per the maintainer's instruction. Romania's plug-ins are not
-  zero but counted among the hybrids: split_plugins() estimates them.
+  zero but counted among the hybrids: split_plugins() takes them out with
+  APIA's count (scripts/fetch_romania.py).
 * pdfplumber's text extraction can occasionally split a count across
   whitespace (e.g. "184" → "18 4"). That would land 15 integers on the line
   instead of 14; the parser returns None for that country and main() logs
@@ -116,6 +117,8 @@ The maintainer enumerated two lists:
 * "Always" list — always overwrite the current-month row, source := "ACEA":
     Bulgaria, Croatia, Cyprus, Czechia,
     Hungary, Iceland, Malta, Romania, Slovakia, Slovenia
+  (Romania: "ACEA / APIA" with APIA's plug-in count; its provisional APIA row,
+  written two weeks earlier, is replaced. docs/architecture/68-source-romania.md)
 
 * "Conditional" list — only touch a row if the existing source is exactly
   "ACEA" (case-insensitive, after stripping whitespace), or no row exists:
@@ -216,6 +219,7 @@ from pdfplumber.utils.exceptions import PdfminerException
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import acea_split  # noqa: E402
+import fetch_romania  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EU_REFERENCE = REPO_ROOT / "reference" / "acea_eu_shares.csv"
@@ -472,7 +476,7 @@ def write_csv(path: Path, fields: list[str], rows: list[dict],
 # Source strings a national fetcher writes for a month it could only partly
 # measure and wants ACEA to fill in: fetch_acea treats such a row like an
 # ACEA row (replaceable), and the national fetcher upgrades it afterwards.
-PROVISIONAL_NATIONAL_SOURCES = {"Regitra (provisional)"}
+PROVISIONAL_NATIONAL_SOURCES = {"Regitra (provisional)", fetch_romania.SOURCE, fetch_romania.MERGED}
 
 
 def is_acea_source(src: str | None) -> bool:
@@ -1184,17 +1188,18 @@ def build_row(period: str, parsed: dict[str, tuple[int, int]], use_prev: bool,
 
 
 # ACEA prints a dash for these countries' plug-in hybrids and counts them among
-# the hybrids (Romania: Eurostat's 2022-2025 PHEV + HEV equal ACEA's HEV to
-# within 0.3 %). The CSV splits them, flagged in `notes`; see
-# docs/architecture/67-data-corrections.md.
+# the hybrids (Romania: APIA's plug-in, full and mild hybrids add up to ACEA's
+# hybrids to within a few cars). The CSV splits them, see
+# docs/architecture/68-source-romania.md.
 PLUGINS_IN_HEV = ("Romania",)
 PLUGIN_SHARE_MONTHS = 3
 
 
 def split_plugins(new_row: dict, existing: dict | None, rows: list[dict]) -> dict:
-    """Split a combined hybrid count into PHEV and HEV (an estimate).
+    """Split a combined hybrid count into PHEV and HEV.
 
-    A row that already carries a split of the same total keeps it, note
+    PHEV is APIA's count (scripts/fetch_romania.py, usually read two weeks
+    earlier). Only if there is none is the split an estimate: a row that already carries a split of the same total keeps it, note
     included, so a run never undoes a better-sourced share. A revised total
     keeps that row's share. A new month takes the plug-in share of the last
     three months before it. Nothing happens once ACEA counts plug-ins itself.
@@ -1209,6 +1214,11 @@ def split_plugins(new_row: dict, existing: dict | None, rows: list[dict]) -> dic
     if n(new_row, "PHEV") > 0 or total <= 0:
         return new_row
     out = dict(new_row)
+    counted = fetch_romania.plugins(new_row["period"])
+    if counted and counted[0] < total:
+        phev, how = counted
+        return {**out, "source": fetch_romania.MERGED, "PHEV": float(phev), "HEV": total - phev,
+                "notes": f"{fetch_romania.merge_note(total, how)}; {new_row['notes']}"}
     if existing and n(existing, "PHEV") > 0:
         both = n(existing, "PHEV") + n(existing, "HEV")
         if abs(both - total) <= 0.5:

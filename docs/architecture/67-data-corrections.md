@@ -8,7 +8,8 @@ left alone. The corrections are code: one function per country in
 [`scripts/backfill_fuel_corrections.py`](../../scripts/backfill_fuel_corrections.py),
 run once, reproducible, and without effect when run again
 (`scripts/test_backfill_fuel_corrections.py`). Vietnam is corrected in its own
-components file ([64 § 2a](64-source-vietnam.md)).
+components file ([64 § 2a](64-source-vietnam.md)), Romania from 2022 by its own
+fetcher ([68](68-source-romania.md)).
 
 Invariant 3 ("don't rewrite the past") protects old labels and definitions. It
 does not protect wrong numbers; the owner asked for these corrections.
@@ -68,24 +69,10 @@ All in `reference/`, described in [`SOURCES.md`](../../reference/SOURCES.md):
 ## 4. Romania: plug-ins inside the hybrids
 
 ACEA prints a dash for Romania's plug-in hybrids and counts them among the
-hybrids. The proof is Eurostat: its PHEV and HEV of 2022 to 2025 add up to
-ACEA's HEV within 0.3 %. The CSV therefore splits ACEA's figure and starts the
-note with `PHEV estimated:`:
-
-- 2018–2021: plug-ins per month as the CSV already had them, taken out of HEV.
-- 2022–2025: Eurostat's plug-in share of the year.
-- 2026: APIA's plug-in share of the market as the Romanian press reported it
-  (March 7.7 %, July 14.6 %, August 15.5 %, September and October 17 %,
-  November 15.1 %). The other months share what January to November (11.8 %)
-  leaves.
-- New months: `split_plugins()` in `scripts/fetch_acea.py` takes the plug-in
-  share of the three months before. It never replaces a split that adds up to
-  the same total, so a better share can be entered at any time, and it stops
-  once ACEA counts plug-ins itself.
-
-Post texts quote the published sum as "Hybrid" and give no plug-in figure
-while the newest row is split this way (`.pt_fold_plugins()` in
-`R/post_text.R`).
+hybrids. 2018 to 2021 the plug-ins the CSV already had are taken out of HEV.
+From 2022 they are the monthly counts of APIA, the importers' association,
+which `scripts/fetch_romania.py` now reads every month:
+[68](68-source-romania.md).
 
 ## 5. Checked and left alone
 

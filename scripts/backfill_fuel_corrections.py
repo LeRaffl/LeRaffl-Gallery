@@ -362,31 +362,7 @@ def romania(t: Tables, own: dict) -> dict:
             out[p] = {"BEV": bev[i], "PHEV": phev[i], **rec, "TOTAL": tot[p], "time_interval": "monthly",
                       "note": note_pool(q, f"; TOTAL = ACEA's month ({M_FILE}); PHEV taken out of ACEA's "
                                            "hybrids, which include them")}
-    # 2022-2025: PHEV were 0.0 and inside HEV.
-    for y in ("2022", "2023", "2024", "2025"):
-        e = t.year["Romania", y]
-        ps = months(f"{y}-01", f"{y}-12")
-        both = [round(num(own[p]["HEV"]) + (num(own[p]["PHEV"]) or 0)) for p in ps]
-        for p, b, x in zip(ps, both, apportion(e["PHEV"] * sum(both) / (e["PHEV"] + e["HEV"]), both)):
-            out[p] = {"PHEV": x, "HEV": b - x, "keep": True,
-                      "note": f"PHEV estimated: ACEA's hybrids ({b}) split by Eurostat's {y} plug-in share "
-                              f"({E_FILE})"}
-    # 2026: APIA's plug-in share of the market, as reported in the press.
-    # Months without one share what is left of January to November (11.8 %).
-    known = {"2026-03": 7.7, "2026-07": 14.6, "2026-08": 15.5, "2026-09": 17.0, "2026-10": 17.0,
-             "2026-11": 15.1}
-    ps = months("2026-01", "2026-11")
-    tot = {p: num(own[p]["TOTAL"]) for p in ps}
-    units = {p: round(known[p] / 100 * tot[p]) for p in known}
-    left = [p for p in ps if p not in known]
-    rest = round(0.118 * sum(tot.values())) - sum(units.values())
-    units.update(zip(left, apportion(rest, [tot[p] for p in left])))
-    for p in ps:
-        b = round(num(own[p]["HEV"]) + (num(own[p]["PHEV"]) or 0))
-        how = (f"APIA's {known[p]} % of the market" if p in known
-               else "what APIA's 11.8 % for January to November leaves for the months without a published share")
-        out[p] = {"PHEV": units[p], "HEV": b - units[p], "keep": True,
-                  "note": f"PHEV estimated: {how}, taken out of ACEA's hybrids ({b}), which include them"}
+    # From 2022 the plug-ins are APIA's: scripts/fetch_romania.py.
     return out
 
 
