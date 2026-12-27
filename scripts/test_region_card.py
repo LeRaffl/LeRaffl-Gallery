@@ -190,6 +190,14 @@ def test_region_brief_compares_as_box_plots():
     assert "<b>Abbreviations:</b>" in brief
 
 
+def test_region_brief_links_no_source_page():
+    # sources/eu.html does not exist; only countries have a source page
+    brief, _, _ = rc.build("eu", "t.css")
+    bar = brief.split('<div class="fl-bar">')[1].split("<!--fl-nav-->")[0]
+    assert 'href="./"' in bar and "sources and method" not in bar
+    assert "../eu.html" not in brief
+
+
 def test_eu_and_northern_europe_split_phev_and_hev():
     """Northern Europe: every member has a national HEV split, so the mix and
     who-gained use it. The EU's series is ACEA's own EU27 total (from Oct

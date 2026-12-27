@@ -82,7 +82,7 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2024-09,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),29.0,1.0,,0.0,1035.0,,7.0,1072.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2024-10,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),55.0,1.0,,0.0,1380.0,,17.0,1453.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2024-11,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),38.0,2.0,,0.0,1558.0,,16.0,1614.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
-2024-12,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),36.0,2.0,,1.0,3670.0,,72.0,3781.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
+2024-12,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),36.0,2.0,,1.0,3673.0,,72.0,3784.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2025-01,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),40.0,1.0,,0.0,516.0,,2.0,559.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2025-02,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),47.0,0.0,,0.0,475.0,,2.0,524.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2025-03,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),59.0,3.0,,0.0,696.0,,5.0,763.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
@@ -104,4 +104,5 @@ period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,T
 2026-07,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),117.0,1.0,,0.0,422.0,,20.0,560.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2026-08,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),89.0,0.0,,0.0,393.0,,7.0,489.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
 2026-09,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),132.0,2.0,,0.0,558.0,,8.0,700.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
-2026-10,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),184.0,4.0,,0.0,649.0,,9.0,846.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
+2026-10,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),184.0,4.0,,0.0,648.0,,9.0,845.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
+2026-11,monthly,HDV,duurzamemobiliteit.databank.nl (RDW),144.0,3.0,,0.0,557.0,,27.0,731.0,workspace_guid=3ca8fa6f-52a6-4b29-8f43-7bae5200c74c
