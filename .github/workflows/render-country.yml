@@ -168,19 +168,16 @@ jobs:
 
       # bands/<slug>.json (CI / PI / TI for the frontend) is written by
       # render_country.R next to the PNGs; see docs/architecture/44-uncertainty-bands.md.
+      # Not EndBug/add-and-commit: it pulls once and pushes once, so renders of
+      # several countries at the same time lost each other's commits. The script
+      # retries a rejected push and merges params.csv / weights.csv /
+      # series_meta.csv by row (docs/architecture/05-flows.md, Flow K, issue 5).
       - name: Commit outputs
-        uses: EndBug/add-and-commit@v10
-        with:
-          add: |
-            images
-            params.csv
-            series_meta.csv
-            weights.csv
-            posts
-            bands
-          message: "chore: render ${{ inputs.country }} (${{ inputs.variants != '' && inputs.variants || inputs.variant }})"
-          default_author: github_actions
-          pull: '--rebase --autostash'
+        env:
+          MESSAGE: "chore: render ${{ inputs.country }} (${{ inputs.variants != '' && inputs.variants || inputs.variant }})"
+        run: |
+          python3 scripts/commit_render.py --message "$MESSAGE" --branch "$GITHUB_REF_NAME" \
+            images params.csv series_meta.csv weights.csv posts bands
 
       - name: Trigger manifest build
         env:

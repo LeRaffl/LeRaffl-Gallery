@@ -109,6 +109,7 @@ workflow.
   `pull: '--rebase --autostash'`: CI pushes its own commits (manifest, source pages, renders,
   other fetchers) to the same branch, so a job that pushes without rebasing first can lose the
   race and drop the commit it just built — see [05-flows.md § Issues hit in production](05-flows.md).
+  `render-country.yml` uses `scripts/commit_render.py` instead, because many renders push at once.
 
 ## Hosting / SaaS
 
