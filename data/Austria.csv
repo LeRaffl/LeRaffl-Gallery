@@ -1,76 +1,76 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2012-01,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-02,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-03,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-04,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-05,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-06,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-07,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-08,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-09,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-10,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-11,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2012-12,monthly,Whole,Statistik Austria,36.0,0.0,0.0,,,0.0,28001.0,
-2013-01,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-02,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-03,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-04,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-05,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-06,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-07,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-08,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-09,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-10,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-11,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2013-12,monthly,Whole,Statistik Austria,55.0,0.0,0.0,,,0.0,26586.0,
-2014-01,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-02,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-03,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-04,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-05,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-06,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-07,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-08,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-09,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-10,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-11,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2014-12,monthly,Whole,Statistik Austria,107.0,0.0,0.0,,,0.0,25277.0,
-2015-01,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-02,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-03,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-04,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-05,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-06,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-07,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-08,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-09,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-10,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-11,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2015-12,monthly,Whole,Statistik Austria,140.0,0.0,0.0,,,0.0,25277.0,
-2016-01,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-02,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-03,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-04,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-05,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-06,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-07,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-08,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-09,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-10,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-11,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2016-12,monthly,Whole,Statistik Austria,319.0,0.0,0.0,,,0.0,27467.0,
-2017-01,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-02,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-03,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-04,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-05,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-06,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-07,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-08,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-09,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-10,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-11,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
-2017-12,monthly,Whole,Statistik Austria,453.0,0.0,0.0,,,0.0,29443.0,
+2012-01,monthly_est,Whole,Statistik Austria,36.0,,,,,,26826.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-02,monthly_est,Whole,Statistik Austria,36.0,,,,,,24005.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-03,monthly_est,Whole,Statistik Austria,36.0,,,,,,37933.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-04,monthly_est,Whole,Statistik Austria,36.0,,,,,,32728.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-05,monthly_est,Whole,Statistik Austria,36.0,,,,,,32398.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-06,monthly_est,Whole,Statistik Austria,36.0,,,,,,33068.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-07,monthly_est,Whole,Statistik Austria,36.0,,,,,,28268.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-08,monthly_est,Whole,Statistik Austria,36.0,,,,,,24570.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-09,monthly_est,Whole,Statistik Austria,36.0,,,,,,27094.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-10,monthly_est,Whole,Statistik Austria,36.0,,,,,,26322.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-11,monthly_est,Whole,Statistik Austria,36.0,,,,,,24377.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2012-12,monthly_est,Whole,Statistik Austria,36.0,,,,,,18421.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV is the year figure spread evenly; other fuels not known
+2013-01,monthly_est,Whole,Statistik Austria,57.0,16.0,208.0,11684.0,15741.0,55.0,27761.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-02,monthly_est,Whole,Statistik Austria,43.0,12.0,159.0,8921.0,12019.0,42.0,21196.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-03,monthly_est,Whole,Statistik Austria,64.0,18.0,232.0,13076.0,17616.0,61.0,31067.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-04,monthly_est,Whole,Statistik Austria,63.0,18.0,231.0,12966.0,17468.0,61.0,30807.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-05,monthly_est,Whole,Statistik Austria,60.0,17.0,218.0,12245.0,16496.0,58.0,29094.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-06,monthly_est,Whole,Statistik Austria,64.0,18.0,234.0,13165.0,17736.0,62.0,31279.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-07,monthly_est,Whole,Statistik Austria,58.0,16.0,214.0,12013.0,16186.0,56.0,28543.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-08,monthly_est,Whole,Statistik Austria,48.0,14.0,172.0,9707.0,13076.0,46.0,23063.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-09,monthly_est,Whole,Statistik Austria,52.0,14.0,190.0,10648.0,14347.0,50.0,25301.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-10,monthly_est,Whole,Statistik Austria,54.0,16.0,200.0,11256.0,15164.0,53.0,26743.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-11,monthly_est,Whole,Statistik Austria,48.0,13.0,175.0,9828.0,13240.0,46.0,23350.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2013-12,monthly_est,Whole,Statistik Austria,43.0,12.0,156.0,8767.0,11812.0,41.0,20831.0,Estimated from annual data: Eurostat's 2013 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-01,monthly_est,Whole,Statistik Austria,101.0,34.0,152.0,10005.0,13635.0,63.0,23990.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-02,monthly_est,Whole,Statistik Austria,117.0,40.0,176.0,11507.0,15677.0,72.0,27589.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-03,monthly_est,Whole,Statistik Austria,125.0,42.0,188.0,12387.0,16882.0,78.0,29702.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-04,monthly_est,Whole,Statistik Austria,124.0,42.0,186.0,12195.0,16617.0,76.0,29240.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-05,monthly_est,Whole,Statistik Austria,114.0,39.0,171.0,11255.0,15336.0,71.0,26986.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-06,monthly_est,Whole,Statistik Austria,123.0,41.0,185.0,12137.0,16538.0,76.0,29100.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-07,monthly_est,Whole,Statistik Austria,104.0,36.0,157.0,10331.0,14080.0,64.0,24772.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-08,monthly_est,Whole,Statistik Austria,89.0,30.0,134.0,8809.0,12003.0,56.0,21121.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-09,monthly_est,Whole,Statistik Austria,105.0,36.0,158.0,10370.0,14129.0,65.0,24863.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-10,monthly_est,Whole,Statistik Austria,114.0,38.0,171.0,11237.0,15315.0,70.0,26945.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-11,monthly_est,Whole,Statistik Austria,92.0,31.0,138.0,9017.0,12284.0,57.0,21619.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2014-12,monthly_est,Whole,Statistik Austria,73.0,25.0,110.0,7253.0,9885.0,45.0,17391.0,Estimated from annual data: Eurostat's 2014 counts by fuel (reference/eurostat_car_fuels.csv) spread by ACEA's monthly car registrations (reference/acea_monthly_totals.csv)
+2015-01,monthly_est,Whole,Statistik Austria,124.0,75.0,196.0,9323.0,13649.0,60.0,23427.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-02,monthly_est,Whole,Statistik Austria,109.0,66.0,173.0,8214.0,12025.0,54.0,20641.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-03,monthly_est,Whole,Statistik Austria,165.0,100.0,261.0,12370.0,18110.0,80.0,31086.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-04,monthly_est,Whole,Statistik Austria,142.0,87.0,237.0,11756.0,17210.0,68.0,29500.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-05,monthly_est,Whole,Statistik Austria,127.0,78.0,213.0,10567.0,15470.0,62.0,26517.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-06,monthly_est,Whole,Statistik Austria,147.0,90.0,245.0,12139.0,17771.0,70.0,30462.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-07,monthly_est,Whole,Statistik Austria,145.0,67.0,186.0,10741.0,15725.0,53.0,26917.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-08,monthly_est,Whole,Statistik Austria,123.0,56.0,157.0,9049.0,13247.0,45.0,22677.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-09,monthly_est,Whole,Statistik Austria,140.0,64.0,179.0,10362.0,15170.0,51.0,25966.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-10,monthly_est,Whole,Statistik Austria,160.0,147.0,199.0,9978.0,14609.0,56.0,25149.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-11,monthly_est,Whole,Statistik Austria,149.0,137.0,185.0,9277.0,13580.0,53.0,23381.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2015-12,monthly_est,Whole,Statistik Austria,146.0,134.0,180.0,9059.0,13262.0,51.0,22832.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-01,monthly_est,Whole,Statistik Austria,304.0,83.0,176.0,9624.0,13793.0,39.0,24019.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-02,monthly_est,Whole,Statistik Austria,284.0,78.0,165.0,9014.0,12917.0,37.0,22495.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-03,monthly_est,Whole,Statistik Austria,404.0,111.0,235.0,12798.0,18340.0,53.0,31941.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-04,monthly_est,Whole,Statistik Austria,339.0,97.0,265.0,12472.0,17874.0,55.0,31102.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-05,monthly_est,Whole,Statistik Austria,310.0,88.0,242.0,11414.0,16358.0,50.0,28462.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-06,monthly_est,Whole,Statistik Austria,367.0,105.0,287.0,13535.0,19397.0,60.0,33751.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-07,monthly_est,Whole,Statistik Austria,305.0,106.0,348.0,10726.0,15371.0,26.0,26882.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-08,monthly_est,Whole,Statistik Austria,268.0,93.0,307.0,9452.0,13548.0,22.0,23690.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-09,monthly_est,Whole,Statistik Austria,338.0,118.0,387.0,11905.0,17059.0,29.0,29836.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-10,monthly_est,Whole,Statistik Austria,308.0,121.0,360.0,10457.0,14988.0,39.0,26273.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-11,monthly_est,Whole,Statistik Austria,298.0,118.0,350.0,10147.0,14540.0,38.0,25491.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2016-12,monthly_est,Whole,Statistik Austria,301.0,119.0,352.0,10214.0,14638.0,38.0,25662.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); petrol:diesel as in Eurostat's year (reference/eurostat_car_fuels.csv)"
+2017-01,monthly_est,Whole,Statistik Austria,365.0,83.0,498.0,11528.0,13855.0,23.0,26352.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-02,monthly_est,Whole,Statistik Austria,351.0,80.0,479.0,11072.0,13308.0,21.0,25311.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-03,monthly_est,Whole,Statistik Austria,510.0,117.0,697.0,16111.0,19363.0,32.0,36830.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-04,monthly_est,Whole,Statistik Austria,447.0,131.0,504.0,14073.0,15013.0,33.0,30201.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-05,monthly_est,Whole,Statistik Austria,481.0,142.0,540.0,15109.0,16119.0,35.0,32426.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-06,monthly_est,Whole,Statistik Austria,525.0,154.0,591.0,16515.0,17617.0,39.0,35441.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-07,monthly_est,Whole,Statistik Austria,467.0,167.0,529.0,13030.0,13505.0,33.0,27731.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-08,monthly_est,Whole,Statistik Austria,438.0,157.0,497.0,12244.0,12692.0,30.0,26058.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-09,monthly_est,Whole,Statistik Austria,497.0,178.0,564.0,13874.0,14380.0,35.0,29528.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-10,monthly_est,Whole,Statistik Austria,458.0,173.0,566.0,13589.0,13406.0,52.0,28244.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-11,monthly_est,Whole,Statistik Austria,478.0,182.0,593.0,14214.0,14025.0,55.0,29547.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-12,monthly_est,Whole,Statistik Austria,416.0,157.0,514.0,12342.0,12175.0,47.0,25651.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
 2018-01,monthly,Whole,Statistik Austria,401.0,241.0,588.0,14894.0,12365.0,79.0,28568.0,
 2018-02,monthly,Whole,Statistik Austria,445.0,168.0,444.0,13990.0,11391.0,61.0,26499.0,
 2018-03,monthly,Whole,Statistik Austria,753.0,244.0,652.0,19540.0,14123.0,95.0,35407.0,

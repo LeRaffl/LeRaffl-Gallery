@@ -105,7 +105,7 @@ def section(ctx: dict, role: str) -> str:
         head, follow = flyer.verdict(ctx["country"], figures, ctx["shift"])
         points = flyer.mix_points(rows)
         mix_h = flyer.hero_chart_heights(figures, rows, 0, False)[0] + 90
-        mix = flyer.build_mix(points, fm.get("hev_split") is True, INNER, mix_h)
+        mix = flyer.build_mix(points, mc.hev_full(fm), INNER, mix_h)
         if not mix:
             return ""
         return (f'<p class="fl-head">{esc(head)}</p><p class="fl-follow">{esc(follow)}</p>'

@@ -74,6 +74,31 @@ def test_vama_listing():
     check("detail" not in got["2024-12"], "no detail attachment → none")
 
 
+def test_vama_listing_survives_a_new_title():
+    # 2026-11: "Sales report - November 2026", which the parser once skipped
+    # and reported as "not published yet" for weeks.
+    d = "/Data/upload/files/2026/BCBH/"
+    cover = d + "Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(ENG).pdf"
+    att = d + "Edit/VAMA%20sales%20report%20November%202026%20-%20%20Detail.pdf"
+
+    def page(title):
+        return (f'<a href="{cover}">{title}</a><a href="{cover}">Download</a>'
+                f'<a href="{att}">* VAMA sales report November 2026 - Detail.pdf</a><a href="{att}">Download</a>')
+    for title in ("Sales report - November 2026", "Sales report November, 2026", "Báo cáo bán hàng tháng 11"):
+        got = fv.vama_listing(page(title) + LISTING)
+        eq(sorted(got), ["2024-12", "2026-09", "2026-11"], f"{title}: periods")
+        check(got["2026-11"]["cover"].endswith("November%202026%20(ENG).pdf"), f"{title}: cover")
+        check(got["2026-11"]["detail"].endswith("November%202026%20-%20%20Detail.pdf"), f"{title}: detail")
+        check("September" in got["2026-09"]["detail"], "the older month keeps its own sheet")
+
+
+def test_overdue():
+    import datetime as dt
+    check(not fv.overdue("2026-11", dt.date(2026, 12, 17)), "the 17th is not overdue")
+    check(fv.overdue("2026-11", dt.date(2026, 12, 18)), "the 18th is")
+    check(not fv.overdue("2026-12", dt.date(2026, 12, 28)), "a running month never is")
+
+
 def test_cover_fixture():
     f = fv.parse_cover(fv.pdf_text((FIX / "vama-cover-2026-09.pdf").read_bytes()))
     eq(f["period"], "2026-09", "cover period")
@@ -290,6 +315,29 @@ def test_backlog_periods():
     eq(fv.backlog_periods({**comp, "2026-10": dict(done, period="2026-10")}, "2026-11"), [],
        "complete months are not retried")
     eq(fv.backlog_periods({}, "2021-02"), ["2021-01"], "never before FIRST_PERIOD")
+    full = {**comp, "2026-10": dict(done, period="2026-10")}
+    eq(fv.backlog_periods(full, "2026-11", stored={"2026-09"}), ["2026-10"],
+       "a month completed by hand or by the next release still gets its models")
+    eq(fv.backlog_periods(full, "2026-11", stored={"2026-09", "2026-10"}), [], "stored: nothing to do")
+
+
+def test_previous_month_filled_from_the_next_release():
+    """October 2026: thanhcong.vn answered the runner with a bot check for the
+    whole window; November's table carries October next to November."""
+    tc = fv.parse_tc(tc_table(TC_ROWS), "2026-09")
+    eq((tc["prev_total"], tc["prev_commercial"]), (2928, 995), "previous-month column of the totals")
+    prev = {"period": "2026-08", "vama_ti_pc": "1", "vama_members_pc": "1", "vama_members_hybrid": "1",
+            "vinfast": "1", "tc_total": "", "tc_commercial": ""}
+    check(fv.fill_previous_tc(prev, tc, "https://thanhcong.vn/sep.html"), "missing month filled")
+    eq((prev["tc_total"], prev["tc_commercial"], prev["src_tc"]), ("2928", "995", "https://thanhcong.vn/sep.html"),
+       "figures and where they came from")
+    check(fv.complete(prev), "and the month is complete")
+    check("TUCSON:607" in prev["hyundai_models"], "its models too")
+    own = dict(prev, tc_total="3000", tc_commercial="900", hyundai_models="X:1")
+    check(not fv.fill_previous_tc(own, tc, "u") and own["tc_total"] == "3000", "a stored figure is never replaced")
+    check(not fv.fill_previous_tc(None, tc, "u"), "no month before")
+    check(not fv.fill_previous_tc(dict(prev, tc_total="", hyundai_models=""), {"total": 5}, "u"),
+          "a release without a table fills nothing")
 
 # One fixed "today" clock for every backlog test in this group: the target
 # is the previous month (checked for 12.12.2026 -> 2026-11).

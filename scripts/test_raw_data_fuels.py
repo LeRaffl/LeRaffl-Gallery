@@ -18,7 +18,7 @@ raw = raw[:raw.rindex('})();')] + '''
     validateBreakdowns, completeSelection, combined,
     state:()=>S, setState:s=>Object.assign(S,s),
     setData:d=>{DATA=d;NAMES=Object.keys(d).sort();},
-    setView:(v,sum=null)=>{VIEW=v;SUM=sum;}};
+    setView:(v,sum=null)=>{VIEW=v;SUM=sum;}, setCharts:c=>{CHARTS=c;}, sheet, widthMonths};
 })();
 '''
 raw += html[html.index('  function ttmFromSeries(j)'):html.index('  function loadObs(countries)')]
@@ -33,10 +33,12 @@ class Classes{
  constructor(){this.s=new Set();} add(x){this.s.add(x);} remove(x){this.s.delete(x);}
  contains(x){return this.s.has(x);} toggle(x,on){if(on)this.add(x);else this.remove(x);}
 }
-const downloads=[],attached=new Set(),timers=[];let exportSvgs=[],imageOutcomes=[],nullCanvasBlob=false;
+const downloads=[],attached=new Set(),timers=[];let imageOutcomes=[],nullCanvasBlob=false;
 class ImageDouble{set src(_v){(imageOutcomes.shift() === false ? this.onerror : this.onload)();}}
+const svgOf=html=>({outerHTML:html.slice(html.indexOf('<svg'),html.indexOf('</svg>')+6),addEventListener(){},
+ getAttribute:()=>html.match(/viewBox="([^"]+)"/)[1]});
 class Element{
- constructor(){this.dataset={};this.classList=new Classes();this.children=[];this.clientWidth=600;
+ constructor(){this.dataset={};this.classList=new Classes();this.children=[];this.clientWidth=600;this.parentElement={hidden:false};
   this.style={};this.tip={innerHTML:'',classList:new Classes()};}
  set innerHTML(h){this.html=h;this.children=[];
   this.inputs=[...h.matchAll(/data-fuel="([^"]+)"/g)].map(m=>({dataset:{fuel:m[1]},checked:false,
@@ -44,7 +46,7 @@ class Element{
   this.hits=[...h.matchAll(/class="rd-hit" data-i="(\d+)"/g)].map(m=>({dataset:{i:m[1]},
    events:{},addEventListener(k,f){this.events[k]=f;}}));}
  get innerHTML(){return this.html||'';}
- querySelector(s){return s==='.rd-tip'?this.tip:null;}
+ querySelector(s){return s==='.rd-tip'?this.tip:s==='svg'&&/<svg/.test(this.html||'')?svgOf(this.html):null;}
  querySelectorAll(s){return s==='input[data-fuel]'?(this.inputs||[]):s==='.rd-hit'?(this.hits||[]):[];}
  appendChild(e){this.children.push(e);} addEventListener(){} setAttribute(k,v){this[k]=v;}
  focus(){} click(){this.attached=attached.has(this);downloads.push(this);} remove(){attached.delete(this);}
@@ -53,14 +55,14 @@ const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Elemen
 let exportedBlob=null,replacedURL='';
 const revoked=[];URL.createObjectURL=b=>{exportedBlob=b;return 'blob:test';};URL.revokeObjectURL=u=>{revoked.push(u);};
 const ctx={console,URL,URLSearchParams,Blob,Date,Math,Set,Map,BigInt,
- bevTr:en=>en,regionLabel:r=>r,
+ bevTr:en=>en,regionLabel:r=>r,SHARE_LINKS:{},
  tok:(_n,f)=>f,btoa:s=>Buffer.from(s,'binary').toString('base64'),unescape,encodeURIComponent,
  setTimeout:(f,ms)=>{timers.push(ms||0);f();return 0;},atob:s=>Buffer.from(s,'base64').toString('binary'),Uint8Array,clearTimeout:()=>{},
  location:{href:'https://example.test/index.html',hash:'#not-active'},
  history:{replaceState(_a,_b,u){replacedURL=u;}},window:{addEventListener(){}},
  Image:ImageDouble,
- document:{body:{appendChild(e){attached.add(e);}},getElementById:el,querySelectorAll:()=>exportSvgs,addEventListener(){},createElement:tag=>{
-  if(tag==='canvas')return {getContext:()=>({fillRect(){},drawImage(){}}),toBlob:f=>f(nullCanvasBlob?null:new Blob(['PNG fixture']))};
+ document:{body:{appendChild(e){attached.add(e);}},getElementById:el,querySelectorAll:()=>[],addEventListener(){},createElement:tag=>{
+  if(tag==='canvas')return {getContext:()=>({fillRect(){},drawImage(){},scale(){},fillText(){},measureText:()=>({width:40})}),toBlob:f=>f(nullCanvasBlob?null:new Blob(['PNG fixture']))};
   return new Element();}}};
 vm.createContext(ctx);vm.runInContext(SOURCE,ctx);const r=ctx.rawTest;
 const state={c:['A'],n:1,u:'abs',t:0,qr:false,ax:0,q:1,f:null};
@@ -127,6 +129,16 @@ test('a same-tab default share link clears previous shared axes, quality and tim
 test('URL deduplicates future keys and rejects invalid tokens',()=>{
  ctx.location.hash='#rawdata?c=A&f=EXTRA,EXTRA,%3Cscript%3E';r.readHash();assert.deepEqual(plain(r.state().f),['EXTRA']);
  ctx.location.hash='#rawdata?c=A&f=*';r.readHash();assert.equal(r.state().f,null);});
+test('a link with many countries survives a new country',()=>{
+ const names=['Albania','Brazil','Chile','Denmark','Estonia','France','Greece','Hungary','Italy','Japan','Kenya','Latvia',
+  'Malta','Norway','Oman','Peru','Qatar','Romania','Spain','Turkey','Ukraine','Vietnam'];
+ const data=l=>Object.fromEntries(l.map(n=>[n,series({BEV:1,ICE:9})]));
+ for(const some of [names.slice(3,13),names.filter(n=>n!=='Chile'&&n!=='Peru')]){
+  r.setData(data(names));r.setState({c:some});const h=r.stateHash();ctx.location.hash=h;
+  r.setData(data(names.concat('Austria','Iceland')));r.readHash();
+  const extra=/c=n[.]/.test(h)?['Austria','Iceland']:[];   // "all but these" takes new ones in
+  assert.deepEqual(plain(r.state().c).sort(),some.concat(extra).sort());}
+ reset();});
 test('browser hash writer matches QR serializer',()=>{
  r.setState({f:['BEV']});ctx.location.hash='#rawdata';r.writeHash();
  assert.equal(replacedURL,'https://example.test/index.html'+r.stateHash());assert(r.shareURL().endsWith(r.stateHash()));});
@@ -268,22 +280,55 @@ test('time cutoff with an excluded member cannot crash on an empty combined list
  const data={A:late(24012),B:late(24013),C:series({BEV:10,ICE:990},1000,{m:[24008,24009,24014]})};
  reset(data);r.setState({c:['A','B','C'],t:1});r.render();assert.doesNotMatch(el('rdFoot').innerHTML,/undefined/);
 });
-function svgFixture(){return {outerHTML:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330"></svg>',getAttribute:()=> '0 0 600 330'};}
+const chart=(more={})=>({title:'fixture',sub:'registrations',list:[bar],compact:false,step:1,dom:[23999.5,24000],ymax:0,qr:null,...more});
+test('controls about several countries show for several countries only',()=>{
+ const s=()=>series({BEV:[1]},1,{m:[24011],g:[1],t:[1]});
+ for(const [data,hidden] of [[{A:s()},true],[{A:s(),B:s()},false]]){
+  reset(data);r.setState({c:Object.keys(data)});r.render();
+  assert.deepEqual(plain(['rdQual','rdAx'].map(id=>el(id).parentElement.hidden)),[hidden,hidden]);}
+});
+test('the picture has a fixed format for any number of charts',()=>{
+ const off=(sh,want)=>Math.abs(sh.w/sh.h/want-1);
+ for(const [phone,want] of [[false,16/9],[true,4/5]]){
+  assert(off(r.sheet([chart()],phone),want)<.01);
+  for(const n of [2,3,6,12]){
+   const sh=r.sheet([chart({sum:true}),...Array.from({length:n},()=>chart())],phone);
+   assert(off(sh,want)<.35,`${n} charts, phone ${phone}: ${sh.w}x${sh.h}`);assert.equal(sh.cells.length,n+1);
+   assert(sh.cells.every(c=>c.x>=0&&c.x+c.w<=sh.w&&c.y+c.h<=sh.h-sh.foot),`${n} charts stay inside`);}
+ }
+ const all=r.sheet(Array.from({length:61},()=>chart({compact:true})),false);assert(all.h<all.w,'61 charts are no strip');
+});
+test('where a yearly figure gives way to months, the window takes its share',()=>{
+ // 2000 as one yearly figure (1200, 10 % BEV), then twelve months of 200 (50 % BEV).
+ const m=[24011,...Array.from({length:12},(_,i)=>24012+i)],one=(y,n)=>[y,...Array(12).fill(n)];
+ const s=series({},0,{m,g:one(12,1),t:one(1200,200),b:{BEV:one(120,100),ICE:one(1080,100)}});
+ reset({A:s});r.setState({n:12});const l=r.bars('A',12,r.plan(['A']));
+ assert.deepEqual(plain(l.map(b=>b.to)),m);
+ assert.deepEqual(plain(l.map(b=>!!b.est)),[false,...Array(11).fill(true),false]);
+ const mid=l.find(b=>b.to===24017);assert.equal(mid.tot,600+6*200);assert.equal(mid.v.BEV,60+600);
+ assert.equal(r.widthMonths(l,0,1),12);assert.equal(r.widthMonths(l,1,1),1);
+ assert.match(draw(l).innerHTML,/opacity="[.]55"/);
+ r.setView([{c:'A',l}]);const csv=r.csvText().split('\n');
+ assert.match(csv[0],/,TOTAL,PARTLY_AVERAGED$/);assert.match(csv[1],/,1200,0$/);assert.match(csv[2],/,1300,1$/);
+ // A month missing from the CSV is no average: the window stays empty.
+ const gap=series({},0,{m:[24011,24013,24014],g:[12,1,1],t:[1200,200,200],b:{BEV:[120,100,100],ICE:[1080,100,100]}});
+ reset({A:gap});assert.deepEqual(plain(r.bars('A',12,r.plan(['A'])).map(b=>b.to)),[24011]);
+});
 test('PNG export is all-or-nothing when an SVG fails, regardless of load order',()=>{
  for(const outcomes of [[false,true],[true,false]]){
-  reset();exportSvgs=[svgFixture(),svgFixture()];imageOutcomes=[...outcomes];const before=downloads.length;
+  reset();r.setCharts([chart(),chart()]);imageOutcomes=[...outcomes];const before=downloads.length;
   r.downloadPNG();assert.equal(downloads.length,before);assert.match(el('rdFoot').textContent,/PNG export failed/);
  }
- exportSvgs=[];
+ r.setCharts([]);
 });
 test('PNG canvas failure is visible and never downloads a null/partial image',()=>{
- exportSvgs=[svgFixture()];imageOutcomes=[true];nullCanvasBlob=true;const before=downloads.length;
+ r.setCharts([chart()]);imageOutcomes=[true];nullCanvasBlob=true;const before=downloads.length;
  r.downloadPNG();assert.equal(downloads.length,before);assert.match(el('rdFoot').textContent,/PNG export failed/);
- nullCanvasBlob=false;exportSvgs=[];
+ nullCanvasBlob=false;r.setCharts([]);
 });
 test('successful PNG export still downloads the filtered SVG composite',()=>{
- exportSvgs=[svgFixture()];imageOutcomes=[true];const before=downloads.length;timers.length=0;r.downloadPNG();
- assert.equal(downloads.length,before+1);assert.match(downloads.at(-1).download,/rawdata_.*\.png$/);exportSvgs=[];
+ r.setCharts([chart()]);imageOutcomes=[true];const before=downloads.length;timers.length=0;r.downloadPNG();
+ assert.equal(downloads.length,before+1);assert.match(downloads.at(-1).download,/rawdata_.*\.png$/);r.setCharts([]);
  // Mobile: the <a> is in the document when clicked (iOS / Firefox ignore a
  // detached one) and the blob: URL is revoked late, not at 0 ms, because
  // iOS Safari / Android Chrome read it after click() returns.

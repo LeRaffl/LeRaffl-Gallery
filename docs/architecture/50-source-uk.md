@@ -25,6 +25,7 @@ variants:
 variant_notes:
   Whole: New car registrations in the UK as SMMT counts them (passenger cars, EU M1), every brand, private, fleet and business buyers together.
 hev_split: true
+hev_full: true
 hev_note: SMMT publishes BEV, PHEV, HEV (full hybrids), petrol and diesel. Mild hybrids are not a row of their own — SMMT counts them with petrol or diesel (some tables say "ALL PETROL" / "ALL DIESEL"), so they sit in PETROL and DIESEL here. Range extenders are in PHEV.
 backfill: hand-transcribed from SMMT's releases from 2015-01; automated from the October 2026 release on (September 2026 data). The fetcher reproduces every month from 2024-11 to 2026-09 exactly.
 scope_note: New car registrations compiled by SMMT from DVLA data — every new passenger car registered in the UK in the month, all brands. Light commercial vehicles are a separate SMMT release and not included.

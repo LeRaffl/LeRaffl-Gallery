@@ -256,13 +256,13 @@ plot_timer <- function(fit, meta) {
 }
 
 # ── Estimated monthly points (time_interval "monthly_est") ──────────────────
-# A monthly row whose values are partly spread from an annual figure keeps its
+# A monthly row whose values are partly spread from a year or quarter keeps its
 # normal colour but is drawn HOLLOW — the same "hollow = provisional" reading
 # the gallery already uses for provisional tags (docs/architecture/61). The
 # legend gets one extra entry, and only when such points exist. Without any
 # estimated row this returns exactly the single geom_point it replaces, so
 # every other chart is unchanged.
-ESTIMATED_POINT_LABEL <- "Monthly (estimated from annual data)"
+ESTIMATED_POINT_LABEL <- "Monthly (partly estimated)"
 
 estimated_point_layers <- function(data, mapping, size, hollow_shape = 21) {
   est <- if ("estimated" %in% names(data)) data$estimated %in% TRUE else rep(FALSE, nrow(data))

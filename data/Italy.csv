@@ -1,29 +1,29 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2015-01,quarterly,Whole,unrae.it,143.0,1877.524297,290.4757028,,,,132506.0,
-2015-02,quarterly,Whole,unrae.it,115.0,1650.627911,255.3720892,,,,135559.0,
-2015-03,quarterly,Whole,unrae.it,327.0,2114.812885,327.1871154,,,,162369.0,
-2015-04,quarterly,Whole,unrae.it,91.0,1744.157719,269.8422811,,,,149054.0,
-2015-05,quarterly,Whole,unrae.it,92.0,1871.46218,289.53782,,,,147087.0,
-2015-06,quarterly,Whole,unrae.it,151.0,2003.962742,310.0372584,,,,147029.0,
-2015-07,quarterly,Whole,unrae.it,90.0,1444.515926,223.4840739,,,,132255.0,
-2015-08,quarterly,Whole,unrae.it,43.0,722.2579631,111.7420369,,,,59556.0,
-2015-09,quarterly,Whole,unrae.it,80.0,2275.891999,352.1080013,,,,131052.0,
-2015-10,quarterly,Whole,unrae.it,90.0,2098.358567,324.6414335,,,,134008.0,
-2015-11,quarterly,Whole,unrae.it,88.0,2120.875002,328.1249982,,,,135258.0,
-2015-12,quarterly,Whole,unrae.it,115.0,2052.459679,317.5403208,,,,112068.0,
-2016-01,quarterly,Whole,unrae.it,115.0,2866.515417,443.4845831,,,,157594.0,
-2016-02,quarterly,Whole,unrae.it,93.0,3104.670021,480.329979,,,,174778.0,
-2016-03,quarterly,Whole,unrae.it,199.0,2902.88812,449.1118799,,,,192940.0,
-2016-04,quarterly,Whole,unrae.it,96.0,2632.690897,407.3091035,,,,169897.0,
-2016-05,quarterly,Whole,unrae.it,93.0,3161.827126,489.172874,,,,190008.0,
-2016-06,quarterly,Whole,unrae.it,84.0,2714.962487,420.037513,,,,167209.0,
-2016-07,quarterly,Whole,unrae.it,71.0,2352.967489,364.0325113,,,,138627.0,
-2016-08,quarterly,Whole,unrae.it,48.0,1345.790017,208.2099825,,,,72686.0,
-2016-09,quarterly,Whole,unrae.it,144.0,3468.397053,536.6029472,,,,156214.0,
-2016-10,quarterly,Whole,unrae.it,146.0,3022.398431,467.6015695,,,,149426.0,
-2016-11,quarterly,Whole,unrae.it,108.0,3073.493418,475.5065817,,,,149658.0,
-2016-12,quarterly,Whole,unrae.it,196.0,3070.895368,475.1046319,,,,128961.0,
-2017-01,monthly,Whole,unrae.it,188.0,4100.589275,634.4107253,,,,173232.0,
+2015-01,quarterly,Whole,unrae.it,143.0,39.0,2129.0,,,,132506.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-02,quarterly,Whole,unrae.it,115.0,34.0,1872.0,,,,135559.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-03,quarterly,Whole,unrae.it,327.0,44.0,2398.0,,,,162369.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-04,quarterly,Whole,unrae.it,91.0,64.0,1950.0,,,,149054.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-05,quarterly,Whole,unrae.it,92.0,69.0,2092.0,,,,147087.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-06,quarterly,Whole,unrae.it,151.0,74.0,2240.0,,,,147029.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-07,quarterly,Whole,unrae.it,90.0,53.0,1615.0,,,,132255.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-08,quarterly,Whole,unrae.it,43.0,26.0,808.0,,,,59556.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-09,quarterly,Whole,unrae.it,80.0,84.0,2544.0,,,,131052.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-10,quarterly,Whole,unrae.it,90.0,79.0,2344.0,,,,134008.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
+2015-11,quarterly,Whole,unrae.it,88.0,79.0,2370.0,,,,135258.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
+2015-12,quarterly,Whole,unrae.it,115.0,77.0,2293.0,,,,112068.0,PHEV/HEV: the month's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
+2016-01,quarterly,Whole,unrae.it,115.0,135.0,3175.0,,,,157594.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q1 counts (reference/acea_quarterly_columns.csv)
+2016-02,quarterly,Whole,unrae.it,93.0,145.0,3440.0,,,,174778.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q1 counts (reference/acea_quarterly_columns.csv)
+2016-03,quarterly,Whole,unrae.it,199.0,136.0,3216.0,,,,192940.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q1 counts (reference/acea_quarterly_columns.csv)
+2016-04,quarterly,Whole,unrae.it,96.0,101.0,2939.0,,,,169897.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q2 counts (reference/acea_quarterly_columns.csv)
+2016-05,quarterly,Whole,unrae.it,93.0,121.0,3530.0,,,,190008.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q2 counts (reference/acea_quarterly_columns.csv)
+2016-06,quarterly,Whole,unrae.it,84.0,105.0,3030.0,,,,167209.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q2 counts (reference/acea_quarterly_columns.csv)
+2016-07,quarterly,Whole,unrae.it,71.0,96.0,2621.0,,,,138627.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q3 counts (reference/acea_quarterly_columns.csv)
+2016-08,quarterly,Whole,unrae.it,48.0,54.0,1500.0,,,,72686.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q3 counts (reference/acea_quarterly_columns.csv)
+2016-09,quarterly,Whole,unrae.it,144.0,141.0,3864.0,,,,156214.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q3 counts (reference/acea_quarterly_columns.csv)
+2016-10,quarterly,Whole,unrae.it,146.0,95.0,3395.0,,,,149426.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q4 counts (reference/acea_quarterly_columns.csv)
+2016-11,quarterly,Whole,unrae.it,108.0,96.0,3453.0,,,,149658.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q4 counts (reference/acea_quarterly_columns.csv)
+2016-12,quarterly,Whole,unrae.it,196.0,97.0,3449.0,,,,128961.0,PHEV/HEV: the month's hybrids split by ACEA's 2016-Q4 counts (reference/acea_quarterly_columns.csv)
+2017-01,monthly,Whole,unrae.it,188.0,158.0,4577.0,,,,173232.0,PHEV/HEV: the month's hybrids split by ACEA's 2017-Q1 counts (reference/acea_quarterly_columns.csv)
 2017-02,monthly,Whole,unrae.it,120.0,148.0,5270.0,61809.0,104091.0,14293.0,185731.0,
 2017-03,monthly,Whole,unrae.it,229.0,174.0,5676.0,75864.0,128530.0,17402.0,227875.0,
 2017-04,monthly,Whole,unrae.it,124.0,160.0,4559.0,50780.0,94436.0,11723.0,161782.0,

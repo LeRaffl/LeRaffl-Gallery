@@ -1,7 +1,402 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-27",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The gallery now loads older charts from the repository, and all of them stay viewable.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Charts tab now fills the page with a grid of charts.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Builder and Compare now redraw as soon as a choice changes.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Group lines in Builder and Compare now end with the last month that at least 10% of the market has reported.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Group lines for vans, trucks and buses no longer jump between quarters or drop to zero in 2021 and 2022.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Fleet tab now shows its chart first and redraws on every change.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Charts in Builder, Compare and Fleet can now be shared as a link that opens the same view.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Raw Data links with many countries now keep showing the same countries.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Charts can now be read with a finger and no longer hold up scrolling on a phone.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Chart downloads now come in 16:9, or 4:5 from a phone, and open the share sheet on iPhone.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Raw Data no longer shows gaps where yearly or quarterly figures give way to months.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Singapore now has all months of 2019, complete figures for 2020 and counted electric cars before July 2022.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Past figures were corrected in 21 more countries, among them the Netherlands, Türkiye, Romania and Italy.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Ukraine can be read again, now through November 2026.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Vietnam now runs through November 2026 and follows VinFast's quarterly deliveries where monthly figures are missing.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Country pages now say \"Hybrid\" instead of \"Full hybrid\" where the source also counts mild hybrids.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The monthly shares on the source pages now show their decimal again.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Searching in a country list now keeps the countries already chosen.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Countries can now be found by their German names.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Shared links now show a preview card with the country's latest share.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "A tap on any country now opens a card with its share, rank, curve and links.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Countries and pages can now be searched from every tab.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Compare now shows its countries as coloured chips and adds more through the search.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:51Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The rankings now fit a phone screen without scrolling sideways.",
+   "title": "Lighter site, clearer Charts, Builder and Fleet tabs, link previews",
+   "pr": 610,
+   "prs": [
+    610
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:50Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Romania",
+   "flag": "🇷🇴",
+   "slug": "romania",
+   "headline": "Q4 2025 data",
+   "detail": "Buses · 62 earlier periods revised",
+   "variants": [
+    "Buses"
+   ],
+   "source": "",
+   "commit": "2a3c61a91fc3",
+   "pr": 610
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:50Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Singapore",
+   "flag": "🇸🇬",
+   "slug": "singapore",
+   "headline": "Dec 2019 data",
+   "detail": "Cars · history back to Feb 2019 · 67 earlier periods revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "2a3c61a91fc3",
+   "pr": 610
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:50Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Ukraine",
+   "flag": "🇺🇦",
+   "slug": "ukraine",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Private, Industry, Used, Vans · history back to Sep 2026 · 35 earlier periods revised",
+   "variants": [
+    "Whole",
+    "Private",
+    "Industry",
+    "Used",
+    "Vans"
+   ],
+   "source": "",
+   "commit": "2a3c61a91fc3",
+   "pr": 610
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T18:47:50Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Vietnam",
+   "flag": "🇻🇳",
+   "slug": "vietnam",
+   "headline": "Nov 2026 data",
+   "detail": "Cars · 13 earlier periods revised",
+   "variants": [
+    "Whole"
+   ],
+   "source": "",
+   "commit": "2a3c61a91fc3",
+   "pr": 610
+  },
+  {
+   "date": "2026-12-25",
+   "time": "2026-12-25T15:48:07Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Chile",
+   "flag": "🇨🇱",
+   "slug": "chile",
+   "headline": "Nov 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "ANAC",
+   "commit": "4e25ce24d798"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "2026-12-25T11:48:59Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Thailand",
+   "flag": "🇹🇭",
+   "slug": "thailand",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Trucks, Buses, 3-Wheelers",
+   "variants": [
+    "Whole",
+    "HDV",
+    "Buses",
+    "3-Wheelers"
+   ],
+   "source": "aiu.thaiauto.or.th (veh_reg_fuel)",
+   "commit": "f18624f31fcc"
+  },
   {
    "date": "2026-12-25",
    "time": "2026-12-25T00:34:25Z",
@@ -707,449 +1102,6 @@
    "prs": [
     583
    ]
-  },
-  {
-   "date": "2026-12-15",
-   "time": "2026-12-15T21:59:15Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Türkiye fetch no longer stops on a one-digit misread of last year's total.",
-   "title": "fix: tolerate a one-digit OCR misread of the prev-year Toplam in Türkiye",
-   "pr": 582,
-   "prs": [
-    582
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "time": "2026-12-15T20:55:37Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Taiwan",
-   "flag": "🇹🇼",
-   "slug": "taiwan",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "THB register via MOTC statistics",
-   "commit": "a53e002f9ae1"
-  },
-  {
-   "date": "2026-12-15",
-   "time": "2026-12-15T08:59:27Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Greece",
-   "flag": "🇬🇷",
-   "slug": "greece",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "SEAA",
-   "commit": "cc3a5de69fee"
-  },
-  {
-   "date": "2026-12-14",
-   "time": "2026-12-14T17:04:28Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Malaysia",
-   "flag": "🇲🇾",
-   "slug": "malaysia",
-   "headline": "Nov 2026 data",
-   "detail": "Cars · 22 earlier periods revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "data.gov.my",
-   "commit": "682b9330cafa"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T20:12:09Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Sources, data freshness and the release calendar are now one view.",
-   "title": "feat(sources): one Sources view for sources, freshness and release calendar",
-   "pr": 560,
-   "prs": [
-    560
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:42:43Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Indonesia fetcher now shows the new GAIKINDO layout in its log when it cannot read it.",
-   "title": "fix(indonesia): print title-like rows when no sheet titles are found (diagnostic, Dec 2026 layout)",
-   "pr": 564,
-   "prs": [
-    564
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:42:40Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Added quarterly and monthly fleet stock for Germany, Denmark, Austria and Finland.",
-   "title": "feat(fleet): sub-annual passenger-car stock for DE, DK, AT, FI",
-   "pr": 559,
-   "prs": [
-    559
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:28:38Z",
-   "type": "data",
-   "kind": "data",
-   "country": "South Africa",
-   "flag": "🇿🇦",
-   "slug": "south_africa",
-   "headline": "Q3 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "naamsa quarterly review",
-   "commit": "02796eca3205"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:26:19Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Latvia",
-   "flag": "🇱🇻",
-   "slug": "latvia",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Private, Industry, Used, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "CSDD",
-   "commit": "88ec3e10374c"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:26:16Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "South Africa's naamsa data can be read again and now shows Q3 2026.",
-   "title": "fix(south-africa): read the Q3-2026 review (broken ToUnicode) and fail loudly on unparsed new quarters",
-   "pr": 571,
-   "prs": [
-    571
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:25:24Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Estonia",
-   "flag": "🇪🇪",
-   "slug": "estonia",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Private, Industry, Used, Vans, Trucks, Buses · history back to Oct 2026",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Used",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "Transpordiamet",
-   "commit": "2346aa6050ea"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:23:24Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Netherlands brand tables now count new cars the same way as the chart's source.",
-   "title": "fix(netherlands): align brand-table scope with Swing (same-day admission, keep exports)",
-   "pr": 574,
-   "prs": [
-    574
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:23:21Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "The Vietnam fetcher now retries months that are still incomplete.",
-   "title": "fix(vietnam): retry incomplete earlier months and find TC Group releases via the RSS feed",
-   "pr": 573,
-   "prs": [
-    573
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:23:18Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Colombia's source page now shows the top brands and models of electric and hybrid cars.",
-   "title": "feat(colombia): brand/model tables from the FENALCO/ANDI EV & hybrid bulletin",
-   "pr": 572,
-   "prs": [
-    572
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:22:59Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Latvia source can be read again.",
-   "title": "fix(latvia): accept a custom Pydio link label as the public link id",
-   "pr": 565,
-   "prs": [
-    565
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:22:56Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Estonia source can be read again.",
-   "title": "fix(estonia): accept the renamed count column \"Arv (esmaregistreerimise hetkeseisuga)\"",
-   "pr": 563,
-   "prs": [
-    563
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:08:03Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Uruguay",
-   "flag": "🇺🇾",
-   "slug": "uruguay",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks, Buses",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV",
-    "Buses"
-   ],
-   "source": "ACAU",
-   "commit": "4dd0ca855723"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T19:06:18Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Uruguay source can be read again.",
-   "title": "fix(uruguay): find the Compilado title on the AUTOS sheet only",
-   "pr": 562,
-   "prs": [
-    562
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:58:14Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Türkiye's 2016–2018 totals now match TÜİK's car registrations.",
-   "title": "fix(data): Türkiye 2016–2018 TOTAL to TÜİK otomobil registrations",
-   "pr": 577,
-   "prs": [
-    577
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:58:01Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Corrected Germany's July 2012 total and its 2014 BEV count.",
-   "title": "fix(data): Germany 2012-07 TOTAL and 2014 BEV verified against KBA",
-   "pr": 576,
-   "prs": [
-    576
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:52:50Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Corrected Singapore's December 2022 figures.",
-   "title": "fix(singapore): replace 2022-12 row with verified LTA data.gov.sg figures",
-   "pr": 568,
-   "prs": [
-    568
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:46:05Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Downloads now work reliably on phones, and social cards get a Download PNG button.",
-   "title": "fix(downloads): reliable mobile downloads + Download PNG on social cards",
-   "pr": 579,
-   "prs": [
-    579
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:33:42Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "Corrected two Japan months from late 2025.",
-   "title": "fix(japan): restore 2025-11 FCV in OTHERS and fix 2025-12 HEV typo",
-   "pr": 567,
-   "prs": [
-    567
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T18:33:36Z",
-   "type": "site",
-   "kind": "site",
-   "headline": "New Canada quarters now carry their StatCan source note.",
-   "title": "fix(canada): stamp the StatCan source note on new quarters",
-   "pr": 566,
-   "prs": [
-    566,
-    569
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T07:43:44Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Argentina",
-   "flag": "🇦🇷",
-   "slug": "argentina",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Private, Industry, Pickups · 4 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Pickups"
-   ],
-   "source": "DNRPA",
-   "commit": "fb3e3a21d087"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "2026-12-12T04:38:06Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Greece",
-   "flag": "🇬🇷",
-   "slug": "greece",
-   "headline": "Nov 2026 data",
-   "detail": "Cars",
-   "variants": [
-    "Whole"
-   ],
-   "source": "SEAA",
-   "commit": "422cb623bf63"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "2026-12-10T23:44:30Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Albania",
-   "flag": "🇦🇱",
-   "slug": "albania",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Trucks, Buses, Two-wheelers",
-   "variants": [
-    "Whole",
-    "HDV",
-    "Buses",
-    "2-Wheelers"
-   ],
-   "source": "dpshtrr.al",
-   "commit": "d03f9bbfecf6"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "2026-12-10T12:27:12Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Austria",
-   "flag": "🇦🇹",
-   "slug": "austria",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "Statistik Austria (DE2/DE3/GE2)",
-   "commit": "00865c09f872"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "2026-12-10T08:03:00Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Private, Industry, Vans, Trucks · 6 earlier periods revised",
-   "variants": [
-    "Whole",
-    "Private",
-    "Industry",
-    "Vans",
-    "HDV"
-   ],
-   "source": "api.statbank.dk (BIL53)",
-   "commit": "64b25dbfb379"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "2026-12-09T21:43:19Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Luxembourg",
-   "flag": "🇱🇺",
-   "slug": "luxembourg",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans, Trucks",
-   "variants": [
-    "Whole",
-    "Vans",
-    "HDV"
-   ],
-   "source": "lustat.statec.lu",
-   "commit": "5bdcc59f6657"
   }
  ]
 }
