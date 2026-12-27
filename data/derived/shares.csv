@@ -65,7 +65,7 @@ Spain,ES,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,2,0.031963,2026-11,
 Albania,AL,2-Wheelers,2-wheelers,New 2-Wheelers,New 2-Wheelers,3,0.010553,2024-12,Dec 2024,true,0.000185,-0.005549,true,first registrations including imported used vehicles — not new-vehicle sales; no new/used split is published,false,,DPSHTRR — Albanian General Directorate of Road Transport Services
 Nepal,NP,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,1,0.817117,2026-12,Dec 2026,false,0.011801,0.035679,false,,false,,"Department of Customs, ASYCUDA World customs records"
 Thailand,TH,3-Wheelers,3-wheelers,New 3-Wheelers,New 3-Wheelers,2,0.351145,2026-11,Nov 2026,true,0.031145,0.043453,false,,false,,Thailand Automotive Institute (thaiauto)
-Romania,RO,Buses,buses,New Buses,New Buses,1,0.730458,2025-08,Aug 2025,true,,,false,,false,,"National registrations, aggregated by ACEA"
+Romania,RO,Buses,buses,New Buses,New Buses,1,0.812665,2026-08,Aug 2026,false,,0.082207,false,,false,,"National registrations, aggregated by ACEA"
 Taiwan,TW,Buses,buses,New Buses,New Buses,2,0.620676,2026-11,Nov 2026,false,-0.016073,0.231723,false,,false,,"The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC)"
 Norway,NO,Buses,buses,New Buses,New Buses,3,0.582168,2025-08,Aug 2025,true,,0.135627,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
 Switzerland,CH,Buses,buses,New Buses,New Buses,4,0.514963,2026-11,Nov 2026,false,0.013067,0.061062,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"

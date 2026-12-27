@@ -5959,9 +5959,10 @@ const VIEW_START_YEAR = 2015;
       <p class="rd-foot" id="rdCsvHint" data-de="CSV: die gewählten Antriebe als absolute Zahlen für volle beobachtete Zeitfenster, keine Anteile oder Mittelwerte grober Zeitfenster. TOTAL ist ungefiltert.">CSV: selected bands as absolute counts for full observed windows, not shares or coarse-window averages. TOTAL is unfiltered.</p>
     </div>
 
-    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)" data-de-html="<b>Was die Bänder bedeuten.</b> <b>BEV</b> ist rein elektrisch, <b>PHEV</b> Plug-in-Hybrid, <b>HEV</b> ein Vollhybrid ohne Stecker. <b>Hybrid</b> ist ein gemeinsamer Topf, wenn die Quelle die beiden nicht trennt, <b>ICE</b> ein Verbrenner, den die Quelle nicht nach Benzin und Diesel aufteilt, <b>Other</b> eine Kategorie, die die Quelle zwar meldet, aber nicht benennt (LPG, CNG, Brennstoffzelle). Weist eine Quelle eine Kategorie erst ab einem bestimmten Zeitpunkt getrennt aus, wird das spätere Band wieder dort eingerechnet, wo es vorher gezählt wurde. Sonst zeigt das Diagramm einen Absturz, der nur eine geänderte Definition ist und keine Marktbewegung. Wählst du ein zweites Land dazu, werden beide auf das zusammengelegt, was beide liefern können; die Fußnote sagt, was zusammengelegt wurde. Ein Zeitraum erscheint nur, wenn das Fenster ein ganzes Vielfaches der gröbsten Beobachtung darin ist. Eine Strecke mit Quartalszahlen taucht also bei T3M, T6M und T12M auf, aber nicht bei T1M. Was zurückgehalten wird und warum: <a href='https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/35b-raw-data-quality-todo.md'>die Checkliste zur Datenqualität</a> (auf Englisch).">
+    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)" data-de-html="<b>Was die Bänder bedeuten.</b> <b>BEV</b> ist rein elektrisch, <b>PHEV</b> Plug-in-Hybrid, <b>HEV</b> ein Hybrid ohne Stecker (in den meisten europäischen Quellen Voll- und Mildhybride zusammen). <b>Hybrid</b> ist ein gemeinsamer Topf, wenn die Quelle die beiden nicht trennt, <b>ICE</b> ein Verbrenner, den die Quelle nicht nach Benzin und Diesel aufteilt, <b>Other</b> eine Kategorie, die die Quelle zwar meldet, aber nicht benennt (LPG, CNG, Brennstoffzelle). Weist eine Quelle eine Kategorie erst ab einem bestimmten Zeitpunkt getrennt aus, wird das spätere Band wieder dort eingerechnet, wo es vorher gezählt wurde. Sonst zeigt das Diagramm einen Absturz, der nur eine geänderte Definition ist und keine Marktbewegung. Wählst du ein zweites Land dazu, werden beide auf das zusammengelegt, was beide liefern können; die Fußnote sagt, was zusammengelegt wurde. Ein Zeitraum erscheint nur, wenn das Fenster ein ganzes Vielfaches der gröbsten Beobachtung darin ist. Eine Strecke mit Quartalszahlen taucht also bei T3M, T6M und T12M auf, aber nicht bei T1M. Was zurückgehalten wird und warum: <a href='https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/35b-raw-data-quality-todo.md'>die Checkliste zur Datenqualität</a> (auf Englisch).">
       <b>What the bands mean.</b> <b>BEV</b> is battery-electric; <b>PHEV</b> plug-in hybrid;
-      <b>HEV</b> a full hybrid that does not plug in; <b>Hybrid</b> a combined bucket where the
+      <b>HEV</b> a hybrid that does not plug in (most European sources count full and mild
+      hybrids together); <b>Hybrid</b> a combined bucket where the
       source does not separate those two; <b>ICE</b> combustion that the source does not split into
       petrol and diesel; <b>Other</b> a category the source reports but does not name (LPG, CNG,
       fuel-cell). Where a source only started splitting a category out partway through, the later
@@ -10648,7 +10649,7 @@ const ABBR_GLOSSARY_DE = {
   BEV:   'Batterieelektrisches Auto \u2014 fährt nur mit seiner Batterie',
   PHEV:  'Plug-in-Hybrid \u2014 Verbrenner plus eine Batterie, die du an der Steckdose laden kannst',
   EREV:  'Elektroauto mit Range Extender \u2014 fährt elektrisch, ein kleiner Motor lädt nur die Batterie nach',
-  HEV:   'Hybrid (Vollhybrid) \u2014 Motor plus kleine Batterie, die sich nicht einstecken lässt',
+  HEV:   'Hybrid ohne Stecker \u2014 Motor plus kleine Batterie; die meisten europäischen Quellen zählen Mildhybride mit',
   MHEV:  'Mildhybrid \u2014 ein Verbrenner mit etwas elektrischer Unterstützung; rein elektrisch fahren kann er nicht',
   FCEV:  'Brennstoffzellen-Auto \u2014 fährt mit Wasserstoff',
   ICE:   'Verbrennungsmotor \u2014 Benziner, Diesel und andere Autos, die Kraftstoff verbrennen',
@@ -10664,7 +10665,7 @@ const ABBR_GLOSSARY_EN = {
   BEV:   'Battery electric vehicle \u2014 runs on its battery only',
   PHEV:  'Plug-in hybrid \u2014 a combustion engine plus a battery you can charge from a socket',
   EREV:  'Extended-range electric vehicle \u2014 driven electrically, with a small engine that only recharges the battery',
-  HEV:   'Hybrid (full hybrid) \u2014 engine plus a small battery that cannot be plugged in',
+  HEV:   'Hybrid without a plug \u2014 engine plus a small battery; most European sources include mild hybrids',
   MHEV:  'Mild hybrid \u2014 a combustion car with a small electric assist; it cannot drive electrically',
   FCEV:  'Fuel-cell electric vehicle \u2014 runs on hydrogen',
   ICE:   'Internal combustion engine \u2014 petrol, diesel and other fuel-burning cars',

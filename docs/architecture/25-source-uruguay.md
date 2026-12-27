@@ -19,6 +19,7 @@ variant_notes:
   HDV: CAMIONES worksheet.
   Buses: OMNIBUS worksheet.
 hev_split: true
+hev_full: true
 backfill: pre-2026 Whole retained; commercial variants start 2026-01
 scope_note: Whole = AUTOS + SUV; Vans (UTILITARIO), HDV (CAMIONES) and Buses (OMNIBUS) are separate variants.
 caveats:

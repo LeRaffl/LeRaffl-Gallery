@@ -30,7 +30,8 @@ caveats:
 - "A month that only APIA has published is provisional: total, BEV, PHEV and HEV are counts, diesel comes from a share with one decimal, and petrol and LPG are split like the three months before, because APIA gives them as one figure. ACEA's release replaces them about two weeks later."
 - "In November 2026 APIA moved about 1,060 plug-in cars of the months before to the full hybrids without saying which months. The months January to October 2026 therefore still hold those cars as PHEV (8% of their plug-ins). They are corrected when APIA prints the same months again in 2027."
 - "2010 and 2011 have a total only: the older fuel figures counted used imports. 2012 has one figure for electric and hybrid cars together, so its BEV share is unknown. Until 2017 plug-ins are inside HEV."
-- Vans, HDV and Buses come from ACEA's quarterly commercial-vehicle report.
+- "HEV holds full and mild hybrids, as for every country ACEA supplies. In January to November 2026 about half of them were mild (APIA: 28,028 full, 27,903 mild)."
+- "Vans, HDV and Buses come from ACEA's quarterly commercial-vehicle report. Buses are those over 3.5 t; smaller minibuses are in Vans, where they were more than half of the electric vehicles in 2025. The electric figure there is battery-electric and plug-in together."
 processing:
 - title: Find the release
   text:
@@ -84,6 +85,43 @@ releases start in 2023.
 If APIA has no figure when ACEA publishes, the plug-in share of the three months
 before is used and the note starts with `PHEV estimated:`. The next APIA run
 replaces it. Posts give one "Hybrid" figure while the newest row says so.
+
+### Does it fit the gallery's definitions?
+
+| Column / series | Holds | Definition ([09](09-glossary.md)) |
+|---|---|---|
+| `Whole` | new cars, EU M1, as the register files them. APIA moves about 1 % of them to the commercial vehicles because of their use; ACEA does not | fits; the provisional month is about 1 % low |
+| `BEV` | battery-electric cars | fits |
+| `PHEV` | plug-in hybrids incl. range extenders (REEV, 404 in November 2026) | fits (EREV counts with PHEV) |
+| `HEV` | full **and** mild hybrids | as for every ACEA country; the glossary counts mild hybrids as combustion. No effect on the BEV, PHEV and ICE curves, where all of HEV is combustion |
+| `PETROL`, `DIESEL` | without hybrids | fits |
+| `OTHERS` | nearly all LPG, plus fuel cells and unknown | fits |
+| `Vans` | N1 up to 3.5 t, incl. minibuses up to 3.5 t | the minibuses would be M2; ACEA does not separate them |
+| `HDV` | lorries over 3.5 t, N2 + N3 | fits |
+| `Buses` | over 3.5 t | the smaller part of M2 is missing. Eurostat counts 2,539 new buses of every size in 2025, ACEA 390 |
+| `BEV` of Vans, HDV, Buses | battery-electric **and** plug-in | shown as "EV" ([38 § 3](38-source-acea-cv.md)) |
+
+APIA prints mild hybrids since April 2025, so `MHEV` could be its own column from
+2025 on. It is not, because HEV would then drop by half within the series and mean something else
+than in the other ACEA countries.
+
+**Electric vans are largely minibuses.** ACEA's electric figure for Vans is far above
+the electric vans APIA and Eurostat count. The difference is not plug-ins but battery-electric
+minibuses up to 3.5 t, which ACEA files under Vans and Eurostat under buses:
+
+| | 2024 | 2025 |
+|---|---|---|
+| Battery-electric vans, Eurostat (APIA) | 513 (552) | 637 (651) |
+| Battery-electric buses of every size, Eurostat | 648 | 1,439 |
+| less ACEA's electric buses over 3.5 t | 334 | 287 |
+| Vans and small minibuses together | 827 | 1,789 |
+| ACEA's electric figure for Vans | 844 | 1,930 |
+
+So the electric share of Vans is close to a battery-electric one, but it is not the share
+of delivery vans: that was 2.8 % in 2024 and 4.3 % in 2025 (Eurostat), against 4.2 % and
+10.3 % in the chart. Sources: Eurostat `road_eqr_lormot` and `road_eqr_busmot`, APIA's
+releases of December 2024 and 2025. The rows keep ACEA's scope, as for the other 15 countries;
+the footnote of the chart says it.
 
 ## 2. Which print of a month
 

@@ -41,7 +41,8 @@ Countries: 16, maintainer-curated (2026-10) — NOT simply fetch_acea.py's passe
            (Malta is sometimes missing from a given release — "Data for Malta not
            available" — so its coverage is patchier than the rest.)
 Variants:  Vans (N1), HDV (N2+N3, i.e. medium+heavy trucks combined — already how the
-           source reports "Total Truck"/"MHCV"), Buses (M2+M3).
+           source reports "Total Truck"/"MHCV"), Buses (M2+M3 over 3.5 t; ACEA counts smaller
+           minibuses as light commercial vehicles, i.e. in Vans).
 Write rule: Conditional for every country (not the always/conditional split fetch_acea.py
            uses for passenger cars): a (country, variant, period) row is written only if
            no row exists yet, or the existing row's source is exactly "ACEA". Poland
@@ -206,6 +207,15 @@ rows are never touched: then the quarter is skipped like a negative TOTAL. The 2
 written before this rule (17 files, 2022–2025) were repaired once with
 `fetch_acea_cv.py --repair-negatives`, which applies the same rule to the stored rows
 (year sums unchanged; `*_legacy.csv` archives left frozen).
+
+**A release can change the scope for once.** ACEA's Q1 and H1 2024 releases counted
+Romania's minibuses up to 3.5 t as buses, in both columns: H1 2023 became 1,161 instead of
+221 and was corrected again in the Q1-Q3 release (419 for nine months). The two wrong
+quarters had stayed in `Romania_Buses.csv`, and Q3 and Q4 2023 were skipped as negative. In
+2026-12 the four quarters of 2023 were rebuilt from the releases of 2023 (sum 600, as every
+later release says), and Q4 2025 (87) was added, which had been skipped against a Q3 that
+ACEA has since corrected from 723 to 303 for nine months. All other countries' quarters add up to a printed
+year-to-date figure. A run now warns when a quarter's TOTAL at least halves or doubles.
 
 **Bootstrap timeline for right now (2026).** This pipeline didn't exist for the Q1 2026 or
 H1 2026 windows, so — barring a manual backfill dispatch once the live fetch can actually

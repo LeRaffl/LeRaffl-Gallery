@@ -534,6 +534,14 @@ _COMBUSTION = (
 )
 
 
+def hev_full(fm: dict) -> bool:
+    """True where the HEV column is known to hold full hybrids only
+    (`hev_full: true` in the source doc). Everywhere else the word is just
+    "Hybrid": ACEA and the registers that use the EU type-approval class count
+    mild hybrids in the same figure."""
+    return fm.get("hev_full") is True
+
+
 def powertrain_shift(rows: list[dict], hev_full: bool = False) -> dict | None:
     """Share of each powertrain in the two windows, and the change.
 

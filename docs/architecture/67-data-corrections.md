@@ -66,6 +66,9 @@ All in `reference/`, described in [`SOURCES.md`](../../reference/SOURCES.md):
 | **China** 2017–2020 | Year or quarter BEV and PHEV spread evenly, labelled as months | Same figures, marked `monthly_est` |
 | **Vietnam** 2023-08 … 2024-08 | VinFast's year remainder spread evenly | The same sum, following VinFast's quarterly deliveries; July 2024 from the press. October 2026 added |
 
+In the commercial vehicles only `Romania_Buses` was wrong: two quarters of 2023
+counted minibuses, two were missing, as was Q4 2025 ([38 § 2](38-source-acea-cv.md)).
+
 ## 4. Romania: plug-ins inside the hybrids
 
 ACEA prints a dash for Romania's plug-in hybrids and counts them among the

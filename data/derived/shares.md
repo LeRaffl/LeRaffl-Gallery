@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-27T13:39:41Z
+generated_at: 2026-12-27T13:51:20Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -95,7 +95,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
-| 1 | Romania | RO | 0.7305 | Aug 2025 | yes |  |  | National registrations, aggregated by ACEA |
+| 1 | Romania | RO | 0.8127 | Aug 2026 |  |  | 0.0822 | National registrations, aggregated by ACEA |
 | 2 | Taiwan | TW | 0.6207 | Nov 2026 |  | -0.0161 | 0.2317 | The national motor-vehicle register of the Highway Bureau (交通部公路局, THB), Ministry of Transportation and Communications (MOTC) |
 | 3 | Norway | NO | 0.5822 | Aug 2025 | yes |  | 0.1356 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
 | 4 | Switzerland | CH | 0.5150 | Nov 2026 |  | 0.0131 | 0.0611 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |

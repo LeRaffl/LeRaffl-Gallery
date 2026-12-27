@@ -604,6 +604,17 @@ def _shown_sums(html):
     return pp, now
 
 
+def test_full_hybrid_only_where_the_source_counts_full_hybrids_alone():
+    entries, _ = bsp.collect_entries()
+    full = {fm["country"] for fm, _stub in entries if mc.hev_full(bsp.apply_group_defaults(fm))}
+    assert full == {"UK", "Vietnam", "Argentina", "Uruguay"}, full
+    # ACEA's figure includes mild hybrids: the page must not call it full.
+    croatia = next(bsp.apply_group_defaults(fm) for fm, _ in entries if fm["country"] == "Croatia")
+    shift = mc.powertrain_shift(mc.whole_rows(croatia["data_file"]), mc.hev_full(croatia))
+    assert "Hybrid" in {r["label"] for r in shift["rows"]}
+    assert "mild" in croatia["hev_note"]
+
+
 def test_every_country_split_adds_up():
     # "Who gained, who lost": the rows are one split of one denominator, so
     # the changes sum to 0 and the shares to 100 % (rounding only), also
@@ -615,7 +626,7 @@ def test_every_country_split_adds_up():
     for fm, _stub in entries:
         fm = bsp.apply_group_defaults(fm)
         shift = mc.powertrain_shift(mc.whole_rows(fm.get("data_file")),
-                                    fm.get("hev_split") is True)
+                                    mc.hev_full(fm))
         if not shift:
             continue
         checked += 1
