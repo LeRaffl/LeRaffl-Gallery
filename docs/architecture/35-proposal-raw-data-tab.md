@@ -233,7 +233,10 @@ months of real Italian history. Bridging would invent periods.
 
 **Every contiguous run is its own block of bars.** A gap is a gap on the x-axis —
 bars simply stop and resume. Windows never span a gap: a window needs `N`
-consecutive periods within one run, otherwise it produces no bar.
+consecutive months within one run, otherwise it produces no bar. A gap means
+that the CSV has no row for the month; a change from yearly or quarterly figures
+to months is none (§ 4.3). The one exception is a month in which the registry was
+closed (`CLOSED_MONTHS` in `build_series.py`: Peru, April 2020): that is a zero.
 `build_source_pages.py:contiguous_runs()` already computes these runs for the
 source-page coverage bars; second consumer.
 
@@ -519,8 +522,15 @@ else:                    collect the calendar cycle at granularity G;
   end, a quarterly bar overlaps the yearly bar before it by one month.
 - **Completeness is `idx[last] − idx[first] + step == G` and
   `idx[last] % G == G − step`** — a whole cycle, aligned to the calendar, not
-  just G months of rows. A partial cycle is dropped rather than drawn short,
-  because a half-year summed and drawn a year wide is a lie about the level.
+  just G months of rows. A partial cycle is never summed: a half-year drawn a
+  year wide is a lie about the level. Its rows are emitted as the single months
+  they are, and listed in `avg` because a column in them is an average (China
+  2020-03, Singapore 2022 H1). Until 2026-12 they were dropped, which tore a hole
+  of a year into every trailing window. Exactly three equal numbers across two
+  quarters are a coincidence and not listed (Malta 2024, 33 plug-in hybrids).
+- **A cycle is reconciled as a whole** when single rows in it miss their TOTAL:
+  Poland's 2018 quarters are averages beside a monthly TOTAL, off by 10 % in a
+  month and exact over the quarter.
 - The `whole[row]` branch is the exception to completeness: one row *is* the
   cycle, so there is nothing to collect.
 
@@ -565,15 +575,21 @@ lines and it is the other place subtle things happen:
 for i from the newest period backwards:
   walk back accumulating g[] until >= N months
   contiguity: m[j-1] === m[j] - g[j]        // never bridge a gap
-  emit a bar only if months === N and N % gmax === 0
+  if months === N:  a bar of whole observations
   else if N < g[i]: draw the coarse period, scaled by N/g[i]
+  else:             the window starts inside observation j: take its share by
+                    time, (g[j] - (months - N)) / g[j], and mark the bar `est`
 ```
 
 - **Accumulate `g[j]`, not row counts.** Counting rows skips every recovered
   quarterly stretch — Belgium showed nothing before 2022 until this was fixed.
-- **`N % gmax === 0`** is the rule the user asked for in his own words: a
-  quarterly stretch appears at T3M, T6M, T12M and not at T1M or T2M; a yearly
-  stretch only at multiples of 12.
+- **Bars marked `est` are drawn paler**, say "partly averaged" in the tooltip and
+  under the chart, and carry `PARTLY_AVERAGED = 1` in the CSV download. Without
+  them every change from yearly figures to months left eleven months blank at
+  T12M (Germany 2015, Poland 2018). A window with a month missing from the CSV is
+  still no bar, and an optional breakdown such as FCEV is never estimated.
+- **A bar is as wide as its newest observation** (`own`), or up to the bar before
+  it: a yearly bar beside monthly ones covers its year.
 - **No alignment test against the series end.** An earlier version required
   `(anchor − m[i]) % gmax === 0`, which rejected every calendar-year row in any
   file that does not end in December (Japan). The cycle model already guarantees
@@ -704,9 +720,9 @@ with the current country, and back.
 | Timeframe | **all bars** | all / 5y / 2y |
 | Units | Share | Toggle to Absolute; selected shares always divide by unfiltered TOTAL, not the selected sum |
 | Aggregate | off | Sums selected countries into one stack; forces Comparable mode |
-| Export | — | PNG of selected charts; CSV of selected bands as full-observation absolute counts (see § 5.3a); QR of the same settings (**on by default**) |
+| Export | — | PNG of selected charts, drawn anew in a fixed format (16:9, on a phone 4:5; several charts as a grid with the sum on top, `sheet()`); CSV of selected bands as full-observation absolute counts (see § 5.3a); QR of the same settings (**on by default**) |
 | Presets | — | *All* / *None* / one per region, reusing `COUNTRY_REGION` from `index.html` rather than inventing a second mapping |
-| Axes | Per chart | *Same everywhere* shares time range and absolute y scale; filtered y maxima follow the selected stack |
+| Axes | Per chart | Shown from two countries on, like the *Sum of* control. *Same everywhere* shares time range and absolute y scale; filtered y maxima follow the selected stack |
 | Fuel bands | All available | Native independent checkboxes, All/None; options follow the existing common breakdown, not an invented universal ICE category |
 
 ### 5.3 Rendering and state
@@ -724,6 +740,9 @@ with the current country, and back.
      into the image**, so a screenshot carries its own provenance. Inside a
      Plotly layout that is annotation gymnastics.
   4. It keeps ~1 MB of Plotly off a tab that needs none of it.
+
+  Under a finger, moving sideways reads bar after bar and moving up or down
+  scrolls the page (`touch-action: pan-y`).
 
   The cost is real and should be stated: no zoom, no pan, no modebar, and a
   tooltip we maintain ourselves. For a chart whose whole job is "show me the

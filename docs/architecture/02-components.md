@@ -92,6 +92,16 @@ A small inline script measures the header and the (now wrapping, not scrolling) 
 
 **Links that open the same chart.** The settings of Builder, Compare, Fleet and Raw Data travel in the hash (`#builder?g=eu&v=vans`, `#compare?s=@eu,Norway:Vans&p=PHEV`, `#fleet?c=Norway,Germany&m=compare&to=2040`, `#rawdata?c=Germany&n=12`). The address follows every change, and **Copy link** (the share sheet on a phone) hands out the same address; a pasted link applies at once. `shareableTab()` serves the first three with a `read()` / `apply()` pair per tab; Raw Data keeps its own `stateHash()` / `readHash()`, which also feeds its QR code. What a link does not name goes to its default. In the Fleet every number, tick and radio input is covered under its `id` or `name` and appears only when it differs from the value in the HTML, so a new assumption needs no extra line. Links carry names, not positions: Raw Data's short form for more than eight countries is three characters made from each name (`h.…`, or `n.…` for the ones left out). Its old bitmask form (`b…`) is still read, but it shifted whenever a country was added. `scripts/test_share_links.py` pins this.
 
+**On a phone.** Rules that hold for every tab:
+
+- **A chart never catches the page.** Plotly charts get `dragmode: false` on a touch screen: up and down scrolls, sideways reads the values (the handlers next to `downloadPlotlyChart()`). The World Map pans only once it is zoomed in (`wmDragmode()`).
+- **A new tab opens at its top, going back returns to the old place**, and the link of the open tab scrolls to the top (`activateTabByHash()`; visited history entries carry `seen`). Code that calls `history.replaceState` passes `history.state` on.
+- **Fields are 16px** (iOS zooms into smaller ones) and small marks have a larger touch area; both in the "Phones and tablets" block of the stylesheet, for `pointer: coarse` only.
+- **The wordmark scrolls away, the tabs stay**; the feedback button steps aside while reading down.
+- **The large view of a chart** goes to the next one by swipe, arrow keys or ‹ ›; the back gesture closes it.
+
+**Downloads.** A Plotly chart is exported at 1200 × 675 (16:9, twice the pixels), on a phone at 540 × 675 (4:5, 1080 × 1350 pixels) in the phone's own layout. The export swaps "Source Serif 4" for Georgia: Plotly cannot quote a font name with a number in it and writes a broken SVG. Everything is saved through `saveBlobAs()`: on iPhone and iPad it opens the share sheet, where "Save Image" leads to Photos, elsewhere it downloads. `scripts/test_downloads.py` pins formats, fonts and that choice.
+
 ### Notable in-page features
 
 - **Landing hero chart** (`#galHeroPlot`): a **hand-rolled inline SVG**, not Plotly — it is the first paint and must not wait on the plotting library. Its "home market" comes from the browser timezone (`Intl.DateTimeFormat().resolvedOptions().timeZone` against `TZ_COUNTRY` / `TZ_PREFIX`), falling back to Germany; **no IP lookup, no geolocation prompt.** `homeCountry()` is shared with Compare via `window.__bevHomeCountry` so the timezone table is maintained once. The chart fails soft: if `params.csv` is unavailable the figure hides itself and the rest of the page still works.

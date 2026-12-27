@@ -150,5 +150,58 @@ class SpreadDetectorStaysHonest(unittest.TestCase):
         self.assertEqual(sum(bs.label_mismatches(one).values()), 0)
 
 
+class HeldBackRows(unittest.TestCase):
+    """Rows of the CSV that used to leave a hole although the month is there."""
+
+    def build(self, name, periods, label="monthly", **cols):
+        return bs.build_country(name, rows(periods, label, **cols))
+
+    def test_part_of_a_cycle_is_drawn_as_months_and_marked(self):
+        # BEV is an average from March to December, the other columns are monthly.
+        periods = months(2019) + months(2020)
+        ice = [wobble(i) for i in range(24)]
+        bev = [50 + i for i in range(14)] + [77.5] * 10
+        s = self.build("Testland", periods, BEV=bev, ICE=ice,
+                       TOTAL=[a + b for a, b in zip(bev, ice)])
+        march = bs.midx("2020-03")
+        self.assertIn(march, s["m"])
+        k = s["m"].index(march)
+        self.assertEqual(s["g"][k], 1)
+        self.assertIn(k, s["avg"])
+        self.assertEqual(s["dropped"], 0)
+
+    def test_three_equal_counts_across_two_quarters_are_a_coincidence(self):
+        periods = months(2024)
+        phev = [21, 34, 41, 38, 27, 44, 45, 33.0, 33.0, 33.0, 44, 35]
+        ice = [wobble(i, 500) for i in range(12)]
+        s = self.build("Testland", periods, PHEV=phev, ICE=ice,
+                       TOTAL=[a + b for a, b in zip(phev, ice)])
+        self.assertEqual(len(s["m"]), 12)
+        self.assertNotIn("avg", s)
+
+    def test_a_quarter_closes_as_a_whole(self):
+        # Quarterly averages beside a monthly TOTAL: February and March miss
+        # their own TOTAL by 10 %, the quarter does not.
+        periods = months(2018)
+        petrol = [q for q in (1000.0, 1100.0, 1200.0, 1300.0) for _ in range(3)]
+        total = [t for q in (1000, 1100, 1200, 1300) for t in (q, q * .9, q * 1.1)]
+        s = self.build("Testland", periods, "quarterly", BEV=[1.0] * 12,
+                       PETROL=[p - 1 for p in petrol], TOTAL=total)
+        self.assertEqual(sum(s["g"]), 12)
+        self.assertAlmostEqual(sum(s["t"]), sum(total))
+        self.assertEqual(s["dropped"], 0)
+
+    def test_a_closed_registry_is_a_zero(self):
+        periods = months(2019) + [p for p in months(2020) if p != "2020-04"]
+        ice = [wobble(i) for i in range(23)]
+        for name, there in (("Peru", True), ("Testland", False)):
+            s = self.build(name, periods, BEV=[3 + i for i in range(23)], ICE=ice,
+                           TOTAL=[3 + i + x for i, x in enumerate(ice)])
+            april = bs.midx("2020-04")
+            self.assertEqual(april in s["m"], there)
+            if there:
+                self.assertEqual(s["t"][s["m"].index(april)], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,8 @@
      gleichgezogen werden. Bleibt er dunkel, faerbt Mobile-Safari die
      Statusleiste schwarz ueber einer weissen Seite. -->
 <meta name="theme-color" content="#fdfdfc">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BEV Trajectories">
 <!-- DARK MODE: setzt data-theme auf <html>, BEVOR irgendetwas gezeichnet wird,
      sonst blitzt beim Laden kurz die helle Seite auf. Gespeicherte Wahl
      ("light"/"dark") gewinnt, sonst folgt die Seite prefers-color-scheme.
@@ -305,15 +307,17 @@ select[multiple]:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 
 @media (max-width:600px){.col-more:not([hidden]){display:block}}
 
 /* Lightbox */
-dialog#lightbox{border:none;padding:0;background:rgba(0,0,0,.6)}
-dialog#lightbox::backdrop{background:rgba(0,0,0,.6)}
-.lb{position:relative;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;padding:8px}
-.lbbox{position:relative;display:inline-block;max-width:min(96vw,1600px);max-height:92vh}
-.lbbox img{width:auto;height:auto;max-width:100%;max-height:92vh;object-fit:contain;display:block;border-radius:2px;background:var(--bg)}
-.btn.x{position:absolute;top:8px;right:8px;z-index:3;line-height:1;border-radius:2px;padding:10px 12px}
-.btn.lb-dl{position:absolute;top:8px;left:8px;z-index:3;line-height:1;border-radius:2px;padding:10px 14px;font-size:16px;font-weight:700;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);text-decoration:none}
+dialog#lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(18,18,16,.92);color:#fff}
+dialog#lightbox:focus{outline:none}
+dialog#lightbox[open]{display:flex;flex-direction:column}
+dialog#lightbox::backdrop{background:none}
+#lightbox>img{flex:1;min-height:0;width:100%;object-fit:contain;padding:0 0 max(12px,env(safe-area-inset-bottom));box-sizing:border-box;cursor:zoom-out}
+.lb-bar{display:flex;align-items:center;gap:4px;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}
+.lb-count{margin:0 auto 0 8px;font-size:13px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.lb-bar button,.lb-bar a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;font:400 20px/1 var(--font-ui,system-ui);text-decoration:none;cursor:pointer}
+.lb-bar button:hover,.lb-bar a:hover,.lb-bar button:focus-visible,.lb-bar a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.lb-bar button:disabled{opacity:.3;cursor:default;background:none}
 .chart-dl{display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:8px 14px;font-size:13px}
-@media (max-width:600px){.lb{padding:12px}.lbbox{max-width:98vw;max-height:86vh}.lbbox img{max-height:86vh}.btn.x{top:auto;bottom:8px;right:8px}}
 
 /* Thresholds + Durations shared */
 .container{max-width:var(--thw);margin:14px auto;padding:0 10px}
@@ -2189,6 +2193,7 @@ a:focus-visible{
 .rd-toolbar{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;background:var(--surface-2);
   border:1px solid var(--line-3);border-radius:2px;padding:14px 16px;margin-bottom:14px}
 .rd-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rd-field[hidden]{display:none}
 .rd-field>label{font-size:12px;letter-spacing:0;color:var(--muted)}
 .rd-picker{position:relative}
 .rd-picksum{display:flex;align-items:center;gap:8px;border:1px solid var(--line-3);background:var(--surface-2);
@@ -2246,6 +2251,7 @@ a:focus-visible{
   background:rgba(255,255,255,.98);border:1px solid var(--line-3);border-radius:2px;padding:9px 11px;
   font-size:12px;min-width:190px;box-shadow:none}
 .rd-tip.on{opacity:1}
+.rd-hit.on{fill:rgba(26,26,24,.28)}
 .rd-tip .h{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .rd-tip table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .rd-tip td{padding:1px 0}
@@ -2544,7 +2550,6 @@ a:focus-visible{
   }
 
   .tabs{
-    top:62px;
     padding-inline:14px;
   }
 
@@ -4363,6 +4368,44 @@ h2 .fb-ctx-cluster:focus-within{opacity:1}
   padding-left:0;
 }
 
+
+/* The open tab keeps the size and place it has when closed. */
+.nav-primary .tablink,.nav-primary .tablink.active{font-size:15px;padding:8px 10px 11px}
+
+/* ── Phones and tablets ──────────────────────────────────────────────────
+   Controls keep their look; a finger gets the room it needs. iOS zooms the
+   page into any field set smaller than 16px, and leaves it zoomed. */
+.js-plotly-plot{touch-action:pan-y}
+#worldMapPlot.is-zoomed{touch-action:none}
+.rd-plot svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px !important}
+  a,button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(26,26,24,.08)}
+  .btn,.wm-btn,.wm-var,.fsub,.sched-chip,.rd-seg button,.rd-presets button,.rd-fuel-actions button,.rd-fuel-opt,
+  .region-presets button,.csp-regions button{min-height:40px}
+  .tab summary{padding-top:8px;padding-bottom:8px}
+  #sharesMount summary{position:relative;padding-top:0;padding-bottom:0}
+  #sharesMount summary::before{content:"";position:absolute;inset:-10px -8px}
+  .chip label,label.chip{min-height:40px;display:inline-flex;align-items:center}
+  /* Small marks: the area grows, the mark does not. */
+  .info-tip,.fb-ctx-btn,.cite-copy,.src-sort,.upd-more,#galHeroHomeBtn{position:relative}
+  .info-tip::before,.fb-ctx-btn::before,.cite-copy::before,.src-sort::before,.upd-more::before,#galHeroHomeBtn::before{content:"";position:absolute;inset:-11px -4px}
+  .info-tip::before{inset:-12px}
+}
+@media (max-width:760px){
+  .fb-fab{transition:transform .25s ease,opacity .25s ease}
+  .fb-fab.is-away{transform:translateY(90px);opacity:0;pointer-events:none}
+}
+@media (max-width:700px){
+  header{position:relative}
+  .nav-primary .tablink,.nav-primary .tablink.active{font-size:14px;padding:10px 9px 12px}
+  .nav-primary .tablink.active::after{left:9px;right:9px}
+  .nav-sub{gap:0}
+  .nav-sub .tablink,.nav-sub .tablink.active{padding:8px 5px 11px;margin-right:4px}
+  .nav-sub .tablink:last-child{margin-right:0}
+  .nav-sub .tablink.active::after{left:5px;right:5px}
+}
+@media (prefers-reduced-motion:reduce){.fb-fab{transition:none}}
 </style>
 
 <script>
@@ -4525,7 +4568,8 @@ const VIEW_START_YEAR = 2015;
     var raf=0;
     function sync(){
       raf=0;
-      root.style.setProperty('--header-h', Math.round(header.offsetHeight)+'px');
+      // On a phone the wordmark scrolls away and only the tabs stay.
+      root.style.setProperty('--header-h', (getComputedStyle(header).position==='sticky' ? Math.round(header.offsetHeight) : 0)+'px');
       root.style.setProperty('--tabs-h', Math.round(tabs.offsetHeight)+'px');
     }
     function schedule(){ if(!raf) raf=requestAnimationFrame(sync); }
@@ -5180,14 +5224,15 @@ const VIEW_START_YEAR = 2015;
       </main>
     </div>
 
-    <dialog id="lightbox">
-      <div class="lb">
-        <div class="lbbox">
-          <button class="btn x" onclick="lb.close()" aria-label="Close preview" data-de-aria="Vorschau schließen">✕</button>
-          <a id="lbDownload" class="btn lb-dl" download aria-label="Download image" data-de-aria="Bild herunterladen">↓</a>
-          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""/>
-        </div>
+    <dialog id="lightbox" tabindex="-1">
+      <div class="lb-bar">
+        <span class="lb-count" id="lbCount" data-i18n-skip></span>
+        <button type="button" id="lbPrev" aria-label="Previous chart" data-de-aria="Voriges Diagramm">‹</button>
+        <button type="button" id="lbNext" aria-label="Next chart" data-de-aria="Nächstes Diagramm">›</button>
+        <a id="lbDownload" download aria-label="Download image" data-de-aria="Bild herunterladen">↓</a>
+        <button type="button" onclick="lb.close()" aria-label="Close preview" data-de-aria="Vorschau schließen">✕</button>
       </div>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""/>
     </dialog>
   </section>
 
@@ -5768,11 +5813,11 @@ const VIEW_START_YEAR = 2015;
 <section id="tab-rawdata" class="tab">
   <div class="container">
     <h2 data-de="Rohdaten">Raw Data</h2>
-    <p class="rank-lede" data-de-html="Die Länder-CSVs als Diagramm. Ein Balken pro Zeitraum, jeweils die Summe der letzten <em>N</em> Monate bis dahin, also rollierend wie in den 12-Monats-Diagrammen. „T12M“ heißt 12 Monate, „T3M“ drei und so weiter. Hier ist nichts modelliert: Jede Zahl steht genau so in <code>data/&amp;lt;Country&amp;gt;.csv</code> oder ist eine Summe solcher Zahlen.">
+    <p class="rank-lede" data-de-html="Die Länder-CSVs als Diagramm. Ein Balken pro Zeitraum, jeweils die Summe der letzten <em>N</em> Monate bis dahin, also rollierend wie in den 12-Monats-Diagrammen. „T12M“ heißt 12 Monate, „T3M“ drei und so weiter. Hier ist nichts modelliert: Jede Zahl steht genau so in <code>data/&amp;lt;Country&amp;gt;.csv</code> oder ist eine Summe solcher Zahlen. Blassere Balken enthalten einen Durchschnitt.">
       The country CSVs, drawn. One bar per period, each summing the trailing
       <em>N</em> months ending there — rolling, the way the trailing-12-months (TTM) charts roll. “T12M” means 12 months, “T3M” three, and so on.
       Nothing here is modelled: every number is a number that is in
-      <code>data/&lt;Country&gt;.csv</code>, or a sum of such numbers.
+      <code>data/&lt;Country&gt;.csv</code>, or a sum of such numbers. Paler bars contain an average.
     </p>
 
     <div class="rd-toolbar">
@@ -6614,7 +6659,31 @@ function activateTabByHash(){
   const stHero = document.getElementById('standingsHero');
   if (stHero) stHero.hidden = family !== 'standings';
   if (typeof syncChartStats === 'function') syncChartStats();
+  // A new tab opens at its top; going back returns to where you were. Entries
+  // already visited carry `seen` in their history state.
+  const seen = history.state && history.state.seen;
+  if (openTab && openTab !== resolved && (tab.id === 'tab-' + id || !document.getElementById(id)))
+    window.scrollTo(0, seen ? tabScroll[resolved] || 0 : 0);
+  openTab = resolved;
+  if (!seen) try { history.replaceState({ ...history.state, seen: true }, '', location.href); } catch(e) {}
 }
+let openTab = null, lastScroll = 0;
+const tabScroll = {};
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (openTab) tabScroll[openTab] = y;
+  // The feedback button steps aside while you read on (phones, see the CSS).
+  if (Math.abs(y - lastScroll) < 8) return;
+  document.getElementById('fbFab')?.classList.toggle('is-away', y > lastScroll && y > 200);
+  lastScroll = y;
+}, { passive: true });
+// The open tab's own link goes to the top, as a phone's tab bar does.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.tablink');
+  if (!a || e.metaKey || e.ctrlKey || a.getAttribute('href') !== '#' + openTab) return;
+  e.preventDefault(); e.stopPropagation();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}, true);
 window.addEventListener('hashchange', activateTabByHash);
 window.addEventListener('DOMContentLoaded', activateTabByHash);
 
@@ -8096,7 +8165,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   const INK=tok('--text','#1a1a18'), MUT=tok('--muted','#55534c'), GRID=tok('--line-soft','rgba(26,26,24,.08)'), SURF=tok('--surface','#ffffff');
 
   let S = {c:[], n:12, u:'rel', t:0, qr:true, ax:0, q:1, f:null};
-  let VIEW = [], SUM = null, CB = null, booted = false;
+  let VIEW = [], SUM = null, CB = null, CHARTS = [], booted = false;
 
   const STAMP = (() => {
     const d = new Date(), p = x => String(x).padStart(2,'0');
@@ -8355,9 +8424,9 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
                          : (p.hyb && ['PHEV','EREV','HEV','MHEV'].includes(b)) ? 'Hybrid' : b;
 
   /* One bar per period, each the trailing N months ending there — rolling, the
-     way the TTM chart rolls. A bar exists only when the window is a whole number
-     of the coarsest observation inside it, so quarterly history appears at 3, 6,
-     9, 12 … and yearly history only at multiples of 12. */
+     way the TTM chart rolls. Made of whole observations where that works out; a
+     window that starts inside a quarterly or yearly figure takes its share of it
+     and is marked (`est`). Months missing from the CSV stay a gap. */
   function bars(c, N, p){
     const s = DATA[c], out = [];
     for (let i = s.m.length-1; i >= 0; i--){
@@ -8368,26 +8437,35 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
         if (j-1 < 0 || s.m[j-1] !== s.m[j] - s.g[j]) { ok = false; break; }
         j--; months += s.g[j]; gmax = Math.max(gmax, s.g[j]);
       }
-      let scale = 1, span = N;
-      if (ok && months === N && N % gmax === 0){
-        // exact: the window is a whole number of the coarsest observation in it
+      let scale = 1, span = N, part = 1;
+      if (ok && months === N){
+        // exact: the window is made of whole observations
       } else if (N < s.g[i]){
         // The window is finer than the data. Rather than leave a hole, show the
         // observation at its own size — one bar spanning the whole cycle, labelled
         // for it. In share mode that is exactly the cycle's mix; in absolute mode
         // it is scaled to the window length so its height stays comparable to the
         // monthly bars beside it (a per-month average, not an invented month).
-        j = i; span = s.g[i]; gmax = s.g[i]; scale = N / s.g[i]; ok = true;
+        j = i; span = s.g[i]; gmax = s.g[i]; scale = N / s.g[i];
+      } else if (ok){
+        // The window starts inside a coarser observation, as where a yearly
+        // figure gives way to months. Take its share by time, spread evenly
+        // over its months as the CSV rows do, and draw the bar paler.
+        part = (s.g[j] - (months - N)) / s.g[j];
       } else continue;
       const v = {};
       let tot = 0;
       for (let x=j; x<=i; x++){
-        tot += s.t[x];
-        for (const q in s.b) { const kk = mapBand(q,p); v[kk] = (v[kk]||0) + s.b[q][x]; }
+        const w = x === j ? part : 1;
+        tot += w*s.t[x];
+        for (const q in s.b) { const kk = mapBand(q,p); v[kk] = (v[kk]||0) + w*s.b[q][x]; }
       }
       const from = s.m[i]-span+1, to = s.m[i];
-      const unknown = projectBreakdowns(s,j,i,from,to,v);
-      out.push({from, to, span, tot, v, unknown, coarse:gmax>1, scale});
+      const est = part < 1 || (s.avg||[]).some(x=>x >= j && x <= i);
+      // An optional breakdown is never estimated: an empty window reads as unknown.
+      const unknown = projectBreakdowns(s,j,i,part < 1 ? to+1 : from,to,v);
+      out.push({from, to, span, tot, v, unknown, coarse:gmax>1 && part === 1, scale, est,
+        own: s.g[i], single: j === i});
     }
     return out.reverse();
   }
@@ -8400,6 +8478,10 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   // to know the left edge of the first bar before the scale exists.
   function widthMonths(list, i, step){
     const prev = i > 0 ? list[i].to - list[i-1].to : Infinity;
+    // A bar reaches left from its end month over the months of its newest
+    // observation. Nothing else can be drawn there, so a yearly bar keeps its
+    // width beside monthly ones instead of leaving eleven months blank.
+    if (list[i].own) return Math.min(prev, list[i].own);
     const next = i < list.length-1 ? list[i+1].to - list[i].to : Infinity;
     const g = Math.min(prev, next, list[i].span > 1 ? list[i].span : Infinity);
     return isFinite(g) ? g : (list[i].span || step);
@@ -8421,7 +8503,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     const list = o.list;
     const compact = o.compact;
     const filteredCompact = compact && S.f !== null;
-    const W = Math.max(compact?260:460, Math.round(el.clientWidth)), H = compact ? (filteredCompact?184:168) : 330;
+    // o.w / o.h: the fixed size of an export
+    const W = o.w || Math.max(compact?260:460, Math.round(el.clientWidth)), H = o.h || (compact ? (filteredCompact?184:168) : 330);
     const ML = compact?40:54, MR=16, MT = compact ? (filteredCompact?42:26) : (S.qr ? 62 : 44), MB = compact?26:34;
     const iw = W-ML-MR, ih = H-MT-MB;
     if (!list.length){
@@ -8518,7 +8601,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
         const h = (rel ? displayValue(b,k) : displayValue(b,k)/max)*ih, y = MT+ih-acc-h, last = idx===present.length-1;
         g += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}"
                height="${Math.max(0.5,h-(last||bw<4?0:1.5)).toFixed(1)}" fill="${bandColour(k)}"
-               rx="${last&&bw>6?2:0}"/>`;
+               rx="${last&&bw>6?2:0}"${b.est?' opacity=".55"':''}/>`;
         acc += h;
       });
       g += `<rect class="rd-hit" data-i="${i}" x="${(cx(i)-Math.max(bw,10)/2).toFixed(1)}" y="${MT}"
@@ -8565,33 +8648,62 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img"
                       aria-label="${esc(o.title)}">${g}</svg><div class="rd-tip"></div>`;
     const tip = el.querySelector('.rd-tip');
+    const show = i => {
+      const b = list[i];
+      const head = (b.span >= 3
+        ? `${pname(b.from)} … ${pname(b.to)}`
+          + (b.single && b.own >= 3 ? ` · ${b.own>=12?bevTr('yearly figure', 'Jahreszahl'):bevTr('quarterly figure', 'Quartalszahl')}` : '')
+          + (S.u==='abs' && b.scale!==1 ? bevTr(` · shown as a ${S.n}-month average`, ` · gezeigt als ${S.n}-Monats-Mittel`) : '')
+        : (b.from===b.to?pname(b.to):pname(b.from)+' … '+pname(b.to)))
+        + (b.est ? bevTr(' · partly averaged', ' · teils Durchschnitt') : '');
+      tip.innerHTML = `<div class="h">${o.title} · ${head}</div><table>`
+        + keys.filter(k=>S.f !== null || (b.v[k]||0)>0).reverse().map(k=>
+          `<tr><td class="k"><span class="sw" style="background:${bandColour(k)}"></span>${esc(labelForBar(k, b))}</td>
+           <td class="v">${S.u==='rel'?(displayValue(b,k)*100).toFixed(1)+'%':nice(displayValue(b,k))}</td></tr>`).join('')
+        + (S.f === null ? '' : `<tr class="tot"><td>Selected</td><td class="v">${S.u==='rel'
+            ? ((selectedTotal(b)/b.tot)*100).toFixed(1)+'% · '+nice(selectedTotal(b))
+            : nice(selectedTotal(b)*(b.scale||1))}</td></tr>`)
+        + `<tr class="tot"><td>TOTAL (all bands)</td><td class="v">${nice(b.tot*(S.u==='abs'?(b.scale||1):1))}</td></tr></table>`;
+      tip.classList.add('on');
+    };
+    const hide = () => el.querySelectorAll('.rd-tip,.rd-hit.on').forEach(x=>x.classList.remove('on'));
+    const place = ev => {
+      const box = el.getBoundingClientRect(), w = tip.offsetWidth || 215;
+      let x = ev.clientX-box.left+14;
+      if (x+w > box.width) x = ev.clientX-box.left-w-14;
+      // Under a finger: in the half of the chart the finger is not in.
+      if (ev.pointerType === 'touch') x = ev.clientX-box.left > box.width/2 ? 4 : box.width-w-4;
+      tip.style.left = Math.max(4, Math.min(x, box.width-w-4))+'px';
+      tip.style.top  = (ev.pointerType === 'touch' ? 4 : Math.max(4, ev.clientY-box.top-10))+'px';
+    };
+    // A finger reads the bar under it, also while it moves sideways; the mouse
+    // events a browser sends after a touch are ignored.
+    let touched = 0;
+    const mouse = fn => ev => { if (Date.now() - touched > 1000) fn(ev); };
     el.querySelectorAll('.rd-hit').forEach(r=>{
-      r.addEventListener('mouseenter', ()=>{
-        const b = list[+r.dataset.i];
-        const head = b.span >= 3
-          ? `${pname(b.from)} … ${pname(b.to)} · ${b.span>=12?bevTr('yearly figure', 'Jahreszahl'):bevTr('quarterly figure', 'Quartalszahl')}`
-            + (S.u==='abs' && b.scale!==1 ? bevTr(` · shown as a ${S.n}-month average`, ` · gezeigt als ${S.n}-Monats-Mittel`) : '')
-          : (b.from===b.to?pname(b.to):pname(b.from)+' … '+pname(b.to));
-        tip.innerHTML = `<div class="h">${o.title} · ${head}</div><table>`
-          + keys.filter(k=>S.f !== null || (b.v[k]||0)>0).reverse().map(k=>
-            `<tr><td class="k"><span class="sw" style="background:${bandColour(k)}"></span>${esc(labelForBar(k, b))}</td>
-             <td class="v">${S.u==='rel'?(displayValue(b,k)*100).toFixed(1)+'%':nice(displayValue(b,k))}</td></tr>`).join('')
-          + (S.f === null ? '' : `<tr class="tot"><td>Selected</td><td class="v">${S.u==='rel'
-              ? ((selectedTotal(b)/b.tot)*100).toFixed(1)+'% · '+nice(selectedTotal(b))
-              : nice(selectedTotal(b)*(b.scale||1))}</td></tr>`)
-          + `<tr class="tot"><td>TOTAL (all bands)</td><td class="v">${nice(b.tot*(S.u==='abs'?(b.scale||1):1))}</td></tr></table>`;
-        tip.classList.add('on');
-      });
-      r.addEventListener('mousemove', ev=>{
-        const box = el.getBoundingClientRect();
-        let x = ev.clientX-box.left+14;
-        if (x+215 > box.width) x = ev.clientX-box.left-215;
-        tip.style.left = Math.max(4,x)+'px';
-        tip.style.top  = Math.max(4, ev.clientY-box.top-10)+'px';
-      });
-      r.addEventListener('mouseleave', ()=>tip.classList.remove('on'));
+      r.addEventListener('mouseenter', mouse(()=>show(+r.dataset.i)));
+      r.addEventListener('mousemove', mouse(place));
+      r.addEventListener('mouseleave', mouse(hide));
     });
+    const svg = el.querySelector('svg');
+    const finger = ev => {
+      if (ev.pointerType !== 'touch') return;
+      touched = Date.now();
+      const box = svg.getBoundingClientRect(), x = (ev.clientX-box.left)/box.width*W;
+      let best = 0;
+      list.forEach((b,i)=>{ if (Math.abs(cx(i)-x) < Math.abs(cx(best)-x)) best = i; });
+      show(best); place(ev);
+      el.querySelectorAll('.rd-hit').forEach((r,i)=>r.classList.toggle('on', i === best));
+    };
+    if (svg && !o.w){
+      svg.addEventListener('pointerdown', finger);
+      svg.addEventListener('pointermove', finger);
+      svg.addEventListener('pointercancel', hide);   // the page scrolls
+    }
   }
+  document.addEventListener('pointerdown', ev => {
+    document.querySelectorAll('.rd-tip.on,.rd-hit.on').forEach(t => { if (!t.closest('.rd-plot').contains(ev.target)) t.classList.remove('on'); });
+  });
 
   // Keep the selection short enough to stay a small QR. Spelling out 51 country
   // names blows past what a version-10 code can hold, and a longer payload means
@@ -8686,7 +8798,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     const optionalKeys = new Set(per.flatMap(x=>x.l.flatMap(b=>Object.keys(b.v).filter(optionalBand))));
     per.filter(x=>keep.includes(x.c)).forEach(x=>x.l.forEach(b=>{
       const e = map.get(b.to) || {from:b.to-N+1, to:b.to, tot:0, v:{}, seen:0, coarse:false};
-      e.tot += b.tot; e.seen++; e.coarse = e.coarse || !!b.coarse;
+      e.tot += b.tot; e.seen++; e.coarse = e.coarse || !!b.coarse; e.est = e.est || !!b.est; e.own = Math.max(e.own||0, b.own||0);
       for (const q in b.v) if (!optionalBand(q)) e.v[q] = (e.v[q]||0) + b.v[q];
       for (const q of optionalKeys){
         if (e.v[q] === null || typeof b.v[q] !== 'number') e.v[q] = null;
@@ -8712,7 +8824,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   function render(){
     const plots = $('rdPlots'), sumwrap = $('rdSumWrap');
     if (!plots) return;
-    plots.innerHTML = ''; sumwrap.innerHTML = '';
+    plots.innerHTML = ''; sumwrap.innerHTML = ''; CHARTS = [];
+    const chart = (el, o) => { CHARTS.push(o); drawPlot(el, o); };
     enableDownloads(false);
     $('rdWinVal').textContent = `T${S.n}M` + (S.n===12?'  (TTM)':'');
     writeHash();
@@ -8739,6 +8852,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     const p = plan(ready);
     const available = availableFuels(ready, p);
     paintFuels(available, ready);
+    ['rdQual', 'rdAx'].forEach(id => { $(id).parentElement.hidden = S.c.length < 2; });
     if (S.f !== null && !available.some(isSelected)){
       $('rdLegend').hidden = true;
       plots.innerHTML = `<div class="rd-plot" style="padding:30px;color:${MUT}">${S.f.length
@@ -8778,12 +8892,12 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       sumwrap.appendChild(h);
       const el = document.createElement('div'); el.className = 'rd-plot'; el.dataset.theme = 'light'; sumwrap.appendChild(el);
       const cstep = Math.min(...VIEW.map(v=>v.step));
-      drawPlot(el, {title:bevTr(`${CB.members.length} countries combined`, `${CB.members.length} Länder zusammen`),
+      chart(el, {title:bevTr(`${CB.members.length} countries combined`, `${CB.members.length} Länder zusammen`),
         sub:bevTr(`${CB.members.length} countries`, `${CB.members.length} Länder`)
             + (CB.skipped ? bevTr(` · ${CB.skipped} left out as incomplete`, ` · ${CB.skipped} unvollständig, nicht dabei`) : '')
             + ` · ${S.n===1?bevTr('per month', 'pro Monat'):bevTr('trailing '+S.n+' months', 'letzte '+S.n+' Monate')}`
             + ` · ${S.u==='rel'?bevTr('share of TOTAL', 'Anteil an TOTAL'):bevTr('registrations', 'Zulassungen')}`,
-        list:SUM, compact:false, step:cstep,
+        list:SUM, compact:false, step:cstep, sum:true,
         // the combined chart keeps its own y scale — it is an order of magnitude
         // above any single country and would flatten every one of them
         dom:S.ax?gdom:domOf(SUM, cstep), ymax:0, qr:shareURL()});
@@ -8803,7 +8917,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       e.className = 'rd-plot'; e.dataset.theme = 'light'; plots.appendChild(e); return e; });
     VIEW.forEach((v,i)=>{
       const d = DATA[v.c];
-      drawPlot(hosts[i], {
+      chart(hosts[i], {
         title: v.c + (compact && d.step===3 ? bevTr('  (quarterly)', '  (Quartale)') : ''),
         sub: `${d.source} · ${S.n===1?bevTr('per month', 'pro Monat'):bevTr('trailing '+S.n+' months', 'letzte '+S.n+' Monate')} · `
            + (S.u==='rel'?bevTr('share of TOTAL', 'Anteil an TOTAL'):bevTr('registrations', 'Zulassungen')),
@@ -8856,6 +8970,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
           `Die Summe addiert die <b>${CB.members.length}</b> Länder, die ab ${pname(SUM[0].from)} Daten haben; <b>${CB.excluded.length}</b> fehlen wegen kürzerer Historie, unpassender Zeitfenster oder fehlender Antriebe `)
         + `(${esc(CB.excluded.slice(0,4).join(', '))}` + (CB.excluded.length>4?', …':'') + '). '
         + bevTr('Membership is constant, so the total never jumps.', 'Die Auswahl bleibt über die ganze Zeit gleich, deshalb springt die Summe nie.'));
+    if (all.concat(SUM || []).some(b=>b.est)) short.unshift(bevTr('<b>Paler bars</b> contain part of a quarterly or yearly figure, spread evenly over its months.',
+      '<b>Blassere Balken</b> enthalten einen Teil einer Quartals- oder Jahreszahl, gleichmäßig auf ihre Monate verteilt.'));
     if (S.ax) short.push(bevTr('<b>Same axes everywhere</b>: shared time range and, in absolute units, '
       + 'one shared scale. The combined chart keeps its own.', '<b>Überall gleiche Achsen</b>: derselbe Zeitraum und bei absoluten Zahlen dieselbe Skala. Die Summe behält ihre eigene.'));
     if (S.f !== null) short.push(bevTr('Only selected fuel bands are drawn. Shares remain fractions of the '
@@ -8885,36 +9001,83 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     if (!/\swidth=/.test(open)) s = s.replace('<svg ', `<svg width="${w}" height="${h}" `);
     return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(s)));
   }
+  // The picture is drawn anew in a fixed format, 16:9 or 4:5 on a phone, not
+  // photographed off the page: several charts make a grid as close to that
+  // format as they allow, the sum across its full width.
+  function sheet(charts, phone){
+    const ratio = phone ? 4/5 : 16/9, GAP = 8;
+    const several = charts.length > 1, sum = charts.filter(o=>o.sum);
+    const rest = charts.filter(o=>!o.sum).map(o=>several ? {...o, compact:true} : o), compact = several;
+    const est = charts.some(o=>o.list.some(b=>b.est));
+    const lines = (compact ? 1 : 0) + (est && (phone || !compact) ? 1 : 0), foot = lines ? 14 + 16*lines : 0;
+    if (!several){
+      const w = phone ? 540 : 960, h = Math.round(w/ratio);
+      return {w, h, foot, compact, est, cells:[{o:charts[0], x:0, y:0, w, h:h-foot}]};
+    }
+    const cw = phone ? 260 : 300, minH = 168;
+    let best = null;
+    for (let cols=1; cols<=Math.min(rest.length, 12); cols++){
+      const rows = Math.ceil(rest.length/cols), w = Math.max(cols*cw + (cols-1)*GAP, phone ? 540 : 960);
+      const cell = (w - (cols-1)*GAP)/cols, top = sum.length ? Math.max(290, Math.round(w*.22)) + GAP : 0;
+      const room = (w/ratio - top - foot - (rows-1)*GAP)/rows;
+      const ch = Math.round(Math.max(minH, Math.min(room, cell)));
+      const h = top + rows*ch + (rows-1)*GAP + foot, off = Math.abs(Math.log(w/h/ratio)) + (rows*cols - rest.length)*.04;
+      if (!best || off < best.off - 1e-9) best = {off, w, h, foot, compact, est, cells:
+        sum.map(o=>({o, x:0, y:0, w, h:top-GAP})).concat(rest.map((o,i)=>
+          ({o, x:(i%cols)*(cell+GAP), y:top + Math.floor(i/cols)*(ch+GAP), w:Math.floor(cell), h:ch})))};
+    }
+    return best;
+  }
   function downloadPNG(){
-    const svgs = [...document.querySelectorAll('#rdSumWrap svg, #rdPlots svg')];
-    if (!svgs.length) return;
-    const boxes = svgs.map(s=>s.getAttribute('viewBox').split(' ').map(Number));
-    const scale = 2, w = Math.max(...boxes.map(b=>b[2]));
+    if (!CHARTS.length) return;
+    const sh = sheet(CHARTS, window.innerWidth < 600);
+    const scale = sh.w <= 1000 ? 2 : Math.max(1, Math.min(2, 3000/sh.w));
     const cv = document.createElement('canvas');
-    cv.width = w*scale;
-    cv.height = boxes.reduce((a,b)=>a+b[3],0)*scale + (svgs.length-1)*8*scale;
+    cv.width = Math.round(sh.w*scale);
+    cv.height = Math.round(sh.h*scale);
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = tok('--bg','#fdfdfc'); ctx.fillRect(0,0,cv.width,cv.height);
-    let done = 0, y = 0, failed = false;
+    ctx.scale(scale, scale);
+    ctx.fillStyle = SURF; ctx.fillRect(0,0,sh.w,sh.h);
+    if (sh.foot){
+      let x = 14, y = sh.h - (sh.foot > 30 ? 27 : 11);
+      ctx.font = '11px system-ui, sans-serif';
+      if (sh.compact) plotKeys(CHARTS.flatMap(o=>o.list)).forEach(k=>{
+        const text = labelFor(k, S.c);
+        ctx.fillStyle = bandColour(k); ctx.fillRect(x, y-9, 9, 9);
+        ctx.fillStyle = MUT; ctx.fillText(text, x+13, y); x += 27 + ctx.measureText(text).width;
+      });
+      ctx.fillStyle = MUT;
+      if (sh.foot > 30){ x = 14; y = sh.h - 11; }
+      if (sh.est) ctx.fillText(bevTr('paler: partly averaged', 'blasser: teils Durchschnitt'), x, y);
+      // The combined chart already carries the tag and the date.
+      if (sh.compact && !SUM){ ctx.textAlign = 'right'; ctx.fillText(`@LeRaffl · ${STAMP.slice(0,10)}`, sh.w-14, y); }
+    }
+    let done = 0, failed = false;
     const fail = () => {
       failed = true;
       console.error('[rawdata] PNG export failed; no image saved');
       $('rdFoot').textContent = bevTr('PNG export failed; no image was saved. Please retry.', 'PNG-Export fehlgeschlagen, es wurde kein Bild gespeichert. Versuch es bitte noch mal.');
     };
-    const ys = boxes.map(b=>{ const cur = y; y += b[3]+8; return cur; });
-    svgs.forEach((s,i)=>{
+    sh.cells.forEach(c=>{
+      const host = document.createElement('div');
+      drawPlot(host, {...c.o, w:c.w, h:c.h});
+      const drawn = host.querySelector('svg');
+      if (!drawn){ if (++done === sh.cells.length && !failed) save(); return; }   // "nothing to draw"
       const img = new Image();
       img.onload = () => {
-        ctx.drawImage(img, 0, ys[i]*scale, boxes[i][2]*scale, boxes[i][3]*scale);
-        if (++done === svgs.length && !failed) cv.toBlob(b=>{
-          if (!b) { fail(); return; }
-          saveBlobAs(b, `rawdata_${S.c.length>3?S.c.length+'countries':S.c.join('-')}`
-                      + `_T${S.n}M_${STAMP.slice(0,10)}.png`);
-        });
+        ctx.drawImage(img, c.x, c.y, c.w, c.h);
+        if (++done === sh.cells.length && !failed) save();
       };
       img.onerror = () => { done++; fail(); };
-      img.src = svgToDataURL(s);
+      img.src = svgToDataURL(drawn);
     });
+    function save(){
+      cv.toBlob(b=>{
+        if (!b) { fail(); return; }
+        saveBlobAs(b, `rawdata_${S.c.length>3?S.c.length+'countries':S.c.join('-')}`
+                    + `_T${S.n}M_${STAMP.slice(0,10)}.png`);
+      });
+    }
   }
   function csvText(){
     // Full-observation counts, not shares or scaled coarse averages. The
@@ -8924,14 +9087,15 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     const rows = [], lists = views.flatMap(v=>v.l).concat(SUM || []);
     const keys = bandKeys(lists).filter(k=>isSelected(k)
       && (S.f !== null || lists.some(b=>(b.v[k]||0)>0)));
-    const selected = S.f !== null;
+    const selected = S.f !== null, est = lists.some(b=>b.est);
+    const total = b => b.est ? Math.round(b.tot*10)/10 : b.tot;
     rows.push(['series','window_months','period_from','period_to',...keys,
-      ...(selected ? ['SELECTED_TOTAL'] : []),'TOTAL'].join(','));
+      ...(selected ? ['SELECTED_TOTAL'] : []),'TOTAL',...(est ? ['PARTLY_AVERAGED'] : [])].join(','));
     const emit = (name,l)=>l.forEach(b=>rows.push(
       [`"${name.replace(/"/g,'""')}"`, S.n, pname(b.from), pname(b.to),
        ...keys.map(k=>(optionalBand(k) && typeof b.v[k] !== 'number') || (selected && !(k in b.v))
          ? '' : Math.round((b.v[k]||0)*10)/10),
-       ...(selected ? [Math.round(selectedTotal(b)*10)/10] : []), b.tot].join(',')));
+       ...(selected ? [Math.round(selectedTotal(b)*10)/10] : []), total(b), ...(est ? [b.est ? 1 : 0] : [])].join(',')));
     if (SUM && SUM.length) emit('COMBINED', SUM);
     views.forEach(v=>emit(v.c, v.l));
     return rows.join('\n');
@@ -9052,7 +9216,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
       // <base href="https://leraffl.github.io/…">. On the published site that
       // happens to be the same origin; served locally it is not, and the call
       // throws a SecurityError that takes the whole render down with it.
-      history.replaceState(null, '', location.href.split('#')[0] + hash);
+      history.replaceState(history.state, '', location.href.split('#')[0] + hash);
     } catch(e) {
       location.hash = hash;   // last resort: adds a history entry, still works
     }
@@ -9201,7 +9365,7 @@ function shareableTab(tab, { read, apply }){
     // An address without settings stays short until something is changed.
     if(!ready || now === null || now === q || (!now && q === start)) return;
     // location.href, not a bare hash: the page carries a <base href>.
-    try { history.replaceState(null, '', location.href.split('#')[0] + '#' + tab + '?' + q); } catch(e) {}
+    try { history.replaceState(history.state, '', location.href.split('#')[0] + '#' + tab + '?' + q); } catch(e) {}
   };
   const follow = () => {
     if(!ready || inHash() === null) return;
@@ -9251,30 +9415,72 @@ function stampedFilename(filename){
     : filename.slice(0, dot) + downloadTimestamp() + filename.slice(dot);
 }
 
+// The picture has a fixed format, whatever the size of the window: 16:9, and on
+// a phone 4:5 in the phone's own layout, so the type stays readable in a feed.
 function downloadPlotlyChart(plotId, filename){
-  if (typeof Plotly === 'undefined') return;
-  const opts = plotId === 'worldMapPlot'
-    ? { format:'png', width:1400, height:780, scale:2 }
-    : { format:'png', width:1200, height:700, scale:2 };
-  const go = () => Plotly.toImage(plotId, opts).then(url => {
-    saveDataUrlAs(url, stampedFilename(filename));
-  }).catch(err => console.warn('Chart download failed:', err));
-  if (plotId !== 'worldMapPlot') return go();
-  const gd = document.getElementById('worldMapPlot');
-  const title = document.getElementById('wmFigTitle')?.textContent || '';
-  const sub = document.getElementById('wmFigSub')?.textContent || '';
-  const note = document.getElementById('wmFigNote')?.textContent || '';
-  const ink = '#1a1a18', mute = '#55534c';
-  Plotly.relayout(gd, { annotations: [
-    { x:0.012, y:0.985, xref:'paper', yref:'paper', xanchor:'left', yanchor:'top', showarrow:false, align:'left',
-      text: `<b>${title}</b><br><span style="font-size:12px">${sub}</span>`,
-      font:{ family:'"Source Serif 4", Georgia, serif', size:18, color:ink } },
-    { x:0.012, y:0.015, xref:'paper', yref:'paper', xanchor:'left', yanchor:'bottom', showarrow:false,
-      text: note, font:{ size:11, color:mute } },
-    { x:0.988, y:0.015, xref:'paper', yref:'paper', xanchor:'right', yanchor:'bottom', showarrow:false,
-      text: '@LeRaffl', font:{ size:11, color:mute } }
-  ]}).then(go).then(() => Plotly.relayout(gd, { annotations: [] }));
+  const gd = document.getElementById(plotId);
+  if (typeof Plotly === 'undefined' || !gd || !gd.layout) return;
+  const map = plotId === 'worldMapPlot';
+  const size = map ? { width:1400, height:788 }
+    : window.innerWidth < 600 ? { width:540, height:675 } : { width:1200, height:675 };
+  // Not "Source Serif 4": Plotly cannot quote a font name with a number in it
+  // and writes a broken SVG. A picture has no access to web fonts anyway.
+  const serif = f => ({ ...f, family:'Georgia, serif' });
+  const layout = { ...gd.layout };
+  // On the page the title lines up with the text around it; a picture needs a margin.
+  if (layout.title && layout.title.font) {
+    const m = layout.margin;
+    layout.title = { ...layout.title, font: serif(layout.title.font), y:1, pad:{ t:22, l:24 } };
+    layout.margin = { t:m.t + 14, r:m.r + 14, b:m.b + 8, l:m.l + 24 };
+  }
+  if (map) {
+    const text = id => document.getElementById(id)?.textContent || '';
+    const ink = '#1a1a18', mute = '#55534c';
+    layout.annotations = [
+      { x:0.012, y:0.985, xref:'paper', yref:'paper', xanchor:'left', yanchor:'top', showarrow:false, align:'left',
+        text: `<b>${text('wmFigTitle')}</b><br><span style="font-size:12px">${text('wmFigSub')}</span>`,
+        font: serif({ size:18, color:ink }) },
+      { x:0.012, y:0.015, xref:'paper', yref:'paper', xanchor:'left', yanchor:'bottom', showarrow:false,
+        text: text('wmFigNote'), font:{ size:11, color:mute } },
+      { x:0.988, y:0.015, xref:'paper', yref:'paper', xanchor:'right', yanchor:'bottom', showarrow:false,
+        text: '@LeRaffl', font:{ size:11, color:mute } }
+    ];
+  }
+  Plotly.toImage({ data: gd.data, layout }, { format:'png', scale:2, ...size })
+    .then(url => saveDataUrlAs(url, stampedFilename(filename)))
+    .catch(err => {
+      console.warn('Chart download failed:', err);
+      alert(bevTr('The picture could not be made. Please try again.', 'Das Bild hat nicht geklappt. Versuch es bitte noch mal.'));
+    });
 }
+
+// -------- Charts under a finger --------
+// Up and down scrolls the page (dragmode is off on touch screens), sideways
+// reads the values. Covers every Plotly line and bar chart on the page.
+const TOUCH = !!window.matchMedia && matchMedia('(pointer: coarse)').matches;
+['pointerdown', 'pointermove'].forEach(type => document.addEventListener(type, e => {
+  if (e.pointerType !== 'touch' || !e.target.closest) return;
+  const gd = e.target.closest('.js-plotly-plot'), full = gd && gd._fullLayout;
+  if (!full || full.dragmode !== false || !full.xaxis || !full.yaxis) return;
+  scrubbed = gd;
+  const box = gd.getBoundingClientRect();
+  const xpx = e.clientX - box.left - full.xaxis._offset, ypx = e.clientY - box.top - full.yaxis._offset;
+  if (xpx < 0 || xpx > full.xaxis._length || ypx < 0 || ypx > full.yaxis._length) return;
+  Plotly.Fx.hover(gd, { xpx, ypx }, 'xy');
+}, { passive: true }));
+// Plotly would take the touch for a drag and show no values until it ends.
+document.addEventListener('touchstart', e => {
+  const gd = e.target.closest && e.target.closest('.js-plotly-plot .draglayer') && e.target.closest('.js-plotly-plot');
+  if (gd && gd._fullLayout.dragmode === false && gd._fullLayout.xaxis) e.stopPropagation();
+}, { capture: true, passive: true });
+// The values stay after the finger is gone; scrolling or a tap elsewhere clears them.
+let scrubbed = null;
+const unscrub = e => {
+  if (!scrubbed || (e.type === 'pointerdown' && scrubbed.contains(e.target))) return;
+  Plotly.Fx.unhover(scrubbed); scrubbed = null;
+};
+document.addEventListener('pointercancel', unscrub);
+document.addEventListener('pointerdown', unscrub, true);
 
 // -------- Mobile-safe file download --------
 // Every export on the page saves through here. Mobile browsers were the
@@ -9284,7 +9490,22 @@ function downloadPlotlyChart(plotId, filename){
 // URLs (Plotly / canvas PNGs) are unreliable as a download href on phones.
 // So: always a Blob, an <a download> attached to the page, revoked late.
 // Desktop behaviour is unchanged (one click, one file).
+// iPhone and iPad: the share sheet, where "Save Image" puts the picture into
+// Photos and apps can take it directly. A plain download ends up in Files there.
+const IOS = typeof navigator !== 'undefined' && (/iP(hone|ad|od)/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 function saveBlobAs(blob, filename){
+  if (IOS && navigator.canShare) {
+    const files = [new File([blob], filename, { type: blob.type.split(';')[0] })];
+    if (navigator.canShare({ files })) {
+      // Dismissed is fine; anything else (the tap is too long ago) downloads.
+      navigator.share({ files }).catch(e => { if (e.name !== 'AbortError') downloadBlobAs(blob, filename); });
+      return;
+    }
+  }
+  downloadBlobAs(blob, filename);
+}
+function downloadBlobAs(blob, filename){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
@@ -9542,9 +9763,48 @@ document.getElementById('exportDurPng')?.addEventListener('click', () => {
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
 const lbDl = document.getElementById('lbDownload');
-lb.addEventListener('click', e => { if(e.target === lb) lb.close(); });
-window.addEventListener('keydown', e => { if(lb.open && e.key==='Escape') lb.close(); });
-lbImg.addEventListener('click', () => { if(lb.open) lb.close(); });
+// The charts on the page, in reading order: arrow keys, ‹ › or a swipe go through them.
+let lbList = [], lbAt = 0;
+function lbShow(i){
+  if (i < 0 || i >= lbList.length) return;
+  lbAt = i;
+  const { it, alt } = lbList[i].__chart;
+  lbImg.src = it.url; lbImg.alt = alt; lbDl.href = it.url; lbDl.download = it.filename || 'chart.png';
+  document.getElementById('lbCount').textContent = `${i + 1} / ${lbList.length}`;
+  document.getElementById('lbPrev').disabled = i === 0;
+  document.getElementById('lbNext').disabled = i === lbList.length - 1;
+}
+function lbOpen(img){
+  lbList = [...document.querySelectorAll('#cols img.thumb')];
+  lbShow(lbList.indexOf(img));
+  lb.showModal(); lb.focus();
+  // Back closes the picture instead of leaving the page.
+  try { history.pushState({ ...history.state, picture: true }, '', location.href); } catch(e) {}
+}
+lb.addEventListener('close', () => {
+  if (history.state && history.state.picture) history.back();
+  const img = lbList[lbAt]; if (img) img.scrollIntoView({ block: 'nearest' });
+});
+window.addEventListener('popstate', () => { if (lb.open) lb.close(); });
+document.getElementById('lbPrev').addEventListener('click', () => lbShow(lbAt - 1));
+document.getElementById('lbNext').addEventListener('click', () => lbShow(lbAt + 1));
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') lbShow(lbAt - 1);
+  if (e.key === 'ArrowRight') lbShow(lbAt + 1);
+});
+lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) lb.close(); });
+let lbTouch = null;
+const lbZoomed = () => !!window.visualViewport && visualViewport.scale > 1.05;
+lb.addEventListener('touchstart', e => {
+  lbTouch = e.touches.length === 1 && !lbZoomed() ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (!lbTouch || lbZoomed()) return;
+  const dx = e.changedTouches[0].clientX - lbTouch.x, dy = e.changedTouches[0].clientY - lbTouch.y;
+  lbTouch = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) lbShow(lbAt + (dx < 0 ? 1 : -1));
+  else if (dy > 90 && dy > 1.5 * Math.abs(dx)) lb.close();
+}, { passive: true });
 
 // -------- Gallery loader --------
 const cols = document.getElementById('cols');
@@ -9592,7 +9852,7 @@ function compareItems(a,b,field,dir){ const sgn=dir==='asc'?1:-1; if(field==='cr
 // inserted into the upper sections pushed everything down and the view
 // appeared to jump. Paging state is reset by every filter/sort change.
 function buildCard(it){
-  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.addEventListener('click',()=>{ lbImg.src=it.url; lbImg.alt=img.alt; lbDl.href=it.url; lbDl.download=it.filename||'chart.png'; lb.showModal(); }); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const drawn=it.date?bevTr(`drawn ${it.date}`, `erstellt ${it.date}`):''; const right=`<span title="${drawn}">${it.period?prettyPeriod(it.period):''}</span>${drawn?`<span class="drawn"> · ${drawn}</span>`:''}`; meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
+  const card=document.createElement('article'); card.className='card g'; const box=document.createElement('div'); box.className='thumbbox'; const img=document.createElement('img'); img.className='thumb'; img.loading='lazy'; img.decoding='async'; img.src=it.url; img.alt=it.alt||`${it.country} – ${it.type}`; img.__chart={it,alt:img.alt}; img.addEventListener('click',()=>lbOpen(img)); box.append(img); const meta=document.createElement('div'); meta.className='meta'; const drawn=it.date?bevTr(`drawn ${it.date}`, `erstellt ${it.date}`):''; const right=`<span title="${drawn}">${it.period?prettyPeriod(it.period):''}</span>${drawn?`<span class="drawn"> · ${drawn}</span>`:''}`; meta.innerHTML=`<div class="left"><div class="country" title="${it.country}">${it.country}</div><div class="type" title="${TYPE_LABEL[it.type]||it.type}">${TYPE_LABEL[it.type]||it.type}</div>${scopeBadgeFor(it.country)}</div><div class="date">${right}</div><div class="tag-stack" data-tag-country="${(it.country||'').replace(/"/g,'&quot;')}"></div>`; const footer=document.createElement('div'); footer.className='footer'; const slug=it.country_slug||(it.filename||'').replace(/_(?:ICE_BEV|time|ttm_shares)_\d{8}\.png$/,'').replace(/_\d{8}\.png$/,''); const postSlug=it.type==='ttm_shares'?`${slug}_ttm`:slug; const postTitle=it.type==='ttm_shares'?bevTr(`Copy trailing-12-months (TTM) market split post text for ${it.country}`, `Post-Text zum 12-Monats-Mix für ${it.country} kopieren (auf Englisch)`):bevTr(`Copy social-media post text for ${it.country}`, `Social-Media-Post für ${it.country} kopieren (auf Englisch)`); const baseCountry=(it.country||'').replace(/\s*\(.*\)\s*$/,'').trim(); const srcSlug=SOURCE_PAGES[baseCountry]; const srcInline=sourceInlineLine(baseCountry); const briefLink=srcSlug?`<a class="btn btn--brief" href="sources/flyer/${srcSlug}.html" target="_blank" rel="noopener" title="${bevTr(`${baseCountry} on one page: verdict, mix over time, where the curve points. Saves as PDF.`, `${baseCountry} auf einer Seite: Fazit, Mix über die Zeit, wohin die Kurve zeigt. Lässt sich als PDF speichern.`)}">${bevTr('Brief', 'Steckbrief')}</a>`:''; footer.innerHTML=`<a class="btn" href="${it.url}" download>${bevTr('Download', 'Herunterladen')}</a><button class="btn" data-copy-post="${postSlug}" title="${postTitle}">${bevTr('Copy post', 'Post kopieren')}</button>${briefLink}<span class="filename">${it.filename}</span>`; card.append(box,meta,...(srcInline?[srcInline]:[]),footer); return card; }
 let galleryView = null;   // { byType, sections: {type: {col, more, list}} }
 function galleryStepRows(){
   // About one screenful (~GALLERY_STEP cards) per click, spread over the visible sections.
@@ -13531,6 +13791,7 @@ function marketBucket(rows, vars, test){
       plot_bgcolor: paper,
       font: { family: 'Public Sans, Helvetica Neue, sans-serif', size: 13, color: ink },
       hovermode: 'x unified',
+      dragmode: TOUCH ? false : 'zoom',
       hoverlabel: { bgcolor: paper, bordercolor: grid, font: { size: 12, family: 'Public Sans, Helvetica Neue, sans-serif' } },
       title: {
         text: title || bevTr('Registration share', 'Anteil an den Zulassungen'),
@@ -18535,6 +18796,13 @@ const WM_REGIONS = {
 };
 let wmCurrentRegion = 'world';
 let wmCurrentScale = 1;
+// Under a finger the map moves only once it is zoomed in; before that a swipe
+// scrolls the page.
+function wmDragmode(){
+  const zoomed = wmCurrentScale > 1;
+  document.getElementById('worldMapPlot').classList.toggle('is-zoomed', zoomed);
+  return TOUCH && !zoomed ? false : 'pan';
+}
 
 /* ── Build hover text for a row ── */
 function wmHover(row, mode, pct, pct2, value){
@@ -18737,6 +19005,7 @@ function wmRender(){
     paper_bgcolor: water,
     plot_bgcolor: water,
     margin: { l: 0, r: 0, t: 0, b: 0 },
+    dragmode: wmDragmode(),
     font: { family: 'Public Sans, Helvetica Neue, sans-serif', color: ink },
     geo: {
       bgcolor: water,
@@ -18787,7 +19056,7 @@ function wmRender(){
   };
 
   Plotly.newPlot('worldMapPlot', [traceNormal, tracePioneer, traceStalled, traceHidden], layout, {
-    responsive: true, displaylogo: false
+    responsive: true, displaylogo: false, ...(TOUCH && { displayModeBar: false })
   });
 
   const cap = (id, t) => { const n = document.getElementById(id); if (n) n.textContent = t; };
@@ -19011,13 +19280,17 @@ async function initWorldMap(){
     // Region buttons
     const regionBtns = document.querySelectorAll('#wmRegionBar button[data-region]');
     function setActiveRegion(key){
+      const wasZoomed = wmCurrentScale > 1;
       wmCurrentRegion = key;
       wmCurrentScale = 1;
       regionBtns.forEach(b => b.classList.toggle('is-active', b.dataset.region === key));
+      // Plotly keeps its drag handler once it had one; only a new map lets go.
+      if (TOUCH && wasZoomed) return wmRender();
       const region = WM_REGIONS[key] || WM_REGIONS.world;
       Plotly.relayout('worldMapPlot', {
         'geo.center': region.center,
-        'geo.projection.scale': wmCurrentScale * (region.scale || 1)
+        'geo.projection.scale': wmCurrentScale * (region.scale || 1),
+        dragmode: wmDragmode()
       });
     }
     regionBtns.forEach(b => {
@@ -19030,16 +19303,17 @@ async function initWorldMap(){
     document.querySelectorAll('#wmRegionBar button[data-zoom]').forEach(b => {
       b.addEventListener('click', () => {
         const action = b.dataset.zoom;
-        if (action === 'reset'){
-          wmCurrentScale = 1;
-        } else if (action === '+1'){
+        if (action === 'reset') return setActiveRegion(wmCurrentRegion);
+        if (action === '+1'){
           wmCurrentScale = Math.min(wmCurrentScale * 1.5, 20);
         } else if (action === '-1'){
           wmCurrentScale = Math.max(wmCurrentScale / 1.5, 0.3);
         }
+        if (TOUCH && wmCurrentScale <= 1) return wmRender();
         const region = WM_REGIONS[wmCurrentRegion] || WM_REGIONS.world;
         Plotly.relayout('worldMapPlot', {
-          'geo.projection.scale': wmCurrentScale * (region.scale || 1)
+          'geo.projection.scale': wmCurrentScale * (region.scale || 1),
+          dragmode: wmDragmode()
         });
       });
     });
