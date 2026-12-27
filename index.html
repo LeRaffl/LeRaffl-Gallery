@@ -252,7 +252,7 @@ td.late {
 .empty .fx-clear{margin-left:10px;vertical-align:baseline}
 
 /* Sidebar */
-.side{background:var(--surface);border:1px solid var(--line-3);border-radius:2px;padding:12px;position:sticky;top:var(--header-h);height:fit-content;z-index:10}
+.side{background:var(--surface);border:1px solid var(--line-3);border-radius:2px;padding:12px;position:sticky;top:var(--header-h);height:fit-content;z-index:3} /* under .tabs (4): at the end of the page the column is pushed up into the navigation */
 .side h2{margin:0 0 8px;font-size:14px;opacity:.9}
 select,input{width:100%;padding:10px 12px;border-radius:2px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:var(--select-arrow);background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px;padding-right:36px}
@@ -3831,7 +3831,7 @@ select.country-field,
 #durationsMount thead th,
 #speedMount thead th,
 .rank-table thead th{
-  position:sticky;top:0;z-index:2;
+  position:sticky;top:var(--head-top,0px);z-index:2;
   background:var(--surface-2);
   box-shadow:0 1px 0 var(--line-3);
   font-weight:600;font-size:12px;letter-spacing:.02em;
@@ -4185,7 +4185,8 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
     white-space:normal;
   }
   .speed-interval{grid-column:1 / -1}
-  .speed-axis-wrap{display:block;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 4px 8px;margin:0 0 4px}
+  #speedMount{--head-top:inherit;overflow-x:clip}   /* not hidden: that makes a scroller, and the axis would stick to it */
+  .speed-axis-wrap{display:block;position:sticky;top:var(--head-top,0px);z-index:3;background:var(--bg);padding:6px 4px 8px;margin:0 0 4px}
   .rank-country, #sharesMount .sh-country{flex-wrap:nowrap}
   td[data-label]::before{
     content:attr(data-label);
@@ -4243,9 +4244,21 @@ thead .speed-interval .speed-axis{margin-top:4px;min-width:8rem}
 .sh-asof{color:var(--muted);font-size:12px;white-space:nowrap}
 .sh-asof.is-current{color:transparent}
 #sharesMount,#thresholdsMount,#durationsMount{overflow:auto;-webkit-overflow-scrolling:touch}
+/* Column heads stay in view below the navigation. In a card that scrolls sideways
+   they can only stick to the card and scroll away with it, so where the rows fit,
+   the card does not scroll: Shares always, the others from 1180px, with several
+   vehicle classes picked (one more column) from 1280px.
+   The height comes from the tab: #speedMount is data-theme="light", which resets
+   --chrome-h to its start value. */
+.tab{--head-top:var(--chrome-h)}
+.tablecard{--head-top:0px}
+@media (min-width:701px){#sharesMount{--head-top:inherit;overflow:visible}}
+@media (min-width:1180px){:is(#thresholdsMount,#durationsMount,#speedMount).one-class{--head-top:inherit;overflow:visible}}
+@media (min-width:1280px){#thresholdsMount,#durationsMount,#speedMount{--head-top:inherit;overflow:visible}}
+/* Shift+Tab stops a row below the heads, not behind them. */
+.rank-table tbody :is(a,button,summary){scroll-margin-top:3rem}
 @media (min-width:701px){#sharesMount table{min-width:28rem}}
 #sharesMount table td,#sharesMount table th{vertical-align:middle}
-#sharesMount thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);box-shadow:0 1px 0 var(--line-3)}
 #sharesMount th.sortable{cursor:pointer}
 @media (max-width:600px){
   #sharesMount th,#sharesMount td{padding:8px}
@@ -4385,6 +4398,11 @@ h2 .fb-ctx-cluster:focus-within{opacity:1}
   .tabs{display:contents}
   .nav-primary{position:sticky;top:0;z-index:4;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
   .nav-sub{padding:6px 14px 0;border-bottom:1px solid var(--line)}
+}
+/* The five German labels need 358px with 9px at each side; a 375px phone has 355. */
+@media (max-width:380px){
+  .nav-primary .tablink,.nav-primary .tablink.active{padding-left:6px;padding-right:6px}
+  .nav-primary .tablink.active::after{left:6px;right:6px}
 }
 @media (prefers-reduced-motion:reduce){.fb-fab{transition:none}}
 
@@ -5107,6 +5125,7 @@ const VIEW_START_YEAR = 2015;
 
     <div id="fbList" class="fb-list" aria-live="polite"></div>
     <div id="fbEmpty" class="fb-empty" hidden data-de="Keine Diskussion passt zu deinen Filtern.">No discussions match your current filters.</div>
+    <div id="fbError" class="fb-empty" hidden data-de-html="Die Diskussionen lassen sich gerade nicht laden. <a href='https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden' target='_blank' rel='noopener'>Auf GitHub</a> kannst du sie trotzdem lesen.">The discussions could not be loaded just now. You can still read them <a href="https://github.com/LeRaffl/LeRaffl-Gallery/issues?q=label%3Afeedback+-label%3Ahidden" target="_blank" rel="noopener">on GitHub</a>.</div>
   </div>
 </section>
 
@@ -5959,7 +5978,7 @@ const VIEW_START_YEAR = 2015;
       <p class="rd-foot" id="rdCsvHint" data-de="CSV: die gewählten Antriebe als absolute Zahlen für volle beobachtete Zeitfenster, keine Anteile oder Mittelwerte grober Zeitfenster. TOTAL ist ungefiltert.">CSV: selected bands as absolute counts for full observed windows, not shares or coarse-window averages. TOTAL is unfiltered.</p>
     </div>
 
-    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)" data-de-html="<b>Was die Bänder bedeuten.</b> <b>BEV</b> ist rein elektrisch, <b>PHEV</b> Plug-in-Hybrid, <b>HEV</b> ein Hybrid ohne Stecker (in den meisten europäischen Quellen Voll- und Mildhybride zusammen). <b>Hybrid</b> ist ein gemeinsamer Topf, wenn die Quelle die beiden nicht trennt, <b>ICE</b> ein Verbrenner, den die Quelle nicht nach Benzin und Diesel aufteilt, <b>Other</b> eine Kategorie, die die Quelle zwar meldet, aber nicht benennt (LPG, CNG, Brennstoffzelle). Weist eine Quelle eine Kategorie erst ab einem bestimmten Zeitpunkt getrennt aus, wird das spätere Band wieder dort eingerechnet, wo es vorher gezählt wurde. Sonst zeigt das Diagramm einen Absturz, der nur eine geänderte Definition ist und keine Marktbewegung. Wählst du ein zweites Land dazu, werden beide auf das zusammengelegt, was beide liefern können; die Fußnote sagt, was zusammengelegt wurde. Ein Zeitraum erscheint nur, wenn das Fenster ein ganzes Vielfaches der gröbsten Beobachtung darin ist. Eine Strecke mit Quartalszahlen taucht also bei T3M, T6M und T12M auf, aber nicht bei T1M. Was zurückgehalten wird und warum: <a href='https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/35b-raw-data-quality-todo.md'>die Checkliste zur Datenqualität</a> (auf Englisch).">
+    <p class="small" style="margin-top:18px;max-width:78ch;color:var(--muted-2)" data-de-html="<b>Was die Bänder bedeuten.</b> <b>BEV</b> ist rein elektrisch, <b>PHEV</b> Plug-in-Hybrid, <b>HEV</b> ein Hybrid ohne Stecker (in den meisten europäischen Quellen Voll- und Mildhybride zusammen). <b>Hybrid</b> ist ein gemeinsamer Topf, wenn die Quelle die beiden nicht trennt, <b>ICE</b> ein Verbrenner, den die Quelle nicht nach Benzin und Diesel aufteilt, <b>Sonstige</b> eine Kategorie, die die Quelle zwar meldet, aber nicht benennt (LPG, CNG, Brennstoffzelle). Weist eine Quelle eine Kategorie erst ab einem bestimmten Zeitpunkt getrennt aus, wird das spätere Band wieder dort eingerechnet, wo es vorher gezählt wurde. Sonst zeigt das Diagramm einen Absturz, der nur eine geänderte Definition ist und keine Marktbewegung. Wählst du ein zweites Land dazu, werden beide auf das zusammengelegt, was beide liefern können; die Fußnote sagt, was zusammengelegt wurde. Ein Zeitraum erscheint nur, wenn das Fenster ein ganzes Vielfaches der gröbsten Beobachtung darin ist. Eine Strecke mit Quartalszahlen taucht also bei T3M, T6M und T12M auf, aber nicht bei T1M. Was zurückgehalten wird und warum: <a href='https://github.com/LeRaffl/LeRaffl-Gallery/blob/master/docs/architecture/35b-raw-data-quality-todo.md'>die Checkliste zur Datenqualität</a> (auf Englisch).">
       <b>What the bands mean.</b> <b>BEV</b> is battery-electric; <b>PHEV</b> plug-in hybrid;
       <b>HEV</b> a hybrid that does not plug in (most European sources count full and mild
       hybrids together); <b>Hybrid</b> a combined bucket where the
@@ -8244,10 +8263,10 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
              MHEV:'#c9a544', ICE:'#a65832', PETROL:'#8fa0bd', DIESEL:'#c98f52',
              FLEXFUEL:'#9b7a4e', OTHERS:'#5c6a78'};
   const LAB = {BEV:'BEV', FCEV:'FCEV / H₂', PHEV:'PHEV', EREV:'EREV', Hybrid:'Hybrid', HEV:'HEV', MHEV:'MHEV',
-               ICE:'ICE', PETROL:'Petrol', DIESEL:'Diesel', FLEXFUEL:'Flexfuel', OTHERS:'Other'};
+               ICE:'ICE', PETROL:bevTr('Petrol', 'Benzin'), DIESEL:'Diesel', FLEXFUEL:'Flexfuel', OTHERS:bevTr('Other', 'Sonstige')};
   // A band that absorbed another one says so, or the reader assumes "Petrol"
   // means the same thing here as on the chart beside it.
-  const SHORT = {HEV:'hybrids', MHEV:'mild hybrids', FLEXFUEL:'flexfuel', EREV:'EREV'};
+  const SHORT = {HEV:bevTr('hybrids', 'Hybride'), MHEV:bevTr('mild hybrids', 'Mildhybride'), FLEXFUEL:bevTr('flexfuel', 'Flexfuel'), EREV:'EREV'};
   const ORDER = ['BEV','FCEV','PHEV','EREV','Hybrid','HEV','MHEV','ICE','PETROL','DIESEL','FLEXFUEL','OTHERS'];
   const INK=tok('--text','#1a1a18'), MUT=tok('--muted','#55534c'), GRID=tok('--line-soft','rgba(26,26,24,.08)'), SURF=tok('--surface','#ffffff');
 
@@ -8261,7 +8280,8 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   })();
 
   const pname = m => `${Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`;
-  const plab  = m => ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m%12]
+  const MON   = window.__bevMonths ? window.__bevMonths() : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const plab  = m => MON[m%12]
                      + " '" + String(Math.floor(m/12)).slice(2);
   const nice  = v => Math.round(v).toLocaleString('en-US');
   const fmt   = v => v>=1e6 ? (v/1e6).toFixed(v>=1e7?0:1)+'M' : v>=1000 ? Math.round(v/1000)+'k' : Math.round(v);
@@ -8271,7 +8291,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   function labelFor(k, cs){
     const abs = [...new Set(cs.flatMap(c=>((DATA[c]||{}).folded||[])
       .filter(f=>f.endsWith('into '+k)).map(f=>SHORT[f.split(' ')[0]]||f.split(' ')[0])))];
-    return abs.length ? `${LAB[k] || k} (incl. ${abs.join(', ')})` : (LAB[k] || k);
+    return abs.length ? `${LAB[k] || k} (${bevTr('incl.', 'inkl.')} ${abs.join(', ')})` : (LAB[k] || k);
   }
 
   /* null = all (also future bands); [] = explicitly none. Unavailable
@@ -8293,7 +8313,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
     selectedTotal(b) * (b.scale || 1)));
   const displayValue = (b,k) => optionalBand(k) && typeof b.v[k] !== 'number' ? null
     : S.u === 'rel' ? (b.tot > 0 ? (b.v[k]||0)/b.tot : 0) : (b.v[k]||0)*(b.scale||1);
-  const fuelCaption = keys => 'Fuels: ' + keys.map(k=>LAB[k] || k).join(' + ');
+  const fuelCaption = keys => bevTr('Fuels: ', 'Antriebe: ') + keys.map(k=>LAB[k] || k).join(' + ');
   function availableFuels(cs, p){
     return orderedBands(cs.flatMap(c=>[
       ...Object.keys(DATA[c].b).map(k=>mapBand(k,p)),
@@ -8484,7 +8504,7 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
   function labelForBar(key, b){
     const label = labelFor(key,S.c);
     return key === 'OTHERS' && (b.unknown || []).includes('FCEV')
-      ? label + ' (FCEV not separated)' : label;
+      ? label + bevTr(' (FCEV not separated)', ' (FCEV nicht getrennt)') : label;
   }
   function slugOf(country){
     const row = INDEX.countries.find(x=>x.country===country);
@@ -8747,10 +8767,10 @@ window.__bevRenderSharesStandingsCard = renderSharesStandingsCard;
         + keys.filter(k=>S.f !== null || (b.v[k]||0)>0).reverse().map(k=>
           `<tr><td class="k"><span class="sw" style="background:${bandColour(k)}"></span>${esc(labelForBar(k, b))}</td>
            <td class="v">${S.u==='rel'?(displayValue(b,k)*100).toFixed(1)+'%':nice(displayValue(b,k))}</td></tr>`).join('')
-        + (S.f === null ? '' : `<tr class="tot"><td>Selected</td><td class="v">${S.u==='rel'
+        + (S.f === null ? '' : `<tr class="tot"><td>${bevTr('Selected', 'Gewählt')}</td><td class="v">${S.u==='rel'
             ? ((selectedTotal(b)/b.tot)*100).toFixed(1)+'% · '+nice(selectedTotal(b))
             : nice(selectedTotal(b)*(b.scale||1))}</td></tr>`)
-        + `<tr class="tot"><td>TOTAL (all bands)</td><td class="v">${nice(b.tot*(S.u==='abs'?(b.scale||1):1))}</td></tr></table>`;
+        + `<tr class="tot"><td>${bevTr('TOTAL (all bands)', 'TOTAL (alle Antriebe)')}</td><td class="v">${nice(b.tot*(S.u==='abs'?(b.scale||1):1))}</td></tr></table>`;
       tip.classList.add('on');
     };
     const hide = () => el.querySelectorAll('.rd-tip,.rd-hit.on').forEach(x=>x.classList.remove('on'));
@@ -12813,12 +12833,8 @@ renderTable();
     }[key] || ((a,b)=>a.yStart-b.yStart);
     return arr.slice().sort(cmp);
   }
-  function yearToPeriod(y){
-    if(!isFinite(y)) return '';
-    const yr=Math.floor(y);
-    const m=Math.min(12,Math.max(1,Math.round((y-yr)*12)+1));
-    return yr+'-'+String(m).padStart(2,'0');
-  }
+  // The same step from date to month as Thresholds and the country card.
+  function yearToPeriod(y){ return isFinite(y) ? yearsIndexToDate(y).slice(0,7) : ''; }
   function fmtYearMonth(y){
     const p=yearToPeriod(y);
     if(!p) return '—';
@@ -16589,8 +16605,8 @@ const container = document.getElementById('fleetCategoryContainer');
   if (hasPhev) categories.push({ id: 'fleetShowPHEV', label: 'PHEV', checked: true });
   if (hasHev) categories.push({ id: 'fleetShowHEV', label: 'HEV', checked: true });
   if (hasHybrid) categories.push({ id: 'fleetShowHYBRID', label: bevTr('Hybrid (combined PHEV+HEV)', 'Hybrid (PHEV + HEV zusammen)'), checked: true });
-  if (hasDiesel) categories.push({ id: 'fleetShowDIESEL', label: 'Diesel', checked: true });
   if (hasPetrol) categories.push({ id: 'fleetShowPETROL', label: bevTr('Petrol', 'Benzin'), checked: true });
+  if (hasDiesel) categories.push({ id: 'fleetShowDIESEL', label: 'Diesel', checked: true });
 
   categories.push({ id: 'fleetShowOTHERS', label: bevTr('Other', 'Sonstige'), checked: true });
 
@@ -17367,8 +17383,8 @@ function buildFleetPlot() {
     PHEV:   '#3a78b5',
     HEV:    '#b0862c',
     HYBRID: '#8f6a24',
-    PETROL: '#a4713f',
-    DIESEL: '#7d5230',
+    PETROL: '#7d5230',
+    DIESEL: '#a4713f',   // the lighter brown, as in Raw Data
     OTHERS: '#5c4a3a'
   };
 
@@ -17377,8 +17393,8 @@ function buildFleetPlot() {
     { key:'PHEV',   label:'PHEV', show:showPHEV },
     { key:'HEV',    label:'HEV', show:showHEV },
     { key:'HYBRID', label:'Hybrid', show:showHYBRID },
-    { key:'DIESEL', label:'Diesel', show:showDIESEL },
     { key:'PETROL', label:bevTr('Petrol', 'Benzin'), show:showPETROL },
+    { key:'DIESEL', label:'Diesel', show:showDIESEL },
     { key:'OTHERS', label:bevTr('Other', 'Sonstige'), show:showOTHERS }
   ];
 
@@ -17754,6 +17770,37 @@ async function initFleetTab() {
 // allowing inline <br>, <em>, etc. without escaping.
 const FAQ_DATA = [
   // ----- GENERAL (BASICS) -----
+  // "How the numbers work" on the home page lands here: start with what is modelled.
+  { tag: 'general', label: 'General', q: 'What does this project do?',
+    answers: ['It visualizes and compares how countries transition from ICE-dominated new registrations to BEV-dominated new registrations.'],
+    qDe: 'Was macht dieses Projekt?',
+    answersDe: [
+      'Es zeigt und vergleicht, wie Länder von Neuzulassungen voller Verbrenner zu Neuzulassungen voller E-Autos wechseln.'
+    ] },
+  { tag: 'general', label: 'General', q: 'What exactly is being modeled?',
+    answers: ['The BEV share of new vehicle registrations over time.'],
+    qDe: 'Was genau wird modelliert?',
+    answersDe: [
+      'Der BEV-Anteil an den Neuzulassungen über die Zeit.'
+    ] },
+  { tag: 'general', label: 'General', q: 'Is this a forecast?',
+    answers: ['No. It is a best-fit description of the transition as of today, conditional on currently observed data.'],
+    qDe: 'Ist das eine Prognose?',
+    answersDe: [
+      'Nein. Es ist die Kurve, die nach heutigem Stand am besten zu den bisher gemessenen Daten passt.'
+    ] },
+  { tag: 'general', label: 'General', q: 'What does the curve mean in plain English?',
+    answers: ['It shows what the transition looks like if the structure visible in the data continues.'],
+    qDe: 'Was heißt die Kurve, ganz einfach gesagt?',
+    answersDe: [
+      'Sie zeigt, wie der Umstieg aussieht, wenn das Muster in den Daten so weitergeht.'
+    ] },
+  { tag: 'general', label: 'General', q: 'Why do curves change over time?',
+    answers: ['Because the model is refit when new data arrives, so parameters and derived dates update.'],
+    qDe: 'Warum ändern sich die Kurven mit der Zeit?',
+    answersDe: [
+      'Weil das Modell neu rechnet, sobald neue Daten kommen. Dabei ändern sich die Parameter und alle Daten, die daraus folgen.'
+    ] },
   { tag: 'general', label: 'General', q: 'What do the small tags on gallery cards mean?',
     answers: [
       'Each gallery card carries up to three stacked tags summarising the country\u2019s curve at a glance. All three are computed from the same Weibull fit shown in <em>Thresholds</em> and <em>Durations</em>.',
@@ -17826,36 +17873,6 @@ const FAQ_DATA = [
       '<b>Die Größen lassen sich nur innerhalb eines Diagramms vergleichen.</b> Weil Mittelwert und Standardabweichung pro Land gerechnet werden, heißt ein großer Punkt bei einem kleinen Markt „ein voller Monat für diesen Markt“, nicht „ein großer Markt“. Vergleich also keinen Punkt aus Malta mit einem aus Deutschland.',
       'Das gilt für die gemessenen Punkte im Diagramm <em>BEV trajectory</em> und für alle drei Reihen im Diagramm <em>BEV / ICE / PHEV</em>.',
       'Die Kurve nutzt dieselben Monatssummen, aber anders: Die Regression minimiert <code>sum((residual × TOTAL)²)</code>, ein voller Monat zieht die Kurve also stärker. Der Punkt, den du siehst, ist dieselbe Zahl, für die Anzeige z-transformiert. Ein großer Punkt heißt also wirklich „dieser Wert zählte mehr“, aber die beiden Umrechnungen sind nicht dieselben, und die Größen sind nicht die Gewichte.'
-    ] },
-  { tag: 'general', label: 'General', q: 'What does this project do?',
-    answers: ['It visualizes and compares how countries transition from ICE-dominated new registrations to BEV-dominated new registrations.'],
-    qDe: 'Was macht dieses Projekt?',
-    answersDe: [
-      'Es zeigt und vergleicht, wie Länder von Neuzulassungen voller Verbrenner zu Neuzulassungen voller E-Autos wechseln.'
-    ] },
-  { tag: 'general', label: 'General', q: 'What exactly is being modeled?',
-    answers: ['The BEV share of new vehicle registrations over time.'],
-    qDe: 'Was genau wird modelliert?',
-    answersDe: [
-      'Der BEV-Anteil an den Neuzulassungen über die Zeit.'
-    ] },
-  { tag: 'general', label: 'General', q: 'Is this a forecast?',
-    answers: ['No. It is a best-fit description of the transition as of today, conditional on currently observed data.'],
-    qDe: 'Ist das eine Prognose?',
-    answersDe: [
-      'Nein. Es ist die Kurve, die nach heutigem Stand am besten zu den bisher gemessenen Daten passt.'
-    ] },
-  { tag: 'general', label: 'General', q: 'What does the curve mean in plain English?',
-    answers: ['It shows what the transition looks like if the structure visible in the data continues.'],
-    qDe: 'Was heißt die Kurve, ganz einfach gesagt?',
-    answersDe: [
-      'Sie zeigt, wie der Umstieg aussieht, wenn das Muster in den Daten so weitergeht.'
-    ] },
-  { tag: 'general', label: 'General', q: 'Why do curves change over time?',
-    answers: ['Because the model is refit when new data arrives, so parameters and derived dates update.'],
-    qDe: 'Warum ändern sich die Kurven mit der Zeit?',
-    answersDe: [
-      'Weil das Modell neu rechnet, sobald neue Daten kommen. Dabei ändern sich die Parameter und alle Daten, die daraus folgen.'
     ] },
   { tag: 'general', label: 'General', q: 'Why are some countries ahead?',
     answers: ['Because adoption drivers differ by taxes, incentives, charging, vehicle supply, income, fleet structure and policy.'],
@@ -19427,6 +19444,7 @@ const FB_STATE = {
   filters: { cat: 'all', status: 'all', search: '' },
   sort: 'newest',
   loaded: false,
+  failed: false,   // the list could not be fetched; an empty list is not "no match"
   captchaAnswer: null,
   prefillContext: null,
   image: null   // { base64: string, ext: string, name: string } or null
@@ -19502,6 +19520,7 @@ async function fbLoad(){
   } catch (err) {
     console.warn('[feedback] could not load issues:', err);
     FB_STATE.issues = [];
+    FB_STATE.failed = true;
   }
   FB_STATE.loaded = true;
   fbRender();
@@ -19592,7 +19611,9 @@ function fbRender(){
   // Pinned threads always float to the top (FAQ-style), independent of sort.
   rows.sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0));
 
-  empty.hidden = rows.length > 0;
+  const failed = FB_STATE.failed && !FB_STATE.issues.length;
+  document.getElementById('fbError').hidden = !failed;
+  empty.hidden = failed || rows.length > 0;
   mount.innerHTML = rows.map(fbRenderThread).join('');
   mount.querySelectorAll('.fb-thread-head').forEach(h => {
     h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
@@ -21378,9 +21399,11 @@ const TAG_LABEL_DE = { past: 'Geschafft', ontrack: 'Auf Kurs', late: 'Hinterher'
              'text-anchor="end" font-family="var(--font-ui)">'+bevTr('latest data', 'neueste Daten')+' · '+esc(monthShort(latest))+'</text>');
     }
 
-    var labels=[];
-    picks.forEach(function(r,i){
-      var col = r.country==='World' ? '#4a5560' : (r.country==='EU' ? '#2c5f8a' : SERIES[i%SERIES.length]);
+    var labels=[], used=0;
+    picks.forEach(function(r){
+      /* World and EU have their own colours and use up none of SERIES. Counted in,
+         they left the last country (Japan) with Norway's blue. */
+      var col = r.country==='World' ? '#4a5560' : (r.country==='EU' ? '#2c5f8a' : SERIES[used++%SERIES.length]);
       var isHome=(r.country===hc);
       /* Welt und EU haben kein eigenes data_per; ihr Schnitt liegt auf der
          Datenrand-Linie, sonst blieben sie bis 2030 durchgezogen. */
