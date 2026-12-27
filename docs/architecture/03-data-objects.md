@@ -63,7 +63,7 @@ CSV with header. **Wide-but-sparse**: per-country only the fuel columns that the
 | Column | Required | Type | Notes |
 |---|---|---|---|
 | `period` | yes | `YYYY-MM` | Month-resolution. Quarterly rows use the middle month (Q1→Feb, Q2→May, Q3→Aug, Q4→Nov). Yearly rows use July (`YYYY-07`). |
-| `time_interval` | yes | `monthly` \| `monthly_est` \| `quarterly` \| `yearly` | Drives the post-text "TTM" computation and the chart x-axis treatment. `monthly_est` = a monthly row whose figures are partly estimated from annual data (e.g. a year figure spread evenly over months without a monthly release); it counts as `monthly` in every calculation (`load_country_csv()` sets `time_interval = monthly`, `estimated = TRUE`), and the main and ICE/BEV charts draw those points hollow in their normal colour with a legend entry "Monthly (estimated from annual data)" shown only when such points exist. Only Vietnam uses it so far ([64](64-source-vietnam.md)); say which component is estimated in `notes`. |
+| `time_interval` | yes | `monthly` \| `monthly_est` \| `quarterly` \| `yearly` | Drives the post-text "TTM" computation and the chart x-axis treatment. `monthly_est` = a monthly row whose figures are partly estimated from a year or a quarter (e.g. a year figure spread over months without a monthly release, or ACEA's quarter by fuel spread by the month's registrations); it counts as `monthly` in every calculation (`load_country_csv()` sets `time_interval = monthly`, `estimated = TRUE`), and the main and ICE/BEV charts draw those points hollow in their normal colour with a legend entry "Monthly (partly estimated)" shown only when such points exist. Use it when BEV or TOTAL is estimated; a row with both counted stays `monthly` and only its note names the split fuels. Used by Vietnam ([64](64-source-vietnam.md)) and by the older years of 18 other countries ([67](67-data-corrections.md)); say which component is estimated in `notes`. |
 | `variant` | yes | string | Always `Whole` for top-level country files. Reserved for future per-CSV variants. |
 | `source` | yes | string | Short name of the source (`KBA`, `Statistik Austria`). Carried per-row so the maintainer can audit which row came from where; a bare link is tolerated (a Submit-Data PR may carry one) but never shown as a name. What charts, `params.csv` and `series/` display is derived from this column — see `params.csv` → `source`. |
 | `BEV` | yes | numeric | Battery electric vehicles registered in the period. |
@@ -128,11 +128,12 @@ it may also carry empty `notes` simply because the convention didn't exist yet.
 
 **A partly estimated BEV column.** When a row's BEV figure contains an
 estimated part next to observed figures, the row stays `monthly` (it is not
-`monthly_est`, which means "the month itself is a share of a year figure")
+`monthly_est`, which means "the month itself is a share of a year or quarter")
 and its `notes` **start** a clause with the fixed phrase
 `BEV incl. est. N …`, N being the estimated units in that row's BEV. Machine
 readers (the shares catalog, the source pages) look for that phrase; keep it
-verbatim. Current user: Vietnam's non-VinFast BEV estimate
+verbatim. Current users: Singapore 2020-02 to 2022-06 (there together with
+`monthly_est`) and Vietnam's non-VinFast BEV estimate
 ([64](64-source-vietnam.md) §2c).
 
 ### Owner / lifecycle
@@ -345,7 +346,7 @@ Same as params.csv — rewritten line-level by `R/upsert.R::upsert_weights` on e
 
 - **Author**: R Render Pipeline (via the Action) or Legacy Local R (via the maintainer's Mac).
 - **Created**: One quartet per render run. Old PNGs from previous run-days stay in the `images/<period>/` folder as historical record (you can `git log` them to see how the curve shifted).
-- **Read by**: GitHub Pages (the Gallery), externally embedded by anyone who links to a chart.
+- **Read by**: the Gallery (current charts from GitHub Pages, older ones from the repository, [02 § 2.8](02-components.md#28-github-pages)), externally embedded by anyone who links to a chart.
 
 ### Why include the render-day in the filename?
 
@@ -555,6 +556,8 @@ Maintainer-curated, now partly automated. `fleet/fleet_initial.csv` uses the har
 ### Where
 
 - `assets/flags/<slug>.png` — one per country/variant, used as a watermark in the corner of charts. Sources and licences: [`assets/flags/SOURCES.md`](../../assets/flags/SOURCES.md)
+- `assets/flags/small/<slug>.webp` — generated small copies for lists on the site (`scripts/build_flag_thumbs.py`, [02 § 2.20](02-components.md#220-link-previews-sitemap-and-small-flags))
+- `assets/og/<slug>.png`, `assets/og-image.png` — generated link-preview images (`scripts/build_og_cards.py`); `assets/og/` also holds hand-made ones for articles. `assets/fonts/og/` has the fonts they use (OFL)
 - `assets/fonts/fontawesome/otfs/*.otf` — Font Awesome 6 Brands OTFs used for the X and Bluesky icons in chart captions (`render_country.R`). `icomoon.ttf` may still sit under `assets/fonts/` but is no longer referenced for captions.
 - `assets/variant/{ldv,hdv,bus}.png` — symbol overlays for variant slices
 

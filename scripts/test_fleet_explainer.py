@@ -41,7 +41,9 @@ check(fm.get("slug") == "fleet" and fm.get("figures") == "fleet" and fm.get("flo
 
 page_path = ROOT / "sources" / "fleet.html"
 page = page_path.read_text(encoding="utf-8") if page_path.exists() else ""
-check(page and page == bsp.build_explainer_page(fm, DOC),
+built = bsp.page_head.with_meta(bsp.build_explainer_page(fm, DOC), "sources/fleet.html",
+                                bsp.page_head.card_versions(ROOT))
+check(page and page == built,
       "sources/fleet.html is what the generator builds from the document (re-run build_source_pages.py)")
 check('src="../assets/fleet_figures.js"' in page and 'FleetFigures.mount(document,{base:"../"})' in page,
       "the page loads and mounts the figure script")

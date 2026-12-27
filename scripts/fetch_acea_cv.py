@@ -954,6 +954,13 @@ def handle_checkpoint(data_dir: Path, country: str, variant: str, year: int,
             if moves:
                 new_row["notes"] += _moves_note(moves)
             if not row_equals(existing, new_row, fields):
+                before, after = _num((existing or {}).get("TOTAL")), delta["TOTAL"]
+                if before and abs(after - before) >= 100 and not 0.5 < after / before < 2:
+                    # Romania's buses, Q1 and H1 2024: the release counted minibuses
+                    # up to 3.5 t for once, in both columns (doc 38, § 2).
+                    print(f"::warning title=ACEA commercial vehicles::{country} {variant} "
+                          f"Q{target_q} {year}: TOTAL {before:g} becomes {after:g}. One of the two "
+                          f"releases has another scope; compare them with the year's figure.")
                 by_period[period] = new_row
                 print(f"    {country} {variant} Q{target_q} {year}: "
                       f"{'added' if existing is None else 'revised'}")

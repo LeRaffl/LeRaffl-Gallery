@@ -639,14 +639,14 @@
  },
  "Ukraine": {
   "data_file": "data/Ukraine.csv",
-  "delta": 4.5,
-  "head": "About 1 in 4 new cars is battery electric.",
+  "delta": -7.9,
+  "head": "About 1 in 6 new cars is battery electric.",
   "is_stub": false,
-  "share": 22.7,
+  "share": 15.9,
   "slug": "ukraine",
   "source": "Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register",
-  "source_url": "https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0",
-  "through": "Aug 2026"
+  "source_url": "https://data.gov.ua/dataset/00a6c5c6-ff57-406c-a6e5-795acbaca5c3",
+  "through": "Nov 2026"
  },
  "Uruguay": {
   "data_file": "data/Uruguay.csv",
@@ -661,13 +661,13 @@
  },
  "Vietnam": {
   "data_file": "data/Vietnam.csv",
-  "delta": 11.5,
-  "head": "About 2 in 5 new cars are battery electric.",
+  "delta": 9.2,
+  "head": "About half of new cars are battery electric.",
   "is_stub": false,
-  "share": 44.5,
+  "share": 45.9,
   "slug": "vietnam",
   "source": "VAMA members' sales (dealer reports) and VAMA's estimate of non-member imports; VinFast delivery records; Hyundai Thành Công sales records",
   "source_url": "http://vama.org.vn/en/sales-report.html",
-  "through": "Sep 2026"
+  "through": "Nov 2026"
  }
 }

@@ -280,6 +280,16 @@ def test_card_latest_table_shows_an_empty_bev_cell_as_unknown():
     assert newest.count(">—<") == 3 and "0.0" not in newest
 
 
+def test_card_latest_table_prints_the_share_with_its_decimal():
+    # The percent sign is in the column's head; cutting it off once took the
+    # decimal with it, and 13.6 read "13.".
+    rows = _rows(13, TOTAL=lambda i: 1000, BEV=lambda i: 136, HEV=lambda i: 4)
+    html = mc.build_latest_table(rows, hev_full=False)
+    newest = html.split("<tr>")[2]
+    assert all(f'<td class="num">{v}</td>' in newest for v in ("13.6", "0.40", "86.0")), newest
+    assert "Hybrid%" in html and "HEV%" in mc.build_latest_table(rows, hev_full=True)
+
+
 def test_card_shift_refuses_overlapping_columns():
     rows = _rows(24, TOTAL=lambda i: 100, BEV=lambda i: 10, HEV=lambda i: 50,
                  MHEV=lambda i: 45)
@@ -604,6 +614,17 @@ def _shown_sums(html):
     return pp, now
 
 
+def test_full_hybrid_only_where_the_source_counts_full_hybrids_alone():
+    entries, _ = bsp.collect_entries()
+    full = {fm["country"] for fm, _stub in entries if mc.hev_full(bsp.apply_group_defaults(fm))}
+    assert full == {"UK", "Vietnam", "Argentina", "Uruguay"}, full
+    # ACEA's figure includes mild hybrids: the page must not call it full.
+    croatia = next(bsp.apply_group_defaults(fm) for fm, _ in entries if fm["country"] == "Croatia")
+    shift = mc.powertrain_shift(mc.whole_rows(croatia["data_file"]), mc.hev_full(croatia))
+    assert "Hybrid" in {r["label"] for r in shift["rows"]}
+    assert "mild" in croatia["hev_note"]
+
+
 def test_every_country_split_adds_up():
     # "Who gained, who lost": the rows are one split of one denominator, so
     # the changes sum to 0 and the shares to 100 % (rounding only), also
@@ -615,7 +636,7 @@ def test_every_country_split_adds_up():
     for fm, _stub in entries:
         fm = bsp.apply_group_defaults(fm)
         shift = mc.powertrain_shift(mc.whole_rows(fm.get("data_file")),
-                                    fm.get("hev_split") is True)
+                                    mc.hev_full(fm))
         if not shift:
             continue
         checked += 1
