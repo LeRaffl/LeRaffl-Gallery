@@ -249,7 +249,7 @@ def label_mismatches(rows):
             idx[i] - idx[i - 1] if i else None)
         want = {1: "monthly", 3: "quarterly", 12: "yearly"}.get(gap)
         got = (r.get("time_interval") or "").strip().lower()
-        # monthly_est is a monthly row estimated from annual data (doc 03):
+        # monthly_est is a monthly row partly estimated from a year or quarter (doc 03):
         # its spacing is monthly, so it is not a mislabel.
         if got == "monthly_est":
             got = "monthly"
@@ -262,6 +262,27 @@ def label_mismatches(rows):
 
 
 # ---------------------------------------------------------------- the pipeline
+
+# Registries that were shut for a whole month: no row in the CSV, and zero is
+# the documented count. docs/architecture/45-source-peru.md
+CLOSED_MONTHS = {"Peru": ("2020-04",)}
+
+
+def _close_cycle(cyc, gi, step, idx, G, whole, why, okrow, vals, total, cols):
+    """Accept the rows of one complete coarse cycle when their SUM closes."""
+    cyc = list(cyc)
+    if len(cyc) != gi // step or all(okrow[k] for k in cyc):
+        return
+    if any(idx[k] != idx[cyc[0]] + step * at or G[k] != gi or whole[k]
+           or not (okrow[k] or (why[k] or "").startswith("bands miss"))
+           for at, k in enumerate(cyc)):
+        return
+    t = sum(total[k] for k in cyc)
+    if abs(sum(vals[k].get(c, 0.0) for k in cyc for c in cols) - t) > RECONCILE_TOL * t:
+        return
+    for k in cyc:
+        okrow[k], why[k] = True, None
+
 
 def build_country(country, rows):
     """One `Whole` CSV → one drawable series, or None if nothing survives."""
@@ -339,7 +360,9 @@ def build_country(country, rows):
     for i, v in enumerate(vals):
         if total[i] <= 0 or any(c in v for c in ICE_COLS):
             continue
-        if not all(c in v for c in ev_cols):
+        # PHEV empty beside a filled HEV: one hybrid figure that holds both
+        # (Germany 2012), so the remainder is still combustion only.
+        if not all(c in v or (c == "PHEV" and v.get("HEV")) for c in ev_cols):
             continue
         rest = total[i] - sum(v.values())
         if rest / total[i] > RESIDUAL_MIN:
@@ -467,7 +490,15 @@ def build_country(country, rows):
     G = [max(gcol[c][i] for c in cols) for i in range(n)]
     out_m, out_g, out_t, out_ranges = [], [], [], []
     out_b = {c: [] for c in cols}
-    partial = 0
+    # A row whose own bands miss its TOTAL may only be the average of a quarter
+    # beside a monthly TOTAL (Poland 2018: +10.5 % in February, -9.7 % in
+    # March). Judge such a cycle as a whole: if it closes, it is drawn whole.
+    for i in range(n):
+        gi = G[i]
+        if gi != step and not whole[i] and okrow[i] and idx[i] % gi == 0:
+            _close_cycle(range(i, min(n, i + gi // step)), gi, step, idx, G,
+                         whole, why, okrow, vals, total, cols)
+    averaged = []       # output rows that carry part of a coarser average
     i = 0
     while i < n:
         if not okrow[i]:
@@ -497,12 +528,27 @@ def build_country(country, rows):
             j += 1
         complete = (idx[j] - idx[i] + step == gi) and (idx[j] % gi == gi - step)
         if not complete:
-            # Drawn short, a half-year summed and drawn a year wide would be a
-            # lie about the level. Dropping it is the honest option.
-            partial += j - i + 1
+            # Not a whole cycle, so it cannot be summed into one bar. The rows
+            # are in the CSV and each closes to its own TOTAL, so they are drawn
+            # as the months they are and marked as averages. Dropping them (until
+            # 2026-12) tore a hole of a year into every trailing window.
+            # Three equal numbers across two quarters are no quarterly average,
+            # only a coincidence of small counts (Malta's 33 plug-in hybrids).
+            a, z = i, j
+            while a > 0 and G[a - 1] == gi and idx[a] - idx[a - 1] == step:
+                a -= 1
+            while z + 1 < n and G[z + 1] == gi and idx[z + 1] - idx[z] == step:
+                z += 1
+            chance = gi == 3 * step and z - a + 1 == 3
             for k in range(i, j + 1):
-                why[k] = (f"incomplete {gi}-month cycle "
-                          f"({j - i + 1} of {gi // step} rows present)")
+                if not chance:
+                    averaged.append(len(out_m))
+                out_m.append(idx[k])
+                out_g.append(step)
+                out_t.append(total[k])
+                out_ranges.append((k, k))
+                for c in cols:
+                    out_b[c].append(vals[k].get(c, 0.0))
             i = j + 1
             continue
         acc = {c: sum(vals[x].get(c, 0.0) for x in range(i, j + 1)) for c in cols}
@@ -516,6 +562,20 @@ def build_country(country, rows):
 
     if not out_m:
         return None
+
+    # A month in which nobody could register a car is a zero, not a gap.
+    for period in CLOSED_MONTHS.get(country, ()):
+        m = midx(period)
+        at = next((k for k, x in enumerate(out_m) if x > m), len(out_m))
+        if m in out_m or not at or at == len(out_m) or out_m[at - 1] != m - 1:
+            continue
+        out_m.insert(at, m)
+        out_g.insert(at, 1)
+        out_t.insert(at, 0.0)
+        out_ranges.insert(at, (0, -1))
+        for c in cols:
+            out_b[c].insert(at, 0.0)
+        averaged = [k + (k >= at) for k in averaged]
 
     result = {
         "country": country,
@@ -536,6 +596,8 @@ def build_country(country, rows):
         "b": {c: [round(x, 1) for x in out_b[c]] for c in cols},
         "why": {rows[i]["period"]: why[i] for i in range(n) if why[i]},
     }
+    if averaged:
+        result["avg"] = averaged
     if has_fcev:
         values, resolution = [], []
         for output, (a, b) in enumerate(out_ranges):

@@ -50,12 +50,12 @@ check("Fleet search keeps UK aliases",
       "SEARCH_ALIASES[shown]" in H.split("function populateFleetCountries")[1][:2000])
 
 # --- 12. Labels without for ---
-for sid in ("compareSlot1", "compareSlot2", "compareSlot3", "fleetCountries", "compareVariant"):
+for sid in ("fleetCountries", "compareVariant", "compareFillN"):
     check(f'label for="{sid}" present', f'for="{sid}"' in H)
 check("Powertrain uses aria-labelledby group",
       'id="comparePowertrainLabel"' in H and 'aria-labelledby="comparePowertrainLabel"' in H)
-check("Compare extras get a visible Series label",
-      "compare-extra-lab" in H and "Series " in H.split("function addCompareExtra()")[1][:800])
+check("Compare's list of series has a name",
+      'id="compareSeries" role="group" aria-label="Series in the chart"' in H)
 check("Raw Data Units/Show/Axes use aria-labelledby",
       all(x in H for x in ("rdUnitsLab", "rdTfLab", "rdQualLab", "rdAxLab")))
 
@@ -78,9 +78,7 @@ check("Builder Small Markets has a single space before (",
 check("Compare Small Markets uses units/year like Builder",
       "Small Markets (<50k units/year)" in H
       and "new cars/yr" not in H)
-check("Compare Pin 1 placeholder is not Choose region",
-      "Choose region" not in H
-      and ("— Choose —" in H or "— Choose country —" in H))
+check("no field asks to choose a region where a country belongs", "Choose region" not in H)
 
 # --- 15. Fleet category capitalization ---
 check("Fleet checkbox labels use title case Diesel/Petrol/Hybrid/Other",
@@ -111,8 +109,8 @@ check("empty Clear all hooks the shared clearAll / __fxClearAll",
 
 # --- 19. Phone width (375 px) ---
 check("World Map class buttons wrap instead of widening the page",
-      "flex-wrap:wrap" in H.split("\n.wm-seg{")[1].split("}")[0]
-      and "white-space:nowrap" in H.split("\n.wm-var{")[1].split("}")[0])
+      "flex-wrap:wrap" in H.split("\n#wmVarSeg,.wm-views{")[1].split("}")[0]
+      and "white-space:nowrap" in H.split("\n.wm-var,.wm-views .wm-btn{")[1].split("}")[0])
 check("Time Interval axis: every label on its own year, one per decade",
       "axisHtml(10)" in H and "axisHtml(5)" not in H
       and "left:clamp(" in H.split(".speed-axis span{")[1].split("}")[0]

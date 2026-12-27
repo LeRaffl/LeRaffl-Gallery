@@ -1,52 +1,52 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2012-01,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,210195.0,
-2012-02,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,224318.0,
-2012-03,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,339123.0,
-2012-04,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,274066.0,
-2012-05,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,289977.0,
-2012-06,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,296722.0,
-2012-07,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,247860.0,TOTAL corrected to 247860 (was 543321) per KBA PM 17/2012
-2012-08,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,226455.0,
-2012-09,quarterly,Whole,KBA,269.7768762677485,735.1434090428598,1051.3565909571403,,,,250082.0,
-2012-10,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,259529.0,
-2012-11,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,259846.0,
-2012-12,quarterly,Whole,KBA,244.2021021574774,735.1434090428598,1051.3565909571403,,,,204331.0,
-2013-01,quarterly,Whole,KBA,362.0,727.5306729290659,1040.4693270709342,,,,192090.0,
-2013-02,quarterly,Whole,KBA,362.0,727.5306729290659,1040.4693270709342,,,,200683.0,
-2013-03,quarterly,Whole,KBA,308.0,1027.102126488093,1468.897873511907,,,,281184.0,
-2013-04,quarterly,Whole,KBA,362.0,1226.2192062834902,1753.66279371651,,,,284444.0,
-2013-05,quarterly,Whole,KBA,362.0,1075.514807429704,1538.134692570296,,,,261316.0,
-2013-06,quarterly,Whole,KBA,362.0,988.7678851626464,1414.0746148373535,,,,282913.0,
-2013-07,quarterly,Whole,KBA,515.0,903.2408524204183,1291.7591475795816,,,,253146.0,
-2013-08,quarterly,Whole,KBA,435.0,813.8037538104459,1163.8517461895542,,,,214044.0,
-2013-09,quarterly,Whole,KBA,532.0,779.174343102108,1114.3269068978914,,,,247199.0,
-2013-10,quarterly,Whole,KBA,978.0,905.6966799408033,1295.2713200591968,,,,265441.0,
-2013-11,quarterly,Whole,KBA,757.0,888.4268794422246,1270.5731205577754,,,,254651.0,
-2013-12,quarterly,Whole,KBA,716.0,779.174343102108,1114.3269068978914,,,,215320.0,
-2014-01,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,205996.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-02,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,209349.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-03,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,296408.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-04,quarterly,Whole,KBA,710.1666666666666,950.195151756253,1358.9102795536512,,,,274097.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-05,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,274804.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-06,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,277614.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-07,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,270249.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-08,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,213092.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-09,quarterly,Whole,KBA,710.1666666666666,1713.6087722650823,2450.6971767434165,,,,260062.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-10,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,275320.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-11,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,250082.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2014-12,quarterly,Whole,KBA,710.1666666666666,862.5677983110409,1233.5910636571189,,,,229700.0,BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015
-2015-01,monthly,Whole,KBA,659.0,1095.6853347204708,1566.9813319461955,,,,211337.0,
-2015-02,monthly,Whole,KBA,436.0,848.0999530015864,1212.9000469984137,,,,223254.0,
-2015-03,monthly,Whole,KBA,1278.0,1095.6853347204708,1566.9813319461955,,,,323039.0,
-2015-04,monthly,Whole,KBA,684.0,1189.6443299988289,1701.3556700011711,,,,291395.0,
-2015-05,monthly,Whole,KBA,574.0,1264.5371933885856,1808.4628066114144,,,,256385.0,
-2015-06,monthly,Whole,KBA,1032.0,1095.6853347204708,1566.9813319461955,,,,313539.0,
-2015-07,monthly,Whole,KBA,962.0,1176.4763540182123,1682.5236459817877,,,,290196.0,
-2015-08,monthly,Whole,KBA,831.0,768.5479082951373,1099.1296377184929,,,,226314.0,
-2015-09,monthly,Whole,KBA,929.0,1209.807793219148,1730.192206780852,,,,272479.0,
-2015-10,monthly,Whole,KBA,1686.0,1092.0108326617776,1561.7262865899127,,,,278372.0,
-2015-11,monthly,Whole,KBA,1372.0,1516.3747340178777,2168.6252659821225,,,,272377.0,
-2015-12,monthly,Whole,KBA,1920.0,1486.1646543666664,2125.4206803680117,,,,247355.0,
+2012-01,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,210195.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-02,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,224318.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-03,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,339123.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-04,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,274066.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-05,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,289977.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-06,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,296722.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-07,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,247860.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count; TOTAL corrected to 247860 (was 543321) per KBA PM 17/2012
+2012-08,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,226455.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-09,monthly_est,Whole,KBA,269.7768762677485,,1786.0,,,,250082.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-10,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,259529.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-11,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,259846.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2012-12,monthly_est,Whole,KBA,244.2021021574774,,1786.0,,,,204331.0,HEV holds all hybrids: KBA counted plug-ins separately only from 2013; BEV is not a monthly count
+2013-01,monthly_est,Whole,KBA,362.0,93.0,1675.0,,,,192090.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-02,monthly_est,Whole,KBA,362.0,93.0,1675.0,,,,200683.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-03,monthly_est,Whole,KBA,308.0,131.0,2365.0,,,,281184.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-04,monthly_est,Whole,KBA,362.0,157.0,2823.0,,,,284444.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-05,monthly_est,Whole,KBA,362.0,137.0,2477.0,,,,261316.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-06,monthly_est,Whole,KBA,362.0,126.0,2277.0,,,,282913.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-07,monthly_est,Whole,KBA,515.0,116.0,2079.0,,,,253146.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-08,monthly_est,Whole,KBA,435.0,104.0,1874.0,,,,214044.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-09,monthly_est,Whole,KBA,532.0,99.0,1795.0,,,,247199.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-10,monthly_est,Whole,KBA,978.0,116.0,2085.0,,,,265441.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-11,monthly_est,Whole,KBA,757.0,113.0,2046.0,,,,254651.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2013-12,monthly_est,Whole,KBA,716.0,100.0,1794.0,,,,215320.0,"PHEV/HEV: KBA's hybrids split by its 2013 plug-in count (1,385); BEV is not a monthly count"
+2014-01,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,205996.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-02,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,209349.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-03,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,296408.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-04,monthly_est,Whole,KBA,710.1666666666666,381.0,1928.0,,,,274097.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-05,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,274804.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-06,monthly_est,Whole,KBA,710.1666666666666,345.0,1751.0,,,,277614.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-07,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,270249.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-08,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,213092.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-09,monthly_est,Whole,KBA,710.1666666666666,687.0,3477.0,,,,260062.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-10,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,275320.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-11,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,250082.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2014-12,monthly_est,Whole,KBA,710.1666666666666,346.0,1750.0,,,,229700.0,"PHEV/HEV: KBA's hybrids split by its 2014 plug-in count (4,527); BEV = KBA 2014 annual 8522 spread evenly over 12 months (was 8278.5/yr) per KBA PM 01/2015"
+2015-01,monthly,Whole,KBA,659.0,813.0,1850.0,,,,211337.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-02,monthly,Whole,KBA,436.0,629.0,1432.0,,,,223254.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-03,monthly,Whole,KBA,1278.0,813.0,1850.0,,,,323039.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q1 counts (reference/acea_quarterly_columns.csv)
+2015-04,monthly,Whole,KBA,684.0,916.0,1975.0,,,,291395.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-05,monthly,Whole,KBA,574.0,973.0,2100.0,,,,256385.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-06,monthly,Whole,KBA,1032.0,843.0,1820.0,,,,313539.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q2 counts (reference/acea_quarterly_columns.csv)
+2015-07,monthly,Whole,KBA,962.0,922.0,1937.0,,,,290196.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-08,monthly,Whole,KBA,831.0,602.0,1266.0,,,,226314.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-09,monthly,Whole,KBA,929.0,947.0,1993.0,,,,272479.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q3 counts (reference/acea_quarterly_columns.csv)
+2015-10,monthly,Whole,KBA,1686.0,979.0,1675.0,,,,278372.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
+2015-11,monthly,Whole,KBA,1372.0,1358.0,2327.0,,,,272377.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
+2015-12,monthly,Whole,KBA,1920.0,1332.0,2280.0,,,,247355.0,PHEV/HEV: KBA's hybrids split by ACEA's 2015-Q4 counts (reference/acea_quarterly_columns.csv)
 2016-01,monthly,Whole,KBA,477.0,976.0,1838.0,,,,218365.0,PHEV/HEV was an estimated split; corrected per KBA FZ 28.2
 2016-02,monthly,Whole,KBA,751.0,1237.0,2293.0,,,,250146.0,PHEV/HEV was an estimated split; corrected per KBA FZ 28.2
 2016-03,monthly,Whole,KBA,1104.0,1290.0,2755.0,,,,322913.0,PHEV/HEV was an estimated split; corrected per KBA FZ 28.2

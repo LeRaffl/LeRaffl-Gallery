@@ -5,18 +5,21 @@ method: file
 summary: New- and used-car registration data for Ukraine from the Ministry of Internal Affairs'
   open vehicle register — one record per registration operation, with the register's own fuel,
   brand, model, vehicle kind, gross weight and owner type.
-source_name: data.gov.ua — MIA «Відомості про транспортні засоби та їх власників»
-source_url: https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0
+source_name: data.gov.ua — MIA «Інформація про зареєстровані транспортні засоби»
+source_url: https://data.gov.ua/dataset/00a6c5c6-ff57-406c-a6e5-795acbaca5c3
 source_links:
+- label: Earlier years
+  url: https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0
+  note: the dataset used until August 2026, one zip per year since 2013
 - label: CKAN API (resource discovery)
-  url: https://data.gov.ua/api/3/action/package_show?id=0ffd8b75-0628-48cc-952a-9302f9799ec0
-  note: one zip per year (one CSV inside); the current year is re-uploaded monthly, cut at the previous month end
+  url: https://data.gov.ua/api/3/action/package_show?id=00a6c5c6-ff57-406c-a6e5-795acbaca5c3
+  note: one CSV with the running year, replaced monthly around the 3rd
 - label: Ukrautoprom monthly market releases (cross-check)
   url: https://ukrautoprom.com.ua/category/news/avtorynok
   note: the carmakers' association publishes new-car, EV and brand totals derived from the same register
 underlying: Головний сервісний центр МВС (MIA Main Service Centre) — national vehicle register
 auth: none
-cadence: twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA re-uploads the current year around the 1st of M+1
+cadence: twice daily all month (08:40 and 20:40 UTC on the 1st–15th, 08:55 and 20:55 from the 16th) — the MIA replaces the current year's file around the 3rd of M+1
 variants:
 - Whole
 - Private
@@ -42,7 +45,7 @@ caveats:
 processing:
 - title: Download
   text:
-  - The register comes as one zip per year with one CSV inside, one record per registration operation. The current year is re-uploaded about monthly, cut at the previous month's end; a month is written only once the file covers it to within three days of its end.
+  - The register comes as one file per year, one record per registration operation. The current year's file is replaced about monthly; a month is written only once the file covers it to within three days of its end.
 - title: Pick the vehicles
   text:
   - Every record carries the MIA's operation code, which says what happened — a first registration of a new vehicle, of a used import, a change of owner, a deregistration. Only first registrations count. Codes 105 and 100 split new from used dealer sales only from 2018-08, so the series starts 2018-09.
@@ -134,21 +137,23 @@ unlike Argentina's, the Ukrainian register carries a **fuel field**, so
 nothing is classified from model names.
 
 The facts below were established by temporary probe workflows (runs of
-2026-09-24 on the development branch; since removed): the dev sandbox cannot
-reach `data.gov.ua`, the GitHub runners can.
+2026-09-24 on the development branch; since removed) and, for the dataset
+since October 2026, from its file of 2026-12-03.
 
 ## TL;DR
 
 ```
-Source:    MIA Main Service Centre (ГСЦ МВС) register on data.gov.ua (CKAN),
-           dataset 0ffd8b75-0628-48cc-952a-9302f9799ec0. One record per
-           registration operation: op code (+ name), date, brand, model,
-           kind, body, fuel, gross weight, owner type (P/J), …
-Auth:      None. No login, no key. CSV in yearly zips.
+Source:    MIA Main Service Centre (ГСЦ МВС) register on data.gov.ua (CKAN).
+           Current year: dataset 00a6c5c6-ff57-406c-a6e5-795acbaca5c3 (since
+           2026-10). Earlier years: 0ffd8b75-0628-48cc-952a-9302f9799ec0.
+           One record per registration operation: op code (+ name), date,
+           brand, model, kind, body, fuel, gross weight, owner type (P/J), …
+Auth:      None. No login, no key.
 API:       CKAN package_show → resource URLs (ids change on re-upload, never
-           hard-code). One zip per year (2013 →), one CSV inside.
-Timing:    Current-year zip re-uploaded ~1st of M+1, cut at the month end
-           (member "reestrtz31.08.2026.csv", uploaded 2026-09-01 11:02 UTC).
+           hard-code). Archive: one zip per year (2013 →), one CSV inside.
+           Current year: one plain CSV, 610 MB in December.
+Timing:    Current file replaced ~3rd of M+1, complete to the month's last day
+           (uploaded 2026-12-03, newest record 2026-11-30).
 History:   2018-09 → today (new/used operation codes); records back to 2013.
 Fuel:      In the record. ЕЛЕКТРО → BEV; ЕЛЕКТРО АБО БЕНЗИН/ДИЗЕЛЬНЕ ПАЛИВО
            → one combined Hybrid bucket (HEV column, no PHEV column).
@@ -179,6 +184,14 @@ dataset is what Ukrautoprom's monthly market releases are built from.
 | `PERSON` | Private (`P`) / Industry (`J`) |
 | `FUEL` | fuel column (§3) |
 | `BRAND`, `MODEL` | `market/ukraine_top.json` / `ukraine_used_top.json` only |
+
+**The current file's header does not fit its rows** (upload of 2026-12-03): it
+names a first column `koatuu` that the rows do not have, and the names `kind` and
+`purpose` are swapped. Read by name it holds no passenger car at all.
+`align_header()` therefore checks what each needed column contains, corrects
+exactly these two slips when the contents say so (and nothing once the MIA fixes
+the file), and stops the run on anything else. The file also carries VINs; they
+are not read.
 
 **Operation codes** (the register's own classification — no heuristics):
 
@@ -219,7 +232,7 @@ CSV columns: `BEV, HEV, PETROL, DIESEL, OTHERS, TOTAL`; `source` =
 | `ЕЛЕКТРО АБО БЕНЗИН`, `ЕЛЕКТРО АБО ДИЗЕЛЬНЕ ПАЛИВО`, `БЕНЗИН, ГАЗ АБО ЕЛЕКТРО`, `ГАЗ ТА ЕЛЕКТРО` | HEV — **combined Hybrid** | the register has no plug-in flag; a RAV4 Hybrid, a Volvo XC90 T8 and a 48 V Audi Q8 TDI all carry "electric or …" |
 | `БЕНЗИН` | PETROL | |
 | `ДИЗЕЛЬНЕ ПАЛИВО` | DIESEL | |
-| `БЕНЗИН АБО ГАЗ`, `ГАЗ`, `ДИЗЕЛЬНЕ ПАЛИВО АБО ГАЗ`, `ВОДЕНЬ`, blank, `НЕ ВИЗНАЧЕНО` | OTHERS | LPG/CNG bi-fuel, hydrogen, unknown (Whole 2018-09 → 2026-08: 11,660 of 601,704 = 1.9%) |
+| `БЕНЗИН АБО ГАЗ`, `ГАЗ`, `ДИЗЕЛЬНЕ ПАЛИВО АБО ГАЗ`, since 2026-11 also spelled out (`БЕНЗИН ТА (ЗНГ) ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ` and six more; the one with `ЕЛЕКТРО` is HEV), `ВОДЕНЬ`, blank, `НЕ ВИЗНАЧЕНО` | OTHERS | LPG/CNG bi-fuel, hydrogen, unknown (Whole 2018-09 → 2026-08: 11,660 of 601,704 = 1.9%) |
 
 This is the **Türkiye / Georgia / Colombia combined-hybrid convention**
 ([09](09-glossary.md) "Hybrid"): the HEV column holds every hybrid, there is no
@@ -254,7 +267,8 @@ For scale: IAR's August-2026 EV market of 9,074 BEVs = 504 new (our Whole) +
 
 | Check | On failure |
 |---|---|
-| Required columns resolve (both header layouts: 2013–2025 `OPER_CODE`+`OPER_NAME`; 2026 merged op column, `POWER_KWT` added, `N_REG_NEW` dropped) | abort, nothing written |
+| Required columns resolve (2013–2025 `OPER_CODE`+`OPER_NAME`; 2026 merged op column, `POWER_KWT` added, `N_REG_NEW` dropped; since 2026-10 camel case) and at least 90% of their values are what the name says (§2) | abort, nothing written |
+| A past year's file reaches December | its rows and the brand tables stay as they are, warning |
 | Every yearly file in range yields records; > 0.1% unparsable date/op | abort |
 | Target month covered: the extract's cut day (from the member name, e.g. `reestrtz31.08.2026` — **exclusive**, the file ends on 30 Aug) must be within 3 days of the month end | "not published yet", retry next slot |
 | A month whose newest record is before its last day | row written with a factual note in `notes` ("MIA extract has no records after …"); listed in the step summary |
@@ -296,6 +310,17 @@ whose cars reach the register through other procedures or later); no other
 first-registration code carries the missing units. We keep the register's
 definition — first registrations — and note the gap rather than patch it.
 
+November 2026, first month from the new dataset: 506 new BEVs against
+Ukrautoprom's 501, 3,936 used-import BEVs against 3,906, 4,792 new cars against
+4,836. January to November: 4,994 new BEVs against AUTO-Consulting's 4,987.
+
+**Old and new dataset are the same register.** Of the 276,799 first
+registrations to 30 August 2026 in the old file, about 250 (0.1%) are gone from
+the new one, nearly all petrol or diesel; the rest is identical apart from the spelling
+of some models. BEV of January to August is the same in all five variants, Hybrid
+differs by three used cars, TOTAL falls by less than 1% in every month. The rows hold the new file's
+counts, as after every re-upload.
+
 ## 6a. Reading the fit (first render, 2026-09-24)
 
 The new-car BEV share is not a smooth adoption curve yet: it climbs from
@@ -326,18 +351,20 @@ shows the same policy step and is the larger, steadier EV market.
 - **Schedule:** `40 8,20 1-15 * *` and `55 8,20 16-31 * *` (the whole month; from the
   16th `:55` because `fetch-acea.yml` owns the 08:40 slot there). Self-throttles on `data/Ukraine*.csv`
   (target = previous month); a normal run reads the current and previous
-  yearly zip (~160 MB, ~2 min) so corrections to either year land. The MIA
+  yearly file (~110 MB zip and ~600 MB CSV) so corrections to either year land. The MIA
   re-uploads past years too (the 2025 zip was refreshed 2026-05-08).
-- **Source pause since 2026-09-01.** The MIA's last upload to the portal was
-  the 2026 zip of 2026-09-01 (member `reestrtz31.08.2026.csv`, Last-Modified
-  11:03 UTC; dataset `metadata_modified` 2026-09-01 11:06, declared "once a
-  month"). The 1st of October and of November brought nothing, so the CSVs end
-  at 2026-08 and September onward is a **gap in the source, not in the fetcher**
-  (checked 2026-11-28; nothing was written wrongly). The fetcher waits correctly
-  ("not fully published yet — complete through 2026-08"); the cron window used
-  to close on the 15th, so a late upload would also have waited a month — hence
-  the whole-month schedule. If the MIA never resumes, the only recourse is
-  another public source (none identified).
+- **The dataset moved on 2026-10-01.** The old one (ministry's account) ends
+  with the upload of 2026-09-01; the Main Service Centre now publishes the
+  running year itself, in a dataset whose description points back to the old
+  one. The old dataset says nothing about the move, so this looked like a pause
+  of the source until 2026-12-27 and September to November were missing. The
+  fetcher now asks both and takes the newest upload per year (`fetch_portal()`).
+  **If the staleness warning comes again, search the portal** (`package_search`,
+  newest first) for the register under a new address before calling it a pause.
+- **Turn of the year.** The current file holds one year and says which in its
+  description. If February brings a 2027 file and the portal keeps 2026 only in
+  the archive's zip to August, the new month is still written; the rows of 2026
+  and the brand tables stay as they are and the run warns.
 - **Portal errors.** data.gov.ua is behind Cloudflare and answers the runners
   with 403 or 5xx now and then (2026-10-02…11: 500/503, 2026-11-23: 403 on
   `package_show`). `fetch_package()` asks `package_show` up to 3 times (pauses of
@@ -354,10 +381,10 @@ shows the same policy step and is the larger, steadier EV market.
   month is the MIA's, and a red run could not fix it.
 - **No pointless download.** If the portal says the target month's yearly file
   was uploaded before that month ended, the run logs it and stops after
-  `package_show`: the ~160 MB zip cannot hold the month. `--force` and
+  `package_show`: the file cannot hold the month. `--force` and
   `backfill` skip this check; an unreadable or missing stamp never skips.
 - **Backfill / rebuild:** dispatch with `backfill = true` (all years from
-  2018, ~800 MB, ~6 min).
+  2018; about 1.4 GB with the current CSV).
 - **Render:** the fetch job dispatches `render-country.yml` once with the
   changed variants (`Whole|Private|Industry|Used|Vans`).
 - **After each monthly run:** read the step summary — new FUEL strings,

@@ -6,9 +6,9 @@ Run:  python scripts/test_fetch_ukraine.py
 The fetcher's failure modes are silent: a renamed column, a new operation
 code or a new fuel string would quietly move cars between variants or
 columns. These cases pin the scope (operation codes × vehicle kind × gross
-weight), the fuel mapping, both published header layouts (2013–2025 and the
-2026 merged op column), the month-completeness rule and the line-level
-upsert. All strings are real values from the MIA register.
+weight), the fuel mapping, the published header layouts (2013–2025, the 2026
+merged op column, and the file since 2026-10 whose header does not fit its
+rows), the month-completeness rule and the line-level upsert. All strings are real values from the MIA register.
 """
 import csv
 import io
@@ -166,6 +166,107 @@ def test_both_header_layouts_and_scope_end_to_end():
     assert agg.units["Used"] == {("2025-08", "BEV", "TESLA", "MODEL 3"): 1}
 
 
+# The file of 2026-12-03 as published: 18 names, 17 fields, and the names of
+# the vehicle kind and its purpose swapped.
+HDR_NEW = ["koatuu", "person", "operCodeOperas", "dReg", "dep", "brand", "model", "vin",
+           "makeYear", "color", "kind", "purpose", "body", "fuel", "capacity", "powerKwt",
+           "ownWeight", "totalWeight"]
+
+
+def rec_new(op, name, d, brand, model, kind, fuel, person="P", tw="2000", purpose="ЗАГАЛЬНИЙ"):
+    return [person, f"{op} - {name}", d, "ТСЦ 0542 - ТСЦ 0542", brand, model, "VIN", "2026", "БІЛИЙ",
+            purpose, kind, "УНІВЕРСАЛ", fuel, "", "160", "1800", tw]
+
+
+def test_header_that_does_not_fit_its_rows():
+    data = [rec_new(105, N105, "2026-11-30", "ZEEKR", "7X", M1, "ЕЛЕКТРО"),
+            rec_new(105, N105, "2026-11-03", "RENAULT", "MASTER", N, "ДИЗЕЛЬНЕ ПАЛИВО", "J", "3500",
+                    "СПЕЦІАЛІЗОВАНИЙ"),
+            rec_new(100, N100, "2026-11-04", "KIA", "NIRO", M1,
+                    "ЕЛЕКТРО, БЕНЗИН ТА (ЗНГ) ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ")]
+    want = {"Whole": 1, "Private": 1, "Vans": 1, "Used": 1}
+    fixed = list(HDR_NEW)                       # the same file once somebody corrects its header
+    fixed[10], fixed[11] = "purpose", "kind"
+    for rows in ([HDR_NEW] + data, [fixed[1:]] + data, [fixed] + [["05420"] + r for r in data]):
+        agg = fu.Aggregator()
+        n, newest, bad = fu.add_rows(iter(rows), agg)
+        assert (n, bad, newest) == (3, 0, date(2026, 11, 30))
+        got = {v: c["TOTAL"] for v, c in agg.counts["2026-11"].items()}
+        assert got == want, got
+        assert agg.counts["2026-11"]["Used"]["HEV"] == 1 and not agg.unknown_fuel
+
+
+def test_columns_that_hold_something_else_are_fatal():
+    good = rec_new(105, N105, "2026-11-30", "ZEEKR", "7X", M1, "ЕЛЕКТРО")
+    names = [HDR_NEW[1:][i] for i in range(17)]
+    names[9], names[10] = "purpose", "kind"
+    for rows in ([HDR_NEW, good[1:]],                                     # two fields short
+                 [names, good[:12] + ["1998", "ЕЛЕКТРО"] + good[14:]]):    # fuel and capacity swapped
+        try:
+            fu.add_rows(iter(rows), fu.Aggregator())
+        except SystemExit as e:
+            assert "schema drift" in str(e)
+        else:
+            raise AssertionError("counted a file whose columns do not fit")
+
+
+def test_plain_csv_is_read_like_a_zip():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "register"
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh).writerows([HDR_NEW, rec_new(105, N105, "2026-11-30", "ZEEKR", "7X", M1, "ЕЛЕКТРО")])
+        agg = fu.Aggregator()
+        assert fu.ingest_file(path, "https://x/registeredvehicles.csv", agg) == (1, date(2026, 11, 30), None)
+    assert fu.complete_through(date(2026, 11, 30)) == "2026-11"
+
+
+CURRENT = {"metadata_modified": "2026-12-15T15:49:46.662598",
+           "resources": [{"name": "registeredVehicles", "url": "https://x/registeredvehicles.csv",
+                          "description": "Дані щодо транспортних засобів за 2026 рік",
+                          "last_modified": "2026-12-03T13:33:23.000000"}]}
+
+
+def test_the_current_file_wins_over_the_archive():
+    pkg = fu.fetch_portal(_Session(_Resp(200, PKG), _Resp(200, CURRENT)))
+    assert fu.years_from_package(pkg) == {2025: "https://x/reestrtz2025.zip",
+                                          2026: "https://x/registeredvehicles.csv"}
+    assert fu.file_predates_month_end(pkg, "2026-11") is None
+    assert fu.file_predates_month_end(pkg, "2026-12") is not None
+    assert fu.warn_if_stale(pkg, now=datetime(2026, 12, 27)) is False
+    # no year in the description: the year of the month before the upload
+    for stamp, year in (("2027-01-04T10:00:00", 2026), ("2027-02-03T10:00:00", 2027)):
+        assert fu.year_of_resource({"name": "registeredVehicles", "url": "u/registeredvehicles.csv",
+                                    "last_modified": stamp}) == year
+
+
+def test_a_past_year_that_stops_early_changes_nothing():
+    """2027-02: the current file holds 2027, the portal's 2026 is the archive's
+    zip to August. The new month is written, 2026 and the brand tables stay."""
+    pkg = {"resources": PKG["resources"] + [
+        {"name": "registeredVehicles", "url": "u/registeredvehicles.csv",
+         "description": "за 2027 рік", "last_modified": "2027-02-03T10:00:00"}]}
+
+    def ingest(session, url, agg):
+        year, last = (2026, date(2026, 8, 30)) if "2026" in url else (2027, date(2027, 1, 31))
+        agg.add(f"{last:%Y-%m}", 105, N105, M1, "le3500", "ЕЛЕКТРО", "P", "ZEEKR", "7X", 7)
+        agg.max_day[f"{last:%Y-%m}"] = last
+        return 1, last, None
+    wrote, tops = {}, []
+    names = ("make_session", "fetch_portal", "ingest_year", "upsert_lines", "looks_incomplete")
+    saved, argv, guarded = [getattr(fu, n) for n in names], sys.argv, fu.market_top.guarded
+    fu.make_session, fu.fetch_portal, fu.ingest_year = (lambda: object()), (lambda s: pkg), ingest
+    fu.upsert_lines = lambda path, updates, force: wrote.update({k[0]: 1 for k in updates}) or {"added": 0, "updated": 0}
+    fu.looks_incomplete, fu.market_top.guarded = (lambda *a: False), (lambda *a: tops.append(a))
+    sys.argv = ["fetch_ukraine.py", "--period", "2027-01", "--github-output", "", "--step-summary", ""]
+    try:
+        assert fu.main() == 0
+    finally:
+        for n, f in zip(names, saved):
+            setattr(fu, n, f)
+        sys.argv, fu.market_top.guarded = argv, guarded
+    assert wrote == {"2027-01": 1} and tops == [], (wrote, tops)
+
+
 def test_schema_drift_is_fatal():
     for hdr in (["PERSON", "D_REG", "KIND"],                               # no op column
                 [h for h in HDR_2025 if h != "FUEL"]):                     # no fuel column
@@ -317,7 +418,7 @@ def test_package_does_not_retry_a_plain_404():
 
 
 def test_list_year_urls_uses_the_retrying_fetch():
-    s = _Session(_Resp(429), _Resp(200, PKG))
+    s = _Session(_Resp(429), _Resp(200, PKG), _Resp(200, {"resources": []}))
     fu.PACKAGE_BACKOFF, old = 0.0, fu.PACKAGE_BACKOFF
     try:
         years = fu.list_year_urls(s)
@@ -358,15 +459,15 @@ def test_main_skips_the_download_while_the_portal_file_is_old():
     """End to end with the real CSVs: target 2026-09, portal file from 2026-09-01
     → warns, makes no download and writes nothing."""
     calls = []
-    saved = (fu.make_session, fu.fetch_package, fu.ingest_year, sys.argv)
+    saved = (fu.make_session, fu.fetch_portal, fu.ingest_year, sys.argv)
     fu.make_session = lambda: object()
-    fu.fetch_package = lambda session: PKG
+    fu.fetch_portal = lambda session: PKG
     fu.ingest_year = lambda *a: calls.append(a)
     sys.argv = ["fetch_ukraine.py", "--period", "2026-09", "--github-output", ""]
     try:
         assert fu.main() == 0
     finally:
-        fu.make_session, fu.fetch_package, fu.ingest_year, sys.argv = saved
+        fu.make_session, fu.fetch_portal, fu.ingest_year, sys.argv = saved
     assert calls == []
 
 

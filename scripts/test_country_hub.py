@@ -49,7 +49,7 @@ def test_every_card_links_its_brief():
     assert 'class="btn btn--brief" href="sources/flyer/${srcSlug}.html"' in H
     assert "${briefLink}<span class=\"filename\">" in H
     # ...and shows one inline source line, linking to its row in the Sources tab
-    assert "sourceInlineLine(baseCountry,it.country===baseCountry)" in H
+    assert "sourceInlineLine(baseCountry)" in H
     assert "'#sources?c=' + encodeURIComponent(country)" in H
 
 

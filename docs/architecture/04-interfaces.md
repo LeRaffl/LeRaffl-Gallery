@@ -305,7 +305,7 @@ If this fails (404, network), the form falls back to the canonical full set of f
 
 ## 4.6 Static Page → GitHub Pages assets
 
-Standard relative-URL fetches for `manifest.json`, `params.csv`, `weights.csv`, `posts/<slug>.txt`, `images/<period>/<slug>_*.png`, `fleet/*.csv`, `fleet/fleet_meta.json`. All served by GitHub Pages with default 600-second cache; the page uses `cache: 'no-store'` for `manifest.json` and `posts/*` to pick up corrections fast.
+Standard relative-URL fetches for `manifest.json`, `params.csv`, `weights.csv`, `posts/<slug>.txt`, `images/<period>/<slug>_*.png`, `fleet/*.csv`, `fleet/fleet_meta.json`. Served by GitHub Pages with default 600-second cache, except charts older than the current one, whose `manifest.json` entry points at `raw.githubusercontent.com` ([02 § 2.8](02-components.md#28-github-pages)); the page uses `cache: 'no-store'` for `manifest.json` and `posts/*` to pick up corrections fast.
 
 ---
 

@@ -16,16 +16,25 @@ R = pathlib.Path(__file__).resolve().parent.parent
 SPACED = re.compile(r"\d %(?! ?\d)")               # "80 %", not "i % 2"
 DYN = re.compile(r"\}\s%(?!\d)|\+\s*'\s%'|\)\s*\+\s*'\s%[^/]")  # `${x} %`, + ' %'
 def code_lines(text):
+    """Lines without comments. A block comment counts only when it opens at the
+    start of a line, so a "/*" inside a string or a pattern hides nothing."""
+    closing = None
     for i, l in enumerate(text.split("\n"), 1):
         s = l.lstrip()
-        if s.startswith(("//", "/*", "*")):
-            continue
-        yield i, l
+        if closing is None:
+            closing = "*/" if s.startswith("/*") else "-->" if s.startswith("<!--") else None
+            if closing is None:
+                if not s.startswith("//"):
+                    yield i, l
+                continue
+        if closing in s:
+            rest = s.split(closing, 1)[1]
+            closing = None
+            if rest.strip():
+                yield i, rest
 bad = []
 html = (R / "index.html").read_text(encoding="utf-8")
 for i, l in code_lines(html):
-    if i in (13094, 15303) or "nicht trennen" in l or "gegen 45,2" in l:   # German block-comment lines
-        continue
     if SPACED.search(l) or DYN.search(l):
         bad.append(f"index.html:{i}: {l.strip()[:100]}")
 for p in sorted((R / "sources").glob("*.html")):
