@@ -44,6 +44,18 @@ def test_index_pins_light_and_lists_regions():
                      r'(?:<img |<span class="ix-noflag">)', html)
 
 
+def test_passed_needs_the_observed_share_too():
+    """A fitted curve can cross 20% before the registrations do (Ukraine, 2026)."""
+    state = {"data_per": "2026-11", "crossings": [
+        {"level": 0.2, "fit": 2026.5, "ci": None}, {"level": 0.5, "fit": 2030.0, "ci": None}]}
+    curve_only = flyer.build_miles(state, 15.9)
+    assert "passed" not in curve_only and "observed 15.9%" in curve_only
+    assert curve_only.count("observed") == 1, "a level still ahead says nothing"
+    assert "passed" in flyer.build_miles(state, 20.0)
+    unknown = flyer.build_miles(state)
+    assert "passed" not in unknown and "observed" not in unknown
+
+
 def test_a4_brand_block_shows_logos():
     try:
         import market_structure  # noqa: F401

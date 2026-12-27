@@ -1558,7 +1558,7 @@ def load(slug: str) -> dict:
         note += band_note(band)
         side = (
             '<div class="fm-side"><div class="fm-head">The curve reaches</div>'
-            f'<div class="fm">{flyer.build_miles(state)}</div>{note}</div>')
+            f'<div class="fm">{flyer.build_miles(state, share)}</div>{note}</div>')
     elif frame:
         side = ('<div class="fm-side"><div class="fm-head">No projection</div>'
                 '<p class="fm-none">The published model for this group does not '
