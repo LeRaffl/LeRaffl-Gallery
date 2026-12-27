@@ -116,6 +116,22 @@
   grepl("HEV/PETROL(/DIESEL)? estimated|^HEV estimated", rows$notes[nrow(rows)])
 }
 
+# TRUE if the newest row's plug-ins are only estimated out of a published hybrid
+# total: Romania, whose ACEA figure counts them among the hybrids
+# ("PHEV estimated: ...", scripts/fetch_acea.py). The posts then quote the
+# published total as "Hybrid" and no PHEV figure of their own.
+.pt_plugins_estimated <- function(rows) {
+  if (!("notes" %in% names(rows)) || nrow(rows) == 0) return(FALSE)
+  isTRUE(grepl("^PHEV estimated: ", rows$notes[nrow(rows)]))
+}
+.pt_fold_plugins <- function(rows) {
+  if (!.pt_plugins_estimated(rows) || !all(c("PHEV", "HEV") %in% names(rows))) return(rows)
+  n0 <- function(x) { x <- suppressWarnings(as.numeric(x)); x[is.na(x)] <- 0; x }
+  rows$HEV <- n0(rows$HEV) + n0(rows$PHEV)
+  rows$PHEV <- 0
+  rows
+}
+
 # Build the share triplet (BEV / second / ICE) for either monthly row or TTM
 # rolling 12 sums. `vals` is a named numeric vector with keys BEV, PHEV, EREV,
 # HEV, TOTAL. Missing keys → NA.
@@ -196,6 +212,7 @@ build_post_text <- function(df, country_label, last_period = NULL, bev_label = "
     periodic <- periodic[order(periodic$year), , drop = FALSE]
   }
   if (nrow(periodic) == 0) return("")
+  periodic <- .pt_fold_plugins(periodic)
   last <- periodic[nrow(periodic), , drop = FALSE]
   if (is.null(last_period) || !nzchar(last_period)) {
     last_period <- last$period[1]
@@ -308,7 +325,7 @@ build_ttm_post_text <- function(df, country_label, as_of_period = NULL, bev_labe
   }
   # Need at least 2 full windows to compute prior vs current.
   if (nrow(periodic) < 2L * window) return("")
-  periodic <- periodic[order(periodic$year), , drop = FALSE]
+  periodic <- .pt_fold_plugins(periodic[order(periodic$year), , drop = FALSE])
 
   num <- function(name) {
     if (!(name %in% names(periodic))) return(rep(0, nrow(periodic)))

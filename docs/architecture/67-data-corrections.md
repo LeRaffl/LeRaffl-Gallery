@@ -8,7 +8,8 @@ left alone. The corrections are code: one function per country in
 [`scripts/backfill_fuel_corrections.py`](../../scripts/backfill_fuel_corrections.py),
 run once, reproducible, and without effect when run again
 (`scripts/test_backfill_fuel_corrections.py`). Vietnam is corrected in its own
-components file ([64 § 2a](64-source-vietnam.md)).
+components file ([64 § 2a](64-source-vietnam.md)), Romania from 2022 by its own
+fetcher ([68](68-source-romania.md)).
 
 Invariant 3 ("don't rewrite the past") protects old labels and definitions. It
 does not protect wrong numbers; the owner asked for these corrections.
@@ -72,10 +73,9 @@ counted minibuses, two were missing, as was Q4 2025 ([38 § 2](38-source-acea-cv
 
 ACEA prints a dash for Romania's plug-in hybrids and counts them among the
 hybrids. 2018 to 2021 the plug-ins the CSV already had are taken out of HEV.
-From 2022 the rows stay as ACEA prints them: PHEV `0.0`, HEV including the
-plug-ins. The footnote of the charts says so. Eurostat's yearly split is no way
-out: its 2023 falls by 12 % in a year in which the importers' association
-APIA reports growth every month.
+From 2022 they are the monthly counts of APIA, the importers' association,
+which `scripts/fetch_romania.py` now reads every month:
+[68](68-source-romania.md).
 
 ## 5. Checked and left alone
 

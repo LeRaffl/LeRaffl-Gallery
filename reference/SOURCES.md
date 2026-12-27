@@ -189,6 +189,7 @@ keeps them current.
 - **`eurostat_car_fuels.csv`**: Eurostat `road_eqr_carpda` (new passenger cars
   by motor energy), only the country-years the corrections use. BEV `ELC`,
   PHEV `ELC_PET_PI` + `ELC_DIE_PI`, HEV `ELC_PET_HYB` + `ELC_DIE_HYB`.
+  Romania 2022 – 2025 is kept for comparison only ([68](../docs/architecture/68-source-romania.md) § 2).
   Retrieved 2026-12-27.
 - **`singapore_lta_months.csv`**: LTA via data.gov.sg. New cars by make and
   fuel (`d_d3f4d708e1d0a37b4365414e2fad3a07`): petrol, diesel, others, and the
