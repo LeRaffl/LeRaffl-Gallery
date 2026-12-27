@@ -77,7 +77,7 @@ Variants:  Whole, Used, HDV   (three separate CSV files)
 HEV:       Not split by RDW (folded into Benzine/Diesel upstream); no HEV column
 FCEV:      Folded into OTHERS (~1 unit/month for Whole; ~30/month for Used)
 Backfill:  Pre-2018 Whole rows already in data/Netherlands.csv
-Schedule:  Daily cron 1st–15th, 06:30 UTC; early-exit per variant once last month is in
+Schedule:  Daily cron, 06:30 UTC; early-exit per variant once last month is in
 Scripts:   scripts/fetch_netherlands.py   (monthly scraper)
 Workflow:  .github/workflows/fetch-netherlands.yml
 IP block:  duurzamemobiliteit.databank.nl blocks GitHub Actions Azure IPs
@@ -481,15 +481,15 @@ baseline year `t0` would shift from 2010 to 2018.
 
 `fetch-netherlands.yml` runs:
 
-- **Daily 1st–15th at 06:30 UTC** (`cron: '30 6 1-15 * *'`). RDW's monthly
-  publication date isn't fixed — sometime in the first half of the month.
-  Daily polling within that window catches the new data on the day it
-  appears.
+- **Daily at 06:30 UTC** (`cron: '30 6 * * *'`). RDW's monthly publication
+  date isn't fixed — usually the first half of the month, but November 2026 was
+  still missing on 16 December. Until then the cron stopped on the 15th and
+  would have waited for January. Daily polling catches the new data on the day
+  it appears.
 - **06:30 UTC** is chosen to clear `fetch-brazil.yml`'s 08:00 UTC slot.
 - The saved views are a rolling 36 months (`30 september 2023 - 31 augustus 2026`
   on 2026-09-28), so a run after an outage backfills every missed month on its own
   — the September 2026 outage (Jul + Aug) needed no manual catch-up.
-- After day 15, the cron sleeps for the rest of the month.
 
 The scraper's `previous_month_period()` + `csv_has_period` short-circuit:
 once a variant's CSV already contains last month's row, that variant is
@@ -506,7 +506,7 @@ triggers renders). Only variants whose CSV actually changed get a
 
 ```mermaid
 flowchart TD
-    Cron["Cron 1-15 * 06:30 UTC<br/>or workflow_dispatch"]
+    Cron["Cron daily 06:30 UTC<br/>or workflow_dispatch"]
     Cron --> Fetch["scripts/fetch_netherlands.py"]
     Fetch -->|"per variant"| Swing["duurzamemobiliteit.databank.nl<br/>Swing template GUID"]
     Swing -->|"JSON pivot"| Fetch

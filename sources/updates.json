@@ -4,6 +4,42 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "time": "2026-12-27T19:08:52Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The Netherlands are now checked for new figures on every day of the month.",
+   "title": "fix: look for new Dutch data on every day of the month",
+   "pr": 615,
+   "prs": [
+    615
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:08:44Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Group lines in the Builder and Compare tabs now carry countries that have not reported yet forward and show those months dotted.",
+   "title": "feat: carry countries that have not reported yet forward in group lines",
+   "pr": 614,
+   "prs": [
+    614
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "2026-12-27T19:08:36Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "The briefs call a level passed only when the last twelve months got there too.",
+   "title": "fix: call a level passed in the briefs only when registrations got there",
+   "pr": 613,
+   "prs": [
+    613
+   ]
+  },
+  {
+   "date": "2026-12-27",
    "time": "2026-12-27T19:06:40Z",
    "type": "site",
    "kind": "site",
@@ -1050,55 +1086,6 @@
    ],
    "source": "150.statcan.gc.ca",
    "commit": "5718d93a721f"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "2026-12-17T10:23:07Z",
-   "type": "data",
-   "kind": "data",
-   "country": "South Korea",
-   "flag": "🇰🇷",
-   "slug": "south-korea",
-   "headline": "Nov 2026 data",
-   "detail": "Cars · 1 earlier period revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "MOTIR (자동차산업 동향)",
-   "commit": "2fb3c6d01c04"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "2026-12-16T22:48:50Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Peru",
-   "flag": "🇵🇪",
-   "slug": "peru",
-   "headline": "Nov 2026 data",
-   "detail": "Cars, Vans",
-   "variants": [
-    "Whole",
-    "Vans"
-   ],
-   "source": "SUNARP via AAP (BI-AAP)",
-   "commit": "e735d21ef904"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "2026-12-16T04:26:37Z",
-   "type": "data",
-   "kind": "data",
-   "country": "Austria",
-   "flag": "🇦🇹",
-   "slug": "austria",
-   "headline": "Nov 2026 data",
-   "detail": "Resale",
-   "variants": [
-    "Resale"
-   ],
-   "source": "Statistik Austria (DE2/DE3/GE2)",
-   "commit": "f2ccff80e73f"
   }
  ]
 }
