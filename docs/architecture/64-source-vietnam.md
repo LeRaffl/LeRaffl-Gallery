@@ -530,6 +530,7 @@ it closes once nothing is due. It is the first workflow here with `issues: write
 | notice "VinFast revision" | next month's YTD implies another figure | expected; the row is rewritten and noted |
 | warning "VinFast revision refused" | the YTD read would make last month zero or negative | nothing was rewritten; check the release's brand-level YTD sentence and, if the parser misread it, fix the pattern (never enter a negative month) |
 | TC Group answers with a bot check for the whole window (2026-10) | thanhcong.vn's protection | the next release fills the month from its previous-month column (`fill_previous_tc()`); or enter `tc_total` / `tc_commercial` in the components file and dispatch with `rebuild`. The next run then stores the month's models |
+| "2026-xx is not in its list", warning "Vietnam 2026-xx is overdue" (from the 18th) | the release is there under a title or address the fetcher does not know (2026-11: "Sales report - November 2026"; the letter of 10 December was missed until the 27th) | open the publisher's page; dispatch with the URL (`vama_cover`, `vama_detail`, …) and widen the pattern in `vama_listing()` with a test |
 | vama.org.vn unreachable | the site is http-only and slow | the run retries; dispatch later |
 
 Reachability from GitHub's runners (2026-10 probe): vama.org.vn, thanhcong.vn,

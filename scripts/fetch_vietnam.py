@@ -230,24 +230,29 @@ def load(session, ref: str) -> bytes | None:
 def vama_listing(page_html: str, base: str = VAMA_BASE) -> dict[str, dict]:
     """{period: {"cover": url, "detail": url, "title": str}} from the sales-
     report page. An item is a "Sales report <Month> <YYYY>" title link (the
-    cover letter) followed by its attachments; the month comes from the title
-    (fuzzy — VAMA has typed "Deember") and, failing that, from the
-    attachments' names."""
+    cover letter) followed by its attachments. The month comes from the title
+    (fuzzy: VAMA has typed "Deember" and "Sales report - November 2026") and,
+    failing that, from the letter's own file name or the attachments' names."""
     out: dict[str, dict] = {}
     cur = None
     for m in re.finditer(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', page_html, re.S | re.I):
         href = urljoin(base + "/", htmllib.unescape(m.group(1)))
         text = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
-        t = re.match(r"Sales report\s+([A-Za-z]+)\.?\s+(\d{4})$", text, re.I)
-        if t and "cover" in unquote(href).lower():
-            mo = month_of(t.group(1))
-            cur = {"cover": href, "title": text, "period": f"{t.group(2)}-{mo:02d}" if mo else None}
-            if cur["period"]:
-                out.setdefault(cur["period"], {}).update(cover=href, title=text)
-            continue
-        if cur is None or text.lower() == "download":
-            continue
         name = unquote(href.rsplit("/", 1)[-1])
+        if text.lower() == "download":      # every link comes twice
+            continue
+        if "cover" in name.lower():
+            cur = {"cover": href, "title": text, "period": None}
+            for label in (text, name):
+                t = re.search(r"sales report\W*([A-Za-z]+)\W+(20\d\d)", label, re.I)
+                mo = month_of(t.group(1)) if t else None
+                if mo:
+                    cur["period"] = f"{t.group(2)}-{mo:02d}"
+                    out.setdefault(cur["period"], {}).update(cover=href, title=text)
+                    break
+            continue
+        if cur is None:
+            continue
         a = re.search(r"sales report\s+([A-Za-z]+)\s+(\d{4})\s*-\s*(.+?)\.pdf$", name, re.I)
         if not a:
             continue
@@ -1054,7 +1059,7 @@ def fetch_vama(session, period: str, listing: dict, args) -> tuple[dict, dict | 
     item = listing.get(period, {})
     cover_ref = args.vama_cover or item.get("cover")
     if not cover_ref:
-        return {}, None, "VAMA: not published yet"
+        return {}, None, f"VAMA: {period} is not in its list (newest: {max(listing, default='nothing readable')})"
     data = load(session, cover_ref)
     if not data:
         return {}, None, f"VAMA: cover letter not readable ({cover_ref})"
@@ -1197,6 +1202,13 @@ def src_of(ref: str, old: str = "") -> str:
     if re.match(r"https?://", ref or ""):
         return ref
     return old or f"manual input ({Path(ref).name})"
+
+
+def overdue(period: str, today: dt.date | None = None) -> bool:
+    """All three publish by the middle of the next month. After the 17th a
+    figure that is still missing is more likely unread than unpublished."""
+    t = today or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)).date()
+    return f"{t.year}-{t.month:02d}-{t.day:02d}" > f"{next_period(period)}-17"
 
 
 def emit(args, changed: list[str]) -> int:
@@ -1342,6 +1354,11 @@ def run_period(args, period: str) -> list[str]:
     if not complete(row):
         missing = [k for k in ("vama_ti_pc", "vinfast", "tc_total") if not row.get(k)]
         print(f"{period} incomplete (missing {missing}) — components saved.")
+        if overdue(period):
+            names = {"vama_ti_pc": "VAMA", "vinfast": "VinFast", "tc_total": "TC Group"}
+            print(f"::warning title=Vietnam {period} is overdue::no figure from "
+                  f"{', '.join(names[k] for k in missing)}. Look at the publisher's page: "
+                  "the release may be there under a title or address the fetcher does not know.")
         if not hyundai_prev or not complete(comp[prev_period(period)]):
             return []
         # ... but this release completed the month before it
