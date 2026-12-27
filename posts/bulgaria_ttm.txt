@@ -1,9 +1,9 @@
 🇧🇬 Bulgaria - TTM Market Split
 
 Dec24–Nov25  vs  Dec25–Nov26
-+5.1pp  BEV   (5.0% → 10.1%)
-+2.9pp  PHEV  (1.2% → 4.1%)
-+2.5pp  HEV   (4.0% → 6.5%)
-−10.4pp  ICE   (89.8% → 79.3%)
++5.2pp  BEV   (4.9% → 10.1%)
++2.8pp  PHEV  (1.2% → 4.1%)
++2.4pp  HEV   (4.0% → 6.4%)
+−10.5pp  ICE   (89.9% → 79.4%)
 
 If the changes from the last 6 months continued linearly, BEV would become the largest powertrain in 2029-10.
