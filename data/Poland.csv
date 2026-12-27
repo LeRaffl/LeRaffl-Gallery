@@ -1,136 +1,136 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,OTHERS,TOTAL,notes
-2011-01,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,24528.0,
-2011-02,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,23458.0,
-2011-03,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,28396.0,
-2011-04,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,24350.0,
-2011-05,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,24422.0,
-2011-06,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,26138.0,
-2011-07,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,23288.0,
-2011-08,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,19340.0,
-2011-09,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,24318.0,
-2011-10,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,24883.0,
-2011-11,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,26595.0,
-2011-12,quarterly,Whole,ACEA / PZPM,3.583333333,0.0,0.0,,,,28221.0,
-2012-01,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,24057.0,
-2012-02,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,23732.0,
-2012-03,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,29349.0,
-2012-04,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,23602.0,
-2012-05,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,23684.0,
-2012-06,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,23157.0,
-2012-07,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,20681.0,
-2012-08,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,17976.0,
-2012-09,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,18727.0,
-2012-10,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,22048.0,
-2012-11,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,23062.0,
-2012-12,quarterly,Whole,ACEA / PZPM,3.666666667,0.0,0.0,,,,20820.0,
-2013-01,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,26188.0,
-2013-02,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,24072.0,
-2013-03,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,25374.0,
-2013-04,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,24018.0,
-2013-05,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,22617.0,
-2013-06,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,24998.0,
-2013-07,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,24717.0,
-2013-08,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,18827.0,
-2013-09,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,21467.0,
-2013-10,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,26433.0,
-2013-11,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,24049.0,
-2013-12,quarterly,Whole,ACEA / PZPM,2.583333333,0.0,0.0,,,,26238.0,
-2014-01,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,29181.0,
-2014-02,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,32593.0,
-2014-03,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,35848.0,
-2014-04,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,28045.0,
-2014-05,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,24494.0,
-2014-06,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,25748.0,
-2014-07,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,25566.0,
-2014-08,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,20003.0,
-2014-09,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,23565.0,
-2014-10,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,28690.0,
-2014-11,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,24322.0,
-2014-12,quarterly,Whole,ACEA / PZPM,11.66666667,5.083333333333333,66.952492684812,,,,34159.0,
-2015-01,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,33953.0,
-2015-02,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,40364.0,
-2015-03,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,34530.0,
-2015-04,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,33408.0,
-2015-05,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,36769.0,
-2015-06,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,35848.0,
-2015-07,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,28694.0,
-2015-08,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,34381.0,
-2015-09,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,36591.0,
-2015-10,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,37608.0,
-2015-11,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,46152.0,
-2015-12,quarterly,Whole,ACEA / PZPM,5.833333333,12.5,164.63727709380004,,,,31796.0,
-2016-01,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,31796.0,
-2016-02,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,33633.0,
-2016-03,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,39229.0,
-2016-04,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,34517.0,
-2016-05,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,32968.0,
-2016-06,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,38555.0,
-2016-07,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,31262.0,
-2016-08,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,28323.0,
-2016-09,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,32653.0,
-2016-10,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,32245.0,
-2016-11,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,37191.0,
-2016-12,quarterly,Whole,ACEA / PZPM,9.166666667,33.333333333333336,439.0327389168001,,,,43721.0,
-2017-01,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,38232.0,
-2017-02,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,38508.0,
-2017-03,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,49606.0,
-2017-04,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,39582.0,
-2017-05,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,39801.0,
-2017-06,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,42012.0,
-2017-07,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,36902.0,
-2017-08,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,34584.0,
-2017-09,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,37212.0,
-2017-10,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,40572.0,
-2017-11,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,41290.0,
-2017-12,quarterly,Whole,ACEA / PZPM,36.66666667,53.333333333333336,702.4523822668801,,,,45889.0,
-2018-01,quarterly,Whole,ACEA / PZPM,77.0,38.0,1759.0,33213.0,10816.0,722.0,46081.0,
-2018-02,quarterly,Whole,ACEA / PZPM,30.0,34.0,1759.0,33213.0,10816.0,722.0,42135.0,
-2018-03,quarterly,Whole,ACEA / PZPM,55.0,90.0,1759.0,33213.0,10816.0,722.0,51669.0,
-2018-04,quarterly,Whole,ACEA / PZPM,59.0,73.0,1768.0,30617.0,11169.0,720.0,44716.0,
-2018-05,quarterly,Whole,ACEA / PZPM,43.0,63.0,1768.0,30617.0,11169.0,720.0,42354.0,
-2018-06,quarterly,Whole,ACEA / PZPM,56.0,71.0,1768.0,30617.0,11169.0,720.0,46090.0,
-2018-07,quarterly,Whole,ACEA / PZPM,35.0,53.0,1836.0,32312.25694177961,11284.40647592442,624.4841056654745,46285.0,
-2018-08,quarterly,Whole,ACEA / PZPM,38.0,71.0,1836.0,39583.823719473825,13823.855063009409,765.0183272191438,56701.0,
-2018-09,quarterly,Whole,ACEA / PZPM,73.0,14.0,1836.0,19066.919338746564,6658.738461066171,368.4975671153817,27312.0,
-2018-10,quarterly,Whole,ACEA / PZPM,72.0,25.0,2196.0,26665.14804039021,10628.80438131097,451.714872497005,39908.0,
-2018-11,quarterly,Whole,ACEA / PZPM,69.0,21.0,2196.0,28896.820748992577,11518.355514757362,489.520016180978,43248.0,
-2018-12,quarterly,Whole,ACEA / PZPM,87.0,33.0,2196.0,30328.03121061721,12088.840103931667,513.765111322017,45390.0,
-2019-01,quarterly,Whole,ACEA / PZPM,44.0,76.0,2015.0,33314.64143939231,9725.845181640667,751.513379,45927.0,
-2019-02,quarterly,Whole,ACEA / PZPM,75.0,58.0,2015.0,31745.63912194494,9267.792116387356,602.5687617,43764.0,
-2019-03,quarterly,Whole,ACEA / PZPM,295.0,75.0,2015.0,36354.719438662745,10613.362701971975,764.9178594,50118.0,
-2019-04,quarterly,Whole,ACEA / PZPM,360.0,56.0,3386.0,32464.0,9089.0,1024.0,46379.0,
-2019-05,quarterly,Whole,ACEA / PZPM,64.0,51.0,3386.0,32464.0,9089.0,2040.0,47094.0,
-2019-06,quarterly,Whole,ACEA / PZPM,80,55,3386,32440,9089,0,45050,
-2019-07,quarterly,Whole,ACEA / PZPM,79.0,61.0,3332.0,34579.943432681495,9468.463323697895,1544.593244,49065.0,
-2019-08,quarterly,Whole,ACEA / PZPM,63.0,82.0,3332.0,33904.76589658634,9283.590443557212,1441.64366,48107.0,
-2019-09,quarterly,Whole,ACEA / PZPM,103.0,160.0,3332.0,24896.290670732167,6816.946232744893,16.76309652,35325.0,
-2019-10,quarterly,Whole,ACEA / PZPM,80,158,4027,33131,9499,0,46895,
-2019-11,quarterly,Whole,ACEA / PZPM,99,179,4027,31571,9499,0,45375,
-2019-12,quarterly,Whole,ACEA / PZPM,122.0,155.0,4027.0,34308.0,9499.0,4388.0,52499.0,
-2020-01,monthly,Whole,ACEA / PZPM,204.0,189.0,4492.0,26573.507144449813,7234.418670333345,778.0741852,39471.0,
-2020-02,monthly,Whole,ACEA / PZPM,202.0,202.0,4492.0,25925.17577762087,7057.915790256048,628.9084321,38508.0,
-2020-03,monthly,Whole,ACEA / PZPM,191,300,4492,19238,5436,0,29657,
-2020-04,monthly,Whole,ACEA / PZPM,123,173,3035,9111,2797,0,15239,
-2020-05,monthly,Whole,ACEA / PZPM,191,197,3035,13844,3882,0,21149,
-2020-06,monthly,Whole,ACEA / PZPM,270.0,309.0,3035.0,23504.473353189722,6569.767347786937,2108.759299,35797.0,
-2020-07,monthly,Whole,ACEA / PZPM,341.0,374.0,5372.0,26535.3873351839,8188.939330326162,1614.673334,42426.0,
-2020-08,monthly,Whole,ACEA / PZPM,317.0,319.0,5372.0,21707.530482303955,6699.041091256072,292.4284264,34707.0,
-2020-09,monthly,Whole,ACEA / PZPM,504.0,334.0,5372.0,23859.082182512146,7363.019578417766,714.8982391,38147.0,
-2020-10,monthly,Whole,ACEA / PZPM,374.0,377.0,7637.0,22932.32979601639,7720.481875628537,1023.188328,40064.0,
-2020-11,monthly,Whole,ACEA / PZPM,373.0,594.0,7637.0,23854.453979856808,8030.9275700583885,1185.61845,41675.0,
-2020-12,monthly,Whole,ACEA / PZPM,583.0,994.0,7637.0,29482.2162241268,9925.590554313076,2885.193222,51507.0,
-2021-01,monthly,Whole,ACEA / PZPM,176,342,8116,17930,5698,0,32262,
-2021-02,monthly,Whole,ACEA / PZPM,228.0,550.0,9497.357994315531,21696.33333,5697.666667,84.64200868,37754.0,
-2021-03,monthly,Whole,ACEA / PZPM,593.0,1090.0,12036.845967844569,21696.33333,5697.666667,6735.154035,47849.0,
-2021-04,monthly,Whole,ACEA / PZPM,487.0,665.0,11046.0,22289.0,5659.0,3.0,40149.0,
-2021-05,monthly,Whole,ACEA / PZPM,450.0,684.0,11046.0,22589.0,5709.0,910.0,41388.0,
-2021-06,monthly,Whole,ACEA / PZPM,589.0,899.0,11046.0,22889.0,5759.0,2529.0,43711.0,
-2021-07,monthly,Whole,ACEA / PZPM,356.0,701.0,11418.396169354839,18446.550907258064,4201.819052419355,3725.233871,38849.0,
-2021-08,monthly,Whole,ACEA / PZPM,507.0,757.0,9763.347420876446,15772.800536366403,3592.782961807669,2825.069081,33218.0,
-2021-09,monthly,Whole,ACEA / PZPM,761.0,857.0,9724.256409768715,15709.648556375532,3578.3979857729764,2454.697048,33085.0,
-2021-10,monthly,Whole,ACEA / PZPM,708.0,760.0,8936.805035623716,15705.939409491608,3577.553103489917,1570.702451,31259.0,
-2021-11,monthly,Whole,ACEA / PZPM,917.0,916.0,9134.358773095037,16053.129151068712,3656.637181499819,1272.874894,31950.0,
-2021-12,monthly,Whole,ACEA / PZPM,1395.0,932.0,10338.836191281247,18169.931439439682,4138.809715010265,1188.422654,36163.0,
+2011-01,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,19896.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-02,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,21904.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-03,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,27289.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-04,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,22399.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-05,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,22455.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-06,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,24734.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-07,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,23134.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-08,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,19597.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-09,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,21136.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-10,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,22650.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-11,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,24909.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2011-12,monthly_est,Whole,ACEA / PZPM,3.583333333,0.0,,,,,27324.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-01,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,24285.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-02,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,23884.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-03,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,29597.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-04,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,23934.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-05,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,24033.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-06,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,23329.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-07,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,20898.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-08,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,18005.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-09,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,18854.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-10,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,22108.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-11,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,23146.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2012-12,monthly_est,Whole,ACEA / PZPM,3.666666667,0.0,,,,,21066.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-01,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,26246.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-02,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,24109.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-03,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,25366.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-04,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,24015.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-05,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,22548.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-06,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,25203.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-07,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,24835.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-08,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,19067.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-09,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,21628.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-10,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,26369.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-11,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,24092.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2013-12,monthly_est,Whole,ACEA / PZPM,2.583333333,0.0,,,,,26435.0,TOTAL = ACEA's month (reference/acea_monthly_totals.csv); BEV and PHEV are year figures spread evenly; hybrids not known
+2014-01,monthly_est,Whole,ACEA / PZPM,3.0,2.0,190.0,,,,29181.0,"Estimated from quarterly data: ACEA's 2014-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-02,monthly_est,Whole,ACEA / PZPM,4.0,3.0,213.0,,,,32593.0,"Estimated from quarterly data: ACEA's 2014-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-03,monthly_est,Whole,ACEA / PZPM,4.0,3.0,234.0,,,,35847.0,"Estimated from quarterly data: ACEA's 2014-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-04,monthly_est,Whole,ACEA / PZPM,10.0,7.0,326.0,,,,28045.0,"Estimated from quarterly data: ACEA's 2014-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-05,monthly_est,Whole,ACEA / PZPM,8.0,6.0,285.0,,,,24494.0,"Estimated from quarterly data: ACEA's 2014-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-06,monthly_est,Whole,ACEA / PZPM,9.0,7.0,299.0,,,,25748.0,"Estimated from quarterly data: ACEA's 2014-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-07,monthly_est,Whole,ACEA / PZPM,6.0,4.0,287.0,,,,25566.0,"Estimated from quarterly data: ACEA's 2014-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-08,monthly_est,Whole,ACEA / PZPM,5.0,4.0,225.0,,,,20003.0,"Estimated from quarterly data: ACEA's 2014-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-09,monthly_est,Whole,ACEA / PZPM,6.0,4.0,265.0,,,,23565.0,"Estimated from quarterly data: ACEA's 2014-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-10,monthly_est,Whole,ACEA / PZPM,9.0,7.0,532.0,,,,28690.0,"Estimated from quarterly data: ACEA's 2014-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-11,monthly_est,Whole,ACEA / PZPM,8.0,6.0,452.0,,,,24322.0,"Estimated from quarterly data: ACEA's 2014-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2014-12,monthly_est,Whole,ACEA / PZPM,9.0,7.0,550.0,,,,29655.0,"Estimated from quarterly data: ACEA's 2014-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); BEV = Eurostat's 81 of ACEA's 141 plug-ins in 2014 (reference/eurostat_car_fuels.csv)"
+2015-01,monthly_est,Whole,ACEA / PZPM,4.0,15.0,470.0,,,,29673.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-02,monthly_est,Whole,ACEA / PZPM,4.0,14.0,450.0,,,,28396.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-03,monthly_est,Whole,ACEA / PZPM,4.0,16.0,533.0,,,,33601.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-04,monthly_est,Whole,ACEA / PZPM,7.0,14.0,316.0,,,,28526.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-05,monthly_est,Whole,ACEA / PZPM,7.0,13.0,302.0,,,,27186.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-06,monthly_est,Whole,ACEA / PZPM,7.0,14.0,337.0,,,,30390.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-07,monthly_est,Whole,ACEA / PZPM,8.0,9.0,559.0,,,,29654.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-08,monthly_est,Whole,ACEA / PZPM,6.0,8.0,444.0,,,,23559.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-09,monthly_est,Whole,ACEA / PZPM,7.0,8.0,514.0,,,,27255.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-10,monthly_est,Whole,ACEA / PZPM,5.0,16.0,496.0,,,,29062.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-11,monthly_est,Whole,ACEA / PZPM,5.0,17.0,518.0,,,,30315.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2015-12,monthly_est,Whole,ACEA / PZPM,6.0,21.0,638.0,,,,37358.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-01,monthly_est,Whole,ACEA / PZPM,7.0,37.0,688.0,,,,31796.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-02,monthly_est,Whole,ACEA / PZPM,7.0,39.0,729.0,,,,33663.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-03,monthly_est,Whole,ACEA / PZPM,8.0,45.0,849.0,,,,39229.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-04,monthly_est,Whole,ACEA / PZPM,4.0,31.0,780.0,,,,34517.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-05,monthly_est,Whole,ACEA / PZPM,3.0,29.0,745.0,,,,32968.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-06,monthly_est,Whole,ACEA / PZPM,4.0,34.0,871.0,,,,38555.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-07,monthly_est,Whole,ACEA / PZPM,12.0,35.0,841.0,,,,31262.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-08,monthly_est,Whole,ACEA / PZPM,11.0,31.0,761.0,,,,28323.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-09,monthly_est,Whole,ACEA / PZPM,13.0,36.0,878.0,,,,32653.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-10,monthly_est,Whole,ACEA / PZPM,11.0,25.0,829.0,,,,32245.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-11,monthly_est,Whole,ACEA / PZPM,13.0,28.0,956.0,,,,37191.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2016-12,monthly_est,Whole,ACEA / PZPM,15.0,33.0,1124.0,,,,43721.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-01,monthly_est,Whole,ACEA / PZPM,20.0,28.0,1431.0,25484.0,10354.0,759.0,38076.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-02,monthly_est,Whole,ACEA / PZPM,20.0,28.0,1444.0,25720.0,10449.0,766.0,38427.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-03,monthly_est,Whole,ACEA / PZPM,26.0,37.0,1857.0,33083.0,13441.0,985.0,49429.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-04,monthly_est,Whole,ACEA / PZPM,19.0,51.0,1234.0,26097.0,11237.0,838.0,39476.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-05,monthly_est,Whole,ACEA / PZPM,20.0,51.0,1241.0,26256.0,11305.0,843.0,39716.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-06,monthly_est,Whole,ACEA / PZPM,20.0,54.0,1309.0,27694.0,11924.0,889.0,41890.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-07,monthly_est,Whole,ACEA / PZPM,47.0,64.0,1238.0,24314.0,10346.0,822.0,36831.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-08,monthly_est,Whole,ACEA / PZPM,44.0,60.0,1160.0,22779.0,9692.0,770.0,34505.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-09,monthly_est,Whole,ACEA / PZPM,47.0,64.0,1248.0,24499.0,10425.0,828.0,37111.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-10,monthly_est,Whole,ACEA / PZPM,53.0,63.0,1561.0,26925.0,11115.0,790.0,40507.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-11,monthly_est,Whole,ACEA / PZPM,56.0,67.0,1632.0,28166.0,11627.0,825.0,42373.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2017-12,monthly_est,Whole,ACEA / PZPM,63.0,75.0,1850.0,31913.0,13174.0,936.0,48011.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv)"
+2018-01,monthly,Whole,ACEA / PZPM,77.0,38.0,1891.0,32760.0,10600.0,715.0,46081.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-02,monthly,Whole,ACEA / PZPM,30.0,34.0,1731.0,29985.0,9701.0,654.0,42135.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-03,monthly,Whole,ACEA / PZPM,55.0,90.0,2119.0,36722.0,11882.0,801.0,51669.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-04,monthly,Whole,ACEA / PZPM,59.0,73.0,1846.0,30842.0,11171.0,725.0,44716.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-05,monthly,Whole,ACEA / PZPM,43.0,63.0,1749.0,29226.0,10586.0,687.0,42354.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-06,monthly,Whole,ACEA / PZPM,56.0,71.0,1903.0,31796.0,11516.0,748.0,46090.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-07,monthly,Whole,ACEA / PZPM,35.0,53.0,2025.0,32311.0,11236.0,625.0,46285.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-08,monthly,Whole,ACEA / PZPM,38.0,71.0,2481.0,39579.0,13765.0,767.0,56701.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-09,monthly,Whole,ACEA / PZPM,73.0,14.0,1193.0,19042.0,6622.0,368.0,27312.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-10,monthly,Whole,ACEA / PZPM,72.0,25.0,2197.0,26639.0,10523.0,452.0,39908.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-11,monthly,Whole,ACEA / PZPM,69.0,21.0,2381.0,28878.0,11409.0,490.0,43248.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2018-12,monthly,Whole,ACEA / PZPM,87.0,33.0,2498.0,30292.0,11966.0,514.0,45390.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-01,monthly,Whole,ACEA / PZPM,44.0,76.0,2237.0,33159.0,9734.0,677.0,45927.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-02,monthly,Whole,ACEA / PZPM,75.0,58.0,2131.0,31583.0,9272.0,645.0,43764.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-03,monthly,Whole,ACEA / PZPM,295.0,75.0,2429.0,36012.0,10571.0,736.0,50118.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-04,monthly,Whole,ACEA / PZPM,360.0,56.0,3589.0,32357.0,9067.0,950.0,46379.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-05,monthly,Whole,ACEA / PZPM,64.0,51.0,3668.0,33073.0,9267.0,971.0,47094.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-06,monthly,Whole,ACEA / PZPM,80,55,3507.0,31620.0,8860.0,928.0,45050,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-07,monthly,Whole,ACEA / PZPM,79.0,61.0,4010.0,34391.0,9449.0,1075.0,49065.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-08,monthly,Whole,ACEA / PZPM,63.0,82.0,3931.0,33714.0,9263.0,1054.0,48107.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-09,monthly,Whole,ACEA / PZPM,103.0,160.0,2873.0,24647.0,6772.0,770.0,35325.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-10,monthly,Whole,ACEA / PZPM,80,158,4390.0,32944.0,9211.0,112.0,46895,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-11,monthly,Whole,ACEA / PZPM,99,179,4242.0,31844.0,8904.0,107.0,45375,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2019-12,monthly,Whole,ACEA / PZPM,122.0,155.0,4913.0,36874.0,10310.0,125.0,52499.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-01,monthly,Whole,ACEA / PZPM,204.0,189.0,5015.0,26570.0,7254.0,239.0,39471.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-02,monthly,Whole,ACEA / PZPM,202.0,202.0,4891.0,25906.0,7074.0,233.0,38508.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-03,monthly,Whole,ACEA / PZPM,191,300,3743.0,19830.0,5414.0,179.0,29657,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-04,monthly,Whole,ACEA / PZPM,123,173,1994.0,9911.0,2786.0,252.0,15239,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-05,monthly,Whole,ACEA / PZPM,191,197,2771.0,13770.0,3870.0,350.0,21149,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-06,monthly,Whole,ACEA / PZPM,270.0,309.0,4701.0,23358.0,6566.0,593.0,35797.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-07,monthly,Whole,ACEA / PZPM,341.0,374.0,6340.0,26296.0,8076.0,999.0,42426.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-08,monthly,Whole,ACEA / PZPM,317.0,319.0,5179.0,21479.0,6597.0,816.0,34707.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-09,monthly,Whole,ACEA / PZPM,504.0,334.0,5670.0,23522.0,7223.0,894.0,38147.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-10,monthly,Whole,ACEA / PZPM,374.0,377.0,7861.0,22605.0,7386.0,1461.0,40064.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-11,monthly,Whole,ACEA / PZPM,373.0,594.0,8141.0,23406.0,7648.0,1513.0,41675.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2020-12,monthly,Whole,ACEA / PZPM,583.0,994.0,9984.0,28710.0,9380.0,1856.0,51507.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-01,monthly,Whole,ACEA / PZPM,176,342,8499.0,17707.0,4694.0,844.0,32262,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-02,monthly,Whole,ACEA / PZPM,228.0,550.0,9899.0,20624.0,5469.0,984.0,37754.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-03,monthly,Whole,ACEA / PZPM,593.0,1090.0,12360.0,25751.0,6827.0,1228.0,47849.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-04,monthly,Whole,ACEA / PZPM,487.0,665.0,11327.0,21371.0,5291.0,1008.0,40149.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-05,monthly,Whole,ACEA / PZPM,450.0,684.0,11539.0,21769.0,5391.0,1027.0,40860.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-06,monthly,Whole,ACEA / PZPM,589.0,899.0,12130.0,22885.0,5666.0,1080.0,43249.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-07,monthly,Whole,ACEA / PZPM,356.0,701.0,12414.0,20091.0,4052.0,1235.0,38849.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-08,monthly,Whole,ACEA / PZPM,507.0,757.0,10496.0,16987.0,3427.0,1044.0,33218.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-09,monthly,Whole,ACEA / PZPM,761.0,857.0,10337.0,16728.0,3374.0,1028.0,33085.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-10,monthly,Whole,ACEA / PZPM,708.0,760.0,9959.0,15277.0,3269.0,1286.0,31259.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-11,monthly,Whole,ACEA / PZPM,917.0,916.0,10069.0,15442.0,3305.0,1301.0,31950.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
+2021-12,monthly,Whole,ACEA / PZPM,1395.0,932.0,11311.0,17350.0,3714.0,1461.0,36163.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv); TOTAL = ACEA's month (reference/acea_monthly_totals.csv)
 2022-01,monthly,Whole,ACEA / PZPM,512.0,734.0,9188.0,14755.0,2615.0,1171.0,28975.0,
 2022-02,monthly,Whole,ACEA / PZPM,589.0,821.0,11653.0,16342.0,2965.0,1168.0,33538.0,
 2022-03,monthly,Whole,ACEA / PZPM,1151.0,1055.0,12878.0,18946.0,3965.0,1533.0,39528.0,

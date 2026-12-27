@@ -99,7 +99,7 @@ _USED_SERIES_KEYS = {"used", "used imports", "resale"}
 
 # A row whose BEV holds an estimated part says so with this fixed phrase at
 # the start of a notes clause (docs/architecture/03-data-objects.md, "A partly
-# estimated BEV column"); a monthly_est row is a month estimated from a year.
+# estimated BEV column"); a monthly_est row is a month partly estimated from a year or quarter.
 EST_RE = re.compile(r"(?:^|;\s*)BEV incl\. est\. (\d+)")
 
 
@@ -145,7 +145,7 @@ def estimate_note(info: dict | None, bev_units: float | None = None) -> str:
             part += f" ({info['units'] / bev_units:.1%} of the window's BEV)"
         bits.append(part + f" in {info['months']} of 12 months")
     if info["monthly_est"]:
-        bits.append("months estimated from annual data (monthly_est)")
+        bits.append("months partly estimated (monthly_est)")
     return "Window includes " + "; ".join(bits) + ". See the CSV notes and the source page."
 
 

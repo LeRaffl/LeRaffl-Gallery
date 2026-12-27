@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pin Iceland's 2018 history: no HEV/PETROL/DIESEL/OTHERS split was reported.
+"""Pin Iceland's 2018 history: the fuel split is ACEA's quarter, never 0.
 
 Run:  python scripts/test_iceland_history.py
 
@@ -7,8 +7,8 @@ data/Iceland.csv 2018-01..2018-12 came from the bulk import with TOTAL in the
 hundreds or low thousands but only BEV and PHEV filled; the combustion split
 columns were stored as 0.0. A 0 claims "zero petrol cars" and, inside the
 strict TTM window, drags the early 2019 shares (Other read 75 % in 2019-01).
-The cells are empty instead (AGENTS.md invariant 4). 2019 onward carries a
-rescaled class split and is not touched here.
+They were emptied first (AGENTS.md invariant 4) and filled in December 2026 from
+ACEA's quarterly fuel tables (docs/architecture/67-data-corrections.md).
 """
 import csv
 import sys
@@ -23,14 +23,19 @@ def _whole():
         return {r["period"]: r for r in csv.DictReader(f) if r["variant"] == "Whole"}
 
 
-def test_2018_split_is_unreported_not_zero():
+def test_2018_split_is_filled_and_flagged():
     rows = _whole()
     months = [f"2018-{m:02d}" for m in range(1, 13)]
     for p in months:
         assert p in rows, f"{p} missing"
+        r = rows[p]
         for c in SPLIT:
-            assert rows[p][c] == "", f"{p} {c} = {rows[p][c]!r}, expected empty"
-        assert rows[p]["TOTAL"] != "" and rows[p]["BEV"] != "" and rows[p]["PHEV"] != ""
+            assert float(r[c]) > 0, f"{p} {c} = {r[c]!r}, a 0 or an empty cell is back"
+        gap = sum(float(r[c]) for c in ("BEV", "PHEV", *SPLIT)) - float(r["TOTAL"])
+        assert abs(gap) <= 2, f"{p}: the fuels miss TOTAL by {gap}"
+        assert r["time_interval"] == "monthly_est" and "2018-Q" in r["notes"], f"{p}: not flagged"
+    q1 = {c: sum(float(rows[p][c]) for p in months[:3]) for c in ("BEV", "HEV", "PETROL")}
+    assert q1 == {"BEV": 101, "HEV": 235, "PETROL": 1732}, f"ACEA's first quarter: {q1}"
 
 
 def test_2019_onward_keeps_its_split():

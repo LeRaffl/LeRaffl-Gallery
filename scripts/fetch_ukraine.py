@@ -10,14 +10,20 @@ The MIA's Main Service Centre (ГСЦ МВС) publishes every registration
 operation of the national vehicle register as one CSV record on the national
 open-data portal (CKAN) — free, no login, no key:
 
-    https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0
-    «Відомості про транспортні засоби та їх власників»
+    current: https://data.gov.ua/dataset/00a6c5c6-ff57-406c-a6e5-795acbaca5c3
+             «Інформація про зареєстровані транспортні засоби …», published by
+             the Main Service Centre itself since 2026-10-01: one plain CSV
+             with the running year, replaced around the 3rd
+    archive: https://data.gov.ua/dataset/0ffd8b75-0628-48cc-952a-9302f9799ec0
+             «Відомості про транспортні засоби та їх власників», the ministry's
+             account: one zip per year (`reestrTZYYYY`, one CSV inside), the
+             last one cut at 31 Aug 2026 (`reestrtz31.08.2026.csv`)
 
-One zip per year (`reestrTZYYYY`, one CSV inside); the current year's zip is
-re-uploaded monthly and its member is named after the cut-off date
-(`reestrtz31.08.2026.csv` = everything up to 31 Aug 2026). Resources are
-discovered through `package_show`, never by hard-coded URL — resource ids
-change on re-upload.
+Both are asked; per year the newest upload wins. Resources are discovered
+through `package_show`, never by hard-coded URL — resource ids change on
+re-upload. The current file's first line does not describe its rows (one
+column too many, two swapped): `align_header()` checks the contents. It also
+carries VINs, which are neither read nor stored.
 
 Every record carries the operation code (`OPER_CODE`), the date (`D_REG`),
 brand, model, vehicle kind (`KIND`: ЛЕГКОВИЙ = passenger car, ВАНТАЖНИЙ =
@@ -70,8 +76,9 @@ Fuel → columns
 
 Governance (every real run)
 ---------------------------
-* required columns must resolve (the header changed shape in 2026 — the op
-  code and name now share one column); a missing one aborts the run;
+* required columns must resolve (the header changed shape twice in 2026) and
+  must hold what their name says; otherwise the run aborts;
+* a past year's file that stops before December changes nothing;
 * every yearly file in range must yield records; a zero-record year aborts;
 * a month is only written once the file's cut-off date covers all of it;
 * a new month below 40 % of the trailing-12 median is treated as an
@@ -113,6 +120,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import zipfile
 from datetime import date, datetime, timezone
@@ -125,8 +133,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import market_top  # noqa: E402
 
 SOURCE = "MIA HSC (data.gov.ua)"
-PACKAGE_URL = ("https://data.gov.ua/api/3/action/package_show"
-               "?id=0ffd8b75-0628-48cc-952a-9302f9799ec0")
+PACKAGE_SHOW = "https://data.gov.ua/api/3/action/package_show?id="
+PACKAGE_URL = PACKAGE_SHOW + "0ffd8b75-0628-48cc-952a-9302f9799ec0"    # archive, to 2026-08
+CURRENT_URL = PACKAGE_SHOW + "00a6c5c6-ff57-406c-a6e5-795acbaca5c3"    # since 2026-10
 BACKFILL_FROM_DEFAULT = "2018-09"   # first full month of op code 105
 
 VARIANT_CSV = {
@@ -147,6 +156,7 @@ USED_OPS = frozenset({100, 70, 71, 76, 77, 172})
 
 KIND_M1 = "ЛЕГКОВИЙ"
 KIND_GOODS = "ВАНТАЖНИЙ"
+KINDS = frozenset({KIND_M1, KIND_GOODS, "МОТОЦИКЛ", "МОПЕД", "АВТОБУС", "ПРИЧІП", "НАПІВПРИЧІП"})
 N1_MAX_KG = 3500
 
 FUEL_MAP = {
@@ -160,6 +170,14 @@ FUEL_MAP = {
     "БЕНЗИН АБО ГАЗ": "OTHERS",
     "ГАЗ": "OTHERS",
     "ДИЗЕЛЬНЕ ПАЛИВО АБО ГАЗ": "OTHERS",
+    # spelled out since 2026-11: ЗНГ = LPG, СПГ = CNG, ЗПГ = LNG
+    "ЕЛЕКТРО, БЕНЗИН ТА (ЗНГ) ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ": "HEV",
+    "БЕНЗИН ТА (ЗНГ) ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ": "OTHERS",
+    "БЕНЗИН ТА (СПГ) СТИСНЕНИЙ ПРИРОДНИЙ ГАЗ": "OTHERS",
+    "БЕНЗИН ТА (ЗПГ) ЗРІДЖЕНИЙ ПРИРОДНИЙ ГАЗ": "OTHERS",
+    "ДИЗЕЛЬНЕ ТА (ЗНГ) ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ": "OTHERS",
+    "ЗРІДЖЕНИЙ НАФТОВИЙ ГАЗ": "OTHERS",
+    "СТИСНЕНИЙ ПРИРОДНИЙ ГАЗ": "OTHERS",
     "ВОДЕНЬ": "OTHERS",          # hydrogen — a handful of records
     "НЕ ВИЗНАЧЕНО": "OTHERS",    # "not determined"
     "ВІДСУТНЄ": "OTHERS",        # "absent"
@@ -186,7 +204,8 @@ PACKAGE_ATTEMPTS = 3
 PACKAGE_BACKOFF = 20.0            # seconds; pauses 20, 40, … between attempts
 RETRY_HTTP = frozenset({403, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524})
 # The portal's own "complete through" signal: a dataset nobody has touched for
-# this long is reported (the MIA stopped refreshing after 2026-09-01).
+# this long is reported (2026-09: the ministry stopped, the register had moved
+# to another account's dataset, and nobody looked for it until December).
 STALE_AFTER_DAYS = 45
 MAX_UNKNOWN_FUEL_SHARE = 0.02
 
@@ -313,37 +332,103 @@ class Aggregator:
             self.units[vs[0]][(period, cls, b,
                                market_top.strip_brand(b, market_top.clean(model)))] += n
 
+    def merge(self, other: "Aggregator") -> None:
+        for p, by_variant in other.counts.items():
+            for v, c in by_variant.items():
+                for k, n in c.items():
+                    self.counts[p][v][k] += n
+        for v, units in other.units.items():
+            self.units[v].update(units)
+        for mine, theirs in ((self.unknown_fuel, other.unknown_fuel),
+                             (self.unmapped_ops, other.unmapped_ops),
+                             (self.blank_person, other.blank_person)):
+            mine.update(theirs)
+        self.op_names = {**other.op_names, **self.op_names}
+        for p, d in other.max_day.items():
+            self.max_day[p] = max(d, self.max_day.get(p, d))
+
 
 # ── download / parse ───────────────────────────────────────────────────────
 
 REQUIRED = ("D_REG", "KIND", "FUEL", "PERSON", "BRAND", "MODEL", "TOTAL_WEIGHT")
 
 
+def _plain(name: str) -> str:
+    """TOTAL_WEIGHT and totalWeight are the same column."""
+    return re.sub(r"[^A-Z]", "", name.upper())
+
+
 def resolve_columns(header: list[str]) -> dict[str, int]:
-    """Map logical fields to column indexes. The 2026 file merged the op code
-    and name into one column (`CD.OPER_CODE||'-'||CD.OPERAS`); earlier files
-    have OPER_CODE + OPER_NAME. A missing required field is fatal."""
-    hdr = [h.strip().strip('"').upper() for h in header]
+    """Map logical fields to column indexes. The 2026 files merged the op code
+    and name into one column (`CD.OPER_CODE||'-'||CD.OPERAS`, then
+    `operCodeOperas`); earlier files have OPER_CODE + OPER_NAME. A missing
+    required field is fatal."""
+    hdr = [_plain(h) for h in header]
     ix = {h: i for i, h in enumerate(hdr)}
     out = {}
-    op = next((i for i, h in enumerate(hdr) if "OPER_CODE" in h), None)
+    op = next((i for i, h in enumerate(hdr) if "OPERCODE" in h), None)
     if op is None:
-        raise SystemExit(f"schema drift: no OPER_CODE column in {hdr}")
+        raise SystemExit(f"schema drift: no OPER_CODE column in {header}")
     out["OP"] = op
-    if "OPER_NAME" in ix:
-        out["OP_NAME"] = ix["OPER_NAME"]
-    missing = [k for k in REQUIRED if k not in ix]
+    if "OPERNAME" in ix:
+        out["OP_NAME"] = ix["OPERNAME"]
+    missing = [k for k in REQUIRED if _plain(k) not in ix]
     if missing:
-        raise SystemExit(f"schema drift: missing columns {missing} in {hdr}")
-    out.update({k: ix[k] for k in REQUIRED})
+        raise SystemExit(f"schema drift: missing columns {missing} in {header}")
+    out.update({k: ix[_plain(k)] for k in REQUIRED})
     return out
+
+
+HOLDS = {      # what a column must contain to deserve its name
+    "OP": lambda v: parse_op(v)[0] is not None,
+    "D_REG": lambda v: parse_day(v) is not None,
+    "KIND": lambda v: norm(v) in KINDS,
+    "FUEL": lambda v: fuel_class(v) is not None,
+    "PERSON": lambda v: norm(v) in ("P", "J", ""),
+    "TOTAL_WEIGHT": lambda v: not v.strip() or bool(re.fullmatch(r"[\d.,]+", v.strip())),
+}
+
+
+def align_header(header: list[str], sample: list[list[str]]) -> list[str]:
+    """The header that fits the rows. The file of 2026-12 names a `koatuu`
+    column its rows do not have, and calls the kind `purpose` and the purpose
+    `kind`; read by name it would hold no passenger car at all. Both are put
+    right here, and only when the contents say so. Whatever does not fit after
+    that is fatal: better no month than cars counted in the wrong column."""
+    if not sample:
+        return header
+    header = list(header)
+    width = collections.Counter(len(r) for r in sample).most_common(1)[0][0]
+    if width == len(header) - 1 and _plain(header[0]) == "KOATUU":
+        header = header[1:]
+    if width != len(header):
+        raise SystemExit(f"schema drift: {len(header)} column names for rows of {width} fields")
+    rows = [r for r in sample if len(r) == width]
+
+    def fits(field: str, i: int) -> bool:
+        return sum(map(HOLDS[field], (r[i] for r in rows))) >= 0.9 * len(rows)
+
+    names = [_plain(h) for h in header]
+    if "KIND" in names and "PURPOSE" in names:
+        k, p = names.index("KIND"), names.index("PURPOSE")
+        if not fits("KIND", k) and fits("KIND", p):
+            header[k], header[p] = header[p], header[k]
+    col = resolve_columns(header)
+    wrong = [f for f in HOLDS if not fits(f, col[f])]
+    if wrong:
+        raise SystemExit(f"schema drift: the columns {wrong} do not hold what the header "
+                         f"{header} says, e.g. {rows[0]}")
+    return header
 
 
 def add_rows(rows, agg: Aggregator) -> tuple[int, date | None, int]:
     """Feed csv rows (header first) into the aggregator. Returns (records,
     newest D_REG day, records whose date or op code did not parse)."""
     it = iter(rows)
-    col = resolve_columns(next(it))
+    header = next(it)
+    sample = list(itertools.islice(it, 5000))
+    col = resolve_columns(align_header(header, sample))
+    it = itertools.chain(sample, it)
     n = bad = 0
     newest: date | None = None
     for row in it:
@@ -367,11 +452,11 @@ def add_rows(rows, agg: Aggregator) -> tuple[int, date | None, int]:
     return n, newest, bad
 
 
-def sniff_encoding(z: zipfile.ZipFile, name: str) -> str:
+def sniff_encoding(opener) -> str:
     """utf-8 or cp1251, decided on the first 4 MB (a multi-byte character cut
     at the boundary is tolerated). Decided up front, never mid-stream: a
     fallback after rows were already counted would count them twice."""
-    with z.open(name) as raw:
+    with opener() as raw:
         head = raw.read(4 << 20)
     try:
         head.decode("utf-8")
@@ -382,10 +467,10 @@ def sniff_encoding(z: zipfile.ZipFile, name: str) -> str:
         return "cp1251"
 
 
-def iter_member(z: zipfile.ZipFile, name: str):
-    """csv rows of one zip member (header row first)."""
-    enc = sniff_encoding(z, name)
-    with z.open(name) as raw:
+def iter_csv(opener, name: str):
+    """csv rows (header row first) of what `opener()` opens in binary."""
+    enc = sniff_encoding(opener)
+    with opener() as raw:
         text = io.TextIOWrapper(raw, encoding=enc, newline="")
         head = text.readline()
         delim = ";" if head.count(";") > head.count(",") else ","
@@ -394,6 +479,11 @@ def iter_member(z: zipfile.ZipFile, name: str):
         except UnicodeDecodeError as e:
             raise SystemExit(f"{name}: undecodable bytes as {enc} past the sniffed "
                              f"prefix ({e}) — not writing.")
+
+
+def iter_member(z: zipfile.ZipFile, name: str):
+    """csv rows of one zip member (header row first)."""
+    return iter_csv(lambda: z.open(name), name)
 
 
 def make_session() -> requests.Session:
@@ -408,17 +498,34 @@ def year_of_resource(res: dict) -> int | None:
             re.search(r"z0101(20\d\d)", field)
         if m:
             return int(m.group(1))
-    return None
+    if "registeredvehicles" not in (res.get("url") or "").lower():
+        return None
+    # The current file says its year only in its description ("Дані щодо
+    # транспортних засобів за 2026 рік"). Without one: the year of the month
+    # before the upload (January's upload closes the old year).
+    m = re.search(r"\b(20\d\d)\s*р", res.get("description") or "")
+    if m:
+        return int(m.group(1))
+    stamp = _stamp(res.get("last_modified") or res.get("created"))
+    return int(previous_month(stamp.date())[:4]) if stamp else None
 
 
-def fetch_package(session: requests.Session, *, attempts: int = PACKAGE_ATTEMPTS,
+def fetch_portal(session: requests.Session) -> dict:
+    """The archive's yearly files and the current file as one package."""
+    pkgs = [fetch_package(session, url) for url in (PACKAGE_URL, CURRENT_URL)]
+    return {"metadata_modified": max((p.get("metadata_modified") or "" for p in pkgs)),
+            "resources": [r for p in pkgs for r in p["resources"]]}
+
+
+def fetch_package(session: requests.Session, url: str = PACKAGE_URL, *,
+                  attempts: int = PACKAGE_ATTEMPTS,
                   backoff: float | None = None, sleep=time.sleep) -> dict:
     """CKAN package_show result, retried on 403/429/5xx and connection errors."""
     backoff = PACKAGE_BACKOFF if backoff is None else backoff
     last = ""
     for n in range(1, attempts + 1):
         try:
-            r = session.get(PACKAGE_URL, timeout=120)
+            r = session.get(url, timeout=120)
             if r.status_code not in RETRY_HTTP:
                 r.raise_for_status()
                 return r.json()["result"]
@@ -474,13 +581,15 @@ def warn_if_stale(pkg: dict, now: datetime | None = None) -> bool:
     days, last = got
     print(f"::warning::MIA source is stale: data.gov.ua last changed the dataset "
           f"{days} days ago ({last:%Y-%m-%d}), over the {STALE_AFTER_DAYS}-day limit. "
-          "No new month can appear until the MIA uploads again; runs stay no-ops.")
+          "No new month can appear until the MIA uploads again; runs stay no-ops. "
+          "Search the portal for a successor: the register moved to another dataset "
+          "before (2026-10, docs/architecture/40-source-ukraine.md § 8).")
     return True
 
 
 def file_predates_month_end(pkg: dict, target: str) -> datetime | None:
     """The yearly file of `target` when the portal says it was uploaded before
-    that month ended — it cannot hold the whole month, so downloading ~160 MB
+    that month ended — it cannot hold the whole month, so downloading it
     to learn that is pointless. None when it may (or when unknown)."""
     year, month = int(target[:4]), int(target[5:7])
     stamp = resource_stamps(pkg).get(year)
@@ -501,18 +610,31 @@ def years_from_package(pkg: dict) -> dict[int, str]:
 
 
 def list_year_urls(session: requests.Session, pkg: dict | None = None) -> dict[int, str]:
-    return years_from_package(pkg if pkg is not None else fetch_package(session))
+    return years_from_package(pkg if pkg is not None else fetch_portal(session))
 
 
 def ingest_year(session, url: str, agg: Aggregator) -> tuple[int, date | None, date | None]:
-    r = session.get(url, timeout=1800)
-    r.raise_for_status()
-    z = zipfile.ZipFile(io.BytesIO(r.content))
-    members = [i.filename for i in z.infolist() if not i.is_dir()]
-    print(f"  {url.rsplit('/', 1)[-1]}: members {members}")
+    """A yearly zip or, since 2026-10, a plain CSV (600 MB, hence the disk)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "register"
+        with session.get(url, timeout=1800, stream=True) as r, open(path, "wb") as fh:
+            r.raise_for_status()
+            for chunk in r.iter_content(1 << 20):
+                fh.write(chunk)
+        return ingest_file(path, url, agg)
+
+
+def ingest_file(path: Path, url: str, agg: Aggregator) -> tuple[int, date | None, date | None]:
+    if zipfile.is_zipfile(path):
+        z = zipfile.ZipFile(path)
+        parts = {i.filename: iter_member(z, i.filename) for i in z.infolist() if not i.is_dir()}
+    else:
+        name = url.rsplit("/", 1)[-1]
+        parts = {name: iter_csv(lambda: open(path, "rb"), name)}
+    print(f"  {url.rsplit('/', 1)[-1]}: members {list(parts)}")
     total, newest, cutoff = 0, None, None
-    for name in members:
-        k, last, bad = add_rows(iter_member(z, name), agg)
+    for name, rows in parts.items():
+        k, last, bad = add_rows(rows, agg)
         cutoff = cutoff_from_name(name) or cutoff
         print(f"  {name}: {k:,} records, newest {last}, cut-off in name "
               f"{cutoff_from_name(name)}, unparsed {bad:,}")
@@ -783,14 +905,15 @@ def main() -> int:
                 or any(not paths[v].exists() for v in variants))
 
     tops = [v for v in variants if v in TOP_PATHS]
-    if not backfill and not args.force and all(
-            have[v].get(target, {}).get("source") == SOURCE for v in variants) and all(
+    rows_in = all(have[v].get(target, {}).get("source") == SOURCE for v in variants)
+    if not backfill and not args.force and rows_in and all(
             market_top.top_is_current(TOP_PATHS[v], target) for v in tops):
         print(f"{target} already fetched from {SOURCE} for {variants}; nothing to do.")
         return emit(args, set())
 
     agg = Aggregator(args.backfill_from)
     covered: str | None = None
+    partial = False
     urls: list[str] = []
     if args.from_agg:
         ingest_agg_file(args.from_agg, agg)
@@ -798,13 +921,18 @@ def main() -> int:
         urls.append(args.from_agg)
     else:
         session = make_session()
-        pkg = fetch_package(session)
+        pkg = fetch_portal(session)
         warn_if_stale(pkg)
         late = None if (args.force or backfill) else file_predates_month_end(pkg, target)
         if late:
             print(f"{target} is not published yet: the portal's {target[:4]} file was "
                   f"last uploaded {late:%Y-%m-%d %H:%M} UTC, before the month ended — "
                   "skipping the download, will retry on the next scheduled run.")
+            return emit(args, set())
+        if (rows_in and not args.force and not backfill
+                and file_predates_month_end(pkg, f"{int(target[:4]) - 1}-12")):
+            print(f"{target} is in; the brand tables wait for a complete "
+                  f"{int(target[:4]) - 1} file, which the portal does not have.")
             return emit(args, set())
         years = list_year_urls(session, pkg)
         print("Yearly files on the portal:", {y: u.rsplit('/', 1)[-1] for y, u in sorted(years.items())})
@@ -819,9 +947,18 @@ def main() -> int:
                 print(f"Year {year}: not on the portal yet.")
                 continue
             print(f"Year {year}:")
-            k, newest, cutoff = ingest_year(session, years[year], agg)
+            part = Aggregator(args.backfill_from)
+            k, newest, cutoff = ingest_year(session, years[year], part)
             if k == 0:
                 sys.exit(f"Year {year}: zero records — broken upload, not writing.")
+            if year < int(target[:4]) and (complete_through(newest, cutoff) or "") < f"{year}-12":
+                # Happens when the current file moves on to a new year and the
+                # portal keeps the old one only in an older, shorter upload.
+                print(f"::warning title=Ukraine {year}::the portal's file for {year} ends on {newest}. "
+                      f"The rows and brand tables that need {year} stay as they are.")
+                partial = True
+                continue
+            agg.merge(part)
             urls.append(years[year])
             if newest and (newest_all is None or newest > newest_all):
                 newest_all, cutoff_all = newest, cutoff
@@ -866,7 +1003,7 @@ def main() -> int:
         top = build_top(agg, target, v)
         print(f"{TOP_PATHS[v].relative_to(REPO)}: "
               f"{'updated' if market_top.write_top(top, TOP_PATHS[v]) else 'unchanged'}")
-    for v in tops:
+    for v in tops if not partial else []:
         market_top.guarded(refresh_top, v)
 
     rep = report(agg, target, variants)

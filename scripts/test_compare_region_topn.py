@@ -17,16 +17,16 @@ def check(name, cond):
 
 
 check("fill controls exist", all(i in H for i in ('id="compareFillRegion"', 'id="compareFillN"', 'id="compareFillBtn"')))
-tip = H.split('id="compareFillBtn"')[1][:700] if 'id="compareFillBtn"' in H else ""
-check("tooltip defines top as latest TTM BEV share", "latest TTM BEV share" in tip)
+tip = H.split('id="compareFillBtn"')[1][:300] if 'id="compareFillBtn"' in H else ""
+check("tooltip defines top as the 12-month BEV share", "highest BEV share over the last 12 months" in tip)
 check("top-N ranks by params ttm_bev_share, descending",
       "function compareTopNForRegion(" in H and "ttmBevShare(r)" in H.split("function compareTopNForRegion(")[1][:900]
       and "b.ttm - a.ttm" in H)
 check("region filter uses the shared matcher", "rankRegionMatcher(regionKey)" in H)
 check("uses the chosen Variant", "normalizeBase(document.getElementById('compareVariant')" not in H and "const vc = normalizeBase(variant)" in H)
-check("extras are rebuilt via addCompareExtra", "addCompareExtra();" in H.split("function fillCompareWithRegionTopN(")[1][:2500]
+check("fill replaces the series", "setCompareSeries(" in H.split("function fillCompareWithRegionTopN(")[1][:2500]
       if "function fillCompareWithRegionTopN(" in H else False)
-check("fill runs Compare", "getElementById('compareBuild')?.click()" in H)
+check("fill redraws Compare", "compareChanged();" in H.split("function fillCompareWithRegionTopN(")[1][:2500])
 check("button click wired", "getElementById('compareFillBtn')?.addEventListener('click'" in H)
 check("note states the ranking basis", "by latest TTM BEV share:" in H)
 check("percent shown in fixed international format", "(t.ttm * 100).toFixed(1)" in H)
@@ -34,5 +34,5 @@ import re
 for _id in ("compareFillRegion", "compareFillN"):
     _tag = re.search(r'<select[^>]*id="%s"[^>]*>' % _id, H)
     check(f"#{_id} uses the shared .country-field look (needs #377)", bool(_tag and "country-field" in _tag.group(0)))
-check("Fill button stretches to the select height", re.search(r"\.compare-fill__row\{[^}]*align-items:stretch", H) is not None)
+check("the fill line wraps on a phone", re.search(r"\.cmp-fill\{[^}]*flex-wrap:wrap", H) is not None)
 sys.exit(1 if fails else 0)

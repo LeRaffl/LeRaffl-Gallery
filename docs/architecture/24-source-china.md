@@ -17,7 +17,7 @@ variant_notes:
   Wholesale: Wholesale (批发) — manufacturer shipments to dealers, includes exports.
 hev_split: false
 fcev: n/a — NEV = BEV + PHEV + EREV; OTHERS is empty (CPCA does not report Other)
-backfill: none
+backfill: "2017 to 2020: BEV and PHEV are year or quarter figures spread evenly over the months; those rows are labelled monthly_est (hollow points). Totals are monthly."
 scope_note: Passenger cars only. Whole = retail (零售); Wholesale = manufacturer shipments incl. exports.
 column_map:
   BEV: BEV

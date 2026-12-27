@@ -46,6 +46,7 @@ import flyer
 import market_structure
 import model_card as mc
 import oil_card
+import page_head
 import region_card
 import scope_words
 import snippet_card
@@ -166,7 +167,7 @@ FUEL_COLUMNS = [
 ]
 
 CADENCE_ORDER = {"monthly": 0, "quarterly": 1, "annual": 2, "yearly": 2}
-# A monthly row estimated from annual data (docs/architecture/03) is a month
+# A monthly row partly estimated from a year or quarter (docs/architecture/03) is a month
 # for cadence purposes; the coverage caption names it separately.
 ESTIMATED_CADENCES = {"monthly_est": "monthly"}
 
@@ -253,7 +254,7 @@ def read_variant_facts(path: str | None) -> dict | None:
         "cadence_mismatch": bool(
             observed and uniform and set(labelled) - {observed}),
         "present": present,
-        # Periods labelled monthly_est (months estimated from annual data).
+        # Periods labelled monthly_est (months partly estimated).
         "estimated": sorted(estimated),
         "filled": filled,
         "nonzero": nonzero,
@@ -631,7 +632,7 @@ def build_coverage(variant_facts: list[tuple[str, dict | None]]) -> str:
         notes += ". " + "; ".join(
             f"{esc(v)}: {len(ps)} month{'s' if len(ps) != 1 else ''} "
             f"({esc(month_runs(ps))}) carry <code>monthly_est</code> — monthly "
-            f"figures estimated from annual data, drawn as hollow points in the charts"
+            f"figures partly estimated from a year or a quarter, drawn as hollow points in the charts"
             for v, ps in est)
 
     return (
@@ -769,10 +770,11 @@ def build_definitions(fm: dict) -> str:
     # cases where neither "split" nor "folds into combustion" is accurate
     # (e.g. a single combined hybrid bucket parked in the HEV column). A
     # stub with neither field simply omits the row rather than guessing.
+    hev_row = "HEV (full hybrids)" if mc.hev_full(fm) else "HEV (hybrids without a plug)"
     if fm.get("hev_note"):
-        row("HEV (full hybrids)", esc(fm["hev_note"]))
+        row(hev_row, esc(fm["hev_note"]))
     elif "hev_split" in fm:
-        row("HEV (full hybrids)",
+        row(hev_row,
             "split into its own column" if fm.get("hev_split")
             else "not split by the source — folds into the combustion totals")
 
@@ -1034,6 +1036,8 @@ ACEA_GROUP_DEFAULTS = {
                    "country per month — there is no van, truck or bus variant, "
                    "and no private/company split."),
     "hev_split": True,
+    "hev_note": ("ACEA's hybrid figure, which includes full and mild hybrids (its own "
+                 "footnote). Plug-in hybrids are separate."),
     "fcev": "not broken out — folded into ACEA's OTHERS column.",
 }
 
@@ -1213,7 +1217,7 @@ CLASS_ORDER = ["BEV", "PHEV", "EREV", "HEV", "MHEV", "ICE"]
 CLASS_LABEL = {
     "BEV": "Battery-electric", "PHEV": "Plug-in hybrid",
     "EREV": "Range-extended EV (a plug-in; counted with PHEV in the curves)",
-    "HEV": "Full hybrid (no plug; counted as ICE in the curves)",
+    "HEV": "Hybrid without a plug (counted as ICE in the curves)",
     "MHEV": "Mild hybrid (counted as ICE)", "ICE": "Combustion only",
     "PETROL": "Petrol", "DIESEL": "Diesel", "OTHERS": "Other or unclassified",
     "ALL": "Every powertrain (the source has no brand × fuel table)",
@@ -1454,6 +1458,8 @@ def _market_section(fm: dict, rel: str, sec: str, heading: str, note: str,
     names = ({c: c for c in CLASS_LABEL} | (fm.get("market_class_names") or {})
              | (class_names or {}))
     labels = CLASS_LABEL | (fm.get("market_class_labels") or {}) | (class_labels or {})
+    if mc.hev_full(fm) and labels["HEV"] == CLASS_LABEL["HEV"]:
+        labels["HEV"] = "Full hybrid (no plug; counted as ICE in the curves)"
     head = (f'Last {n_months} months' if n_months != 1 else 'Latest month')
     views = [f'<div class="mkt-view" data-view="ttm">'
              + _market_view(classes, names, labels, unit) + '</div>']
@@ -1785,7 +1791,7 @@ def combustion_shift(fm: dict) -> dict | None:
         return None
     return {
         "end": tail[-1]["period"],
-        "hev_full": fm.get("hev_split") is True,
+        "hev_full": mc.hev_full(fm),
         "b1": after["BEV"], "p1": after["PHEV"], "h1": after["HEV"], "i1": after["ICE"],
         "dB": after["BEV"] - before["BEV"],
         "dP": after["PHEV"] - before["PHEV"],
@@ -2019,7 +2025,7 @@ def build_flyer_page(fm: dict, params: dict, peers: list | None = None,
     whole = params.get((country, "Whole")) or {}
     rows = mc.whole_rows(fm.get("data_file"))
     bands = mc.load_bands(country)
-    shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
+    shift = mc.powertrain_shift(rows, mc.hev_full(fm))
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
     html = flyer.build_flyer(fm, rows, shift, figures, mc.model_state(whole, bands),
@@ -2038,7 +2044,7 @@ def build_social_page(fm: dict, params: dict, peers: list | None = None,
     whole = params.get((country, "Whole")) or {}
     rows = mc.whole_rows(fm.get("data_file"))
     bands = mc.load_bands(country)
-    shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
+    shift = mc.powertrain_shift(rows, mc.hev_full(fm))
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
     html = social_card.build_social(fm, rows, figures, mc.model_state(whole, bands),
@@ -2058,7 +2064,7 @@ def snippet_context(fm: dict, params: dict, peers: list | None = None,
     whole = params.get((country, "Whole")) or {}
     rows = mc.whole_rows(fm.get("data_file"))
     bands = mc.load_bands(country)
-    shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
+    shift = mc.powertrain_shift(rows, mc.hev_full(fm))
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
     highlights = fm.get("compare_highlights")
@@ -2081,7 +2087,7 @@ def flyer_summary(fm: dict, params: dict) -> dict:
     country = fm.get("country", "Unknown")
     whole = params.get((country, "Whole")) or {}
     rows = mc.whole_rows(fm.get("data_file"))
-    shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
+    shift = mc.powertrain_shift(rows, mc.hev_full(fm))
     figures = mc.key_figures(rows, shift, whole,
                              mc.read_keyed("weights.csv").get((country, "Whole")))
     ttm = figures.get("ttm") or {}
@@ -2197,7 +2203,7 @@ def build_page(fm: dict, params: dict, is_stub: bool = False) -> str:
     weights = mc.read_keyed("weights.csv")
     bands = mc.load_bands(country)
     state = mc.model_state(whole, bands)
-    shift = mc.powertrain_shift(rows, fm.get("hev_split") is True)
+    shift = mc.powertrain_shift(rows, mc.hev_full(fm))
     figures = mc.key_figures(rows, shift, whole, weights.get((country, "Whole")))
     chip = method_chip(fm.get("method", ""))
     header = build_header(fm, mc.reference_line(rows, state, chip))
@@ -2212,7 +2218,7 @@ def build_page(fm: dict, params: dict, is_stub: bool = False) -> str:
         card_js=mc.CARD_JS,
         glance=mc.build_glance(figures, state),
         shift=mc.build_shift(shift),
-        latest=mc.build_latest_table(rows, fm.get("hev_split") is True),
+        latest=mc.build_latest_table(rows, mc.hev_full(fm)),
         model=mc.build_model(country, rows, state, bands, mc.latest_images(country)),
         cite=mc.build_cite(country, fm.get("slug", ""), rows, fm.get("source_name", "")),
         banner=banner,
@@ -3152,6 +3158,9 @@ def main() -> int:
     (OUT_DIR / "sources.json").write_text(
         json.dumps(slug_map, ensure_ascii=False, indent=0, sort_keys=True),
         encoding="utf-8")
+
+    # Preview image and address in every page's head, and sitemap.xml.
+    page_head.finish(OUT_DIR)
 
     n_full = sum(1 for b in built if not b["is_stub"])
     print(f"  ✓ {len(built)} pages ({n_full} full, {len(built) - n_full} stub) "

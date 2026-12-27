@@ -33,6 +33,8 @@ SEEN = [
      "Informe-Cero-y-Bajas-Emisiones-Septiembre-2026.pdf"),
     (10, 2026, "ANAC-Mercado-Automotor-Octubre-2026.pdf",
      "ANAC_CyBE_Octubre_2026_Final.pdf"),
+    (11, 2026, "ANAC-Mercado-Automotor-Noviembre-2026.pdf",
+     "Informe_Cero_y_Bajas_Emisiones_Noviembre_2026.pdf"),
 ]
 
 
@@ -75,16 +77,29 @@ def test_cybe_pattern_variants_and_no_false_match():
     _, e_re = fc.report_patterns("Octubre", 2026)
     for ok in ("ANAC_CyBE_Octubre_2026_Final.pdf", "ANAC_CyBE_Octubre_2026.pdf",
                "ANAC-CyBE-Octubre-2026-Final.pdf", "anac_cybe_octubre_2026_final.pdf",
-               "10-ANAC_CyBE_Octubre_2026_Final.pdf", "ANAC_CyBE_Octubre_2026_Final_.pdf"):
+               "10-ANAC_CyBE_Octubre_2026_Final.pdf", "ANAC_CyBE_Octubre_2026_Final_.pdf",
+               "Informe_Cero_y_Bajas_Emisiones_Octubre_2026.pdf",
+               "10_ANAC_Informe_Cero_y_Bajas_Emisiones_Octubre_2026_Final.pdf"):
         assert e_re.search(ok), ok
     for bad in ("ANAC_CyBE_Septiembre_2026_Final.pdf", "ANAC_CyBE_Octubre_2025_Final.pdf",
-                "ANAC-Mercado-Automotor-Octubre-2026.pdf", "ANAC_CyBE_Octubre_2026_Final.docx"):
+                "ANAC-Mercado-Automotor-Octubre-2026.pdf", "ANAC_CyBE_Octubre_2026_Final.docx",
+                "Informe_Cero_y_Bajas_Emisiones_Octubre_2026_vs_2025.pdf"):
         assert not e_re.search(bad), bad
 
 
-def test_canonical_fallback_probes_the_new_cybe_name_first():
+def test_mercado_pattern_takes_the_same_variations():
+    m_re, _ = fc.report_patterns("Noviembre", 2026)
+    for ok in ("ANAC_Mercado_Automotor_Noviembre_2026.pdf", "Mercado-Automotor-Noviembre-2026_.pdf",
+               "11-ANAC-Mercado-Automotor-Noviembre-2026_Final.pdf"):
+        assert m_re.search(ok), ok
+    for bad in ("ANAC-Mercado-Automotor-Octubre-2026.pdf", "ANAC-Mercado-Automotor-Noviembre-2025.pdf"):
+        assert not m_re.search(bad), bad
+
+
+def test_canonical_fallback_probes_the_newest_name_first():
     _, emisiones = fc.canonical_urls(2026, 10)
-    assert emisiones[0] == f"{UP}/2026/11/ANAC_CyBE_Octubre_2026_Final.pdf"
+    assert emisiones[0] == f"{UP}/2026/11/Informe_Cero_y_Bajas_Emisiones_Octubre_2026.pdf"
+    assert f"{UP}/2026/11/ANAC_CyBE_Octubre_2026_Final.pdf" in emisiones
     assert f"{UP}/2026/11/ANAC_CyBE_Octubre_2026.pdf" in emisiones
     # the older forms stay probed
     assert f"{UP}/2026/09/Informe-Cero-y-Bajas-Emisiones-Agosto-2026_.pdf" in \
@@ -130,6 +145,66 @@ def test_a_renamed_file_for_the_month_fails_loudly():
     assert got is None and err
     assert err.startswith("::error::") and "ANAC_Emisiones_Octubre_2026_v2.pdf" in err
     assert "Cero y Bajas Emisiones not found" in err and "Nothing written" in err
+
+
+RANKING = "RANKING DE VENTAS POR MARCA - HÍBRIDOS CONVENCIONALES - "
+
+
+def test_monthly_hybrids_from_both_table_layouts():
+    one_line = ("Segmento Vehículo de Pasajeros SUV Camionetas Total\n1 TOYOTA 18 100,0%\n"
+                "Total 18 100,0% 1.004 100,0% 41 100,0% 1.063 100,0%\n")
+    # Noviembre-2026: one cell per line, a "Total" column header, a brand with 100,0%
+    cells = ("Segmento Marca Rnk Camionetas Uni %Part Total Uni %Part 1 TOYOTA 31 63,3% 504 43,4% 535 43,1% "
+             "5 FORD 33 2,8% 31 100,0% 64 5,2% Total 49 100,0% 1.160 100,0% 31 100,0% 1.240 100,0% INFORME")
+    ytd = RANKING + "ACUMULADO A NOVIEMBRE 2026\nTotal 546 100,0% 13.509 100,0% 14.055 100,0%\n"
+    for table, want in ((one_line, 1063), (cells.replace(" ", "\n") + "\n", 1240),
+                        (one_line.replace("1.063 100", "1.063100"), 1063)):
+        assert fc._parse_convencional_monthly(RANKING + "NOVIEMBRE 2026\n" + table + ytd) == want
+    assert fc._parse_convencional_monthly(ytd) is None, "never the year-to-date table"
+    broken = one_line.replace("1.004", "1.005")
+    assert fc._parse_convencional_monthly(RANKING + "NOVIEMBRE 2026\n" + broken) is None, \
+        "segments that do not add up are not trusted"
+
+
+def test_plug_ins_from_the_one_cell_per_line_table():
+    text = "\n".join("Eléctricos (BEV)|10.504|122,7%|1.300|187,0%|Híbrido Enchufable (PHEV)|7.035|171,4%|804|288,4%|"
+                     "Eléct. de Rango Ext. Enchufable (P-REEV)|1.183|369,4%|116|50,6%|Total|18.722|147,6%|2.220|201,2%".split("|"))
+    assert fc._parse_tech_table(text) == {"BEV": 1300, "PHEV": 920}
+
+
+def _csv(*periods):
+    import tempfile
+    path = Path(tempfile.mkdtemp()) / "Chile.csv"
+    path.write_text("period,BEV\n" + "".join(f"{p},1\n" for p in periods), encoding="utf-8")
+    return str(path)
+
+
+def test_a_missed_month_is_fetched_again():
+    from datetime import date
+    day = date(2027, 1, 14)
+    assert fc.months_to_fetch(_csv("2026-09", "2026-10", "2026-11"), day) == [(2026, 12)]
+    assert fc.months_to_fetch(_csv("2026-09", "2026-10"), day) == [(2026, 11), (2026, 12)], "oldest first"
+    assert fc.months_to_fetch(_csv("2026-10", "2026-12"), day) == [(2026, 11)], "a hole behind the newest month"
+    assert fc.months_to_fetch(_csv("2026-10", "2026-11", "2026-12"), day) == []
+    assert fc.months_to_fetch(_csv("2026-12"), day) == [], "nothing before the series starts"
+
+
+def test_an_overdue_month_that_cannot_be_found_warns_and_does_not_block_the_next():
+    import argparse
+    import contextlib
+    import io
+    args = argparse.Namespace(csv=_csv("2026-10"), force=False, mercado_url=None, emisiones_url=None)
+    saved = fc.discover_pdfs
+    fc.discover_pdfs = lambda y, m: (None, None)
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            fc.fetch_month(args, 2026, 11, overdue=True)
+            fc.fetch_month(args, 2026, 12)
+    finally:
+        fc.discover_pdfs = saved
+    out = buf.getvalue()
+    assert out.count("::warning::Chile is missing a month") == 1 and "2026-12" in out
 
 
 def test_nothing_published_yet_stays_quiet():

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · BEV Trajectories</title>
+<script>
+// Older charts are not on the published site any more, only in the repository
+// (scripts/build_site.py). A link to one keeps working: same path, other host.
+(function () {
+  var m = /^\/LeRaffl-Gallery\/(images\/\d{4}-\d{2}\/[^\/]+\.(?:png|webp))$/.exec(location.pathname);
+  if (m) location.replace('https://raw.githubusercontent.com/LeRaffl/LeRaffl-Gallery/master/' + m[1]);
+})();
+</script>
+<link rel="stylesheet" href="/LeRaffl-Gallery/assets/theme.css">
+<style>
+body{margin:0;background:var(--bg,#fdfdfc);color:var(--text,#1a1a18);font:16px/1.6 system-ui,sans-serif}
+main{max-width:34rem;margin:18vh auto 0;padding:0 1.25rem}
+h1{font-size:1.6rem;margin:0 0 .5rem}
+a{color:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>There is nothing at this address. <a href="/LeRaffl-Gallery/">Go to the gallery</a></p>
+<p lang="de">Unter dieser Adresse gibt es nichts. <a href="/LeRaffl-Gallery/?lang=de">Zur Galerie</a></p>
+</main>
+</body>
+</html>

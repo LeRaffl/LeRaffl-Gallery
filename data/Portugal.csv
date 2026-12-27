@@ -1,155 +1,155 @@
 period,time_interval,variant,source,BEV,PHEV,HEV,PETROL,DIESEL,FLEXFUEL,OTHERS,TOTAL,notes
-2010-01,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,14558.0,
-2010-02,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,15358.0,
-2010-03,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,23836.0,
-2010-04,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,16219.0,
-2010-05,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,19250.0,
-2010-06,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,26029.0,
-2010-07,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,20299.0,
-2010-08,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,11932.0,
-2010-09,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,13918.0,
-2010-10,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,15341.0,
-2010-11,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,18606.0,
-2010-12,monthly,Whole,ACAP,2.0,0.0,0.0,,,,,28118.0,
-2011-01,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,13221.0,
-2011-02,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,13426.0,
-2011-03,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,18930.0,
-2011-04,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,14418.0,
-2011-05,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,14714.0,
-2011-06,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,17150.0,
-2011-07,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,14269.0,
-2011-08,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,8131.0,
-2011-09,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,9205.0,
-2011-10,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,9137.0,
-2011-11,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,9555.0,
-2011-12,monthly,Whole,ACAP,17.0,0.0,0.0,,,,,11248.0,
-2012-01,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,6959.0,
-2012-02,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,6902.0,
-2012-03,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,9643.0,
-2012-04,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,8400.0,
-2012-05,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,10668.0,
-2012-06,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,10803.0,
-2012-07,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,9256.0,
-2012-08,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,5442.0,
-2012-09,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,6357.0,
-2012-10,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,7387.0,
-2012-11,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,7133.0,
-2012-12,monthly,Whole,ACAP,5.0,3.0,3.0,,,,,6359.0,
-2013-01,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,7021.0,
-2013-02,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,7517.0,
-2013-03,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,9624.0,
-2013-04,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,8042.0,
-2013-05,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,10093.0,
-2013-06,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,12735.0,
-2013-07,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,10843.0,
-2013-08,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,6141.0,
-2013-09,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,7369.0,
-2013-10,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,9092.0,
-2013-11,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,8810.0,
-2013-12,monthly,Whole,ACAP,14.0,1.0,1.0,,,,,8634.0,
-2014-01,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,9261.0,
-2014-02,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,10547.0,
-2014-03,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,14152.0,
-2014-04,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,12314.0,
-2014-05,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,13782.0,
-2014-06,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,15735.0,
-2014-07,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,14169.0,
-2014-08,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,7741.0,
-2014-09,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,9707.0,
-2014-10,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,11795.0,
-2014-11,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,11719.0,
-2014-12,monthly,Whole,ACAP,17.0,8.0,9.0,,,,,11904.0,
-2015-01,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,11840.0,
-2015-02,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,14307.0,
-2015-03,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,20081.0,
-2015-04,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,15016.0,
-2015-05,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,18345.0,
-2015-06,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,21072.0,
-2015-07,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,15545.0,
-2015-08,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,9437.0,
-2015-09,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,12623.0,
-2015-10,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,13719.0,
-2015-11,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,13376.0,
-2015-12,monthly,Whole,ACAP,58.0,41.0,47.0,,,,,13142.0,
-2016-01,monthly,Whole,ACAP,52.0,85.0,97.0,,,,,13940.0,
-2016-02,monthly,Whole,ACAP,52.0,85.0,97.0,,,,,18029.0,
-2016-03,monthly,Whole,ACAP,52.0,85.0,97.0,,,,,26459.0,
-2016-04,monthly,Whole,ACAP,60.0,85.0,97.0,,,,,15978.0,
-2016-05,monthly,Whole,ACAP,60.0,85.0,97.0,,,,,20851.0,
-2016-06,monthly,Whole,ACAP,60.0,85.0,97.0,,,,,23369.0,
-2016-07,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,15632.0,
-2016-08,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,10708.0,
-2016-09,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,13960.0,
-2016-10,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,14933.0,
-2016-11,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,16483.0,
-2016-12,monthly,Whole,ACAP,80.0,85.0,97.0,,,,,16988.0,
-2017-01,monthly,Whole,ACAP,22.0,129.0,338.0,,,,,15028.0,
-2017-02,monthly,Whole,ACAP,22.0,129.0,338.0,,,,,18861.0,
-2017-03,monthly,Whole,ACAP,22.0,129.0,338.0,,,,,25980.0,
-2017-04,monthly,Whole,ACAP,120.0,178.0,386.0,,,,,18830.0,
-2017-05,monthly,Whole,ACAP,120.0,178.0,386.0,,,,,23653.0,
-2017-06,monthly,Whole,ACAP,120.0,178.0,386.0,,,,,24834.0,
-2017-07,monthly,Whole,ACAP,22.0,250.0,286.0,,,,,17572.0,
-2017-08,monthly,Whole,ACAP,120.0,229.0,263.0,,,,,11937.0,
-2017-09,monthly,Whole,ACAP,120.0,213.0,244.0,,,,,14857.0,
-2017-10,monthly,Whole,ACAP,120.0,199.0,228.0,,,,,15898.0,
-2017-11,monthly,Whole,ACAP,22.0,195.0,224.0,,,,,17626.0,
-2017-12,monthly,Whole,ACAP,120.0,193.0,221.0,,,,,17053.0,
-2018-01,monthly,Whole,ACAP,187.0,295.0,338.0,5771.0,7783.0,,135.0,14509.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-02,monthly,Whole,ACAP,220.0,218.0,250.0,8484.0,11442.0,,198.0,20812.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-03,monthly,Whole,ACAP,343.0,279.0,320.0,11369.0,15332.0,,265.0,27908.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-04,monthly,Whole,ACAP,465.0,314.0,360.0,8987.0,11196.0,,159.0,21481.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-05,monthly,Whole,ACAP,387.0,351.0,403.0,9938.0,12379.0,,176.0,23634.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-06,monthly,Whole,ACAP,372.0,351.0,403.0,11086.0,13809.0,,196.0,26217.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-07,monthly,Whole,ACAP,331.0,265.0,304.0,7744.0,11237.0,,106.0,19987.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-08,monthly,Whole,ACAP,315.0,287.0,329.0,5855.0,8495.0,,80.0,15361.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-09,monthly,Whole,ACAP,424.0,342.0,392.0,4718.0,6846.0,,64.0,12786.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-10,monthly,Whole,ACAP,457.0,319.0,366.0,5338.0,7305.0,,166.0,13951.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-11,monthly,Whole,ACAP,608.0,395.0,453.0,5852.0,8009.0,,183.0,15500.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2018-12,monthly,Whole,ACAP,375.0,350.0,401.0,6274.0,8585.0,,196.0,16181.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-01,monthly,Whole,ACAP,652.0,275.0,315.0,7833.0,6460.0,,149.0,15684.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-02,monthly,Whole,ACAP,529.0,317.0,364.0,9574.0,7895.0,,182.0,18861.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-03,monthly,Whole,ACAP,943.0,340.0,390.0,12598.0,10390.0,,239.0,24900.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-04,monthly,Whole,ACAP,437.0,387.0,444.0,11341.0,8284.0,,228.0,21121.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-05,monthly,Whole,ACAP,468.0,396.0,454.0,12228.0,8932.0,,246.0,22724.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-06,monthly,Whole,ACAP,876.0,389.0,446.0,14049.0,10262.0,,283.0,26305.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-07,monthly,Whole,ACAP,436.0,372.0,383.0,9132.0,7839.0,,274.0,18436.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-08,monthly,Whole,ACAP,396.0,361.0,275.0,6038.0,5184.0,,181.0,12435.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-09,monthly,Whole,ACAP,685.0,471.0,295.0,6941.0,5958.0,,208.0,14558.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-10,monthly,Whole,ACAP,435.0,923.0,297.0,7403.0,6523.0,,68.0,15649.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-11,monthly,Whole,ACAP,362.0,899.0,319.0,7840.0,6908.0,,72.0,16400.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2019-12,monthly,Whole,ACAP,664.0,691.0,319.0,8492.0,7482.0,,78.0,17726.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2020-01,monthly,Whole,ACAP,878.0,724.0,301.0,7283.0,5201.0,,36.0,14423.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2020-02,monthly,Whole,ACAP,815.0,755.0,829.0,10400.0,7427.0,,37.0,20263.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2020-03,monthly,Whole,ACAP,983.0,626.0,162.0,5128.115808,3662.338148,,35.0,10596.0,
-2020-04,monthly,Whole,ACAP,238.0,274.0,2.0,1229.92671,888.9360626,,116.0,2749.0,
-2020-05,monthly,Whole,ACAP,277.0,562.0,361.0,2568.57375,1856.450322,,116.0,5741.0,
-2020-06,monthly,Whole,ACAP,487.0,818.0,1118.0,4955.49954,3581.613615,,116.0,11076.0,
-2020-07,monthly,Whole,ACAP,428.0,1067.0,1180.0,7110.352837,5265.574127,,158.0,15209.0,
-2020-08,monthly,Whole,ACAP,429.0,887.0,511.0,5805.066157,4627.126919,,158.0,12417.0,
-2020-09,monthly,Whole,ACAP,749.0,1157.0,405.0,6164.581006,4551.957733,,158.0,13186.0,
-2020-10,monthly,Whole,ACAP,608.0,1433.0,2465.0,4677.981314,4189.681892,,305.0,13679.0,
-2020-11,monthly,Whole,ACAP,818.0,1492.0,911.0,4677.981314,3622.134517,,305.0,11826.0,
-2020-12,monthly,Whole,ACAP,1139.0,2063.0,1702.0,4677.981314,4365.18359,,305.0,14252.0,
-2021-01,monthly,Whole,ACAP,413.0,1000.0,4400.0,1436.55,2634.635974,,145.0,10029.0,
-2021-02,monthly,Whole,ACAP,481.0,986.0,3325.0,1190.46,2183.314346,,145.0,8311.0,
-2021-03,monthly,Whole,ACAP,685.0,1417.0,5297.0,1818.99,3336.049679,,145.0,12699.0,
-2021-04,monthly,Whole,ACAP,923.0,1412.0,1619.0,7376.0,3261.0,,218.0,14809.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-05,monthly,Whole,ACAP,864.0,1500.0,1720.0,8545.0,3779.0,,253.0,16661.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-06,monthly,Whole,ACAP,1331.0,1577.0,1809.0,9661.0,4272.0,,286.0,18936.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-07,monthly,Whole,ACAP,841.0,1395.0,1600.0,5799.0,2688.0,,0.0,12323.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-08,monthly,Whole,ACAP,802.0,1120.0,1284.0,3256.0,1509.0,,0.0,7971.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-09,monthly,Whole,ACAP,1500.0,1238.0,1420.0,4529.0,2099.0,,0.0,10786.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-10,monthly,Whole,ACAP,1577.0,1334.0,1530.0,3604.0,2100.0,,431.0,10576.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-11,monthly,Whole,ACAP,1967.0,1453.0,1666.0,3431.0,2000.0,,411.0,10928.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2021-12,monthly,Whole,ACAP,1874.0,1299.0,1490.0,4667.0,2720.0,,558.0,12608.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-01,monthly,Whole,ACAP,957.0,1266.0,1452.0,3891.0,2048.0,,215.0,9829.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-02,monthly,Whole,ACAP,1051.0,1340.0,1537.0,4629.0,2805.0,,209.0,11571.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-03,monthly,Whole,ACAP,1691.0,1303.0,1494.0,5983.0,2339.0,,561.0,13371.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-04,monthly,Whole,ACAP,1000.0,1221.0,1400.0,6168.0,2229.0,,402.0,12420.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-05,monthly,Whole,ACAP,1278.0,1237.0,1419.0,6243.0,2362.0,,209.0,12748.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-06,monthly,Whole,ACAP,1651.0,1210.0,1388.0,7351.0,3001.0,,909.0,15510.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
-2022-07,monthly,Whole,ACAP,1255.0,1214.0,1392.0,7384.0,2846.0,,404.0,14495.0,"PETROL/DIESEL/OTHERS estimated: published mix scaled to TOTAL minus electrified. BEV, PHEV, HEV and TOTAL are ACAP monthly."
+2010-01,monthly_est,Whole,ACAP,2.0,0.0,,,,,,14558.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-02,monthly_est,Whole,ACAP,2.0,0.0,,,,,,15358.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-03,monthly_est,Whole,ACAP,2.0,0.0,,,,,,23836.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-04,monthly_est,Whole,ACAP,2.0,0.0,,,,,,16219.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-05,monthly_est,Whole,ACAP,2.0,0.0,,,,,,19250.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-06,monthly_est,Whole,ACAP,2.0,0.0,,,,,,26029.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-07,monthly_est,Whole,ACAP,2.0,0.0,,,,,,20299.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-08,monthly_est,Whole,ACAP,2.0,0.0,,,,,,11932.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-09,monthly_est,Whole,ACAP,2.0,0.0,,,,,,13918.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-10,monthly_est,Whole,ACAP,2.0,0.0,,,,,,15341.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-11,monthly_est,Whole,ACAP,2.0,0.0,,,,,,18606.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2010-12,monthly_est,Whole,ACAP,2.0,0.0,,,,,,28118.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-01,monthly_est,Whole,ACAP,17.0,0.0,,,,,,13221.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-02,monthly_est,Whole,ACAP,17.0,0.0,,,,,,13426.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-03,monthly_est,Whole,ACAP,17.0,0.0,,,,,,18930.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-04,monthly_est,Whole,ACAP,17.0,0.0,,,,,,14418.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-05,monthly_est,Whole,ACAP,17.0,0.0,,,,,,14714.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-06,monthly_est,Whole,ACAP,17.0,0.0,,,,,,17150.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-07,monthly_est,Whole,ACAP,17.0,0.0,,,,,,14269.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-08,monthly_est,Whole,ACAP,17.0,0.0,,,,,,8131.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-09,monthly_est,Whole,ACAP,17.0,0.0,,,,,,9205.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-10,monthly_est,Whole,ACAP,17.0,0.0,,,,,,9137.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-11,monthly_est,Whole,ACAP,17.0,0.0,,,,,,9555.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2011-12,monthly_est,Whole,ACAP,17.0,0.0,,,,,,11248.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-01,monthly_est,Whole,ACAP,5.0,3.0,,,,,,6959.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-02,monthly_est,Whole,ACAP,5.0,3.0,,,,,,6902.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-03,monthly_est,Whole,ACAP,5.0,3.0,,,,,,9643.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-04,monthly_est,Whole,ACAP,5.0,3.0,,,,,,8400.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-05,monthly_est,Whole,ACAP,5.0,3.0,,,,,,10668.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-06,monthly_est,Whole,ACAP,5.0,3.0,,,,,,10803.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-07,monthly_est,Whole,ACAP,5.0,3.0,,,,,,9256.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-08,monthly_est,Whole,ACAP,5.0,3.0,,,,,,5442.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-09,monthly_est,Whole,ACAP,5.0,3.0,,,,,,6357.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-10,monthly_est,Whole,ACAP,5.0,3.0,,,,,,7387.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-11,monthly_est,Whole,ACAP,5.0,3.0,,,,,,7133.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2012-12,monthly_est,Whole,ACAP,5.0,3.0,,,,,,6359.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-01,monthly_est,Whole,ACAP,14.0,1.0,,,,,,7021.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-02,monthly_est,Whole,ACAP,14.0,1.0,,,,,,7517.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-03,monthly_est,Whole,ACAP,14.0,1.0,,,,,,9624.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-04,monthly_est,Whole,ACAP,14.0,1.0,,,,,,8042.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-05,monthly_est,Whole,ACAP,14.0,1.0,,,,,,10093.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-06,monthly_est,Whole,ACAP,14.0,1.0,,,,,,12735.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-07,monthly_est,Whole,ACAP,14.0,1.0,,,,,,10843.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-08,monthly_est,Whole,ACAP,14.0,1.0,,,,,,6141.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-09,monthly_est,Whole,ACAP,14.0,1.0,,,,,,7369.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-10,monthly_est,Whole,ACAP,14.0,1.0,,,,,,9092.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-11,monthly_est,Whole,ACAP,14.0,1.0,,,,,,8810.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2013-12,monthly_est,Whole,ACAP,14.0,1.0,,,,,,8634.0,BEV and PHEV are year figures spread evenly; hybrids not known
+2014-01,monthly_est,Whole,ACAP,17.0,8.0,108.0,,,,,9261.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q1 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-02,monthly_est,Whole,ACAP,17.0,8.0,124.0,,,,,10547.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q1 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-03,monthly_est,Whole,ACAP,17.0,8.0,165.0,,,,,14152.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q1 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-04,monthly_est,Whole,ACAP,17.0,8.0,143.0,,,,,12314.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q2 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-05,monthly_est,Whole,ACAP,17.0,8.0,160.0,,,,,13782.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q2 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-06,monthly_est,Whole,ACAP,17.0,8.0,183.0,,,,,15735.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q2 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-07,monthly_est,Whole,ACAP,17.0,8.0,187.0,,,,,14169.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q3 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-08,monthly_est,Whole,ACAP,17.0,8.0,103.0,,,,,7741.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q3 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-09,monthly_est,Whole,ACAP,17.0,8.0,128.0,,,,,9707.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q3 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-10,monthly_est,Whole,ACAP,17.0,8.0,209.0,,,,,11795.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q4 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-11,monthly_est,Whole,ACAP,17.0,8.0,209.0,,,,,11719.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q4 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2014-12,monthly_est,Whole,ACAP,17.0,8.0,211.0,,,,,11904.0,BEV and PHEV are year figures spread evenly; HEV: ACEA's 2014-Q4 spread by the month's TOTAL (reference/acea_quarterly_columns.csv)
+2015-01,monthly_est,Whole,ACAP,28.0,11.0,189.0,,,,,11840.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-02,monthly_est,Whole,ACAP,33.0,13.0,227.0,,,,,14307.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-03,monthly_est,Whole,ACAP,47.0,18.0,320.0,,,,,20081.0,"Estimated from quarterly data: ACEA's 2015-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-04,monthly_est,Whole,ACAP,35.0,29.0,219.0,,,,,15016.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-05,monthly_est,Whole,ACAP,43.0,36.0,268.0,,,,,18345.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-06,monthly_est,Whole,ACAP,50.0,41.0,308.0,,,,,21072.0,"Estimated from quarterly data: ACEA's 2015-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-07,monthly_est,Whole,ACAP,55.0,72.0,313.0,,,,,15545.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-08,monthly_est,Whole,ACAP,33.0,43.0,190.0,,,,,9437.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-09,monthly_est,Whole,ACAP,45.0,58.0,254.0,,,,,12623.0,"Estimated from quarterly data: ACEA's 2015-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-10,monthly_est,Whole,ACAP,94.0,55.0,234.0,,,,,13719.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-11,monthly_est,Whole,ACAP,92.0,54.0,229.0,,,,,13376.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2015-12,monthly_est,Whole,ACAP,90.0,53.0,224.0,,,,,13142.0,"Estimated from quarterly data: ACEA's 2015-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-01,monthly_est,Whole,ACAP,37.0,59.0,200.0,,,,,13940.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-02,monthly_est,Whole,ACAP,49.0,77.0,259.0,,,,,18029.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-03,monthly_est,Whole,ACAP,71.0,113.0,380.0,,,,,26459.0,"Estimated from quarterly data: ACEA's 2016-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-04,monthly_est,Whole,ACAP,48.0,58.0,188.0,,,,,15978.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-05,monthly_est,Whole,ACAP,63.0,77.0,245.0,,,,,20851.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-06,monthly_est,Whole,ACAP,70.0,85.0,274.0,,,,,23369.0,"Estimated from quarterly data: ACEA's 2016-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-07,monthly_est,Whole,ACAP,78.0,97.0,266.0,,,,,15632.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-08,monthly_est,Whole,ACAP,53.0,67.0,182.0,,,,,10708.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-09,monthly_est,Whole,ACAP,69.0,87.0,238.0,,,,,13960.0,"Estimated from quarterly data: ACEA's 2016-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-10,monthly_est,Whole,ACAP,67.0,98.0,303.0,,,,,14933.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-11,monthly_est,Whole,ACAP,74.0,109.0,334.0,,,,,16483.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2016-12,monthly_est,Whole,ACAP,77.0,112.0,344.0,,,,,16988.0,"Estimated from quarterly data: ACEA's 2016-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-01,monthly_est,Whole,ACAP,93.0,98.0,254.0,5060.0,9426.0,,97.0,15028.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-02,monthly_est,Whole,ACAP,116.0,122.0,319.0,6352.0,11831.0,,121.0,18861.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-03,monthly_est,Whole,ACAP,160.0,169.0,440.0,8748.0,16296.0,,167.0,25980.0,"Estimated from quarterly data: ACEA's 2017-Q1 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-04,monthly_est,Whole,ACAP,101.0,153.0,323.0,6913.0,11241.0,,99.0,18830.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-05,monthly_est,Whole,ACAP,126.0,192.0,406.0,8684.0,14120.0,,125.0,23653.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-06,monthly_est,Whole,ACAP,133.0,201.0,426.0,9118.0,14825.0,,131.0,24834.0,"Estimated from quarterly data: ACEA's 2017-Q2 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-07,monthly_est,Whole,ACAP,145.0,233.0,455.0,5556.0,10992.0,,191.0,17572.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-08,monthly_est,Whole,ACAP,98.0,159.0,309.0,3774.0,7467.0,,130.0,11937.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-09,monthly_est,Whole,ACAP,123.0,197.0,384.0,4698.0,9294.0,,161.0,14857.0,"Estimated from quarterly data: ACEA's 2017-Q3 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-10,monthly_est,Whole,ACAP,171.0,288.0,433.0,5412.0,9426.0,,168.0,15898.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-11,monthly_est,Whole,ACAP,190.0,319.0,479.0,6000.0,10452.0,,186.0,17626.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2017-12,monthly_est,Whole,ACAP,184.0,309.0,464.0,5805.0,10111.0,,180.0,17053.0,"Estimated from quarterly data: ACEA's 2017-Q4 counts by fuel spread over the quarter by the month's car registrations (reference/acea_quarterly_columns.csv, reference/acea_monthly_totals.csv); TOTAL is ACAP's month"
+2018-01,monthly,Whole,ACAP,187.0,295.0,378.0,5732.0,7782.0,,135.0,14509.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-02,monthly,Whole,ACAP,220.0,218.0,550.0,8326.0,11302.0,,196.0,20812.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-03,monthly,Whole,ACAP,343.0,279.0,735.0,11150.0,15139.0,,262.0,27908.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q1 shares (reference/acea_quarterly_columns.csv)
+2018-04,monthly,Whole,ACAP,465.0,314.0,605.0,8728.0,11211.0,,158.0,21481.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-05,monthly,Whole,ACAP,387.0,351.0,670.0,9652.0,12400.0,,174.0,23634.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-06,monthly,Whole,ACAP,372.0,351.0,745.0,10748.0,13807.0,,194.0,26217.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q2 shares (reference/acea_quarterly_columns.csv)
+2018-07,monthly,Whole,ACAP,331.0,265.0,749.0,7563.0,10975.0,,104.0,19987.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-08,monthly,Whole,ACAP,315.0,287.0,570.0,5757.0,8353.0,,79.0,15361.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-09,monthly,Whole,ACAP,424.0,342.0,464.0,4688.0,6804.0,,64.0,12786.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q3 shares (reference/acea_quarterly_columns.csv)
+2018-10,monthly,Whole,ACAP,457.0,319.0,534.0,5267.0,7209.0,,165.0,13951.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2018-11,monthly,Whole,ACAP,608.0,395.0,588.0,5796.0,7932.0,,181.0,15500.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2018-12,monthly,Whole,ACAP,375.0,350.0,626.0,6179.0,8458.0,,193.0,16181.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2018-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-01,monthly,Whole,ACAP,652.0,275.0,506.0,7729.0,6375.0,,147.0,15684.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-02,monthly,Whole,ACAP,529.0,317.0,617.0,9436.0,7782.0,,180.0,18861.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-03,monthly,Whole,ACAP,943.0,340.0,809.0,12371.0,10201.0,,236.0,24900.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q1 shares (reference/acea_quarterly_columns.csv)
+2019-04,monthly,Whole,ACAP,437.0,387.0,839.0,11115.0,8119.0,,224.0,21121.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv)
+2019-05,monthly,Whole,ACAP,468.0,396.0,904.0,11970.0,8745.0,,241.0,22724.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv)
+2019-06,monthly,Whole,ACAP,876.0,389.0,993.0,13165.0,9616.0,,266.0,25305.0,"HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q2 shares (reference/acea_quarterly_columns.csv); TOTAL was 26305, a typo (ACEA: 25305)"
+2019-07,monthly,Whole,ACAP,436.0,372.0,847.0,8886.0,7628.0,,267.0,18436.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-08,monthly,Whole,ACAP,396.0,361.0,562.0,5887.0,5053.0,,176.0,12435.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-09,monthly,Whole,ACAP,685.0,471.0,644.0,6755.0,5800.0,,203.0,14558.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q3 shares (reference/acea_quarterly_columns.csv)
+2019-10,monthly,Whole,ACAP,435.0,923.0,843.0,7114.0,6268.0,,66.0,15649.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-11,monthly,Whole,ACAP,362.0,899.0,893.0,7536.0,6640.0,,70.0,16400.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2019-12,monthly,Whole,ACAP,664.0,691.0,966.0,8148.0,7181.0,,76.0,17726.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2019-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-01,monthly,Whole,ACAP,878.0,724.0,896.0,6937.0,4954.0,,34.0,14423.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-02,monthly,Whole,ACAP,815.0,755.0,1307.0,10115.0,7223.0,,48.0,20263.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-03,monthly,Whole,ACAP,983.0,626.0,628.0,4863.0,3472.0,,24.0,10596.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q1 shares (reference/acea_quarterly_columns.csv)
+2020-04,monthly,Whole,ACAP,238.0,274.0,198.0,1157.0,836.0,,46.0,2749.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-05,monthly,Whole,ACAP,277.0,562.0,433.0,2535.0,1833.0,,101.0,5741.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-06,monthly,Whole,ACAP,487.0,818.0,862.0,5053.0,3654.0,,202.0,11076.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q2 shares (reference/acea_quarterly_columns.csv)
+2020-07,monthly,Whole,ACAP,428.0,1067.0,1118.0,7252.0,5163.0,,181.0,15209.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-08,monthly,Whole,ACAP,429.0,887.0,905.0,5872.0,4178.0,,146.0,12417.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-09,monthly,Whole,ACAP,749.0,1157.0,919.0,5966.0,4247.0,,148.0,13186.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q3 shares (reference/acea_quarterly_columns.csv)
+2020-10,monthly,Whole,ACAP,608.0,1433.0,1675.0,5231.0,4401.0,,331.0,13679.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-11,monthly,Whole,ACAP,818.0,1492.0,1369.0,4279.0,3598.0,,270.0,11826.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2020-12,monthly,Whole,ACAP,1139.0,2063.0,1590.0,4968.0,4178.0,,314.0,14252.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2020-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-01,monthly,Whole,ACAP,413.0,1000.0,1364.0,4411.0,2697.0,,144.0,10029.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-02,monthly,Whole,ACAP,481.0,986.0,1084.0,3504.0,2142.0,,114.0,8311.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-03,monthly,Whole,ACAP,685.0,1417.0,1678.0,5424.0,3318.0,,177.0,12699.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q1 shares (reference/acea_quarterly_columns.csv)
+2021-04,monthly,Whole,ACAP,923.0,1412.0,1862.0,7210.0,3188.0,,214.0,14809.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-05,monthly,Whole,ACAP,864.0,1500.0,2134.0,8264.0,3654.0,,245.0,16661.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-06,monthly,Whole,ACAP,1331.0,1577.0,2393.0,9265.0,4096.0,,274.0,18936.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q2 shares (reference/acea_quarterly_columns.csv)
+2021-07,monthly,Whole,ACAP,841.0,1395.0,1726.0,5438.0,2521.0,,402.0,12323.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-08,monthly,Whole,ACAP,802.0,1120.0,1036.0,3260.0,1512.0,,241.0,7971.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-09,monthly,Whole,ACAP,1500.0,1238.0,1377.0,4340.0,2011.0,,320.0,10786.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q3 shares (reference/acea_quarterly_columns.csv)
+2021-10,monthly,Whole,ACAP,1577.0,1334.0,1376.0,3693.0,2153.0,,443.0,10576.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-11,monthly,Whole,ACAP,1967.0,1453.0,1347.0,3619.0,2109.0,,433.0,10928.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
+2021-12,monthly,Whole,ACAP,1874.0,1299.0,1694.0,4546.0,2650.0,,545.0,12608.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2021-Q4 shares (reference/acea_quarterly_columns.csv)
+2022-01,monthly,Whole,ACAP,957.0,1266.0,1652.0,3807.0,1891.0,,256.0,9829.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q1 shares (reference/acea_quarterly_columns.csv)
+2022-02,monthly,Whole,ACAP,1051.0,1340.0,1994.0,4596.0,2281.0,,309.0,11571.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q1 shares (reference/acea_quarterly_columns.csv)
+2022-03,monthly,Whole,ACAP,1691.0,1303.0,2254.0,5195.0,2579.0,,349.0,13371.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q1 shares (reference/acea_quarterly_columns.csv)
+2022-04,monthly,Whole,ACAP,1000.0,1221.0,1827.0,5733.0,2199.0,,440.0,12420.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q2 shares (reference/acea_quarterly_columns.csv)
+2022-05,monthly,Whole,ACAP,1278.0,1237.0,1833.0,5751.0,2207.0,,442.0,12748.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q2 shares (reference/acea_quarterly_columns.csv)
+2022-06,monthly,Whole,ACAP,1651.0,1210.0,2266.0,7110.0,2727.0,,546.0,15510.0,HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q2 shares (reference/acea_quarterly_columns.csv)
+2022-07,monthly,Whole,ACAP,1255.0,1214.0,2162.0,6802.0,2679.0,,383.0,14495.0,"HEV estimated (with PETROL/DIESEL/OTHERS): TOTAL-BEV-PHEV split by ACEA's 2022-Q3 shares (reference/acea_quarterly_columns.csv), less the counted August and September"
 2022-08,monthly,Whole,ACAP,1178.0,970.0,2232.0,4839.0,2057.0,,158.0,11434.0,
 2022-09,monthly,Whole,ACAP,2150.0,1525.0,2259.0,3896.0,2325.0,,347.0,12502.0,
 2022-10,monthly,Whole,ACAP,1416.0,1465.0,2058.0,4832.0,2191.0,,667.0,12629.0,

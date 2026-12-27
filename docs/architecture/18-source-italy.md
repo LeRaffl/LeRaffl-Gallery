@@ -169,23 +169,17 @@ ethanol/flexfuel registrations. The schema is preserved as-is by the scraper.
 
 Rows from `2015-01` through `2016-12` (24 `Whole` rows) carry
 `time_interval = "quarterly"`; `2017-01` is labelled `monthly` but belongs to
-the same backfill. All 25 have empty PETROL/DIESEL/OTHERS and fractional
-PHEV/HEV values. What the rows actually hold (checked against
-`data/Italy.csv`, 2026-12-12):
+the same backfill. All 25 have empty PETROL/DIESEL/OTHERS. What the rows hold:
 
-- **BEV and TOTAL are monthly values**, not quarterly figures divided by 3:
-  every month has its own whole-number count (e.g. TOTAL 2015-08 = 59,556, the
-  August trough; 2015 sums to 1,577,801 and 2016 to 1,847,998).
-- **Only the PHEV/HEV split is an estimate.** PHEV and HEV differ from month
-  to month, but in every one of the 25 rows HEV / PHEV = 0.1547: one monthly
-  hybrid figure divided at a constant ratio, hence the fractional values.
-- **The two hybrid columns are very probably swapped.** The fixed ratio puts
-  86.6 % of the hybrids into PHEV (2015: PHEV 21,977, HEV 3,400; 2016: 33,717
-  and 5,217), while from 2017-02 on, from the UNRAE PDFs, HEV is far larger
-  than PHEV (2017-02: PHEV 148, HEV 5,270), as it was in Italy's market then.
-  The rows are left unchanged until they are checked against UNRAE's 2015–2017
-  releases (invariant 3: no correction without the source). Until then, do not
-  quote the PHEV or HEV figures of these 25 rows; BEV and TOTAL are unaffected.
+- **BEV and TOTAL are monthly values**, not quarterly figures divided by 3
+  (e.g. TOTAL 2015-08 = 59,556, the August trough).
+- **The sum of PHEV and HEV is monthly too; how it splits is an estimate.**
+  Until December 2026 one fixed ratio put 86.6 % of the hybrids into PHEV: the
+  columns were swapped (2015: 21,977 plug-ins, against 722 in ACEA's quarters).
+  Each month's hybrids are now split by ACEA's plug-in share of the quarter
+  (`reference/acea_quarterly_columns.csv`, `italy()` in
+  `scripts/backfill_fuel_corrections.py`; [67](67-data-corrections.md)).
+  `Rental` and `NonRental` follow the same shares.
 - PETROL, DIESEL and OTHERS are not available for these months and stay empty.
 
 The `quarterly` label does not disturb the renderer: it always filters TTM/recent calculations on
@@ -206,8 +200,8 @@ The 2019-H2 reference shares (BEV 39.8%, PHEV 42.4%, HEV 18.5%, PETROL
 rental data, pre-COVID and closest in time to the estimated span. Estimated
 rows satisfy `Rental + NonRental == Whole` exactly. The 2015–2016 estimates
 inherit the lower resolution of the underlying Whole rows (only
-BEV/PHEV/HEV + TOTAL populated, PHEV/HEV at a fixed and probably swapped
-ratio, see §1). Regenerate with
+BEV/PHEV/HEV + TOTAL populated, PHEV/HEV split by ACEA's quarterly shares,
+see "Historical backfill" above). Regenerate with
 `scripts/estimate_italy_rental_history.py` (pure CSV arithmetic, no network).
 
 ## 2. PKW flow (Whole + Rental)
@@ -405,7 +399,7 @@ Dispatch `fetch-italy.yml` with manual inputs to bypass discovery:
   rental shares and flagged in the `notes` column (see §2). They assume a
   flat rental share back through 2015 — adequate for fitting the long-run
   adoption curve, but not month-accurate, and 2015–2016 inherit the
-  lower resolution of their Whole source (estimated and probably swapped
+  lower resolution of their Whole source (estimated
   PHEV/HEV split, no petrol/diesel).
 
 ## 9. Findings and decision log (Vans, 2026-10)

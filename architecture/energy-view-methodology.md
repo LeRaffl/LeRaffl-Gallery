@@ -107,9 +107,9 @@ chain needs six. Two mappings are context-dependent:
 | `OTHERS` | `PETROL` **or** `GASFUEL` | See below |
 
 **`OTHERS` means two different things.** Where `PETROL` and `DIESEL` are both
-absent it carries the *entire* combustion fleet — China holds 322 M cars there —
-and traces to crude oil. Where they are populated it is the genuine residual
-(LPG/CNG, ~0.7 % in Germany) and traces to natural gas.
+absent it carries the *entire* combustion fleet — China holds 322 M cars there,
+India 64 M — and traces to crude oil. Where they are populated it is the genuine
+residual (LPG/CNG, ~0.7 % in Germany) and traces to natural gas.
 
 **Projected combustion cars must not land in `OTHERS`.** Until 2026-11 the fleet
 model booked the whole combustion side of future registrations into `OTHERS`. For

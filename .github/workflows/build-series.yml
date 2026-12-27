@@ -45,6 +45,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: write   # dispatch deploy-site.yml after the commit
     concurrency:
       group: series-${{ github.ref }}
       cancel-in-progress: true
@@ -85,3 +86,14 @@ jobs:
           # doc push) that landed on the branch while this job ran, instead of
           # failing the push with non-fast-forward and dropping the commit.
           pull: '--rebase --autostash'
+
+      # Bot commits start no workflow, so ask for the deploy. It covers every
+      # commit up to here (the data and these series) and does nothing when the
+      # live site is current. Missed ones: deploy-site.yml's hourly run.
+      - name: Trigger site deploy
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-site.yml --ref master \
+            || echo "::warning::Could not dispatch deploy-site.yml; its hourly run will publish this."
