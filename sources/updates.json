@@ -4,6 +4,18 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "time": "2026-12-27T22:43:43Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Rankings now keep their column heads in view on wide screens, and milestone months agree across all tabs.",
+   "title": "fix(ui): seven small display bugs",
+   "pr": 616,
+   "prs": [
+    616
+   ]
+  },
+  {
+   "date": "2026-12-27",
    "time": "2026-12-27T19:32:35Z",
    "type": "site",
    "kind": "site",
@@ -1065,22 +1077,6 @@
    "variants": [],
    "source": "",
    "commit": "46cd949f10e0"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "2026-12-20T15:46:40Z",
-   "type": "data",
-   "kind": "data",
-   "country": "USA",
-   "flag": "🇺🇸",
-   "slug": "usa",
-   "headline": "Nov 2026 data",
-   "detail": "Cars · 2 earlier periods revised",
-   "variants": [
-    "Whole"
-   ],
-   "source": "ANL",
-   "commit": "685a64c3a672"
   }
  ]
 }
