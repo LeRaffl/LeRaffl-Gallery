@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flauten in Deutschland 1996–2026</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#191919;--mut:#666;--line:#dcdcd8;--A:#d6246e;--B:#f2a600;--B2:#ffd98a;--n0:#e3e5e8;--n1:#9cc4f2;--n2:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--mut:#a3a3a3;--line:#333;--A:#e0317c;--B:#d28e05;--B2:#f7c765;--n0:#2c3038;--n1:#225a94;--n2:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 56px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:72ch}.mut{color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kpis b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.kpis span{color:var(--mut);font-size:14px;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:9px 14px}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+button:focus-visible,rect:focus-visible{outline:2px solid var(--n2);outline-offset:-2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:10px 0 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.hB{background:repeating-linear-gradient(135deg,var(--B) 0 3px,var(--B2) 3px 5px)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cal{display:grid;grid-template-columns:34px repeat(31,minmax(17px,1fr));gap:3px;min-width:650px;font-size:12px;color:var(--mut)}
+.cal div{aspect-ratio:1;border-radius:3px}.cal span{align-self:center;text-align:center}.cal span.m{text-align:left}
+.cA{background:var(--A)}.c0{background:var(--n0)}.c1{background:var(--n1)}.c2{background:var(--n2)}.cx{border:1px dashed var(--line)}
+.head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.head h2{margin-right:auto}.head button{border:1px solid var(--line);border-radius:8px;min-width:42px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500}th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.4;display:none;z-index:9;max-width:270px}
+details summary{cursor:pointer;padding:4px 0}
+a{color:inherit}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1 id="h1"></h1>
+<p class="mut" id="sub"></p>
+<section class="kpis" id="kpis"></section>
+<section>
+<h2>Flautentage pro Jahr</h2>
+<div class="seg" id="modes" role="group" aria-label="Ansicht"><button data-m="h">Heutiger Kraftwerkspark</button><button data-m="r">So war es damals</button></div>
+<p class="mut" id="mtext"></p>
+<div class="scroll"><svg id="bars" viewBox="0 0 1040 300" style="min-width:700px" role="img" aria-label="Flautentage pro Jahr, gestapelt nach Dunkelflaute und Windflaute mit Sonne"></svg></div>
+<div class="leg"><span><i class="cA"></i>Dunkelflaute (A): Wind unter 12 %, Solar unter 8 % der Last</span><span><i class="hB"></i>Windflaute mit Sonne (B): Wind unter 12 %, Solar ab 8 %</span></div>
+</section>
+<section>
+<div class="head"><h2 id="ctitle"></h2><button id="prev" aria-label="Jahr zurück">←</button><button id="next" aria-label="Jahr vor">→</button></div>
+<p class="mut" id="csub"></p>
+<div class="scroll"><div class="cal" id="cal"></div></div>
+<div class="leg"><span><i class="cA"></i>Dunkelflaute</span><span><i class="hB"></i>Windflaute mit Sonne</span><span><i class="c0"></i>Erneuerbare unter 60 %</span><span><i class="c1"></i>60 bis 79 %</span><span><i class="c2"></i>ab 80 %</span></div>
+</section>
+<section>
+<h2>Die längsten Dunkelflauten seit 1996</h2>
+<p class="mut">Zusammenhängende A-Tage, jeweils mit dem heutigen Kraftwerkspark gerechnet.</p>
+<div class="scroll"><table id="top"></table></div>
+</section>
+<section>
+<h2>Wie das gerechnet ist</h2>
+<div id="method"></div>
+<details><summary>Alle Jahre als Tabelle</summary><div class="scroll"><table id="all"></table></div></details>
+</section>
+<p class="mut" style="margin-top:18px;font-size:14px">Daten: Bundesnetzagentur | SMARD.de (CC BY 4.0) · ERA5, Copernicus Climate Change Service, über Open-Meteo (CC BY 4.0) · Leistung vor 2015: IRENA über Our World in Data. Idee und Schwellenwerte nach dem Flauten-Kalender von <a href="https://stromnetz-live.de/strommix">stromnetz-live.de</a>. Auswertung: @LeRaffl</p>
+</main><div id="tip"></div>
+<script>
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),Y0=1996,Y1=2026,MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const de=(x,n=0)=>x.toLocaleString("de-DE",{minimumFractionDigits:n,maximumFractionDigits:n});
+// D[modus] = {w,s,e}: Promille der Last je Tag ab 1.1.1996, -1 = keine Daten
+const day=i=>new Date(Date.UTC(1996,0,1+i)),idx=(y,m,d)=>Math.round((Date.UTC(y,m,d)-Date.UTC(1996,0,1))/864e5);
+const cls=(m,i)=>{const w=D[m].w[i],s=D[m].s[i];return w==null||w<0?"x":w<120?(s<80?"A":"B"):D[m].e[i]<600?"0":D[m].e[i]<800?"1":"2"};
+const cnt={h:{},r:{}};
+for(const m of["h","r"])for(let y=Y0;y<=Y1;y++){const c={A:0,B:0,S:0,n:0};for(let i=idx(y,0,1);i<idx(y+1,0,1);i++){const k=cls(m,i);if(k=="x")continue;c.n++;if(k=="A"||k=="B")c[k]++;else if(k!="0")c.S++}cnt[m][y]=c}
+let mode="h",year=2026;
+const tip=$("tip");
+function hover(el,html){el.onpointermove=e=>{tip.innerHTML=html;tip.style.display="block";tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,e.clientX+12))+"px";tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16)+"px"};el.onpointerdown=el.onpointermove;el.onpointerleave=()=>tip.style.display="none"}
+const origin=y=>mode=="h"?"aus dem Wetter gerechnet":y>=2015?"gemessen":y>=2000?"rekonstruiert":"rechnerisch: zu wenig Windräder";
+function bars(){
+ const v=cnt[mode],max=mode=="h"?D.maxh:366,T=mode=="h"?[0,25,50,75,100]:[0,100,200,300],t=T.filter(x=>x<=max),y=n=>262-n/max*236,bw=1000/31;let s='<defs><pattern id="hp" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--B)"/><rect width="2" height="5" fill="var(--B2)"/></pattern></defs>';
+ for(const x of t)s+=`<line x1="34" x2="1036" y1="${y(x)}" y2="${y(x)}" stroke="var(--line)"/><text x="28" y="${y(x)+4}" text-anchor="end">${x}</text>`;
+ for(let j=Y0;j<=Y1;j++){const c=v[j],x=36+(j-Y0)*bw+4,w=bw-8,a=y(c.A),b=y(c.A+c.B);
+  s+=`<rect x="${x}" y="${a}" width="${w}" height="${262-a}" fill="var(--A)"/>`;if(c.B)s+=`<rect x="${x}" y="${b}" width="${w}" height="${Math.max(0,a-b-2)}" fill="url(#hp)"/>`;
+  s+=`<text x="${x+w/2}" y="${b-5}" text-anchor="middle" style="fill:var(--ink)">${c.A+c.B}</text>`;
+  s+=`<text x="${x+w/2}" y="280" text-anchor="middle" ${j==year?'style="fill:var(--ink);font-weight:700"':""}>${j%100<10?"0"+j%100:j%100}</text>`;
+  if(j==year)s+=`<line x1="${x}" x2="${x+w}" y1="288" y2="288" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<rect data-y="${j}" tabindex="0" role="button" aria-label="${j}: ${c.A} Dunkelflauten, ${c.B} Windflauten mit Sonne" x="${x-4}" y="10" width="${bw}" height="284" fill="transparent" style="cursor:pointer"/>`}
+ $("bars").innerHTML=s;
+ for(const r of $("bars").querySelectorAll("[data-y]")){const j=+r.dataset.y,c=v[j];hover(r,`<b>${j}</b> · ${origin(j)}<br>Dunkelflaute: ${c.A} Tage<br>Windflaute mit Sonne: ${c.B} Tage${c.n<365?`<br>${c.n} Tage mit Daten`:""}`);r.onclick=()=>{year=j;draw()};r.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();year=j;draw()}}}
+}
+function cal(){
+ const c=cnt[mode][year];$("ctitle").textContent=`Kalender ${year}`;
+ $("csub").textContent=`${mode=="h"?`Wetter von ${year}, Kraftwerkspark von 2026`:`So war es ${year}`} (${origin(year)}): ${c.A} Dunkelflauten, ${c.B} Windflauten mit Sonne, ${c.S} starke Tage mit mindestens 60 % Erneuerbaren.`;
+ const g=$("cal");g.innerHTML="<span></span>"+Array.from({length:31},(_,i)=>`<span>${(i+1)%5==0||i==0||i==30?i+1:""}</span>`).join("");
+ for(let m=0;m<12;m++){g.insertAdjacentHTML("beforeend",`<span class="m">${MON[m]}</span>`);const n=new Date(Date.UTC(year,m+1,0)).getUTCDate();
+  for(let d=1;d<=31;d++){const e=document.createElement("div");g.append(e);if(d>n)continue;const i=idx(year,m,d),k=cls(mode,i);e.className=k=="B"?"hB":"c"+k;
+   if(k!="x")hover(e,`<b>${d}. ${MON[m]} ${year}</b><br>Wind: ${mode=="r"&&year<2000?"höchstens ":""}${de(D[mode].w[i]/10,1)} % der Last<br>Solar: ${de(D[mode].s[i]/10,1)} %<br>Erneuerbare: ${de(D[mode].e[i]/10,1)} %`)}}
+ $("prev").disabled=year==Y0;$("next").disabled=year==Y1}
+const TX=/*TEXT*/;
+function draw(){for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==mode);$("mtext").textContent=TX[mode];bars();cal()}
+for(const b of $("modes").children)b.onclick=()=>{mode=b.dataset.m;draw()};
+$("prev").onclick=()=>{if(year>Y0){year--;draw()}};$("next").onclick=()=>{if(year<Y1){year++;draw()}};
+$("h1").textContent=TX.h1;$("sub").textContent=TX.sub;$("kpis").innerHTML=TX.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");$("method").innerHTML=TX.method;
+{const runs=[];let a=null;const N=D.h.w.length;for(let i=0;i<=N;i++){const k=i<N&&cls("h",i)=="A";if(k&&a===null)a=i;if(!k&&a!==null){const n=i-a,m=q=>D.h[q].slice(a,i).reduce((x,y)=>x+y,0)/n/10;runs.push([a,i-1,n,m("w"),m("s")]);a=null}}
+ runs.sort((p,q)=>q[2]-p[2]||(p[3]+p[4])-(q[3]+q[4]));const f=i=>day(i).toLocaleDateString("de-DE",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"});
+ $("top").innerHTML="<tr><th>Zeitraum</th><th>Tage</th><th>Wind, Ø</th><th>Solar, Ø</th></tr>"+runs.slice(0,10).map(r=>`<tr><td>${f(r[0])} – ${f(r[1])}</td><td>${r[2]}</td><td>${de(r[3],1)} %</td><td>${de(r[4],1)} %</td></tr>`).join("")}
+$("all").innerHTML="<tr><th>Jahr</th><th>A heutiger Park</th><th>B heutiger Park</th><th>A damals</th><th>B damals</th><th>Herkunft damals</th></tr>"+Array.from({length:31},(_,k)=>{const y=Y0+k,h=cnt.h[y],r=cnt.r[y];return`<tr><td>${y}</td><td>${h.A}</td><td>${h.B}</td><td>${r.A}</td><td>${r.B}</td><td>${y>=2015?"gemessen":y>=2000?"rekonstruiert":"rechnerisch"}</td></tr>`}).join("");
+draw();
+</script></body></html>
