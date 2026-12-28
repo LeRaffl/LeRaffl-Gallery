@@ -25,7 +25,7 @@ method=f"""<p><b>Einstufung.</b> Ein Tag ist eine Flaute, wenn Wind weniger als 
 <p><b>Wie gut das passt.</b> Mit der jeweils damaligen Leistung gerechnet, ordnet das Modell in den Jahren 2015 bis 2020, die beim Wind nicht zur Anpassung dienten, 97 % der Tage richtig als Flaute oder keine Flaute ein. Einzelne Tage nahe an der Schwelle können trotzdem falsch liegen, die Jahressummen um einige Tage.</p>
 <p><b>Kein Trend.</b> Die Zahl der Flautentage (A und B) ändert sich mit heutigem Park rechnerisch um +1,5 Tage pro Jahrzehnt. Das ist nicht von Zufall zu unterscheiden (p = 0,48), denn einzelne Jahre schwanken zwischen {ab.min()} und {ab.max()} Tagen.</p>
 <p><b>Rekonstruktion 2000 bis 2014.</b> Damalige installierte Leistung mal Wetter, mit der Last von 2015/2016. Das ist gröber als die Messwerte ab 2015. Für 1996 bis 1999 sind im Kalender Obergrenzen angegeben, gerechnet mit den 6,1 GW Wind von Ende 2000.</p>
-<p><b>Was die Zahl nicht sagt.</b> Speicher, Importe und andere Kraftwerke sind nicht berücksichtigt. SMARD erfasst nur die Einspeisung ins öffentliche Netz, selbst verbrauchter Solarstrom fehlt. 2026 reicht gemessen bis 26.12., mit Wetterdaten bis 23.12.</p>""")
+<p><b>Was die Zahl nicht sagt.</b> Importe und andere Kraftwerke sind nicht berücksichtigt, Speicher nur in der Ansicht „Mit Speichern“. SMARD erfasst nur die Einspeisung ins öffentliche Netz, selbst verbrauchter Solarstrom fehlt. 2026 reicht gemessen bis 26.12., mit Wetterdaten bis 23.12.</p>""")
 t=open(HERE+"/template.html").read().replace("/*DATA*/",json.dumps(data,separators=(",",":"))).replace("/*TEXT*/",json.dumps(text,ensure_ascii=False,default=str))
 open(sys.argv[1],"w").write(t)
 R=pd.Series(cl(w,s),index=D)
