@@ -11,6 +11,7 @@ Aus einem Arbeitsordner mit den Skripten in `code/`, der Reihe nach:
 5. `defs.py`: Dunkelflauten-Tage nach Wetterdienst, KIT und Bundesnetzagentur nach `defs.json`
 6. `build.py <ziel.html>`: Seite schreiben
 7. `zahlen.py`: Auswertungen nach `daten/`; `bilder.js`: Bilder zum Artikel aus `daten/` und der fertigen Seite
+8. `artikel.py`: Artikelentwurf `flauten/artikel/dunkelflauten.md` als Seite `flauten/artikel/` (ebenfalls `noindex`, nirgends verlinkt; Bilder aus `bilder.js`)
 
 Pakete: numpy, pandas, scipy, omfiles, fsspec.
 
