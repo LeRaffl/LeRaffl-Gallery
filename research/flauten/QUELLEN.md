@@ -30,4 +30,5 @@ Abgerufen am 29. Dezember 2026. „Im Original gelesen“ heißt: Die genannte S
 | Wallbox 2.095 € | BMW Wallbox Professional. <https://www.bmw.de/de/shop/ls/dp/physical-goods/903171> | nur als Suchtreffer, Seite nicht abrufbar |
 | Industrie 3,5 GW | Umweltbundesamt (2015): Potentiale regelbarer Lasten, Climate Change 19/2015. <https://www.umweltbundesamt.de/publikationen/potentiale-regelbarer-lasten-in-einem> | im Original gelesen |
 | 2,6 Mio. E-Autos | Kraftfahrt-Bundesamt, FZ 27.2, Stand 1. Oktober 2026 (`fleet/fleet_stock_periodic.csv`) | aus dem Datenbestand der Gallery |
+| 15 Mio. E-Autos um 2035 | Fleet-Modell der Gallery, Deutschland, Pkw, Standardeinstellungen, Stand Dezember 2026: 14,6 Mio. Ende 2034, 16,6 Mio. Ende 2035. Modellrechnung, gesamter Bestand unabhängig von V2G. <https://leraffl.github.io/LeRaffl-Gallery/sources/fleet.html> | eigene Modellrechnung |
 | 30 kWh je Auto, 4 Stunden Industrie je Flautentag, Marke von 60 % | eigene Annahmen | |
