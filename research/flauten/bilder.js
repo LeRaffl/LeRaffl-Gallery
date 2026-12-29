@@ -35,7 +35,7 @@ const P={};
  P["05-die-messlatte-waechst-mit"]=frame("Die Messlatte der Bundesnetzagentur wächst mit","15 % der installierten Wind- und Solarleistung zu Jahresbeginn, verglichen mit dem mittleren Stromverbrauch",q,350,SM)}
 { // 7 Reines Wetter
  const y=v=>290-v*5.4,m=J.reduce((s,r)=>s+r.kit_heute,0)/31;let q=grid(40,1110,[0,10,20,30,40],y,v=>v);J.forEach((r,i)=>{const x=46+i*34.4,v=r.kit_heute;q+=bar(x,y(v),29,290-y(v),U)+tx(x+14.5,y(v)-7,v,{a:"middle",f:INK,s:14})+tx(x+14.5,312,String(r.jahr).slice(2),{a:"middle",s:15})});
- P["07-gleiches-wetter-anlagen-von-heute"]=frame("Das Wetter schwankt, aber es hat keine Richtung",`Dunkelflauten-Tage nach KIT-Definition, 1996 bis 2026, mit den Anlagen von heute gerechnet. Im Schnitt ${de(m)} Tage`,q,326,ER)}
+ P["07-gleiches-wetter-anlagen-von-heute"]=frame("Flauten schwanken von Jahr zu Jahr, ein Trend ist nicht zu sehen",`Dunkelflauten-Tage nach KIT-Definition, 1996 bis 2026, mit den Anlagen von heute gerechnet. Im Schnitt ${de(m)} Tage.<br>Betrachtet werden nur Wind und Sonne für die Stromerzeugung, nicht das Klima insgesamt`,q,326,ER)}
 { // 8 Zehn schlechteste Tage
  const lo=[[],[]],al=[[],[]];for(let j=1996;j<=2026;j++){const r=T.filter(r=>+r.datum.slice(0,4)==j&&r.wind_solar_park2026_pct!=null);r.forEach(r=>{al[0].push(r.wind_solar_park2015_pct);al[1].push(r.wind_solar_park2026_pct)});r.sort((a,b)=>a.wind_solar_park2026_pct-b.wind_solar_park2026_pct).slice(0,10).forEach(r=>{lo[0].push(r.wind_solar_park2015_pct);lo[1].push(r.wind_solar_park2026_pct)})}
  const M=a=>a.reduce((x,y)=>x+y)/a.length,f=a=>[M(a[0]),M(a[1]),2*M(a[1])],y=v=>330-v*2.7;let q=grid(60,1110,[0,25,50,75,100],y,v=>v+" %");
