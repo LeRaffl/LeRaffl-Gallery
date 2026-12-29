@@ -48,6 +48,11 @@ a{color:inherit}
 <body><main>
 <h1 id="h1"></h1>
 <p class="mut" id="sub"></p>
+<section>
+<h2>Was zählt als Dunkelflaute?</h2>
+<div class="seg" id="defs" role="group" aria-label="Definition"><button data-d="sn">stromnetz-live</button><button data-d="ise">Fraunhofer ISE</button><button data-d="dwd">Wetterdienst</button><button data-d="bna">Bundesnetzagentur</button><button data-d="kit">KIT</button></div>
+<p class="mut" id="dtext" style="margin:0" aria-live="polite"></p>
+</section>
 <section class="kpis" id="kpis"></section>
 <section>
 <h2>Flautentage pro Jahr</h2>
@@ -63,28 +68,30 @@ a{color:inherit}
 <div class="kpis" id="skpi" aria-live="polite"></div>
 </div>
 <div class="scroll"><svg id="bars" viewBox="0 0 1040 300" style="min-width:700px" role="img" aria-label="Flautentage pro Jahr, gestapelt nach Dunkelflaute und Windflaute mit Sonne"></svg></div>
-<div class="leg"><span><i class="cA"></i>Dunkelflaute (A): Wind unter 12 %, Solar unter 8 % der Last</span><span><i class="hB"></i>Windflaute mit Sonne (B): Wind unter 12 %, Solar ab 8 %</span><span class="onlyS" hidden><i class="cC"></i>Flaute, aber zu mindestens 60 % gedeckt</span></div>
+<div class="leg"><span><i class="cA"></i><span id="legA"></span></span><span class="onlyB"><i class="hB"></i>Windflaute mit Sonne (B): Wind unter 12 %, Solar ab 8 %</span><span class="onlyS" hidden><i class="cC"></i>Flaute, aber zu mindestens 60 % gedeckt</span></div>
 </section>
 <section>
 <h2>Alle Jahre untereinander</h2>
 <p class="mut" id="otext"></p>
 <div class="scroll"><canvas id="ov" style="display:block;width:100%;min-width:700px;cursor:pointer" role="img" aria-label="Jede Zeile ein Jahr, jedes Kästchen ein Tag, in den Farben des Kalenders. Die Jahressummen stehen unten in der Tabelle."></canvas></div>
-<div class="leg"><span><i class="cA"></i>Dunkelflaute</span><span><i style="background:var(--B)"></i>Windflaute mit Sonne</span><span class="onlyS" hidden><i class="cC"></i>Flaute, gedeckt</span><span><i class="c0"></i>Erneuerbare unter 60 %</span><span><i class="c1"></i>60 bis 79 %</span><span><i class="c2"></i>ab 80 %</span></div>
+<div class="leg"><span><i class="cA"></i>Dunkelflaute</span><span class="onlyB"><i style="background:var(--B)"></i>Windflaute mit Sonne</span><span class="onlyS" hidden><i class="cC"></i>Flaute, gedeckt</span><span><i class="c0"></i>Erneuerbare unter 60 %</span><span><i class="c1"></i>60 bis 79 %</span><span><i class="c2"></i>ab 80 %</span></div>
 </section>
 <section>
 <div class="head"><h2 id="ctitle"></h2><button id="prev" aria-label="Jahr zurück">←</button><button id="next" aria-label="Jahr vor">→</button></div>
 <p class="mut" id="csub"></p>
 <div class="scroll"><div class="cal" id="cal"></div></div>
-<div class="leg"><span><i class="cA"></i>Dunkelflaute</span><span><i class="hB"></i>Windflaute mit Sonne</span><span class="onlyS" hidden><i class="cC"></i>Flaute, gedeckt</span><span><i class="c0"></i>Erneuerbare unter 60 %</span><span><i class="c1"></i>60 bis 79 %</span><span><i class="c2"></i>ab 80 %</span></div>
+<div class="leg"><span><i class="cA"></i>Dunkelflaute</span><span class="onlyB"><i class="hB"></i>Windflaute mit Sonne</span><span class="onlyS" hidden><i class="cC"></i>Flaute, gedeckt</span><span><i class="c0"></i>Erneuerbare unter 60 %</span><span><i class="c1"></i>60 bis 79 %</span><span><i class="c2"></i>ab 80 %</span></div>
 </section>
 <section>
 <h2>Die längsten Dunkelflauten seit 1996</h2>
-<p class="mut">Zusammenhängende A-Tage, jeweils mit dem heutigen Kraftwerkspark gerechnet.</p>
+<p class="mut">Zusammenhängende Dunkelflauten-Tage nach der gewählten Definition, jeweils mit dem heutigen Kraftwerkspark gerechnet.</p>
 <div class="scroll"><table id="top"></table></div>
 </section>
 <section>
 <h2>Wie das gerechnet ist</h2>
 <div id="method"></div>
+<p><b>Die Definitionen.</b> Eine allgemein anerkannte gibt es nicht. Der <a href="https://stromnetz-live.de/strommix">Flauten-Kalender</a> und das <a href="https://www.ingenieur.de/technik/fachbereiche/energie/dunkelflaute-in-deutschland-das-passiert-ohne-wind-und-sonne/">Fraunhofer ISE</a> messen am Verbrauch, der <a href="https://www.energiezukunft.eu/wirtschaft/wetterdienst-haelt-wind-und-solarstrom-fuer-zuverlaessig/">Wetterdienst</a>, die <a href="https://www.smard.de/en/study-of-electricity-price-peaks-completed-218346">Bundesnetzagentur</a> und das <a href="https://rmets.onlinelibrary.wiley.com/doi/10.1002/met.2141">KIT</a> an der installierten Leistung. Deren Grenze steigt mit jedem neuen Windrad mit. Der Rückgang vor 2012 kommt dort vor allem durch die Solaranlagen, die zum Wind dazukamen. Diese drei sind stundenweise gerechnet, ein Kalendertag zählt, wenn mehr als die Hälfte seiner Stunden in einer solchen Phase liegt. Gegen die Messwerte seit 2015 geprüft, stuft das Wettermodell 93 % (Wetterdienst), 96 % (Bundesnetzagentur) und 98 % (KIT) der Tage gleich ein.</p>
+<p><b>Warum der Wetterdienst selbst auf weniger kommt.</b> Er nennt für Deutschland etwa zwei Fälle pro Jahr, gerechnet mit modernen, gleichmäßig verteilten Anlagen. Hier steht der echte Anlagenbestand mit SMARD-Werten. Der ist im Schnitt schlechter ausgelastet und liegt deshalb viel öfter unter 10 %.</p>
 <p><b>Mit Speichern.</b> Die Ansicht rechnet Tag für Tag weiter, mit dem Wetter seit 1996 und dem Park von 2026, auf Wunsch mit mehr Wind und Solar. Geladen wird nur an Tagen, an denen Erneuerbare mehr als den ganzen Verbrauch liefern, mit 15 % Verlust. Entladen wird nur an Flautentagen, bis zusammen 60 % der Last gedeckt sind. Ab dieser Marke zählt ein Tag im Kalender auch sonst als stark. Den Rest liefern weiter andere Kraftwerke und Importe.</p>
 <p><b>Was dabei vereinfacht ist.</b> Speicher und Autos halten ihre Ladung für die Flaute zurück, im Alltag würden sie täglich genutzt. Das ist zu günstig gerechnet. Überschüsse zur Mittagszeit gehen im Tageswert unter, das ist zu ungünstig. Netzengpässe und zusätzlicher Verbrauch durch E-Autos und Wärmepumpen fehlen. Ein Tag Last entspricht 1.280 GWh (rund 466 TWh im Jahr 2025).</p>
 <p><b>Kosten.</b> Speicher: nur der Zubau über die heutigen 37 GWh hinaus, zu Preisen aus zwei angekündigten Projekten, <a href="https://www.iwr.de/ticker/lichtblick-investiert-100-mio-euro-in-speicher-startschuss-fuer-lichtblicks-4-stunden-grossbatteriespeicher-in-sachsen-artikel7855">LichtBlick in Röhrsdorf</a> (100 Mio. € für bis zu 470 MWh, 213 € je kWh) und <a href="https://www.rwe.com/presse/rwe-generation/2025-10-29-im-bayerischen-gundremmingen-errichtet-rwe-den-groessten-batteriespeicher-deutschlands/">RWE in Gundremmingen</a> (rund 230 Mio. € für 700 MWh, 329 € je kWh). V2G: eine Wallbox je Auto, <a href="https://www.electrive.net/2026/11/24/vw-und-elli-starten-v2g-angebot-bidi-wallbox-kostet-1-995-euro/">Elli für 1.995 €</a> bis <a href="https://www.bmw.de/de/shop/ls/dp/physical-goods/903171">BMW für 2.095 €</a>, ohne Einbau. Kosten für Industrie, Netze und den Ausbau von Wind und Solar sind nicht enthalten.</p>
@@ -98,44 +105,58 @@ const D=/*DATA*/;
 const $=i=>document.getElementById(i),Y0=1996,Y1=2026,MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 const de=(x,n=0)=>x.toLocaleString("de-DE",{minimumFractionDigits:n,maximumFractionDigits:n});
 // D[modus] = {w,s,e}: Promille der Last je Tag ab 1.1.1996, -1 = keine Daten
+// D.f[modus]: je Tag eine Ziffer, Bits 1 = Wetterdienst, 2 = KIT, 4 = Bundesnetzagentur (research/flauten/defs.py)
+const DEF={
+ sn:{n:"stromnetz-live",t:"Wind unter 12 % und Solar unter 8 % des Verbrauchs, zusammen also weniger als 20 %. Einzelne Tage zählen mit. Ist die Sonne stärker, gilt der Tag als Windflaute mit Sonne."},
+ ise:{n:"Fraunhofer ISE",t:"Wind und Solar decken an mindestens zwei Tagen in Folge zusammen weniger als 10 % des Verbrauchs."},
+ dwd:{n:"Wetterdienst",cap:1,bit:1,t:"Deutscher Wetterdienst: Wind und Solar liefern im Mittel über 48 Stunden weniger als 10 % ihrer installierten Leistung."},
+ bna:{n:"Bundesnetzagentur",cap:1,bit:4,t:"Wind und Solar liegen mindestens 48 Stunden lang durchgehend unter 15 % ihrer installierten Leistung."},
+ kit:{n:"KIT",cap:1,bit:2,t:"Karlsruher Institut für Technologie: Wind und Solar liefern im Mittel über 48 Stunden weniger als 6 % ihrer installierten Leistung."}};
+let def="sn";const F={};
+// F[modus][tag]: 0 keine Flaute, 1 Dunkelflaute, 2 Windflaute mit Sonne
+function mark(m){const{w,s}=D[m],n=w.length,o=F[m]=new Uint8Array(n),bit=DEF[def].bit,f=D.f[m=="r"?"r":"h"],low=i=>i>=0&&i<n&&w[i]>=0&&w[i]+s[i]<100;
+ for(let i=0;i<n;i++)if(w[i]>=0)o[i]=def=="sn"?(w[i]<120?(s[i]<80?1:2):0):def=="ise"?+(low(i)&&(low(i-1)||low(i+1))):+((f.charCodeAt(i)&bit)>0)}
 const day=i=>new Date(Date.UTC(1996,0,1+i)),idx=(y,m,d)=>Math.round((Date.UTC(y,m,d)-Date.UTC(1996,0,1))/864e5);
 // Ansicht "Mit Speichern": Tagesbilanz auf Basis von D.h, Einheiten wie dort (Promille der Tageslast)
 const LAST=1280,KWH=30,STD=4,ETA=.85,ZIEL=600,BESTAND=37,P0={b:100,v:1,i:3.5,a:100},P={...P0};
 D.s={w:[],s:[],e:[],x:[]};
 function sim(){
  const f=P.a/100,cap=(P.b+P.v*KWH)/LAST*1000,ind=P.i*STD/LAST*1000,H=D.h,S=D.s;let soc=0,gap=0,nA=0,cA=0,own=0;
+ for(let i=0;i<H.w.length;i++){const ok=H.w[i]>=0;S.w[i]=ok?H.w[i]*f:-1;S.s[i]=ok?H.s[i]*f:-1;S.e[i]=ok?S.w[i]+S.s[i]+H.e[i]-H.w[i]-H.s[i]:-1}
+ mark("s");
  for(let i=0;i<H.w.length;i++){
-  if(H.w[i]<0){S.w[i]=S.s[i]=S.e[i]=-1;S.x[i]=0;continue}
-  const w=H.w[i]*f,s=H.s[i]*f,e=w+s+H.e[i]-H.w[i]-H.s[i];let x=0;
+  if(H.w[i]<0){S.x[i]=0;continue}
+  const e=S.e[i];let x=0;
   if(e>1000)soc=Math.min(cap,soc+(e-1000)*ETA);
-  if(w<120){if(e>=ZIEL)own++;else{const need=Math.max(0,ZIEL-e-ind),d=Math.min(need,soc);soc-=d;x=Math.min(ind,ZIEL-e)+d}
-   if(s<80){nA++;gap+=Math.max(0,ZIEL-e-ind);if(e+x>=ZIEL-1e-6)cA++}}
-  S.w[i]=w;S.s[i]=s;S.e[i]=e;S.x[i]=x}
+  if(F.s[i]){if(e>=ZIEL)own++;else{const need=Math.max(0,ZIEL-e-ind),d=Math.min(need,soc);soc-=d;x=Math.min(ind,ZIEL-e)+d}
+   if(F.s[i]==1){nA++;gap+=Math.max(0,ZIEL-e-ind);if(e+x>=ZIEL-1e-6)cA++}}
+  S.x[i]=x}
  return{own,nA,cA,hours:nA&&gap?cap/(gap/nA)*24:null}}
-const cls=(m,i)=>{if(m=="s"&&D.s.w[i]>=0&&D.s.w[i]<120&&D.s.e[i]+D.s.x[i]>=ZIEL-1e-6)return"C";const w=D[m].w[i],s=D[m].s[i];return w==null||w<0?"x":w<120?(s<80?"A":"B"):D[m].e[i]<600?"0":D[m].e[i]<800?"1":"2"};
+const cls=(m,i)=>{if(m=="s"&&F.s[i]&&D.s.e[i]+D.s.x[i]>=ZIEL-1e-6)return"C";const w=D[m].w[i];return w==null||w<0?"x":F[m][i]?(F[m][i]==1?"A":"B"):D[m].e[i]<600?"0":D[m].e[i]<800?"1":"2"};
 const cnt={h:{},r:{},s:{}};
 function count(m){for(let y=Y0;y<=Y1;y++){const c={A:0,B:0,C:0,S:0,n:0};for(let i=idx(y,0,1);i<idx(y+1,0,1);i++){const k=cls(m,i);if(k=="x")continue;c.n++;if(k=="A"||k=="B"||k=="C")c[k]++;else if(k!="0")c.S++}cnt[m][y]=c}}
-count("h");count("r");
+const recount=()=>{for(const m of["h","r"]){mark(m);count(m)}};recount();
 let mode="h",year=2026;
 const tip=$("tip");
 function hover(el,html){el.onpointermove=e=>{tip.innerHTML=html;tip.style.display="block";tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,e.clientX+12))+"px";tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16)+"px"};el.onpointerdown=el.onpointermove;el.onpointerleave=()=>tip.style.display="none"}
-const origin=y=>mode!="r"?"aus dem Wetter gerechnet":y>=2015?"gemessen":y>=2000?"rekonstruiert":"rechnerisch: zu wenig Windräder";
+const origin=y=>mode!="r"?"aus dem Wetter gerechnet":y>=2015?"gemessen":y>=2000?"rekonstruiert":DEF[def].cap?"grob gerechnet":"rechnerisch: zu wenig Windräder";
+const sonne=(c,v=", ")=>def=="sn"?`${v}${c.B} Windflauten mit Sonne`:"";
 function bars(){
- const v=cnt[mode],max=mode!="r"?D.maxh:366,T=mode!="r"?[0,25,50,75,100]:[0,100,200,300],t=T.filter(x=>x<=max),y=n=>262-n/max*236,bw=1000/31;let s='<defs><pattern id="hp" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--B)"/><rect width="2" height="5" fill="var(--B2)"/></pattern></defs>';
+ const v=cnt[mode],top=Math.max(...Object.values(cnt[mode=="r"?"r":"h"]).map(c=>c.A+c.B)),max=Math.min(366,Math.max(5,top*1.08)),step=[1,2,5,10,25,50,100].find(q=>max/q<=5),t=Array.from({length:Math.floor(max/step)+1},(_,i)=>i*step),y=n=>262-n/max*236,bw=1000/31;let s='<defs><pattern id="hp" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--B)"/><rect width="2" height="5" fill="var(--B2)"/></pattern></defs>';
  for(const x of t)s+=`<line x1="34" x2="1036" y1="${y(x)}" y2="${y(x)}" stroke="var(--line)"/><text x="28" y="${y(x)+4}" text-anchor="end">${x}</text>`;
  for(let j=Y0;j<=Y1;j++){const c=v[j],x=36+(j-Y0)*bw+4,w=bw-8,a=y(c.A),b=y(c.A+c.B),g=y(c.A+c.B+c.C);
   s+=`<rect x="${x}" y="${a}" width="${w}" height="${262-a}" fill="var(--A)"/>`;if(c.B)s+=`<rect x="${x}" y="${b}" width="${w}" height="${Math.max(0,a-b-2)}" fill="url(#hp)"/>`;if(c.C)s+=`<rect x="${x}" y="${g}" width="${w}" height="${Math.max(0,b-g-2)}" fill="var(--C)"/>`;
   s+=`<text x="${x+w/2}" y="${g-5}" text-anchor="middle" style="fill:var(--ink)">${c.A+c.B}</text>`;
   s+=`<text x="${x+w/2}" y="280" text-anchor="middle" ${j==year?'style="fill:var(--ink);font-weight:700"':""}>${j%100<10?"0"+j%100:j%100}</text>`;
   if(j==year)s+=`<line x1="${x}" x2="${x+w}" y1="288" y2="288" stroke="var(--ink)" stroke-width="3"/>`;
-  s+=`<rect data-y="${j}" tabindex="0" role="button" aria-label="${j}: ${c.A} Dunkelflauten, ${c.B} Windflauten mit Sonne${mode=="s"?`, ${c.C} gedeckte Flauten`:""}" x="${x-4}" y="10" width="${bw}" height="284" fill="transparent" style="cursor:pointer"/>`}
+  s+=`<rect data-y="${j}" tabindex="0" role="button" aria-label="${j}: ${c.A} Dunkelflauten-Tage${sonne(c)}${mode=="s"?`, ${c.C} gedeckte Flauten`:""}" x="${x-4}" y="10" width="${bw}" height="284" fill="transparent" style="cursor:pointer"/>`}
  $("bars").innerHTML=s;
- for(const r of $("bars").querySelectorAll("[data-y]")){const j=+r.dataset.y,c=v[j];hover(r,`<b>${j}</b> · ${origin(j)}<br>Dunkelflaute: ${c.A} Tage<br>Windflaute mit Sonne: ${c.B} Tage${mode=="s"?`<br>Gedeckt: ${c.C} Tage`:""}${c.n<365?`<br>${c.n} Tage mit Daten`:""}`);r.onclick=()=>{year=j;draw()};r.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();year=j;draw()}}}
+ for(const r of $("bars").querySelectorAll("[data-y]")){const j=+r.dataset.y,c=v[j];hover(r,`<b>${j}</b> · ${origin(j)}<br>Dunkelflaute: ${c.A} Tage${def=="sn"?`<br>Windflaute mit Sonne: ${c.B} Tage`:""}${mode=="s"?`<br>Gedeckt: ${c.C} Tage`:""}${c.n<365?`<br>${c.n} Tage mit Daten`:""}`);r.onclick=()=>{year=j;draw()};r.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();year=j;draw()}}}
 }
 const flex=i=>mode=="s"&&D.s.x[i]>0?`<br>Speicher und Industrie: ${de(D.s.x[i]/10,1)} %`:"";
 function cal(){
  const c=cnt[mode][year];$("ctitle").textContent=`Kalender ${year}`;
- $("csub").textContent=`${mode=="h"?`Wetter von ${year}, Kraftwerkspark von 2026`:mode=="s"?`Wetter von ${year} mit deinen Reglern`:`So war es ${year}`} (${origin(year)}): ${c.A} Dunkelflauten, ${c.B} Windflauten mit Sonne, ${mode=="s"?c.C+" gedeckte Flauten, ":""}${c.S} starke Tage mit mindestens 60 % Erneuerbaren.`;
+ $("csub").textContent=`${mode=="h"?`Wetter von ${year}, Kraftwerkspark von 2026`:mode=="s"?`Wetter von ${year} mit deinen Reglern`:`So war es ${year}`} (${origin(year)}): ${c.A} Dunkelflauten-Tage${sonne(c)}, ${mode=="s"?c.C+" gedeckte Flauten, ":""}${c.S} starke Tage mit mindestens 60 % Erneuerbaren.`;
  const g=$("cal");g.innerHTML="<span></span>"+Array.from({length:31},(_,i)=>`<span>${(i+1)%5==0||i==0||i==30?i+1:""}</span>`).join("");
  for(let m=0;m<12;m++){g.insertAdjacentHTML("beforeend",`<span class="m">${MON[m]}</span>`);const n=new Date(Date.UTC(year,m+1,0)).getUTCDate();
   for(let d=1;d<=31;d++){const e=document.createElement("div");g.append(e);if(d>n)continue;const i=idx(year,m,d),k=cls(mode,i);e.className=k=="B"?"hB":"c"+k;
@@ -155,15 +176,15 @@ function over(){
    g.fillStyle=C[k];g.fillRect(X(n),py,dw-.5,OV.row-2);
    if(y>=from){const w=wk[Math.min(51,n/7|0)];w.n++;if(k=="A"||k=="B")w[k]++}}
   txt(y,OV.x-6,py+10,"right",y==year?col("ink"):0)}
- const base=top+hh+34+OV.wk,ys=v=>v/.6*OV.wk;let n=0;
+ const wmax=Math.max(.6,Math.ceil(Math.max(...wk.map(w=>(w.A+w.B)/w.n))*5)/5),base=top+hh+34+OV.wk,ys=v=>v/wmax*OV.wk;let n=0;
  txt(`Anteil der ${mode=="s"?"nicht gedeckten ":""}Flautentage je Woche, Schnitt ${from}–2026`,OV.x,top+hh+20,"left",col("ink"));
- for(const v of[0,.2,.4,.6]){g.fillStyle=col("line");g.fillRect(OV.x,base-ys(v),W-OV.x-4,1);txt(v*100+" %",OV.x-6,base-ys(v)+4,"right")}
+ for(let v=0;v<wmax+.01;v+=.2){g.fillStyle=col("line");g.fillRect(OV.x,base-ys(v),W-OV.x-4,1);txt(Math.round(v*100)+" %",OV.x-6,base-ys(v)+4,"right")}
  wk.forEach((w,i)=>{const x=X(i*7)+1,b=(i==51?9:7)*dw-2,a=ys(w.A/w.n),e=ys(w.B/w.n);g.fillStyle=col("A");g.fillRect(x,base-a,b,a);g.fillStyle=col("B");g.fillRect(x,base-a-e,b,Math.max(0,e-1))});
  for(let m=0;m<12;m++){const L=new Date(Date.UTC(2024,m+1,0)).getUTCDate();txt(MON[m],X(n+L/2),13,"center");txt(MON[m],X(n+L/2),H-6,"center");if(m){g.fillStyle=col("card");g.fillRect(X(n)-.5,top,1,hh)}n+=L}
  $("otext").textContent=(mode=="h"?"Wetter jedes Jahres mit den Anlagen von 2026. ":mode=="s"?"Wetter jedes Jahres mit deinen Reglern von oben. ":"Mit den Anlagen, die damals standen. ")+"Jede Zeile ist ein Jahr, jedes Kästchen ein Tag, gleiche Kalendertage stehen übereinander. Ein Klick auf eine Zeile öffnet unten den Kalender.";
  const hit=e=>{const b=c.getBoundingClientRect(),y=Y0+Math.floor((e.clientY-b.top-top)/OV.row),t=Math.floor((e.clientX-b.left-OV.x)/dw);return{y,t,row:y>=Y0&&y<=Y1&&t>=0&&t<366,w:e.clientY-b.top>top+hh+24&&t>=0&&t<366?wk[Math.min(51,t/7|0)]:0}};
  const show=e=>{const h=hit(e);let s="";if(h.row){const d=new Date(Date.UTC(2024,0,1+h.t)),m=d.getUTCMonth(),a=d.getUTCDate(),i=idx(h.y,m,a),k=cls(mode,i);if(k!="x"&&day(i).getUTCMonth()==m)s=`<b>${a}. ${MON[m]} ${h.y}</b><br>${k=="A"?"Dunkelflaute":k=="B"?"Windflaute mit Sonne":k=="C"?"Flaute, gedeckt":"keine Flaute"}<br>Erneuerbare: ${de(D[mode].e[i]/10,1)} %${flex(i)}`}
-  else if(h.w){const f=x=>{const d=new Date(Date.UTC(2024,0,1+x));return d.getUTCDate()+". "+MON[d.getUTCMonth()]},i=Math.min(51,h.t/7|0);s=`<b>${f(i*7)} bis ${f(i==51?365:i*7+6)}</b><br>Dunkelflaute: ${de(h.w.A/h.w.n*100)} % der Tage<br>Windflaute mit Sonne: ${de(h.w.B/h.w.n*100)} %`}
+  else if(h.w){const f=x=>{const d=new Date(Date.UTC(2024,0,1+x));return d.getUTCDate()+". "+MON[d.getUTCMonth()]},i=Math.min(51,h.t/7|0);s=`<b>${f(i*7)} bis ${f(i==51?365:i*7+6)}</b><br>Dunkelflaute: ${de(h.w.A/h.w.n*100)} % der Tage${def=="sn"?`<br>Windflaute mit Sonne: ${de(h.w.B/h.w.n*100)} %`:""}`}
   if(!s)return tip.style.display="none";tip.innerHTML=s;tip.style.display="block";tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,e.clientX+12))+"px";tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+16)+"px"};
  c.onpointermove=c.onpointerdown=show;c.onpointerleave=()=>tip.style.display="none";c.onclick=e=>{const h=hit(e);if(h.row){year=h.y;draw()}};
 }
@@ -175,22 +196,33 @@ const span=(a,b)=>{const n=b<10?1:0,x=de(a,n),y=de(b,n);return x==y?x:x+" bis "+
 function store(){
  const q=sim();count("s");let n=0,c=0;for(let y=Y0;y<=Y1;y++){const z=cnt.s[y];n+=z.A+z.B+z.C;c+=z.C}
  for(const k in P){$("i_"+k).value=P[k];$("o_"+k).textContent=UNIT[k](P[k]);$("i_"+k).setAttribute("aria-valuetext",UNIT[k](P[k]))}
- const neu=Math.max(0,P.b-BESTAND),lo=neu*100/470+P.v*1.995,hi=neu*230/700+P.v*2.095,J=31,cap=P.b+P.v*KWH,h=q.hours;
- $("skpi").innerHTML=[[`${de(c/J)} von ${de(n/J)}`,`Flautentagen pro Jahr gedeckt, ohne Speicher und Industrie ${de(q.own/J)}. Von den ${de(q.nA/J,1)} echten Dunkelflauten sind es ${de(q.cA/J,1)}.`],
+ const neu=Math.max(0,P.b-BESTAND),lo=neu*100/470+P.v*1.995,hi=neu*230/700+P.v*2.095,J=31,g=n/31<2?1:0,cap=P.b+P.v*KWH,h=q.hours;
+ $("skpi").innerHTML=[[`${de(c/J,g)} von ${de(n/J,g)}`,`Flautentagen pro Jahr gedeckt, ohne Speicher und Industrie ${de(q.own/J,g)}. ${def=="sn"?`Von den ${de(q.nA/J,1)} echten Dunkelflauten sind es ${de(q.cA/J,1)}.`:""}`],
   [hi?`${span(lo,hi)} Mrd. €`:"0 €",`für ${de(neu)} GWh neue Speicher und ${UNIT.v(P.v)} V2G-Wallboxen`],
   [h==null?"–":h<48?`${de(h,h<10?1:0)} Stunden`:`${de(h/24,1)} Tage`,`einer mittleren Dunkelflaute decken ${de(cap)} GWh voll geladen auf 60 % ab`]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}
 let raf=0;for(const k in P)$("i_"+k).oninput=e=>{P[k]=+e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
-// Teilbarer Link: #speicher oder #speicher&b=100&v=1&i=3.5&a=100
-{const q=new URLSearchParams(location.hash.slice(1));if(q.has("speicher")){mode="s";for(const k in P){const e=$("i_"+k),v=parseFloat(q.get(k));if(isFinite(v)){e.value=v;P[k]=+e.value}}}}
-const link=()=>history.replaceState(null,"",mode=="s"?"#speicher&"+Object.keys(P).map(k=>k+"="+P[k]).join("&"):location.pathname+location.search);
+// Teilbarer Link: #def=kit, #speicher oder #speicher&b=100&v=1&i=3.5&a=100&def=kit
+{const q=new URLSearchParams(location.hash.slice(1));if(q.has("speicher")){mode="s";for(const k in P){const e=$("i_"+k),v=parseFloat(q.get(k));if(isFinite(v)){e.value=v;P[k]=+e.value}}}
+ if(Object.hasOwn(DEF,q.get("def")||"")){def=q.get("def");recount()}}
+const link=()=>{const q=[...mode=="s"?["speicher",...Object.keys(P).map(k=>k+"="+P[k])]:[],...def!="sn"?["def="+def]:[]];history.replaceState(null,"",q.length?"#"+q.join("&"):location.pathname+location.search)};
 for(const k in P)$("i_"+k).onchange=link;
-function draw(){for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==mode);$("mtext").textContent=TX[mode];$("sbox").hidden=mode!="s";for(const e of document.querySelectorAll(".onlyS"))e.hidden=mode!="s";if(mode=="s")store();bars();over();cal()}
+function draw(){for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==mode);$("mtext").textContent=mode=="r"&&def!="sn"?"Mit den Anlagen, die damals standen. Ab 2015 gemessen, 2000 bis 2014 rekonstruiert. Vor 2000 grob gerechnet, mit den 6,1 GW Wind von Ende 2000.":TX[mode];$("sbox").hidden=mode!="s";for(const e of document.querySelectorAll(".onlyS"))e.hidden=mode!="s";if(mode=="s")store();bars();over();cal()}
 for(const b of $("modes").children)b.onclick=()=>{mode=b.dataset.m;draw();link()};
 $("prev").onclick=()=>{if(year>Y0){year--;draw()}};$("next").onclick=()=>{if(year<Y1){year++;draw()}};
-$("h1").textContent=TX.h1;$("sub").textContent=TX.sub;$("kpis").innerHTML=TX.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");$("method").innerHTML=TX.method;
-{const runs=[];let a=null;const N=D.h.w.length;for(let i=0;i<=N;i++){const k=i<N&&cls("h",i)=="A";if(k&&a===null)a=i;if(!k&&a!==null){const n=i-a,m=q=>D.h[q].slice(a,i).reduce((x,y)=>x+y,0)/n/10;runs.push([a,i-1,n,m("w"),m("s")]);a=null}}
+$("method").innerHTML=TX.method;
+function head(){
+ const x=DEF[def],H=cnt.h,R=cnt.r,a=R[2015].A,b=R[2026].A,v=Object.values(H).map(c=>c.A),lo=Math.min(...v),hi=Math.max(...v),avg=v.reduce((p,q)=>p+q,0)/v.length,av=de(avg,avg<2?1:0);
+ for(const e of $("defs").children)e.setAttribute("aria-pressed",e.dataset.d==def);
+ for(const e of document.querySelectorAll(".onlyB"))e.hidden=def!="sn";
+ $("dtext").textContent=x.t;$("legA").textContent=def=="sn"?"Dunkelflaute (A): Wind unter 12 %, Solar unter 8 % der Last":`Dunkelflaute nach ${x.n}`;
+ $("h1").textContent=x.cap?"Nach dieser Definition sind Dunkelflauten seit 2015 nicht seltener geworden.":TX.h1;
+ $("sub").textContent=def=="sn"?TX.sub:`2015 gab es in Deutschland ${a} Dunkelflauten-Tage, 2026 bisher ${b}. `+(x.cap?`Gemessen wird hier an der installierten Leistung. Die Grenze steigt also mit jedem neuen Windrad mit, und der Ausbau seit 2015 hat die Zahl kaum verändert. Am Verbrauch gemessen sind Dunkelflauten dagegen deutlich seltener geworden.`:`Mit dem heutigen Kraftwerkspark wären es beim Wetter der letzten 31 Jahre im Schnitt ${av} pro Jahr. Den Unterschied machen die Windräder und Solaranlagen, die seither dazugekommen sind.`);
+ $("kpis").innerHTML=[[`${a} → ${b}`,"Dunkelflauten-Tage 2015 und 2026, gemessen"],[`${H[2015].A} statt ${a}`,"Dunkelflauten-Tage hätte das Wetter von 2015 mit den heutigen Anlagen gebracht"],[`${lo} bis ${hi}`,`Dunkelflauten-Tage pro Jahr je nach Wetter seit 1996, im Schnitt ${av}`]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ const runs=[];let p=null;const N=D.h.w.length;for(let i=0;i<=N;i++){const k=i<N&&cls("h",i)=="A";if(k&&p===null)p=i;if(!k&&p!==null){const n=i-p,m=q=>D.h[q].slice(p,i).reduce((x,y)=>x+y,0)/n/10;runs.push([p,i-1,n,m("w"),m("s")]);p=null}}
  runs.sort((p,q)=>q[2]-p[2]||(p[3]+p[4])-(q[3]+q[4]));const f=i=>day(i).toLocaleDateString("de-DE",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"});
- $("top").innerHTML="<tr><th>Zeitraum</th><th>Tage</th><th>Wind, Ø</th><th>Solar, Ø</th></tr>"+runs.slice(0,10).map(r=>`<tr><td>${f(r[0])} – ${f(r[1])}</td><td>${r[2]}</td><td>${de(r[3],1)} %</td><td>${de(r[4],1)} %</td></tr>`).join("")}
-$("all").innerHTML="<tr><th>Jahr</th><th>A heutiger Park</th><th>B heutiger Park</th><th>A damals</th><th>B damals</th><th>Herkunft damals</th></tr>"+Array.from({length:31},(_,k)=>{const y=Y0+k,h=cnt.h[y],r=cnt.r[y];return`<tr><td>${y}</td><td>${h.A}</td><td>${h.B}</td><td>${r.A}</td><td>${r.B}</td><td>${y>=2015?"gemessen":y>=2000?"rekonstruiert":"rechnerisch"}</td></tr>`}).join("");
-draw();
+ $("top").innerHTML="<tr><th>Zeitraum</th><th>Tage</th><th>Wind, Ø</th><th>Solar, Ø</th></tr>"+runs.slice(0,10).map(r=>`<tr><td>${f(r[0])} – ${f(r[1])}</td><td>${r[2]}</td><td>${de(r[3],1)} %</td><td>${de(r[4],1)} %</td></tr>`).join("");
+ const B=def=="sn",td=(...q)=>q.map(z=>`<td>${z}</td>`).join("");
+ $("all").innerHTML=`<tr><th>Jahr</th>${B?"<th>A heutiger Park</th><th>B heutiger Park</th><th>A damals</th><th>B damals</th>":"<th>Heutiger Park</th><th>Damals</th>"}<th>Herkunft damals</th></tr>`+Array.from({length:31},(_,k)=>{const y=Y0+k,h=H[y],r=R[y];return`<tr>${B?td(y,h.A,h.B,r.A,r.B):td(y,h.A,r.A)}<td>${y>=2015?"gemessen":y>=2000?"rekonstruiert":"rechnerisch"}</td></tr>`}).join("")}
+for(const b of $("defs").children)b.onclick=()=>{def=b.dataset.d;recount();head();draw();link()};
+head();draw();
 </script></body></html>

@@ -28,7 +28,7 @@ for c,masks,tr in(("won",[de&(reg==r) for r in R],range(2021,2027)),("woff",sea,
     res=[]
     for k in np.arange(.8,1.61,.1):
         X=feat(lambda m:curve(ws[m],k).mean(0),masks); m=ok&np.isin(D.year,list(tr))
-        b,r=nnls(X[m],obs[c][m]); res.append((r,k,b,X@b))
+        b,r=nnls(X[m],obs[c][m]); res.append((r,k,b,X@b,masks,c))
     best[c]=min(res,key=lambda q:q[0]); print(c,"k",round(best[c][1],2),"Gewichte",best[c][2].round(2))
 X=feat(lambda m:rad[m].mean(0),[de&(reg==r) for r in R])/1000
 doy=2*np.pi*D.dayofyear/365.25; m=ok&(D.year>=2025)
@@ -41,3 +41,8 @@ for c in C:
         q=ok&(D.year==Y); o,h=obs[c][q],cf[c][q]
         print(c,Y,"r",round(np.corrcoef(o,h)[0,1],3),"Bias%",round(100*(h.mean()/o.mean()-1),1),end=" | " if Y%3 else "\n")
 pd.DataFrame({"full":full,**{"cf_"+c:cf[c] for c in C},**{"cap_"+c:C[c] for c in C}},index=D).to_csv("model.csv",index_label="date")
+
+# Stündliche Auslastung mit denselben Gewichten, für die 48-Stunden-Definitionen (defs.py)
+hr={c:sum(g*curve(ws[m],best[c][1]).mean(0) for g,m in zip(best[c][2],best[c][4])) for c in("won","woff")}
+hr["pv"]=sum(g*rad[de&(reg==r)].mean(0) for g,r in zip(b,R))/1000*(H@best["pv"][2])[ix]
+q=pd.DataFrame(hr,index=t); q[bad]=np.nan; q.to_csv("model_hourly.csv",index_label="time",float_format="%.4f")
