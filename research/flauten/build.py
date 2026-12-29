@@ -13,14 +13,13 @@ e=(other/sm.load+wm+s_m).where(~pre,w+s+.06)                       # 6 %: Wasser
 ok=M.full.values
 P=lambda v,o:[int(a) if b and a==a else -1 for a,b in zip(np.floor(v*1000+1e-9),o)]
 data={"h":dict(w=P(wt,ok),s=P(st,ok),e=P(wt+st+o26,ok)),"r":dict(w=P(w,ok|~pre),s=P(s,ok|~pre),e=P(e,ok|~pre))}
-H=T["heutiger_park"];G=T["gemessen"]; data["maxh"]=int((H.A+H.B).max()*1.08)
+H=T["heutiger_park"];G=T["gemessen"]; data["f"]=json.load(open("defs.json"))
 a15,a26,h15=G.A[2015],G.A[2026],H.A[2015]; ab=H.A+H.B
 text=dict(h1="Dunkelflauten sind selten geworden. Am Wetter liegt es nicht.",
 sub=f"2015 gab es in Deutschland {a15} Dunkelflauten-Tage, 2026 bisher {a26}. Zusammen mit den windarmen Sonnentagen sank die Zahl von {a15+G.B[2015]} auf {a26+G.B[2026]}. Rechnet man das Wetter der letzten 31 Jahre mit dem heutigen Kraftwerkspark durch, zeigt sich kein Trend: Den Unterschied machen die Windräder und Solaranlagen, die seither dazugekommen sind.",
-kpis=[[f"{a15} → {a26}","Dunkelflauten-Tage 2015 und 2026, gemessen"],[f"{h15} statt {a15}","Dunkelflauten-Tage hätte das Wetter von 2015 mit den heutigen Anlagen gebracht"],[f"{H.A.min()} bis {H.A.max()}",f"Dunkelflauten-Tage pro Jahr je nach Wetter seit 1996, im Schnitt {round(H.A.mean())}"]],
 h="Jedes Jahr mit den Anlagen und dem Stromverbrauch von heute gerechnet. Die Unterschiede zwischen den Jahren kommen also nur vom Wetter. Ein Klick auf ein Jahr öffnet unten den Kalender.",
 r="Mit den Anlagen, die damals standen. Ab 2015 gemessen, 2000 bis 2014 rekonstruiert. Vor 2000 zählt jeder Tag als Flaute, weil selbst bei Sturm zu wenige Windräder standen, um 12 % der Last zu decken. Ohne nennenswerte Solarleistung gilt damals auch ein windstiller Sommertag als Dunkelflaute.",
-method=f"""<p><b>Einstufung.</b> Ein Tag ist eine Flaute, wenn Wind weniger als 12 % der Netzlast deckt. Liegt Solar dabei unter 8 %, ist es eine Dunkelflaute (A), sonst eine Windflaute mit Sonne (B). Mit den gemessenen SMARD-Werten ergeben sich dieselben Zahlen wie im Vorbild.</p>
+method=f"""<p><b>Einstufung.</b> Ein Tag ist eine Flaute, wenn Wind weniger als 12 % der Netzlast deckt. Liegt Solar dabei unter 8 %, ist es eine Dunkelflaute (A), sonst eine Windflaute mit Sonne (B). So zählt der Flauten-Kalender von stromnetz-live.de. Eine Begründung der beiden Werte steht dort nicht. Mit den gemessenen SMARD-Werten ergeben sich dieselben Zahlen wie im Vorbild.</p>
 <p><b>Heutiger Kraftwerkspark.</b> Aus stündlichem Wind in 100 m Höhe und Sonneneinstrahlung (ERA5) wird die Einspeisung pro Tag geschätzt, angepasst an die SMARD-Messwerte (Wind 2021 bis 2026, Solar 2025 und 2026). Dazu kommen die mittlere Anlagenleistung von 2026 und ein typischer Lastverlauf aus 2024 bis 2026, ohne den Einfluss der Temperatur auf den Verbrauch.</p>
 <p><b>Wie gut das passt.</b> Mit der jeweils damaligen Leistung gerechnet, ordnet das Modell in den Jahren 2015 bis 2020, die beim Wind nicht zur Anpassung dienten, 97 % der Tage richtig als Flaute oder keine Flaute ein. Einzelne Tage nahe an der Schwelle können trotzdem falsch liegen, die Jahressummen um einige Tage.</p>
 <p><b>Kein Trend.</b> Die Zahl der Flautentage (A und B) ändert sich mit heutigem Park rechnerisch um +1,5 Tage pro Jahrzehnt. Das ist nicht von Zufall zu unterscheiden (p = 0,48), denn einzelne Jahre schwanken zwischen {ab.min()} und {ab.max()} Tagen.</p>
