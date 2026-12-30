@@ -68,6 +68,15 @@ BRAND_LOGO = {
     "Chevrolet": ("chevrolet.svg", 3.13, False), "Zeekr": ("zeekr.svg", 115 / 29, True),
     "iCAUR": ("icaur.svg", 118 / 21, True),
     "Proton": ("proton.png", 259 / 52, True),
+    "Toyota": ("toyota.svg", 950 / 686.312, False),
+    "Mercedes-Benz": ("mercedes-benz.svg", 100 / 26, False),
+    "Renault": ("renault.svg", 119.62573 / 82.15876, False),
+    "VinFast": ("vinfast.svg", 1024 / 125, True),
+    "Volvo": ("volvo.svg", 800 / 110.066, True),
+    "BMW": ("bmw.svg", 1.0, False),
+    "Leapmotor": ("leapmotor.svg", 142 / 24, True),
+    "XPeng": ("xpeng.svg", 147 / 18, True),
+    "Chery": ("chery.svg", 500 / 192.31, False),
 }
 # Rank 1-5, dark to light; Others uses OTHERS.
 SEGMENT = ("#1f6a43", "#2e7d52", "#4f9a70", "#7fb594", "#b5d4c2")

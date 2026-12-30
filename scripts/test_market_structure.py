@@ -165,6 +165,23 @@ def test_proton_logo_is_used():
     assert ">Proton</div>" in html
 
 
+def test_additional_brand_logos_are_used():
+    cases = {
+        "Toyota": "toyota.svg", "Mercedes-Benz": "mercedes-benz.svg",
+        "Renault": "renault.svg", "VinFast": "vinfast.svg",
+        "Volvo": "volvo.svg", "BMW": "bmw.svg",
+        "Leapmotor": "leapmotor.svg", "XPeng": "xpeng.svg", "Chery": "chery.svg",
+    }
+    for brand, filename in cases.items():
+        assert ms.BRAND_LOGO[brand][0] == filename
+        ms_ = _sample_ms()
+        ms_["named"] = [{"brand": brand, "share": 50.0}, {"brand": "BYD", "share": 50.0}]
+        ms_["others"] = 0.0
+        html = ms.build_bar(ms_, "logos", "assets/brands", width=702)
+        assert f'src="assets/brands/{filename}"' in html
+        assert f">{brand}</div>" in html
+
+
 def test_no_logo_leaves_a_blank_slot_and_keeps_the_name():
     ms_ = _sample_ms()
     ms_["named"] = [{"brand": "Renault", "share": 22.0}, {"brand": "BYD", "share": 18.0}]
