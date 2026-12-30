@@ -3,68 +3,68 @@
  "country": "Hong Kong",
  "variant": "Used",
  "source": "Transport Department (data.gov.hk)",
- "as_of": "2026-10",
+ "as_of": "2026-11",
  "window": {
-  "from": "2025-11",
-  "to": "2026-10",
+  "from": "2025-12",
+  "to": "2026-11",
   "months": 12
  },
- "total_registrations": 8237,
+ "total_registrations": 8068,
  "unit": "first registrations (brand = TD 'Vehicle Make', aliases merged; model = TD 'Vehicle Model' with the brand prefix, chassis codes and trim words removed — see MODEL_TRIM in scripts/fetch_hong_kong.py)",
  "classes": {
   "BEV": {
-   "units": 85,
-   "share_of_market": 0.01032,
+   "units": 84,
+   "share_of_market": 0.01041,
    "brands": [
     {
      "brand": "MAXUS",
      "units": 24,
-     "share_of_class": 0.2824
+     "share_of_class": 0.2857
     },
     {
      "brand": "NISSAN",
-     "units": 16,
-     "share_of_class": 0.1882
+     "units": 15,
+     "share_of_class": 0.1786
     },
     {
      "brand": "GEELY",
      "units": 11,
-     "share_of_class": 0.1294
+     "share_of_class": 0.131
     },
     {
      "brand": "BYD",
      "units": 10,
-     "share_of_class": 0.1176
+     "share_of_class": 0.119
     },
     {
      "brand": "BMW",
      "units": 9,
-     "share_of_class": 0.1059
+     "share_of_class": 0.1071
     },
     {
      "brand": "DENZA",
      "units": 4,
-     "share_of_class": 0.0471
+     "share_of_class": 0.0476
     },
     {
      "brand": "ZEEKR",
      "units": 4,
-     "share_of_class": 0.0471
+     "share_of_class": 0.0476
     },
     {
      "brand": "FIAT",
      "units": 2,
-     "share_of_class": 0.0235
+     "share_of_class": 0.0238
     },
     {
      "brand": "HYUNDAI",
      "units": 1,
-     "share_of_class": 0.0118
+     "share_of_class": 0.0119
     },
     {
      "brand": "MERCEDES-BENZ",
      "units": 1,
-     "share_of_class": 0.0118
+     "share_of_class": 0.0119
     }
    ],
    "models": [
@@ -72,382 +72,522 @@
      "brand": "MAXUS",
      "model": "MIFA 7",
      "units": 22,
-     "share_of_class": 0.2588
+     "share_of_class": 0.2619
     },
     {
      "brand": "GEELY",
      "model": "EX5",
      "units": 11,
-     "share_of_class": 0.1294
+     "share_of_class": 0.131
     },
     {
      "brand": "BYD",
      "model": "SEALION 7",
      "units": 8,
-     "share_of_class": 0.0941
+     "share_of_class": 0.0952
     },
     {
      "brand": "BMW",
      "model": "IX 40",
-     "units": 6,
-     "share_of_class": 0.0706
+     "units": 7,
+     "share_of_class": 0.0833
     },
     {
      "brand": "DENZA",
      "model": "D9",
      "units": 4,
-     "share_of_class": 0.0471
+     "share_of_class": 0.0476
     },
     {
      "brand": "NISSAN",
      "model": "LEAF E+X",
      "units": 4,
-     "share_of_class": 0.0471
+     "share_of_class": 0.0476
     },
     {
      "brand": "ZEEKR",
      "model": "7X",
      "units": 4,
-     "share_of_class": 0.0471
+     "share_of_class": 0.0476
     },
     {
      "brand": "BYD",
      "model": "M6",
      "units": 2,
-     "share_of_class": 0.0235
+     "share_of_class": 0.0238
     },
     {
      "brand": "MAXUS",
      "model": "MIFA 9",
      "units": 2,
-     "share_of_class": 0.0235
+     "share_of_class": 0.0238
     },
     {
      "brand": "NISSAN",
      "model": "LEAF 30X THANKS",
      "units": 2,
-     "share_of_class": 0.0235
+     "share_of_class": 0.0238
     },
     {
      "brand": "NISSAN",
      "model": "LEAF E+G",
      "units": 2,
-     "share_of_class": 0.0235
+     "share_of_class": 0.0238
     },
     {
      "brand": "BMW",
      "model": "325I TOURING",
      "units": 1,
-     "share_of_class": 0.0118
+     "share_of_class": 0.0119
     },
     {
      "brand": "BMW",
      "model": "IX 50",
      "units": 1,
-     "share_of_class": 0.0118
-    },
-    {
-     "brand": "BMW",
-     "model": "IX XDRIVE40",
-     "units": 1,
-     "share_of_class": 0.0118
+     "share_of_class": 0.0119
     },
     {
      "brand": "FIAT",
      "model": "500E OPEN",
      "units": 1,
-     "share_of_class": 0.0118
+     "share_of_class": 0.0119
+    },
+    {
+     "brand": "FIAT",
+     "model": "ABARTH 500E",
+     "units": 1,
+     "share_of_class": 0.0119
     }
    ]
   },
   "PHEV": {
-   "units": 25,
-   "share_of_market": 0.00304,
+   "units": 20,
+   "share_of_market": 0.00248,
    "brands": [
     {
      "brand": "FERRARI",
      "units": 8,
-     "share_of_class": 0.32
+     "share_of_class": 0.4
     },
     {
      "brand": "GAC",
-     "units": 6,
-     "share_of_class": 0.24
+     "units": 4,
+     "share_of_class": 0.2
     },
     {
      "brand": "TOYOTA",
-     "units": 5,
+     "units": 4,
      "share_of_class": 0.2
     },
     {
      "brand": "LAND ROVER",
      "units": 2,
-     "share_of_class": 0.08
-    },
-    {
-     "brand": "BENTLEY",
-     "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.1
     },
     {
      "brand": "BYD",
      "units": 1,
-     "share_of_class": 0.04
-    },
-    {
-     "brand": "LAMBORGHINI",
-     "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "MERCEDES-BENZ",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     }
    ],
    "models": [
     {
-     "brand": "GAC",
-     "model": "E9",
-     "units": 6,
-     "share_of_class": 0.24
-    },
-    {
      "brand": "FERRARI",
      "model": "296 GTS",
-     "units": 3,
-     "share_of_class": 0.12
+     "units": 4,
+     "share_of_class": 0.2
+    },
+    {
+     "brand": "GAC",
+     "model": "E9",
+     "units": 4,
+     "share_of_class": 0.2
     },
     {
      "brand": "FERRARI",
      "model": "SF90 SPIDER",
      "units": 2,
-     "share_of_class": 0.08
-    },
-    {
-     "brand": "FERRARI",
-     "model": "SF90 STRADALE",
-     "units": 2,
-     "share_of_class": 0.08
-    },
-    {
-     "brand": "TOYOTA",
-     "model": "ALPHARD PLUG-IN",
-     "units": 2,
-     "share_of_class": 0.08
-    },
-    {
-     "brand": "BENTLEY",
-     "model": "BENTAYGA HYBRID",
-     "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.1
     },
     {
      "brand": "BYD",
      "model": "SEALION 6",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "FERRARI",
      "model": "296GTB",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
-     "brand": "LAMBORGHINI",
-     "model": "REVUELTO",
+     "brand": "FERRARI",
+     "model": "SF90 STRADALE",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "LAND ROVER",
      "model": "RANGE ROVER AUTOBIOGRAPHY P510E WHEELBASE",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "LAND ROVER",
      "model": "RANGE ROVER P550E",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "MERCEDES-BENZ",
      "model": "AMG C63 S E",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "TOYOTA",
      "model": "ALPHARD",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "ALPHARD PLUG-IN",
+     "units": 1,
+     "share_of_class": 0.05
     },
     {
      "brand": "TOYOTA",
      "model": "CROWN RS",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     },
     {
      "brand": "TOYOTA",
      "model": "PRIUS PHV S GR",
      "units": 1,
-     "share_of_class": 0.04
+     "share_of_class": 0.05
     }
    ]
   },
   "PETROL": {
-   "units": 8127,
-   "share_of_market": 0.98665,
+   "units": 7964,
+   "share_of_market": 0.98711,
    "brands": [
     {
      "brand": "TOYOTA",
-     "units": 6081,
-     "share_of_class": 0.7482
+     "units": 5891,
+     "share_of_class": 0.7397
     },
     {
      "brand": "HONDA",
-     "units": 961,
-     "share_of_class": 0.1182
+     "units": 936,
+     "share_of_class": 0.1175
     },
     {
      "brand": "LEXUS",
-     "units": 257,
-     "share_of_class": 0.0316
+     "units": 266,
+     "share_of_class": 0.0334
     },
     {
      "brand": "MAZDA",
-     "units": 166,
-     "share_of_class": 0.0204
+     "units": 184,
+     "share_of_class": 0.0231
     },
     {
      "brand": "MERCEDES-BENZ",
-     "units": 130,
-     "share_of_class": 0.016
+     "units": 140,
+     "share_of_class": 0.0176
     },
     {
      "brand": "SUZUKI",
-     "units": 97,
+     "units": 95,
      "share_of_class": 0.0119
     },
     {
-     "brand": "NISSAN",
-     "units": 65,
-     "share_of_class": 0.008
+     "brand": "PORSCHE",
+     "units": 75,
+     "share_of_class": 0.0094
     },
     {
-     "brand": "PORSCHE",
-     "units": 62,
-     "share_of_class": 0.0076
+     "brand": "NISSAN",
+     "units": 71,
+     "share_of_class": 0.0089
     },
     {
      "brand": "ROLLS-ROYCE",
-     "units": 62,
-     "share_of_class": 0.0076
+     "units": 61,
+     "share_of_class": 0.0077
     },
     {
      "brand": "BENTLEY",
-     "units": 51,
-     "share_of_class": 0.0063
+     "units": 48,
+     "share_of_class": 0.006
     }
    ],
    "models": [
     {
      "brand": "TOYOTA",
      "model": "ALPHARD",
-     "units": 2725,
-     "share_of_class": 0.3353
+     "units": 2642,
+     "share_of_class": 0.3317
     },
     {
      "brand": "TOYOTA",
      "model": "VELLFIRE",
-     "units": 778,
-     "share_of_class": 0.0957
+     "units": 744,
+     "share_of_class": 0.0934
     },
     {
      "brand": "TOYOTA",
      "model": "VOXY",
-     "units": 267,
-     "share_of_class": 0.0329
+     "units": 253,
+     "share_of_class": 0.0318
     },
     {
      "brand": "TOYOTA",
      "model": "ALPHARD HYBRID",
-     "units": 211,
-     "share_of_class": 0.026
-    },
-    {
-     "brand": "TOYOTA",
-     "model": "VOXY HYBRID",
-     "units": 198,
-     "share_of_class": 0.0244
+     "units": 215,
+     "share_of_class": 0.027
     },
     {
      "brand": "HONDA",
      "model": "FREED HYBRID G HONDA SENSING",
-     "units": 194,
-     "share_of_class": 0.0239
+     "units": 192,
+     "share_of_class": 0.0241
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "VOXY HYBRID",
+     "units": 186,
+     "share_of_class": 0.0234
     },
     {
      "brand": "HONDA",
      "model": "STEPWGN SPADA HYBRID G EX HONDA SENSING",
-     "units": 127,
-     "share_of_class": 0.0156
+     "units": 123,
+     "share_of_class": 0.0154
     },
     {
      "brand": "TOYOTA",
      "model": "VELLFIRE Z PREMIER",
-     "units": 126,
-     "share_of_class": 0.0155
+     "units": 113,
+     "share_of_class": 0.0142
     },
     {
      "brand": "TOYOTA",
      "model": "VOXY HYBRID ZS",
-     "units": 116,
-     "share_of_class": 0.0143
+     "units": 110,
+     "share_of_class": 0.0138
     },
     {
      "brand": "TOYOTA",
      "model": "ALPHARD SC",
-     "units": 94,
-     "share_of_class": 0.0116
+     "units": 88,
+     "share_of_class": 0.011
     },
     {
      "brand": "TOYOTA",
      "model": "NOAH",
-     "units": 89,
-     "share_of_class": 0.011
-    },
-    {
-     "brand": "HONDA",
-     "model": "CIVIC TYPE R",
-     "units": 73,
-     "share_of_class": 0.009
-    },
-    {
-     "brand": "HONDA",
-     "model": "STEPWGN E:HEV SPADA G EX HONDA SENSING",
-     "units": 73,
-     "share_of_class": 0.009
-    },
-    {
-     "brand": "TOYOTA",
-     "model": "ESQUIRE",
-     "units": 68,
-     "share_of_class": 0.0084
+     "units": 82,
+     "share_of_class": 0.0103
     },
     {
      "brand": "LEXUS",
      "model": "LM500H",
+     "units": 72,
+     "share_of_class": 0.009
+    },
+    {
+     "brand": "HONDA",
+     "model": "CIVIC TYPE R",
+     "units": 69,
+     "share_of_class": 0.0087
+    },
+    {
+     "brand": "HONDA",
+     "model": "STEPWGN E:HEV SPADA G EX HONDA SENSING",
+     "units": 69,
+     "share_of_class": 0.0087
+    },
+    {
+     "brand": "TOYOTA",
+     "model": "ESQUIRE",
      "units": 64,
-     "share_of_class": 0.0079
+     "share_of_class": 0.008
     }
    ]
   }
  },
  "months": [
+  {
+   "period": "2026-11",
+   "total_registrations": 529,
+   "classes": {
+    "BEV": {
+     "units": 1,
+     "share_of_market": 0.00189,
+     "brands": [
+      {
+       "brand": "BMW",
+       "units": 1,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "BMW",
+       "model": "IX 40",
+       "units": 1,
+       "share_of_class": 1.0
+      }
+     ]
+    },
+    "PHEV": {
+     "units": 1,
+     "share_of_market": 0.00189,
+     "brands": [
+      {
+       "brand": "FERRARI",
+       "units": 1,
+       "share_of_class": 1.0
+      }
+     ],
+     "models": [
+      {
+       "brand": "FERRARI",
+       "model": "296 GTS",
+       "units": 1,
+       "share_of_class": 1.0
+      }
+     ]
+    },
+    "PETROL": {
+     "units": 527,
+     "share_of_market": 0.99622,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 364,
+       "share_of_class": 0.6907
+      },
+      {
+       "brand": "HONDA",
+       "units": 54,
+       "share_of_class": 0.1025
+      },
+      {
+       "brand": "LEXUS",
+       "units": 27,
+       "share_of_class": 0.0512
+      },
+      {
+       "brand": "MAZDA",
+       "units": 22,
+       "share_of_class": 0.0417
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 14,
+       "share_of_class": 0.0266
+      },
+      {
+       "brand": "PORSCHE",
+       "units": 13,
+       "share_of_class": 0.0247
+      },
+      {
+       "brand": "NISSAN",
+       "units": 6,
+       "share_of_class": 0.0114
+      },
+      {
+       "brand": "BMW",
+       "units": 4,
+       "share_of_class": 0.0076
+      },
+      {
+       "brand": "SUBARU",
+       "units": 4,
+       "share_of_class": 0.0076
+      },
+      {
+       "brand": "SUZUKI",
+       "units": 4,
+       "share_of_class": 0.0076
+      }
+     ],
+     "models": [
+      {
+       "brand": "TOYOTA",
+       "model": "ALPHARD",
+       "units": 156,
+       "share_of_class": 0.296
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELLFIRE",
+       "units": 51,
+       "share_of_class": 0.0968
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "ALPHARD HYBRID",
+       "units": 16,
+       "share_of_class": 0.0304
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VOXY",
+       "units": 16,
+       "share_of_class": 0.0304
+      },
+      {
+       "brand": "HONDA",
+       "model": "FREED HYBRID G HONDA SENSING",
+       "units": 12,
+       "share_of_class": 0.0228
+      },
+      {
+       "brand": "LEXUS",
+       "model": "LM500H",
+       "units": 11,
+       "share_of_class": 0.0209
+      },
+      {
+       "brand": "HONDA",
+       "model": "STEPWGN SPADA HYBRID G EX HONDA SENSING",
+       "units": 7,
+       "share_of_class": 0.0133
+      },
+      {
+       "brand": "MAZDA",
+       "model": "ROADSTER RF VS",
+       "units": 7,
+       "share_of_class": 0.0133
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELLFIRE HYBRID Z PREMIER",
+       "units": 7,
+       "share_of_class": 0.0133
+      },
+      {
+       "brand": "TOYOTA",
+       "model": "VELLFIRE HYBRID",
+       "units": 6,
+       "share_of_class": 0.0114
+      }
+     ]
+    }
+   }
+  },
   {
    "period": "2026-10",
    "total_registrations": 554,
@@ -2447,223 +2587,6 @@
        "model": "VOXY HYBRID ZS",
        "units": 10,
        "share_of_class": 0.0147
-      }
-     ]
-    }
-   }
-  },
-  {
-   "period": "2025-11",
-   "total_registrations": 698,
-   "classes": {
-    "BEV": {
-     "units": 2,
-     "share_of_market": 0.00287,
-     "brands": [
-      {
-       "brand": "BMW",
-       "units": 1,
-       "share_of_class": 0.5
-      },
-      {
-       "brand": "NISSAN",
-       "units": 1,
-       "share_of_class": 0.5
-      }
-     ],
-     "models": [
-      {
-       "brand": "BMW",
-       "model": "IX XDRIVE40",
-       "units": 1,
-       "share_of_class": 0.5
-      },
-      {
-       "brand": "NISSAN",
-       "model": "LEAF G",
-       "units": 1,
-       "share_of_class": 0.5
-      }
-     ]
-    },
-    "PHEV": {
-     "units": 6,
-     "share_of_market": 0.0086,
-     "brands": [
-      {
-       "brand": "GAC",
-       "units": 2,
-       "share_of_class": 0.3333
-      },
-      {
-       "brand": "BENTLEY",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "FERRARI",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "LAMBORGHINI",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "TOYOTA",
-       "units": 1,
-       "share_of_class": 0.1667
-      }
-     ],
-     "models": [
-      {
-       "brand": "GAC",
-       "model": "E9",
-       "units": 2,
-       "share_of_class": 0.3333
-      },
-      {
-       "brand": "BENTLEY",
-       "model": "BENTAYGA HYBRID",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "FERRARI",
-       "model": "SF90 STRADALE",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "LAMBORGHINI",
-       "model": "REVUELTO",
-       "units": 1,
-       "share_of_class": 0.1667
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD PLUG-IN",
-       "units": 1,
-       "share_of_class": 0.1667
-      }
-     ]
-    },
-    "PETROL": {
-     "units": 690,
-     "share_of_market": 0.98854,
-     "brands": [
-      {
-       "brand": "TOYOTA",
-       "units": 554,
-       "share_of_class": 0.8029
-      },
-      {
-       "brand": "HONDA",
-       "units": 79,
-       "share_of_class": 0.1145
-      },
-      {
-       "brand": "LEXUS",
-       "units": 18,
-       "share_of_class": 0.0261
-      },
-      {
-       "brand": "BENTLEY",
-       "units": 6,
-       "share_of_class": 0.0087
-      },
-      {
-       "brand": "SUZUKI",
-       "units": 6,
-       "share_of_class": 0.0087
-      },
-      {
-       "brand": "LAND ROVER",
-       "units": 5,
-       "share_of_class": 0.0072
-      },
-      {
-       "brand": "MAZDA",
-       "units": 4,
-       "share_of_class": 0.0058
-      },
-      {
-       "brand": "MERCEDES-BENZ",
-       "units": 4,
-       "share_of_class": 0.0058
-      },
-      {
-       "brand": "ROLLS-ROYCE",
-       "units": 4,
-       "share_of_class": 0.0058
-      },
-      {
-       "brand": "MCLAREN",
-       "units": 2,
-       "share_of_class": 0.0029
-      }
-     ],
-     "models": [
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD",
-       "units": 239,
-       "share_of_class": 0.3464
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VELLFIRE",
-       "units": 85,
-       "share_of_class": 0.1232
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VOXY",
-       "units": 30,
-       "share_of_class": 0.0435
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VELLFIRE Z PREMIER",
-       "units": 17,
-       "share_of_class": 0.0246
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VOXY HYBRID",
-       "units": 17,
-       "share_of_class": 0.0246
-      },
-      {
-       "brand": "HONDA",
-       "model": "FREED HYBRID G HONDA SENSING",
-       "units": 14,
-       "share_of_class": 0.0203
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "ALPHARD HYBRID",
-       "units": 12,
-       "share_of_class": 0.0174
-      },
-      {
-       "brand": "HONDA",
-       "model": "STEPWGN SPADA HYBRID G EX HONDA SENSING",
-       "units": 11,
-       "share_of_class": 0.0159
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "VOXY HYBRID ZS",
-       "units": 11,
-       "share_of_class": 0.0159
-      },
-      {
-       "brand": "TOYOTA",
-       "model": "NOAH",
-       "units": 9,
-       "share_of_class": 0.013
       }
      ]
     }
