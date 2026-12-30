@@ -19,3 +19,4 @@ trademark. Use only to identify the brand next to its own figures
 | hyundai.svg | https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg | Public domain | trademarked |
 | zeekr.svg | https://commons.wikimedia.org/wiki/File:Zeekr_logo.svg | Public domain | trademarked. Unaltered 115×29 text logo from Wikimedia Commons, added 2026-12-30. |
 | icaur.svg | https://commons.wikimedia.org/wiki/File:ICar_2025_logo.svg | Public domain | trademarked. Unaltered 118×21 iCAUR text logo from Wikimedia Commons, added 2026-12-30. |
+| proton.png | https://cms-assets.proton.com/proton-cms-blob/media/mlvmigt0/proton-logo.png | Proton trademark and copyright; no free licence claimed | Official Proton Malaysia asset, unaltered 259×52 transparent PNG, added 2026-12-30. Used only for nominative brand identification; no endorsement implied. |

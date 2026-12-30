@@ -155,6 +155,16 @@ def test_icaur_logo_is_used():
     assert ">iCAUR</div>" in html
 
 
+def test_proton_logo_is_used():
+    assert ms.BRAND_LOGO["Proton"][0] == "proton.png"
+    ms_ = _sample_ms()
+    ms_["named"] = [{"brand": "Proton", "share": 44.0}, {"brand": "BYD", "share": 16.1}]
+    ms_["others"] = 39.9
+    html = ms.build_bar(ms_, "logos", "assets/brands", width=702)
+    assert 'src="assets/brands/proton.png"' in html
+    assert ">Proton</div>" in html
+
+
 def test_no_logo_leaves_a_blank_slot_and_keeps_the_name():
     ms_ = _sample_ms()
     ms_["named"] = [{"brand": "Renault", "share": 22.0}, {"brand": "BYD", "share": 18.0}]
