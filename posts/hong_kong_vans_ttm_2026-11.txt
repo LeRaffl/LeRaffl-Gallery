@@ -1,0 +1,5 @@
+🇭🇰 Hong Kong (Vans) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++19.7pp  BEV  (32.1% → 51.8%)
+−19.7pp  ICE  (67.9% → 48.2%)

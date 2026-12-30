@@ -1,0 +1,6 @@
+🇭🇰 Hong Kong (Used) - TTM Market Split
+
+Dec24–Nov25  vs  Dec25–Nov26
++0.5pp  BEV   (0.6% → 1.0%)
++0.1pp  PHEV  (0.1% → 0.2%)
+−0.6pp  ICE   (99.3% → 98.7%)
