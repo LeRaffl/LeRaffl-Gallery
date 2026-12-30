@@ -64,7 +64,7 @@ BRAND_LOGO = {
     "Škoda": ("skoda.svg", 7.14, True), "Hyundai": ("hyundai.svg", 7.78, True),
     "BAIC": ("baic.png", 3.4, True), "MG": ("mg.svg", 1.0, False),
     "Tesla": ("tesla.svg", 1.0, False), "Volkswagen": ("volkswagen.svg", 1.0, False),
-    "Chevrolet": ("chevrolet.svg", 3.13, False),
+    "Chevrolet": ("chevrolet.svg", 3.13, False), "Zeekr": ("zeekr.svg", 115 / 29, True),
 }
 # Rank 1-5, dark to light; Others uses OTHERS.
 SEGMENT = ("#1f6a43", "#2e7d52", "#4f9a70", "#7fb594", "#b5d4c2")

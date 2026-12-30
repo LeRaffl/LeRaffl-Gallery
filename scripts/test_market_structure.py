@@ -134,6 +134,16 @@ def test_every_row_shows_logo_and_name():
     assert "Chevrolet" not in html                   # #2 is 7.4 %, folded into others
 
 
+def test_zeekr_logo_is_used():
+    assert ms.BRAND_LOGO["Zeekr"][0] == "zeekr.svg"
+    ms_ = _sample_ms()
+    ms_["named"] = [{"brand": "Zeekr", "share": 42.7}, {"brand": "BYD", "share": 30.0}]
+    ms_["others"] = 27.3
+    html = ms.build_bar(ms_, "logos", "assets/brands", width=702)
+    assert 'src="assets/brands/zeekr.svg"' in html
+    assert ">Zeekr</div>" in html
+
+
 def test_no_logo_leaves_a_blank_slot_and_keeps_the_name():
     ms_ = _sample_ms()
     ms_["named"] = [{"brand": "Renault", "share": 22.0}, {"brand": "BYD", "share": 18.0}]
@@ -244,6 +254,7 @@ if __name__ == "__main__":
     test_select_named_dominant()
     test_select_named_otherwise()
     test_every_row_shows_logo_and_name()
+    test_zeekr_logo_is_used()
     test_no_logo_leaves_a_blank_slot_and_keeps_the_name()
     test_others_row_omitted_when_the_rest_is_zero()
     test_bars_are_scaled_to_the_top_brand()
