@@ -3,6 +3,24 @@
  "window_days": 60,
  "entries": [
   {
+   "date": "2026-12-30",
+   "time": "2026-12-30T10:56:18Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Hong Kong",
+   "flag": "🇭🇰",
+   "slug": "hong_kong",
+   "headline": "Nov 2026 data",
+   "detail": "Cars, Used, Vans",
+   "variants": [
+    "Whole",
+    "Used",
+    "Vans"
+   ],
+   "source": "TD first registrations (data.gov.hk)",
+   "commit": "324fc0dc8813"
+  },
+  {
    "date": "2026-12-27",
    "time": "2026-12-27T22:43:43Z",
    "type": "site",
@@ -1058,20 +1076,6 @@
    "country": "Finland",
    "flag": "🇫🇮",
    "slug": "finland",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "",
-   "commit": "46cd949f10e0"
-  },
-  {
-   "date": "2026-12-21",
-   "time": "2026-12-21T18:15:23Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Greece",
-   "flag": "🇬🇷",
-   "slug": "greece",
    "headline": "Figures revised",
    "detail": "1 period",
    "variants": [],

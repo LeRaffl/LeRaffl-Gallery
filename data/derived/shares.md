@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2026-12-30T10:51:54Z
+generated_at: 2026-12-30T11:00:07Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -15,7 +15,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Norway | NO | 0.9793 | Nov 2026 |  | 0.0001 | 0.0338 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
-| 2 | Hong Kong | HK | 0.8782 | Oct 2026 | yes | -0.0100 | 0.0347 | Transport Department, HKSAR Government — vehicle registration and licensing records |
+| 2 | Hong Kong | HK | 0.8657 | Nov 2026 |  | -0.0125 | 0.0138 | Transport Department, HKSAR Government — vehicle registration and licensing records |
 | 3 | Denmark | DK | 0.8276 | Nov 2026 |  | 0.0150 | 0.1645 | Danmarks Statistik / Motorregistret |
 | 4 | Nepal | NP | 0.7660 | Dec 2026 |  | 0.0094 | 0.0891 | Department of Customs, ASYCUDA World customs records |
 | 5 | Singapore | SG | 0.6131 | Nov 2026 |  | 0.0113 | 0.1761 | LTA — Land Transport Authority |
@@ -220,14 +220,14 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 7 | Lithuania | LT | 0.0433 | Nov 2026 |  | 0.0011 | 0.0126 | Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra |
 | 8 | New Zealand | NZ | 0.0419 | Nov 2026 |  | 0.0013 | 0.0221 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 9 | Spain | ES | 0.0265 | Nov 2026 |  | -0.0014 | -0.0081 | DGT — Dirección General de Tráfico |
-| 10 | Hong Kong | HK | 0.0103 | Oct 2026 | yes | 0.0002 | 0.0046 | Transport Department, HKSAR Government — vehicle registration and licensing records |
+| 10 | Hong Kong | HK | 0.0104 | Nov 2026 |  | 0.0001 | 0.0049 | Transport Department, HKSAR Government — vehicle registration and licensing records |
 
 ## New Vans
 
 | rank | country | iso | ttm_bev_share | window_end | laggard | d_month | d_year | source_note |
 | ---: | --- | --- | ---: | --- | --- | ---: | ---: | --- |
 | 1 | Norway | NO | 0.5364 | Aug 2026 | yes |  | 0.1134 | Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV |
-| 2 | Hong Kong | HK | 0.4727 | Oct 2026 | yes | 0.0422 | 0.1563 | Transport Department, HKSAR Government — vehicle registration and licensing records |
+| 2 | Hong Kong | HK | 0.5179 | Nov 2026 |  | 0.0452 | 0.1967 | Transport Department, HKSAR Government — vehicle registration and licensing records |
 | 3 | Denmark | DK | 0.4462 | Nov 2026 |  | 0.0130 | 0.1515 | Danmarks Statistik / Motorregistret |
 | 4 | Sweden | SE | 0.3235 | Aug 2026 | yes |  | 0.0640 | SCB — Statistics Sweden |
 | 5 | Iceland | IS | 0.2363 | Aug 2026 | yes |  | 0.0587 | National registrations, aggregated by ACEA |

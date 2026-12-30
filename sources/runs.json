@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T10:52:16Z",
+ "generated": "2026-12-30T11:00:37Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10616,6 +10616,30 @@
    "slug": "vietnam",
    "period": "2026-11",
    "flag": "🇻🇳"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Hong Kong",
+   "base": "Hong Kong",
+   "slug": "hong_kong",
+   "period": "2026-11",
+   "flag": "🇭🇰"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Hong Kong (Used)",
+   "base": "Hong Kong",
+   "slug": "hong_kong_used",
+   "period": "2026-11",
+   "flag": "🇭🇰"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Hong Kong (Vans)",
+   "base": "Hong Kong",
+   "slug": "hong_kong_vans",
+   "period": "2026-11",
+   "flag": "🇭🇰"
   }
  ]
 }

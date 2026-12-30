@@ -1,6 +1,6 @@
 country,iso,variant,variant_key,variant_label,segment,rank,ttm_bev_share,window_end,window_end_label,laggard,delta_vs_previous_month,delta_vs_12_months_ago,includes_used_imports,scope_note,includes_estimates,estimate_note,source_note
 Norway,NO,Whole,whole,New Cars,New Cars,1,0.979253,2026-11,Nov 2026,false,7.6e-05,0.033763,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Hong Kong,HK,Whole,whole,New Cars,New Cars,2,0.878213,2026-10,Oct 2026,true,-0.010041,0.034689,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Whole,whole,New Cars,New Cars,2,0.865669,2026-11,Nov 2026,false,-0.012544,0.013799,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Denmark,DK,Whole,whole,New Cars,New Cars,3,0.827613,2026-11,Nov 2026,false,0.015021,0.164548,false,,false,,Danmarks Statistik / Motorregistret
 Nepal,NP,Whole,whole,New Cars,New Cars,4,0.765996,2026-12,Dec 2026,false,0.009364,0.089071,false,,false,,"Department of Customs, ASYCUDA World customs records"
 Singapore,SG,Whole,whole,New Cars,New Cars,5,0.613079,2026-11,Nov 2026,false,0.011289,0.176099,false,,false,,LTA — Land Transport Authority
@@ -150,9 +150,9 @@ Czechia,CZ,Used,used,Used Cars (imports),Used Cars (imports),6,0.083902,2026-11,
 Lithuania,LT,Used,used,Used Cars (imports),Used Cars (imports),7,0.043279,2026-11,Nov 2026,false,0.001108,0.012575,false,,false,,"Lithuanian road-vehicle register (Kelių transporto priemonių registras), kept by VĮ Regitra"
 New Zealand,NZ,Used,used,Used Cars (imports),Used Cars (imports),8,0.041896,2026-11,Nov 2026,false,0.001312,0.022069,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Spain,ES,Used,used,Used Cars (imports),Used Cars (imports),9,0.026543,2026-11,Nov 2026,false,-0.00142,-0.008126,false,,false,,DGT — Dirección General de Tráfico
-Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.010319,2026-10,Oct 2026,true,0.000199,0.004609,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Used,used,Used Cars (imports),Used Cars (imports),10,0.010412,2026-11,Nov 2026,false,9.3e-05,0.004887,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Norway,NO,Vans,vans,New Vans,New Vans,1,0.536423,2026-08,Aug 2026,true,,0.113395,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
-Hong Kong,HK,Vans,vans,New Vans,New Vans,2,0.472664,2026-10,Oct 2026,true,0.042153,0.156337,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
+Hong Kong,HK,Vans,vans,New Vans,New Vans,2,0.517857,2026-11,Nov 2026,false,0.045193,0.196749,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Denmark,DK,Vans,vans,New Vans,New Vans,3,0.44618,2026-11,Nov 2026,false,0.012995,0.15148,false,,false,,Danmarks Statistik / Motorregistret
 Sweden,SE,Vans,vans,New Vans,New Vans,4,0.323512,2026-08,Aug 2026,true,,0.064031,false,,false,,SCB — Statistics Sweden
 Iceland,IS,Vans,vans,New Vans,New Vans,5,0.236322,2026-08,Aug 2026,true,,0.058708,false,,false,,"National registrations, aggregated by ACEA"

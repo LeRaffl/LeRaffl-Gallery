@@ -243,14 +243,14 @@
  },
  "Hong Kong": {
   "data_file": "data/Hong Kong.csv",
-  "delta": 3.5,
-  "head": "Almost every new car is battery electric: 88 in 100.",
+  "delta": 1.4,
+  "head": "Almost every new car is battery electric: 87 in 100.",
   "is_stub": false,
-  "share": 87.8,
+  "share": 86.6,
   "slug": "hong_kong",
   "source": "Transport Department, HKSAR Government — vehicle registration and licensing records",
   "source_url": "https://data.gov.hk/en-data/dataset/hk-td-wcms_11-first-reg-vehicle",
-  "through": "Oct 2026"
+  "through": "Nov 2026"
  },
  "Hungary": {
   "data_file": "data/Hungary.csv",
