@@ -144,6 +144,17 @@ def test_zeekr_logo_is_used():
     assert ">Zeekr</div>" in html
 
 
+def test_icaur_logo_is_used():
+    assert ms.BRAND_LOGO["iCAUR"][0] == "icaur.svg"
+    assert ms.brand_name("ICAUR") == "iCAUR"
+    ms_ = _sample_ms()
+    ms_["named"] = [{"brand": "iCAUR", "share": 9.0}, {"brand": "BYD", "share": 13.6}]
+    ms_["others"] = 77.4
+    html = ms.build_bar(ms_, "logos", "assets/brands", width=702)
+    assert 'src="assets/brands/icaur.svg"' in html
+    assert ">iCAUR</div>" in html
+
+
 def test_no_logo_leaves_a_blank_slot_and_keeps_the_name():
     ms_ = _sample_ms()
     ms_["named"] = [{"brand": "Renault", "share": 22.0}, {"brand": "BYD", "share": 18.0}]
@@ -255,6 +266,7 @@ if __name__ == "__main__":
     test_select_named_otherwise()
     test_every_row_shows_logo_and_name()
     test_zeekr_logo_is_used()
+    test_icaur_logo_is_used()
     test_no_logo_leaves_a_blank_slot_and_keeps_the_name()
     test_others_row_omitted_when_the_rest_is_zero()
     test_bars_are_scaled_to_the_top_brand()

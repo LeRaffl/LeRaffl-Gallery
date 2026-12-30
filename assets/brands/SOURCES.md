@@ -18,3 +18,4 @@ trademark. Use only to identify the brand next to its own figures
 | volkswagen.svg | https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg | Public domain | trademarked |
 | hyundai.svg | https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg | Public domain | trademarked |
 | zeekr.svg | https://commons.wikimedia.org/wiki/File:Zeekr_logo.svg | Public domain | trademarked. Unaltered 115×29 text logo from Wikimedia Commons, added 2026-12-30. |
+| icaur.svg | https://commons.wikimedia.org/wiki/File:ICar_2025_logo.svg | Public domain | trademarked. Unaltered 118×21 iCAUR text logo from Wikimedia Commons, added 2026-12-30. |
