@@ -46,6 +46,7 @@ BRAND_NAME = {
     "VOLKSWAGEN": "Volkswagen", "MERCEDES-BENZ": "Mercedes-Benz", "BMW": "BMW",
     "VINFAST": "VinFast", "XPENG": "XPeng", "ZEEKR": "Zeekr", "LEAPMOTOR": "Leapmotor",
     "RENAULT": "Renault", "VOLVO": "Volvo", "HYUNDAI": "Hyundai", "TOYOTA": "Toyota",
+    "ICAUR": "iCAUR",
     "AUDI": "Audi", "JMEV": "JMEV", "ARCFOX": "Arcfox", "DONGFENG": "Dongfeng",
     "GEELY": "Geely", "GWM": "GWM", "GREAT WALL": "Great Wall", "JAC": "JAC",
     "JAECOO": "Jaecoo", "CUPRA": "Cupra",
@@ -64,7 +65,18 @@ BRAND_LOGO = {
     "Škoda": ("skoda.svg", 7.14, True), "Hyundai": ("hyundai.svg", 7.78, True),
     "BAIC": ("baic.png", 3.4, True), "MG": ("mg.svg", 1.0, False),
     "Tesla": ("tesla.svg", 1.0, False), "Volkswagen": ("volkswagen.svg", 1.0, False),
-    "Chevrolet": ("chevrolet.svg", 3.13, False),
+    "Chevrolet": ("chevrolet.svg", 3.13, False), "Zeekr": ("zeekr.svg", 115 / 29, True),
+    "iCAUR": ("icaur.svg", 118 / 21, True),
+    "Proton": ("proton.png", 259 / 52, True),
+    "Toyota": ("toyota.svg", 950 / 686.312, False),
+    "Mercedes-Benz": ("mercedes-benz.svg", 100 / 26, False),
+    "Renault": ("renault.svg", 119.62573 / 82.15876, False),
+    "VinFast": ("vinfast.svg", 1024 / 125, True),
+    "Volvo": ("volvo.svg", 800 / 110.066, True),
+    "BMW": ("bmw.svg", 1.0, False),
+    "Leapmotor": ("leapmotor.svg", 142 / 24, True),
+    "XPeng": ("xpeng.svg", 147 / 18, True),
+    "Chery": ("chery.svg", 500 / 192.31, False),
 }
 # Rank 1-5, dark to light; Others uses OTHERS.
 SEGMENT = ("#1f6a43", "#2e7d52", "#4f9a70", "#7fb594", "#b5d4c2")
