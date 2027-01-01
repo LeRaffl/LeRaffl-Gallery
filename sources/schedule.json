@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T11:44:02Z",
+ "generated": "2027-01-01T12:12:18Z",
  "today": "2027-01-01",
  "countries": [
   {
@@ -3082,11 +3082,11 @@
    "source_url": "https://ofv.no/statistikk",
    "cadence_text": "twice daily on the 1st–12th, 07:10 and 15:10 UTC — OFV publishes month M early on the first working day of M+1 (September 2026 on 1 October, 05:37 UTC)",
    "interval": "monthly",
-   "latest_period": "2026-11",
+   "latest_period": "2026-12",
    "expected_period": "2026-12",
-   "behind": 1,
-   "behind_now": 1,
-   "status": "due",
+   "behind": 0,
+   "behind_now": 0,
+   "status": "current",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3124,14 +3124,14 @@
     ],
     "workflow": ".github/workflows/fetch-norway.yml"
    },
-   "last_render": "2026-12-27",
+   "last_render": "2027-01-01",
    "flag": "🇳🇴",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2026-11",
+     "latest": "2026-12",
      "first": "2005-01",
-     "rows": 263,
+     "rows": 264,
      "cadence": "monthly",
      "in_repo": true
     },

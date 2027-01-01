@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2027-01-01",
+   "time": "2027-01-01T12:07:03Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Norway",
+   "flag": "🇳🇴",
+   "slug": "norway",
+   "headline": "Dec 2026 data",
+   "detail": "Cars",
+   "variants": [
+    "Whole"
+   ],
+   "source": "OFV",
+   "commit": "c1597f6f36d4"
+  },
+  {
+   "date": "2027-01-01",
    "time": "2027-01-01T11:39:21Z",
    "type": "site",
    "kind": "site",
@@ -1069,20 +1085,6 @@
    "variants": [
     "Whole"
    ],
-   "source": "",
-   "commit": "46cd949f10e0"
-  },
-  {
-   "date": "2026-12-21",
-   "time": "2026-12-21T18:15:23Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Czechia",
-   "flag": "🇨🇿",
-   "slug": "czechia",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
    "source": "",
    "commit": "46cd949f10e0"
   }

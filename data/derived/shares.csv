@@ -1,5 +1,5 @@
 country,iso,variant,variant_key,variant_label,segment,rank,ttm_bev_share,window_end,window_end_label,laggard,delta_vs_previous_month,delta_vs_12_months_ago,includes_used_imports,scope_note,includes_estimates,estimate_note,source_note
-Norway,NO,Whole,whole,New Cars,New Cars,1,0.979253,2026-11,Nov 2026,false,7.6e-05,0.033763,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
+Norway,NO,Whole,whole,New Cars,New Cars,1,0.982464,2026-12,Dec 2026,false,0.003211,0.023852,false,,false,,"Statens vegvesen (Norwegian Public Roads Administration) — the national vehicle register (Autosys), compiled and published by OFV"
 Hong Kong,HK,Whole,whole,New Cars,New Cars,2,0.865669,2026-11,Nov 2026,false,-0.012544,0.013799,false,,false,,"Transport Department, HKSAR Government — vehicle registration and licensing records"
 Denmark,DK,Whole,whole,New Cars,New Cars,3,0.827613,2026-11,Nov 2026,false,0.015021,0.164548,false,,false,,Danmarks Statistik / Motorregistret
 Nepal,NP,Whole,whole,New Cars,New Cars,4,0.765996,2026-12,Dec 2026,false,0.009364,0.089071,false,,false,,"Department of Customs, ASYCUDA World customs records"
