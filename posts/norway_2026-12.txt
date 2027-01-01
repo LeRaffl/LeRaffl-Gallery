@@ -1,0 +1,9 @@
+🇳🇴 Norway - December 26 - BEV Trajectory
+99.2% BEV
+0.5% PHEV
+0.3% ICE (of which 0.0%p were HEV)
+
+Trailing 12 months are:
+98.2% BEV
+0.5% PHEV
+1.3% ICE (of which 0.6%p were HEV)
