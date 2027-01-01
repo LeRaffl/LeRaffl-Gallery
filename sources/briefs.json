@@ -474,14 +474,14 @@
  },
  "Portugal": {
   "data_file": "data/Portugal.csv",
-  "delta": null,
+  "delta": 9.1,
   "head": "About 1 in 3 new cars is battery electric.",
   "is_stub": false,
   "share": 32.3,
   "slug": "portugal",
   "source": "ACAP — Associação Automóvel de Portugal",
   "source_url": "https://www.acap.pt/pt/estatisticas/dados",
-  "through": "Dec 2027"
+  "through": "Dec 2026"
  },
  "Romania": {
   "data_file": "data/Romania.csv",

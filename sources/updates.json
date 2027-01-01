@@ -4,14 +4,26 @@
  "entries": [
   {
    "date": "2027-01-01",
-   "time": "2027-01-01T11:02:36Z",
+   "time": "2027-01-01T11:39:21Z",
+   "type": "site",
+   "kind": "site",
+   "headline": "Portugal's December 2026 figures are in and November 2026 is restated.",
+   "title": "fix: Portugal's 2026 figures were filed under 2027",
+   "pr": 625,
+   "prs": [
+    625
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "time": "2027-01-01T11:39:20Z",
    "type": "data",
    "kind": "data",
    "country": "Portugal",
    "flag": "🇵🇹",
    "slug": "portugal",
-   "headline": "Dec 2027 data",
-   "detail": "Cars, Vans, Trucks, Buses · history back to Jan 2027",
+   "headline": "Jan 2027 data",
+   "detail": "Cars, Vans, Trucks, Buses · history back to Dec 2026 · 3 earlier periods revised",
    "variants": [
     "Whole",
     "Vans",
@@ -19,7 +31,8 @@
     "Buses"
    ],
    "source": "ACAP (motordata.pt)",
-   "commit": "c68632381b93"
+   "commit": "75cfa28e3e1a",
+   "pr": 625
   },
   {
    "date": "2026-12-30",
@@ -1067,20 +1080,6 @@
    "country": "Czechia",
    "flag": "🇨🇿",
    "slug": "czechia",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "",
-   "commit": "46cd949f10e0"
-  },
-  {
-   "date": "2026-12-21",
-   "time": "2026-12-21T18:15:23Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Denmark",
-   "flag": "🇩🇰",
-   "slug": "denmark",
    "headline": "Figures revised",
    "detail": "1 period",
    "variants": [],

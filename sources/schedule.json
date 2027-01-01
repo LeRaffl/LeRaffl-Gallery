@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T11:13:44Z",
+ "generated": "2027-01-01T11:40:00Z",
  "today": "2027-01-01",
  "countries": [
   {
@@ -3396,10 +3396,10 @@
    "source_url": "https://www.acap.pt/pt/estatisticas/dados",
    "cadence_text": "twice-daily cron, 1st–5th, 17:30 & 20:30 UTC",
    "interval": "monthly",
-   "latest_period": "2027-12",
+   "latest_period": "2026-12",
    "expected_period": "2026-12",
-   "behind": -12,
-   "behind_now": -12,
+   "behind": 0,
+   "behind_now": 0,
    "status": "current",
    "automated": true,
    "schedule": {
@@ -3409,7 +3409,10 @@
      2,
      3,
      4,
-     5
+     5,
+     12,
+     20,
+     31
     ],
     "months": [
      1,
@@ -3431,38 +3434,38 @@
     ],
     "workflow": ".github/workflows/fetch-portugal.yml"
    },
-   "last_render": "2027-01-01",
+   "last_render": "2026-12-27",
    "flag": "🇵🇹",
    "variants": [
     {
      "name": "Whole",
-     "latest": "2027-12",
+     "latest": "2026-12",
      "first": "2010-01",
-     "rows": 215,
+     "rows": 204,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Vans",
-     "latest": "2027-12",
+     "latest": "2026-12",
      "first": "2026-01",
-     "rows": 23,
+     "rows": 12,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "HDV",
-     "latest": "2027-12",
+     "latest": "2026-12",
      "first": "2026-01",
-     "rows": 23,
+     "rows": 12,
      "cadence": "monthly",
      "in_repo": true
     },
     {
      "name": "Buses",
-     "latest": "2027-12",
+     "latest": "2026-12",
      "first": "2026-01",
-     "rows": 23,
+     "rows": 12,
      "cadence": "monthly",
      "in_repo": true
     }
