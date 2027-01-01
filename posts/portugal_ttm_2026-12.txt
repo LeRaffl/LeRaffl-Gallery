@@ -1,0 +1,7 @@
+🇵🇹 Portugal - TTM Market Split
+
+Jan25–Dec25  vs  Jan26–Dec26
++9.1pp  BEV   (23.2% → 32.3%)
+−0.3pp  PHEV  (15.2% → 14.8%)
++2.0pp  HEV   (22.3% → 24.2%)
+−10.7pp  ICE   (39.3% → 28.6%)
