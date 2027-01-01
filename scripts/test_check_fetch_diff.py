@@ -49,6 +49,16 @@ def test_empty_header_only_and_shrink_fail():
         del os.environ["FETCH_ALLOW_SHRINK"]
 
 
+def test_future_months_fail():
+    new = HEAD + "2026-12,monthly,Whole,SRC,1,1,9,\n2027-01,monthly,Whole,SRC,1,1,9,\n"
+    assert g.check_file("data/X.csv", new, HEAD, "2027-01") == []
+    got = g.check_file("data/X.csv", new, HEAD, "2026-12")
+    assert len(got) == 1 and "2027-01" in got[0] and "future" in got[0]
+    assert g.check_file("data/X.csv", new, new, "2026-12") == []     # not this fetch's rows
+    yearly = HEAD + "2026-12,yearly,Whole,SRC,1,1,9,\n"
+    assert g.check_file("data/X.csv", yearly, HEAD, "2026-10") == []
+
+
 def test_non_standard_layout_only_gets_the_size_checks():
     other = "month,brand,units\n2026-09,A,\n"
     assert g.check_file("data/top.csv", other, None) == []

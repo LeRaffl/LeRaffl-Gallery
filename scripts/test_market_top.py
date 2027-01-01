@@ -745,6 +745,7 @@ def test_israel_top():
 
 
 def test_portugal_brand_tables():
+    from datetime import date
     import fetch_portugal as fp
 
     def chart(series, rows):
@@ -764,7 +765,7 @@ def test_portugal_brand_tables():
     real = fp.fetch_chart
     fp.fetch_chart = lambda session, cat, code: charts[code]
     try:
-        coll = fp.collect_brands(None, 2026)
+        coll = fp.collect_brands(None, date(2026, 3, 1))
         assert coll["period"] == "2026-02" and coll["months"] == 2
         assert coll["ytd_total"] == 220 and coll["month_total"] == 120
         assert coll["month"][("PHEV", "BMW", "")] == 4          # 14 + 15 add up
@@ -773,16 +774,16 @@ def test_portugal_brand_tables():
         # brand tables must add up to the fuel series — a missing brand aborts
         charts["7"] = chart([10, 12], [("TESLA", 8, 15)])
         try:
-            fp.collect_brands(None, 2026)
+            fp.collect_brands(None, date(2026, 3, 1))
             raise AssertionError("an incomplete brand table must raise")
         except RuntimeError:
             pass
         charts["7"] = chart([10, 12], [("TESLA", 8, 15), ("KIA", 4, 7)])
         # before the year's first month is out there is nothing to rank
         charts[""] = {"thisyear": [], "result_table": []}
-        assert fp.collect_brands(None, 2027) is None
+        assert fp.collect_brands(None, date(2027, 1, 15)) is None
         charts[""] = chart([100, 120], [])
-        coll = fp.collect_brands(None, 2026)
+        coll = fp.collect_brands(None, date(2026, 3, 1))
     finally:
         fp.fetch_chart = real
     # headline = year to date; single months come from the store and accumulate

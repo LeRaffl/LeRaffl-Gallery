@@ -44,6 +44,12 @@ LOG = "\n".join([
     "+++ b/data/Türkiye_Vans.csv",
     "@@ -9,0 +10 @@",
     "+2026-08,quarterly,Vans,TUIK,1.0,2.0,3.0,",
+    # a year stamped too early (Portugal, 2027-01-01) is not news
+    "diff --git a/data/Portugal.csv b/data/Portugal.csv",
+    "--- a/data/Portugal.csv",
+    "+++ b/data/Portugal.csv",
+    "@@ -9,0 +10 @@",
+    "+2027-11,monthly,Whole,ACAP,1.0,2.0,3.0,",
     # a legacy series is not news
     "diff --git a/data/Türkiye_legacy.csv b/data/Türkiye_legacy.csv",
     "--- a/data/Türkiye_legacy.csv",
@@ -107,6 +113,7 @@ check("variants listed headline first, labelled", tr.get("variants") == ["Whole"
 check("revision counted in the detail", "1 earlier period revised" in tr.get("detail", ""))
 check("source read from the data commit subject", tr.get("source") == "TÜİK")
 check("flag and slug from schedule.json", tr.get("flag") == "🇹🇷" and tr.get("slug") == "turkiye")
+check("future months ignored", ("data", "Portugal") not in by)
 check("legacy series ignored", "legacy" not in tr.get("variants", []))
 
 vn = by.get(("data", "Vietnam"), {})

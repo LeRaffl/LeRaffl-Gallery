@@ -246,7 +246,8 @@ def collect(commits: list[dict]) -> dict[tuple[str, str], dict]:
                     b["new_country"] = True
                 else:
                     b["new_variants"].add(variant)
-            new = fc.new_periods()
+            # A month after the commit's own is a mislabelled year, not news.
+            new = [(p, iv) for p, iv in fc.new_periods() if p <= day[:7]]
             if new:
                 b["periods"].setdefault(variant, []).extend(new)
             if fc.revised():

@@ -1413,7 +1413,7 @@ sequenceDiagram
 
 **Why twice-daily on the 1st–5th at 17:30 & 20:30 UTC:** ACAP publishes from ~17:00 Lisbon on the 1st; both UTC slots sit after publication in either DST season. Early-exit makes runs no-ops once the previous month is in.
 
-**Known fragility / December:** the endpoint only returns the current calendar year, so December (published Jan 1) can fall in a gap when the year rolls over — edit the CSV row, do not pull a spreadsheet. A renumbered core fuel code would be silently absorbed into the OTHERS residual; diff the current-year CSV. Migration note: Portugal previously rendered via the legacy local R pipeline with an older 12-column CSV; this flow normalised it to 13 columns (FLEXFUEL uniformly empty).
+**Known fragility / year boundary:** the endpoint names no year and still serves the old one in January, so the fetcher reads the year off the number of months, and re-reads December through January because it cannot be corrected later ([16 § 6](16-source-portugal.md)). A renumbered core fuel code would be silently absorbed into the OTHERS residual; diff the current-year CSV. Migration note: Portugal previously rendered via the legacy local R pipeline with an older 12-column CSV; this flow normalised it to 13 columns (FLEXFUEL uniformly empty).
 
 ## Flow V — ANDI PDF ingest
 

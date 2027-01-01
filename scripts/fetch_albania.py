@@ -894,14 +894,21 @@ def upsert_csv(csv_path: str, new_rows: dict, since: str | None) -> tuple[int, i
 
 # ── main ─────────────────────────────────────────────────────────────────────
 
+def default_year(today: datetime | None = None) -> int:
+    """Year of the previous month: in January December is still to come, and
+    the new year's report is not registered yet."""
+    today = today or datetime.now()
+    return today.year - 1 if today.month == 1 else today.year
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--since", default=None,
                     help="Only upsert months >= YYYY-MM (default: all).")
-    ap.add_argument("--year-from", type=int, default=datetime.now().year,
-                    help="First calendar year to request (default: current year).")
-    ap.add_argument("--year-to", type=int, default=datetime.now().year,
-                    help="Last calendar year to request (default: current year).")
+    ap.add_argument("--year-from", type=int, default=default_year(),
+                    help="First calendar year to request (default: the previous month's year).")
+    ap.add_argument("--year-to", type=int, default=default_year(),
+                    help="Last calendar year to request (default: the previous month's year).")
     ap.add_argument("--dry-run", action="store_true",
                     help="Fetch and parse; print monthly totals; do not write CSV.")
     ap.add_argument("--variants", default=None,

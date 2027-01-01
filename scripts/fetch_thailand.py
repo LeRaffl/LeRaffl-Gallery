@@ -364,9 +364,9 @@ def csv_has_period(csv_path: str, period: str, variant: str) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--years", default=str(date.today().year),
+        "--years", default=previous_month_period()[:4],
         help="Year(s) to fetch: '2026', '2018-2026', or '2024,2025' "
-             "(default: current year).",
+             "(default: the previous month's year).",
     )
     parser.add_argument(
         "--variant", default="all",
@@ -382,7 +382,7 @@ def main() -> None:
     years = parse_years(args.years)
     targets = (list(VARIANTS) if args.variant == "all"
                else [VARIANT_ALIASES[args.variant]])
-    single_current = len(years) == 1 and years[0] == date.today().year
+    single_current = len(years) == 1 and str(years[0]) == previous_month_period()[:4]
 
     if not args.force and single_current and "Whole" in targets:
         prev = previous_month_period()

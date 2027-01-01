@@ -33,8 +33,9 @@ data comes from a POST endpoint:
 
 `thisyear` is the monthly series for the CURRENT calendar year (only published
 months; e.g. in late May it is [Jan,Feb,Mar,Apr]). There is NO year parameter —
-the endpoint always returns the current year. So this fetcher maintains the
-current year's months; older history stays in the committed CSV.
+the endpoint returns one running year, and the answer does not say which one
+(see the year-boundary note). So this fetcher maintains that year's months; older
+history stays in the committed CSV.
 
 Fuel code -> canonical column:
     BEV     <- 7  Elétrico (BEV)
@@ -54,11 +55,13 @@ Vehicle categories also exposed (out of scope; passenger cars only for now):
     0 Ligeiros passageiros | 1 Ligeiros mercadorias (Vans) |
     2 Pesados passageiros (Buses) | 3 Pesados mercadorias (HDV >3.5t goods).
 
-Year-boundary caveat: December data publishes on Jan 1, when the endpoint's
-"thisyear" rolls to the new (empty) year. December may therefore not be
-fetchable via motordata until the new year has data and `lastyear` still
-covers it, or until a manual CSV edit. The committed CSV is the record;
-do not patch history from a spreadsheet.
+Year boundary: the endpoint does not roll over on Jan 1. On 2027-01-01 it still
+answered with January to December 2026, and stamping that with the calendar year
+wrote twelve 2027 months. `series_year()` therefore reads the year off the number
+of months: more months than the calendar year has had can only be last year's.
+ACAP restates a month by roughly 10 % after its first release, and December can
+only be re-read until the endpoint rolls over, so January runs never early-exit.
+The committed CSV is the record; do not patch history from a spreadsheet.
 
 Top brands (market/portugal_top.json)
 -------------------------------------
@@ -151,7 +154,24 @@ def fetch_fuel_series(session: requests.Session, cat: str, fuel_code: str) -> li
     return [_num(v) for v in fetch_chart(session, cat, fuel_code).get("thisyear", [])]
 
 
-def collect_brands(session: requests.Session, year: int) -> dict | None:
+def series_year(totals: list[float], today: date) -> tuple[int, int]:
+    """(year, number of complete months) of a `thisyear` series.
+
+    The endpoint names no year and keeps serving the old one into January, so
+    the calendar year alone is not enough: a series with more months than the
+    calendar year has had so far is last year's. A value for the running month
+    itself is incomplete and not counted."""
+    n = len(totals)
+    while n and not totals[n - 1]:
+        n -= 1                      # zero-padded future months
+    if n > 12:
+        raise RuntimeError(f"motordata returned {n} months for one year")
+    if n > today.month:
+        return today.year - 1, n
+    return today.year, min(n, today.month - 1)
+
+
+def collect_brands(session: requests.Session, today: date) -> dict | None:
     """Brand counts of the newest published month and of the year to date, for
     Whole (cat 0): {'period', 'months', 'ytd_total', 'month_total', 'ytd': {(class,
     brand, ""): n}, 'month': {...}}. None before the year's first month is out.
@@ -159,13 +179,18 @@ def collect_brands(session: requests.Session, year: int) -> dict | None:
     to it exactly, else a brand is missing and the ranking would lie."""
     total = fetch_chart(session, "0", "")
     series = [_num(v) for v in total.get("thisyear", [])]
-    if not series:
+    year, n = series_year(series, today)
+    if not n:
         return None
+    if any(series[n:]):
+        print("Top brands: motordata already counts the running month; left as they are.")
+        return None
+    series = series[:n]
     ytd: dict = {}
     month: dict = {}
     for code, cls in PT_TOP_CLASS.items():
         chart = fetch_chart(session, "0", code)
-        fuel = [_num(v) for v in chart.get("thisyear", [])]
+        fuel = [_num(v) for v in chart.get("thisyear", [])][:n]
         got_m = got_y = 0.0
         for row in chart.get("result_table", []):
             brand = market_top.clean(row.get("Marca"))
@@ -180,7 +205,6 @@ def collect_brands(session: requests.Session, year: int) -> dict | None:
             raise RuntimeError(
                 f"fuel {code} ({cls}): brand table adds up to {got_m:g} / {got_y:g}, "
                 f"the series says {fuel[-1] if fuel else 0:g} / {sum(fuel):g}")
-    n = len(series)
     return {"period": f"{year}-{n:02d}", "months": n, "year": year,
             "ytd_total": int(sum(series)), "month_total": int(series[-1]),
             "ytd": ytd, "month": month}
@@ -203,7 +227,7 @@ def refresh_top(session: requests.Session | None = None) -> None:
     month store and rebuild market/portugal_top.json. Runs every real run: the
     file is only rewritten when ACAP's numbers moved (they revise a little)."""
     session = session or make_session()
-    coll = collect_brands(session, date.today().year)
+    coll = collect_brands(session, date.today())
     if coll is None:
         print("Top brands: motordata has no month of this year yet.")
         return
@@ -223,13 +247,14 @@ def make_session() -> requests.Session:
     return session
 
 
-def fetch_motordata(cat: str) -> dict:
-    """Build {period: {col: value, 'TOTAL': t}} for the current calendar year."""
-    year = date.today().year
+def fetch_motordata(cat: str, today: date | None = None) -> dict:
+    """Build {period: {col: value, 'TOTAL': t}} for the year motordata serves."""
     session = make_session()
 
     # All-fuels total (empty fuel filter) — authoritative monthly TOTAL.
     total_series = fetch_fuel_series(session, cat, "")
+    year, n_months = series_year(total_series, today or date.today())
+    total_series = total_series[:n_months]
 
     # month index -> {core col: value}
     by_month: dict[int, dict[str, float]] = {}
@@ -353,7 +378,8 @@ def main() -> None:
     targets = list(aliases.values()) if args.variant == "all" else [aliases[args.variant]]
 
     wants_whole = "Whole" in targets
-    if not args.force:
+    # In January December is re-read on every run: see "Year boundary" above.
+    if not args.force and date.today().month != 1:
         prev = previous_month_period()
         pending = [v for v in targets
                    if not csv_has_period(VARIANT_CONFIG[v]["csv"], prev, v)]

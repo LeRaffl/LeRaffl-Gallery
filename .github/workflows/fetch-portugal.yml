@@ -28,6 +28,10 @@ on:
     # runs no-ops once the previous month is in each CSV.
     - cron: '30 17 1-5 * *'
     - cron: '30 20 1-5 * *'
+    # ACAP restates a month by roughly 10 % after its first release. The next
+    # month's run picks that up, except for December: motordata then serves the
+    # new year only. So December is re-read through January.
+    - cron: '30 17 12,20,31 1 *'
 
 # One run per fetcher at a time: a manual dispatch or a late cron tick
 # queues behind a running fetch instead of racing it to the same CSVs.
@@ -57,7 +61,9 @@ jobs:
       # Offline; guards the top brands builder (scripts/market_top.py) and the
       # brand-table checks.
       - name: Test the top brands builder
-        run: python scripts/test_market_top.py
+        run: |
+          python scripts/test_market_top.py
+          python scripts/test_fetch_portugal.py
 
       - name: Fetch & update Portugal CSVs (all variants)
         run: python scripts/fetch_portugal.py
