@@ -1,7 +1,26 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "window_days": 60,
  "entries": [
+  {
+   "date": "2027-01-01",
+   "time": "2027-01-01T11:02:36Z",
+   "type": "data",
+   "kind": "data",
+   "country": "Portugal",
+   "flag": "🇵🇹",
+   "slug": "portugal",
+   "headline": "Dec 2027 data",
+   "detail": "Cars, Vans, Trucks, Buses · history back to Jan 2027",
+   "variants": [
+    "Whole",
+    "Vans",
+    "HDV",
+    "Buses"
+   ],
+   "source": "ACAP (motordata.pt)",
+   "commit": "c68632381b93"
+  },
   {
    "date": "2026-12-30",
    "time": "2026-12-30T10:56:18Z",
@@ -1062,20 +1081,6 @@
    "country": "Denmark",
    "flag": "🇩🇰",
    "slug": "denmark",
-   "headline": "Figures revised",
-   "detail": "1 period",
-   "variants": [],
-   "source": "",
-   "commit": "46cd949f10e0"
-  },
-  {
-   "date": "2026-12-21",
-   "time": "2026-12-21T18:15:23Z",
-   "type": "data",
-   "kind": "revised",
-   "country": "Finland",
-   "flag": "🇫🇮",
-   "slug": "finland",
    "headline": "Figures revised",
    "detail": "1 period",
    "variants": [],
