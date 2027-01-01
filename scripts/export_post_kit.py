@@ -15,6 +15,14 @@ For one country it writes, into DIR:
                           rank figures behind the box plots, so a thread's
                           text can quote the same numbers the images print
 
+With --variant (a vehicle class: HDV, Buses, 3-Wheelers, Vans, ...) it writes
+only that segment's A4 brief, compared with the countries holding the same
+vehicle class:
+
+    python3 scripts/export_post_kit.py thailand --variant Buses --out DIR
+
+    <slug>-<variant>_brief_a4.png, _brief.pdf, _kit.json
+
 Everything is built from the repo's data, the same way `build_source_pages.py`
 builds the brief, so it never depends on which pages happen to be committed.
 Each page is drawn once in headless Chrome. Nothing is kept in the repo: the
@@ -139,6 +147,78 @@ def build_ctx(slug: str) -> tuple[dict, dict]:
                 "peer_years_80": peer_years_80}
 
 
+def export_segment(args) -> int:
+    """The A4 brief of one vehicle class (buses, trucks, ...) plus its facts."""
+    entries, problems = bsp.collect_entries()
+    if problems:
+        raise SystemExit("front-matter problems: " + "; ".join(problems[:3]))
+    params = bsp.load_params()
+    fm = next((f for f, _ in entries if f.get("slug") == args.slug), None)
+    if fm is None:
+        raise SystemExit(f"unknown slug {args.slug!r}")
+    fm = bsp.apply_group_defaults(fm)
+    variant = args.variant
+    have = bsp.segment_variants(fm)
+    if variant not in have:
+        raise SystemExit(f"{args.slug}: no segment brief for {variant!r} "
+                         f"(have: {', '.join(have) or 'none'})")
+    country = fm["country"]
+    peers = bsp.segment_peers(entries, params, variant)
+    years_50 = bsp.segment_peers(entries, params, variant, 0.5)
+    years_80 = bsp.segment_peers(entries, params, variant, 0.8)
+    seg = bsp.segment_slug(fm["slug"], variant)
+    chrome = args.chrome or find_chrome()
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    FLYER_DIR.mkdir(parents=True, exist_ok=True)
+    html = FLYER_DIR / f".kit_{seg}_brief.html"
+    try:
+        html.write_text(bsp.build_segment_page(
+            fm, variant, params, peers, years_50, years_80,
+            qr_slug=fm["slug"] if args.qr_car_brief else None), encoding="utf-8")
+        pdf = out / f"{seg}_brief.pdf"
+        print_pdf(chrome, html, pdf)
+        png = out / f"{seg}_brief_a4.png"
+        pdf_to_png(pdf, png)
+    finally:
+        html.unlink(missing_ok=True)
+    print(f"  brief   A4 -> {png.name} ({png.stat().st_size // 1024} KB), {pdf.name}")
+
+    rows = mc.series_rows(bsp.variant_file(fm, variant), variant)
+    ttm = mc.ttm_window(rows) or {}
+    state = mc.model_state(params.get((country, variant)), mc.load_bands(country, variant))
+    rank = {}
+    if ttm.get("share") is not None and peers:
+        rank["share"] = {"kind": "share", "own": ttm["share"], "own_text": mc.share(ttm["share"]),
+                         "n": len(peers),
+                         "rank": flyer._rank_of(ttm["share"], [v for _, v in peers], True)}
+    for key, level, years in (("year50", 0.5, years_50), ("year80", 0.8, years_80)):
+        own = flyer.year_at(state, level)
+        if own is not None and years:
+            rank[key] = {"kind": "year", "own": own, "own_text": mc.year_text(own),
+                         "n": len(years),
+                         "rank": flyer._rank_of(own, [v for _, v in years], False)}
+    for r in rank.values():
+        r["rank_text"] = f"{flyer.ordinal(r['rank'])} of {r['n']}"
+    last = rows[-1]["period"] if rows else None
+    kit = {
+        "slug": seg, "country": country, "variant": variant,
+        "data_through": last,
+        "data_through_label": mc.period_label(last, long=True) if last else None,
+        "ttm_share": ttm.get("share"), "ttm_bev": ttm.get("bev"), "ttm_total": ttm.get("total"),
+        "ttm_share_text": mc.share(ttm["share"]) if ttm.get("share") is not None else None,
+        "files": {"brief": png.name, "brief_pdf": pdf.name},
+        "rank": rank,
+        "brief_url": f"{mc.SITE}/sources/flyer/{seg}.html",
+        "qr_url": f"{mc.SITE}/sources/flyer/{fm['slug'] if args.qr_car_brief else seg}.html",
+        "generated": mc.generated_line(last) if last else None,
+    }
+    (out / f"{seg}_kit.json").write_text(json.dumps(kit, indent=2, ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    print(f"✓ {seg}: brief + kit.json -> {out}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -149,7 +229,14 @@ def main() -> int:
     ap.add_argument("--chrome", default=None)
     ap.add_argument("--weak-curve", action="store_true",
                     help="draw the dashed preliminary fit on the social card and brief when the fit is not stable")
+    ap.add_argument("--variant", help="vehicle class (HDV, Buses, 3-Wheelers, Vans, ...): "
+                                      "export only its segment brief")
+    ap.add_argument("--qr-car-brief", action="store_true",
+                    help="with --variant: QR code to the country's car brief "
+                         "(for a segment brief whose page is not published yet)")
     args = ap.parse_args()
+    if args.variant:
+        return export_segment(args)
 
     fm, shared = build_ctx(args.slug)
     if fm.get("region"):

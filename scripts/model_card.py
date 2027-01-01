@@ -171,8 +171,8 @@ def flag_img(slug: str = "", country: str = "", cls: str = "fl-flag",
     return f'<img class="{esc(cls)}" src="{esc(src)}" alt="{esc(alt)}">'
 
 
-def load_bands(country: str) -> dict | None:
-    path = REPO / "bands" / f"{band_slug(country)}.json"
+def load_bands(country: str, variant: str = "Whole") -> dict | None:
+    path = REPO / "bands" / f"{band_slug(country, variant)}.json"
     if not path.is_file():
         return None
     try:
