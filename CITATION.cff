@@ -7,9 +7,9 @@ message: >-
   are not covered by either licence; they remain under the terms of their
   original sources.
 title: BEV Trajectory Gallery
-version: v2026-11
-date-released: 2026-11-30
-url: https://github.com/LeRaffl/LeRaffl-Gallery/releases/tag/v2026-11
+version: v2026-12
+date-released: 2027-01-01
+url: https://github.com/LeRaffl/LeRaffl-Gallery/releases/tag/v2026-12
 repository-code: https://github.com/LeRaffl/LeRaffl-Gallery
 authors:
   - family-names: Wellmann
