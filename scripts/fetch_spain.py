@@ -291,7 +291,23 @@ class NotPublished(RuntimeError):
     """All URL candidates 404ed — month not (or no longer) available."""
 
 
+class NotAZip(NotPublished):
+    """HTTP 200, but a web page instead of the zip: DGT's site is down for
+    maintenance and says so with a 200 for every URL (2027-01-01). Says
+    nothing about whether the file exists."""
+
+
 # ── download & parse ───────────────────────────────────────────────────────
+
+def is_zip(r: requests.Response) -> bool:
+    return r.status_code == 200 and r.content[:2] == b"PK"
+
+
+def describe(r: requests.Response) -> str:
+    """One log line on an unexpected answer, so the run log shows the cause."""
+    return (f"HTTP {r.status_code}, {r.headers.get('Content-Type', '?')}, "
+            f"{len(r.content):,} bytes, starts {r.content[:80]!r}")
+
 
 def make_session() -> requests.Session:
     s = http_retry.mount(requests.Session())
@@ -304,20 +320,26 @@ def make_session() -> requests.Session:
 
 
 def download_month(session: requests.Session, period: str) -> tuple[bytes, str]:
-    """Return (txt_bytes, zip_url) for YYYY-MM, or raise NotPublished."""
+    """Return (txt_bytes, zip_url) for YYYY-MM, or raise NotPublished
+    (NotAZip if a URL answered 200 with something other than a zip)."""
     y, m = period.split("-")
     last_status = "?"
+    not_a_zip = None
     for tpl in ZIP_URL_CANDIDATES:
         url = tpl.format(y=y, m=m, m_nopad=str(int(m)), ym=y + m)
         r = session.get(url, timeout=180)
         last_status = str(r.status_code)
-        if r.status_code == 200 and len(r.content) > 1024:
+        if is_zip(r):
             with zipfile.ZipFile(io.BytesIO(r.content)) as z:
                 txt_names = [n for n in z.namelist()
                              if n.lower().endswith(".txt")]
                 if not txt_names:
                     raise RuntimeError(f"{period}: no .txt inside {url}")
                 return z.read(txt_names[0]), url
+        if r.status_code == 200:
+            not_a_zip = f"{period}: {url} is not a zip ({describe(r)})"
+    if not_a_zip:
+        raise NotAZip(not_a_zip)
     raise NotPublished(f"{period}: no candidate URL worked "
                        f"(last HTTP {last_status})")
 
@@ -383,13 +405,15 @@ def download_daily_month(session: requests.Session,
         day = date(y, m, d)
         url = DAILY_URL_TPL.format(y=y, m_nopad=m, ymd=day.strftime("%Y%m%d"))
         r = session.get(url, timeout=180)
-        if r.status_code == 200 and r.content[:2] == b"PK":
+        if is_zip(r):
             with zipfile.ZipFile(io.BytesIO(r.content)) as z:
                 names = [n for n in z.namelist() if n.lower().endswith(".txt")]
                 if not names:
                     raise RuntimeError(f"{period}: no .txt inside {url}")
                 parts.append(strip_banner(z.read(names[0])))
             have.append(day)
+        elif r.status_code == 200:
+            raise NotAZip(f"{period}: {url} is not a zip ({describe(r)})")
         elif r.status_code == 404:
             if day in required:
                 missing.append(day)
@@ -745,9 +769,15 @@ def main() -> int:
             counts = aggregate(txt, period, variants)
         except NotPublished as e:
             if backfill and period != newest:
+                if isinstance(e, NotAZip):
+                    raise       # an outage must not cut the history short
                 print(f"  {e} — stopping the walk here.")
                 stopped_at = period
                 break
+            if isinstance(e, NotAZip):
+                print(f"::warning::DGT site unavailable, will retry on the "
+                      f"next scheduled run — {e}")
+                continue
             print(f"{e} — will retry on the next scheduled run.")
             if args.no_daily:
                 continue
@@ -755,6 +785,8 @@ def main() -> int:
                 txt, url = download_daily_month(session, period)
                 counts = aggregate(txt, period, variants)
             except NotPublished as e2:
+                if isinstance(e2, NotAZip):
+                    print(f"::warning::DGT site unavailable — {e2}")
                 print(f"{e2} — no provisional row this run.")
                 continue
             except (RuntimeError, requests.RequestException,
