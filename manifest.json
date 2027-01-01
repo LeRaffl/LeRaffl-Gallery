@@ -1,6 +1,76 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "images": [
+    {
+      "country": "Portugal",
+      "type": "ICE_BEV",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_ICE_BEV_20270101.png",
+      "url": "images/2026-12/portugal_ICE_BEV_20270101.png",
+      "alt": "Portugal ICE-BEV-Hybrid trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "share",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_20270101.png",
+      "url": "images/2026-12/portugal_20270101.png",
+      "alt": "Portugal BEV trajectory",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "time",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_time_20270101.png",
+      "url": "images/2026-12/portugal_time_20270101.png",
+      "alt": "Portugal Transition time curve",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal",
+      "type": "ttm_shares",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_ttm_shares_20270101.png",
+      "url": "images/2026-12/portugal_ttm_shares_20270101.png",
+      "alt": "Portugal TTM market split graph",
+      "country_slug": "portugal"
+    },
+    {
+      "country": "Portugal (HDV)",
+      "type": "ICE_BEV",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_hdv_ICE_BEV_20270101.png",
+      "url": "images/2026-12/portugal_hdv_ICE_BEV_20270101.png",
+      "alt": "Portugal (HDV) ICE-BEV-Hybrid trajectory",
+      "country_slug": "portugal_hdv"
+    },
+    {
+      "country": "Portugal (HDV)",
+      "type": "share",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_hdv_20270101.png",
+      "url": "images/2026-12/portugal_hdv_20270101.png",
+      "alt": "Portugal (HDV) BEV trajectory",
+      "country_slug": "portugal_hdv"
+    },
+    {
+      "country": "Portugal (HDV)",
+      "type": "time",
+      "period": "2026-12",
+      "date": "2027-01-01",
+      "filename": "portugal_hdv_time_20270101.png",
+      "url": "images/2026-12/portugal_hdv_time_20270101.png",
+      "alt": "Portugal (HDV) Transition time curve",
+      "country_slug": "portugal_hdv"
+    },
     {
       "country": "Hong Kong",
       "type": "ICE_BEV",
