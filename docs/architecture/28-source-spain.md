@@ -326,6 +326,13 @@ while the month is provisional. `market/spain_top.json` (and
 that replacement commit is the monthly measure of how far the daily sum was
 off. `--no-daily` disables the fallback.
 
+**Site maintenance.** On 2027-01-01 dgt.es was down for planned maintenance
+and answered *every* file URL, existing ones included, with HTTP 200 and a
+notice page; the run crashed on it. An answer that is not a zip now means
+"site unavailable": the run warns, writes nothing and the next scheduled run
+tries again. In a backfill it still fails the run for an older month, so an
+outage cannot cut the history short.
+
 ## 4. Consistency check — results (runs #3–#7, months 2026-01/02/03/05)
 
 "Was auch immer wir ziehen, es müsste mit ACEA konsistent sein." The probe

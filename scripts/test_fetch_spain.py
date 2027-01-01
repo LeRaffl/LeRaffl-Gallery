@@ -47,6 +47,7 @@ def _zip(txt: str) -> bytes:
 class _Resp:
     def __init__(self, status, content=b""):
         self.status_code, self.content = status, content
+        self.headers = {}
 
 
 class _Session:
@@ -122,6 +123,30 @@ def test_download_daily_month_incomplete():
         raise AssertionError("a missing weekday file must raise NotPublished")
     except fs.NotPublished as e:
         assert "2026-09-30" in str(e)
+
+
+class _DownSession(_Session):
+    """Like _Session, but what is missing answers 200 with a web page, as
+    DGT does for every URL during site maintenance."""
+    def get(self, url, timeout=None):
+        r = super().get(url, timeout)
+        return _Resp(200, b"<html>" + b"x" * 5000) if r.status_code == 404 else r
+
+
+def test_maintenance_page():
+    down = _DownSession({})
+    for download in (fs.download_month, fs.download_daily_month):
+        try:
+            download(down, "2026-12")
+            raise AssertionError("a web page must raise NotAZip")
+        except fs.NotAZip as e:
+            assert "<html>" in str(e)
+    # site going down halfway through the daily files: no partial month
+    try:
+        fs.download_daily_month(_DownSession(_september(drop="20260930")), "2026-09")
+        raise AssertionError("a web page must raise NotAZip")
+    except fs.NotAZip:
+        pass
 
 
 def _counts(bev):
