@@ -323,6 +323,8 @@ Playwright + Muaji-differencing pipeline therefore works on any listed year.
    so only the report ID and page slug are needed.
 4. Add the `{year: (report_id, page_slug)}` entry to `YEAR_REPORTS` in
    `scripts/fetch_albania.py`.
+   Until February the default year is still the old one, so December is fetched
+   first; from February a missing entry fails the run.
 5. Dispatch the workflow with `year_from=<new_year>` to bootstrap the new year.
 
 ## 8. Upsert, per-variant CSVs & idempotence

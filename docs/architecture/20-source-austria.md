@@ -450,7 +450,7 @@ GitHub → Actions → "Fetch Austria data" → Run workflow:
 |---|---|
 | Branch | `master` (for production) |
 | variant | `whole` / `hdv` / `vans` / `used` / `all` |
-| year | leave blank for current year; set e.g. `2024` to re-fetch a specific year |
+| year | leave blank for the year of the previous month (in January: last year); set e.g. `2024` to re-fetch a specific year |
 | force | check to skip the "already current" early-exit |
 
 ### Verifying the relay is reachable by hand

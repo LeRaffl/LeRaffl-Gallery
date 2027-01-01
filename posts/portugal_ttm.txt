@@ -1,10 +1,7 @@
 🇵🇹 Portugal - TTM Market Split
 
-Dec25–Nov26  vs  Jan27–Dec27
-+1.4pp  BEV   (31.0% → 32.3%)
-−0.2pp  PHEV  (15.0% → 14.8%)
-−0.0pp  HEV   (24.3% → 24.2%)
-−1.2pp  ICE   (29.8% → 28.6%)
-
-PHEV peaked at 15.9% in 2026-07 (declining for 16 months).
-HEV peaked at 25.6% in 2027-02 (declining for 10 months).
+Dec24–Nov25  vs  Dec25–Nov26
++7.9pp  BEV   (23.1% → 31.0%)
+−0.0pp  PHEV  (15.0% → 15.0%)
++2.1pp  HEV   (22.2% → 24.3%)
+−9.9pp  ICE   (39.7% → 29.8%)

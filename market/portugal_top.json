@@ -3,10 +3,10 @@
  "country": "Portugal",
  "variant": "Whole",
  "source": "ACAP (motordata)",
- "as_of": "2027-12",
+ "as_of": "2026-12",
  "window": {
-  "from": "2027-01",
-  "to": "2027-12",
+  "from": "2026-01",
+  "to": "2026-12",
   "months": 12
  },
  "total_registrations": 245755,
@@ -300,7 +300,7 @@
  },
  "months": [
   {
-   "period": "2027-12",
+   "period": "2026-12",
    "total_registrations": 21825,
    "classes": {
     "BEV": {
@@ -584,6 +584,1056 @@
        "brand": "NISSAN",
        "units": 20,
        "share_of_class": 0.0309
+      }
+     ],
+     "models": []
+    }
+   }
+  },
+  {
+   "period": "2026-11",
+   "total_registrations": 16709,
+   "classes": {
+    "BEV": {
+     "units": 7545,
+     "share_of_market": 0.45155,
+     "brands": [
+      {
+       "brand": "TESLA",
+       "units": 1140,
+       "share_of_class": 0.1511
+      },
+      {
+       "brand": "BMW",
+       "units": 756,
+       "share_of_class": 0.1002
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 590,
+       "share_of_class": 0.0782
+      },
+      {
+       "brand": "VOLVO",
+       "units": 403,
+       "share_of_class": 0.0534
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 378,
+       "share_of_class": 0.0501
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "units": 351,
+       "share_of_class": 0.0465
+      },
+      {
+       "brand": "MG",
+       "units": 270,
+       "share_of_class": 0.0358
+      },
+      {
+       "brand": "CITROEN",
+       "units": 257,
+       "share_of_class": 0.0341
+      },
+      {
+       "brand": "CUPRA",
+       "units": 245,
+       "share_of_class": 0.0325
+      },
+      {
+       "brand": "KIA",
+       "units": 236,
+       "share_of_class": 0.0313
+      }
+     ],
+     "models": []
+    },
+    "PHEV": {
+     "units": 2586,
+     "share_of_market": 0.15477,
+     "brands": [
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 393,
+       "share_of_class": 0.152
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 345,
+       "share_of_class": 0.1334
+      },
+      {
+       "brand": "BMW",
+       "units": 266,
+       "share_of_class": 0.1029
+      },
+      {
+       "brand": "AUDI",
+       "units": 241,
+       "share_of_class": 0.0932
+      },
+      {
+       "brand": "CUPRA",
+       "units": 207,
+       "share_of_class": 0.08
+      },
+      {
+       "brand": "BYD",
+       "units": 171,
+       "share_of_class": 0.0661
+      },
+      {
+       "brand": "SEAT",
+       "units": 118,
+       "share_of_class": 0.0456
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 107,
+       "share_of_class": 0.0414
+      },
+      {
+       "brand": "VOLVO",
+       "units": 86,
+       "share_of_class": 0.0333
+      },
+      {
+       "brand": "MG",
+       "units": 85,
+       "share_of_class": 0.0329
+      }
+     ],
+     "models": []
+    },
+    "HEV": {
+     "units": 2988,
+     "share_of_market": 0.17883,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 725,
+       "share_of_class": 0.2426
+      },
+      {
+       "brand": "MG",
+       "units": 405,
+       "share_of_class": 0.1355
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 208,
+       "share_of_class": 0.0696
+      },
+      {
+       "brand": "CITROEN",
+       "units": 193,
+       "share_of_class": 0.0646
+      },
+      {
+       "brand": "FORD",
+       "units": 165,
+       "share_of_class": 0.0552
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 140,
+       "share_of_class": 0.0469
+      },
+      {
+       "brand": "FIAT",
+       "units": 123,
+       "share_of_class": 0.0412
+      },
+      {
+       "brand": "NISSAN",
+       "units": 119,
+       "share_of_class": 0.0398
+      },
+      {
+       "brand": "OPEL",
+       "units": 107,
+       "share_of_class": 0.0358
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 103,
+       "share_of_class": 0.0345
+      }
+     ],
+     "models": []
+    },
+    "PETROL": {
+     "units": 1477,
+     "share_of_market": 0.0884,
+     "brands": [
+      {
+       "brand": "SKODA",
+       "units": 206,
+       "share_of_class": 0.1395
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 175,
+       "share_of_class": 0.1185
+      },
+      {
+       "brand": "NISSAN",
+       "units": 151,
+       "share_of_class": 0.1022
+      },
+      {
+       "brand": "SEAT",
+       "units": 151,
+       "share_of_class": 0.1022
+      },
+      {
+       "brand": "KIA",
+       "units": 111,
+       "share_of_class": 0.0752
+      },
+      {
+       "brand": "RENAULT",
+       "units": 110,
+       "share_of_class": 0.0745
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 94,
+       "share_of_class": 0.0636
+      },
+      {
+       "brand": "DACIA",
+       "units": 86,
+       "share_of_class": 0.0582
+      },
+      {
+       "brand": "CITROEN",
+       "units": 71,
+       "share_of_class": 0.0481
+      },
+      {
+       "brand": "OPEL",
+       "units": 59,
+       "share_of_class": 0.0399
+      }
+     ],
+     "models": []
+    },
+    "DIESEL": {
+     "units": 442,
+     "share_of_market": 0.02645,
+     "brands": [
+      {
+       "brand": "SKODA",
+       "units": 71,
+       "share_of_class": 0.1606
+      },
+      {
+       "brand": "SEAT",
+       "units": 64,
+       "share_of_class": 0.1448
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 60,
+       "share_of_class": 0.1357
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 45,
+       "share_of_class": 0.1018
+      },
+      {
+       "brand": "OPEL",
+       "units": 30,
+       "share_of_class": 0.0679
+      },
+      {
+       "brand": "CUPRA",
+       "units": 27,
+       "share_of_class": 0.0611
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 27,
+       "share_of_class": 0.0611
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 26,
+       "share_of_class": 0.0588
+      },
+      {
+       "brand": "BMW",
+       "units": 20,
+       "share_of_class": 0.0452
+      },
+      {
+       "brand": "FORD",
+       "units": 18,
+       "share_of_class": 0.0407
+      }
+     ],
+     "models": []
+    }
+   }
+  },
+  {
+   "period": "2026-10",
+   "total_registrations": 14611,
+   "classes": {
+    "BEV": {
+     "units": 6775,
+     "share_of_market": 0.46369,
+     "brands": [
+      {
+       "brand": "BMW",
+       "units": 623,
+       "share_of_class": 0.092
+      },
+      {
+       "brand": "VOLVO",
+       "units": 524,
+       "share_of_class": 0.0773
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 477,
+       "share_of_class": 0.0704
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "units": 394,
+       "share_of_class": 0.0582
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 384,
+       "share_of_class": 0.0567
+      },
+      {
+       "brand": "BYD",
+       "units": 374,
+       "share_of_class": 0.0552
+      },
+      {
+       "brand": "TESLA",
+       "units": 332,
+       "share_of_class": 0.049
+      },
+      {
+       "brand": "CUPRA",
+       "units": 293,
+       "share_of_class": 0.0432
+      },
+      {
+       "brand": "RENAULT",
+       "units": 285,
+       "share_of_class": 0.0421
+      },
+      {
+       "brand": "KIA",
+       "units": 234,
+       "share_of_class": 0.0345
+      }
+     ],
+     "models": []
+    },
+    "PHEV": {
+     "units": 2424,
+     "share_of_market": 0.1659,
+     "brands": [
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 397,
+       "share_of_class": 0.1638
+      },
+      {
+       "brand": "BMW",
+       "units": 330,
+       "share_of_class": 0.1361
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 261,
+       "share_of_class": 0.1077
+      },
+      {
+       "brand": "AUDI",
+       "units": 185,
+       "share_of_class": 0.0763
+      },
+      {
+       "brand": "BYD",
+       "units": 160,
+       "share_of_class": 0.066
+      },
+      {
+       "brand": "JAECOO",
+       "units": 129,
+       "share_of_class": 0.0532
+      },
+      {
+       "brand": "CUPRA",
+       "units": 105,
+       "share_of_class": 0.0433
+      },
+      {
+       "brand": "MG",
+       "units": 85,
+       "share_of_class": 0.0351
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 83,
+       "share_of_class": 0.0342
+      },
+      {
+       "brand": "SKODA",
+       "units": 73,
+       "share_of_class": 0.0301
+      }
+     ],
+     "models": []
+    },
+    "HEV": {
+     "units": 2282,
+     "share_of_market": 0.15618,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 501,
+       "share_of_class": 0.2195
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 243,
+       "share_of_class": 0.1065
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 152,
+       "share_of_class": 0.0666
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 132,
+       "share_of_class": 0.0578
+      },
+      {
+       "brand": "CITROEN",
+       "units": 129,
+       "share_of_class": 0.0565
+      },
+      {
+       "brand": "NISSAN",
+       "units": 126,
+       "share_of_class": 0.0552
+      },
+      {
+       "brand": "RENAULT",
+       "units": 119,
+       "share_of_class": 0.0521
+      },
+      {
+       "brand": "FIAT",
+       "units": 110,
+       "share_of_class": 0.0482
+      },
+      {
+       "brand": "FORD",
+       "units": 98,
+       "share_of_class": 0.0429
+      },
+      {
+       "brand": "OMODA",
+       "units": 82,
+       "share_of_class": 0.0359
+      }
+     ],
+     "models": []
+    },
+    "PETROL": {
+     "units": 1429,
+     "share_of_market": 0.0978,
+     "brands": [
+      {
+       "brand": "KIA",
+       "units": 175,
+       "share_of_class": 0.1225
+      },
+      {
+       "brand": "SKODA",
+       "units": 171,
+       "share_of_class": 0.1197
+      },
+      {
+       "brand": "SEAT",
+       "units": 168,
+       "share_of_class": 0.1176
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 114,
+       "share_of_class": 0.0798
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 109,
+       "share_of_class": 0.0763
+      },
+      {
+       "brand": "NISSAN",
+       "units": 108,
+       "share_of_class": 0.0756
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 108,
+       "share_of_class": 0.0756
+      },
+      {
+       "brand": "RENAULT",
+       "units": 97,
+       "share_of_class": 0.0679
+      },
+      {
+       "brand": "CITROEN",
+       "units": 86,
+       "share_of_class": 0.0602
+      },
+      {
+       "brand": "OPEL",
+       "units": 83,
+       "share_of_class": 0.0581
+      }
+     ],
+     "models": []
+    },
+    "DIESEL": {
+     "units": 443,
+     "share_of_market": 0.03032,
+     "brands": [
+      {
+       "brand": "SKODA",
+       "units": 82,
+       "share_of_class": 0.1851
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 77,
+       "share_of_class": 0.1738
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 66,
+       "share_of_class": 0.149
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 33,
+       "share_of_class": 0.0745
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 29,
+       "share_of_class": 0.0655
+      },
+      {
+       "brand": "BMW",
+       "units": 28,
+       "share_of_class": 0.0632
+      },
+      {
+       "brand": "RENAULT",
+       "units": 25,
+       "share_of_class": 0.0564
+      },
+      {
+       "brand": "SEAT",
+       "units": 25,
+       "share_of_class": 0.0564
+      },
+      {
+       "brand": "FORD",
+       "units": 14,
+       "share_of_class": 0.0316
+      },
+      {
+       "brand": "CITROEN",
+       "units": 12,
+       "share_of_class": 0.0271
+      }
+     ],
+     "models": []
+    }
+   }
+  },
+  {
+   "period": "2026-09",
+   "total_registrations": 19589,
+   "classes": {
+    "BEV": {
+     "units": 9338,
+     "share_of_market": 0.4767,
+     "brands": [
+      {
+       "brand": "TESLA",
+       "units": 2749,
+       "share_of_class": 0.2944
+      },
+      {
+       "brand": "BMW",
+       "units": 620,
+       "share_of_class": 0.0664
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 578,
+       "share_of_class": 0.0619
+      },
+      {
+       "brand": "VOLVO",
+       "units": 432,
+       "share_of_class": 0.0463
+      },
+      {
+       "brand": "BYD",
+       "units": 425,
+       "share_of_class": 0.0455
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 323,
+       "share_of_class": 0.0346
+      },
+      {
+       "brand": "RENAULT",
+       "units": 288,
+       "share_of_class": 0.0308
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "units": 268,
+       "share_of_class": 0.0287
+      },
+      {
+       "brand": "KIA",
+       "units": 249,
+       "share_of_class": 0.0267
+      },
+      {
+       "brand": "XPENG",
+       "units": 241,
+       "share_of_class": 0.0258
+      }
+     ],
+     "models": []
+    },
+    "PHEV": {
+     "units": 3022,
+     "share_of_market": 0.15427,
+     "brands": [
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 629,
+       "share_of_class": 0.2081
+      },
+      {
+       "brand": "BMW",
+       "units": 425,
+       "share_of_class": 0.1406
+      },
+      {
+       "brand": "CUPRA",
+       "units": 280,
+       "share_of_class": 0.0927
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 268,
+       "share_of_class": 0.0887
+      },
+      {
+       "brand": "AUDI",
+       "units": 236,
+       "share_of_class": 0.0781
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 128,
+       "share_of_class": 0.0424
+      },
+      {
+       "brand": "BYD",
+       "units": 114,
+       "share_of_class": 0.0377
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 99,
+       "share_of_class": 0.0328
+      },
+      {
+       "brand": "MG",
+       "units": 92,
+       "share_of_class": 0.0304
+      },
+      {
+       "brand": "SEAT",
+       "units": 78,
+       "share_of_class": 0.0258
+      }
+     ],
+     "models": []
+    },
+    "HEV": {
+     "units": 3446,
+     "share_of_market": 0.17592,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 663,
+       "share_of_class": 0.1924
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 549,
+       "share_of_class": 0.1593
+      },
+      {
+       "brand": "OMODA",
+       "units": 223,
+       "share_of_class": 0.0647
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 213,
+       "share_of_class": 0.0618
+      },
+      {
+       "brand": "CITROEN",
+       "units": 193,
+       "share_of_class": 0.056
+      },
+      {
+       "brand": "FORD",
+       "units": 165,
+       "share_of_class": 0.0479
+      },
+      {
+       "brand": "RENAULT",
+       "units": 151,
+       "share_of_class": 0.0438
+      },
+      {
+       "brand": "DACIA",
+       "units": 142,
+       "share_of_class": 0.0412
+      },
+      {
+       "brand": "FIAT",
+       "units": 137,
+       "share_of_class": 0.0398
+      },
+      {
+       "brand": "OPEL",
+       "units": 136,
+       "share_of_class": 0.0395
+      }
+     ],
+     "models": []
+    },
+    "PETROL": {
+     "units": 2004,
+     "share_of_market": 0.1023,
+     "brands": [
+      {
+       "brand": "SEAT",
+       "units": 349,
+       "share_of_class": 0.1742
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 251,
+       "share_of_class": 0.1252
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 219,
+       "share_of_class": 0.1093
+      },
+      {
+       "brand": "CITROEN",
+       "units": 203,
+       "share_of_class": 0.1013
+      },
+      {
+       "brand": "KIA",
+       "units": 189,
+       "share_of_class": 0.0943
+      },
+      {
+       "brand": "HYUNDAI",
+       "units": 127,
+       "share_of_class": 0.0634
+      },
+      {
+       "brand": "NISSAN",
+       "units": 125,
+       "share_of_class": 0.0624
+      },
+      {
+       "brand": "RENAULT",
+       "units": 95,
+       "share_of_class": 0.0474
+      },
+      {
+       "brand": "SKODA",
+       "units": 88,
+       "share_of_class": 0.0439
+      },
+      {
+       "brand": "DACIA",
+       "units": 64,
+       "share_of_class": 0.0319
+      }
+     ],
+     "models": []
+    },
+    "DIESEL": {
+     "units": 530,
+     "share_of_market": 0.02706,
+     "brands": [
+      {
+       "brand": "PEUGEOT",
+       "units": 78,
+       "share_of_class": 0.1472
+      },
+      {
+       "brand": "SKODA",
+       "units": 77,
+       "share_of_class": 0.1453
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 72,
+       "share_of_class": 0.1358
+      },
+      {
+       "brand": "SEAT",
+       "units": 72,
+       "share_of_class": 0.1358
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 71,
+       "share_of_class": 0.134
+      },
+      {
+       "brand": "BMW",
+       "units": 27,
+       "share_of_class": 0.0509
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 25,
+       "share_of_class": 0.0472
+      },
+      {
+       "brand": "RENAULT",
+       "units": 19,
+       "share_of_class": 0.0358
+      },
+      {
+       "brand": "FORD",
+       "units": 12,
+       "share_of_class": 0.0226
+      },
+      {
+       "brand": "AUDI",
+       "units": 11,
+       "share_of_class": 0.0208
+      }
+     ],
+     "models": []
+    }
+   }
+  },
+  {
+   "period": "2026-08",
+   "total_registrations": 14086,
+   "classes": {
+    "BEV": {
+     "units": 5079,
+     "share_of_market": 0.36057,
+     "brands": [
+      {
+       "brand": "BMW",
+       "units": 627,
+       "share_of_class": 0.1234
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 556,
+       "share_of_class": 0.1095
+      },
+      {
+       "brand": "BYD",
+       "units": 367,
+       "share_of_class": 0.0723
+      },
+      {
+       "brand": "VOLVO",
+       "units": 238,
+       "share_of_class": 0.0469
+      },
+      {
+       "brand": "MG",
+       "units": 234,
+       "share_of_class": 0.0461
+      },
+      {
+       "brand": "CITROEN",
+       "units": 229,
+       "share_of_class": 0.0451
+      },
+      {
+       "brand": "LEAPMOTOR",
+       "units": 218,
+       "share_of_class": 0.0429
+      },
+      {
+       "brand": "XPENG",
+       "units": 201,
+       "share_of_class": 0.0396
+      },
+      {
+       "brand": "KIA",
+       "units": 191,
+       "share_of_class": 0.0376
+      },
+      {
+       "brand": "RENAULT",
+       "units": 176,
+       "share_of_class": 0.0347
+      }
+     ],
+     "models": []
+    },
+    "PHEV": {
+     "units": 2465,
+     "share_of_market": 0.175,
+     "brands": [
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 471,
+       "share_of_class": 0.1911
+      },
+      {
+       "brand": "BMW",
+       "units": 380,
+       "share_of_class": 0.1542
+      },
+      {
+       "brand": "VOLKSWAGEN",
+       "units": 271,
+       "share_of_class": 0.1099
+      },
+      {
+       "brand": "CUPRA",
+       "units": 251,
+       "share_of_class": 0.1018
+      },
+      {
+       "brand": "AUDI",
+       "units": 157,
+       "share_of_class": 0.0637
+      },
+      {
+       "brand": "BYD",
+       "units": 107,
+       "share_of_class": 0.0434
+      },
+      {
+       "brand": "MG",
+       "units": 94,
+       "share_of_class": 0.0381
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 82,
+       "share_of_class": 0.0333
+      },
+      {
+       "brand": "SKODA",
+       "units": 74,
+       "share_of_class": 0.03
+      },
+      {
+       "brand": "TOYOTA",
+       "units": 71,
+       "share_of_class": 0.0288
+      }
+     ],
+     "models": []
+    },
+    "HEV": {
+     "units": 2847,
+     "share_of_market": 0.20212,
+     "brands": [
+      {
+       "brand": "TOYOTA",
+       "units": 716,
+       "share_of_class": 0.2515
+      },
+      {
+       "brand": "PEUGEOT",
+       "units": 347,
+       "share_of_class": 0.1219
+      },
+      {
+       "brand": "CITROEN",
+       "units": 214,
+       "share_of_class": 0.0752
+      },
+      {
+       "brand": "FIAT",
+       "units": 206,
+       "share_of_class": 0.0724
+      },
+      {
+       "brand": "MERCEDES-BENZ",
+       "units": 169,
+       "share_of_class": 0.0594
+      },
+      {
+       "brand": "OPEL",
+       "units": 124,
+       "share_of_class": 0.0436
+      },
+      {
+       "brand": "JEEP",
+       "units": 104,
+       "share_of_class": 0.0365
+      },
+      {
+       "brand": "RENAULT",
+       "units": 102,
+       "share_of_class": 0.0358
+      },
+      {
+       "brand": "NISSAN",
+       "units": 101,
+       "share_of_class": 0.0355
+      },
+      {
+       "brand": "OMODA",
+       "units": 95,
+       "share_of_class": 0.0334
       }
      ],
      "models": []

@@ -14,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       year_from:
-        description: 'First year to fetch (default: current year). Use 2019-2025 for backfill.'
+        description: 'First year to fetch (default: year of the previous month). Use 2019-2025 for backfill.'
         required: false
       year_to:
-        description: 'Last year to fetch (default: current year). Set same as year_from for one year.'
+        description: 'Last year to fetch (default: year of the previous month). Set same as year_from for one year.'
         required: false
       variants:
         description: 'Comma-separated variants to WRITE (default: all). For backfill use HDV,Buses,2-Wheelers to leave Whole untouched.'

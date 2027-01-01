@@ -12,7 +12,9 @@ For each data/*.csv that is new or modified it fails (exit 1) when
   * it has fewer data rows than at HEAD (a fetcher only appends or rewrites
     rows; a row that vanishes is a parse that came back short), or
   * a row it added or changed carries no value at all — every column after
-    period,time_interval,variant,source (bar notes) blank.
+    period,time_interval,variant,source (bar notes) blank, or
+  * a monthly row it added or changed lies in a month that has not begun yet
+    (Portugal, 2027-01-01: the source still served 2026, stamped as 2027).
 
 The fetchers already refuse most bad payloads themselves; this is the one
 check they all share, so a new fetcher or a quiet regression cannot commit
@@ -26,6 +28,7 @@ import io
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 KEY_COLS = ("period", "time_interval", "variant", "source")
@@ -74,7 +77,17 @@ def blank_value_rows(header: list[str], rows: list[list[str]]) -> list[list[str]
             if all(i >= len(r) or not r[i].strip() for i in vals)]
 
 
-def check_file(path: str, new_text: str, old_text: str | None) -> list[str]:
+def future_rows(header: list[str], rows: list[list[str]], this_month: str) -> list[list[str]]:
+    """Monthly rows later than `this_month` (only for the standard layout)."""
+    if tuple(h.strip() for h in header[:4]) != KEY_COLS:
+        return []
+    return [r for r in rows
+            if len(r) > 1 and r[1].strip().startswith("monthly") and r[0].strip() > this_month]
+
+
+def check_file(path: str, new_text: str, old_text: str | None,
+               this_month: str | None = None) -> list[str]:
+    this_month = this_month or datetime.now(timezone.utc).strftime("%Y-%m")
     problems = []
     header, rows = rows_of(new_text)
     if not header or not rows:
@@ -89,6 +102,9 @@ def check_file(path: str, new_text: str, old_text: str | None) -> list[str]:
     touched = [r for r in rows if tuple(r) not in old_set]
     for r in blank_value_rows(header, touched):
         problems.append(f"{path}: row {','.join(r[:3])} has no values at all")
+    for r in future_rows(header, touched, this_month):
+        problems.append(f"{path}: row {','.join(r[:3])} lies in the future "
+                        f"(it is {this_month}); wrong year?")
     return problems
 
 

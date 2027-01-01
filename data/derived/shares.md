@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2027-01-01T11:13:23Z
+generated_at: 2027-01-01T11:17:38Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.
@@ -30,7 +30,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 14 | Malta | MT | 0.3699 | Nov 2026 |  | -0.0025 | -0.0335 | National registrations, aggregated by ACEA |
 | 15 | Luxembourg | LU | 0.3313 | Nov 2026 |  | 0.0085 | 0.0684 | STATEC / SNCA |
 | 16 | France | FR | 0.3263 | Nov 2026 |  | 0.0181 | 0.1361 | SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO |
-| 17 | Portugal | PT | 0.3234 | Dec 2027 |  |  |  | ACAP — Associação Automóvel de Portugal |
+| 17 | Portugal | PT | 0.3234 | Dec 2026 |  | 0.0124 | 0.0912 | ACAP — Associação Automóvel de Portugal |
 | 18 | Thailand | TH | 0.3094 | Nov 2026 |  | 0.0067 | 0.1196 | Thailand Automotive Institute (thaiauto) |
 | 19 | Germany | DE | 0.2856 | Nov 2026 |  | 0.0136 | 0.1009 | KBA — Germany's federal motor-transport authority (the registry) |
 | 20 | Switzerland | CH | 0.2827 | Nov 2026 |  | 0.0089 | 0.0659 | IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office) |
@@ -142,7 +142,7 @@ est.: the window's BEV includes an estimated part (includes_estimates); see esti
 | 15 | New Zealand | NZ | 0.0163 | Nov 2026 |  | 0.0017 | -0.0032 | Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi |
 | 16 | Czechia | CZ | 0.0159 | Nov 2026 |  | 0.0008 | 0.0027 | RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR) |
 | 17 | Spain | ES | 0.0133 | Nov 2026 |  | -0.0006 | -0.0017 | DGT — Dirección General de Tráfico |
-| 18 | Portugal | PT | 0.0121 | Dec 2027 |  |  |  | ACAP — Associação Automóvel de Portugal |
+| 18 | Portugal | PT | 0.0121 | Dec 2026 |  |  |  | ACAP — Associação Automóvel de Portugal |
 | 19 | Uruguay | UY | 0.0119 | Dec 2024 | yes |  |  | ACAU — Asociación del Comercio Automotor del Uruguay |
 | 20 | Hungary | HU | 0.0089 | Aug 2026 | yes |  | 0.0001 | National registrations, aggregated by ACEA |
 | 21 | Slovakia | SK | 0.0069 | Aug 2026 | yes |  | -0.0029 | National registrations, aggregated by ACEA |

@@ -1137,12 +1137,13 @@ def main() -> None:
 
     # year_filter behaviour:
     #   --year given        -> only that year, for every variant
-    #   default (no --year) -> current year for Whole (already-backfilled CSV);
+    #   default (no --year) -> year of the previous month for Whole (already-backfilled CSV);
     #                          all available years for HDV/Vans/Resale the first
     #                          time (subsequent runs early-exit). After first
     #                          backfill, year_filter=current keeps reruns fast.
     cache: dict = {}
-    current_year = date.today().year
+    # The year of the month we wait for: in January that is December's year.
+    current_year = int(previous_month_period()[:4])
     for variant in targets:
         if args.year is not None:
             yf = args.year

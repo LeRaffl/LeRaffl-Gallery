@@ -15,7 +15,7 @@ China,CN,Whole,whole,New Cars,New Cars,13,0.403734,2026-11,Nov 2026,false,0.0142
 Malta,MT,Whole,whole,New Cars,New Cars,14,0.369901,2026-11,Nov 2026,false,-0.002472,-0.033477,false,,false,,"National registrations, aggregated by ACEA"
 Luxembourg,LU,Whole,whole,New Cars,New Cars,15,0.33131,2026-11,Nov 2026,false,0.008532,0.068359,false,,false,,STATEC / SNCA
 France,FR,Whole,whole,New Cars,New Cars,16,0.326325,2026-11,Nov 2026,false,0.018126,0.136079,false,,false,,"SIV registry (Ministère de l'Intérieur), statistics by SDES-RSVERO"
-Portugal,PT,Whole,whole,New Cars,New Cars,17,0.323375,2027-12,Dec 2027,false,,,false,,false,,ACAP — Associação Automóvel de Portugal
+Portugal,PT,Whole,whole,New Cars,New Cars,17,0.323375,2026-12,Dec 2026,false,0.01239,0.091166,false,,false,,ACAP — Associação Automóvel de Portugal
 Thailand,TH,Whole,whole,New Cars,New Cars,18,0.30941,2026-11,Nov 2026,false,0.006729,0.119639,false,,false,,Thailand Automotive Institute (thaiauto)
 Germany,DE,Whole,whole,New Cars,New Cars,19,0.285613,2026-11,Nov 2026,false,0.01362,0.100862,false,,false,,KBA — Germany's federal motor-transport authority (the registry)
 Switzerland,CH,Whole,whole,New Cars,New Cars,20,0.282694,2026-11,Nov 2026,false,0.008942,0.065923,false,,false,,"IVZ (Informationssystem Verkehrszulassung) — the national register of the cantonal road-traffic offices, run by ASTRA (Federal Roads Office)"
@@ -107,7 +107,7 @@ Thailand,TH,HDV,hdv,New Heavy Trucks,New Heavy Trucks,14,0.017715,2026-11,Nov 20
 New Zealand,NZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,15,0.016321,2026-11,Nov 2026,false,0.00167,-0.003185,false,,false,,"Motor Vehicle Register (MVR), run by NZ Transport Agency Waka Kotahi"
 Czechia,CZ,HDV,hdv,New Heavy Trucks,New Heavy Trucks,16,0.015918,2026-11,Nov 2026,false,0.000814,0.002744,false,,false,,RSV (Registr silničních vozidel) — the national road-vehicle register kept by the Ministry of Transport (Ministerstvo dopravy ČR)
 Spain,ES,HDV,hdv,New Heavy Trucks,New Heavy Trucks,17,0.013286,2026-11,Nov 2026,false,-0.000591,-0.001689,false,,false,,DGT — Dirección General de Tráfico
-Portugal,PT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,18,0.012125,2027-12,Dec 2027,false,,,false,,false,,ACAP — Associação Automóvel de Portugal
+Portugal,PT,HDV,hdv,New Heavy Trucks,New Heavy Trucks,18,0.012125,2026-12,Dec 2026,false,,,false,,false,,ACAP — Associação Automóvel de Portugal
 Uruguay,UY,HDV,hdv,New Heavy Trucks,New Heavy Trucks,19,0.011942,2024-12,Dec 2024,true,,,false,,false,,ACAU — Asociación del Comercio Automotor del Uruguay
 Hungary,HU,HDV,hdv,New Heavy Trucks,New Heavy Trucks,20,0.008916,2026-08,Aug 2026,true,,0.000102,false,,false,,"National registrations, aggregated by ACEA"
 Slovakia,SK,HDV,hdv,New Heavy Trucks,New Heavy Trucks,21,0.00695,2026-08,Aug 2026,true,,-0.002931,false,,false,,"National registrations, aggregated by ACEA"

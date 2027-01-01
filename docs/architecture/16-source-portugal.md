@@ -197,22 +197,33 @@ enough months have accumulated. Portuguese **buses electrify fast** (BEV often
 exceeds diesel monthly) — the most interesting commercial slice once it has
 depth.
 
-## 6. The December year-boundary caveat
+## 6. The year boundary
 
-Because the endpoint only returns the *current* calendar year, **December data
-(published Jan 1) can fall into a gap**: on Jan 1 the endpoint's "thisyear" rolls
-to the new (still-empty) year, so December of the year just ended may not be
-fetchable via motordata. Mitigations:
+The answer does not say which year `thisyear` is, and the endpoint does **not**
+roll over on Jan 1: on 2027-01-01 it still served January to December 2026. The
+fetcher stamped that with the calendar year and wrote twelve 2027 months (rows
+moved back to 2026 the same day). Since then:
 
-- The committed CSV already holds prior history. If December is missing after
-  the year rolls, edit that row in the CSV. Do not patch it from a spreadsheet.
+- `series_year()` reads the year off the number of months: more months than the
+  calendar year has had so far can only be last year's. A value for the running
+  month is incomplete and dropped.
+- The shared output guard (`scripts/check_fetch_diff.py`) refuses monthly rows
+  that lie in the future, for every country.
+- **December is re-read through January** (no early-exit in January, extra slots
+  on the 12th, 20th and 31st). ACAP restates a month after its first release
+  (November 2026: 16,709 → 18,416; October: 14,611 → 16,595). Other months are
+  corrected by the next month's run, but once the endpoint serves the new year
+  December is out of reach. When it rolls over is not known; if that happens
+  before the restatement, December stays at its first release. Then edit that row
+  in the CSV. Do not patch it from a spreadsheet.
 
 ## 7. Schedule and idempotency
 
 `fetch-portugal.yml` runs **twice daily on the 1st–5th at 17:30 & 20:30 UTC**
 (`'30 17 1-5 * *'`, `'30 20 1-5 * *'`). ACAP publishes from ~17:00 Lisbon
 (WET = UTC, WEST = UTC+1), so both slots sit after publication in either season.
-The `previous_month` early-exit makes runs no-ops once the new month is in the
+In January it also runs on the 12th, 20th and 31st (§6).
+The `previous_month` early-exit (not in January) makes runs no-ops once the new month is in the
 CSV. Each active run re-fetches the whole current year and upserts, so ACAP's
 routine revisions of recent months are absorbed (backward corrections are
 acceptable). `--force` skips the early-exit.
@@ -239,7 +250,7 @@ Single variant ⇒ no parallel-render push race.
 |---|---|---|
 | motordata changes the endpoint/param names | POST fails or returns unexpected JSON | Re-inspect `charts1t.php` (the `$.ajax` to `chartdata_novo.php` and its `postdata`) |
 | A core fuel code is renumbered | core counts drop, OTHERS absorbs the difference silently | Re-read the dropdown codes and diff the current-year CSV |
-| December year-boundary | December not in motordata's "thisyear" | Edit the CSV row. Do not pull a spreadsheet |
+| Year boundary | motordata still serves last year in January; `series_year()` handles it. December stays at its first release if the endpoint rolls over early | Compare with ACAP's own December release, edit the CSV row. Do not pull a spreadsheet |
 | ACAP revises a month >50% | upsert prints WARNING, still commits | Verify; revert manually if wrong |
 
 ## 9b. Top brands (`market/portugal_top.json`)
