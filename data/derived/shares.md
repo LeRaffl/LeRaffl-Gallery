@@ -1,7 +1,7 @@
 # Observed TTM BEV share by vehicle class
 
 schema_version: 2
-generated_at: 2027-01-01T11:39:42Z
+generated_at: 2027-01-01T11:43:40Z
 latest (New Cars): Nov 2026 (2026-11)
 contents: observed_ttm_only — no modelled or forecast values.
 One row per country and variant. Rank and laggard are within that variant.

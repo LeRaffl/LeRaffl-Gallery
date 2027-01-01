@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T11:40:00Z",
+ "generated": "2027-01-01T11:44:02Z",
  "runs": [
   {
    "date": "2026-02-03",
@@ -10640,6 +10640,22 @@
    "slug": "hong_kong_vans",
    "period": "2026-11",
    "flag": "🇭🇰"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Portugal",
+   "base": "Portugal",
+   "slug": "portugal",
+   "period": "2026-12",
+   "flag": "🇵🇹"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Portugal (HDV)",
+   "base": "Portugal",
+   "slug": "portugal_hdv",
+   "period": "2026-12",
+   "flag": "🇵🇹"
   }
  ]
 }
