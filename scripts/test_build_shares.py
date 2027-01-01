@@ -166,18 +166,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(by_name["Türkiye"]["iso"], "TR")
         self.assertEqual(by_name["Hong Kong"]["iso"], "HK")
         hk = by_name["Hong Kong"]
-        self.assertTrue(hk["laggard"])
-        # Data-robust: Hong Kong lags the newest window, whichever month that
-        # is today; the label is the month of its own window_end.
-        self.assertLess(hk["window_end"], self.ui["latest"])
+        # The label is the month of the row's own window_end.
         import datetime
         y, m = hk["window_end"].split("-")
         self.assertEqual(hk["window_end_label"],
                          datetime.date(int(y), int(m), 1).strftime("%b %Y"))
         self.assertLess(hk["rank"], 5)
         austria = by_name["Austria"]
-        self.assertFalse(austria["laggard"])
-        self.assertEqual(austria["window_end"], self.ui["latest"])
         self.assertEqual(austria["source_note"], "Statistik Austria")
         self.assertEqual(austria["variant"], "Whole")
         self.assertEqual(austria["segment"], "New Cars")
@@ -193,6 +188,23 @@ class CatalogTests(unittest.TestCase):
                              list(range(1, len(shares) + 1)), variant)
         # Whole block comes first in the catalog.
         self.assertEqual(self.cat["countries"][0]["variant"], "Whole")
+
+    def test_laggard_rule(self):
+        # Which country lags changes with every data update, so no country is
+        # named: the flag must follow from the row's own window ...
+        latest = self.ui["latest_by_variant"]
+        for row in self.cat["countries"]:
+            self.assertEqual(row["laggard"],
+                             row["window_end"] < latest[row["variant"]],
+                             (row["country"], row["variant"]))
+        # ... and flip when a series loses exactly its newest common month.
+        up = next(c for c in self.ui["countries"]
+                  if c["variant"] == "Whole" and len(c["obs"]) > 1
+                  and c["obs"][-1][0] == latest["Whole"])
+        cut = {**up, "obs": up["obs"][:-1]}
+        for series, expected in ((up, False), (cut, True)):
+            row = build_shares.catalog({**self.ui, "countries": [series]})["countries"][0]
+            self.assertIs(row["laggard"], expected)
 
     def test_deltas_are_unknown_when_missing_not_zero(self):
         # A quarterly series has no one-month-earlier window.
