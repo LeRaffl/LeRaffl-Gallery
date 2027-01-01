@@ -132,6 +132,21 @@ check("only lines starting with Release: count", ("site", 480) not in by)
 check("root/shallow boundary commit skipped", ("data", "Austria") not in by)
 check("newest first", [e["date"] for e in E] == sorted((e["date"] for e in E), reverse=True))
 
+# A wrong row deleted by a later commit of the same day (Portugal, 2027-01-01).
+FIX = "\n".join([
+    "\x1eCOMMIT ffff2222 2027-01-01T11:39:00Z p6|fix: Portugal (#625)",
+    "diff --git a/data/Portugal.csv b/data/Portugal.csv",
+    "@@ -9 +9 @@",
+    "-2027-01,monthly,Whole,ACAP,1.0,2.0,3.0,",
+    "+2026-12,monthly,Whole,ACAP,1.0,2.0,3.0,",
+    "\x1eCOMMIT ffff1111 2027-01-01T11:02:00Z p5|chore: update Portugal data from ACAP",
+    "diff --git a/data/Portugal.csv b/data/Portugal.csv",
+    "@@ -8,0 +9 @@",
+    "+2027-01,monthly,Whole,ACAP,1.0,2.0,3.0,",
+])
+pt = bu.build(60, [], FIX, [], META, today=date(2027, 1, 1))["entries"]
+check("a row taken back later is not news", [e["headline"] for e in pt] == ["Dec 2026 data"])
+
 # Carry-over: older entries survive, site entries survive a gh outage.
 prev = [{"type": "data", "kind": "data", "date": "2026-08-01", "time": "2026-08-01T00:00:00Z",
          "country": "Norway", "headline": "Jul 2026 data"},

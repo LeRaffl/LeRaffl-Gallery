@@ -206,7 +206,8 @@ def load_schedule(path: Path = SCHEDULE) -> dict[str, dict]:
 def collect(commits: list[dict]) -> dict[tuple[str, str], dict]:
     """Aggregate commits into one bucket per (UTC day, country)."""
     buckets: dict[tuple[str, str], dict] = {}
-    for c in commits:
+    taken_back: dict[str, set] = {}     # path -> rows a newer commit deleted
+    for c in commits:                   # newest first, as git log prints them
         if c.get("root"):
             continue
         # A commit that creates the headline file of many countries at once
@@ -247,7 +248,11 @@ def collect(commits: list[dict]) -> dict[tuple[str, str], dict]:
                 else:
                     b["new_variants"].add(variant)
             # A month after the commit's own is a mislabelled year, not news.
-            new = [(p, iv) for p, iv in fc.new_periods() if p <= day[:7]]
+            # Nor is a row that a later commit deleted again.
+            gone = taken_back.setdefault(fc.path, set())
+            new = sorted((k[0], iv) for k, iv in fc.added.items()
+                         if k not in fc.removed and k not in gone and k[0] <= day[:7])
+            gone |= fc.removed - set(fc.added)
             if new:
                 b["periods"].setdefault(variant, []).extend(new)
             if fc.revised():

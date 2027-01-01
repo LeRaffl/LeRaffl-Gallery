@@ -59,7 +59,8 @@ Rules that keep the feed honest:
   commit that creates the headline file of more than three countries at once
   (a bulk import or restructure).
 - **A future month is not news.** A row dated after its commit's month is a
-  mislabelled year and is ignored.
+  mislabelled year and is ignored, and so is a row that a later commit deleted
+  again.
 - **A new column is not a revision.** Adding `FCEV` rewrites every old row;
   the row says "FCEV added", not "117 earlier periods revised".
 - **One story, told once.** A pull request that only revises rows (a
