@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T13:09:31Z",
- "today": "2027-01-01",
+ "generated": "2027-01-02T10:30:54Z",
+ "today": "2027-01-02",
  "countries": [
   {
    "country": "Albania",
@@ -305,10 +305,10 @@
    "cadence_text": "daily at 17:10 UTC on the 2nd–20th; DIV writes a month's file on the 2nd of the following month (~16:00 UTC)",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-11",
-   "behind": 0,
+   "expected_period": "2026-12",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
@@ -3480,10 +3480,10 @@
    "cadence_text": "daily from the 2nd to the 22nd, 12:40 UTC — APIA's release comes out around the 9th; ACEA's figures replace the provisional ones around the 25th",
    "interval": "monthly",
    "latest_period": "2026-11",
-   "expected_period": "2026-11",
-   "behind": 0,
+   "expected_period": "2026-12",
+   "behind": 1,
    "behind_now": 1,
-   "status": "current",
+   "status": "due",
    "automated": true,
    "schedule": {
     "enabled": true,
